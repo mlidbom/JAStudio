@@ -14,7 +14,7 @@ class DictionaryProvider
    static readonly IMonitor Monitor = IMonitor.New();
    static DictionaryProvider? _instance;
 
-   public static DictionaryProvider GetInstance() => Monitor.DoubleCheckedLocking(ref _instance, () => new DictionaryProvider());
+   public static DictionaryProvider GetInstance() => Monitor.Locked(() => _instance ??= new DictionaryProvider());
 
    public static void ShutDown() => Monitor.Locked(() =>
    {
