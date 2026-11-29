@@ -1,4 +1,4 @@
-# Committing: a change that reaches the corpus repository, and a commit Magnus makes himself
+# Committing a change that reaches the corpus repository
 
 **When work on the source changes the corpus repository (`src/jas_database`), commit both, and record the corpus
 repository's new commit in the source commit.** That is much of the point of the corpus being a submodule: a source
@@ -75,16 +75,3 @@ else (Magnus, 2026-11-09). That commit needs no go-ahead.
 - **The pointer records the corpus repository's `HEAD` commit, not its working tree:** Magnus's uncommitted edits there
   don't matter, and stay his.
 - **Commit only the pointer:** `git commit -m "db updates" -- src/jas_database`, so nothing else staged goes with it.
-
-## When Magnus commits a change himself, in Git Extensions
-
-Only when he asks to review a change and commit it himself. Otherwise commit your own work as you go (Magnus,
-2026-11-20: "You commit as you go. Do not wait for me to do it."), as the catalog's collaboration rules say under
-"Commit and push whenever it helps".
-
-- Leave the changes unstaged: he stages each file as he approves it.
-- Write the message to `COMMITMESSAGE` in the repository's git folder, which `git rev-parse --git-dir` gives: not
-  `.git` for a submodule, such as the corpus repository, nor for a worktree. Git Extensions shows that file in its
-  commit dialog, and writes the dialog's text back to it: look at it before overwriting, as it may hold a message he
-  started, and tell him to open the dialog only after you've said it's ready.
-- Say it's ready, and wait for him to say he has committed.
