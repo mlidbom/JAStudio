@@ -51,6 +51,12 @@ public sealed class CorpusNoteFiles(DirectoryInfo corpusCheckout)
    internal static void DeclareOnAFileSystemInMemoryIn(MemoryImageStateStoreBuilder store) => DeclareIn(store, onAFileSystemInMemory: true);
 
    static void DeclareIn(MemoryImageStateStoreBuilder store, bool onAFileSystemInMemory) =>
+      //todo:compze: JAStudio waits for Compze's serializer on System.Text.Json before it lets go of NoteSerializer.JsonOptions here
+      //   (Magnus, 2026-11-29). Compze's releases after 2026-11-29 drop these options and serialize snapshots only with Compze's
+      //   serializer, on Newtonsoft. Composing it to fix the compile error would have it read today's note files as if it had
+      //   written them, which may lose data silently: Compze's serializer doesn't fail on properties it doesn't know. Once the
+      //   System.Text.Json serializer lands, move the corpus to it in one deliberate migration, through the skill
+      //   changing-what-the-corpus-stores, and delete this comment.
       store.StoredInJsonFiles((CorpusNoteFiles files) => files.CorpusCheckout,
                           NoteSerializer.JsonOptions,
                           files =>

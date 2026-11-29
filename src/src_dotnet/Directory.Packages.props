@@ -22,6 +22,8 @@
       <PackageVersion Include="Compze.Must" Version="0.9.0-alpha" />
       <PackageVersion Include="Compze.Tessaging" Version="0.10.0-alpha" />
       <PackageVersion Include="Compze.Teventive" Version="0.7.0-alpha" />
+      <!-- todo:compze: don't raise the memory image state store to a release whose StoredInJsonFiles takes no JsonSerializerOptions
+           until Compze's serializer on System.Text.Json is out (Magnus, 2026-11-29): the todo:compze: in CorpusNoteFiles.cs says why. -->
       <PackageVersion Include="Compze.Teventive.MemoryImageStateStore" Version="0.1.0-alpha" />
       <PackageVersion Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" Version="0.1.0-alpha" />
       <PackageVersion Include="Compze.Threading" Version="0.12.0-alpha" />
