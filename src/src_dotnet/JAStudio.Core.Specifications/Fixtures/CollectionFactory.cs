@@ -47,22 +47,29 @@ public static class CollectionFactory
                      .UseServiceProviderFactory(new MicrosoftServiceProviderFactory(plan.Builder))
                      .Build();
       host.StartAsync().GetAwaiter().GetResult();
-      return new AppScope(host, host.Services.GetRequiredService<IRootResolver>().Resolve<CoreApp>());
+      var root = host.Services.GetRequiredService<IRootResolver>();
+      return new AppScope(host, root.Resolve<CoreApp>(), root.Resolve<TestEnvironmentPaths>());
    }
 
    static TheSpecificationsCorpus TheCorpusWith(DataNeeded data) =>
       Corpora.GetOrAdd(data, it => new Lazy<TheSpecificationsCorpus>(() => TheSpecificationsCorpus.With(it))).Value;
 
-   public sealed class AppScope(IHost host, CoreApp coreApp) : IDisposable
+   public sealed class AppScope(IHost host, CoreApp coreApp, TestEnvironmentPaths paths) : IDisposable
    {
       readonly IHost _host = host;
+      readonly TestEnvironmentPaths _paths = paths;
       public CoreApp CoreApp { get; } = coreApp;
 
+      /// <summary>
+      /// Stops the JAStudio, and then deletes its folders: once the container has disposed the services that use them, such as the memory image<br/>
+      /// state store, which holds a lock file in the corpus folder until then.
+      /// </summary>
       public void Dispose()
       {
          CoreApp.Dispose();
          _host.StopAsync().GetAwaiter().GetResult();
          _host.Dispose();
+         _paths.Dispose();
       }
    }
 }
