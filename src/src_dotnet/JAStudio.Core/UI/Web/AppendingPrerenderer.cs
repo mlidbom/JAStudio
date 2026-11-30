@@ -50,7 +50,7 @@ public class AppendingPrerenderer<TNote> where TNote : JPNote
 
    void SchedulePrerender(TNote note, string cardTemplateName, string displayContext)
    {
-      _prerenderedTask = TaskCE.Run(() => RenderIframeWithTiming(note, cardTemplateName, "back", displayContext));
+      _prerenderedTask = TaskCE.RunAsync(() => RenderIframeWithTiming(note, cardTemplateName, "back", displayContext));
    }
 
    string RenderIframeWithTiming(TNote note, string cardTemplateName, string side, string displayContext)

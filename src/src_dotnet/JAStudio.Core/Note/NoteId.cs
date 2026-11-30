@@ -19,7 +19,7 @@ public class VocabId(Guid id) : NoteId(id)
    /// <summary>The one <see cref="VocabId"/> of each vocab's <see cref="Guid"/> that <see cref="Shared"/> gives: a few tens of thousands.</summary>
    static readonly ConcurrentDictionary<Guid, VocabId> SharedInstances = new();
 
-   public static VocabId New() => new(Guid.NewGuid());
+   public static new VocabId New() => new(Guid.NewGuid());
 
    /// <summary>
    /// The one <see cref="VocabId"/> of <paramref name="id"/> that all who ask here share: for what holds a vocab's id many times over, such as<br/>
@@ -31,10 +31,10 @@ public class VocabId(Guid id) : NoteId(id)
 
 public class KanjiId(Guid id) : NoteId(id)
 {
-   public static KanjiId New() => new(Guid.NewGuid());
+   public static new KanjiId New() => new(Guid.NewGuid());
 }
 
 public class SentenceId(Guid id) : NoteId(id)
 {
-   public static SentenceId New() => new(Guid.NewGuid());
+   public static new SentenceId New() => new(Guid.NewGuid());
 }

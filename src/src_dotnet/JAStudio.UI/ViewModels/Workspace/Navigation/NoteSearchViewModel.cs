@@ -258,7 +258,7 @@ partial class NoteSearchViewModel : ObservableObject
 
       IsSearching = true;
       StatusText = "Searching...";
-      var found = await TaskCE.Run(() => NotesFoundBy(search));
+      var found = await TaskCE.RunAsync(() => NotesFoundBy(search));
       if(ALaterSearchHasStarted(thisSearch)) return;
 
       showTheNotesFound(found);

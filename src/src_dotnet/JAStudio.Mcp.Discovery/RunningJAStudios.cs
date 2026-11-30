@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Compze.InterprocessObject;
+using Compze.Threading.Interprocess.ResourceAccess;
 using Compze.Threading;
 
 namespace JAStudio.Mcp.Discovery;

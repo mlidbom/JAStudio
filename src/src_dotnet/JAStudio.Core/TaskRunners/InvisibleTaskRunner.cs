@@ -43,7 +43,7 @@ class InvisibleTaskRunner : ITaskProgressRunner
    }
 
    public Task<List<TOutput>> RunBatchAsync<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
-      TaskCE.Run(() => RunBatch(items, processItem, message, threads));
+      TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads));
 
    public TResult RunIndeterminate<TResult>(string message, Func<TResult> action)
    {
@@ -55,7 +55,7 @@ class InvisibleTaskRunner : ITaskProgressRunner
    }
 
    public Task<TResult> RunIndeterminateAsync<TResult>(string message, Func<TResult> action) =>
-      TaskCE.Run(() => RunIndeterminate(message, action));
+      TaskCE.RunAsync(() => RunIndeterminate(message, action));
 
    public void Dispose() {}
 }

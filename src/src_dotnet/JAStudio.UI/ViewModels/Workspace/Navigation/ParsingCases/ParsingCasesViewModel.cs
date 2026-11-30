@@ -104,7 +104,7 @@ partial class ParsingCasesViewModel : ObservableObject
          do
          {
             _compareAgainWhenCompared = false;
-            Show(await TaskCE.Run(() => _collection.Sentences.ParsingCasesCompared()));
+            Show(await TaskCE.RunAsync(() => _collection.Sentences.ParsingCasesCompared()));
          } while(_compareAgainWhenCompared);
 
          IsComparing = false;

@@ -34,7 +34,7 @@ class BulkNoteChanges(TemporaryServiceCollection services)
    public Task ChangeTheCardsOfEachOf(List<JPNote> notes, string whatIsDone, Action<JPNote> changeTheCards) => ForEachOf(notes, whatIsDone, changeTheCards);
 
    Task ForEachOf(List<JPNote> notes, string whatIsDone, Action<JPNote> doIt) =>
-      TaskCE.Run(() =>
+      TaskCE.RunAsync(() =>
       {
          using var scope = _taskRunner.Current(whatIsDone);
          scope.RunBatch(notes, doIt, whatIsDone);
@@ -72,7 +72,7 @@ class BulkNoteChanges(TemporaryServiceCollection services)
 
    /// <summary>Makes <paramref name="change"/>, a change in Anki, in the background, showing its progress as <paramref name="whatIsDone"/>. Anki's windows show it as they show any Anki operation.</summary>
    Task InAnki(string whatIsDone, Action change) =>
-      TaskCE.Run(() =>
+      TaskCE.RunAsync(() =>
       {
          using var scope = _taskRunner.Current(whatIsDone);
          scope.RunIndeterminate(whatIsDone, change);

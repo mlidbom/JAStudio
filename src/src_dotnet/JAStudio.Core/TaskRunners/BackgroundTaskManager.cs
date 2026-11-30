@@ -21,7 +21,7 @@ public sealed class BackgroundTaskManager : IDisposable
    /// <summary> Run an action on a background thread and guarantee that exceptions will be surfaced. </summary>
    public void Run(Action action)
    {
-      var task = TaskCE.Run(() =>
+      var task = TaskCE.RunAsync(() =>
       {
          try
          {
@@ -39,7 +39,7 @@ public sealed class BackgroundTaskManager : IDisposable
    /// <summary> Run an async action on a background thread and guarantee that exceptions will be surfaced. </summary>
    public void RunAsync(Func<Task> action)
    {
-      var task = TaskCE.Run(async () =>
+      var task = TaskCE.RunAsync(async () =>
       {
          try
          {
