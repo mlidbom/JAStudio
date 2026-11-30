@@ -30,6 +30,7 @@ class TestEnvironmentSpecificDependenciesRegistrar(NotesKept notesKept) : IEnvir
          Singleton.For<InMemoryAnkiRawNotes>().Instance(ankiRawNotes),
          Singleton.For<IAnkiRawNotes>().Instance(ankiRawNotes),
          Singleton.For<IEnvironmentPaths>().Instance(paths),
+         Singleton.For<TestEnvironmentPaths>().Instance(paths),
          Singleton.For<PretendAnki>().Instance(pretendAnki),
          Singleton.For<ISRSStudyNotes>().Instance(pretendAnki),
          Singleton.For<ISRSTagOperations>().Instance(pretendAnki),

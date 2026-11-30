@@ -5,8 +5,8 @@ using JAStudio.Core.SysUtils.IO;
 namespace JAStudio.Core.TestUtils;
 
 /// <summary>
-/// Creates an isolated temporary directory tree for each test instance.
-/// Disposed automatically when CoreApp is disposed, cleaning up all temp files.
+/// Creates an isolated temporary directory tree for each test instance, which disposing it deletes: the specifications do, once the JAStudio's<br/>
+/// container is disposed.
 /// </summary>
 public class TestEnvironmentPaths : IEnvironmentPaths, IDisposable
 {
@@ -25,7 +25,7 @@ public class TestEnvironmentPaths : IEnvironmentPaths, IDisposable
    public string MediaDir => Path.Combine(DatabaseDir, "media");
    public string TextToSpeechSettingsFile => Path.Combine(UserFilesDir, "text-to-speech.json");
 
-   /// <summary>Deletes the folder tree, the first time it's disposed: <see cref="CoreApp"/> disposes it, and so does the container that holds it.</summary>
+   /// <summary>Deletes the folder tree.</summary>
    public void Dispose()
    {
       var addonRoot = new DirectoryInfo(AddonRootDir);

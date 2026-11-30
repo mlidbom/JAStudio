@@ -34,7 +34,6 @@ public class CoreApp : IDisposable
    {
       _backgroundTasks.WaitUntilEveryTaskHasFinished();
       _corpusCheckoutLock.Dispose();
-      (Paths as IDisposable)?.Dispose();
    }
 
    public JapaneseConfig Config => Services.ConfigurationStore.Config();
