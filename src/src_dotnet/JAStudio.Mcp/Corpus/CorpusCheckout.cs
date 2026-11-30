@@ -15,6 +15,12 @@ namespace JAStudio.Mcp.Corpus;
 /// </summary>
 public class CorpusCheckout
 {
+   /// <summary>
+   /// How many note files <see cref="NoteFilesThatDifferFromTheWorkingTree"/> and <see cref="NoteFilesThatDifferBetween"/> read with one run of git:<br/>
+   /// a change to every note, such as a move to another serializer, changes some 80,000 files, which would take gigabytes held at once.
+   /// </summary>
+   const int NoteFilesReadAtATime = 2000;
+
    readonly DirectoryInfo _folder;
    readonly GitCommandLine _git;
    readonly ITaggregateJsonFiles _noteFiles;
@@ -59,22 +65,36 @@ public class CorpusCheckout
    public IReadOnlyList<Guid> IdsOfTheNotesWhoseFilesDifferBetween(CorpusCommit from, CorpusCommit to) =>
       IdsOfTheNotesWithTheFiles(PathsOfTheFilesThatDifferBetween(from, to));
 
-   /// <summary>The note files whose contents in the commit <paramref name="from"/> differ from the checkout's files as they are now, with both versions of each.</summary>
-   public IReadOnlyList<NoteFileVersions> NoteFilesThatDifferFromTheWorkingTree(CorpusCommit from)
-   {
-      var noteFiles = NoteFiles(PathsOfTheFilesThatDifferFromTheWorkingTree(from));
-      var contentsBefore = ContentsOfTheFiles(from, noteFiles);
-      return [.. noteFiles.Select((it, index) => new NoteFileVersions(it.Path, it.Note.Class, contentsBefore[index], ContentsInTheWorkingTree(it.Path)))];
-   }
+   /// <summary>
+   /// The note files whose contents in the commit <paramref name="from"/> differ from the checkout's files as they are now, with both versions of each,<br/>
+   /// read <see cref="NoteFilesReadAtATime"/> at a time as they're enumerated.
+   /// </summary>
+   public IEnumerable<NoteFileVersions> NoteFilesThatDifferFromTheWorkingTree(CorpusCommit from) =>
+      NoteFiles(PathsOfTheFilesThatDifferFromTheWorkingTree(from))
+        .Chunk(NoteFilesReadAtATime)
+        .SelectMany(noteFiles =>
+         {
+            var contentsBefore = ContentsOfTheFiles(from, noteFiles);
+            return noteFiles.Select((it, index) => new NoteFileVersions(it.Path, it.Note.Class, contentsBefore[index], ContentsInTheWorkingTree(it.Path)));
+         });
 
-   /// <summary>The note files whose contents differ between the commits <paramref name="from"/> and <paramref name="to"/>, with both versions of each.</summary>
-   public IReadOnlyList<NoteFileVersions> NoteFilesThatDifferBetween(CorpusCommit from, CorpusCommit to)
-   {
-      var noteFiles = NoteFiles(PathsOfTheFilesThatDifferBetween(from, to));
-      var contentsBefore = ContentsOfTheFiles(from, noteFiles);
-      var contentsAfter = ContentsOfTheFiles(to, noteFiles);
-      return [.. noteFiles.Select((it, index) => new NoteFileVersions(it.Path, it.Note.Class, contentsBefore[index], contentsAfter[index]))];
-   }
+   /// <summary>
+   /// The note files whose contents differ between the commits <paramref name="from"/> and <paramref name="to"/>, with both versions of each, read<br/>
+   /// <see cref="NoteFilesReadAtATime"/> at a time as they're enumerated.
+   /// </summary>
+   public IEnumerable<NoteFileVersions> NoteFilesThatDifferBetween(CorpusCommit from, CorpusCommit to) =>
+      NoteFiles(PathsOfTheFilesThatDifferBetween(from, to))
+        .Chunk(NoteFilesReadAtATime)
+        .SelectMany(noteFiles =>
+         {
+            var contentsBefore = ContentsOfTheFiles(from, noteFiles);
+            var contentsAfter = ContentsOfTheFiles(to, noteFiles);
+            return noteFiles.Select((it, index) => new NoteFileVersions(it.Path, it.Note.Class, contentsBefore[index], contentsAfter[index]));
+         });
+
+   /// <summary>How many note files <paramref name="commit"/> has.</summary>
+   public int NumberOfNoteFilesIn(CorpusCommit commit) =>
+      NoteFiles(PathsEndedByNul(Git(["ls-tree", "-r", "--name-only", "-z", commit.Name, "--", .. CorpusNoteFiles.NoteFolders]))).Count;
 
    /// <summary>The ids of the notes whose files are among <paramref name="paths"/>, relative to the checkout.</summary>
    IReadOnlyList<Guid> IdsOfTheNotesWithTheFiles(IEnumerable<string> paths) => [.. NoteFiles(paths).Select(it => it.Note.Id.Value)];
