@@ -25,6 +25,12 @@ made with: git worktree add --detach <folder> main
 .PARAMETER CorpusFolder
 The corpus checkout every run loads. By default that of the source checkout this script is in, src\jas_database.
 
+.PARAMETER CorpusFolderOf
+A corpus checkout of its own for some of the source checkouts, by their names in SourceCheckouts, such as
+@{ main = 'C:\Dev\JAStudio.worktrees\measuring-main\src\jas_database' }: for checkouts that can't load the same corpus checkout, as
+across a change to the format of the note files. The others load CorpusFolder. Each corpus checkout has its own load caches, which a
+cold run of a checkout deletes in its own. Check the two out at the same commit, and the comparison stays fair.
+
 .PARAMETER AddonFolder
 The add-on folder, with the user files, every run is started on. By default that of the source checkout this script is in, src.
 
@@ -37,6 +43,7 @@ dev_scripts\compare-load-times.ps1 -SourceCheckouts ([ordered]@{ main = 'C:\Dev\
 param(
    [Parameter(Mandatory)] [System.Collections.IDictionary] $SourceCheckouts,
    [string] $CorpusFolder,
+   [System.Collections.IDictionary] $CorpusFolderOf = @{},
    [string] $AddonFolder,
    [string] $AnkiCollectionFile,
    [int] $ColdRounds = 1,
@@ -90,12 +97,15 @@ function Get-SecondsOfTheSummaryLine([string] $log, [string] $step) {
    if($match.Groups['unit'].Value -eq 'ms') { $value / 1000 } else { $value }
 }
 
-function Remove-TheLoadCaches { Get-ChildItem (Join-Path $CorpusFolder '.state-store\*.load-cache') -ErrorAction SilentlyContinue | Remove-Item }
+function Get-CorpusFolderOf([string] $name) { if($CorpusFolderOf.Contains($name)) { (Resolve-Path $CorpusFolderOf[$name]).Path } else { $CorpusFolder } }
+
+function Remove-TheLoadCaches([string] $corpusFolder) { Get-ChildItem (Join-Path $corpusFolder '.state-store\*.load-cache') -ErrorAction SilentlyContinue | Remove-Item }
 
 function Measure-ALoad([string] $name, [string] $dll, [string] $kind, [int] $round) {
-   if($kind -eq 'cold') { Remove-TheLoadCaches }
+   $corpus = Get-CorpusFolderOf $name
+   if($kind -eq 'cold') { Remove-TheLoadCaches $corpus }
    $logFile = Join-Path $LogFolder "$name-$kind-$round.log"
-   $arguments = @("`"$dll`"", '--addon-folder', "`"$AddonFolder`"", '--corpus-folder', "`"$CorpusFolder`"", '--anki-collection-file', "`"$AnkiCollectionFile`"", '--mcp-server-port', '0', '--exit-with-process', $PID)
+   $arguments = @("`"$dll`"", '--addon-folder', "`"$AddonFolder`"", '--corpus-folder', "`"$corpus`"", '--anki-collection-file', "`"$AnkiCollectionFile`"", '--mcp-server-port', '0', '--exit-with-process', $PID)
 
    $before = Get-ProcessorSecondsByProcess
    $stopwatch = [Diagnostics.Stopwatch]::StartNew()
@@ -132,7 +142,9 @@ function Measure-ALoad([string] $name, [string] $dll, [string] $kind, [int] $rou
    }
 }
 
-if(Get-TheHeadlessHosts | Where-Object { $_.CommandLine -like "*$CorpusFolder*" }) { throw "A headless JAStudio runs on $CorpusFolder already: stop it first." }
+foreach($corpus in @($CorpusFolder) + @($checkouts.Keys | ForEach-Object { Get-CorpusFolderOf $_ })) {
+   if(Get-TheHeadlessHosts | Where-Object { $_.CommandLine -like "*$corpus*" }) { throw "A headless JAStudio runs on $corpus already: stop it first." }
+}
 
 $dlls = [ordered]@{}
 foreach($name in $checkouts.Keys) {

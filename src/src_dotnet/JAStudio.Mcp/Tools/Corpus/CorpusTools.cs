@@ -3,6 +3,7 @@ using System.Linq;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Storage;
 using JAStudio.Mcp.Corpus;
+using JAStudio.Mcp.Tools.Corpus.JsonDiffs;
 using JAStudio.Mcp.Tools.Corpus.NoteDiffs;
 using ModelContextProtocol.Server;
 
@@ -18,7 +19,10 @@ public class CorpusTools
    /// <summary>How many words <see cref="DiffTheChangedNotes"/> lists the parsed words changes of unless told otherwise.</summary>
    const int WordsListedByDefault = 30;
 
-   /// <summary>The name <see cref="DiffTheChangedNotes"/> gives the working tree, the checkout's files as they are now, as the version compared to.</summary>
+   /// <summary>How many of each list <see cref="DiffTheNoteFilesAsJson"/> lists unless told otherwise.</summary>
+   const int JsonDifferencesListedByDefault = 30;
+
+   /// <summary>The name <see cref="DiffTheChangedNotes"/> and <see cref="DiffTheNoteFilesAsJson"/> give the working tree, the checkout's files as they are now, as the version compared to.</summary>
    const string TheWorkingTree = "the working tree";
 
    readonly JPCollection _collection;
@@ -75,5 +79,35 @@ public class CorpusTools
                           _collection,
                           maxNotesListedPerType,
                           maxWordsListed);
+   }
+
+   [McpServerTool(Name = "diff_the_note_files_as_json", ReadOnly = true, Idempotent = true)]
+   [WorksWithoutTheNotes]
+   [Description("""
+                Compares each note file that differs between two versions of the corpus as parsed JSON, the case of property names ignored:
+                for a change to how the note files are written that must keep every value, such as a move to another serializer or from
+                camelCase to PascalCase. Unlike diff_the_changed_notes, it reads no file into a note, so it compares files of any format.
+                Counts the note files the version compared from has, those whose text differs, and of those the ones the same as JSON. Then
+                each difference beyond that, by its path in the files with array indexes left out: a value changed; a value of another kind,
+                such as an object written as a string, or an enum's name as a number; a property, or an array's item, only before or only
+                after, such as a $type added. Each with how many files have it and an example, and the first differences file by file. The
+                property names whose case changed are tallied apart, as spelled before and after, with a path each is at, so that what the
+                case ignored is seen, such as a dictionary key whose case changed. By default it compares the checkout's git HEAD with its
+                files as they are now.
+                """)]
+   public NoteFilesJsonDiff DiffTheNoteFilesAsJson(
+      [Description("The version to compare from: a commit, by its hash or the name of a branch at it. The checkout's HEAD unless given.")] string from = "HEAD",
+      [Description("The version to compare to: a commit, by its hash or the name of a branch at it. The checkout's files as they are now unless given.")]
+      string? to = null,
+      [Description("The most entries of each list: paths with differences, differences file by file, property names whose case changed, files added and deleted. Everything is counted either way.")]
+      int maxListed = JsonDifferencesListedByDefault)
+   {
+      var commitFrom = _corpusCheckout.ByItsHash(new CorpusCommit(from));
+      var commitTo = to == null ? null : _corpusCheckout.ByItsHash(new CorpusCommit(to));
+      var noteFiles = commitTo == null
+                         ? _corpusCheckout.NoteFilesThatDifferFromTheWorkingTree(commitFrom)
+                         : _corpusCheckout.NoteFilesThatDifferBetween(commitFrom, commitTo);
+
+      return NoteFilesJsonDiff.Of(commitFrom.Name, commitTo?.Name ?? TheWorkingTree, _corpusCheckout.NumberOfNoteFilesIn(commitFrom), noteFiles, maxListed);
    }
 }
