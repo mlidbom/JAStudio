@@ -109,7 +109,9 @@ function Invoke-TheSpecificationProjects([string] $folder) {
       $arguments = @('test', $_.FullName, '--no-build', '--verbosity', 'quiet', '--logger', 'trx', '--results-directory', (Join-Path $using:folder $_.BaseName))
       if($using:Filter) { $arguments += @('--filter', $using:Filter) }
       $project = $_.BaseName
-      & dotnet @arguments | Where-Object { $_ -match '^\s*(Passed!|Failed!)' -or $_ -match 'error' } | ForEach-Object { "  ${project}: $($_.Trim())" }
+      # Standard error too, into the pipeline: dotnet test writes each failure's line there, and under $ErrorActionPreference = 'Stop' a line on
+      # the error stream ended the whole run at the first failure, with no report.
+      & dotnet @arguments 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -match '^\s*(Passed!|Failed!)' -or $_ -match 'error' } | ForEach-Object { "  ${project}: $($_.Trim())" }
    } | ForEach-Object { Write-Host $_ }
 }
 
