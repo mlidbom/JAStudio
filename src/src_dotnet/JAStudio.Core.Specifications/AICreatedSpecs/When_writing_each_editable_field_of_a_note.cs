@@ -89,9 +89,9 @@ public abstract class When_writing_each_editable_field_of_a_note : Specification
 
    static object AnotherValueThanTheNotesFor<TNote>(IEditableField<TNote> field, TNote note) where TNote : JPNote => field switch
    {
-      { Name: "partsOfSpeech" }                                                => new List<string> { "noun" },
-      { Name: "tags" }                                                         => new List<string> { "another::tag" },
-      { Name: "matching.condition" }                                           => """{"fact": "singleToken"}""",
+      { Name: "PartsOfSpeech" }                                                => new List<string> { "noun" },
+      { Name: "Tags" }                                                         => new List<string> { "another::tag" },
+      { Name: "Matching.Condition" }                                           => """{"fact": "singleToken"}""",
       _ when field.ValueType == typeof(string)                                 => "another text",
       _ when field.ValueType == typeof(bool)                                   => !(bool)field.ReadValue(note),
       _ when field.ValueType == typeof(IReadOnlyList<string>)                  => new List<string> { "another text" },

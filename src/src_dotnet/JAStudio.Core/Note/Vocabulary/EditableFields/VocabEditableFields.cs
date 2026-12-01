@@ -23,47 +23,47 @@ namespace JAStudio.Core.Note.Vocabulary.EditableFields;
 public static class VocabEditableFields
 {
    public static readonly EditableTextField<VocabNote> Question =
-      new("question.text", "Question", TextFieldFormat.Line, it => it.Question.Text, (it, question) => it.Question.SetText(question.Trim()), changesHowSentencesParse: true);
+      new("Question.Text", "Question", TextFieldFormat.Line, it => it.Question.Text, (it, question) => it.Question.SetText(question.Trim()), changesHowSentencesParse: true);
 
    /// <summary>The <see cref="VocabNoteQuestion.Disambiguation"/> that tells the vocab apart from others with the same question, if it has one.</summary>
    public static readonly EditableTextField<VocabNote> Disambiguation =
-      new("question.disambiguation", "Disambiguation", TextFieldFormat.Line, it => it.Question.Disambiguation, (it, disambiguation) => it.Question.SetDisambiguation(disambiguation.Trim()), changesHowSentencesParse: true);
+      new("Question.Disambiguation", "Disambiguation", TextFieldFormat.Line, it => it.Question.Disambiguation, (it, disambiguation) => it.Question.SetDisambiguation(disambiguation.Trim()), changesHowSentencesParse: true);
 
    /// <summary>The vocab's readings, in kana, the primary one first.</summary>
-   public static readonly EditableTextListField<VocabNote> Readings = new("readings", "Readings", it => it.GetReadings(), (it, readings) => it.SetReadings(readings));
+   public static readonly EditableTextListField<VocabNote> Readings = new("Readings", "Readings", it => it.GetReadings(), (it, readings) => it.SetReadings(readings));
 
    public static readonly EditableFormsField Forms = new();
    public static readonly EditablePartsOfSpeechField PartsOfSpeech = new();
 
    /// <summary>The corpus's own answer, which takes the place of the source's (<see cref="SourceAnswer"/>).</summary>
-   public static readonly EditableTextField<VocabNote> Answer = new("corpusAnswer", "Answer", TextFieldFormat.Paragraphs, it => it.CorpusAnswer, (it, text) => it.SetCorpusAnswer(text));
+   public static readonly EditableTextField<VocabNote> Answer = new("CorpusAnswer", "Answer", TextFieldFormat.Paragraphs, it => it.CorpusAnswer, (it, text) => it.SetCorpusAnswer(text));
 
-   public static readonly EditableTextField<VocabNote> Explanation = new("explanation", "Explanation", TextFieldFormat.Paragraphs, it => it.Explanation, (it, text) => it.SetExplanation(text));
-   public static readonly EditableTextField<VocabNote> LongExplanation = new("explanationLong", "Long explanation", TextFieldFormat.Paragraphs, it => it.ExplanationLong, (it, text) => it.SetExplanationLong(text));
-   public static readonly EditableTextField<VocabNote> Mnemonic = new("mnemonic", "Mnemonic", TextFieldFormat.Paragraphs, it => it.Mnemonic, (it, text) => it.SetMnemonic(text));
+   public static readonly EditableTextField<VocabNote> Explanation = new("Explanation", "Explanation", TextFieldFormat.Paragraphs, it => it.Explanation, (it, text) => it.SetExplanation(text));
+   public static readonly EditableTextField<VocabNote> LongExplanation = new("ExplanationLong", "Long explanation", TextFieldFormat.Paragraphs, it => it.ExplanationLong, (it, text) => it.SetExplanationLong(text));
+   public static readonly EditableTextField<VocabNote> Mnemonic = new("Mnemonic", "Mnemonic", TextFieldFormat.Paragraphs, it => it.Mnemonic, (it, text) => it.SetMnemonic(text));
 
    /// <summary>The vocab's <see cref="VocabNoteCompoundParts.Primary"/> compound parts, each by its <see cref="WordReference.DisambiguationName"/>, as <c>出す:masu</c>.</summary>
    public static readonly EditableTextListField<VocabNote> CompoundParts =
-      new("compoundParts.primary", "Compound parts", it => DisambiguationNamesOf(it.CompoundParts.Primary()), (it, parts) => it.CompoundParts.SetPrimary(WordReference.TheWordsNamedBy(parts)));
+      new("CompoundParts.Primary", "Compound parts", it => DisambiguationNamesOf(it.CompoundParts.Primary()), (it, parts) => it.CompoundParts.SetPrimary(WordReference.TheWordsNamedBy(parts)));
 
    /// <summary>The vocab's <see cref="VocabNoteCompoundParts.Alternative"/> compound parts, each by its <see cref="WordReference.DisambiguationName"/>.</summary>
    public static readonly EditableTextListField<VocabNote> AlternativeCompoundParts =
-      new("compoundParts.alternative",
+      new("CompoundParts.Alternative",
           "Alternative compound parts",
           it => DisambiguationNamesOf(it.CompoundParts.Alternative()),
           (it, parts) => it.CompoundParts.SetAlternative(WordReference.TheWordsNamedBy(parts)));
 
-   public static readonly EditableTextField<VocabNote> TechnicalNotes = new("technicalNotes", "Technical notes", TextFieldFormat.Paragraphs, it => it.TechnicalNotes, (it, text) => it.SetTechnicalNotes(text));
+   public static readonly EditableTextField<VocabNote> TechnicalNotes = new("TechnicalNotes", "Technical notes", TextFieldFormat.Paragraphs, it => it.TechnicalNotes, (it, text) => it.SetTechnicalNotes(text));
 
    /// <summary>The answer the vocab's source gave it (<see cref="VocabNote.SourceData"/>).</summary>
-   public static readonly EditableTextField<VocabNote> SourceAnswer = new("sourceData.answer", "Answer", TextFieldFormat.Paragraphs, it => it.SourceData.Answer, (it, text) => it.SourceData.SetAnswer(text));
+   public static readonly EditableTextField<VocabNote> SourceAnswer = new("SourceData.Answer", "Answer", TextFieldFormat.Paragraphs, it => it.SourceData.Answer, (it, text) => it.SourceData.SetAnswer(text));
 
    /// <summary>The mnemonic the vocab's source gave it, never shown on a card.</summary>
-   public static readonly EditableTextField<VocabNote> SourceMnemonic = new("sourceData.mnemonic", "Mnemonic", TextFieldFormat.Paragraphs, it => it.SourceData.Mnemonic, (it, text) => it.SourceData.SetMnemonic(text));
+   public static readonly EditableTextField<VocabNote> SourceMnemonic = new("SourceData.Mnemonic", "Mnemonic", TextFieldFormat.Paragraphs, it => it.SourceData.Mnemonic, (it, text) => it.SourceData.SetMnemonic(text));
 
    /// <summary>The reading mnemonic the vocab's source gave it, never shown on a card.</summary>
    public static readonly EditableTextField<VocabNote> SourceReadingMnemonic =
-      new("sourceData.readingMnemonic", "Reading mnemonic", TextFieldFormat.Paragraphs, it => it.SourceData.ReadingMnemonic, (it, text) => it.SourceData.SetReadingMnemonic(text));
+      new("SourceData.ReadingMnemonic", "Reading mnemonic", TextFieldFormat.Paragraphs, it => it.SourceData.ReadingMnemonic, (it, text) => it.SourceData.SetReadingMnemonic(text));
 
    public static readonly EditableRequireForbidField YieldLastToken = RequireForbidRule("yieldLastTokenToOverlappingCompound", "Yield to overlapping following compound", it => it.YieldLastToken);
    public static readonly EditableRequireForbidField DictionaryFormStart = RequireForbidRule("dictionaryFormStart", "Dictionary form (start)", it => it.DictionaryFormStart);
@@ -82,7 +82,7 @@ public static class VocabEditableFields
 
    /// <summary>The vocab's <see cref="VocabNoteMatchingConfiguration.YieldToSurface"/> rule, a rule on display.</summary>
    public static readonly EditableTextSetField<VocabNote> YieldToSurface =
-      new("matching.yieldToSurface",
+      new("Matching.YieldToSurface",
           "Yield to surface",
           it => it.MatchingConfiguration.YieldToSurface.Surfaces,
           (it, surface) => it.MatchingConfiguration.YieldToSurface.Add(surface),
@@ -94,7 +94,7 @@ public static class VocabEditableFields
    /// A condition that isn't an "all of" is made the only one in one.
    /// </summary>
    public static readonly EditableTextField<VocabNote> MatchCondition =
-      new("matching.condition",
+      new("Matching.Condition",
           "Match-condition",
           TextFieldFormat.Paragraphs,
           it => MatchConditionJson.AsJsonText(it.MatchingConfiguration.MatchCondition),
@@ -126,14 +126,14 @@ public static class VocabEditableFields
    public static readonly EditableTagsField<VocabNote> Tags = new();
 
    /// <summary>Synonyms are linked both ways: adding one to the vocab adds the vocab to the synonym's synonyms, and removing one removes it.</summary>
-   public static readonly EditableSetField<VocabNote, WordReference> Synonyms = Relationship("relatedVocab.synonyms", "Synonyms", it => it.Synonyms);
+   public static readonly EditableSetField<VocabNote, WordReference> Synonyms = Relationship("RelatedVocab.Synonyms", "Synonyms", it => it.Synonyms);
 
    /// <summary>
    /// Perfect synonyms share one answer: adding one gives it the vocab's answer, and links every vocab of the two webs of perfect synonyms to every other,<br/>
    /// as perfect synonyms and as synonyms (<see cref="RelatedVocab.PerfectSynonyms"/>). Only a word a vocab is named by can be one.
    /// </summary>
    public static readonly EditableSetField<VocabNote, WordReference> PerfectSynonyms =
-      new("relatedVocab.perfectSynonyms",
+      new("RelatedVocab.PerfectSynonyms",
           "Perfect synonyms, which share the answer",
           it => it.RelatedNotes.PerfectSynonyms.Words,
           (it, synonym) => it.RelatedNotes.PerfectSynonyms.AddOverwritingTheAnswerOfTheAddedSynonym(synonym),
@@ -142,24 +142,24 @@ public static class VocabEditableFields
           accepts: (it, synonym) => it.RelatedNotes.PerfectSynonyms.Accepts(synonym));
 
    /// <summary>The vocab's <see cref="Vocabulary.RelatedVocab.RelatedVocab.Antonyms"/>, linked both ways as synonyms are.</summary>
-   public static readonly EditableSetField<VocabNote, WordReference> Antonyms = Relationship("relatedVocab.antonyms", "Antonyms", it => it.Antonyms);
+   public static readonly EditableSetField<VocabNote, WordReference> Antonyms = Relationship("RelatedVocab.Antonyms", "Antonyms", it => it.Antonyms);
 
    /// <summary>The words the vocab is easily confused with (<see cref="Vocabulary.RelatedVocab.RelatedVocab.ConfusedWith"/>): only this vocab knows of them.</summary>
-   public static readonly EditableSetField<VocabNote, WordReference> ConfusedWith = Relationship("relatedVocab.confusedWith", "Confused with", it => it.ConfusedWith);
+   public static readonly EditableSetField<VocabNote, WordReference> ConfusedWith = Relationship("RelatedVocab.ConfusedWith", "Confused with", it => it.ConfusedWith);
 
    /// <summary>The words worth looking at alongside the vocab (<see cref="Vocabulary.RelatedVocab.RelatedVocab.SeeAlso"/>), linked both ways as synonyms are.</summary>
-   public static readonly EditableSetField<VocabNote, WordReference> SeeAlso = Relationship("relatedVocab.seeAlso", "See also", it => it.SeeAlso);
+   public static readonly EditableSetField<VocabNote, WordReference> SeeAlso = Relationship("RelatedVocab.SeeAlso", "See also", it => it.SeeAlso);
 
    /// <summary>The vocab's transitive or intransitive counterparts (<see cref="Vocabulary.RelatedVocab.RelatedVocab.ErgativeTwins"/>), such as 開ける for 開く: adding or removing one<br/>
    /// adds or removes the vocab as the twin's twin too.</summary>
-   public static readonly EditableSetField<VocabNote, WordReference> ErgativeTwins = Relationship("relatedVocab.ergativeTwins", "Ergative twins", it => it.ErgativeTwins);
+   public static readonly EditableSetField<VocabNote, WordReference> ErgativeTwins = Relationship("RelatedVocab.ErgativeTwins", "Ergative twins", it => it.ErgativeTwins);
 
    /// <summary>
    /// The word the vocab is derived from, by its <see cref="WordReference.DisambiguationName"/>: empty for none. Text that names no word, as <c>:</c> typed<br/>
    /// alone does, is none too, since the editor writes every keystroke.
    /// </summary>
    public static readonly EditableTextField<VocabNote> DerivedFrom =
-      new("relatedVocab.derivedFrom",
+      new("RelatedVocab.DerivedFrom",
           "Derived from",
           TextFieldFormat.Line,
           it => it.RelatedNotes.DerivedFrom.Word?.DisambiguationName ?? "",
@@ -190,16 +190,16 @@ public static class VocabEditableFields
 
    /// <summary>One of the vocab's require/forbid rules that aren't in its match-condition (<see cref="VocabMatchingRequireForbidFlags"/>), named <paramref name="name"/> in the corpus.</summary>
    static EditableRequireForbidField RequireForbidRule(string name, string label, Func<VocabMatchingRequireForbidFlags, RequireForbidFlagField> rule) =>
-      new($"matching.requiredOrForbidden.{name}",
+      new($"Matching.RequiredOrForbidden.{name}",
           label,
           it => rule(it.MatchingConfiguration.RequiresForbids).Choice,
           (it, choice) => rule(it.MatchingConfiguration.RequiresForbids).Choose(choice));
 
    /// <summary>One of the vocab's matching flags (<see cref="VocabMatchingFlags"/>), named <paramref name="name"/> in the corpus.</summary>
    static EditableFlagField<VocabNote> MatchingFlag(string name, string label, Func<VocabMatchingFlags, FlagField> flag, bool changesHowSentencesParse) =>
-      new($"matching.flags.{name}", label, it => flag(it.MatchingConfiguration.Flags), changesHowSentencesParse);
+      new($"Matching.Flags.{name}", label, it => flag(it.MatchingConfiguration.Flags), changesHowSentencesParse);
 
    /// <summary>One of the vocab's register flags (<see cref="VocabNoteRegister"/>), such as whether it's formal, named <paramref name="name"/> in the corpus.</summary>
    static EditableFlagField<VocabNote> RegisterFlag(string name, string label, Func<VocabNoteRegister, FlagField> flag) =>
-      new($"register.{name}", label, it => flag(it.Register));
+      new($"Register.{name}", label, it => flag(it.Register));
 }

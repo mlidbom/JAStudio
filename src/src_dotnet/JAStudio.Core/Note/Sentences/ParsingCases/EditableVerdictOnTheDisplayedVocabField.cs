@@ -12,7 +12,7 @@ namespace JAStudio.Core.Note.Sentences.ParsingCases;
 /// </remarks>
 public sealed class EditableVerdictOnTheDisplayedVocabField : EditableField<SentenceNote, Verdict>
 {
-   public EditableVerdictOnTheDisplayedVocabField() : base("parsingCase.verdictOnTheDisplayedVocab", "Verdict on the displayed vocab", changesHowSentencesParse: false) {}
+   public EditableVerdictOnTheDisplayedVocabField() : base("ParsingCase.VerdictOnTheDisplayedVocab", "Verdict on the displayed vocab", changesHowSentencesParse: false) {}
 
    public override Verdict Read(SentenceNote note) => note.ParsingCase?.VerdictOnTheDisplayedVocab ?? Verdict.Unverified;
    protected override void WriteToTheEditedNote(SentenceNote note, Verdict value) => note.SetTheVerdictOnTheDisplayedVocab(value);

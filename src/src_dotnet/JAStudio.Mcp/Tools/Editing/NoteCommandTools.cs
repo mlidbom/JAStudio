@@ -38,7 +38,7 @@ public class NoteCommandTools
                 Like the menu, it neither reparses sentences nor updates the note's generated data. Reports each field of the note that the command
                 changed, before and after, and each vocab it added to the collection: the one it's for creating, if any, and any it created
                 besides, such as autogenerating a vocab's compound parts does for each part that has none. A sentence reports its parsing case
-                as a field too, parsingCase: null when it isn't one, or else how it compares with what it expects, its outcome and how many
+                as a field too, ParsingCase: null when it isn't one, or else how it compares with what it expects, its outcome and how many
                 differences, which list_the_parsing_cases lists.
                 """)]
    public NoteCommandRun RunACommandOnANote(

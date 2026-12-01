@@ -365,16 +365,16 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
   - **Built:** `get_the_editable_fields_of_a_note` lists a note's editable fields, with their values, and `edit_a_note`
     writes any of them, then does what the editor does after a change: reparses the sentences that may contain a vocab
     when a field written changes how sentences parse, then updates the note's generated data. A field is named by its
-    path in the note as the corpus stores it, as `get_note` and the note diff show it: `corpusAnswer`,
-    `matching.requiredOrForbidden.surface`, or, for a flag in a list of flags, `matching.flags.isPoisonWord`. They
+    path in the note as the corpus stores it, as `get_note` and the note diff show it: `CorpusAnswer`,
+    `Matching.RequiredOrForbidden.surface`, or, for a flag in a list of flags, `Matching.Flags.isPoisonWord`. They
     replaced the single-edit tools for a vocab's readings, parts of speech and matching flags.
   - **The plan, in increments:**
     1. The vocab's fields, and its editor's tabs built from them. **Done.**
     2. The kanji's and the sentence's fields the same way, replacing the kanji's readings tools. **Done.**
     3. What the notes' menus do:
        - **Done:** the fields the menus edit, as editable fields like any other, after those of the editor: a vocab's
-         related vocab (`relatedVocab.synonyms` and the rest) and a sentence's configuration
-         (`configuration.highlightedWords`, `configuration.incorrectMatches`, `configuration.hiddenMatches`). A set of
+         related vocab (`RelatedVocab.Synonyms` and the rest) and a sentence's configuration
+         (`Configuration.HighlightedWords`, `Configuration.IncorrectMatches`, `Configuration.HiddenMatches`). A set of
          them (`EditableSetField`) is written as the menus change it, one item at a time through the note's own
          operations, so what those do besides happens too: a synonym added links back, a perfect synonym gets the
          vocab's answer, an incorrect match reparses the sentence. Since a write can change other fields of the note,

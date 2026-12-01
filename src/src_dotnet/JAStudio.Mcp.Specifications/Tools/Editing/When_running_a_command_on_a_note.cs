@@ -49,7 +49,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
       }
 
       [XF] public void the_vocab_has_the_sources_answer_as_its_own_written_as_the_corpus_writes_answers() => Vocab.CorpusAnswer.Must().Be("to-study/learning");
-      [XF] public void the_run_reports_the_answer_changed() => _run.Changes.Single().Field.Must().Be("corpusAnswer");
+      [XF] public void the_run_reports_the_answer_changed() => _run.Changes.Single().Field.Must().Be("CorpusAnswer");
       [XF] public void the_run_reports_no_vocab_created() => _run.VocabCreated.Must().BeEmpty();
    }
 
@@ -129,7 +129,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
 
       [XF] public void the_sentence_is_a_parsing_case() => _sentence.ParsingCase.Must().NotBeNull();
       [XF] public void the_run_reports_that_its_parsing_case_went_from_none_to_one_that_parses_as_expected() =>
-         ChangesReportedBy(_run).Must().SequenceEqual(["""parsingCase: null -> {"outcome":"parsesAsExpected","differences":0}"""]);
+         ChangesReportedBy(_run).Must().SequenceEqual(["""ParsingCase: null -> {"outcome":"parsesAsExpected","differences":0}"""]);
 
       public class and_then_making_it_an_ordinary_sentence_again : marking_a_sentence_as_a_parsing_case
       {
@@ -138,7 +138,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
 
          [XF] public void the_sentence_is_no_parsing_case() => _sentence.ParsingCase.Must().BeNull();
          [XF] public void the_run_reports_that_its_parsing_case_went_to_none() =>
-            ChangesReportedBy(_runMakingItOrdinary).Must().SequenceEqual(["""parsingCase: {"outcome":"parsesAsExpected","differences":0} -> null"""]);
+            ChangesReportedBy(_runMakingItOrdinary).Must().SequenceEqual(["""ParsingCase: {"outcome":"parsesAsExpected","differences":0} -> null"""]);
       }
    }
 }

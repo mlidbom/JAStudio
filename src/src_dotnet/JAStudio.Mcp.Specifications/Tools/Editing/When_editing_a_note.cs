@@ -49,13 +49,13 @@ public class When_editing_a_note : McpServerSpecification
       public of_a_vocab_writing_its_readings_its_answer_and_its_yield_last_token_rule() =>
          _edit = ResultOf<NoteEdit>(Edit(new JsonObject
          {
-            ["readings"] = new JsonArray("いった", "おこなった"),
-            ["corpusAnswer"] = "went/left",
-            ["matching.requiredOrForbidden.yieldLastTokenToOverlappingCompound"] = "required"
+            ["Readings"] = new JsonArray("いった", "おこなった"),
+            ["CorpusAnswer"] = "went/left",
+            ["Matching.RequiredOrForbidden.yieldLastTokenToOverlappingCompound"] = "required"
          }));
 
       [XF] public void the_edit_names_the_vocab() => _edit.Note.Must().Be("行った");
-      [XF] public void the_edit_reports_each_field_that_changed_in_the_order_of_the_vocabs_fields() => _edit.Changes.Select(it => it.Field).Must().SequenceEqual(["readings", "corpusAnswer", "matching.requiredOrForbidden.yieldLastTokenToOverlappingCompound"]);
+      [XF] public void the_edit_reports_each_field_that_changed_in_the_order_of_the_vocabs_fields() => _edit.Changes.Select(it => it.Field).Must().SequenceEqual(["Readings", "CorpusAnswer", "Matching.RequiredOrForbidden.yieldLastTokenToOverlappingCompound"]);
       [XF] public void the_edit_reports_the_readings_before() => _edit.Changes[0].Before.Must().Satisfy(it => JsonNode.DeepEquals(it, new JsonArray("いいた")));
       [XF] public void the_edit_reports_the_readings_after() => _edit.Changes[0].After.Must().Satisfy(it => JsonNode.DeepEquals(it, new JsonArray("いった", "おこなった")));
       [XF] public void the_edit_reports_the_yield_last_token_rule_before_as_unset() => _edit.Changes[2].Before.Must().Satisfy(it => JsonNode.DeepEquals(it, JsonValue.Create("unset")));
@@ -70,7 +70,7 @@ public class When_editing_a_note : McpServerSpecification
    {
       readonly NoteEdit _edit;
 
-      public of_a_vocab_writing_only_its_answer() => _edit = ResultOf<NoteEdit>(Edit(new JsonObject { ["corpusAnswer"] = "went/left" }));
+      public of_a_vocab_writing_only_its_answer() => _edit = ResultOf<NoteEdit>(Edit(new JsonObject { ["CorpusAnswer"] = "went/left" }));
 
       [XF] public void no_sentences_are_reparsed() => _edit.SentencesReparsed.Must().BeFalse();
    }
@@ -82,7 +82,7 @@ public class When_editing_a_note : McpServerSpecification
       public of_a_vocab_making_it_a_poison_word()
       {
          _theSentencesParsedWordsBefore = TheSentencesParsedWords();
-         ResultOf<NoteEdit>(Edit(new JsonObject { ["matching.flags.isPoisonWord"] = true }));
+         ResultOf<NoteEdit>(Edit(new JsonObject { ["Matching.Flags.isPoisonWord"] = true }));
       }
 
       [XF] public void the_sentence_matched_the_vocab_before() => _theSentencesParsedWordsBefore.Must().Satisfy(words => words.Any(it => it.VocabId == Vocab.GetId()));
@@ -92,7 +92,7 @@ public class When_editing_a_note : McpServerSpecification
    public class of_a_vocab_writing_its_forms : When_editing_a_note
    {
       public of_a_vocab_writing_its_forms() =>
-         ResultOf<NoteEdit>(Edit(new JsonObject { ["forms"] = new JsonArray(new JsonObject { ["text"] = "いった", ["isOwned"] = true }, new JsonObject { ["text"] = "往った", ["isOwned"] = false }) }));
+         ResultOf<NoteEdit>(Edit(new JsonObject { ["Forms"] = new JsonArray(new JsonObject { ["text"] = "いった", ["isOwned"] = true }, new JsonObject { ["text"] = "往った", ["isOwned"] = false }) }));
 
       [XF] public void the_vocab_has_the_forms_with_their_ownership() => Vocab.Forms.EnteredForms().OrderBy(it => it.Text).Must().SequenceEqual([new EnteredForm("いった", true), new EnteredForm("往った", false)]);
    }
@@ -100,7 +100,7 @@ public class When_editing_a_note : McpServerSpecification
    public class of_a_vocab_writing_its_forms_with_its_question_among_them : When_editing_a_note
    {
       public of_a_vocab_writing_its_forms_with_its_question_among_them() =>
-         ResultOf<NoteEdit>(Edit(new JsonObject { ["forms"] = new JsonArray(new JsonObject { ["text"] = "行った", ["isOwned"] = true }, new JsonObject { ["text"] = "いった", ["isOwned"] = false }) }));
+         ResultOf<NoteEdit>(Edit(new JsonObject { ["Forms"] = new JsonArray(new JsonObject { ["text"] = "行った", ["isOwned"] = true }, new JsonObject { ["text"] = "いった", ["isOwned"] = false }) }));
 
       [XF] public void the_question_is_left_out_of_the_entered_forms_since_it_is_always_a_form() => Vocab.Forms.EnteredForms().Must().SequenceEqual([new EnteredForm("いった", false)]);
    }
@@ -116,7 +116,7 @@ public class When_editing_a_note : McpServerSpecification
          _kanjiReference = CreateKanji("行", "go", "コウ", "い").Reference();
          _edit = ResultOf<NoteEdit>(Edit(_kanji, new JsonObject
          {
-            ["readings.on"] = new JsonArray(new JsonObject { ["kana"] = "ギョウ", ["isPrimary"] = true }, new JsonObject { ["kana"] = "コウ", ["isPrimary"] = false })
+            ["Readings.On"] = new JsonArray(new JsonObject { ["kana"] = "ギョウ", ["isPrimary"] = true }, new JsonObject { ["kana"] = "コウ", ["isPrimary"] = false })
          }));
       }
 
@@ -129,7 +129,7 @@ public class When_editing_a_note : McpServerSpecification
    {
       readonly NoteEdit _edit;
 
-      public of_a_sentence_writing_its_answer() => _edit = ResultOf<NoteEdit>(Edit(Sentence, new JsonObject { ["corpusAnswer"] = "I went to meet them." }));
+      public of_a_sentence_writing_its_answer() => _edit = ResultOf<NoteEdit>(Edit(Sentence, new JsonObject { ["CorpusAnswer"] = "I went to meet them." }));
 
       [XF] public void the_edit_reports_the_answer_before_as_empty() => _edit.Changes.Single().Before.Must().Satisfy(it => JsonNode.DeepEquals(it, JsonValue.Create("")));
       [XF] public void the_sentence_has_the_answer() => Sentence.CorpusAnswer.Must().Be("I went to meet them.");
@@ -145,7 +145,7 @@ public class When_editing_a_note : McpServerSpecification
       public of_a_vocab_writing_its_synonyms()
       {
          _synonymReference = CreateVocab("行く", "to go", "いく").Reference();
-         _edit = ResultOf<NoteEdit>(Edit(new JsonObject { ["relatedVocab.synonyms"] = new JsonArray("行く") }));
+         _edit = ResultOf<NoteEdit>(Edit(new JsonObject { ["RelatedVocab.Synonyms"] = new JsonArray("行く") }));
       }
 
       [XF] public void the_vocab_has_the_synonym() => Vocab.RelatedNotes.Synonyms.Words.Must().SequenceEqual([new WordReference("行く")]);
@@ -165,11 +165,11 @@ public class When_editing_a_note : McpServerSpecification
       public of_a_vocab_writing_its_perfect_synonyms()
       {
          _perfectSynonymReference = CreateVocab("往った", "gone", "いった").Reference();
-         _edit = ResultOf<NoteEdit>(Edit(new JsonObject { ["relatedVocab.perfectSynonyms"] = new JsonArray("往った") }));
+         _edit = ResultOf<NoteEdit>(Edit(new JsonObject { ["RelatedVocab.PerfectSynonyms"] = new JsonArray("往った") }));
       }
 
       [XF] public void the_perfect_synonym_gets_the_vocabs_answer() => _perfectSynonym.GetAnswer().Must().Be("went");
-      [XF] public void the_edit_reports_the_synonyms_too_since_adding_a_perfect_synonym_adds_a_synonym() => _edit.Changes.Select(it => it.Field).Must().SequenceEqual(["relatedVocab.synonyms", "relatedVocab.perfectSynonyms"]);
+      [XF] public void the_edit_reports_the_synonyms_too_since_adding_a_perfect_synonym_adds_a_synonym() => _edit.Changes.Select(it => it.Field).Must().SequenceEqual(["RelatedVocab.Synonyms", "RelatedVocab.PerfectSynonyms"]);
    }
 
    public class of_a_sentence_marking_the_vocab_an_incorrect_match : When_editing_a_note
@@ -180,7 +180,7 @@ public class When_editing_a_note : McpServerSpecification
       public of_a_sentence_marking_the_vocab_an_incorrect_match()
       {
          _theSentencesParsedWordsBefore = TheSentencesParsedWords();
-         _edit = ResultOf<NoteEdit>(Edit(Sentence, new JsonObject { ["configuration.incorrectMatches"] = new JsonArray(new JsonObject { ["word"] = "行った" }) }));
+         _edit = ResultOf<NoteEdit>(Edit(Sentence, new JsonObject { ["Configuration.IncorrectMatches"] = new JsonArray(new JsonObject { ["word"] = "行った" }) }));
       }
 
       [XF] public void the_sentence_matched_the_vocab_before() => _theSentencesParsedWordsBefore.Must().Satisfy(words => words.Any(it => it.VocabId == Vocab.GetId()));
@@ -193,7 +193,7 @@ public class When_editing_a_note : McpServerSpecification
    {
       readonly CallToolResult _result;
 
-      public of_a_vocab_with_a_part_of_speech_JAStudio_does_not_know() => _result = Edit(new JsonObject { ["partsOfSpeech"] = new JsonArray("expression", "suru verb - special class") });
+      public of_a_vocab_with_a_part_of_speech_JAStudio_does_not_know() => _result = Edit(new JsonObject { ["PartsOfSpeech"] = new JsonArray("expression", "suru verb - special class") });
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
       [XF] public void the_error_names_the_unknown_part_of_speech() => TextOf(_result).Must().Contain("There is no part of speech named 'suru verb - special class'");
@@ -204,11 +204,11 @@ public class When_editing_a_note : McpServerSpecification
    {
       readonly CallToolResult _result;
 
-      public of_a_vocab_naming_a_field_a_vocab_does_not_have() => _result = Edit(new JsonObject { ["corpusAnswer"] = "went/left", ["answer"] = "went/left" });
+      public of_a_vocab_naming_a_field_a_vocab_does_not_have() => _result = Edit(new JsonObject { ["CorpusAnswer"] = "went/left", ["answer"] = "went/left" });
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
       [XF] public void the_error_names_the_unknown_field() => TextOf(_result).Must().Contain("A vocab has no editable field named 'answer'");
-      [XF] public void the_error_lists_the_editable_fields_of_a_vocab() => TextOf(_result).Must().Contain("\"corpusAnswer\"");
+      [XF] public void the_error_lists_the_editable_fields_of_a_vocab() => TextOf(_result).Must().Contain("\"CorpusAnswer\"");
       [XF] public void no_field_is_written() => Vocab.CorpusAnswer.Must().Be("went");
    }
 
@@ -216,10 +216,10 @@ public class When_editing_a_note : McpServerSpecification
    {
       readonly CallToolResult _result;
 
-      public of_a_vocab_giving_a_flag_a_text() => _result = Edit(new JsonObject { ["corpusAnswer"] = "went/left", ["matching.flags.isPoisonWord"] = "yes" });
+      public of_a_vocab_giving_a_flag_a_text() => _result = Edit(new JsonObject { ["CorpusAnswer"] = "went/left", ["Matching.Flags.isPoisonWord"] = "yes" });
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
-      [XF] public void the_error_names_the_field_what_it_takes_and_what_it_was_given() => TextOf(_result).Must().Contain("""The field 'matching.flags.isPoisonWord' takes true or false, not "yes".""");
+      [XF] public void the_error_names_the_field_what_it_takes_and_what_it_was_given() => TextOf(_result).Must().Contain("""The field 'Matching.Flags.isPoisonWord' takes true or false, not "yes".""");
       [XF] public void no_field_is_written() => Vocab.CorpusAnswer.Must().Be("went");
    }
 
@@ -228,11 +228,11 @@ public class When_editing_a_note : McpServerSpecification
       readonly CallToolResult _result;
 
       public of_a_vocab_giving_a_relationship_its_words_as_objects_rather_than_by_their_names() =>
-         _result = Edit(new JsonObject { ["relatedVocab.synonyms"] = new JsonArray(new JsonObject { ["text"] = "去る" }) });
+         _result = Edit(new JsonObject { ["RelatedVocab.Synonyms"] = new JsonArray(new JsonObject { ["text"] = "去る" }) });
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
       [XF] public void the_error_says_the_field_takes_words_by_their_names() =>
-         TextOf(_result).Must().Contain("""The field 'relatedVocab.synonyms' takes a list of words, each its name: its text, and after a colon its disambiguation if it has one, such as "入る:masu", or "走る" with none""");
+         TextOf(_result).Must().Contain("""The field 'RelatedVocab.Synonyms' takes a list of words, each its name: its text, and after a colon its disambiguation if it has one, such as "入る:masu", or "走る" with none""");
 
       [XF] public void the_error_quotes_the_words_it_was_given_as_written() => TextOf(_result).Must().Contain("""not [{"text":"去る"}].""");
    }
@@ -241,7 +241,7 @@ public class When_editing_a_note : McpServerSpecification
    {
       readonly CallToolResult _result;
 
-      public of_a_vocab_giving_its_match_condition_as_code_instead_of_json() => _result = Edit(new JsonObject { ["matching.condition"] = "IsMatchedByItsSurface" });
+      public of_a_vocab_giving_its_match_condition_as_code_instead_of_json() => _result = Edit(new JsonObject { ["Matching.Condition"] = "IsMatchedByItsSurface" });
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
       [XF] public void the_error_says_a_match_condition_is_json_as_the_corpus_stores_it_with_an_example() =>
@@ -258,12 +258,12 @@ public class When_editing_a_note : McpServerSpecification
       public of_a_sentence_that_is_a_parsing_case_writing_its_name_and_its_verdict()
       {
          Sentence.Edit(it => it.MarkAsAParsingCase());
-         _edit = ResultOf<NoteEdit>(Edit(Sentence, new JsonObject { ["parsingCase.name"] = "the past tense", ["parsingCase.verdictOnTheDisplayedVocab"] = "verified" }));
+         _edit = ResultOf<NoteEdit>(Edit(Sentence, new JsonObject { ["ParsingCase.Name"] = "the past tense", ["ParsingCase.VerdictOnTheDisplayedVocab"] = "verified" }));
       }
 
       [XF] public void the_parsing_case_has_the_name() => Sentence.ParsingCase!.Name.Must().Be("the past tense");
       [XF] public void the_parsing_cases_displayed_vocab_are_verified() => Sentence.ParsingCase!.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Verified);
-      [XF] public void the_edit_reports_the_two_fields_changed() => _edit.Changes.Select(it => it.Field).Must().SequenceEqual(["parsingCase.name", "parsingCase.verdictOnTheDisplayedVocab"]);
+      [XF] public void the_edit_reports_the_two_fields_changed() => _edit.Changes.Select(it => it.Field).Must().SequenceEqual(["ParsingCase.Name", "ParsingCase.VerdictOnTheDisplayedVocab"]);
       [XF] public void the_edit_reports_the_verdict_before_as_unverified() => _edit.Changes[1].Before.Must().Satisfy(it => JsonNode.DeepEquals(it, JsonValue.Create("unverified")));
    }
 
@@ -271,7 +271,7 @@ public class When_editing_a_note : McpServerSpecification
    {
       readonly CallToolResult _result;
 
-      public of_a_sentence_that_is_no_parsing_case_writing_a_parsing_cases_name() => _result = Edit(Sentence, new JsonObject { ["parsingCase.name"] = "the past tense" });
+      public of_a_sentence_that_is_no_parsing_case_writing_a_parsing_cases_name() => _result = Edit(Sentence, new JsonObject { ["ParsingCase.Name"] = "the past tense" });
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
       [XF] public void the_error_says_the_sentence_is_no_parsing_case() => TextOf(_result).Must().Contain("isn't a parsing case");

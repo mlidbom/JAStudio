@@ -36,7 +36,7 @@ public class ParsingCaseTools
                 - ParsesAsExpected.
                 Reports how many cases there are of each outcome, then the cases, those that fail first, each with its sentence's id, its name,
                 its why, its verdict and its differences, a line each. A sentence's name, why and verdict are fields that edit_a_note writes:
-                parsingCase.name, parsingCase.why and parsingCase.verdictOnTheDisplayedVocab.
+                ParsingCase.Name, ParsingCase.Why and ParsingCase.VerdictOnTheDisplayedVocab.
                 """)]
    public ParsingCasesListed ListTheParsingCases(
       [Description("Whether to list the cases that parse as expected too. They're counted either way.")] bool includingThoseThatParseAsExpected = false,

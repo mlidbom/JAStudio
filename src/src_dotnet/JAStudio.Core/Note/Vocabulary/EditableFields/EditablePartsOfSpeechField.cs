@@ -11,7 +11,7 @@ namespace JAStudio.Core.Note.Vocabulary.EditableFields;
 /// </summary>
 public sealed class EditablePartsOfSpeechField : EditableField<VocabNote, IReadOnlyList<string>>
 {
-   public EditablePartsOfSpeechField() : base("partsOfSpeech", "Parts of speech", changesHowSentencesParse: true) {}
+   public EditablePartsOfSpeechField() : base("PartsOfSpeech", "Parts of speech", changesHowSentencesParse: true) {}
 
    public override IReadOnlyList<string> Read(VocabNote note) => [.. note.PartsOfSpeech.All().Select(it => it.Name)];
 

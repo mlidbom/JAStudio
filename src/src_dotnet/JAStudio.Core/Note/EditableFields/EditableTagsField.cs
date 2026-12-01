@@ -11,7 +11,7 @@ namespace JAStudio.Core.Note.EditableFields;
 /// </summary>
 public sealed class EditableTagsField<TNote> : EditableField<TNote, IReadOnlyList<string>> where TNote : JPNote
 {
-   public EditableTagsField() : base("tags", "Tags", changesHowSentencesParse: false) {}
+   public EditableTagsField() : base("Tags", "Tags", changesHowSentencesParse: false) {}
 
    public override IReadOnlyList<string> Read(TNote note) => [.. note.Tags.NotMaintainedByJAStudio().Select(it => it.Name)];
 

@@ -31,8 +31,8 @@ public class NoteEditingTools
    [Description("""
                 Lists the fields of a note that edit_a_note edits: every field a person edits, first those of its editor in the workspace, in the
                 order of the editor's tabs, then those its menus edit, such as a vocab's related vocab and a sentence's highlighted vocab and
-                incorrect and hidden matches. Each with its name, which is its path in the note as get_note shows it, such as "corpusAnswer",
-                "matching.requiredOrForbidden.surface" or, for a flag in a list of flags, "matching.flags.isPoisonWord"; the label the editor
+                incorrect and hidden matches. Each with its name, which is its path in the note as get_note shows it, such as "CorpusAnswer",
+                "Matching.RequiredOrForbidden.surface" or, for a flag in a list of flags, "Matching.Flags.isPoisonWord"; the label the editor
                 shows; what value it takes; whether a change to it reparses the sentences that may contain the vocab; and its value now.
                 """)]
    public EditableFieldsReported GetTheEditableFieldsOfANote([Description("The note's id, as search_notes lists it.")] string noteId) =>
@@ -51,12 +51,12 @@ public class NoteEditingTools
                 the vocab they name too, and writing a kanji's similar meaning or confused with changes the kanji they name. A sentence's
                 highlighted vocab and incorrect and hidden matches reparse the sentence. Reports each field of the note that changed, before and
                 after, in the order of its fields, those the edit didn't write included, such as a vocab's synonyms when its perfect synonyms are
-                written. A sentence that is a parsing case reports a change to how it compares with what it expects too, as parsingCase: its
+                written. A sentence that is a parsing case reports a change to how it compares with what it expects too, as ParsingCase: its
                 outcome and how many differences, which list_the_parsing_cases lists.
                 """)]
    public NoteEdit EditANote(
       [Description("The note's id, as search_notes lists it.")] string noteId,
-      [Description("""The fields to write, by name, each with its new value, such as {"corpusAnswer": "went", "matching.requiredOrForbidden.surface": "required"}.""")]
+      [Description("""The fields to write, by name, each with its new value, such as {"CorpusAnswer": "went", "Matching.RequiredOrForbidden.surface": "required"}.""")]
       JsonObject changes)
    {
       var note = EditableNote.WithTheId(noteId, _collection);

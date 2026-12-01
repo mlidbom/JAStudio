@@ -18,17 +18,17 @@ namespace JAStudio.Core.Note;
 public static class KanjiEditableFields
 {
    /// <summary>The corpus's own answer, which takes the place of the source's (<see cref="SourceAnswer"/>).</summary>
-   public static readonly EditableTextField<KanjiNote> Answer = new("corpusAnswer", "Answer", TextFieldFormat.Line, it => it.CorpusAnswer, (it, text) => it.SetCorpusAnswer(text));
+   public static readonly EditableTextField<KanjiNote> Answer = new("CorpusAnswer", "Answer", TextFieldFormat.Line, it => it.CorpusAnswer, (it, text) => it.SetCorpusAnswer(text));
 
-   public static readonly EditableTextField<KanjiNote> Mnemonic = new("mnemonic", "Mnemonic", TextFieldFormat.Paragraphs, it => it.Mnemonic, (it, text) => it.SetMnemonic(text));
+   public static readonly EditableTextField<KanjiNote> Mnemonic = new("Mnemonic", "Mnemonic", TextFieldFormat.Paragraphs, it => it.Mnemonic, (it, text) => it.SetMnemonic(text));
 
-   public static readonly EditableKanjiReadingsField OnReadings = new("readings.on", KanjiReadingKind.On);
-   public static readonly EditableKanjiReadingsField KunReadings = new("readings.kun", KanjiReadingKind.Kun);
-   public static readonly EditableKanjiReadingsField NanoriReadings = new("readings.nanori", KanjiReadingKind.Nanori);
+   public static readonly EditableKanjiReadingsField OnReadings = new("Readings.On", KanjiReadingKind.On);
+   public static readonly EditableKanjiReadingsField KunReadings = new("Readings.Kun", KanjiReadingKind.Kun);
+   public static readonly EditableKanjiReadingsField NanoriReadings = new("Readings.Nanori", KanjiReadingKind.Nanori);
 
    /// <summary>The radicals the kanji is made of (<see cref="KanjiNote.Radicals"/>), in their order, each as often as the kanji has it.</summary>
    public static readonly EditableListField<KanjiNote, string> Radicals =
-      new("radicals",
+      new("Radicals",
           "Radicals",
           it => it.Radicals.All,
           (it, radical) => it.Radicals.Add(radical),
@@ -36,24 +36,24 @@ public static class KanjiEditableFields
           (it, radicals) => it.Radicals.Set(radicals));
 
    /// <summary>Other kanji with a similar meaning (<see cref="KanjiNote.SimilarMeaning"/>): adding or removing one changes that kanji's too.</summary>
-   public static readonly EditableSetField<KanjiNote, string> SimilarMeaning = Relationship("similarMeaning", "Similar meaning", it => it.SimilarMeaning);
+   public static readonly EditableSetField<KanjiNote, string> SimilarMeaning = Relationship("SimilarMeaning", "Similar meaning", it => it.SimilarMeaning);
 
    /// <summary>Other kanji the kanji is easily confused with (<see cref="KanjiNote.ConfusedWith"/>): adding or removing one changes that kanji's too.</summary>
-   public static readonly EditableSetField<KanjiNote, string> ConfusedWith = Relationship("confusedWith", "Confused with", it => it.ConfusedWith);
+   public static readonly EditableSetField<KanjiNote, string> ConfusedWith = Relationship("ConfusedWith", "Confused with", it => it.ConfusedWith);
 
    /// <summary>
    /// The vocab the kanji's page shows first (<see cref="KanjiNote.PrimaryVocab"/>), in their order, each typed by its name, such as <c>入る:masu</c>,<br/>
    /// as a vocab's compound parts are.
    /// </summary>
    public static readonly EditableTextListField<KanjiNote> PrimaryVocab =
-      new("primaryVocab", "Primary vocab", it => [.. it.PrimaryVocab.Words.Select(word => word.DisambiguationName)], (it, names) => it.PrimaryVocab.Set(WordReference.TheWordsNamedBy(names)));
+      new("PrimaryVocab", "Primary vocab", it => [.. it.PrimaryVocab.Words.Select(word => word.DisambiguationName)], (it, names) => it.PrimaryVocab.Set(WordReference.TheWordsNamedBy(names)));
 
    /// <summary>The answer the kanji's source gave it (<see cref="KanjiNote.SourceData"/>).</summary>
-   public static readonly EditableTextField<KanjiNote> SourceAnswer = new("sourceData.answer", "Answer", TextFieldFormat.Paragraphs, it => it.SourceData.Answer, (it, text) => it.SourceData.SetAnswer(text));
+   public static readonly EditableTextField<KanjiNote> SourceAnswer = new("SourceData.Answer", "Answer", TextFieldFormat.Paragraphs, it => it.SourceData.Answer, (it, text) => it.SourceData.SetAnswer(text));
 
    /// <summary>The meaning mnemonic the kanji's source gave it, never shown on a card.</summary>
    public static readonly EditableTextField<KanjiNote> SourceMeaningMnemonic =
-      new("sourceData.meaningMnemonic", "Meaning mnemonic", TextFieldFormat.Paragraphs, it => it.SourceData.MeaningMnemonic, (it, text) => it.SourceData.SetMeaningMnemonic(text));
+      new("SourceData.MeaningMnemonic", "Meaning mnemonic", TextFieldFormat.Paragraphs, it => it.SourceData.MeaningMnemonic, (it, text) => it.SourceData.SetMeaningMnemonic(text));
 
    public static readonly EditableTagsField<KanjiNote> Tags = new();
 

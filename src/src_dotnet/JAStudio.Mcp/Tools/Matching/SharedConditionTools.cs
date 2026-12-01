@@ -41,7 +41,7 @@ public class SharedConditionTools
    [Description("""
                 Defines a new shared-condition and saves it in its own file in the corpus checkout's folder shared-conditions, named by its full
                 name, such as Word.FollowsAPastTenseStem.json. It changes no note: a vocab uses it once its match-condition names it. Its definition
-                is a condition on its subject as the corpus stores conditions, in the same JSON as a vocab's match-condition ("matching.condition"
+                is a condition on its subject as the corpus stores conditions, in the same JSON as a vocab's match-condition ("Matching.Condition"
                 in get_the_editable_fields_of_a_note), such as {"precedingToken": {"fact": "pastTenseStem"}} on a word, and may use other
                 shared-conditions by name, as {"sharedCondition": "IsAdverbLike"}. Fails when the name is taken on that subject or is a fact's, a
                 subject's or a test's name there, or the definition isn't a condition on that subject.

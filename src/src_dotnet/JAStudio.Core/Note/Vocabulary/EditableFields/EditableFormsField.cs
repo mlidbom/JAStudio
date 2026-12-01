@@ -14,7 +14,7 @@ namespace JAStudio.Core.Note.Vocabulary.EditableFields;
 /// </remarks>
 public sealed class EditableFormsField : EditableField<VocabNote, IReadOnlyList<EnteredForm>>
 {
-   public EditableFormsField() : base("forms", "Forms", changesHowSentencesParse: true) {}
+   public EditableFormsField() : base("Forms", "Forms", changesHowSentencesParse: true) {}
 
    public override IReadOnlyList<EnteredForm> Read(VocabNote note) => [.. note.Forms.EnteredForms().OrderBy(it => it.Text)];
 
