@@ -2,7 +2,7 @@ import typing, abc
 from Compze.Teventive.Taggregates.Tevents import ITaggregateTevent, ITaggregateDeletedTevent, ITaggregateTevent_1, TaggregateTevent
 from System.Collections.Generic import IReadOnlySet_1
 from JAStudio.Core.Note.Tagging import Tag
-from Compze.Abstractions import TaggregateId
+from Compze.Abstractions import EntityId
 from System import DateTime
 from Compze.Teventive.Taggregates.BaseClasses import TaggregateTevent_1
 from JAStudio.Core.Note import NoteId
@@ -41,7 +41,7 @@ class NoteTevent(NoteTevent_0, metaclass =NoteTevent_GenericClasses): ...
 
 class NoteTevent_0(TaggregateTevent, INoteTevent_0):
     @property
-    def TaggregateId(self) -> TaggregateId: ...
+    def TaggregateId(self) -> EntityId: ...
     @property
     def TaggregateVersion(self) -> int: ...
     @property
@@ -50,7 +50,7 @@ class NoteTevent_0(TaggregateTevent, INoteTevent_0):
     class TagsUpdated(NoteTevent_0, INoteTevent.PropertyUpdated.Tags):
         def __init__(self, tags: IReadOnlySet_1[Tag]) -> None: ...
         @property
-        def TaggregateId(self) -> TaggregateId: ...
+        def TaggregateId(self) -> EntityId: ...
         @property
         def TaggregateVersion(self) -> int: ...
         @property

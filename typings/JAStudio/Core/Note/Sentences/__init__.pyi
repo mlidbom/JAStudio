@@ -1,5 +1,5 @@
 import typing, clr, abc
-from System import IEquatable_1, Guid, Action_2
+from System import IEquatable_1, Action_2
 from JAStudio.Core.Note import NoteId, JPNote, IHasTextToSpeechAudio, NoteServices
 from JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches import Match
 from JAStudio.Core.Note.Collection import JPCollection
@@ -14,7 +14,7 @@ from JAStudio.Core.Note.Media import AllAudioOfANote, ImageReference, AudioRefer
 from JAStudio.Core.Note.Tagging import Tag, AnkiTags, NoteTags
 from JAStudio.Core.LanguageServices.JanomeEx import AnalysisServices
 from JAStudio.Core.Note.NoteFields import StripHtmlOnReadFallbackStringField, SentenceQuestionField
-from Compze.Abstractions import TaggregateId, EntityId, EntityId_1
+from Compze.Abstractions import EntityId
 from JAStudio.Core.Storage.Media import AudioAttachment, SourceTag
 from Compze.Teventive.Taggregates.BaseClasses import TeventiveComponent_6
 from JAStudio.Core.Note.Tevents import INoteTevent, NoteTevent
@@ -255,17 +255,9 @@ class SentenceNote(JPNote, IHasTextToSpeechAudio, ISnapshotable_2[SentenceNote, 
     @CorpusQuestion.setter
     def CorpusQuestion(self, value: str) -> str: ...
     @property
-    def Id(self) -> NoteId: ...
-    @property
-    def Id(self) -> TaggregateId: ...
-    @property
     def Id(self) -> EntityId: ...
     @Id.setter
     def Id(self, value: EntityId) -> EntityId: ...
-    @property
-    def Id(self) -> EntityId_1[Guid]: ...
-    @Id.setter
-    def Id(self, value: EntityId_1[Guid]) -> EntityId_1[Guid]: ...
     @property
     def MediaReferences(self) -> IEnumerable_1[MediaReference]: ...
     @property

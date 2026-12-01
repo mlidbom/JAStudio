@@ -1,13 +1,13 @@
 import typing, clr, abc
-from System import IEquatable_1, IComparable_1, Func_1, Guid, Array_1, Action_1
+from System import IEquatable_1, IComparable_1, Func_1, Array_1, Action_1
 from System.Collections.Generic import IReadOnlyList_1, IEnumerable_1, List_1, IReadOnlySet_1, HashSet_1
-from JAStudio.Core.Note import JPNote, IHasTextToSpeechAudio, NoteServices, NoteId
+from JAStudio.Core.Note import JPNote, IHasTextToSpeechAudio, NoteServices
 from Compze.Teventive.Taggregates import ISnapshotable_2
 from JAStudio.Core.Storage.Dto import VocabDto, CorpusNoteDto, VocabSourceDataDto
 from JAStudio.Core.Note.Media import AllAudioOfANote, AudioReferenceList, MediaReferenceList_1, ImageReference, MediaReference
 from JAStudio.Core.Note.Tagging import Tag, AnkiTags, NoteTags
 from JAStudio.Core.Note.Collection import JPCollection
-from Compze.Abstractions import TaggregateId, EntityId, EntityId_1
+from Compze.Abstractions import EntityId
 from JAStudio.Core.Note.Vocabulary.Matching import VocabNoteMatchingConfiguration
 from JAStudio.Core.Storage.Media import AudioAttachment, SourceTag
 from JAStudio.Core.Note.Vocabulary.RelatedVocab import RelatedVocab
@@ -260,17 +260,9 @@ class VocabNote(JPNote, IHasTextToSpeechAudio, ISnapshotable_2[VocabNote, VocabD
     @Forms.setter
     def Forms(self, value: VocabNoteForms) -> VocabNoteForms: ...
     @property
-    def Id(self) -> NoteId: ...
-    @property
-    def Id(self) -> TaggregateId: ...
-    @property
     def Id(self) -> EntityId: ...
     @Id.setter
     def Id(self, value: EntityId) -> EntityId: ...
-    @property
-    def Id(self) -> EntityId_1[Guid]: ...
-    @Id.setter
-    def Id(self, value: EntityId_1[Guid]) -> EntityId_1[Guid]: ...
     @property
     def Images(self) -> MediaReferenceList_1[ImageReference]: ...
     @Images.setter
