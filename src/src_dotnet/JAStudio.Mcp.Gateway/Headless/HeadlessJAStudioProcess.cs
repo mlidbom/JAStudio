@@ -16,8 +16,12 @@ sealed class HeadlessJAStudioProcess : IAsyncDisposable
    /// <summary>What the headless JAStudio writes, followed by its MCP server's address, once its MCP server listens. See <c>JAStudio.HeadlessHost.Program</c>.</summary>
    const string McpServerListensAt = "JAStudio's MCP server listens at ";
 
-   /// <summary>How long the headless JAStudio may take to load the collection and start its MCP server: a first load, which builds the corpus's snapshots, takes about 20 seconds.</summary>
-   static readonly TimeSpan StartupTimeout = TimeSpan.FromMinutes(3);
+   /// <summary>
+   /// How long the headless JAStudio may take to load the collection and start its MCP server, after which it's stopped. A first load, which builds<br/>
+   /// the corpus's snapshots, takes about 20 seconds. A load that rewrites every note file takes minutes: the move of the corpus to Compze's<br/>
+   /// System.Text.Json serializer took more than three on 2026-12-01, and stopping it then left the corpus half rewritten.
+   /// </summary>
+   static readonly TimeSpan StartupTimeout = TimeSpan.FromMinutes(20);
 
    readonly Process _process;
    readonly TaskCompletionSource<Uri> _mcpServerUrl = new(TaskCreationOptions.RunContinuationsAsynchronously);
