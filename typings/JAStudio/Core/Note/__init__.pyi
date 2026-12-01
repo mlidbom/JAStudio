@@ -164,9 +164,6 @@ class KanjiId(NoteId):
 
 
 class KanjiNote(JPNote, ISnapshotable_2[KanjiNote, KanjiDto]):
-    @typing.overload
-    def __init__(self, services: NoteServices, data: KanjiDto) -> None: ...
-    @typing.overload
     def __init__(self, services: NoteServices, question: str) -> None: ...
     @property
     def AllTags(self) -> IEnumerable_1[Tag]: ...

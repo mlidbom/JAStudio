@@ -1,8 +1,8 @@
-import typing
 from System import IDisposable
 from System.IO import DirectoryInfo
 from System.Collections.Generic import IReadOnlyList_1
-from JAStudio.Core.Note import NoteServices, KanjiNote, JPNote
+from Compze.Teventive.MemoryImageStateStore import ITaggregateJsonFiles
+from JAStudio.Core.Note import KanjiNote, JPNote
 from JAStudio.Core.Note.Sentences import SentenceNote
 from JAStudio.Core.Note.Vocabulary import VocabNote
 
@@ -22,21 +22,9 @@ class CorpusNoteFiles:
 
 
 class NoteSerializer:
-    def __init__(self, noteServices: NoteServices) -> None: ...
+    def __init__(self, noteFiles: ITaggregateJsonFiles) -> None: ...
     def DeserializeKanji(self, json: str) -> KanjiNote: ...
     def DeserializeSentence(self, json: str) -> SentenceNote: ...
     def DeserializeVocab(self, json: str) -> VocabNote: ...
-    # Skipped Serialize due to it being static, abstract and generic.
-
-    Serialize : Serialize_MethodGroup
-    class Serialize_MethodGroup:
-        @typing.overload
-        def __call__(self, note: KanjiNote) -> str:...
-        @typing.overload
-        def __call__(self, note: VocabNote) -> str:...
-        @typing.overload
-        def __call__(self, note: SentenceNote) -> str:...
-        @typing.overload
-        def __call__(self, note: JPNote) -> str:...
-
+    def Serialize(self, note: JPNote) -> str: ...
 
