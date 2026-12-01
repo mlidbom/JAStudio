@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.IO;
-using System.Text.Json;
 using Compze.Teventive.MemoryImageStateStore;
 using Compze.Teventive.MemoryImageStateStore.MemoryPack;
 using Compze.Teventive.MemoryImageStateStore.Testing;
@@ -12,9 +11,9 @@ namespace JAStudio.Core.Storage;
 
 /// <summary>
 /// The notes' files in a corpus checkout, a JSON file for each note, where the memory image state store that keeps the notes stores them:<br/>
-/// Compze's storage of<br/>
-/// taggregates in files (<see cref="MemoryImageStateStoreBuilder.StoredInJsonFiles{TService}"/>), each file holding what Compze's snapshot<br/>
-/// serializer on System.Text.Json makes of the note's snapshot, its DTO.
+/// Compze's storage of taggregates in files (<see cref="MemoryImageStateStoreBuilder.StoredInJsonFiles{TService}"/>), each file holding what<br/>
+/// Compze's serializer on System.Text.Json, which <see cref="AppBootstrapper"/> composes, makes of the note's snapshot, its DTO. A file holding a<br/>
+/// property the DTO doesn't have fails to load, such as a file of an older format, which would otherwise load as a note without what it held.
 /// </summary>
 /// <remarks>
 /// Each class of note has a folder of its own in the corpus checkout, <c>vocab</c>, <c>kanji</c> and <c>sentences</c>, and each note's file in it is<br/>
@@ -52,12 +51,7 @@ public sealed class CorpusNoteFiles(DirectoryInfo corpusCheckout)
    internal static void DeclareOnAFileSystemInMemoryIn(MemoryImageStateStoreBuilder store) => DeclareIn(store, onAFileSystemInMemory: true);
 
    static void DeclareIn(MemoryImageStateStoreBuilder store, bool onAFileSystemInMemory) =>
-      //wip: the move of the corpus to Compze's System.Text.Json serializer (2026-12-01). The store's migration build reads, once, each note
-      //   file as JAStudio wrote it with NoteSerializer.JsonOptions, writes them all anew with Compze's serializer, and records that in
-      //   written-by-compzes-serializer.txt beside the note folders. Once the corpus has moved, the store's release, which has no such
-      //   reading: delete it then, and the record in the corpus.
-      store.ReadingOnceWhatAnEarlierSerializerWrote((snapshotType, text) => JsonSerializer.Deserialize(text, snapshotType, NoteSerializer.JsonOptions))
-           .StoredInJsonFiles((CorpusNoteFiles files) => files.CorpusCheckout,
+      store.StoredInJsonFiles((CorpusNoteFiles files) => files.CorpusCheckout,
                               files =>
                               {
                                  files.StartingFromAMemoryPackCache();
