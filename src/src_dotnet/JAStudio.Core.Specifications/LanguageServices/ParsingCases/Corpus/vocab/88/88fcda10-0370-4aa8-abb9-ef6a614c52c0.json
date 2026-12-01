@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "までに",
-    "disambiguation": ""
+  "Question": {
+    "Text": "までに",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{by/before}-the-{start|end}-of",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "{by/before}-the-{start|end}-of",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "までに"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "迄に",
-      "isOwned": false
+      "Text": "迄に",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 66,
-  "technicalNotes": "",
-  "references": "<a href=\"https://hinative.com/questions/26047185\">HiNative</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 66,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://hinative.com/questions/26047185\">HiNative</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "by/not-later-than/before",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "by/not-later-than/before",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-06-15-20-46-45-998.mp3"
+        "FileName": "yomitan_audio_2024-06-15-20-46-45-998.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "88fcda10-0370-4aa8-abb9-ef6a614c52c0",
-  "tags": [
+  "Id": "88fcda10-0370-4aa8-abb9-ef6a614c52c0",
+  "Tags": [
     "source::yomitan"
   ]
 }

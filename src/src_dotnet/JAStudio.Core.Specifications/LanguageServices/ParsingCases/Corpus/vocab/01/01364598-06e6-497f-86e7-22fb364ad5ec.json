@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "デカ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "デカ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "でか",
     "デカ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-071c1ded83adf59e91b964a8a26e356a309e7a7d6bb3f60df3e19288.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-071c1ded83adf59e91b964a8a26e356a309e7a7d6bb3f60df3e19288.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 9,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "detective\ndeca-/10^1",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "detective\ndeca-/10^1",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "01364598-06e6-497f-86e7-22fb364ad5ec",
-  "tags": [
+  "Id": "01364598-06e6-497f-86e7-22fb364ad5ec",
+  "Tags": [
     "source::jamdict"
   ]
 }

@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "教え",
-    "disambiguation": ""
+  "Question": {
+    "Text": "教え",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "teaching/teachings/an-instruction/a-lesson/the-moral",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "teaching/teachings/an-instruction/a-lesson/the-moral",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おしえ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "訓",
-      "isOwned": false
+      "Text": "訓",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 13,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 13,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "teaching/instruction/teachings/precept/lesson/doctrine",
-    "mnemonic": "This is the noun version of the kanji <kanji>teach</kanji>. So it means <vocabulary>teaching</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You already learned this reading when you learned <ja>教える</ja>, so you should be able to read this word as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "teaching/instruction/teachings/precept/lesson/doctrine",
+    "Mnemonic": "This is the noun version of the kanji <kanji>teach</kanji>. So it means <vocabulary>teaching</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You already learned this reading when you learned <ja>教える</ja>, so you should be able to read this word as well.",
+    "Audio": [
       {
-        "fileName": "教え_b.mp3",
-        "voiceGender": "male"
+        "FileName": "教え_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "教え_g.mp3",
-        "voiceGender": "female"
+        "FileName": "教え_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ae6fa8c4-deb7-4e5c-86df-0e4bb0ae351b",
-  "tags": [
+  "Id": "ae6fa8c4-deb7-4e5c-86df-0e4bb0ae351b",
+  "Tags": [
     "source::wani::level::09"
   ]
 }

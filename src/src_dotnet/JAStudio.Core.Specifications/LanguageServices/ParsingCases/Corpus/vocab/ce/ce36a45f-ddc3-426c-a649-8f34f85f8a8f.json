@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "過ぎ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "過ぎ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>suff:</tag> past/after | <tag>uk:</tag>too-much/over--",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>suff:</tag> past/after | <tag>uk:</tag>too-much/over--",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "すぎ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "〜過ぎ",
-      "isOwned": false
+      "Text": "〜過ぎ",
+      "IsOwned": false
     },
     {
-      "text": "すぎ",
-      "isOwned": false
+      "Text": "すぎ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 11,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "past/after | too-(much)/over--(e.g.-eating)",
-    "mnemonic": "<ja>過ぎる</ja> is <vocabulary>to pass</vocabulary>. When you pass what is needed, what are you left with? Just this word: <vocabulary>too much</vocabulary>. This can also mean <vocabulary>after</vocabulary>, as in \"after 5pm\", and <vocabulary>past</vocabulary>, as in \"past sixty\".",
-    "readingMnemonic": "The reading comes from <ja>過ぎる</ja>. Know that and you know <vocabulary>too much</vocabulary>. Dial it down to get <ja>過ぎ</ja>.",
-    "audio": [
+  "SourceData": {
+    "Answer": "past/after | too-(much)/over--(e.g.-eating)",
+    "Mnemonic": "<ja>過ぎる</ja> is <vocabulary>to pass</vocabulary>. When you pass what is needed, what are you left with? Just this word: <vocabulary>too much</vocabulary>. This can also mean <vocabulary>after</vocabulary>, as in \"after 5pm\", and <vocabulary>past</vocabulary>, as in \"past sixty\".",
+    "ReadingMnemonic": "The reading comes from <ja>過ぎる</ja>. Know that and you know <vocabulary>too much</vocabulary>. Dial it down to get <ja>過ぎ</ja>.",
+    "Audio": [
       {
-        "fileName": "過ぎ_b.mp3",
-        "voiceGender": "male"
+        "FileName": "過ぎ_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "過ぎ_g.mp3",
-        "voiceGender": "female"
+        "FileName": "過ぎ_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ce36a45f-ddc3-426c-a649-8f34f85f8a8f",
-  "tags": [
+  "Id": "ce36a45f-ddc3-426c-a649-8f34f85f8a8f",
+  "Tags": [
     "source::wani::level::24"
   ]
 }

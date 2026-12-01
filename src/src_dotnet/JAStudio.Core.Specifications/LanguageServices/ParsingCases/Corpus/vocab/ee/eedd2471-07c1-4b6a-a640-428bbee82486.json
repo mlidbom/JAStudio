@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "奪う",
-    "disambiguation": ""
+  "Question": {
+    "Text": "奪う",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} rob/take-by-force/steal/snatch | fascinate/captivate/charm",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} rob/take-by-force/steal/snatch | fascinate/captivate/charm",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "うばう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 46,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 46,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} snatch-away/dispossess/steal",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>rob</kanji> so the verb vocab version is <vocabulary>to rob</vocabulary>.",
-    "readingMnemonic": "This reading is the same as the one you learned with the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} snatch-away/dispossess/steal",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>rob</kanji> so the verb vocab version is <vocabulary>to rob</vocabulary>.",
+    "ReadingMnemonic": "This reading is the same as the one you learned with the kanji.",
+    "Audio": [
       {
-        "fileName": "奪う_b.mp3",
-        "voiceGender": "male"
+        "FileName": "奪う_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "奪う_g.mp3",
-        "voiceGender": "female"
+        "FileName": "奪う_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "eedd2471-07c1-4b6a-a640-428bbee82486",
-  "tags": [
+  "Id": "eedd2471-07c1-4b6a-a640-428bbee82486",
+  "Tags": [
     "source::wani::level::39"
   ]
 }

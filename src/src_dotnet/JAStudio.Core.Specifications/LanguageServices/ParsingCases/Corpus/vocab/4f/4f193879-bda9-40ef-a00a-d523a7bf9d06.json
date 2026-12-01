@@ -1,82 +1,82 @@
 {
-  "question": {
-    "text": "したがって",
-    "disambiguation": ""
+  "Question": {
+    "Text": "したがって",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "therefore/consequently/accordingly | wanted-to-_-{and}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "therefore/consequently/accordingly | wanted-to-_-{and}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "したがる",
-        "disambiguation": ""
+        "Text": "したがる",
+        "Disambiguation": ""
       },
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "したがって"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-8fd76785df2ad0ff2a31584f9a1fe20f57d92cbb52046f1640c6df9c.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-8fd76785df2ad0ff2a31584f9a1fe20f57d92cbb52046f1640c6df9c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "IsAtTheSentencesStart"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "にしたがって",
-        "disambiguation": ""
+        "Text": "にしたがって",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "therefore/consequently/accordingly",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "therefore/consequently/accordingly",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "4f193879-bda9-40ef-a00a-d523a7bf9d06",
-  "tags": [
+  "Id": "4f193879-bda9-40ef-a00a-d523a7bf9d06",
+  "Tags": [
     "source::jamdict"
   ]
 }

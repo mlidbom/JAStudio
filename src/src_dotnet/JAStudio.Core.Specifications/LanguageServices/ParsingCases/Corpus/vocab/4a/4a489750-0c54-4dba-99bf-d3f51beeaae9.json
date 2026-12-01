@@ -1,130 +1,130 @@
 {
-  "question": {
-    "text": "というか",
-    "disambiguation": ""
+  "Question": {
+    "Text": "というか",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "how-should-I-put-it | I-mean/like/or-something | <tag title=\"sentence start\">s.st:</tag>rather/more-like/actually",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "how-should-I-put-it | I-mean/like/or-something | <tag title=\"sentence start\">s.st:</tag>rather/more-like/actually",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "という",
-        "disambiguation": ""
+        "Text": "という",
+        "Disambiguation": ""
       },
       {
-        "text": "か",
-        "disambiguation": ""
+        "Text": "か",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "というか"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "と言うか",
-      "isOwned": false
+      "Text": "と言うか",
+      "IsOwned": false
     },
     {
-      "text": "っていうか",
-      "isOwned": false
+      "Text": "っていうか",
+      "IsOwned": false
     },
     {
-      "text": "って言うか",
-      "isOwned": false
+      "Text": "って言うか",
+      "IsOwned": false
     },
     {
-      "text": "ってゆーか",
-      "isOwned": false
+      "Text": "ってゆーか",
+      "IsOwned": false
     },
     {
-      "text": "ってゆうか",
-      "isOwned": false
+      "Text": "ってゆうか",
+      "IsOwned": false
     },
     {
-      "text": "ていうか",
-      "isOwned": false
+      "Text": "ていうか",
+      "IsOwned": false
     },
     {
-      "text": "てゆーか",
-      "isOwned": false
+      "Text": "てゆーか",
+      "IsOwned": false
     },
     {
-      "text": "てゆうか",
-      "isOwned": false
+      "Text": "てゆうか",
+      "IsOwned": false
     },
     {
-      "text": "て言うか",
-      "isOwned": false
+      "Text": "て言うか",
+      "IsOwned": false
     },
     {
-      "text": "つうか",
-      "isOwned": false
+      "Text": "つうか",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 37,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 37,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "っていうか",
-        "disambiguation": ""
+        "Text": "っていうか",
+        "Disambiguation": ""
       },
       {
-        "text": "ていうか",
-        "disambiguation": ""
+        "Text": "ていうか",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "っていうか",
-        "disambiguation": ""
+        "Text": "っていうか",
+        "Disambiguation": ""
       },
       {
-        "text": "つうか",
-        "disambiguation": ""
+        "Text": "つうか",
+        "Disambiguation": ""
       },
       {
-        "text": "ていうか",
-        "disambiguation": ""
+        "Text": "ていうか",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "or-rather-(say)/or-better-(say)/or-perhaps-I-should-say/or,-how-should-I-put-it/I-mean",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "or-rather-(say)/or-better-(say)/or-perhaps-I-should-say/or,-how-should-I-put-it/I-mean",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_というか_と言うか_2023-09-14-06-32-45.mp3"
+        "FileName": "yomichan_audio_というか_と言うか_2023-09-14-06-32-45.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "4a489750-0c54-4dba-99bf-d3f51beeaae9",
-  "tags": [
+  "Id": "4a489750-0c54-4dba-99bf-d3f51beeaae9",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,84 +1,84 @@
 {
-  "question": {
-    "text": "遅い",
-    "disambiguation": ""
+  "Question": {
+    "Text": "遅い",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "late-in-the-{day/night}  | late/behind/overdue | too-late | slow/sluggish",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "late-in-the-{day/night}  | late/behind/overdue | too-late | slow/sluggish",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おそい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "遲い",
-      "isOwned": false
+      "Text": "遲い",
+      "IsOwned": false
     },
     {
-      "text": "晩い",
-      "isOwned": false
+      "Text": "晩い",
+      "IsOwned": false
     },
     {
-      "text": "鈍い",
-      "isOwned": false
+      "Text": "鈍い",
+      "IsOwned": false
     },
     {
-      "text": "おっせぇ",
-      "isOwned": false
+      "Text": "おっせぇ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 68,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 68,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "く",
-        "disambiguation": ""
+        "Text": "く",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "slow/time-consuming/sluggish | late-(in-the-day)/towards-the-end-(of-the-day-or-night)/until-a-time-far-into-the-day-or-night | later-(than-expected-or-usual)/late/behind-schedule/behind-time/tardy/overdue/unpunctual | too-late/having-missed-the-boat | dull/stupid",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>slow</kanji>? It's <vocabulary>slow</vocabulary> (or, if you're slow, you're probably <vocabulary>late</vocabulary>, too).",
-    "readingMnemonic": "How <vocabulary>slow</vocabulary> are you? You are <reading>oh so</reading> slow (<ja>おそ</ja>).",
-    "audio": [
+  "SourceData": {
+    "Answer": "slow/time-consuming/sluggish | late-(in-the-day)/towards-the-end-(of-the-day-or-night)/until-a-time-far-into-the-day-or-night | later-(than-expected-or-usual)/late/behind-schedule/behind-time/tardy/overdue/unpunctual | too-late/having-missed-the-boat | dull/stupid",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>slow</kanji>? It's <vocabulary>slow</vocabulary> (or, if you're slow, you're probably <vocabulary>late</vocabulary>, too).",
+    "ReadingMnemonic": "How <vocabulary>slow</vocabulary> are you? You are <reading>oh so</reading> slow (<ja>おそ</ja>).",
+    "Audio": [
       {
-        "fileName": "遅い_b.mp3",
-        "voiceGender": "male"
+        "FileName": "遅い_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "遅い_g.mp3",
-        "voiceGender": "female"
+        "FileName": "遅い_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "f96a70ed-e4c1-450b-bc9a-80ca8b4c358f",
-  "tags": [
+  "Id": "f96a70ed-e4c1-450b-bc9a-80ca8b4c358f",
+  "Tags": [
     "source::wani::level::37"
   ]
 }

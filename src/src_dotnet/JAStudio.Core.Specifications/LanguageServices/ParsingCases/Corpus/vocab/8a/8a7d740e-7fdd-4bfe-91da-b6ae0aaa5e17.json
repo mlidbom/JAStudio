@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "いかが",
-    "disambiguation": ""
+  "Question": {
+    "Text": "いかが",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "how/how-is/in-what-way/how-about | questionable",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "how/how-is/in-what-way/how-about | questionable",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いかが"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "na-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "如何",
-      "isOwned": false
+      "Text": "如何",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 17,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 17,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "how/in-what-way/how-about | questionable",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "how/in-what-way/how-about | questionable",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "9413fc7459e50669c9b0745e38c41e32.mp3"
+        "FileName": "9413fc7459e50669c9b0745e38c41e32.mp3"
       }
     ],
-    "images": [
+    "Images": [
       {
-        "fileName": "e41587844aaa37256e33e3dc420eedda.jpg"
+        "FileName": "e41587844aaa37256e33e3dc420eedda.jpg"
       }
     ]
   },
-  "id": "8a7d740e-7fdd-4bfe-91da-b6ae0aaa5e17",
-  "tags": [
+  "Id": "8a7d740e-7fdd-4bfe-91da-b6ae0aaa5e17",
+  "Tags": [
     "source::core2000::step08"
   ]
 }

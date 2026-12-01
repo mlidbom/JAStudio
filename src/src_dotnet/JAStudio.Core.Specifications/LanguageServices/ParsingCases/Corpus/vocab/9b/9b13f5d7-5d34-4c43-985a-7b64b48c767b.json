@@ -1,65 +1,65 @@
 {
-  "question": {
-    "text": "もの",
-    "disambiguation": ""
+  "Question": {
+    "Text": "もの",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "thing | person | <tag>{reason-or-excuse}</tag>/is-the-thing",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "thing | person | <tag>{reason-or-excuse}</tag>/is-the-thing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "もの"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "particle",
     "prefix",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "もん",
-      "isOwned": false
+      "Text": "もん",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 837,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 837,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>物</ja></tag>:: thing/object/article/stuff/substance | one's-things/possessions/property/belongings | things/something/anything/everything/nothing | quality | reason/the-way-of-things | used-to-emphasize-emotion,-judgment,-etc./used-to-indicate-a-common-occurrence-in-the-past-(after-a-verb-in-past-tense)/used-to-indicate-a-general-tendency/used-to-indicate-something-that-should-happen | item-classified-as-.../item-related-to-.../work-in-the-genre-of-... | cause-of-.../cause-for-... | somehow/somewhat/for-some-reason | really/truly\nindicates-reason-or-excuse | indicates-dissatisfaction/indicates-desire-to-be-pampered-or-indulged",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>物</ja></tag>:: thing/object/article/stuff/substance | one's-things/possessions/property/belongings | things/something/anything/everything/nothing | quality | reason/the-way-of-things | used-to-emphasize-emotion,-judgment,-etc./used-to-indicate-a-common-occurrence-in-the-past-(after-a-verb-in-past-tense)/used-to-indicate-a-general-tendency/used-to-indicate-something-that-should-happen | item-classified-as-.../item-related-to-.../work-in-the-genre-of-... | cause-of-.../cause-for-... | somehow/somewhat/for-some-reason | really/truly\nindicates-reason-or-excuse | indicates-dissatisfaction/indicates-desire-to-be-pampered-or-indulged",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_もの_もの_2023-08-14-04-47-07.mp3"
+        "FileName": "yomichan_audio_もの_もの_2023-08-14-04-47-07.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9b13f5d7-5d34-4c43-985a-7b64b48c767b",
-  "tags": [
+  "Id": "9b13f5d7-5d34-4c43-985a-7b64b48c767b",
+  "Tags": [
     "source::yomitan"
   ]
 }

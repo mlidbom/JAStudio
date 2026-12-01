@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "気",
-    "disambiguation": ""
+  "Question": {
+    "Text": "気",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "spirit/mind/consciousness/fluid-life-energy | disposition | intent | mood | care...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "spirit/mind/consciousness/fluid-life-energy | disposition | intent | mood | care...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "き"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "氣",
-      "isOwned": false
+      "Text": "氣",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 562,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=ZHHd3nHkFb0&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=76\">Cure Dolly Secrets of 気 Ki - ki ni naru, ki ni suru, ki ga suru, ki ni iru etc.</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 562,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=ZHHd3nHkFb0&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=76\">Cure Dolly Secrets of 気 Ki - ki ni naru, ki ni suru, ki ga suru, ki ni iru etc.</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "spirit/mind/heart | nature/disposition | motivation/intention | mood/feelings | ambience/atmosphere/mood",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is the same as the kanji that makes up this word. Lucky you!",
-    "audio": [
+  "SourceData": {
+    "Answer": "spirit/mind/heart | nature/disposition | motivation/intention | mood/feelings | ambience/atmosphere/mood",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as the kanji that makes up this word. Lucky you!",
+    "Audio": [
       {
-        "fileName": "気_b.mp3",
-        "voiceGender": "male"
+        "FileName": "気_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "気_g.mp3",
-        "voiceGender": "female"
+        "FileName": "気_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "da628d09-0c31-4ba3-92bb-f085e5c784a3",
-  "tags": [
+  "Id": "da628d09-0c31-4ba3-92bb-f085e5c784a3",
+  "Tags": [
     "source::wani::level::04"
   ]
 }

@@ -54,7 +54,7 @@ public sealed class CorpusFolder(DirectoryInfo folder)
    [
       .. SentencesFolder.TheFilesInPathOrder("*.json")
                         .Select(file => File.ReadAllText(file.FullName))
-                        .Where(json => json.Contains("\"parsingCase\"", StringComparison.Ordinal))
+                        .Where(json => json.Contains("\"ParsingCase\"", StringComparison.Ordinal))
                         .Select(serializer.DeserializeSentence)
                         .Where(it => it.ParsingCase != null)
    ];

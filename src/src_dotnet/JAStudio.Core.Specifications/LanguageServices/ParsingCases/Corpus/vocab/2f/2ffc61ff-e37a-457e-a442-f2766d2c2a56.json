@@ -1,86 +1,86 @@
 {
-  "question": {
-    "text": "えばよかった",
-    "disambiguation": ""
+  "Question": {
+    "Text": "えばよかった",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "should-have/would-have-been-{better/good}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "should-have/would-have-been-{better/good}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ば",
-        "disambiguation": ""
+        "Text": "ば",
+        "Disambiguation": ""
       },
       {
-        "text": "よかった",
-        "disambiguation": ""
+        "Text": "よかった",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "えばよかった"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-46cd1bbb6be3623003364fca5fc6121ba6f490a97308ba89a85a34d1.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-46cd1bbb6be3623003364fca5fc6121ba6f490a97308ba89a85a34d1.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ばよかった",
-      "isOwned": false
+      "Text": "ばよかった",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 35,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 35,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "questionOverridesForm"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "たらよかった",
-        "disambiguation": ""
+        "Text": "たらよかった",
+        "Disambiguation": ""
       },
       {
-        "text": "たらよかったのに",
-        "disambiguation": ""
+        "Text": "たらよかったのに",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "2ffc61ff-e37a-457e-a442-f2766d2c2a56",
-  "tags": [
+  "Id": "2ffc61ff-e37a-457e-a442-f2766d2c2a56",
+  "Tags": [
     "source::jastudio"
   ]
 }

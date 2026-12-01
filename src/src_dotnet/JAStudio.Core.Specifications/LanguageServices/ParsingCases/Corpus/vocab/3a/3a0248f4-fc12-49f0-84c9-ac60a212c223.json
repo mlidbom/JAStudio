@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "たろ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たろ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{was/did}-right?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "{was/did}-right?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たろう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-1e1ff45e70de45c520f0cedd3972450d4406c751f8d6ac5f0510b12b.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-1e1ff45e70de45c520f0cedd3972450d4406c751f8d6ac5f0510b12b.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "たろう",
-      "isOwned": false
+      "Text": "たろう",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 25,
-  "technicalNotes": "TODO: たろ is parsed as a single token with た as the base. Without a vocabulary word it will never even be displayed.\nWhen we encounter this combination of base and surface, perhaps we should automatically split the token into た and ろ",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 25,
+  "TechnicalNotes": "TODO: たろ is parsed as a single token with た as the base. Without a vocabulary word it will never even be displayed.\nWhen we encounter this combination of base and surface, perhaps we should automatically split the token into た and ろ",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "3a0248f4-fc12-49f0-84c9-ac60a212c223",
-  "tags": [
+  "Id": "3a0248f4-fc12-49f0-84c9-ac60a212c223",
+  "Tags": [
     "source::jastudio"
   ]
 }

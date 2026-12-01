@@ -1,58 +1,58 @@
 {
-  "question": {
-    "text": "あれた",
-    "disambiguation": ""
+  "Question": {
+    "Text": "あれた",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{got/was}-_-{ed}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "{got/was}-_-{ed}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "あれる",
-        "disambiguation": ""
+        "Text": "あれる",
+        "Disambiguation": ""
       },
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あれた"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-480a75378bd7c907a282b51097436f337c9e3ef3c4e53c2eb1953002.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-480a75378bd7c907a282b51097436f337c9e3ef3c4e53c2eb1953002.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "れた",
-      "isOwned": false
+      "Text": "れた",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 392,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 392,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [
+    "Flags": [
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -76,40 +76,40 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "られた",
-        "disambiguation": ""
+        "Text": "られた",
+        "Disambiguation": ""
       },
       {
-        "text": "れた",
-        "disambiguation": ""
+        "Text": "れた",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "えれた",
-        "disambiguation": ""
+        "Text": "えれた",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "98a34393-6425-4516-bb76-6a8b228988ca",
-  "tags": [
+  "Id": "98a34393-6425-4516-bb76-6a8b228988ca",
+  "Tags": [
     "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
     "source::jastudio"
   ]

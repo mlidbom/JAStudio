@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "さっき",
-    "disambiguation": ""
+  "Question": {
+    "Text": "さっき",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "earlier/a-little-while-ago/just-now",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "earlier/a-little-while-ago/just-now",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "さっき"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "先",
-      "isOwned": false
+      "Text": "先",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 121,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 121,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "a-short-while-ago/a-moment-ago/just-now/some-time-ago",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "a-short-while-ago/a-moment-ago/just-now/some-time-ago",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "9be146c0cf68304fdc9816be243fa7ad.mp3"
+        "FileName": "9be146c0cf68304fdc9816be243fa7ad.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e5118697-5bb0-4825-8034-75b8c2f41f5b",
-  "tags": [
+  "Id": "e5118697-5bb0-4825-8034-75b8c2f41f5b",
+  "Tags": [
     "source::core2000::step07"
   ]
 }

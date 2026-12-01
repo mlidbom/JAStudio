@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "易しい",
-    "disambiguation": ""
+  "Question": {
+    "Text": "易しい",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "easy/simple (task/question/problem)",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "easy/simple (task/question/problem)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "やさしい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "やさしい",
-      "isOwned": false
+      "Text": "やさしい",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 11,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "960x0.jpg",
-      "altText": "5 Ways To Find A Low-Stress, Easy Job In 2023"
+      "FileName": "960x0.jpg",
+      "AltText": "5 Ways To Find A Low-Stress, Easy Job In 2023"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "easy/plain/simple",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>easy</kanji>? It's also <vocabulary>easy</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: Everything is so <vocabulary>easy</vocabulary> for you to do. Why? Because you don't do anything yourself. You ask others. You say things like \"Hey, can you get me some water?\" They say \"<reading>yassah!</reading>\" (<ja>やさ</ja>) very enthusiastically.",
-    "audio": [
+  "SourceData": {
+    "Answer": "easy/plain/simple",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>easy</kanji>? It's also <vocabulary>easy</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: Everything is so <vocabulary>easy</vocabulary> for you to do. Why? Because you don't do anything yourself. You ask others. You say things like \"Hey, can you get me some water?\" They say \"<reading>yassah!</reading>\" (<ja>やさ</ja>) very enthusiastically.",
+    "Audio": [
       {
-        "fileName": "易しい_b.mp3",
-        "voiceGender": "male"
+        "FileName": "易しい_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "易しい_g.mp3",
-        "voiceGender": "female"
+        "FileName": "易しい_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5f6c6e0f-be7c-4ec4-a9eb-af2ad8dc0ae1",
-  "tags": [
+  "Id": "5f6c6e0f-be7c-4ec4-a9eb-af2ad8dc0ae1",
+  "Tags": [
     "source::wani::level::19"
   ]
 }

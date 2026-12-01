@@ -1,83 +1,83 @@
 {
-  "question": {
-    "text": "何なんです",
-    "disambiguation": ""
+  "Question": {
+    "Text": "何なんです",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "what-in-the-world-is |/ what's-with/what's-up-with |/ what-the-hell/what-was-that-all-about",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "what-in-the-world-is |/ what's-with/what's-up-with |/ what-the-hell/what-was-that-all-about",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "何",
-        "disambiguation": ""
+        "Text": "何",
+        "Disambiguation": ""
       },
       {
-        "text": "なんです",
-        "disambiguation": ""
+        "Text": "なんです",
+        "Disambiguation": ""
       }
     ],
-    "alternative": [
+    "Alternative": [
       {
-        "text": "何なん",
-        "disambiguation": ""
+        "Text": "何なん",
+        "Disambiguation": ""
       }
     ]
   },
-  "readings": [
+  "Readings": [
     "なんなんです"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-1d597755f2178846e75f40a75a5752545d13f51d623596e422482ebb.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-1d597755f2178846e75f40a75a5752545d13f51d623596e422482ebb.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "なんなんです",
-      "isOwned": true
+      "Text": "なんなんです",
+      "IsOwned": true
     }
   ],
-  "sentenceCount": 6,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "なんなんだ",
-        "disambiguation": ""
+        "Text": "なんなんだ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "d8ca2fc5-02f9-4148-bb06-847c67228a11",
-  "tags": [
+  "Id": "d8ca2fc5-02f9-4148-bb06-847c67228a11",
+  "Tags": [
     "source::yomitan"
   ]
 }

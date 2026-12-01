@@ -1,79 +1,79 @@
 {
-  "question": {
-    "text": "あいつら",
-    "disambiguation": ""
+  "Question": {
+    "Text": "あいつら",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>derog/fam:</tag> those-{guys/fellows}/that-guy-and-company",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>derog/fam:</tag> those-{guys/fellows}/that-guy-and-company",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "あいつ",
-        "disambiguation": ""
+        "Text": "あいつ",
+        "Disambiguation": ""
       },
       {
-        "text": "ら",
-        "disambiguation": ""
+        "Text": "ら",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あいつら"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "pronoun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "あいつ等",
-      "isOwned": false
+      "Text": "あいつ等",
+      "IsOwned": false
     },
     {
-      "text": "彼奴ら",
-      "isOwned": false
+      "Text": "彼奴ら",
+      "IsOwned": false
     },
     {
-      "text": "彼奴等",
-      "isOwned": false
+      "Text": "彼奴等",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 34,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 34,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "they",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "they",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-08-07-01-56-13-753.mp3"
+        "FileName": "yomitan_audio_2024-08-07-01-56-13-753.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "c7f635cb-83e0-4f82-8cd0-58f29f12974c",
-  "tags": [
+  "Id": "c7f635cb-83e0-4f82-8cd0-58f29f12974c",
+  "Tags": [
     "source::yomitan"
   ]
 }

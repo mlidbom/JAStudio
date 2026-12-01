@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "過ぎる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "過ぎる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "pass-through/pass-by | pass/elapse | exceed/surpass | !no-more-than | <tag>suff:uk:</tag>be:too-much/excessive",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "pass-through/pass-by | pass/elapse | exceed/surpass | !no-more-than | <tag>suff:uk:</tag>be:too-much/excessive",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "すぎる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": false,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": false,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "すぎる",
-      "isOwned": false
+      "Text": "すぎる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 44,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 44,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: {pass-through/pass-by/go-beyond} | {pass-(of-time)/elapse} | {have-expired/have-ended/be-over} | {exceed/surpass/be-above} | be-no-more-than-... | be-{excessive/too-much/too-...}",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>surpass</kanji>, but this verb is intransitive, meaning we’re not focussing on who did the action, but on the action itself. So this means <vocabulary>to pass</vocabulary>, as in “the storm passed”, <vocabulary>to be over</vocabulary> as in “winter’s over”, or <vocabulary>to be too much</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you:\n\nIn order for the storm <vocabulary>to pass</vocabulary> you’re going to have to <reading>sue</reading> (<ja>す</ja>) it. Sadly storms won’t pass unless you take legal action these days.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: {pass-through/pass-by/go-beyond} | {pass-(of-time)/elapse} | {have-expired/have-ended/be-over} | {exceed/surpass/be-above} | be-no-more-than-... | be-{excessive/too-much/too-...}",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>surpass</kanji>, but this verb is intransitive, meaning we’re not focussing on who did the action, but on the action itself. So this means <vocabulary>to pass</vocabulary>, as in “the storm passed”, <vocabulary>to be over</vocabulary> as in “winter’s over”, or <vocabulary>to be too much</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you:\n\nIn order for the storm <vocabulary>to pass</vocabulary> you’re going to have to <reading>sue</reading> (<ja>す</ja>) it. Sadly storms won’t pass unless you take legal action these days.",
+    "Audio": [
       {
-        "fileName": "過ぎる_b.mp3",
-        "voiceGender": "male"
+        "FileName": "過ぎる_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "過ぎる_g.mp3",
-        "voiceGender": "female"
+        "FileName": "過ぎる_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "6b7a1a1c-58ea-4196-8cd5-cc70ac6ba4da",
-  "tags": [
+  "Id": "6b7a1a1c-58ea-4196-8cd5-cc70ac6ba4da",
+  "Tags": [
     "source::wani::level::22"
   ]
 }

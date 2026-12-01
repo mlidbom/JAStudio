@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "強さ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "強さ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "strength | power",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "strength | power",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "強い",
-        "disambiguation": ""
+        "Text": "強い",
+        "Disambiguation": ""
       },
       {
-        "text": "さ",
-        "disambiguation": ""
+        "Text": "さ",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "つよさ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 7,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "strength/power",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "strength/power",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_つよさ_強さ_2023-04-26-21-46-50.mp3"
+        "FileName": "yomichan_audio_つよさ_強さ_2023-04-26-21-46-50.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "02ebf027-42fd-41d3-a876-d3aada511af4",
-  "tags": [
+  "Id": "02ebf027-42fd-41d3-a876-d3aada511af4",
+  "Tags": [
     "source::lyrics::未来のひとへ",
     "source::yomitan"
   ]

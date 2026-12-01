@@ -1,58 +1,58 @@
 {
-  "question": {
-    "text": "御前",
-    "disambiguation": ""
+  "Question": {
+    "Text": "御前",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "presence | outrider | <tag>suff:</tag>My-Lord/My-Lady",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "presence | outrider | <tag>suff:</tag>My-Lord/My-Lady",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ごぜん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "presence-(of-a-nobleman,-the-emperor,-etc.) | outrider-(person-riding-horseback-in-the-lead-position-of-a-cavalcade) | My-Lord/My-Lady",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "presence-(of-a-nobleman,-the-emperor,-etc.) | outrider-(person-riding-horseback-in-the-lead-position-of-a-cavalcade) | My-Lord/My-Lady",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-05-19-14-15-31-745.mp3"
+        "FileName": "yomitan_audio_2025-05-19-14-15-31-745.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "f55e6488-7dc6-4716-bf30-884c052b4e85",
-  "tags": [
+  "Id": "f55e6488-7dc6-4716-bf30-884c052b4e85",
+  "Tags": [
     "source::yomitan"
   ]
 }

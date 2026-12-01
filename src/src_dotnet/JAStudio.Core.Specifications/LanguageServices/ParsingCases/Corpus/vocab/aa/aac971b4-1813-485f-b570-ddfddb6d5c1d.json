@@ -1,88 +1,88 @@
 {
-  "question": {
-    "text": "てくださる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "てくださる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>pol:</tag>to: _-for-one/take-the-trouble-to-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>pol:</tag>to: _-for-one/take-the-trouble-to-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       },
       {
-        "text": "くださる",
-        "disambiguation": ""
+        "Text": "くださる",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "てくださる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-9fffb8fac760690b698ef3623400f4755a0ddb9eb38a2bb5d07a6df2.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-9fffb8fac760690b698ef3623400f4755a0ddb9eb38a2bb5d07a6df2.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "て下さる",
-      "isOwned": false
+      "Text": "て下さる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 594,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 594,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": [
+    "YieldToSurface": [
       "てください"
     ]
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "てくれる",
-        "disambiguation": ""
+        "Text": "てくれる",
+        "Disambiguation": ""
       },
       {
-        "text": "でくれる",
-        "disambiguation": ""
+        "Text": "でくれる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "aac971b4-1813-485f-b570-ddfddb6d5c1d",
-  "tags": [
+  "Id": "aac971b4-1813-485f-b570-ddfddb6d5c1d",
+  "Tags": [
     "source::jastudio"
   ]
 }

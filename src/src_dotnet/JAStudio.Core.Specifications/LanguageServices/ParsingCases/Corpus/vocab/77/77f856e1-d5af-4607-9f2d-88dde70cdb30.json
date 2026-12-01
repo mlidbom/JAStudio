@@ -1,43 +1,43 @@
 {
-  "question": {
-    "text": "そんな",
-    "disambiguation": "int"
+  "Question": {
+    "Text": "そんな",
+    "Disambiguation": "int"
   },
-  "corpusAnswer": "no-way!/no-no!/that-can't-be!/never!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "no-way!/no-no!/that-can't-be!/never!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "そんな",
-        "disambiguation": ""
+        "Text": "そんな",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "そんな"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "yomichan_audio_そんな_そんな_2023-07-25-02-18-08.mp3"
+      "FileName": "yomichan_audio_そんな_そんな_2023-07-25-02-18-08.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 20,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Forms": [],
+  "SentenceCount": 20,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "IsAtTheSentencesStart"
@@ -49,26 +49,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "77f856e1-d5af-4607-9f2d-88dde70cdb30",
-  "tags": [
+  "Id": "77f856e1-d5af-4607-9f2d-88dde70cdb30",
+  "Tags": [
     "source::jastudio"
   ]
 }

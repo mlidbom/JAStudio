@@ -1,39 +1,39 @@
 {
-  "question": {
-    "text": "達",
-    "disambiguation": ""
+  "Question": {
+    "Text": "達",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{plural}</tag>/and-company/people/guys",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>{plural}</tag>/and-company/people/guys",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たち"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "たち",
-      "isOwned": false
+      "Text": "たち",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 150,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 150,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -42,35 +42,35 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "pluralizing-suffix-(esp.-for-people-and-animals;-formerly-honorific)",
-    "mnemonic": "You'll see this attached to other words to make them <kanji>plural</kanji>. That's why it's called a <vocabulary>pluralizing suffix</vocabulary>. ",
-    "readingMnemonic": "This is almost the same reading you learned with the kanji. Remember <ja>たつ</ja>? Well this is read <ja>たち</ja>. Here's a mnemonic to help you remember it:\n\nIf you want to pluralize something, <reading>touch</reading> (<ja>たち</ja>) it to something else. One egg touches another egg, well now they're eggs. Plural eggs! One friend? No. Touch them! Touch them right on the face. Now there are two friends. Plural friends! Thanks to the good ol' pluralizing suffix touch!\n\nOh, and don't type the <ja>〜</ja> out when writing the answer. It's just there to let you know that there's usually something attached to this word.",
-    "audio": [
+  "SourceData": {
+    "Answer": "pluralizing-suffix-(esp.-for-people-and-animals;-formerly-honorific)",
+    "Mnemonic": "You'll see this attached to other words to make them <kanji>plural</kanji>. That's why it's called a <vocabulary>pluralizing suffix</vocabulary>. ",
+    "ReadingMnemonic": "This is almost the same reading you learned with the kanji. Remember <ja>たつ</ja>? Well this is read <ja>たち</ja>. Here's a mnemonic to help you remember it:\n\nIf you want to pluralize something, <reading>touch</reading> (<ja>たち</ja>) it to something else. One egg touches another egg, well now they're eggs. Plural eggs! One friend? No. Touch them! Touch them right on the face. Now there are two friends. Plural friends! Thanks to the good ol' pluralizing suffix touch!\n\nOh, and don't type the <ja>〜</ja> out when writing the answer. It's just there to let you know that there's usually something attached to this word.",
+    "Audio": [
       {
-        "fileName": "〜達_b.mp3",
-        "voiceGender": "male"
+        "FileName": "〜達_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "〜達_g.mp3",
-        "voiceGender": "female"
+        "FileName": "〜達_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "664198dd-9775-4aec-92fc-91a547446a14",
-  "tags": [
+  "Id": "664198dd-9775-4aec-92fc-91a547446a14",
+  "Tags": [
     "source::wani::level::18"
   ]
 }

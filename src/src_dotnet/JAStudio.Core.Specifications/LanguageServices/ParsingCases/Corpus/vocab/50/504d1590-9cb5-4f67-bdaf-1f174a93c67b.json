@@ -1,69 +1,69 @@
 {
-  "question": {
-    "text": "い",
-    "disambiguation": "imperative"
+  "Question": {
+    "Text": "い",
+    "Disambiguation": "imperative"
   },
-  "corpusAnswer": "_!/do-_!/<tag>{godan-special-imperative}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "_!/do-_!/<tag>{godan-special-imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "い"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-2646fe1d49f154b25af789456cc0da94fffd81d0e804d97aacd50cd4.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-2646fe1d49f154b25af789456cc0da94fffd81d0e804d97aacd50cd4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 1014,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Forms": [],
+  "SentenceCount": 1014,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "StartsInAGodanImperative"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>藺</ja></tag>:: soft-rush-(Juncus-effusus-var.-decipiens)/common-rush\nstrengthens-a-question,-assertion,-etc.",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>藺</ja></tag>:: soft-rush-(Juncus-effusus-var.-decipiens)/common-rush\nstrengthens-a-question,-assertion,-etc.",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "504d1590-9cb5-4f67-bdaf-1f174a93c67b",
-  "tags": [
+  "Id": "504d1590-9cb5-4f67-bdaf-1f174a93c67b",
+  "Tags": [
     "source::jastudio"
   ]
 }

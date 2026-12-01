@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "ですか",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ですか",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{is/are}-_-_?/?/<tag>{question}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "{is/are}-_-_?/?/<tag>{question}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "です",
-        "disambiguation": ""
+        "Text": "です",
+        "Disambiguation": ""
       },
       {
-        "text": "か",
-        "disambiguation": ""
+        "Text": "か",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ですか"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-8a887b5a7bf9193fb3dd6b15da04a8153cecdd8477716b5724d2620b.mp3"
+      "FileName": "hypertts-8a887b5a7bf9193fb3dd6b15da04a8153cecdd8477716b5724d2620b.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 873,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 873,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "か",
-        "disambiguation": ""
+        "Text": "か",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "indicates-question",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "indicates-question",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "74b32e30-6cca-4e42-8fda-f165f0307634",
-  "tags": [
+  "Id": "74b32e30-6cca-4e42-8fda-f165f0307634",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "死んでも",
-    "disambiguation": ""
+  "Question": {
+    "Text": "死んでも",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "even-if-it-kills-{me/him/them...} | at-all-costs/no-matter-what/as-long-as-I-live",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "even-if-it-kills-{me/him/them...} | at-all-costs/no-matter-what/as-long-as-I-live",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "死ぬ",
-        "disambiguation": ""
+        "Text": "死ぬ",
+        "Disambiguation": ""
       },
       {
-        "text": "でも",
-        "disambiguation": ""
+        "Text": "でも",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しんでも"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-b41d8e7ad117e647133fe1d26b234a66a7368857477e159618f0b61a.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-b41d8e7ad117e647133fe1d26b234a66a7368857477e159618f0b61a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "at-the-risk-of-one's-life/even-if-(I)-die/even-if-it-kills-one-(me,-him,-etc.) | at-all-costs/no-matter-what/as-long-as-I-live/definitely",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "at-the-risk-of-one's-life/even-if-(I)-die/even-if-it-kills-one-(me,-him,-etc.) | at-all-costs/no-matter-what/as-long-as-I-live/definitely",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "74bfd14e-dd22-4676-8fb4-a93d9ad894ef",
-  "tags": [
+  "Id": "74bfd14e-dd22-4676-8fb4-a93d9ad894ef",
+  "Tags": [
     "source::yomitan"
   ]
 }

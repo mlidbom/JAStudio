@@ -1,104 +1,104 @@
 {
-  "question": {
-    "text": "えば",
-    "disambiguation": ""
+  "Question": {
+    "Text": "えば",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "if/when/as | <tag>past-tense:</tag>would-have-been | <tag>literary/archaic:</tag><tag>{emphasis}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "if/when/as | <tag>past-tense:</tag>would-have-been | <tag>literary/archaic:</tag><tag>{emphasis}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "えば"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-80d3ce3010fd0a86c185c608e360e720f79363eb639a1074abf434a4.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-80d3ce3010fd0a86c185c608e360e720f79363eb639a1074abf434a4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ば",
-      "isOwned": false
+      "Text": "ば",
+      "IsOwned": false
     },
     {
-      "text": "けば",
-      "isOwned": false
+      "Text": "けば",
+      "IsOwned": false
     },
     {
-      "text": "げば",
-      "isOwned": false
+      "Text": "げば",
+      "IsOwned": false
     },
     {
-      "text": "せば",
-      "isOwned": false
+      "Text": "せば",
+      "IsOwned": false
     },
     {
-      "text": "てば",
-      "isOwned": false
+      "Text": "てば",
+      "IsOwned": false
     },
     {
-      "text": "めば",
-      "isOwned": false
+      "Text": "めば",
+      "IsOwned": false
     },
     {
-      "text": "ねば",
-      "isOwned": false
+      "Text": "ねば",
+      "IsOwned": false
     },
     {
-      "text": "れば",
-      "isOwned": false
+      "Text": "れば",
+      "IsOwned": false
     },
     {
-      "text": "りゃ",
-      "isOwned": false
+      "Text": "りゃ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 958,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 958,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "良ければ",
-        "disambiguation": ""
+        "Text": "良ければ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "Eba",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "Eba",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "0e6daa5b-6dea-44e4-b4d1-af1d6c360220",
-  "tags": [
+  "Id": "0e6daa5b-6dea-44e4-b4d1-af1d6c360220",
+  "Tags": [
     "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
     "source::yomitan"
   ]

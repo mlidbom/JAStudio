@@ -1,64 +1,64 @@
 {
-  "question": {
-    "text": "入",
-    "disambiguation": ""
+  "Question": {
+    "Text": "入",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いり",
     "しお"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "counter",
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-b8ef71490237d859453781c5e44449e70a5d889d1246d3d93a16bbb2.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-b8ef71490237d859453781c5e44449e70a5d889d1246d3d93a16bbb2.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>いり</read>:<tag><ja>入り</ja></tag>:: entering | setting-(of-the-Sun) | containing/content/audience | income | beginning\n<read>しお</read>:: counter-for-soakings-(of-fabric-in-a-dye)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<read>いり</read>:<tag><ja>入り</ja></tag>:: entering | setting-(of-the-Sun) | containing/content/audience | income | beginning\n<read>しお</read>:: counter-for-soakings-(of-fabric-in-a-dye)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "f479c7a2-da9c-4a5a-a704-66d6a381a1c9",
-  "tags": [
+  "Id": "f479c7a2-da9c-4a5a-a704-66d6a381a1c9",
+  "Tags": [
     "source::jamdict"
   ]
 }

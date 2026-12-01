@@ -1,81 +1,81 @@
 {
-  "question": {
-    "text": "なんなんだ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なんなんだ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "what-in-the-world-is |/ what's-with/what's-up-with |/ what-the-hell/what-was-that-all-about",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "what-in-the-world-is |/ what's-with/what's-up-with |/ what-the-hell/what-was-that-all-about",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "何",
-        "disambiguation": ""
+        "Text": "何",
+        "Disambiguation": ""
       },
       {
-        "text": "なんだ",
-        "disambiguation": ""
+        "Text": "なんだ",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なんなん"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "Chobits_01_0.15.32.280-0.15.33.220.mp3"
+      "FileName": "Chobits_01_0.15.32.280-0.15.33.220.mp3"
     },
     {
-      "fileName": "A_FruitsBasket_S01E16_1_0.17.47.173-0.17.48.550.mp3"
+      "FileName": "A_FruitsBasket_S01E16_1_0.17.47.173-0.17.48.550.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "何なんだ",
-      "isOwned": false
+      "Text": "何なんだ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 6,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "何なんだ",
-        "disambiguation": ""
+        "Text": "何なんだ",
+        "Disambiguation": ""
       },
       {
-        "text": "何なんです",
-        "disambiguation": ""
+        "Text": "何なんです",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "4e68c1bf-b13d-4504-8ec7-255212f3cf2a",
-  "tags": [
+  "Id": "4e68c1bf-b13d-4504-8ec7-255212f3cf2a",
+  "Tags": [
     "source::yomitan"
   ]
 }

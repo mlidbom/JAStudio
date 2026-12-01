@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "ラジオ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ラジオ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "radio",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "radio",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ラジオ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ラヂオ",
-      "isOwned": false
+      "Text": "ラヂオ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 15,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 15,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "radio",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "radio",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "d65b207191845762694b4f89f4645e9b.mp3"
+        "FileName": "d65b207191845762694b4f89f4645e9b.mp3"
       }
     ],
-    "images": [
+    "Images": [
       {
-        "fileName": "9f89497411c77ad08e877e5394ed878a.jpg"
+        "FileName": "9f89497411c77ad08e877e5394ed878a.jpg"
       }
     ]
   },
-  "id": "6987fccb-3ce4-44d1-8b63-ff3a111848e8",
-  "tags": [
+  "Id": "6987fccb-3ce4-44d1-8b63-ff3a111848e8",
+  "Tags": [
     "source::core2000::step05"
   ]
 }

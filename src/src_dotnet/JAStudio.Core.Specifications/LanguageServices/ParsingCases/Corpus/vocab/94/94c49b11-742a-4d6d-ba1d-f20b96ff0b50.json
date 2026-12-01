@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "嫌",
-    "disambiguation": ""
+  "Question": {
+    "Text": "嫌",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "disliking/not-wanting/unwilling | unpleasant/nasty/disgusting | no!/stop!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "disliking/not-wanting/unwilling | unpleasant/nasty/disgusting | no!/stop!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いや"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "na-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "厭や",
-      "isOwned": false
+      "Text": "厭や",
+      "IsOwned": false
     },
     {
-      "text": "厭",
-      "isOwned": false
+      "Text": "厭",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 81,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 81,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "disagreeable/detestable/unpleasant/reluctant",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well. The vocab has the added meanings of <vocabulary>eww</vocabulary>, <vocabulary>gross</vocabulary>, and even <vocabulary>reluctant</vocabulary>.",
-    "readingMnemonic": "The reading for this word is pretty weird. It's different than the <ja>嫌い</ja> word you will see in this level too. It is <ja><reading>いや</reading></ja>, so when you think of something you dislike, just think \"<reading>iyah</reading>, I dislike it.\" Also, think about that <vocabulary>eww</vocabulary> feeling it gives you when you think of the thing you dislike most.",
-    "audio": [
+  "SourceData": {
+    "Answer": "disagreeable/detestable/unpleasant/reluctant",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well. The vocab has the added meanings of <vocabulary>eww</vocabulary>, <vocabulary>gross</vocabulary>, and even <vocabulary>reluctant</vocabulary>.",
+    "ReadingMnemonic": "The reading for this word is pretty weird. It's different than the <ja>嫌い</ja> word you will see in this level too. It is <ja><reading>いや</reading></ja>, so when you think of something you dislike, just think \"<reading>iyah</reading>, I dislike it.\" Also, think about that <vocabulary>eww</vocabulary> feeling it gives you when you think of the thing you dislike most.",
+    "Audio": [
       {
-        "fileName": "嫌_b.mp3",
-        "voiceGender": "male"
+        "FileName": "嫌_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "嫌_g.mp3",
-        "voiceGender": "female"
+        "FileName": "嫌_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "94c49b11-742a-4d6d-ba1d-f20b96ff0b50",
-  "tags": [
+  "Id": "94c49b11-742a-4d6d-ba1d-f20b96ff0b50",
+  "Tags": [
     "source::wani::level::20"
   ]
 }

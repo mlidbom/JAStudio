@@ -1,86 +1,86 @@
 {
-  "question": {
-    "text": "ろ",
-    "disambiguation": "imperative"
+  "Question": {
+    "Text": "ろ",
+    "Disambiguation": "imperative"
   },
-  "corpusAnswer": "_!/do-_!/<tag>{ichidan-imperative}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "_!/do-_!/<tag>{ichidan-imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ろ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [
+  "Register": [
     "roughMasculine"
   ],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-b5ae3cf2d2e6c97c99bc36cca8aaf433d0c8a8be8259ed4b90079d4a.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-b5ae3cf2d2e6c97c99bc36cca8aaf433d0c8a8be8259ed4b90079d4a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 368,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Forms": [],
+  "SentenceCount": 368,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "StartsInAnIchidanImperative"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "え",
-        "disambiguation": "imperative"
+        "Text": "え",
+        "Disambiguation": "imperative"
       },
       {
-        "text": "よ",
-        "disambiguation": "imperative"
+        "Text": "よ",
+        "Disambiguation": "imperative"
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "いろ",
-        "disambiguation": ""
+        "Text": "いろ",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "six | right?/isn't-it?",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "six | right?/isn't-it?",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "658dbc04-6846-4257-9bbc-d830c98a267a",
-  "tags": [
+  "Id": "658dbc04-6846-4257-9bbc-d830c98a267a",
+  "Tags": [
     "source::jastudio"
   ]
 }

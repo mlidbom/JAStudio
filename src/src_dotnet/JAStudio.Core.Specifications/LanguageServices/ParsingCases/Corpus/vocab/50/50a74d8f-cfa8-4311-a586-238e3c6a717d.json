@@ -1,51 +1,51 @@
 {
-  "question": {
-    "text": "なくなる",
-    "disambiguation": "irrealis"
+  "Question": {
+    "Text": "なくなる",
+    "Disambiguation": "irrealis"
   },
-  "corpusAnswer": "<tag>{activity/state-change}-verb: </tag> to: stop-_-ing\n<tag>state-verb: </tag> to: stop-being-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>{activity/state-change}-verb: </tag> to: stop-_-ing\n<tag>state-verb: </tag> to: stop-being-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ない",
-        "disambiguation": "irrealis"
+        "Text": "ない",
+        "Disambiguation": "irrealis"
       },
       {
-        "text": "くなる",
-        "disambiguation": ""
+        "Text": "くなる",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なくなる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-5ab83ddceb4d87de0711924b766f2591bf53cc0612f7c69efdc43860.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-5ab83ddceb4d87de0711924b766f2591bf53cc0612f7c69efdc43860.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 136,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Forms": [],
+  "SentenceCount": 136,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -54,31 +54,31 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "無くす",
-        "disambiguation": ""
+        "Text": "無くす",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: be-{lost-(e.g.-luggage)/missing} | {be-used-up/be-run-out/be-exhausted/be-consumed/be-reduced-to-zero/not-occur-any-more} | {disappear-(e.g.-pain)/be-lost-(e.g.-a-dream,-confidence)}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to: be-{lost-(e.g.-luggage)/missing} | {be-used-up/be-run-out/be-exhausted/be-consumed/be-reduced-to-zero/not-occur-any-more} | {disappear-(e.g.-pain)/be-lost-(e.g.-a-dream,-confidence)}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "50a74d8f-cfa8-4311-a586-238e3c6a717d",
-  "tags": [
+  "Id": "50a74d8f-cfa8-4311-a586-238e3c6a717d",
+  "Tags": [
     "source::jastudio"
   ]
 }

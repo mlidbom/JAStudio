@@ -1,103 +1,103 @@
 {
-  "question": {
-    "text": "えなかった",
-    "disambiguation": ""
+  "Question": {
+    "Text": "えなかった",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "couldn't/was-unable-to",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "couldn't/was-unable-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       },
       {
-        "text": "なかった",
-        "disambiguation": "irrealis"
+        "Text": "なかった",
+        "Disambiguation": "irrealis"
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "えなかった"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-87e48127ade9b879dff00ddae2a31f92e60f5cb68b83071ac0ada0bf.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-87e48127ade9b879dff00ddae2a31f92e60f5cb68b83071ac0ada0bf.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "べなかった",
-      "isOwned": false
+      "Text": "べなかった",
+      "IsOwned": false
     },
     {
-      "text": "けなかった",
-      "isOwned": false
+      "Text": "けなかった",
+      "IsOwned": false
     },
     {
-      "text": "せなかった",
-      "isOwned": false
+      "Text": "せなかった",
+      "IsOwned": false
     },
     {
-      "text": "てなかった",
-      "isOwned": false
+      "Text": "てなかった",
+      "IsOwned": false
     },
     {
-      "text": "ねなかった",
-      "isOwned": false
+      "Text": "ねなかった",
+      "IsOwned": false
     },
     {
-      "text": "へなかった",
-      "isOwned": false
+      "Text": "へなかった",
+      "IsOwned": false
     },
     {
-      "text": "めなかった",
-      "isOwned": false
+      "Text": "めなかった",
+      "IsOwned": false
     },
     {
-      "text": "れなかった",
-      "isOwned": false
+      "Text": "れなかった",
+      "IsOwned": false
     },
     {
-      "text": "げなかった",
-      "isOwned": false
+      "Text": "げなかった",
+      "IsOwned": false
     },
     {
-      "text": "ぜなかった",
-      "isOwned": false
+      "Text": "ぜなかった",
+      "IsOwned": false
     },
     {
-      "text": "でなかった",
-      "isOwned": false
+      "Text": "でなかった",
+      "IsOwned": false
     },
     {
-      "text": "ぺなかった",
-      "isOwned": false
+      "Text": "ぺなかった",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 64,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 64,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -109,26 +109,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "be857380-04a1-49de-8ec5-e5999e471394",
-  "tags": [
+  "Id": "be857380-04a1-49de-8ec5-e5999e471394",
+  "Tags": [
     "source::jastudio"
   ]
 }

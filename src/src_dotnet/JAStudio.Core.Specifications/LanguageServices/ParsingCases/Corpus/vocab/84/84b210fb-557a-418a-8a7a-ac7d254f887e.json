@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "したがる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "したがる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "for-sb-not-the-speaker-to: wish/desire/want | be-{ready/eager}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "for-sb-not-the-speaker-to: wish/desire/want | be-{ready/eager}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "する",
-        "disambiguation": ""
+        "Text": "する",
+        "Disambiguation": ""
       },
       {
-        "text": "たがる",
-        "disambiguation": ""
+        "Text": "たがる",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "したがる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-233963708ee4a50938800cd99b8625e35cacf24f20ac25c04ec5f7e2.mp3"
+      "FileName": "hypertts-233963708ee4a50938800cd99b8625e35cacf24f20ac25c04ec5f7e2.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 1,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{wish-(to-do)/desire/want} | to-be:{ready/eager}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to{?}{wish-(to-do)/desire/want} | to-be:{ready/eager}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "84b210fb-557a-418a-8a7a-ac7d254f887e",
-  "tags": [
+  "Id": "84b210fb-557a-418a-8a7a-ac7d254f887e",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "要る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "要る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to-be: needed/necessary/wanted",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to-be: needed/necessary/wanted",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "いる",
-      "isOwned": false
+      "Text": "いる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 24,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 24,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to-be: needed/wanted",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>need</kanji> and the verb vocab version is <vocabulary>to need</vocabulary>.\n\nThis one's a little tricky, because although it's usually translated as \"to need\" in English, it's used more like <vocabulary>to be needed</vocabulary> or <vocabulary>to be necessary</vocabulary>. That is, it's an intransitive verb in Japanese, so it doesn't take a direct object.",
-    "readingMnemonic": "Since the reading isn't like the one you learned, think about what you are going <vocabulary>to need</vocabulary>... like, what you're really going to need, more than anything. Then, think of an <reading>ea</reading>gle, because you really need an eagle. You'll need to come up with the reason why you need an eagle though, so hopefully it's a good one.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to-be: needed/wanted",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>need</kanji> and the verb vocab version is <vocabulary>to need</vocabulary>.\n\nThis one's a little tricky, because although it's usually translated as \"to need\" in English, it's used more like <vocabulary>to be needed</vocabulary> or <vocabulary>to be necessary</vocabulary>. That is, it's an intransitive verb in Japanese, so it doesn't take a direct object.",
+    "ReadingMnemonic": "Since the reading isn't like the one you learned, think about what you are going <vocabulary>to need</vocabulary>... like, what you're really going to need, more than anything. Then, think of an <reading>ea</reading>gle, because you really need an eagle. You'll need to come up with the reason why you need an eagle though, so hopefully it's a good one.",
+    "Audio": [
       {
-        "fileName": "要る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "要る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "要る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "要る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e8c67c58-f1e1-4503-9f68-a85dd2687aa7",
-  "tags": [
+  "Id": "e8c67c58-f1e1-4503-9f68-a85dd2687aa7",
+  "Tags": [
     "source::wani::level::09"
   ]
 }

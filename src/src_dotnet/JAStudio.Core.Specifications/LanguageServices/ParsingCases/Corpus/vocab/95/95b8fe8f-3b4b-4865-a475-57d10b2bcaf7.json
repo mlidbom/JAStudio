@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "音がする",
-    "disambiguation": ""
+  "Question": {
+    "Text": "音がする",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: {make/give-off}-a-sound | hear-a-sound",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: {make/give-off}-a-sound | hear-a-sound",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "音",
-        "disambiguation": ""
+        "Text": "音",
+        "Disambiguation": ""
       },
       {
-        "text": "がする",
-        "disambiguation": ""
+        "Text": "がする",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おとがする"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suru verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-b3e3c82677a0809ee23d8f663ea567d12b16865e8c13190be3bb7047.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-b3e3c82677a0809ee23d8f663ea567d12b16865e8c13190be3bb7047.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 27,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 27,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{make-a-sound/give-off-a-sound} | to{?}hear-a-sound",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to{?}{make-a-sound/give-off-a-sound} | to{?}hear-a-sound",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "95b8fe8f-3b4b-4865-a475-57d10b2bcaf7",
-  "tags": [
+  "Id": "95b8fe8f-3b4b-4865-a475-57d10b2bcaf7",
+  "Tags": [
     "source::yomitan"
   ]
 }

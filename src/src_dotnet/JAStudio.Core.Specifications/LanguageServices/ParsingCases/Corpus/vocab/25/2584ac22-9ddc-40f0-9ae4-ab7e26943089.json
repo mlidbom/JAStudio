@@ -1,48 +1,48 @@
 {
-  "question": {
-    "text": "知らない",
-    "disambiguation": ""
+  "Question": {
+    "Text": "知らない",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "unknown/strange | {I}-don't-know | I-don't-care/whatever | don't-{come-crying-to/blame}-me",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "unknown/strange | {I}-don't-know | I-don't-care/whatever | don't-{come-crying-to/blame}-me",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "知る",
-        "disambiguation": ""
+        "Text": "知る",
+        "Disambiguation": ""
       },
       {
-        "text": "ない",
-        "disambiguation": ""
+        "Text": "ない",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しらない"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "知らん",
-      "isOwned": false
+      "Text": "知らん",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 123,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 123,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -57,30 +57,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "unknown/strange | I-don't-care/that's-irrelevant/whatever",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "unknown/strange | I-don't-care/that's-irrelevant/whatever",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_しらない_知らない_2023-07-22-12-54-40.mp3"
+        "FileName": "yomichan_audio_しらない_知らない_2023-07-22-12-54-40.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "2584ac22-9ddc-40f0-9ae4-ab7e26943089",
-  "tags": [
+  "Id": "2584ac22-9ddc-40f0-9ae4-ab7e26943089",
+  "Tags": [
     "-::vocab::matching::uses::suffix-is-not",
     "source::yomitan"
   ]

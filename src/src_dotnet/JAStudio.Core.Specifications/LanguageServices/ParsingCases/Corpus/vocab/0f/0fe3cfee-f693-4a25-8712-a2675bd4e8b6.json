@@ -1,56 +1,56 @@
 {
-  "question": {
-    "text": "頂けない",
-    "disambiguation": ""
+  "Question": {
+    "Text": "頂けない",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "unable-to-{receive/accept} | <tag>s.end:</tag>might-{I}-{have/receive}?\nis-{unacceptable/unsatisfactory}/{I}-cannot-accept",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "unable-to-{receive/accept} | <tag>s.end:</tag>might-{I}-{have/receive}?\nis-{unacceptable/unsatisfactory}/{I}-cannot-accept",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "頂ける",
-        "disambiguation": ""
+        "Text": "頂ける",
+        "Disambiguation": ""
       },
       {
-        "text": "ない",
-        "disambiguation": ""
+        "Text": "ない",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いただけない"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-0db407fc6330d4e4b236e80a988b09417cef9c0548729005a798318f.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-0db407fc6330d4e4b236e80a988b09417cef9c0548729005a798318f.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "いただけない",
-      "isOwned": false
+      "Text": "いただけない",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -61,31 +61,31 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "いただけない",
-        "disambiguation": ""
+        "Text": "いただけない",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "unacceptable/unsatisfactory",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "unacceptable/unsatisfactory",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "0fe3cfee-f693-4a25-8712-a2675bd4e8b6",
-  "tags": [
+  "Id": "0fe3cfee-f693-4a25-8712-a2675bd4e8b6",
+  "Tags": [
     "source::jamdict"
   ]
 }

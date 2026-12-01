@@ -1,34 +1,34 @@
 {
-  "question": {
-    "text": "だ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "だ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>copula:</tag> _-{is/are}-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>copula:</tag> _-{is/are}-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "copula"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 8985,
-  "technicalNotes": "",
-  "references": "Cure Dolly: {\n<a href=\"https://www.youtube.com/watch?v=hS02cADsjfI&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=86\">Understanding copulas: である, であります、でござる、でございます</a>\n}\n<a href=\"https://www.japanesewithanime.com/2019/10/da-copula.html?m=1\">だ Copula | Japanese with Anime</a><br><a href=\"https://www.tofugu.com/japanese-grammar/da/\">だ: Japanese Word for Present/Positiveness with a \"Punch\" (tofugu.com)</a><br><a href=\"https://www.tofugu.com/japanese/da-vs-desu-in-real-life/\">Da (だ) vs Desu (です)—How People Use them in Real Life (tofugu.com)</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 8985,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly: {\n<a href=\"https://www.youtube.com/watch?v=hS02cADsjfI&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=86\">Understanding copulas: である, であります、でござる、でございます</a>\n}\n<a href=\"https://www.japanesewithanime.com/2019/10/da-copula.html?m=1\">だ Copula | Japanese with Anime</a><br><a href=\"https://www.tofugu.com/japanese-grammar/da/\">だ: Japanese Word for Present/Positiveness with a \"Punch\" (tofugu.com)</a><br><a href=\"https://www.tofugu.com/japanese/da-vs-desu-in-real-life/\">Da (だ) vs Desu (です)—How People Use them in Real Life (tofugu.com)</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -48,47 +48,47 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "であります",
-        "disambiguation": ""
+        "Text": "であります",
+        "Disambiguation": ""
       },
       {
-        "text": "である",
-        "disambiguation": ""
+        "Text": "である",
+        "Disambiguation": ""
       },
       {
-        "text": "でございます",
-        "disambiguation": ""
+        "Text": "でございます",
+        "Disambiguation": ""
       },
       {
-        "text": "でござる",
-        "disambiguation": ""
+        "Text": "でござる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "be/is | did/(have)-done | please/do",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "be/is | did/(have)-done | please/do",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_だ_だ_2023-07-18-19-14-16.mp3"
+        "FileName": "yomichan_audio_だ_だ_2023-07-18-19-14-16.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "32d275aa-5811-482d-b2f3-7e6d2080ac53",
-  "tags": [
+  "Id": "32d275aa-5811-482d-b2f3-7e6d2080ac53",
+  "Tags": [
     "-::vocab::matching::uses::surface-is-not",
     "source::yomitan"
   ]

@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "くれる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "くれる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: give-one/let-one-have | do-to",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: give-one/let-one-have | do-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "くれる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "呉れる",
-      "isOwned": false
+      "Text": "呉れる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1035,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1035,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "くださる",
-        "disambiguation": ""
+        "Text": "くださる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{}{give/let-(one)-have} | to{}give | to{?}{do-for-one/take-the-trouble-to-do} | to{?}do-to-someone's-disadvantage",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{}{give/let-(one)-have} | to{}give | to{?}{do-for-one/take-the-trouble-to-do} | to{?}do-to-someone's-disadvantage",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_くれる_くれる_2023-07-22-11-18-54.mp3"
+        "FileName": "yomichan_audio_くれる_くれる_2023-07-22-11-18-54.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "10773e41-fea7-4ac4-a318-d72b6f3043f7",
-  "tags": [
+  "Id": "10773e41-fea7-4ac4-a318-d72b6f3043f7",
+  "Tags": [
     "source::yomitan"
   ]
 }

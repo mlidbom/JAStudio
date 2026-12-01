@@ -1,82 +1,82 @@
 {
-  "question": {
-    "text": "帰る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "帰る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: return | leave",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: return | leave",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かえる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "歸る",
-      "isOwned": false
+      "Text": "歸る",
+      "IsOwned": false
     },
     {
-      "text": "還る",
-      "isOwned": false
+      "Text": "還る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 395,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 395,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "返る",
-        "disambiguation": ""
+        "Text": "返る",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "寝る",
-        "disambiguation": ""
+        "Text": "寝る",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: return/come-home/go-home/go-back | leave | get-home/get-to-home-plate",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>return home</kanji> so the verb vocab version is <vocabulary>to return home</vocabulary>, <vocabulary>to return</vocabulary>, or <vocabulary>to go home</vocabulary>.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji. You can return home happily, knowing how to read this word! \n\nThis word has a pair verb though, so you'll want to remember the <ja>る</ja> ending. Just imagine how <reading>ru</reading>de (<ja>る</ja>) it is when someone goes home without saying goodbye. The nerve!",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: return/come-home/go-home/go-back | leave | get-home/get-to-home-plate",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>return home</kanji> so the verb vocab version is <vocabulary>to return home</vocabulary>, <vocabulary>to return</vocabulary>, or <vocabulary>to go home</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji. You can return home happily, knowing how to read this word! \n\nThis word has a pair verb though, so you'll want to remember the <ja>る</ja> ending. Just imagine how <reading>ru</reading>de (<ja>る</ja>) it is when someone goes home without saying goodbye. The nerve!",
+    "Audio": [
       {
-        "fileName": "帰る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "帰る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "帰る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "帰る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "6c01918c-63f5-4438-913b-2c79d907b59b",
-  "tags": [
+  "Id": "6c01918c-63f5-4438-913b-2c79d907b59b",
+  "Tags": [
     "source::wani::level::15"
   ]
 }

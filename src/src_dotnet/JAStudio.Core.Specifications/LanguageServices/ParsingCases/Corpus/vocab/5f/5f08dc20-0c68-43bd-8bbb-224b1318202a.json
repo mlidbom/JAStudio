@@ -1,51 +1,51 @@
 {
-  "question": {
-    "text": "くえ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "くえ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "longtooth-grouper-(Epinephelus-bruneus)",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "longtooth-grouper-(Epinephelus-bruneus)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "くえ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-a3e72fcdf9cbb8410ad6c75da58631e63e9bce60ecb433ebbd7c86a4.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-a3e72fcdf9cbb8410ad6c75da58631e63e9bce60ecb433ebbd7c86a4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "九絵",
-      "isOwned": false
+      "Text": "九絵",
+      "IsOwned": false
     },
     {
-      "text": "クエ",
-      "isOwned": false
+      "Text": "クエ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 0,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -54,26 +54,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "longtooth-grouper-(Epinephelus-bruneus)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "longtooth-grouper-(Epinephelus-bruneus)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "5f08dc20-0c68-43bd-8bbb-224b1318202a",
-  "tags": [
+  "Id": "5f08dc20-0c68-43bd-8bbb-224b1318202a",
+  "Tags": [
     "source::yomitan"
   ]
 }

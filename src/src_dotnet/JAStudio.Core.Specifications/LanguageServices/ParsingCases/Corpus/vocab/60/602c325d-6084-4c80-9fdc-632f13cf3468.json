@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "もう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "もう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "already/by-now/now/soon | also/too/in-addition/more | !anymore/again | <tag>s.start:</tag>jeez!/enough-already!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "already/by-now/now/soon | also/too/in-addition/more | !anymore/again | <tag>s.start:</tag>jeez!/enough-already!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "もう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "もー",
-      "isOwned": false
+      "Text": "もー",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 658,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=sBhD_Z5_pHw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=70\">Cure Dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 658,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=sBhD_Z5_pHw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=70\">Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "も",
-        "disambiguation": ""
+        "Text": "も",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "now/soon/shortly/before-long/presently | already/yet/by-now/(not)-anymore | further/more/again/another/the-other | tsk/dammit/jeez/come-on/what-the-hell",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "now/soon/shortly/before-long/presently | already/yet/by-now/(not)-anymore | further/more/again/another/the-other | tsk/dammit/jeez/come-on/what-the-hell",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_もう_もう_2023-08-18-12-14-33.mp3"
+        "FileName": "yomichan_audio_もう_もう_2023-08-18-12-14-33.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "602c325d-6084-4c80-9fdc-632f13cf3468",
-  "tags": [
+  "Id": "602c325d-6084-4c80-9fdc-632f13cf3468",
+  "Tags": [
     "source::yomitan"
   ]
 }

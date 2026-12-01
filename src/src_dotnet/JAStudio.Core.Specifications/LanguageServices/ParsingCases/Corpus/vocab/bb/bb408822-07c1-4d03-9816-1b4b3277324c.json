@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "だが",
-    "disambiguation": ""
+  "Question": {
+    "Text": "だが",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "but/however/and-yet/yet/still/for-all-of-that",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "but/however/and-yet/yet/still/for-all-of-that",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "だ",
-        "disambiguation": ""
+        "Text": "だ",
+        "Disambiguation": ""
       },
       {
-        "text": "が",
-        "disambiguation": ""
+        "Text": "が",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だが"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ですが",
-      "isOwned": false
+      "Text": "ですが",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 186,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 186,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "but/however/(and)-yet/nevertheless/still/for-all-that",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "but/however/(and)-yet/nevertheless/still/for-all-that",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-06-04-14-58-08-673.mp3"
+        "FileName": "yomitan_audio_2024-06-04-14-58-08-673.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "bb408822-07c1-4d03-9816-1b4b3277324c",
-  "tags": [
+  "Id": "bb408822-07c1-4d03-9816-1b4b3277324c",
+  "Tags": [
     "source::yomitan"
   ]
 }

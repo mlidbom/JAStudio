@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "しまい",
-    "disambiguation": ""
+  "Question": {
+    "Text": "しまい",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "end/close/finish/termination | noh-dance-in-plain-clothes",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "end/close/finish/termination | noh-dance-in-plain-clothes",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しまい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "仕舞い",
-      "isOwned": false
+      "Text": "仕舞い",
+      "IsOwned": false
     },
     {
-      "text": "終い",
-      "isOwned": false
+      "Text": "終い",
+      "IsOwned": false
     },
     {
-      "text": "仕舞",
-      "isOwned": false
+      "Text": "仕舞",
+      "IsOwned": false
     },
     {
-      "text": "了い",
-      "isOwned": false
+      "Text": "了い",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 24,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 24,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-05-17-11-02-26-192.mp3"
+        "FileName": "yomitan_audio_2025-05-17-11-02-26-192.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "1fa88d88-796b-457c-bedf-4750efb3cefe",
-  "tags": [
+  "Id": "1fa88d88-796b-457c-bedf-4750efb3cefe",
+  "Tags": [
     "source::yomitan"
   ]
 }

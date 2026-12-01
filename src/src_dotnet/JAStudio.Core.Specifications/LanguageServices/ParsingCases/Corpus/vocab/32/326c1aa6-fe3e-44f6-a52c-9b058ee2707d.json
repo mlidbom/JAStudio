@@ -1,34 +1,34 @@
 {
-  "question": {
-    "text": "ねん",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ねん",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>ksb:s.end:</tag> <tag>{emphasis}</tag>/!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>ksb:s.end:</tag> <tag>{emphasis}</tag>/!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ねん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 1,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "lastToken": {
@@ -37,30 +37,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "indicates-emphasis",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "indicates-emphasis",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-11-25-18-26-05-900.mp3"
+        "FileName": "yomitan_audio_2025-11-25-18-26-05-900.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "326c1aa6-fe3e-44f6-a52c-9b058ee2707d",
-  "tags": [
+  "Id": "326c1aa6-fe3e-44f6-a52c-9b058ee2707d",
+  "Tags": [
     "source::yomitan"
   ]
 }

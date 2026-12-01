@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "だから",
-    "disambiguation": ""
+  "Question": {
+    "Text": "だから",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "so/therefore/that's-why | <tag>s.start:</tag>I-told-you-already/like-I-said",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "so/therefore/that's-why | <tag>s.start:</tag>I-told-you-already/like-I-said",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "だ",
-        "disambiguation": ""
+        "Text": "だ",
+        "Disambiguation": ""
       },
       {
-        "text": "から",
-        "disambiguation": ""
+        "Text": "から",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だから"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 662,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 662,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "so/therefore/accordingly/consequently/on-those-grounds/that-is-why/for-that-reason | like-I-said/I-told-you-already",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "so/therefore/accordingly/consequently/on-those-grounds/that-is-why/for-that-reason | like-I-said/I-told-you-already",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_だから_だから_2023-07-20-12-02-35.mp3"
+        "FileName": "yomichan_audio_だから_だから_2023-07-20-12-02-35.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "302719ae-fd32-4b10-9ca5-64b4589273c6",
-  "tags": [
+  "Id": "302719ae-fd32-4b10-9ca5-64b4589273c6",
+  "Tags": [
     "source::yomitan"
   ]
 }

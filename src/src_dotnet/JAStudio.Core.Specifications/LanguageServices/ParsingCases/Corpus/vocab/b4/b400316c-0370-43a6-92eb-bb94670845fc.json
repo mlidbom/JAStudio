@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "存在",
-    "disambiguation": ""
+  "Question": {
+    "Text": "存在",
+    "Disambiguation": ""
   },
-  "corpusAnswer": " existence/being/presence",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": " existence/being/presence",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "そんざい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suru verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 50,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 50,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "existence/being",
-    "mnemonic": "I <kanji>exist</kanji>, I <kanji>suppose</kanji>... this is the kind of <vocabulary>existence</vocabulary> I have. I'm not really sure either way, and I don't care. Existence is futile, I suppose.",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "existence/being",
+    "Mnemonic": "I <kanji>exist</kanji>, I <kanji>suppose</kanji>... this is the kind of <vocabulary>existence</vocabulary> I have. I'm not really sure either way, and I don't care. Existence is futile, I suppose.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
       {
-        "fileName": "存在_b.mp3",
-        "voiceGender": "male"
+        "FileName": "存在_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "存在_g.mp3",
-        "voiceGender": "female"
+        "FileName": "存在_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b400316c-0370-43a6-92eb-bb94670845fc",
-  "tags": [
+  "Id": "b400316c-0370-43a6-92eb-bb94670845fc",
+  "Tags": [
     "source::wani::level::20"
   ]
 }

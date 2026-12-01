@@ -1,81 +1,81 @@
 {
-  "question": {
-    "text": "切り",
-    "disambiguation": ""
+  "Question": {
+    "Text": "切り",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "end/place-to-stop | bound/limit | cutting | <tag>ctr:</tag>slices",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "end/place-to-stop | bound/limit | cutting | <tag>ctr:</tag>slices",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きり"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "counter",
     "noun",
     "particle",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-af57080ed304270f2a8fe38bbe25f67ebd3d96976c8823bd96cc5711.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-af57080ed304270f2a8fe38bbe25f67ebd3d96976c8823bd96cc5711.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "切",
-      "isOwned": false
+      "Text": "切",
+      "IsOwned": false
     },
     {
-      "text": "限り",
-      "isOwned": false
+      "Text": "限り",
+      "IsOwned": false
     },
     {
-      "text": "きり",
-      "isOwned": false
+      "Text": "きり",
+      "IsOwned": false
     },
     {
-      "text": "限",
-      "isOwned": false
+      "Text": "限",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "end/finish/stop | bounds/limits | delivery-date-(of-a-futures-contract) | finale-(of-a-noh-song)/end-of-an-act-(in-jōruri-or-kabuki)/final-performance-of-the-day-(in-vaudeville) | counter-for-slices-(esp.-thick-slices)/counter-for-cuts-(e.g.-fish,-meat) | only/just | since/after | remaining-(in-a-particular-state)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "end/finish/stop | bounds/limits | delivery-date-(of-a-futures-contract) | finale-(of-a-noh-song)/end-of-an-act-(in-jōruri-or-kabuki)/final-performance-of-the-day-(in-vaudeville) | counter-for-slices-(esp.-thick-slices)/counter-for-cuts-(e.g.-fish,-meat) | only/just | since/after | remaining-(in-a-particular-state)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "262bc97b-55bc-4e8e-b917-78e537f3c052",
-  "tags": [
+  "Id": "262bc97b-55bc-4e8e-b917-78e537f3c052",
+  "Tags": [
     "source::jastudio"
   ]
 }

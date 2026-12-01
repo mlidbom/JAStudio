@@ -1,114 +1,114 @@
 {
-  "question": {
-    "text": "嘘をつく",
-    "disambiguation": ""
+  "Question": {
+    "Text": "嘘をつく",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: tell-a-lie/fib",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: tell-a-lie/fib",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "うそをつく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "ATTS 嘘をつく (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "ATTS 嘘をつく (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "うそを付く",
-      "isOwned": true
+      "Text": "うそを付く",
+      "IsOwned": true
     },
     {
-      "text": "うそを吐く",
-      "isOwned": true
+      "Text": "うそを吐く",
+      "IsOwned": true
     },
     {
-      "text": "ウソを吐く",
-      "isOwned": true
+      "Text": "ウソを吐く",
+      "IsOwned": true
     },
     {
-      "text": "ウソを付く",
-      "isOwned": true
+      "Text": "ウソを付く",
+      "IsOwned": true
     },
     {
-      "text": "嘘を吐く",
-      "isOwned": true
+      "Text": "嘘を吐く",
+      "IsOwned": true
     },
     {
-      "text": "嘘を付く",
-      "isOwned": true
+      "Text": "嘘を付く",
+      "IsOwned": true
     },
     {
-      "text": "うそ付く",
-      "isOwned": false
+      "Text": "うそ付く",
+      "IsOwned": false
     },
     {
-      "text": "うそ吐く",
-      "isOwned": false
+      "Text": "うそ吐く",
+      "IsOwned": false
     },
     {
-      "text": "嘘つく",
-      "isOwned": false
+      "Text": "嘘つく",
+      "IsOwned": false
     },
     {
-      "text": "ウソ吐く",
-      "isOwned": false
+      "Text": "ウソ吐く",
+      "IsOwned": false
     },
     {
-      "text": "ウソ付く",
-      "isOwned": false
+      "Text": "ウソ付く",
+      "IsOwned": false
     },
     {
-      "text": "嘘吐く",
-      "isOwned": false
+      "Text": "嘘吐く",
+      "IsOwned": false
     },
     {
-      "text": "嘘付く",
-      "isOwned": false
+      "Text": "嘘付く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 14,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 14,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{tell-a-lie/fib}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to{?}{tell-a-lie/fib}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "95ebec15-4387-4e60-b884-1124ed6f6a31",
-  "tags": [
+  "Id": "95ebec15-4387-4e60-b884-1124ed6f6a31",
+  "Tags": [
     "source::yomitan"
   ]
 }

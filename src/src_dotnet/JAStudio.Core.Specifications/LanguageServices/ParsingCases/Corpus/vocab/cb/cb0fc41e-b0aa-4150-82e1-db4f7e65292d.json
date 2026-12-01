@@ -1,57 +1,57 @@
 {
-  "question": {
-    "text": "和む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "和む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to-be: soothed/comforted/calmed",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to-be: soothed/comforted/calmed",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なごむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: be-softened/calm-down",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: be-softened/calm-down",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-25-20-29-22-675.mp3"
+        "FileName": "yomitan_audio_2024-07-25-20-29-22-675.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "cb0fc41e-b0aa-4150-82e1-db4f7e65292d",
-  "tags": [
+  "Id": "cb0fc41e-b0aa-4150-82e1-db4f7e65292d",
+  "Tags": [
     "source::yomitan"
   ]
 }

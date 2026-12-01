@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "思い込む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "思い込む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おもいこむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-f2b57b5c2627ee4e26e6c5bc9d771a55cf078a30323ca9dc0d61873e.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-f2b57b5c2627ee4e26e6c5bc9d771a55cf078a30323ca9dc0d61873e.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: be-convinced-(that)/be-under-the-impression-(that)/feel-sure-(that)/assume-(that) | make-up-one's-mind/set-one's-heart-on/be-determined-(to-do)/be-bent-on | be-obsessed-(with-a-thought,-idea,-etc.)/think-about-obsessively",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to: be-convinced-(that)/be-under-the-impression-(that)/feel-sure-(that)/assume-(that) | make-up-one's-mind/set-one's-heart-on/be-determined-(to-do)/be-bent-on | be-obsessed-(with-a-thought,-idea,-etc.)/think-about-obsessively",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "ada66296-7a15-4d95-a211-61ae0ca12357",
-  "tags": [
+  "Id": "ada66296-7a15-4d95-a211-61ae0ca12357",
+  "Tags": [
     "source::jamdict"
   ]
 }

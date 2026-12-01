@@ -1,60 +1,60 @@
 {
-  "question": {
-    "text": "大い",
-    "disambiguation": ""
+  "Question": {
+    "Text": "大い",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "greater-(of-equal-court-ranks)/upper/senior | a-great-deal/very-much",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "greater-(of-equal-court-ranks)/upper/senior | a-great-deal/very-much",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おおい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "na-adjective",
     "noun",
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "大",
-      "isOwned": false
+      "Text": "大",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 0,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "greater-(of-equal-court-ranks)/upper/senior | a-great-deal/very-much",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "greater-(of-equal-court-ranks)/upper/senior | a-great-deal/very-much",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "d3099f65-7fa9-4170-aa50-e96b37929058",
-  "tags": [
+  "Id": "d3099f65-7fa9-4170-aa50-e96b37929058",
+  "Tags": [
     "source::jastudio"
   ]
 }

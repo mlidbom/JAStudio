@@ -1,86 +1,86 @@
 {
-  "question": {
-    "text": "じゃーん",
-    "disambiguation": ""
+  "Question": {
+    "Text": "じゃーん",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "ta-dah!/voilà! | <ja>じゃないか</ja> isn't-it?/right?/don't-you-think?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "ta-dah!/voilà! | <ja>じゃないか</ja> isn't-it?/right?/don't-you-think?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "じゃーん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "particle",
     "to-adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomitan_audio_2025-08-05-12-03-08-579.mp3"
+      "FileName": "yomitan_audio_2025-08-05-12-03-08-579.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ジャーン",
-      "isOwned": true
+      "Text": "ジャーン",
+      "IsOwned": true
     }
   ],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "のでは",
-        "disambiguation": ""
+        "Text": "のでは",
+        "Disambiguation": ""
       },
       {
-        "text": "のではないか",
-        "disambiguation": ""
+        "Text": "のではないか",
+        "Disambiguation": ""
       },
       {
-        "text": "んじゃ",
-        "disambiguation": ""
+        "Text": "んじゃ",
+        "Disambiguation": ""
       },
       {
-        "text": "んじゃないか",
-        "disambiguation": ""
+        "Text": "んじゃないか",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "じゃん",
-        "disambiguation": ""
+        "Text": "じゃん",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "ta-dah!/ta-da!/voilà! | clash/crash/bang",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "ta-dah!/ta-da!/voilà! | clash/crash/bang",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "10dc7a5c-9100-4372-9b90-21d0b34a56f6",
-  "tags": [
+  "Id": "10dc7a5c-9100-4372-9b90-21d0b34a56f6",
+  "Tags": [
     "source::jastudio"
   ]
 }

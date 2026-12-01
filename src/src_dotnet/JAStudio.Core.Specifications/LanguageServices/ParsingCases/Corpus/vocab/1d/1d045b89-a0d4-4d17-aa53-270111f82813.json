@@ -1,79 +1,79 @@
 {
-  "question": {
-    "text": "私たち",
-    "disambiguation": ""
+  "Question": {
+    "Text": "私たち",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "we/us",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "we/us",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "私",
-        "disambiguation": ""
+        "Text": "私",
+        "Disambiguation": ""
       },
       {
-        "text": "たち",
-        "disambiguation": ""
+        "Text": "たち",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "わたしたち"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "pronoun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "わたし達",
-      "isOwned": false
+      "Text": "わたし達",
+      "IsOwned": false
     },
     {
-      "text": "私達",
-      "isOwned": false
+      "Text": "私達",
+      "IsOwned": false
     },
     {
-      "text": "わたくし達",
-      "isOwned": false
+      "Text": "わたくし達",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 216,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 216,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "we/us",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "we/us",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "628dff75d2c6e5073a715fd94e18967b.mp3"
+        "FileName": "628dff75d2c6e5073a715fd94e18967b.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "1d045b89-a0d4-4d17-aa53-270111f82813",
-  "tags": [
+  "Id": "1d045b89-a0d4-4d17-aa53-270111f82813",
+  "Tags": [
     "source::core2000::step05"
   ]
 }

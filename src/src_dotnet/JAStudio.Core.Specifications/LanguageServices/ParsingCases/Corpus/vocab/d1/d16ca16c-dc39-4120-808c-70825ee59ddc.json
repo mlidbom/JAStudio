@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "かさ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "かさ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag><ja>毬</ja>/<ja>梂</ja>:</tag>cone-(e.g.-pine,-hemlock) | <tag><ja>傘</ja>:</tag>umbrella",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag><ja>毬</ja>/<ja>梂</ja>:</tag>cone-(e.g.-pine,-hemlock) | <tag><ja>傘</ja>:</tag>umbrella",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かさ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-be79b8469ef29204618faf37566749b56bc7d8d6c2e82f0169f7ed79.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-be79b8469ef29204618faf37566749b56bc7d8d6c2e82f0169f7ed79.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "毬",
-      "isOwned": false
+      "Text": "毬",
+      "IsOwned": false
     },
     {
-      "text": "梂",
-      "isOwned": false
+      "Text": "梂",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "cone-(e.g.-pine,-hemlock)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "cone-(e.g.-pine,-hemlock)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "d16ca16c-dc39-4120-808c-70825ee59ddc",
-  "tags": [
+  "Id": "d16ca16c-dc39-4120-808c-70825ee59ddc",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "たい",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たい",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "want-to | very ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "want-to | very ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 1083,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 1083,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [
       {
-        "text": "たくない",
-        "disambiguation": ""
+        "Text": "たくない",
+        "Disambiguation": ""
       }
     ],
-    "confusedWith": [],
-    "seeAlso": [
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "ったい",
-        "disambiguation": ""
+        "Text": "ったい",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "<tag><ja>鯛</ja></tag>:: sea-bream-(Sparidae)/porgy | tai-(species-of-reddish-brown-Pacific-sea-bream,-Pagrus-major)\nwant-to-...-do-something/would-like-to-... | indicates-emphasis | very-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>鯛</ja></tag>:: sea-bream-(Sparidae)/porgy | tai-(species-of-reddish-brown-Pacific-sea-bream,-Pagrus-major)\nwant-to-...-do-something/would-like-to-... | indicates-emphasis | very-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_たい_たい_2023-07-16-02-40-45.mp3"
+        "FileName": "yomichan_audio_たい_たい_2023-07-16-02-40-45.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "68df7fd2-dd44-428b-903f-6c3d1f594eb9",
-  "tags": [
+  "Id": "68df7fd2-dd44-428b-903f-6c3d1f594eb9",
+  "Tags": [
     "source::yomitan"
   ]
 }

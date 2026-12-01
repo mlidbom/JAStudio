@@ -1,86 +1,86 @@
 {
-  "question": {
-    "text": "焼く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "焼く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} cook/fry/grill | bake/make | burn",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} cook/fry/grill | bake/make | burn",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "やく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "燬く",
-      "isOwned": false
+      "Text": "燬く",
+      "IsOwned": false
     },
     {
-      "text": "焚く",
-      "isOwned": false
+      "Text": "焚く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 75,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 75,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "ellndO6ucz3slCR0z4yQa8RBORjWfnEWahhUNdVB.jpg",
-      "altText": "シンプルでおいしい「焼き野菜」の作り方4つ＆おすすめソース3選"
+      "FileName": "ellndO6ucz3slCR0z4yQa8RBORjWfnEWahhUNdVB.jpg",
+      "AltText": "シンプルでおいしい「焼き野菜」の作り方4つ＆おすすめソース3選"
     },
     {
-      "fileName": "20180228コラム画像②.jpg",
-      "altText": "料理の基本「加熱調理」を知ろう！?“焼く”を極める? 最新情報 パーソナル 管理栄養士 三城 円の公式ホームページ ｜San-CuBic -  サンキュービック -"
+      "FileName": "20180228コラム画像②.jpg",
+      "AltText": "料理の基本「加熱調理」を知ろう！?“焼く”を極める? 最新情報 パーソナル 管理栄養士 三城 円の公式ホームページ ｜San-CuBic -  サンキュービック -"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "焼ける",
-        "disambiguation": ""
+        "Text": "焼ける",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} burn | roast/broil/grill/bake/toast/barbecue | heat/heat-up | make-(charcoal,-pottery,-bricks,-etc.)/bake/fire/burn | tan-(i.e.-suntan)/burn | print-(a-photo)/burn-(an-optical-disc) | be-jealous-of/be-envious-of/envy",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>bake</kanji> or <kanji>cook</kanji>. So, the verb vocab version is <vocabulary>to bake</vocabulary> or <vocabulary>to cook</vocabulary>.",
-    "readingMnemonic": "The reading comes from the reading you learned with the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} burn | roast/broil/grill/bake/toast/barbecue | heat/heat-up | make-(charcoal,-pottery,-bricks,-etc.)/bake/fire/burn | tan-(i.e.-suntan)/burn | print-(a-photo)/burn-(an-optical-disc) | be-jealous-of/be-envious-of/envy",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>bake</kanji> or <kanji>cook</kanji>. So, the verb vocab version is <vocabulary>to bake</vocabulary> or <vocabulary>to cook</vocabulary>.",
+    "ReadingMnemonic": "The reading comes from the reading you learned with the kanji.",
+    "Audio": [
       {
-        "fileName": "焼く_b.mp3",
-        "voiceGender": "male"
+        "FileName": "焼く_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "焼く_g.mp3",
-        "voiceGender": "female"
+        "FileName": "焼く_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "bad70ca7-3c3f-459a-91d8-e25635c8a008",
-  "tags": [
+  "Id": "bad70ca7-3c3f-459a-91d8-e25635c8a008",
+  "Tags": [
     "source::wani::level::18"
   ]
 }

@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "見付ける",
-    "disambiguation": ""
+  "Question": {
+    "Text": "見付ける",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{}  find/locate | discover/come-across/find",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{}  find/locate | discover/come-across/find",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "見",
-        "disambiguation": ""
+        "Text": "見",
+        "Disambiguation": ""
       },
       {
-        "text": "付ける",
-        "disambiguation": ""
+        "Text": "付ける",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "みつける"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "見附ける",
-      "isOwned": false
+      "Text": "見附ける",
+      "IsOwned": false
     },
     {
-      "text": "見つける",
-      "isOwned": false
+      "Text": "見つける",
+      "IsOwned": false
     },
     {
-      "text": "見附る",
-      "isOwned": false
+      "Text": "見附る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 7,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} discover/find-(e.g.-an-error-in-a-book)/come-across/detect/spot | locate/find-(e.g.-something-missing)/find-fault | to-be:used-to-seeing/familiar-with",
-    "mnemonic": "You know that <ja>付ける</ja> means \"to attach\" and that <ja>見</ja> means \"see.\" So, when you attach your seeing to something, it's like you're looking around trying <vocabulary>to find</vocabulary> something. When you find what you're looking for, imagine your eyeballs flying out and attaching to that item, then yelling \"I FOUND IT!\"\n\nYou'll usually see this word with the <ja>付</ja> in kana, so <ja>見つける</ja>.",
-    "readingMnemonic": "The readings come from <ja>見る</ja> and <ja>付ける</ja>. If you use those readings, you'll be able to read this word too.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} discover/find-(e.g.-an-error-in-a-book)/come-across/detect/spot | locate/find-(e.g.-something-missing)/find-fault | to-be:used-to-seeing/familiar-with",
+    "Mnemonic": "You know that <ja>付ける</ja> means \"to attach\" and that <ja>見</ja> means \"see.\" So, when you attach your seeing to something, it's like you're looking around trying <vocabulary>to find</vocabulary> something. When you find what you're looking for, imagine your eyeballs flying out and attaching to that item, then yelling \"I FOUND IT!\"\n\nYou'll usually see this word with the <ja>付</ja> in kana, so <ja>見つける</ja>.",
+    "ReadingMnemonic": "The readings come from <ja>見る</ja> and <ja>付ける</ja>. If you use those readings, you'll be able to read this word too.",
+    "Audio": [
       {
-        "fileName": "見付ける_b.mp3",
-        "voiceGender": "male"
+        "FileName": "見付ける_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "見付ける_g.mp3",
-        "voiceGender": "female"
+        "FileName": "見付ける_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "7e65e313-3c82-43ad-8a08-4e5dde521457",
-  "tags": [
+  "Id": "7e65e313-3c82-43ad-8a08-4e5dde521457",
+  "Tags": [
     "source::wani::level::09"
   ]
 }

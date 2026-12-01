@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "物陰",
-    "disambiguation": ""
+  "Question": {
+    "Text": "物陰",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "place-hidden-from-view/cover/shelter/hiding-place",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "place-hidden-from-view/cover/shelter/hiding-place",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "物",
-        "disambiguation": ""
+        "Text": "物",
+        "Disambiguation": ""
       },
       {
-        "text": "陰",
-        "disambiguation": ""
+        "Text": "陰",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ものかげ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "物蔭",
-      "isOwned": false
+      "Text": "物蔭",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "place-hidden-from-view/cover/shelter/hiding-place",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "place-hidden-from-view/cover/shelter/hiding-place",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-07-11-31-07-329.mp3"
+        "FileName": "yomitan_audio_2024-07-07-11-31-07-329.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "4b480d8b-2483-4915-8b41-2cfc95482b6f",
-  "tags": [
+  "Id": "4b480d8b-2483-4915-8b41-2cfc95482b6f",
+  "Tags": [
     "source::yomitan"
   ]
 }

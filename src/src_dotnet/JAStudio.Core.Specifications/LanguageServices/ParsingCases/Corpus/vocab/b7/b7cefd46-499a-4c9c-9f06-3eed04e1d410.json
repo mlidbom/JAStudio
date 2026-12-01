@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "言う",
-    "disambiguation": ""
+  "Question": {
+    "Text": "言う",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: say　| call/name | make-a-noise/go",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: say　| call/name | make-a-noise/go",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "云う",
-      "isOwned": false
+      "Text": "云う",
+      "IsOwned": false
     },
     {
-      "text": "謂う",
-      "isOwned": false
+      "Text": "謂う",
+      "IsOwned": false
     },
     {
-      "text": "いう",
-      "isOwned": false
+      "Text": "いう",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1634,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1634,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{say/utter/declare} | to{?}{name/call} | to{?}{go-(e.g.-\"the-alarm-went-ping\")/make-a-noise}",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>say</kanji>, so the verb version of that is <vocabulary>to say</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nTo remember the reading <ja>い</ja> we use the word \"eagle.\" \n\nYou're trying <vocabulary>to say</vocabulary> something, but every time you try to say anything an <reading>ea</reading>gle (<ja>い</ja>) swoops down and pecks at your face then flies away. Just imagine yourself saying tiny bits of words, then an eagle crashing down on your face. Then, you wait in silence. Nothing happens. You try to say something again, and the eagle swoops down on you again.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{?}{say/utter/declare} | to{?}{name/call} | to{?}{go-(e.g.-\"the-alarm-went-ping\")/make-a-noise}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>say</kanji>, so the verb version of that is <vocabulary>to say</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nTo remember the reading <ja>い</ja> we use the word \"eagle.\" \n\nYou're trying <vocabulary>to say</vocabulary> something, but every time you try to say anything an <reading>ea</reading>gle (<ja>い</ja>) swoops down and pecks at your face then flies away. Just imagine yourself saying tiny bits of words, then an eagle crashing down on your face. Then, you wait in silence. Nothing happens. You try to say something again, and the eagle swoops down on you again.",
+    "Audio": [
       {
-        "fileName": "言う_b.mp3",
-        "voiceGender": "male"
+        "FileName": "言う_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "言う_g.mp3",
-        "voiceGender": "female"
+        "FileName": "言う_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b7cefd46-499a-4c9c-9f06-3eed04e1d410",
-  "tags": [
+  "Id": "b7cefd46-499a-4c9c-9f06-3eed04e1d410",
+  "Tags": [
     "source::wani::level::05"
   ]
 }

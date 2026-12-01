@@ -1,42 +1,42 @@
 {
-  "question": {
-    "text": "ない",
-    "disambiguation": "irrealis"
+  "Question": {
+    "Text": "ない",
+    "Disambiguation": "irrealis"
   },
-  "corpusAnswer": "<tag>{activity/state-change}-verb:</tag>{don't/doesn't | won't}-_ | <tag>s.end:</tag> how-about?/why-not?\n<tag>state-verb:</tag>{isn-t/aren't}-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>{activity/state-change}-verb:</tag>{don't/doesn't | won't}-_ | <tag>s.end:</tag> how-about?/why-not?\n<tag>state-verb:</tag>{isn-t/aren't}-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ない"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "i-adjective",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomichan_audio_ない_ない_2023-07-20-04-41-08.mp3"
+      "FileName": "yomichan_audio_ない_ない_2023-07-20-04-41-08.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 4169,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Forms": [],
+  "SentenceCount": 4169,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "condition": {
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -45,26 +45,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>無い</ja></tag>:: nonexistent/not-being-(there) | unowned/not-had/unpossessed | unique | not/impossible/won't-happen | not | to-not-be/to-have-not\nnot | emphatic-suffix",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>無い</ja></tag>:: nonexistent/not-being-(there) | unowned/not-had/unpossessed | unique | not/impossible/won't-happen | not | to-not-be/to-have-not\nnot | emphatic-suffix",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "1d4932a0-8cac-4af7-8a41-3b8a0d69fe9f",
-  "tags": [
+  "Id": "1d4932a0-8cac-4af7-8a41-3b8a0d69fe9f",
+  "Tags": [
     "source::jamdict"
   ]
 }

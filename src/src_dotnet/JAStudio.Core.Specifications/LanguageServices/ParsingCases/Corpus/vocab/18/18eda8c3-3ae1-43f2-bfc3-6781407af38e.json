@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "振り",
-    "disambiguation": ""
+  "Question": {
+    "Text": "振り",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "appearance/behaviour | pretence/show | swinging/waving | <tag>ctr:</tag>swings/waves",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "appearance/behaviour | pretence/show | swinging/waving | <tag>ctr:</tag>swings/waves",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ふり"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "counter"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "風",
-      "isOwned": false
+      "Text": "風",
+      "IsOwned": false
     },
     {
-      "text": "ふり",
-      "isOwned": false
+      "Text": "ふり",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 25,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 25,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "触り",
-        "disambiguation": ""
+        "Text": "触り",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "swing/shake/wave/swinging | appearance/behaviour | pretence-(pretense)/show/pretending-(to) | going-to-restaurant,-hotel-etc.-without-a-reservation-or-introduction | move-(dance)/postures | lead-in-(e.g.-to-a-running-joke,-asking-a-question)/lead-up | unsewn-part-of-a-hanging-sleeve-on-a-traditional-Japanese-woman's-garment | counter-for-swords,-blades,-etc. | not-wearing-underwear-or-pants",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "swing/shake/wave/swinging | appearance/behaviour | pretence-(pretense)/show/pretending-(to) | going-to-restaurant,-hotel-etc.-without-a-reservation-or-introduction | move-(dance)/postures | lead-in-(e.g.-to-a-running-joke,-asking-a-question)/lead-up | unsewn-part-of-a-hanging-sleeve-on-a-traditional-Japanese-woman's-garment | counter-for-swords,-blades,-etc. | not-wearing-underwear-or-pants",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ふり_振り_2023-08-29-15-26-36.mp3"
+        "FileName": "yomichan_audio_ふり_振り_2023-08-29-15-26-36.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "18eda8c3-3ae1-43f2-bfc3-6781407af38e",
-  "tags": [
+  "Id": "18eda8c3-3ae1-43f2-bfc3-6781407af38e",
+  "Tags": [
     "source::yomitan"
   ]
 }

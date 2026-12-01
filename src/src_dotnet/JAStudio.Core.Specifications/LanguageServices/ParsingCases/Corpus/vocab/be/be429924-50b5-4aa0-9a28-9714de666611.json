@@ -1,47 +1,47 @@
 {
-  "question": {
-    "text": "ゲ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ゲ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "ugh!/eeew!/yuck! | crap!/shoot!/damn!/oh-no!/geez!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "ugh!/eeew!/yuck! | crap!/shoot!/damn!/oh-no!/geez!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ゲ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ゲッ",
-      "isOwned": false
+      "Text": "ゲッ",
+      "IsOwned": false
     },
     {
-      "text": "げ",
-      "isOwned": false
+      "Text": "げ",
+      "IsOwned": false
     },
     {
-      "text": "げっ",
-      "isOwned": false
+      "Text": "げっ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "IsAtTheSentencesStart"
@@ -51,30 +51,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "exclamation-of-surprised-disappointment,-disgust,-or-worry-(yuck,-ick,-ack,-eeew,-crap!,-blech,-gross)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "exclamation-of-surprised-disappointment,-disgust,-or-worry-(yuck,-ick,-ack,-eeew,-crap!,-blech,-gross)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-11-02-13-05-37-350.mp3"
+        "FileName": "yomitan_audio_2025-11-02-13-05-37-350.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "be429924-50b5-4aa0-9a28-9714de666611",
-  "tags": [
+  "Id": "be429924-50b5-4aa0-9a28-9714de666611",
+  "Tags": [
     "source::yomitan"
   ]
 }

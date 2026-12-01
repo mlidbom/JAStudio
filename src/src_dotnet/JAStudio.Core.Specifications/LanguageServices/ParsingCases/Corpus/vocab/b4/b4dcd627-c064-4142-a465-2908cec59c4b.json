@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "差し込む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "差し込む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{:}  :shine-in-through/pierce/flow-in | {}insert/put-in/thrust-in/plug-in | :have-a-griping-pain",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{:}  :shine-in-through/pierce/flow-in | {}insert/put-in/thrust-in/plug-in | :have-a-griping-pain",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "差す",
-        "disambiguation": ""
+        "Text": "差す",
+        "Disambiguation": ""
       },
       {
-        "text": "込む",
-        "disambiguation": ""
+        "Text": "込む",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "さしこむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "差しこむ",
-      "isOwned": false
+      "Text": "差しこむ",
+      "IsOwned": false
     },
     {
-      "text": "差込む",
-      "isOwned": false
+      "Text": "差込む",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{}{insert/put-in/thrust-in/plug-in} | to:have-a-griping-pain | to:{flow-in/shine-in}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{}{insert/put-in/thrust-in/plug-in} | to:have-a-griping-pain | to:{flow-in/shine-in}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-26-00-46-35-022.mp3"
+        "FileName": "yomitan_audio_2024-07-26-00-46-35-022.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b4dcd627-c064-4142-a465-2908cec59c4b",
-  "tags": [
+  "Id": "b4dcd627-c064-4142-a465-2908cec59c4b",
+  "Tags": [
     "source::yomitan"
   ]
 }

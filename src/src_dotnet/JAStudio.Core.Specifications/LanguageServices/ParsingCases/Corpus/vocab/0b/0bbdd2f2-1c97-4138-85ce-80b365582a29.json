@@ -1,95 +1,95 @@
 {
-  "question": {
-    "text": "様に",
-    "disambiguation": ""
+  "Question": {
+    "Text": "様に",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag><read>さまに</read>:</tag>{to/for}-{lord/lady}-_ | <tag><read>ように</read>:</tag> like/as ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag><read>さまに</read>:</tag>{to/for}-{lord/lady}-_ | <tag><read>ように</read>:</tag> like/as ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "様",
-        "disambiguation": ""
+        "Text": "様",
+        "Disambiguation": ""
       },
       {
-        "text": "に",
-        "disambiguation": ""
+        "Text": "に",
+        "Disambiguation": ""
       }
     ],
-    "alternative": [
+    "Alternative": [
       {
-        "text": "よう",
-        "disambiguation": ""
+        "Text": "よう",
+        "Disambiguation": ""
       }
     ]
   },
-  "readings": [
+  "Readings": [
     "さまに",
     "ように"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-2aa55e2235f8d6147f81cf852588528f0f824332daa85426cf485cc5.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-2aa55e2235f8d6147f81cf852588528f0f824332daa85426cf485cc5.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "hypertts-4af8bca40fcd47ea64e09549bafa98e255b64f2c52c4330855275607.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-4af8bca40fcd47ea64e09549bafa98e255b64f2c52c4330855275607.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ように",
-      "isOwned": false
+      "Text": "ように",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 39,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=IE7WgIOOGbM&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=31\">Cure Dolly Lesson 28: You ni- one key to all the main uses!</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 39,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=IE7WgIOOGbM&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=31\">Cure Dolly Lesson 28: You ni- one key to all the main uses!</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "みたいに",
-        "disambiguation": ""
+        "Text": "みたいに",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "in-order-to-(e.g.-meet-goal)/so-that/take-care-(so-as) | hoping-or-wishing-for-something",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "in-order-to-(e.g.-meet-goal)/so-that/take-care-(so-as) | hoping-or-wishing-for-something",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "0bbdd2f2-1c97-4138-85ce-80b365582a29",
-  "tags": [
+  "Id": "0bbdd2f2-1c97-4138-85ce-80b365582a29",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,49 +1,49 @@
 {
-  "question": {
-    "text": "んだ",
-    "disambiguation": "た"
+  "Question": {
+    "Text": "んだ",
+    "Disambiguation": "た"
   },
-  "corpusAnswer": "_-{ed}/<tag>{past-tense}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "_-{ed}/<tag>{past-tense}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "んだ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-4c60d55cfeb46f85d1acf202cf2dc583d6469322ff6f8f7fe6024a05.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-4c60d55cfeb46f85d1acf202cf2dc583d6469322ff6f8f7fe6024a05.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "だ",
-      "isOwned": false
+      "Text": "だ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 270,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 270,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -59,36 +59,36 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "だもん",
-        "disambiguation": ""
+        "Text": "だもん",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "the-expectation-is-that-.../the-reason-is-that-.../the-fact-is-that-.../the-explanation-is-that-.../it-is-that-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "the-expectation-is-that-.../the-reason-is-that-.../the-fact-is-that-.../the-explanation-is-that-.../it-is-that-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "b4ea9553-0c0b-491e-ae0b-95c025484070",
-  "tags": [
+  "Id": "b4ea9553-0c0b-491e-ae0b-95c025484070",
+  "Tags": [
     "-::vocab::matching::uses::required-prefix",
     "source::jastudio"
   ]

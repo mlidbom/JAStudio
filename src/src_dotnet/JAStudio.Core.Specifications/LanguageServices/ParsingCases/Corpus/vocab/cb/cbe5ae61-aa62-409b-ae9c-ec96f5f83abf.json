@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "それなのに",
-    "disambiguation": ""
+  "Question": {
+    "Text": "それなのに",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "and-yet/but-even-so/despite-this/however",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "and-yet/but-even-so/despite-this/however",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "それ",
-        "disambiguation": ""
+        "Text": "それ",
+        "Disambiguation": ""
       },
       {
-        "text": "なのに",
-        "disambiguation": ""
+        "Text": "なのに",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "それなのに"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 12,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "and-yet/despite-this/but-even-so/but-even-then/however/nevertheless/for-all-that/notwithstanding-that",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "and-yet/despite-this/but-even-so/but-even-then/however/nevertheless/for-all-that/notwithstanding-that",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_それなのに_それなのに_2023-08-21-16-45-35.mp3"
+        "FileName": "yomichan_audio_それなのに_それなのに_2023-08-21-16-45-35.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "cbe5ae61-aa62-409b-ae9c-ec96f5f83abf",
-  "tags": [
+  "Id": "cbe5ae61-aa62-409b-ae9c-ec96f5f83abf",
+  "Tags": [
     "source::yomitan"
   ]
 }

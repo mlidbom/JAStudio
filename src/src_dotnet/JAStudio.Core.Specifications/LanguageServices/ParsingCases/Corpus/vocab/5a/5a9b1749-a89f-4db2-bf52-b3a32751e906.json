@@ -1,73 +1,73 @@
 {
-  "question": {
-    "text": "言える",
-    "disambiguation": ""
+  "Question": {
+    "Text": "言える",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: be-{able/possible}-to-say\n<tag>arch:</tag>said/have-said",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: be-{able/possible}-to-say\n<tag>arch:</tag>said/have-said",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "言う",
-        "disambiguation": ""
+        "Text": "言う",
+        "Disambiguation": ""
       },
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いえる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb"
   ],
-  "register": [
+  "Register": [
     "archaic"
   ],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "云える",
-      "isOwned": false
+      "Text": "云える",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 64,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 64,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to-be:{possible-to-say/able-to-say} | said/have-said",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to-be:{possible-to-say/able-to-say} | said/have-said",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-02-28-17-05-31-922.mp3"
+        "FileName": "yomitan_audio_2025-02-28-17-05-31-922.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5a9b1749-a89f-4db2-bf52-b3a32751e906",
-  "tags": [
+  "Id": "5a9b1749-a89f-4db2-bf52-b3a32751e906",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::yomitan",
     "tmp::godan-potential"

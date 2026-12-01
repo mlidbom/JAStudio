@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "考え",
-    "disambiguation": ""
+  "Question": {
+    "Text": "考え",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "thinking/view/opinion | idea | intention | judgement/reflection | wish/hope",
-  "explanation": "masu stem",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "thinking/view/opinion | idea | intention | judgement/reflection | wish/hope",
+  "Explanation": "masu stem",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かんがえ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 37,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 37,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "thinking/thought/view/opinion/concept | idea/notion/imagination | intention/plan/design | consideration/judgement/deliberation/reflection | wish/hope/expectation",
-    "mnemonic": "This is a noun version of <kanji>think</kanji>. What is \"a think\"? It's a <vocabulary>thought</vocabulary>.",
-    "readingMnemonic": "You learned this reading with <ja>考える</ja>, just cut off the <ja>る</ja>!",
-    "audio": [
+  "SourceData": {
+    "Answer": "thinking/thought/view/opinion/concept | idea/notion/imagination | intention/plan/design | consideration/judgement/deliberation/reflection | wish/hope/expectation",
+    "Mnemonic": "This is a noun version of <kanji>think</kanji>. What is \"a think\"? It's a <vocabulary>thought</vocabulary>.",
+    "ReadingMnemonic": "You learned this reading with <ja>考える</ja>, just cut off the <ja>る</ja>!",
+    "Audio": [
       {
-        "fileName": "考え_b.mp3",
-        "voiceGender": "male"
+        "FileName": "考え_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "考え_g.mp3",
-        "voiceGender": "female"
+        "FileName": "考え_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "20c3e5fb-f923-4aad-9b52-bdcb7c314d68",
-  "tags": [
+  "Id": "20c3e5fb-f923-4aad-9b52-bdcb7c314d68",
+  "Tags": [
     "source::wani::level::07"
   ]
 }

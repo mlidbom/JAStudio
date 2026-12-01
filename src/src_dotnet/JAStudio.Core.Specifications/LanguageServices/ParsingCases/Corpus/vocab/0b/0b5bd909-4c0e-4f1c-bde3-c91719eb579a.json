@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "を",
-    "disambiguation": ""
+  "Question": {
+    "Text": "を",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{direct-object}</tag>/that/which | <tag>{domain-of-{physical/time}-movement}</tag>/on/through/from/while/during",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>{direct-object}</tag>/that/which | <tag>{domain-of-{physical/time}-movement}</tag>/on/through/from/while/during",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "を"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "katakana_45_wo.mp3"
+      "FileName": "katakana_45_wo.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 10527,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.japanesewithanime.com/2019/05/wo-particle.html\">を Particle | Japanese with Anime</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 10527,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.japanesewithanime.com/2019/05/wo-particle.html\">を Particle | Japanese with Anime</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "に",
-        "disambiguation": ""
+        "Text": "に",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "indicates-direct-object-of-action | indicates-subject-of-causative-expression | indicates-an-area-traversed | indicates-time-(period)-over-which-action-takes-place | indicates-point-of-departure-or-separation-of-action | indicates-object-of-desire,-like,-hate,-etc.",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "indicates-direct-object-of-action | indicates-subject-of-causative-expression | indicates-an-area-traversed | indicates-time-(period)-over-which-action-takes-place | indicates-point-of-departure-or-separation-of-action | indicates-object-of-desire,-like,-hate,-etc.",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "0b5bd909-4c0e-4f1c-bde3-c91719eb579a",
-  "tags": [
+  "Id": "0b5bd909-4c0e-4f1c-bde3-c91719eb579a",
+  "Tags": [
     "source::yomitan"
   ]
 }

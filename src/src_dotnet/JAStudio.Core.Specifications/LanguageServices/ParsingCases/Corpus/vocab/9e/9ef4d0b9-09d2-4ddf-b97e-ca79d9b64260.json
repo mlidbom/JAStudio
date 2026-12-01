@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "悪い",
-    "disambiguation": ""
+  "Question": {
+    "Text": "悪い",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "bad/poor | at-fault/to-blame | evil/sinful | bad-at | sorry/my-bad",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "bad/poor | at-fault/to-blame | evil/sinful | bad-at | sorry/my-bad",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "わるい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "惡い",
-      "isOwned": false
+      "Text": "惡い",
+      "IsOwned": false
     },
     {
-      "text": "惡るい",
-      "isOwned": false
+      "Text": "惡るい",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 352,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 352,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "bad/poor/undesirable | poor-(quality)/inferior/insufficient | evil/sinful | ugly/not-beautiful | at-fault/to-blame/in-the-wrong | bad-(at-doing-something) | unprofitable/unbeneficial | sorry/(my)-bad/unforgivable",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>bad</kanji>? It's also <vocabulary>bad</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nDo you know how in the Mario universe all the <vocabulary>bad</vocabulary> versions are called \"<reading>WARU</reading>\" (<ja>わる</ja>)? For example: \"WARUIJI\" and \"WARIO.\" That's because they are bad. They come from this kanji. So, if you ever need to remember this reading, just think back to Wario and Waruigi.",
-    "audio": [
+  "SourceData": {
+    "Answer": "bad/poor/undesirable | poor-(quality)/inferior/insufficient | evil/sinful | ugly/not-beautiful | at-fault/to-blame/in-the-wrong | bad-(at-doing-something) | unprofitable/unbeneficial | sorry/(my)-bad/unforgivable",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>bad</kanji>? It's also <vocabulary>bad</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nDo you know how in the Mario universe all the <vocabulary>bad</vocabulary> versions are called \"<reading>WARU</reading>\" (<ja>わる</ja>)? For example: \"WARUIJI\" and \"WARIO.\" That's because they are bad. They come from this kanji. So, if you ever need to remember this reading, just think back to Wario and Waruigi.",
+    "Audio": [
       {
-        "fileName": "悪い_b.mp3",
-        "voiceGender": "male"
+        "FileName": "悪い_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "悪い_g.mp3",
-        "voiceGender": "female"
+        "FileName": "悪い_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9ef4d0b9-09d2-4ddf-b97e-ca79d9b64260",
-  "tags": [
+  "Id": "9ef4d0b9-09d2-4ddf-b97e-ca79d9b64260",
+  "Tags": [
     "source::wani::level::12"
   ]
 }

@@ -1,73 +1,73 @@
 {
-  "question": {
-    "text": "降りる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "降りる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: descend/go-down | get-off | step-down/retire | form(dew/frost/mist) ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: descend/go-down | get-off | step-down/retire | form(dew/frost/mist) ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おりる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "下りる",
-      "isOwned": false
+      "Text": "下りる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 37,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 37,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "降ろす",
-        "disambiguation": ""
+        "Text": "降ろす",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: {descend-(e.g.-a-mountain)/go-down/come-down} | {alight-(e.g.-from-bus)/get-off/disembark/dismount} | {step-down/retire/give-up/quit/fold} | be-{granted/issued/given} | form-(of-frost,-dew,-mist,-etc.) | be-passed-(from-the-body;-e.g.-of-a-roundworm)",
-    "mnemonic": "The kanji is <kanji>descend</kanji>, but this verb vocab word is <vocabulary>to get off</vocabulary>, as in, to get off the train, or to get out of the car. If you think about trains back in the day, you had to descend down to the platform to get out of them, which is how this word became what it is. You know that this word is the \"to get off\" word because once you get off the train, you enter the <reading>real</reading> (<ja>りる</ja>) world, where hardships are real and not as comfy as the train.",
-    "readingMnemonic": "The reading is unlike anything you've seen with this kanji. Just think about how you have <vocabulary>to get off</vocabulary> at <reading>O</reading>-station. None of the other letters are your stop. Just <reading>O</reading>-Station (<ja>お</ja>).",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: {descend-(e.g.-a-mountain)/go-down/come-down} | {alight-(e.g.-from-bus)/get-off/disembark/dismount} | {step-down/retire/give-up/quit/fold} | be-{granted/issued/given} | form-(of-frost,-dew,-mist,-etc.) | be-passed-(from-the-body;-e.g.-of-a-roundworm)",
+    "Mnemonic": "The kanji is <kanji>descend</kanji>, but this verb vocab word is <vocabulary>to get off</vocabulary>, as in, to get off the train, or to get out of the car. If you think about trains back in the day, you had to descend down to the platform to get out of them, which is how this word became what it is. You know that this word is the \"to get off\" word because once you get off the train, you enter the <reading>real</reading> (<ja>りる</ja>) world, where hardships are real and not as comfy as the train.",
+    "ReadingMnemonic": "The reading is unlike anything you've seen with this kanji. Just think about how you have <vocabulary>to get off</vocabulary> at <reading>O</reading>-station. None of the other letters are your stop. Just <reading>O</reading>-Station (<ja>お</ja>).",
+    "Audio": [
       {
-        "fileName": "降りる_b.mp3",
-        "voiceGender": "male"
+        "FileName": "降りる_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "降りる_g.mp3",
-        "voiceGender": "female"
+        "FileName": "降りる_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "3387f994-7d88-438a-81fa-b6973000299b",
-  "tags": [
+  "Id": "3387f994-7d88-438a-81fa-b6973000299b",
+  "Tags": [
     "source::wani::level::36"
   ]
 }

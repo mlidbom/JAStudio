@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "なぜか",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なぜか",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "for-some-reason/somehow/I-wonder-why/without-knowing-why",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "for-some-reason/somehow/I-wonder-why/without-knowing-why",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "なぜ",
-        "disambiguation": ""
+        "Text": "なぜ",
+        "Disambiguation": ""
       },
       {
-        "text": "か",
-        "disambiguation": ""
+        "Text": "か",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なぜか"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "何故か",
-      "isOwned": false
+      "Text": "何故か",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 18,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 18,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "なぜだか",
-        "disambiguation": ""
+        "Text": "なぜだか",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "somehow/for-some-reason/without-knowing-why",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "somehow/for-some-reason/without-knowing-why",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_なぜか_何故か_2023-08-28-12-59-23.mp3"
+        "FileName": "yomichan_audio_なぜか_何故か_2023-08-28-12-59-23.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ac0b9ddc-b0ac-44a1-ae81-693eb675f20b",
-  "tags": [
+  "Id": "ac0b9ddc-b0ac-44a1-ae81-693eb675f20b",
+  "Tags": [
     "source::yomitan"
   ]
 }

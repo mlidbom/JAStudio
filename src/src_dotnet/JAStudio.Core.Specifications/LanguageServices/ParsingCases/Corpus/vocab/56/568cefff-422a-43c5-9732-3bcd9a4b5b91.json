@@ -1,94 +1,94 @@
 {
-  "question": {
-    "text": "行った",
-    "disambiguation": ""
+  "Question": {
+    "Text": "行った",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "went/left | turned-out/went",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "went/left | turned-out/went",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "行く",
-        "disambiguation": ""
+        "Text": "行く",
+        "Disambiguation": ""
       },
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いった"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-83f8a8df565c70e18b8da1ae53fabe0bc04dcf8174a2ddd7ff044a17.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-83f8a8df565c70e18b8da1ae53fabe0bc04dcf8174a2ddd7ff044a17.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "いった",
-      "isOwned": false
+      "Text": "いった",
+      "IsOwned": false
     },
     {
-      "text": "往った",
-      "isOwned": false
+      "Text": "往った",
+      "IsOwned": false
     },
     {
-      "text": "逝った",
-      "isOwned": false
+      "Text": "逝った",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 138,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 138,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [
+    "Flags": [
       "isCompositionallyTransparentCompound"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "fact": "matchedByItsSurface"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "568cefff-422a-43c5-9732-3bcd9a4b5b91",
-  "tags": [
+  "Id": "568cefff-422a-43c5-9732-3bcd9a4b5b91",
+  "Tags": [
     "source::jastudio"
   ]
 }

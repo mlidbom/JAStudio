@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "なぜかというと",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なぜかというと",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "because/the-reason-why-is/If-you-ask-why",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "because/the-reason-why-is/If-you-ask-why",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "なぜか",
-        "disambiguation": ""
+        "Text": "なぜか",
+        "Disambiguation": ""
       },
       {
-        "text": "というと",
-        "disambiguation": ""
+        "Text": "というと",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なぜかというと"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "何故かと言うと",
-      "isOwned": false
+      "Text": "何故かと言うと",
+      "IsOwned": false
     },
     {
-      "text": "なぜかと言うと",
-      "isOwned": false
+      "Text": "なぜかと言うと",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "because/the-reason-why-is",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "because/the-reason-why-is",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-05-18-09-32-36-561.mp3"
+        "FileName": "yomitan_audio_2025-05-18-09-32-36-561.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "09ef99b5-9072-4895-b867-23c36a6f7642",
-  "tags": [
+  "Id": "09ef99b5-9072-4895-b867-23c36a6f7642",
+  "Tags": [
     "source::yomitan"
   ]
 }

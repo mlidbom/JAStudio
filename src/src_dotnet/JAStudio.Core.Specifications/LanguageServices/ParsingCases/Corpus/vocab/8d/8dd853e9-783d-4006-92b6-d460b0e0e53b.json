@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "替える",
-    "disambiguation": ""
+  "Question": {
+    "Text": "替える",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} replace-with-sth-new | substitute-sth-for-sth-else | exchange/convert-into",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} replace-with-sth-new | substitute-sth-for-sth-else | exchange/convert-into",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かえる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "換える",
-      "isOwned": false
+      "Text": "換える",
+      "IsOwned": false
     },
     {
-      "text": "代える",
-      "isOwned": false
+      "Text": "代える",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 9,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "代える",
-        "disambiguation": ""
+        "Text": "代える",
+        "Disambiguation": ""
       },
       {
-        "text": "変える",
-        "disambiguation": ""
+        "Text": "変える",
+        "Disambiguation": ""
       },
       {
-        "text": "換える",
-        "disambiguation": ""
+        "Text": "換える",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} replace | exchange/interchange | substitute",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>replace</kanji> so the verb vocab version is <vocabulary>to replace</vocabulary>. You know that you're doing the replacing because of the <reading>air</reading> (<ja>える</ja>). You're replacing the air as quickly as you can because if you don't you wouldn't be able to breathe in this small room.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} replace | exchange/interchange | substitute",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>replace</kanji> so the verb vocab version is <vocabulary>to replace</vocabulary>. You know that you're doing the replacing because of the <reading>air</reading> (<ja>える</ja>). You're replacing the air as quickly as you can because if you don't you wouldn't be able to breathe in this small room.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
       {
-        "fileName": "替える_b.mp3",
-        "voiceGender": "male"
+        "FileName": "替える_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "替える_g.mp3",
-        "voiceGender": "female"
+        "FileName": "替える_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "8dd853e9-783d-4006-92b6-d460b0e0e53b",
-  "tags": [
+  "Id": "8dd853e9-783d-4006-92b6-d460b0e0e53b",
+  "Tags": [
     "source::wani::level::25"
   ]
 }

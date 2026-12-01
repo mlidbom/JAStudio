@@ -50,12 +50,12 @@ public class When_two_sentences_are_given_the_same_incorrect_and_hidden_matches_
    StoredMatches TheStoredMatchesOf(SentenceNote sentence)
    {
       using var stored = JsonDocument.Parse(TheStoredFileOf(sentence));
-      var configuration = stored.RootElement.GetProperty("configuration");
-      return new StoredMatches(TheStored(configuration.GetProperty("incorrectMatches")), TheStored(configuration.GetProperty("hiddenMatches")));
+      var configuration = stored.RootElement.GetProperty("Configuration");
+      return new StoredMatches(TheStored(configuration.GetProperty("IncorrectMatches")), TheStored(configuration.GetProperty("HiddenMatches")));
    }
 
    static IReadOnlyList<StoredMatch> TheStored(JsonElement matches) =>
-      [.. matches.EnumerateArray().Select(it => new StoredMatch(it.GetProperty("word").GetString(), it.GetProperty("index").GetInt32()))];
+      [.. matches.EnumerateArray().Select(it => new StoredMatch(it.GetProperty("Word").GetString(), it.GetProperty("Index").GetInt32()))];
 
    /// <summary>A sentence's incorrect and hidden matches, as its file holds them.</summary>
    record StoredMatches(IReadOnlyList<StoredMatch> IncorrectMatches, IReadOnlyList<StoredMatch> HiddenMatches);

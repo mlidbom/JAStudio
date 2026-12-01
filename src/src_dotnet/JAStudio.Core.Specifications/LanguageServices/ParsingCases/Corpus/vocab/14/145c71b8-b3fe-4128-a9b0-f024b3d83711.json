@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "黙る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "黙る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: become-silent/hold-one's-tongue",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: become-silent/hold-one's-tongue",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だまる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 35,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 35,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: be-silent/say-nothing",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>shut up</kanji> so the verb vocab version is <vocabulary>to shut up</vocabulary>.",
-    "readingMnemonic": "You need to <reading>damn</reading> (<ja>だま</ja>) your mouth shut and shut up.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: be-silent/say-nothing",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>shut up</kanji> so the verb vocab version is <vocabulary>to shut up</vocabulary>.",
+    "ReadingMnemonic": "You need to <reading>damn</reading> (<ja>だま</ja>) your mouth shut and shut up.",
+    "Audio": [
       {
-        "fileName": "黙る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "黙る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "黙る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "黙る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "145c71b8-b3fe-4128-a9b0-f024b3d83711",
-  "tags": [
+  "Id": "145c71b8-b3fe-4128-a9b0-f024b3d83711",
+  "Tags": [
     "source::wani::level::46"
   ]
 }

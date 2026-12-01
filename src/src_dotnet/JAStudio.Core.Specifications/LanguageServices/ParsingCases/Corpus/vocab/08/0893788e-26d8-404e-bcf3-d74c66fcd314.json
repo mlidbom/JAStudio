@@ -1,59 +1,59 @@
 {
-  "question": {
-    "text": "ませ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ませ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{polite-imperative}</tag>/please | <tag>{increased-politeness-marker}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>{polite-imperative}</tag>/please | <tag>{increased-politeness-marker}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ます",
-        "disambiguation": ""
+        "Text": "ます",
+        "Disambiguation": ""
       },
       {
-        "text": "え",
-        "disambiguation": "imperative"
+        "Text": "え",
+        "Disambiguation": "imperative"
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ませ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "na-adjective",
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-475448d420c68863e2758e3f3e951c5ebbdf54b5e42ea5a2f5a59825.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-MayuNeural",
-      "voiceGender": "female"
+      "FileName": "hypertts-475448d420c68863e2758e3f3e951c5ebbdf54b5e42ea5a2f5a59825.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-MayuNeural",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "まし",
-      "isOwned": false
+      "Text": "まし",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 21,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 21,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -68,26 +68,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "please | used-to-increase-the-politeness-of-a-greeting",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "please | used-to-increase-the-politeness-of-a-greeting",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "0893788e-26d8-404e-bcf3-d74c66fcd314",
-  "tags": [
+  "Id": "0893788e-26d8-404e-bcf3-d74c66fcd314",
+  "Tags": [
     "-::vocab::matching::uses::suffix-is-not",
     "source::yomitan"
   ]

@@ -1,41 +1,41 @@
 {
-  "question": {
-    "text": "する",
-    "disambiguation": ""
+  "Question": {
+    "Text": "する",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{:} do | practice | be/manifest | occur | turn-into | make | wear",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{:} do | practice | be/manifest | occur | turn-into | make | wear",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "する"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "intransitive",
     "suru verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "為る",
-      "isOwned": false
+      "Text": "為る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 7237,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.japanesewithanime.com/2020/09/eventivizers.html?m=1\">Eventivizers | Japanese with Anime</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 7237,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.japanesewithanime.com/2020/09/eventivizers.html?m=1\">Eventivizers | Japanese with Anime</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -50,73 +50,73 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "なる",
-        "disambiguation": ""
+        "Text": "なる",
+        "Disambiguation": ""
       },
       {
-        "text": "成る",
-        "disambiguation": ""
+        "Text": "成る",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "いたす",
-        "disambiguation": ""
+        "Text": "いたす",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "うとする",
-        "disambiguation": ""
+        "Text": "うとする",
+        "Disambiguation": ""
       },
       {
-        "text": "がする",
-        "disambiguation": ""
+        "Text": "がする",
+        "Disambiguation": ""
       },
       {
-        "text": "くする",
-        "disambiguation": ""
+        "Text": "くする",
+        "Disambiguation": ""
       },
       {
-        "text": "とする",
-        "disambiguation": ""
+        "Text": "とする",
+        "Disambiguation": ""
       },
       {
-        "text": "にする",
-        "disambiguation": ""
+        "Text": "にする",
+        "Disambiguation": ""
       },
       {
-        "text": "ようとする",
-        "disambiguation": ""
+        "Text": "ようとする",
+        "Disambiguation": ""
       },
       {
-        "text": "をする",
-        "disambiguation": ""
+        "Text": "をする",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "<tag><ja>為る</ja></tag>:: to{?}{do/carry-out/perform} | to{?}{cause-to-become/make-(into)/turn-(into)} | to{?}{serve-as/act-as/work-as} | to{?}wear-(clothes,-a-facial-expression,-etc.) | to{?}{judge-as-being/view-as-being/think-of-as/treat-as/use-as} | to{?}{decide-on/choose} | to-be:sensed-(of-a-smell,-noise,-etc.) | to-be:(in-a-state,-condition,-etc.) | to:{be-worth/cost} | to:{pass-(of-time)/elapse} | to{}place,-or-raise,-person-A-to-a-post-or-status-B | to{}{transform-A-to-B/make-A-into-B/exchange-A-for-B} | to{}{make-use-of-A-for-B/view-A-as-B/handle-A-as-if-it-were-B} | to{}feel-A-about-B | verbalizing-suffix-(applies-to-nouns-noted-in-this-dictionary-with-the-part-of-speech-\"vs\") | creates-a-humble-verb-(after-a-noun-prefixed-with-\"o\"-or-\"go\") | to{?}{be-just-about-to/be-just-starting-to/try-to/attempt-to}\n<tag><ja>掏る</ja></tag>:: to{} pickpocket/steal",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>為る</ja></tag>:: to{?}{do/carry-out/perform} | to{?}{cause-to-become/make-(into)/turn-(into)} | to{?}{serve-as/act-as/work-as} | to{?}wear-(clothes,-a-facial-expression,-etc.) | to{?}{judge-as-being/view-as-being/think-of-as/treat-as/use-as} | to{?}{decide-on/choose} | to-be:sensed-(of-a-smell,-noise,-etc.) | to-be:(in-a-state,-condition,-etc.) | to:{be-worth/cost} | to:{pass-(of-time)/elapse} | to{}place,-or-raise,-person-A-to-a-post-or-status-B | to{}{transform-A-to-B/make-A-into-B/exchange-A-for-B} | to{}{make-use-of-A-for-B/view-A-as-B/handle-A-as-if-it-were-B} | to{}feel-A-about-B | verbalizing-suffix-(applies-to-nouns-noted-in-this-dictionary-with-the-part-of-speech-\"vs\") | creates-a-humble-verb-(after-a-noun-prefixed-with-\"o\"-or-\"go\") | to{?}{be-just-about-to/be-just-starting-to/try-to/attempt-to}\n<tag><ja>掏る</ja></tag>:: to{} pickpocket/steal",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "f85269d83d8dd53f90bdf9f959e65460-a57db3058906b0f71bfc5998f192c060b72e77da.mp3"
+        "FileName": "f85269d83d8dd53f90bdf9f959e65460-a57db3058906b0f71bfc5998f192c060b72e77da.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "2ae61cd0-5be8-4599-b48d-a78f97423ddb",
-  "tags": [
+  "Id": "2ae61cd0-5be8-4599-b48d-a78f97423ddb",
+  "Tags": [
     "-::vocab::matching::uses::prefix-is-not",
     "source::core2000::step01"
   ]

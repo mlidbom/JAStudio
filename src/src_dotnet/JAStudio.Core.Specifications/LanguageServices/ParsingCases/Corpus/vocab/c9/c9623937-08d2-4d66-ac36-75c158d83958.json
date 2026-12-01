@@ -1,103 +1,103 @@
 {
-  "question": {
-    "text": "えた",
-    "disambiguation": ""
+  "Question": {
+    "Text": "えた",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "could_/was-able-to-_/was-possible-to-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "could_/was-able-to-_/was-possible-to-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       },
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "えた"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-3ada626dd68d62f9f150cb362a9eef4b0f815009d62449b1715ac6cf.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-3ada626dd68d62f9f150cb362a9eef4b0f815009d62449b1715ac6cf.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "けた",
-      "isOwned": false
+      "Text": "けた",
+      "IsOwned": false
     },
     {
-      "text": "せた",
-      "isOwned": false
+      "Text": "せた",
+      "IsOwned": false
     },
     {
-      "text": "てた",
-      "isOwned": true
+      "Text": "てた",
+      "IsOwned": true
     },
     {
-      "text": "ねた",
-      "isOwned": false
+      "Text": "ねた",
+      "IsOwned": false
     },
     {
-      "text": "へた",
-      "isOwned": false
+      "Text": "へた",
+      "IsOwned": false
     },
     {
-      "text": "めた",
-      "isOwned": false
+      "Text": "めた",
+      "IsOwned": false
     },
     {
-      "text": "れた",
-      "isOwned": false
+      "Text": "れた",
+      "IsOwned": false
     },
     {
-      "text": "げた",
-      "isOwned": false
+      "Text": "げた",
+      "IsOwned": false
     },
     {
-      "text": "ぜた",
-      "isOwned": false
+      "Text": "ぜた",
+      "IsOwned": false
     },
     {
-      "text": "でた",
-      "isOwned": false
+      "Text": "でた",
+      "IsOwned": false
     },
     {
-      "text": "べた",
-      "isOwned": false
+      "Text": "べた",
+      "IsOwned": false
     },
     {
-      "text": "ぺた",
-      "isOwned": false
+      "Text": "ぺた",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 329,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 329,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -112,26 +112,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "c9623937-08d2-4d66-ac36-75c158d83958",
-  "tags": [
+  "Id": "c9623937-08d2-4d66-ac36-75c158d83958",
+  "Tags": [
     "source::jastudio"
   ]
 }

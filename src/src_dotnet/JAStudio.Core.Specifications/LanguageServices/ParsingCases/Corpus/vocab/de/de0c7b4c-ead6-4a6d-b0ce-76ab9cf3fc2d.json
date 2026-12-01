@@ -1,82 +1,82 @@
 {
-  "question": {
-    "text": "何",
-    "disambiguation": ""
+  "Question": {
+    "Text": "何",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "what | what's-with/why | | <tag>col:</tag>dick\n<tag>int:</tag>not-at-all | its-fine | what? | what!?/hey!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "what | what's-with/why | | <tag>col:</tag>dick\n<tag>int:</tag>not-at-all | its-fine | what? | what!?/hey!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なに",
     "なん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "no-adjective",
     "pronoun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "なん",
-      "isOwned": false
+      "Text": "なん",
+      "IsOwned": false
     },
     {
-      "text": "なに",
-      "isOwned": false
+      "Text": "なに",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2800,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 2800,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>なに</read>:: what | you-know-what/that-thing | whatsit/whachamacallit/what's-his-name/what's-her-name | (not)-at-all/(not)-in-the-slightest | what?/huh? | hey! | oh,-no-(it's-fine)/why-(it's-nothing)/oh-(certainly-not)\n<read>なん</read>:: what | how-many | many/a-lot-of | several/a-few/some",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading for this word is the same as the reading you learned with the kanji. What? Yeah, that's what.",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>なに</read>:: what | you-know-what/that-thing | whatsit/whachamacallit/what's-his-name/what's-her-name | (not)-at-all/(not)-in-the-slightest | what?/huh? | hey! | oh,-no-(it's-fine)/why-(it's-nothing)/oh-(certainly-not)\n<read>なん</read>:: what | how-many | many/a-lot-of | several/a-few/some",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading for this word is the same as the reading you learned with the kanji. What? Yeah, that's what.",
+    "Audio": [
       {
-        "fileName": "Wani_2781_なに_male.mp3",
-        "voiceGender": "male"
+        "FileName": "Wani_2781_なに_male.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "Wani_2781_なん_male.mp3",
-        "voiceGender": "male"
+        "FileName": "Wani_2781_なん_male.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "Wani_2781_なに_female.mp3",
-        "voiceGender": "female"
+        "FileName": "Wani_2781_なに_female.mp3",
+        "VoiceGender": "female"
       },
       {
-        "fileName": "Wani_2781_なん_female.mp3",
-        "voiceGender": "female"
+        "FileName": "Wani_2781_なん_female.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "de0c7b4c-ead6-4a6d-b0ce-76ab9cf3fc2d",
-  "tags": [
+  "Id": "de0c7b4c-ead6-4a6d-b0ce-76ab9cf3fc2d",
+  "Tags": [
     "source::wani::level::05"
   ]
 }

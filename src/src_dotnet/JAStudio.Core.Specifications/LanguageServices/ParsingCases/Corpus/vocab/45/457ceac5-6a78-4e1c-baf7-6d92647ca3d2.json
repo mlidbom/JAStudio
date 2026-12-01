@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "結構",
-    "disambiguation": ""
+  "Question": {
+    "Text": "結構",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "rather/quite | sufficient/no-thank-you",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "rather/quite | sufficient/no-thank-you",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "けっこう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "na-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "けっこう",
-      "isOwned": false
+      "Text": "けっこう",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 70,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 70,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "kekko-desu-nhung-cau-noi-vua-co-nghia-tu-choi-vua-co-nghia-dong-y-trong-tieng-nhat.png",
-      "altText": "Câu nói vừa đồng ý vừa từ chối - Lý do người Nhật thích dùng - Nhật Ngữ  Hướng Minh"
+      "FileName": "kekko-desu-nhung-cau-noi-vua-co-nghia-tu-choi-vua-co-nghia-dong-y-trong-tieng-nhat.png",
+      "AltText": "Câu nói vừa đồng ý vừa từ chối - Lý do người Nhật thích dùng - Nhật Ngữ  Hướng Minh"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "splendid/nice/wonderful/delicious/sweet | sufficient/fine-(in-the-sense-of-\"I'm-fine\")/(by-implication)-no-thank-you | well-enough/OK/tolerable | quite/reasonably/fairly/tolerably | construction/architecture",
-    "mnemonic": "<kanji>Bind</kanji> and <kanji>set up</kanji> everything so it is <vocabulary>fairly</vocabulary> <vocabulary>fine</vocabulary> and <vocabulary>alright</vocabulary>. This word is used like this:\n\n\"That's fine, no more\" <ja>結構です</ja>\n\"It's fairly big\" <ja>結構大きい</ja>\n\"It's alright\" <ja>結構です</ja>\n\netc.",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well. The <ja>けつ</ja> shortens to <ja>けっ</ja>.",
-    "audio": [
+  "SourceData": {
+    "Answer": "splendid/nice/wonderful/delicious/sweet | sufficient/fine-(in-the-sense-of-\"I'm-fine\")/(by-implication)-no-thank-you | well-enough/OK/tolerable | quite/reasonably/fairly/tolerably | construction/architecture",
+    "Mnemonic": "<kanji>Bind</kanji> and <kanji>set up</kanji> everything so it is <vocabulary>fairly</vocabulary> <vocabulary>fine</vocabulary> and <vocabulary>alright</vocabulary>. This word is used like this:\n\n\"That's fine, no more\" <ja>結構です</ja>\n\"It's fairly big\" <ja>結構大きい</ja>\n\"It's alright\" <ja>結構です</ja>\n\netc.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well. The <ja>けつ</ja> shortens to <ja>けっ</ja>.",
+    "Audio": [
       {
-        "fileName": "結構_b.mp3",
-        "voiceGender": "male"
+        "FileName": "結構_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "結構_g.mp3",
-        "voiceGender": "female"
+        "FileName": "結構_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "457ceac5-6a78-4e1c-baf7-6d92647ca3d2",
-  "tags": [
+  "Id": "457ceac5-6a78-4e1c-baf7-6d92647ca3d2",
+  "Tags": [
     "source::wani::level::25"
   ]
 }

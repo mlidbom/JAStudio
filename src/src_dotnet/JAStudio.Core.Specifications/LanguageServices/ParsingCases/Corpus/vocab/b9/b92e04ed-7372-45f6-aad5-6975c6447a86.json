@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "たら",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たら",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "if/when/should-there-be | when-it-comes-to | _-{would/could}-{be/have}?\n<tag>s.end:</tag>why-not/how-about | <tag>ったら:</tag>I-tell-you!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "if/when/should-there-be | when-it-comes-to | _-{would/could}-{be/have}?\n<tag>s.end:</tag>why-not/how-about | <tag>ったら:</tag>I-tell-you!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たら"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "だら",
-      "isOwned": false
+      "Text": "だら",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1033,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 1033,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "ったら",
-        "disambiguation": ""
+        "Text": "ったら",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "indicates-supposition/if-...-then/when/after | (typically-after-someone's-name)-indicates-exasperation",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "indicates-supposition/if-...-then/when/after | (typically-after-someone's-name)-indicates-exasperation",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_たら_たら_2023-07-20-12-02-12.mp3"
+        "FileName": "yomichan_audio_たら_たら_2023-07-20-12-02-12.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b92e04ed-7372-45f6-aad5-6975c6447a86",
-  "tags": [
+  "Id": "b92e04ed-7372-45f6-aad5-6975c6447a86",
+  "Tags": [
     "source::yomitan"
   ]
 }

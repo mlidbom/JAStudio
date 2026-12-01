@@ -1,69 +1,69 @@
 {
-  "question": {
-    "text": "黙れ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "黙れ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "shut-up!/be-quiet! | <tag>stem:</tag>to-be-able-to-be-quiet",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "shut-up!/be-quiet! | <tag>stem:</tag>to-be-able-to-be-quiet",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "黙る",
-        "disambiguation": ""
+        "Text": "黙る",
+        "Disambiguation": ""
       },
       {
-        "text": "え",
-        "disambiguation": ""
+        "Text": "え",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Readings": [],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "A_Girls'_Last_Tour_S01_05_0.03.23.828-0.03.24.662.mp3"
+      "FileName": "A_Girls'_Last_Tour_S01_05_0.03.23.828-0.03.24.662.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 6,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Forms": [],
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "StartsInAGodanImperative"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "f162db2e-13e3-4e22-9994-7ad5be6df7e7",
-  "tags": [
+  "Id": "f162db2e-13e3-4e22-9994-7ad5be6df7e7",
+  "Tags": [
     "source::jastudio",
     "tmp::godan_imperative"
   ]

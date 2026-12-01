@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "食べる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "食べる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} eat | {live-on/live-off/subsist-on}(salary..)",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} eat | {live-on/live-off/subsist-on}(salary..)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たべる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "喰べる",
-      "isOwned": false
+      "Text": "喰べる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 569,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 569,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} eat | live-on-(e.g.-a-salary)/live-off/subsist-on",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>eat</kanji> so the verb version is <vocabulary>to eat</vocabulary>.",
-    "readingMnemonic": "You have to remember the <ja>た</ja> portion if you want to be able to read this word, which uses the kun'yomi reading. Think about yourself <vocabulary>eat</vocabulary>ing some <reading>ta</reading>cos (<ja>た</ja>). Imagine yourself eating it, that raw beef taste in your mouth (either like it or hate it).",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} eat | live-on-(e.g.-a-salary)/live-off/subsist-on",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>eat</kanji> so the verb version is <vocabulary>to eat</vocabulary>.",
+    "ReadingMnemonic": "You have to remember the <ja>た</ja> portion if you want to be able to read this word, which uses the kun'yomi reading. Think about yourself <vocabulary>eat</vocabulary>ing some <reading>ta</reading>cos (<ja>た</ja>). Imagine yourself eating it, that raw beef taste in your mouth (either like it or hate it).",
+    "Audio": [
       {
-        "fileName": "食べる_b.mp3",
-        "voiceGender": "male"
+        "FileName": "食べる_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "食べる_g.mp3",
-        "voiceGender": "female"
+        "FileName": "食べる_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5118b117-8c7a-4921-a78b-2b4717227e32",
-  "tags": [
+  "Id": "5118b117-8c7a-4921-a78b-2b4717227e32",
+  "Tags": [
     "source::wani::level::06"
   ]
 }

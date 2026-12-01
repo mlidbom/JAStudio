@@ -1,81 +1,81 @@
 {
-  "question": {
-    "text": "だって",
-    "disambiguation": ""
+  "Question": {
+    "Text": "だって",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "because/after-all | but | even/too/as-well/also\r\n\"is/are\" | I-hear/they-say | {you}-{say/mean} | <tag>s.end:</tag>_-said",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "because/after-all | but | even/too/as-well/also\r\n\"is/are\" | I-hear/they-say | {you}-{say/mean} | <tag>s.end:</tag>_-said",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "だ",
-        "disambiguation": ""
+        "Text": "だ",
+        "Disambiguation": ""
       },
       {
-        "text": "って",
-        "disambiguation": ""
+        "Text": "って",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だって"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 349,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=kO89HzRQygQ&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Cure Dolly: Lesson 23: だって、から、それから</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 349,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=kO89HzRQygQ&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Cure Dolly: Lesson 23: だって、から、それから</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "condition": {
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "fact": "singleToken"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "だと",
-        "disambiguation": ""
+        "Text": "だと",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "after-all/because | but | even | too/as-well/also | they-say/I-hear/you-mean",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "after-all/because | but | even | too/as-well/also | they-say/I-hear/you-mean",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_だって_だって_2023-08-18-11-43-05.mp3"
+        "FileName": "yomichan_audio_だって_だって_2023-08-18-11-43-05.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5cc160fc-9a00-42d0-9931-786832956d0e",
-  "tags": [
+  "Id": "5cc160fc-9a00-42d0-9931-786832956d0e",
+  "Tags": [
     "-::TODO::studio::vocab::matching::auto-split-so-proper-matching-for-compounds-can-work",
     "source::yomitan"
   ]

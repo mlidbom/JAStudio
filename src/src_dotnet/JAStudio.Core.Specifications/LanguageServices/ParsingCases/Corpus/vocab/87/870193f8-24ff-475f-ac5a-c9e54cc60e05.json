@@ -1,69 +1,69 @@
 {
-  "question": {
-    "text": "しろ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "しろ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>imperative:rough:</tag> !/do!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>imperative:rough:</tag> !/do!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "する",
-        "disambiguation": ""
+        "Text": "する",
+        "Disambiguation": ""
       },
       {
-        "text": "ろ",
-        "disambiguation": "imperative"
+        "Text": "ろ",
+        "Disambiguation": "imperative"
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しろ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-10680c025c4e7efe5f513d25d9ad306dcd16b07c72ac90f52ce5d66a.mp3"
+      "FileName": "hypertts-10680c025c4e7efe5f513d25d9ad306dcd16b07c72ac90f52ce5d66a.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 68,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 68,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": {
-      "text": "する",
-      "disambiguation": ""
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "する",
+      "Disambiguation": ""
     },
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "870193f8-24ff-475f-ac5a-c9e54cc60e05",
-  "tags": [
+  "Id": "870193f8-24ff-475f-ac5a-c9e54cc60e05",
+  "Tags": [
     "source::yomitan"
   ]
 }

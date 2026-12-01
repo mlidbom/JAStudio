@@ -1,51 +1,51 @@
 {
-  "question": {
-    "text": "ね",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ね",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>s.end:</tag>right?/see?/please?/<primary>no?</primary> | <tag>int:</tag>hey!/say! | no",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>s.end:</tag>right?/see?/please?/<primary>no?</primary> | <tag>int:</tag>hey!/say! | no",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ね"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "expression",
     "i-adjective",
     "interjection",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ねえ",
-      "isOwned": false
+      "Text": "ねえ",
+      "IsOwned": false
     },
     {
-      "text": "ねー",
-      "isOwned": false
+      "Text": "ねー",
+      "IsOwned": false
     },
     {
-      "text": "ねぇ",
-      "isOwned": false
+      "Text": "ねぇ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2673,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=IWEok4Ivfyc\">CD:Sentence ender particles: ne, yo. na, kana, yone</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 2673,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=IWEok4Ivfyc\">CD:Sentence ender particles: ne, yo. na, kana, yone</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -54,30 +54,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "right?/don't-you-think | hey/come-on/listen\nnonexistent/not-being-(there)/not-having | not",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "right?/don't-you-think | hey/come-on/listen\nnonexistent/not-being-(there)/not-having | not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ね_ね_2023-08-19-03-33-49.mp3"
+        "FileName": "yomichan_audio_ね_ね_2023-08-19-03-33-49.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b85b71b0-b473-4af5-bfa2-f0d824577845",
-  "tags": [
+  "Id": "b85b71b0-b473-4af5-bfa2-f0d824577845",
+  "Tags": [
     "source::yomitan"
   ]
 }

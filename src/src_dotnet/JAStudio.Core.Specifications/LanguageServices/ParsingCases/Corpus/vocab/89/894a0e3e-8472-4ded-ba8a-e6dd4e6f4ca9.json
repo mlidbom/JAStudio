@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "長居",
-    "disambiguation": ""
+  "Question": {
+    "Text": "長居",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "overstaying/stay-long/long-visit",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "overstaying/stay-long/long-visit",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ながい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suru verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "長い",
-        "disambiguation": ""
+        "Text": "長い",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "long-visit/overstaying",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "long-visit/overstaying",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-10-11-17-31-51-263.mp3"
+        "FileName": "yomitan_audio_2024-10-11-17-31-51-263.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "894a0e3e-8472-4ded-ba8a-e6dd4e6f4ca9",
-  "tags": [
+  "Id": "894a0e3e-8472-4ded-ba8a-e6dd4e6f4ca9",
+  "Tags": [
     "source::yomitan"
   ]
 }

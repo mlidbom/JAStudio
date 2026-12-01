@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "化け物",
-    "disambiguation": ""
+  "Question": {
+    "Text": "化け物",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "monster/goblin/apparition/ghost/phantom/spectre/specter",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "monster/goblin/apparition/ghost/phantom/spectre/specter",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ばけもの"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "化物",
-      "isOwned": false
+      "Text": "化物",
+      "IsOwned": false
     },
     {
-      "text": "化けもの",
-      "isOwned": false
+      "Text": "化けもの",
+      "IsOwned": false
     },
     {
-      "text": "化けもん",
-      "isOwned": false
+      "Text": "化けもん",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 10,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "goblin/apparition/monster/ghost/phantom/spectre/specter",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "goblin/apparition/monster/ghost/phantom/spectre/specter",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_ばけもの_化け物_2024-04-08-23-37-44.mp3"
+        "FileName": "yomitan_audio_ばけもの_化け物_2024-04-08-23-37-44.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "7e071f09-93a1-4169-aabb-5be351d92d2d",
-  "tags": [
+  "Id": "7e071f09-93a1-4169-aabb-5be351d92d2d",
+  "Tags": [
     "source::yomitan"
   ]
 }

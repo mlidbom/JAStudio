@@ -43,10 +43,10 @@ public class When_a_vocab_with_matching_configuration_and_a_register_is_saved_to
       _readBackReference = serializer.DeserializeVocab(json).Reference();
    }
 
-   JsonElement Matching => _json.GetProperty("matching");
+   JsonElement Matching => _json.GetProperty("Matching");
 
    [XF] public void the_corpus_json_stores_the_match_condition_as_an_all_of_the_rules_conditions() =>
-      JsonNode.DeepEquals(JsonNode.Parse(Matching.GetProperty("condition").GetRawText()),
+      JsonNode.DeepEquals(JsonNode.Parse(Matching.GetProperty("Condition").GetRawText()),
                           JsonNode.Parse("""
                                          {"allOf": [
                                             {"precedingToken": {"fact": "irrealis"}},
@@ -56,15 +56,15 @@ public class When_a_vocab_with_matching_configuration_and_a_register_is_saved_to
               .Must().BeTrue();
 
    [XF] public void the_corpus_json_stores_only_the_require_forbid_rules_outside_the_match_condition_that_are_set() =>
-      Matching.GetProperty("requiredOrForbidden").EnumerateObject().Select(it => $"{it.Name}: {it.Value}").Must().SequenceEqual(["dictionaryFormStart: forbidden"]);
+      Matching.GetProperty("RequiredOrForbidden").EnumerateObject().Select(it => $"{it.Name}: {it.Value}").Must().SequenceEqual(["dictionaryFormStart: forbidden"]);
 
-   [XF] public void the_corpus_json_stores_the_names_of_the_matching_flags_that_are_set() => Matching.GetProperty("flags").EnumerateArray().Select(it => it.ToString()).Must().SequenceEqual(["isInflectingWord"]);
-   [XF] public void the_corpus_json_stores_no_rules_in_the_format_from_before_match_conditions() => Matching.Must().Satisfy(it => !it.TryGetProperty("rules", out _));
-   [XF] public void the_corpus_json_stores_the_names_of_the_registers() => _json.GetProperty("register").EnumerateArray().Select(it => it.ToString()).Must().SequenceEqual(["humble"]);
+   [XF] public void the_corpus_json_stores_the_names_of_the_matching_flags_that_are_set() => Matching.GetProperty("Flags").EnumerateArray().Select(it => it.ToString()).Must().SequenceEqual(["isInflectingWord"]);
+   [XF] public void the_corpus_json_stores_no_rules_in_the_format_from_before_match_conditions() => Matching.Must().Satisfy(it => !it.TryGetProperty("Rules", out _));
+   [XF] public void the_corpus_json_stores_the_names_of_the_registers() => _json.GetProperty("Register").EnumerateArray().Select(it => it.ToString()).Must().SequenceEqual(["humble"]);
    [XF] public void the_corpus_json_stores_no_tags() =>
       //todo:compze: since Compze.Must 0.8.0-alpha, BeEmpty takes an IAssertionContext<IEnumerable<T>>, which a struct enumerable such as
       //   JsonElement.ArrayEnumerator can't be: once Compze.Must's BeEmpty accepts it again, drop the ToList.
-      _json.GetProperty("tags").EnumerateArray().ToList().Must().BeEmpty();
+      _json.GetProperty("Tags").EnumerateArray().ToList().Must().BeEmpty();
 
    [XF] public void it_is_read_back_with_the_same_match_condition() => _readBack.MatchingConfiguration.MatchCondition.Must().Be(_vocab.MatchingConfiguration.MatchCondition);
    [XF] public void it_is_read_back_forbidding_dictionary_form_start() => _readBack.MatchingConfiguration.RequiresForbids.DictionaryFormStart.Choice.Must().Be(RequireForbidChoice.Forbidden);

@@ -1,57 +1,57 @@
 {
-  "question": {
-    "text": "突き",
-    "disambiguation": ""
+  "Question": {
+    "Text": "突き",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "stab | lunge | thrust/push ",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "stab | lunge | thrust/push ",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "つき"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "thrust/stab/lunge/pass-(in-fencing) | tsuki/thrust-to-the-throat-(in-kendo) | tsuki/thrust-to-the-chest",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "thrust/stab/lunge/pass-(in-fencing) | tsuki/thrust-to-the-throat-(in-kendo) | tsuki/thrust-to-the-chest",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-06-30-20-20-22-829.mp3"
+        "FileName": "yomitan_audio_2025-06-30-20-20-22-829.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "4deb99f4-800a-42f4-8eae-86b611bae9cb",
-  "tags": [
+  "Id": "4deb99f4-800a-42f4-8eae-86b611bae9cb",
+  "Tags": [
     "source::yomitan"
   ]
 }

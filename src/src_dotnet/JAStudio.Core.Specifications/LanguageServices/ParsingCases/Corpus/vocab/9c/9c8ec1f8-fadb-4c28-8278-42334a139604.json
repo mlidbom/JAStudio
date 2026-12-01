@@ -1,79 +1,79 @@
 {
-  "question": {
-    "text": "ては",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ては",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{emphatic}:</tag> if-_/as-for-doing-_ | given-that-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>{emphatic}:</tag> if-_/as-for-doing-_ | given-that-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       },
       {
-        "text": "は",
-        "disambiguation": ""
+        "Text": "は",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ては"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-30ab5fd87400bba908f4d797cd58993b999757ddfab46afc555f084c.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Google ja-JP-Neural2-C",
-      "voiceGender": "male"
+      "FileName": "hypertts-30ab5fd87400bba908f4d797cd58993b999757ddfab46afc555f084c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Google ja-JP-Neural2-C",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ちゃあ",
-      "isOwned": false
+      "Text": "ちゃあ",
+      "IsOwned": false
     },
     {
-      "text": "ちゃ",
-      "isOwned": false
+      "Text": "ちゃ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 187,
-  "technicalNotes": "Not to sure about this one. Is it really helpful?",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 187,
+  "TechnicalNotes": "Not to sure about this one. Is it really helpful?",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "if-(an-action,-etc.) | since-.../if-you-are-going-to-... | one-after-another/indicates-repeated-action | adds-emphasis",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "if-(an-action,-etc.) | since-.../if-you-are-going-to-... | one-after-another/indicates-repeated-action | adds-emphasis",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "9c8ec1f8-fadb-4c28-8278-42334a139604",
-  "tags": [
+  "Id": "9c8ec1f8-fadb-4c28-8278-42334a139604",
+  "Tags": [
     "source::yomitan"
   ]
 }

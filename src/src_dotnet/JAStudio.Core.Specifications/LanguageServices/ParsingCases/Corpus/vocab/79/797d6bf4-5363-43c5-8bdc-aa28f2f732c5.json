@@ -1,81 +1,81 @@
 {
-  "question": {
-    "text": "ざま",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ざま",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "mess/sorry-state/plight/sad-sight | <tag>suff:</tag> -ways/-wards | in-the-act-of-.../just-as-one-is-... | manner-of-.../way-of-...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "mess/sorry-state/plight/sad-sight | <tag>suff:</tag> -ways/-wards | in-the-act-of-.../just-as-one-is-... | manner-of-.../way-of-...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "う",
-        "disambiguation": ""
+        "Text": "う",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ざま"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-ea35e4389b825fb29afa4a595b61062ec83882b7553b8bcfb81d54b3.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-ea35e4389b825fb29afa4a595b61062ec83882b7553b8bcfb81d54b3.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "態",
-      "isOwned": false
+      "Text": "態",
+      "IsOwned": false
     },
     {
-      "text": "様",
-      "isOwned": false
+      "Text": "様",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "ぶざまに",
-        "disambiguation": ""
+        "Text": "ぶざまに",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "mess/sorry-state/plight/sad-sight | -ways/-wards | in-the-act-of-.../just-as-one-is-... | manner-of-.../way-of-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "mess/sorry-state/plight/sad-sight | -ways/-wards | in-the-act-of-.../just-as-one-is-... | manner-of-.../way-of-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "797d6bf4-5363-43c5-8bdc-aa28f2f732c5",
-  "tags": [
+  "Id": "797d6bf4-5363-43c5-8bdc-aa28f2f732c5",
+  "Tags": [
     "source::jastudio"
   ]
 }

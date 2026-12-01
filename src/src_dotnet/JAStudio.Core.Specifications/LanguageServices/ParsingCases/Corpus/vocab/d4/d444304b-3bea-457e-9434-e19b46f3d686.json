@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "割る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "割る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} crack/break | divide(number) | split/cut",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} crack/break | divide(number) | split/cut",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "わる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 35,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 35,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "割れる",
-        "disambiguation": ""
+        "Text": "割れる",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} divide | cut/halve/separate/split/rip | break/crack/smash | dilute | fall-below | discount | step-over-(a-line,-etc.)",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>divide</kanji> so the verb vocab version is <vocabulary>to divide</vocabulary> or <vocabulary>to split something</vocabulary>.\n\nIt can also mean <vocabulary>to break something</vocabulary>, as in <ja>ワイングラスを割る</ja> (to break a wine glass). After all, you’re technically dividing the object into parts if you break it, right?",
-    "readingMnemonic": "The reading you learned with the kanji is the one you'll use here. It's the <ja>わ</ja> one, though, making it <ja>わる</ja>.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} divide | cut/halve/separate/split/rip | break/crack/smash | dilute | fall-below | discount | step-over-(a-line,-etc.)",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>divide</kanji> so the verb vocab version is <vocabulary>to divide</vocabulary> or <vocabulary>to split something</vocabulary>.\n\nIt can also mean <vocabulary>to break something</vocabulary>, as in <ja>ワイングラスを割る</ja> (to break a wine glass). After all, you’re technically dividing the object into parts if you break it, right?",
+    "ReadingMnemonic": "The reading you learned with the kanji is the one you'll use here. It's the <ja>わ</ja> one, though, making it <ja>わる</ja>.",
+    "Audio": [
       {
-        "fileName": "割る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "割る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "割る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "割る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "d444304b-3bea-457e-9434-e19b46f3d686",
-  "tags": [
+  "Id": "d444304b-3bea-457e-9434-e19b46f3d686",
+  "Tags": [
     "source::wani::level::23"
   ]
 }

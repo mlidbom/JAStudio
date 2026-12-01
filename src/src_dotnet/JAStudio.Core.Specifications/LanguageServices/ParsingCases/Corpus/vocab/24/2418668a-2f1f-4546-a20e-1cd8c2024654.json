@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "彼",
-    "disambiguation": ""
+  "Question": {
+    "Text": "彼",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "he/him | boyfriend",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "he/him | boyfriend",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かれ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "pronoun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 581,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 581,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "he/him | boyfriend",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "he/him | boyfriend",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
       {
-        "fileName": "彼_b.mp3",
-        "voiceGender": "male"
+        "FileName": "彼_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "彼_g.mp3",
-        "voiceGender": "female"
+        "FileName": "彼_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "2418668a-2f1f-4546-a20e-1cd8c2024654",
-  "tags": [
+  "Id": "2418668a-2f1f-4546-a20e-1cd8c2024654",
+  "Tags": [
     "source::wani::level::35"
   ]
 }

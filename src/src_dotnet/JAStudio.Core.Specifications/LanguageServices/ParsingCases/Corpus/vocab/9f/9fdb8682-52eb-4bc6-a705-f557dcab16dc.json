@@ -1,82 +1,82 @@
 {
-  "question": {
-    "text": "買い替える",
-    "disambiguation": ""
+  "Question": {
+    "Text": "買い替える",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} buy-a-replacement/replace-by-buying-something-new",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{} buy-a-replacement/replace-by-buying-something-new",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "買う",
-        "disambiguation": ""
+        "Text": "買う",
+        "Disambiguation": ""
       },
       {
-        "text": "替える",
-        "disambiguation": ""
+        "Text": "替える",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かいかえる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-928afe61a45b171358067ca756a1545d3f7f5b2ca653c3fe7b509dd7.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-928afe61a45b171358067ca756a1545d3f7f5b2ca653c3fe7b509dd7.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "買いかえる",
-      "isOwned": false
+      "Text": "買いかえる",
+      "IsOwned": false
     },
     {
-      "text": "買い換える",
-      "isOwned": false
+      "Text": "買い換える",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isCompositionallyTransparentCompound"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} buy-a-replacement/replace-by-buying-something-new",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to{} buy-a-replacement/replace-by-buying-something-new",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "9fdb8682-52eb-4bc6-a705-f557dcab16dc",
-  "tags": [
+  "Id": "9fdb8682-52eb-4bc6-a705-f557dcab16dc",
+  "Tags": [
     "source::jamdict"
   ]
 }

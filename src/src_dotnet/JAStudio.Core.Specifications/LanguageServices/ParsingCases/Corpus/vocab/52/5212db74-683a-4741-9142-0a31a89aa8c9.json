@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "頑張る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "頑張る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: persevere/keep-at-it/do-one's-best",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: persevere/keep-at-it/do-one's-best",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "がんばる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 85,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 85,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: persevere/persist/keep-at-it/hang-on/hold-out/do-one's-best | insist-that/stick-to-(one's-opinion) | remain-in-a-place/stick-to-one's-post/refuse-to-budge",
-    "mnemonic": "<ja>張る</ja> is <kanji>to stretch</kanji>. You're <kanji>stubborn</kanji> and want to stretch out what you're doing right now. Although you're stubborn, you keep doing it. You persevere. That's why this word is <vocabulary>to persevere</vocabulary> or <vocabulary>to do one's best</vocabulary>.",
-    "readingMnemonic": "The reading for this word is the reading for <ja>頑</ja> and <ja>張る</ja> put together but the <ja>張る</ja> part gets rendaku'd so keep that in mind.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: persevere/persist/keep-at-it/hang-on/hold-out/do-one's-best | insist-that/stick-to-(one's-opinion) | remain-in-a-place/stick-to-one's-post/refuse-to-budge",
+    "Mnemonic": "<ja>張る</ja> is <kanji>to stretch</kanji>. You're <kanji>stubborn</kanji> and want to stretch out what you're doing right now. Although you're stubborn, you keep doing it. You persevere. That's why this word is <vocabulary>to persevere</vocabulary> or <vocabulary>to do one's best</vocabulary>.",
+    "ReadingMnemonic": "The reading for this word is the reading for <ja>頑</ja> and <ja>張る</ja> put together but the <ja>張る</ja> part gets rendaku'd so keep that in mind.",
+    "Audio": [
       {
-        "fileName": "頑張る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "頑張る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "頑張る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "頑張る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5212db74-683a-4741-9142-0a31a89aa8c9",
-  "tags": [
+  "Id": "5212db74-683a-4741-9142-0a31a89aa8c9",
+  "Tags": [
     "source::wani::level::25"
   ]
 }

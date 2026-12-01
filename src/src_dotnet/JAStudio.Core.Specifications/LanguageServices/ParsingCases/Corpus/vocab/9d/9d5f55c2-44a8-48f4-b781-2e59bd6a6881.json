@@ -1,64 +1,64 @@
 {
-  "question": {
-    "text": "ぞ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ぞ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "!!!/<tag>{assertion}</tag>/<tag>{emphasis}</tag> | <tag>arch:suff:</tag>か/some",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "!!!/<tag>{assertion}</tag>/<tag>{emphasis}</tag> | <tag>arch:suff:</tag>か/some",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ぞ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [
+  "Register": [
     "roughMasculine"
   ],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ゾ",
-      "isOwned": false
+      "Text": "ゾ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 847,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 847,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "adds-force-or-indicates-command",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "adds-force-or-indicates-command",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ぞ_ぞ_2023-07-25-15-01-03.mp3"
+        "FileName": "yomichan_audio_ぞ_ぞ_2023-07-25-15-01-03.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9d5f55c2-44a8-48f4-b781-2e59bd6a6881",
-  "tags": [
+  "Id": "9d5f55c2-44a8-48f4-b781-2e59bd6a6881",
+  "Tags": [
     "source::yomitan"
   ]
 }

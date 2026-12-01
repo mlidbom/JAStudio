@@ -1,82 +1,82 @@
 {
-  "question": {
-    "text": "たって",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たって",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "even-if/even-though | however/no-matter-how",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "even-if/even-though | however/no-matter-how",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たって"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "no-adjective",
     "noun",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-d66615aea2668743b071bbfed127535e312ca2ea56d3aa853e244d9a.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-d66615aea2668743b071bbfed127535e312ca2ea56d3aa853e244d9a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "達て",
-      "isOwned": false
+      "Text": "達て",
+      "IsOwned": false
     },
     {
-      "text": "強って",
-      "isOwned": false
+      "Text": "強って",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 10,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "condition": {
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "fact": "singleToken"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>達て</ja></tag>:: strongly-hoping-or-requesting-(of-something-that-is-difficult-to-be-brought-to-fruition)\neven-if/even-though | however/no-matter-how",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>達て</ja></tag>:: strongly-hoping-or-requesting-(of-something-that-is-difficult-to-be-brought-to-fruition)\neven-if/even-though | however/no-matter-how",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "8648ac0e-7968-4ef9-9283-9dd15a5b5f98",
-  "tags": [
+  "Id": "8648ac0e-7968-4ef9-9283-9dd15a5b5f98",
+  "Tags": [
     "source::yomitan"
   ]
 }

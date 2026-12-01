@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "だけど",
-    "disambiguation": ""
+  "Question": {
+    "Text": "だけど",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>=<ja>だが</ja></tag> but/yet/however | <tag>s.end:</tag>though/you-know/FYI/you-figure-out-what-I'm-implying",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>=<ja>だが</ja></tag> but/yet/however | <tag>s.end:</tag>though/you-know/FYI/you-figure-out-what-I'm-implying",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "だ",
-        "disambiguation": ""
+        "Text": "だ",
+        "Disambiguation": ""
       },
       {
-        "text": "けど",
-        "disambiguation": ""
+        "Text": "けど",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だけど"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 498,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 498,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "が",
-        "disambiguation": ""
+        "Text": "が",
+        "Disambiguation": ""
       },
       {
-        "text": "けど",
-        "disambiguation": ""
+        "Text": "けど",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "however",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "however",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_だけど_だけど_2023-07-20-13-50-38.mp3"
+        "FileName": "yomichan_audio_だけど_だけど_2023-07-20-13-50-38.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "efb594c0-b6dd-46a0-9a3b-265e53b1cfdc",
-  "tags": [
+  "Id": "efb594c0-b6dd-46a0-9a3b-265e53b1cfdc",
+  "Tags": [
     "source::yomitan"
   ]
 }

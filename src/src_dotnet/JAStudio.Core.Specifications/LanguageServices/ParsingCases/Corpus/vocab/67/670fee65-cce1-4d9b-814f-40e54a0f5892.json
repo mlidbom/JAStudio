@@ -1,92 +1,92 @@
 {
-  "question": {
-    "text": "んです",
-    "disambiguation": ""
+  "Question": {
+    "Text": "んです",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "you-{know/see}/is-the-{thing/reason/case}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "you-{know/see}/is-the-{thing/reason/case}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ん",
-        "disambiguation": ""
+        "Text": "ん",
+        "Disambiguation": ""
       },
       {
-        "text": "です",
-        "disambiguation": ""
+        "Text": "です",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "んです"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-454c3be6f2b89d8accdddb5ba3eb706bb68a735f70d40ad1086d5b5a.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Google ja-JP-Neural2-B",
-      "voiceGender": "female"
+      "FileName": "hypertts-454c3be6f2b89d8accdddb5ba3eb706bb68a735f70d40ad1086d5b5a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Google ja-JP-Neural2-B",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "んだ",
-      "isOwned": false
+      "Text": "んだ",
+      "IsOwned": false
     },
     {
-      "text": "のだ",
-      "isOwned": false
+      "Text": "のだ",
+      "IsOwned": false
     },
     {
-      "text": "のです",
-      "isOwned": false
+      "Text": "のです",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1263,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=lYvIOi8Q3I8\">Cure Dolly:complex endings made easy!　んです、のです、なのです、なんです</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 1263,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=lYvIOi8Q3I8\">Cure Dolly:complex endings made easy!　んです、のです、なのです、なんです</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "condition": {
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "fact": "matchedByItsSurface"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "the-expectation-is-that-.../the-reason-is-that-.../the-fact-is-that-.../the-explanation-is-that-.../it-is-that-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "the-expectation-is-that-.../the-reason-is-that-.../the-fact-is-that-.../the-explanation-is-that-.../it-is-that-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "670fee65-cce1-4d9b-814f-40e54a0f5892",
-  "tags": [
+  "Id": "670fee65-cce1-4d9b-814f-40e54a0f5892",
+  "Tags": [
     "source::jastudio"
   ]
 }

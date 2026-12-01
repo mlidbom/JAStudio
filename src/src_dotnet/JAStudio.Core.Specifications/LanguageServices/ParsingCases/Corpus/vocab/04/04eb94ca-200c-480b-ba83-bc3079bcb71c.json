@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "償う",
-    "disambiguation": ""
+  "Question": {
+    "Text": "償う",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} {atone/make-up/compensate}-for/indemnify/redeem",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} {atone/make-up/compensate}-for/indemnify/redeem",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "つぐなう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 9,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} make-up-for/compensate-for/indemnify/recompense/redeem-(e.g.-a-fault)/atone-for",
-    "mnemonic": "To make <kanji>reparation</kanji>s is <vocabulary>to compensate for</vocabulary> or <vocabulary>to make up for</vocabulary> something. You're going <vocabulary>to atone for</vocabulary> your sins.",
-    "readingMnemonic": "When you try <vocabulary>to compensate for</vocabulary> everything you've ever done wrong, you become too good for your own britches. You are <reading>too good now</reading> (<ja>つぐなう</ja>).",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} make-up-for/compensate-for/indemnify/recompense/redeem-(e.g.-a-fault)/atone-for",
+    "Mnemonic": "To make <kanji>reparation</kanji>s is <vocabulary>to compensate for</vocabulary> or <vocabulary>to make up for</vocabulary> something. You're going <vocabulary>to atone for</vocabulary> your sins.",
+    "ReadingMnemonic": "When you try <vocabulary>to compensate for</vocabulary> everything you've ever done wrong, you become too good for your own britches. You are <reading>too good now</reading> (<ja>つぐなう</ja>).",
+    "Audio": [
       {
-        "fileName": "償う_b.mp3",
-        "voiceGender": "male"
+        "FileName": "償う_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "償う_g.mp3",
-        "voiceGender": "female"
+        "FileName": "償う_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "04eb94ca-200c-480b-ba83-bc3079bcb71c",
-  "tags": [
+  "Id": "04eb94ca-200c-480b-ba83-bc3079bcb71c",
+  "Tags": [
     "source::wani::level::37"
   ]
 }

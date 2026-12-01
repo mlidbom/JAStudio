@@ -1,196 +1,196 @@
 {
-  "question": {
-    "text": "えている",
-    "disambiguation": ""
+  "Question": {
+    "Text": "えている",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "is-{continuously/over-time}-able-to | {came-out/ended-up/is}-_-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "is-{continuously/over-time}-able-to | {came-out/ended-up/is}-_-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       },
       {
-        "text": "てる",
-        "disambiguation": ""
+        "Text": "てる",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "えている"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression",
     "ichidan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-b5559f5eb38c16576cee22b1fa5bd4eb590f3edb242036150705c213.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-b5559f5eb38c16576cee22b1fa5bd4eb590f3edb242036150705c213.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "べてる",
-      "isOwned": false
+      "Text": "べてる",
+      "IsOwned": false
     },
     {
-      "text": "えてる",
-      "isOwned": false
+      "Text": "えてる",
+      "IsOwned": false
     },
     {
-      "text": "けてる",
-      "isOwned": false
+      "Text": "けてる",
+      "IsOwned": false
     },
     {
-      "text": "せてる",
-      "isOwned": false
+      "Text": "せてる",
+      "IsOwned": false
     },
     {
-      "text": "ててる",
-      "isOwned": false
+      "Text": "ててる",
+      "IsOwned": false
     },
     {
-      "text": "ねてる",
-      "isOwned": false
+      "Text": "ねてる",
+      "IsOwned": false
     },
     {
-      "text": "へてる",
-      "isOwned": false
+      "Text": "へてる",
+      "IsOwned": false
     },
     {
-      "text": "めてる",
-      "isOwned": false
+      "Text": "めてる",
+      "IsOwned": false
     },
     {
-      "text": "れてる",
-      "isOwned": false
+      "Text": "れてる",
+      "IsOwned": false
     },
     {
-      "text": "げてる",
-      "isOwned": false
+      "Text": "げてる",
+      "IsOwned": false
     },
     {
-      "text": "ぜてる",
-      "isOwned": false
+      "Text": "ぜてる",
+      "IsOwned": false
     },
     {
-      "text": "でてる",
-      "isOwned": false
+      "Text": "でてる",
+      "IsOwned": false
     },
     {
-      "text": "ぺてる",
-      "isOwned": false
+      "Text": "ぺてる",
+      "IsOwned": false
     },
     {
-      "text": "べている",
-      "isOwned": true
+      "Text": "べている",
+      "IsOwned": true
     },
     {
-      "text": "けている",
-      "isOwned": true
+      "Text": "けている",
+      "IsOwned": true
     },
     {
-      "text": "せている",
-      "isOwned": true
+      "Text": "せている",
+      "IsOwned": true
     },
     {
-      "text": "てている",
-      "isOwned": true
+      "Text": "てている",
+      "IsOwned": true
     },
     {
-      "text": "ねている",
-      "isOwned": true
+      "Text": "ねている",
+      "IsOwned": true
     },
     {
-      "text": "へている",
-      "isOwned": true
+      "Text": "へている",
+      "IsOwned": true
     },
     {
-      "text": "めている",
-      "isOwned": true
+      "Text": "めている",
+      "IsOwned": true
     },
     {
-      "text": "れている",
-      "isOwned": true
+      "Text": "れている",
+      "IsOwned": true
     },
     {
-      "text": "げている",
-      "isOwned": true
+      "Text": "げている",
+      "IsOwned": true
     },
     {
-      "text": "ぜている",
-      "isOwned": true
+      "Text": "ぜている",
+      "IsOwned": true
     },
     {
-      "text": "でている",
-      "isOwned": true
+      "Text": "でている",
+      "IsOwned": true
     },
     {
-      "text": "ぺている",
-      "isOwned": true
+      "Text": "ぺている",
+      "IsOwned": true
     },
     {
-      "text": "ておる",
-      "isOwned": false
+      "Text": "ておる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 112,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 112,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "StartsInAGodanPotentialForm"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "えておる",
-        "disambiguation": ""
+        "Text": "えておる",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "えておる",
-        "disambiguation": ""
+        "Text": "えておる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "9e28af84-7a68-41ec-9f66-019957d03ab6",
-  "tags": [
+  "Id": "9e28af84-7a68-41ec-9f66-019957d03ab6",
+  "Tags": [
     "source::jastudio"
   ]
 }

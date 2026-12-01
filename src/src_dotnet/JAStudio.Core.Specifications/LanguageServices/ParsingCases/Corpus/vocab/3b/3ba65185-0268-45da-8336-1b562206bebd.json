@@ -1,60 +1,60 @@
 {
-  "question": {
-    "text": "んでない",
-    "disambiguation": ""
+  "Question": {
+    "Text": "んでない",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{is}-not-{_-ing | _-ed}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "{is}-not-{_-ing | _-ed}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "んで",
-        "disambiguation": ""
+        "Text": "んで",
+        "Disambiguation": ""
       },
       {
-        "text": "ない",
-        "disambiguation": ""
+        "Text": "ない",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "んでない"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-b7bf63398780c2e4e4afaebd341ef92f16f756a7d673d3023ee00df1.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-MayuNeural",
-      "voiceGender": "female"
+      "FileName": "hypertts-b7bf63398780c2e4e4afaebd341ef92f16f756a7d673d3023ee00df1.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-MayuNeural",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "でない",
-      "isOwned": false
+      "Text": "でない",
+      "IsOwned": false
     },
     {
-      "text": "てない",
-      "isOwned": false
+      "Text": "てない",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -72,31 +72,31 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "でない",
-        "disambiguation": ""
+        "Text": "でない",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "3ba65185-0268-45da-8336-1b562206bebd",
-  "tags": [
+  "Id": "3ba65185-0268-45da-8336-1b562206bebd",
+  "Tags": [
     "-::vocab::matching::uses::required-prefix",
     "source::jastudio"
   ]

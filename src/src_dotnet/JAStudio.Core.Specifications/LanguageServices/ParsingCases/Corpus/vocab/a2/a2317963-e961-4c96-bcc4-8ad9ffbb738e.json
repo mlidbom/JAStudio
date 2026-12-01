@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "よう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "よう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>よう:</tag> <tag>{volitional}</tag>/I'll/let's | might-it-be/maybe | way/method | in-order-to/so-that | <tag>abbr:<ja>ように</ja>:</tag>\n<tag><ja>様</ja>:</tag> appearing/looking | form/style | like/similar-to",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>よう:</tag> <tag>{volitional}</tag>/I'll/let's | might-it-be/maybe | way/method | in-order-to/so-that | <tag>abbr:<ja>ように</ja>:</tag>\n<tag><ja>様</ja>:</tag> appearing/looking | form/style | like/similar-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "よう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "様",
-      "isOwned": false
+      "Text": "様",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 974,
-  "technicalNotes": "",
-  "references": "<a href=\"https://youtu.be/IE7WgIOOGbM?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=129\">Cure dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 974,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://youtu.be/IE7WgIOOGbM?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=129\">Cure dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "おう",
-        "disambiguation": ""
+        "Text": "おう",
+        "Disambiguation": ""
       },
       {
-        "text": "ましょう",
-        "disambiguation": ""
+        "Text": "ましょう",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>様</ja></tag>:: appearing-.../looking-... | way-to-.../method-of-...ing | form/style/design | like/similar-to | thing-(thought-or-spoken)\n<tag><ja>良う</ja></tag>:: well/properly/skillfully | often | how-(could-you)/why-(would-you)\n<tag><ja>癰</ja></tag>:: carbuncle\n(I)-will/(I)-shall | let's | (I)-wonder-(if)/might-it-be-(that)/maybe/perhaps/perchance | hey/yo/hi | come-on/hey",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>様</ja></tag>:: appearing-.../looking-... | way-to-.../method-of-...ing | form/style/design | like/similar-to | thing-(thought-or-spoken)\n<tag><ja>良う</ja></tag>:: well/properly/skillfully | often | how-(could-you)/why-(would-you)\n<tag><ja>癰</ja></tag>:: carbuncle\n(I)-will/(I)-shall | let's | (I)-wonder-(if)/might-it-be-(that)/maybe/perhaps/perchance | hey/yo/hi | come-on/hey",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "c28ab5782d772a77a787d7b6771efaaf-dfc387899599bd070747c1aa98cdcf46493c9163.mp3"
+        "FileName": "c28ab5782d772a77a787d7b6771efaaf-dfc387899599bd070747c1aa98cdcf46493c9163.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a2317963-e961-4c96-bcc4-8ad9ffbb738e",
-  "tags": [
+  "Id": "a2317963-e961-4c96-bcc4-8ad9ffbb738e",
+  "Tags": [
     "source::core2000::step02"
   ]
 }

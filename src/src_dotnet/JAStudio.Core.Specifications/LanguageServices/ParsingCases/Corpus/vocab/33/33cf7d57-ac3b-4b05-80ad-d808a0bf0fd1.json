@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "頼む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "頼む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} request/beg/ask | entrust-to | rely-on | <tag title=\"only when the exact dictionary form\">exact:</tag>please/I-beg-you",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} request/beg/ask | entrust-to | rely-on | <tag title=\"only when the exact dictionary form\">exact:</tag>please/I-beg-you",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たのむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "憑む",
-      "isOwned": false
+      "Text": "憑む",
+      "IsOwned": false
     },
     {
-      "text": "恃む",
-      "isOwned": false
+      "Text": "恃む",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 112,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 112,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{}{request/beg/ask} | to{}{call/order/reserve} | to{}entrust-to | to{}rely-on | please/please-do",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>trust</kanji>, but the verb vocab version is <vocabulary>to ask for</vocabulary> or <vocabulary>to rely on</vocabulary> or <vocabulary>to request</vocabulary>. When you trust someone you can <ja>頼む</ja> them, but only when you trust them. You put it in their hands. You trust them, after all.",
-    "readingMnemonic": "But, you're entrusting this task to your friend not because you are busy, but because you want to go have a <ja><reading>楽</reading>しい</ja> time at the waterpark. Sucker!",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{}{request/beg/ask} | to{}{call/order/reserve} | to{}entrust-to | to{}rely-on | please/please-do",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>trust</kanji>, but the verb vocab version is <vocabulary>to ask for</vocabulary> or <vocabulary>to rely on</vocabulary> or <vocabulary>to request</vocabulary>. When you trust someone you can <ja>頼む</ja> them, but only when you trust them. You put it in their hands. You trust them, after all.",
+    "ReadingMnemonic": "But, you're entrusting this task to your friend not because you are busy, but because you want to go have a <ja><reading>楽</reading>しい</ja> time at the waterpark. Sucker!",
+    "Audio": [
       {
-        "fileName": "頼む_b.mp3",
-        "voiceGender": "male"
+        "FileName": "頼む_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "頼む_g.mp3",
-        "voiceGender": "female"
+        "FileName": "頼む_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "33cf7d57-ac3b-4b05-80ad-d808a0bf0fd1",
-  "tags": [
+  "Id": "33cf7d57-ac3b-4b05-80ad-d808a0bf0fd1",
+  "Tags": [
     "source::wani::level::36"
   ]
 }

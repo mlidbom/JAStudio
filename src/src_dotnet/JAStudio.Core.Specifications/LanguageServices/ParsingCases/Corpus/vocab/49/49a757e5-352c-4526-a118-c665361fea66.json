@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "しまう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "しまう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} finish/stop/end | close-down | put:away/back | <tag>て:</tag>do-{unfortunately | accidentally}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} finish/stop/end | close-down | put:away/back | <tag>て:</tag>do-{unfortunately | accidentally}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しまう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "了う",
-      "isOwned": false
+      "Text": "了う",
+      "IsOwned": false
     },
     {
-      "text": "蔵う",
-      "isOwned": false
+      "Text": "蔵う",
+      "IsOwned": false
     },
     {
-      "text": "仕舞う",
-      "isOwned": false
+      "Text": "仕舞う",
+      "IsOwned": false
     },
     {
-      "text": "終う",
-      "isOwned": false
+      "Text": "終う",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 703,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 703,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{}{finish/stop/end/put-an-end-to/bring-to-a-close} | to{}{close-(a-business,-etc.)/close-down/shut-down/shut-up} | to{}{put-away/put-back/keep/store} | to{?}{do-completely/finish} | to{?}{do-accidentally/do-without-meaning-to/happen-to-do}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{}{finish/stop/end/put-an-end-to/bring-to-a-close} | to{}{close-(a-business,-etc.)/close-down/shut-down/shut-up} | to{}{put-away/put-back/keep/store} | to{?}{do-completely/finish} | to{?}{do-accidentally/do-without-meaning-to/happen-to-do}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "d3c1ab899ca7d8d206f2817aa1396c51.mp3"
+        "FileName": "d3c1ab899ca7d8d206f2817aa1396c51.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "49a757e5-352c-4526-a118-c665361fea66",
-  "tags": [
+  "Id": "49a757e5-352c-4526-a118-c665361fea66",
+  "Tags": [
     "source::core2000::step10"
   ]
 }

@@ -1,60 +1,60 @@
 {
-  "question": {
-    "text": "よく",
-    "disambiguation": ""
+  "Question": {
+    "Text": "よく",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "well/properly | frequently | a-lot | I'm-glad-that | _-have-quite-the-nerve",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "well/properly | frequently | a-lot | I'm-glad-that | _-have-quite-the-nerve",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "よく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomichan_audio_よく_良く_2023-04-24-20-05-45.mp3"
+      "FileName": "yomichan_audio_よく_良く_2023-04-24-20-05-45.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "良く",
-      "isOwned": false
+      "Text": "良く",
+      "IsOwned": false
     },
     {
-      "text": "能く",
-      "isOwned": false
+      "Text": "能く",
+      "IsOwned": false
     },
     {
-      "text": "克く",
-      "isOwned": false
+      "Text": "克く",
+      "IsOwned": false
     },
     {
-      "text": "善く",
-      "isOwned": false
+      "Text": "善く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 394,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 394,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "1000_F_167649923_mkcth5DzMwGguyu56vPdp7hga39WzAjc.jpg",
-      "altText": "Young Female Chef Cooking In Kitchen Stock Photo Adobe, 51% OFF"
+      "FileName": "1000_F_167649923_mkcth5DzMwGguyu56vPdp7hga39WzAjc.jpg",
+      "AltText": "Young Female Chef Cooking In Kitchen Stock Photo Adobe, 51% OFF"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -69,26 +69,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "nicely/properly/well/skillfully/skilfully | frequently/often | I'm-glad-that-you-.../thank-you-for-... | (you-have)-quite-the-nerve-to/I-don't-know-how-you-can-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "nicely/properly/well/skillfully/skilfully | frequently/often | I'm-glad-that-you-.../thank-you-for-... | (you-have)-quite-the-nerve-to/I-don't-know-how-you-can-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "ddfee03d-a535-452e-98d6-e9d7fa8e2954",
-  "tags": [
+  "Id": "ddfee03d-a535-452e-98d6-e9d7fa8e2954",
+  "Tags": [
     "-::vocab::matching::uses::suffix-is-not",
     "source::jastudio"
   ]

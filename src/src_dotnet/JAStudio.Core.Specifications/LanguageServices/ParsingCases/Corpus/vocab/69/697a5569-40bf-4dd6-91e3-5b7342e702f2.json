@@ -1,35 +1,35 @@
 {
-  "question": {
-    "text": "とんだ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "とんだ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "what-a/such-a | terrible/awful/serious | unthinkable/unimaginable/inconceivable | very",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "what-a/such-a | terrible/awful/serious | unthinkable/unimaginable/inconceivable | very",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "とんだ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "pre-noun-adjectival"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 9,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -40,30 +40,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "unthinkable/unimaginable/inconceivable/unexpected | terrible/awful/serious | very",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "unthinkable/unimaginable/inconceivable/unexpected | terrible/awful/serious | very",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-05-14-22-07-00-758.mp3"
+        "FileName": "yomitan_audio_2025-05-14-22-07-00-758.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "697a5569-40bf-4dd6-91e3-5b7342e702f2",
-  "tags": [
+  "Id": "697a5569-40bf-4dd6-91e3-5b7342e702f2",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -433,8 +433,8 @@ The editors are in the workspace (`VocabTextEditorViewModel`, `KanjiEditorSectio
 
 ## Target shapes (sketches, not specifications)
 
-The key names are placeholders that follow the current camelCase serializer. Each domain type's final name
-should drive its JSON key, not the reverse.
+The key names are placeholders that follow the camelCase serializer of the time: since 2026-12-01, Compze's serializer
+writes them in PascalCase. Each domain type's final name should drive its JSON key, not the reverse.
 
 ### Vocab
 

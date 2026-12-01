@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "見せる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "見せる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} show/display | present-appearance | make-a-show-of | show-that-one-will...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} show/display | present-appearance | make-a-show-of | show-that-one-will...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "みせる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "みせる",
-      "isOwned": false
+      "Text": "みせる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 110,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 110,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} show/display",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. It's related to the meaning of the kanji <ja>見</ja> \"see,\" but this one is about having someone else see something. In other words, it means <vocabulary>to show</vocabulary>. ",
-    "readingMnemonic": "The reading for this word is the same as the one that you learned with the kanji, so you should be able to read it.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} show/display",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. It's related to the meaning of the kanji <ja>見</ja> \"see,\" but this one is about having someone else see something. In other words, it means <vocabulary>to show</vocabulary>. ",
+    "ReadingMnemonic": "The reading for this word is the same as the one that you learned with the kanji, so you should be able to read it.",
+    "Audio": [
       {
-        "fileName": "見せる_b.mp3",
-        "voiceGender": "male"
+        "FileName": "見せる_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "見せる_g.mp3",
-        "voiceGender": "female"
+        "FileName": "見せる_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9232a26f-ea27-4f6a-87fb-ae0980b66e27",
-  "tags": [
+  "Id": "9232a26f-ea27-4f6a-87fb-ae0980b66e27",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::wani::level::04"
   ]

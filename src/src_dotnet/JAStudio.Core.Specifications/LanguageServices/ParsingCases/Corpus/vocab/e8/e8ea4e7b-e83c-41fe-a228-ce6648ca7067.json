@@ -1,77 +1,77 @@
 {
-  "question": {
-    "text": "って聞く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "って聞く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: {hear/be-told/find-out}-that",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: {hear/be-told/find-out}-that",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "って",
-        "disambiguation": ""
+        "Text": "って",
+        "Disambiguation": ""
       },
       {
-        "text": "聞く",
-        "disambiguation": ""
+        "Text": "聞く",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Readings": [],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-3f24b4fdd27325125edafaeb66a3086031d94087d717f0f6e621b894.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-3f24b4fdd27325125edafaeb66a3086031d94087d717f0f6e621b894.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "って聞",
-      "isOwned": false
+      "Text": "って聞",
+      "IsOwned": false
     },
     {
-      "text": "と聞く",
-      "isOwned": false
+      "Text": "と聞く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 86,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 86,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "e8ea4e7b-e83c-41fe-a228-ce6648ca7067",
-  "tags": [
+  "Id": "e8ea4e7b-e83c-41fe-a228-ce6648ca7067",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "風",
-    "disambiguation": ""
+  "Question": {
+    "Text": "風",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>かぜ:</tag> wind/breeze | draft | <ja>風邪</ja>\n<tag>ふう:</tag> manner/way/style | appearance/air",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>かぜ:</tag> wind/breeze | draft | <ja>風邪</ja>\n<tag>ふう:</tag> manner/way/style | appearance/air",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かぜ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "yomichan_audio_ふう_風_2023-07-30-10-48-17.mp3"
+      "FileName": "yomichan_audio_ふう_風_2023-07-30-10-48-17.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 72,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "Forms": [],
+  "SentenceCount": 72,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "10339110.jpg",
-      "altText": "風」はいったいどこから来るの？／誰かに話したくなる地球の雑学 - レタスクラブ"
+      "FileName": "10339110.jpg",
+      "AltText": "風」はいったいどこから来るの？／誰かに話したくなる地球の雑学 - レタスクラブ"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "wind/breeze/draught/draft | manner/behaviour/behavior | cold/influenza",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "Do you know the word \"kamikaze\" from WWII history? Well, it means \"divine wind.\" The \"kaze\" part is the wind part, and this word uses the same reading, making it <ja><reading>かぜ</reading></ja> as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "wind/breeze/draught/draft | manner/behaviour/behavior | cold/influenza",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "Do you know the word \"kamikaze\" from WWII history? Well, it means \"divine wind.\" The \"kaze\" part is the wind part, and this word uses the same reading, making it <ja><reading>かぜ</reading></ja> as well.",
+    "Audio": [
       {
-        "fileName": "風_b.mp3",
-        "voiceGender": "male"
+        "FileName": "風_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "風_g.mp3",
-        "voiceGender": "female"
+        "FileName": "風_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5ebf5020-567f-468c-bfd1-498fabe95963",
-  "tags": [
+  "Id": "5ebf5020-567f-468c-bfd1-498fabe95963",
+  "Tags": [
     "source::wani::level::07"
   ]
 }

@@ -1,104 +1,104 @@
 {
-  "question": {
-    "text": "ちゃった",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ちゃった",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "ended-up-_ing/unfortunately-_-{ed}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "ended-up-_ing/unfortunately-_-{ed}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ちゃう",
-        "disambiguation": ""
+        "Text": "ちゃう",
+        "Disambiguation": ""
       },
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ちゃった"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 227,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 227,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "ちまった",
-        "disambiguation": ""
+        "Text": "ちまった",
+        "Disambiguation": ""
       },
       {
-        "text": "てしまいました",
-        "disambiguation": ""
+        "Text": "てしまいました",
+        "Disambiguation": ""
       },
       {
-        "text": "てしまった",
-        "disambiguation": ""
+        "Text": "てしまった",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "ちまった",
-        "disambiguation": ""
+        "Text": "ちまった",
+        "Disambiguation": ""
       },
       {
-        "text": "てしまいました",
-        "disambiguation": ""
+        "Text": "てしまいました",
+        "Disambiguation": ""
       },
       {
-        "text": "てしまった",
-        "disambiguation": ""
+        "Text": "てしまった",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "じゃった",
-        "disambiguation": ""
+        "Text": "じゃった",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": [
+    "SeeAlso": [
       {
-        "text": "ちゃってた",
-        "disambiguation": ""
+        "Text": "ちゃってた",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "finished-doing/did-completely",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "finished-doing/did-completely",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-02-21-19-07-27-977.mp3"
+        "FileName": "yomitan_audio_2025-02-21-19-07-27-977.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "84d5f17c-57a4-448f-901f-a5083da82fec",
-  "tags": [
+  "Id": "84d5f17c-57a4-448f-901f-a5083da82fec",
+  "Tags": [
     "source::yomitan"
   ]
 }

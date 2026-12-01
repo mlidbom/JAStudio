@@ -1,88 +1,88 @@
 {
-  "question": {
-    "text": "お腹",
-    "disambiguation": ""
+  "Question": {
+    "Text": "お腹",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "belly/stomach/abdomen",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "belly/stomach/abdomen",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "お",
-        "disambiguation": ""
+        "Text": "お",
+        "Disambiguation": ""
       },
       {
-        "text": "腹",
-        "disambiguation": ""
+        "Text": "腹",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おなか"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "お中",
-      "isOwned": false
+      "Text": "お中",
+      "IsOwned": false
     },
     {
-      "text": "御腹",
-      "isOwned": false
+      "Text": "御腹",
+      "IsOwned": false
     },
     {
-      "text": "御中",
-      "isOwned": false
+      "Text": "御中",
+      "IsOwned": false
     },
     {
-      "text": "おなか",
-      "isOwned": false
+      "Text": "おなか",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 43,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 43,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "belly/abdomen/stomach",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is an exception, but it isn't too hard to remember. It's the same as <ja><reading>中</reading></ja> (<ja>なか</ja>), so if you think about it it makes sense. It's your insides, just like your <vocabulary>belly</vocabulary> is your insides!",
-    "audio": [
+  "SourceData": {
+    "Answer": "belly/abdomen/stomach",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is an exception, but it isn't too hard to remember. It's the same as <ja><reading>中</reading></ja> (<ja>なか</ja>), so if you think about it it makes sense. It's your insides, just like your <vocabulary>belly</vocabulary> is your insides!",
+    "Audio": [
       {
-        "fileName": "お腹_b.mp3",
-        "voiceGender": "male"
+        "FileName": "お腹_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "お腹_g.mp3",
-        "voiceGender": "female"
+        "FileName": "お腹_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ea038c95-621d-4764-804c-c2a491ab56a7",
-  "tags": [
+  "Id": "ea038c95-621d-4764-804c-c2a491ab56a7",
+  "Tags": [
     "source::wani::level::29"
   ]
 }

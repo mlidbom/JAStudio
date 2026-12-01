@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "付ける",
-    "disambiguation": ""
+  "Question": {
+    "Text": "付ける",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} attach/connect | add | wear | arrive | mark | make-an-entry",
-  "explanation": "to to attach/affix/add/apply/connect\ninterpreted very broadly and abstractly",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} attach/connect | add | wear | arrive | mark | make-an-entry",
+  "Explanation": "to to attach/affix/add/apply/connect\ninterpreted very broadly and abstractly",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "つける"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "つける",
-      "isOwned": false
+      "Text": "つける",
+      "IsOwned": false
     },
     {
-      "text": "点ける",
-      "isOwned": false
+      "Text": "点ける",
+      "IsOwned": false
     },
     {
-      "text": "附ける",
-      "isOwned": false
+      "Text": "附ける",
+      "IsOwned": false
     },
     {
-      "text": "着ける",
-      "isOwned": false
+      "Text": "着ける",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 91,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 91,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "付く",
-        "disambiguation": ""
+        "Text": "付く",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} attach/join/add/append/affix/stick/glue/fasten/sew-on/apply-(ointment) | furnish-(a-house-with) | wear/put-on | keep-a-diary/make-an-entry | appraise/set-(a-price) | allot/budget/assign | bring-alongside | place-(under-guard-or-doctor) | follow/shadow | load/give-(courage-to) | keep-(an-eye-on) | establish-(relations-or-understanding) | turn-on-(light) | produce-flowers/produce-fruit",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>attach</kanji> so the verb version is <vocabulary>to attach something</vocabulary>.",
-    "readingMnemonic": "The reading is actually the same as the one you learned with the kanji, meaning you should be able to read this one just fine.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} attach/join/add/append/affix/stick/glue/fasten/sew-on/apply-(ointment) | furnish-(a-house-with) | wear/put-on | keep-a-diary/make-an-entry | appraise/set-(a-price) | allot/budget/assign | bring-alongside | place-(under-guard-or-doctor) | follow/shadow | load/give-(courage-to) | keep-(an-eye-on) | establish-(relations-or-understanding) | turn-on-(light) | produce-flowers/produce-fruit",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>attach</kanji> so the verb version is <vocabulary>to attach something</vocabulary>.",
+    "ReadingMnemonic": "The reading is actually the same as the one you learned with the kanji, meaning you should be able to read this one just fine.",
+    "Audio": [
       {
-        "fileName": "付ける_b.mp3",
-        "voiceGender": "male"
+        "FileName": "付ける_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "付ける_g.mp3",
-        "voiceGender": "female"
+        "FileName": "付ける_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "bf229a84-7bfe-4eeb-83da-bc40910dae2b",
-  "tags": [
+  "Id": "bf229a84-7bfe-4eeb-83da-bc40910dae2b",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::wani::level::07"
   ]

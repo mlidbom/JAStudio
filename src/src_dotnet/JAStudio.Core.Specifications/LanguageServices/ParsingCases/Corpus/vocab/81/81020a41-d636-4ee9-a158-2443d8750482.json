@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "撒く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "撒く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} scatter/sprinkle/strew | distribute/spread | give-the-slip/lose",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} scatter/sprinkle/strew | distribute/spread | give-the-slip/lose",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "まく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "b6a0b3133ad8260d8b09077168bc23ac.mp3"
+      "FileName": "b6a0b3133ad8260d8b09077168bc23ac.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "蒔く",
-      "isOwned": false
+      "Text": "蒔く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 10,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "68700e50c8dda3f70104ce50fc295284.jpg"
+      "FileName": "68700e50c8dda3f70104ce50fc295284.jpg"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "まく",
-        "disambiguation": ""
+        "Text": "まく",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} scatter/sprinkle/strew | distribute-(handbills,-etc.)/spread-(rumours,-etc.) | give-the-slip/throw-off/shake-off/lose",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to{} scatter/sprinkle/strew | distribute-(handbills,-etc.)/spread-(rumours,-etc.) | give-the-slip/throw-off/shake-off/lose",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "81020a41-d636-4ee9-a158-2443d8750482",
-  "tags": [
+  "Id": "81020a41-d636-4ee9-a158-2443d8750482",
+  "Tags": [
     "source::jastudio"
   ]
 }

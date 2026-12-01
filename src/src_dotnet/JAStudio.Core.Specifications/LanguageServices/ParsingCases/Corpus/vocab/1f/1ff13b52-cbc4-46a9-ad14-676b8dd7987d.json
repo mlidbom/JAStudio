@@ -1,58 +1,58 @@
 {
-  "question": {
-    "text": "いでも",
-    "disambiguation": ""
+  "Question": {
+    "Text": "いでも",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "no-matter-_/even-if/no-matter-if",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "no-matter-_/even-if/no-matter-if",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "でも",
-        "disambiguation": ""
+        "Text": "でも",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いでも"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-348c9de602cbd994a0f80237d522f9dcc1eae7e224220b221fc4358a.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-348c9de602cbd994a0f80237d522f9dcc1eae7e224220b221fc4358a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "でも",
-      "isOwned": false
+      "Text": "でも",
+      "IsOwned": false
     },
     {
-      "text": "あいでも",
-      "isOwned": false
+      "Text": "あいでも",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 7,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -70,35 +70,35 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "ても",
-        "disambiguation": ""
+        "Text": "ても",
+        "Disambiguation": ""
       },
       {
-        "text": "んでも",
-        "disambiguation": ""
+        "Text": "んでも",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "1ff13b52-cbc4-46a9-ad14-676b8dd7987d",
-  "tags": [
+  "Id": "1ff13b52-cbc4-46a9-ad14-676b8dd7987d",
+  "Tags": [
     "-::vocab::matching::uses::required-prefix",
     "source::jastudio"
   ]

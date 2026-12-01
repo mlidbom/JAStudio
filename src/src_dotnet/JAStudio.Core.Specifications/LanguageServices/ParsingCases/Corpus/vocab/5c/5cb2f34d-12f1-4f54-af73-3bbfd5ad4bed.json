@@ -1,78 +1,78 @@
 {
-  "question": {
-    "text": "憑く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "憑く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: possess/haunt",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: possess/haunt",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "つく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "つく",
-      "isOwned": false
+      "Text": "つく",
+      "IsOwned": false
     },
     {
-      "text": "付く",
-      "isOwned": false
+      "Text": "付く",
+      "IsOwned": false
     },
     {
-      "text": "着く",
-      "isOwned": false
+      "Text": "着く",
+      "IsOwned": false
     },
     {
-      "text": "点く",
-      "isOwned": false
+      "Text": "点く",
+      "IsOwned": false
     },
     {
-      "text": "就く",
-      "isOwned": false
+      "Text": "就く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: possess/haunt",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: possess/haunt",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-05-10-21-17-44-105.mp3"
+        "FileName": "yomitan_audio_2025-05-10-21-17-44-105.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5cb2f34d-12f1-4f54-af73-3bbfd5ad4bed",
-  "tags": [
+  "Id": "5cb2f34d-12f1-4f54-af73-3bbfd5ad4bed",
+  "Tags": [
     "source::yomitan"
   ]
 }

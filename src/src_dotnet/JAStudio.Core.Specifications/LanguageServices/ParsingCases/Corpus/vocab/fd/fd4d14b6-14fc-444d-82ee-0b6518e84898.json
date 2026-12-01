@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "家族",
-    "disambiguation": ""
+  "Question": {
+    "Text": "家族",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "family",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "family",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かぞく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 92,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 92,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "family/members-of-a-family",
-    "mnemonic": "Your <kanji>house</kanji> <kanji>tribe</kanji> is your <vocabulary>family</vocabulary>. They live in the same house as you and they're part of your \"tribe.\" This is closer than family, though (depending on how you look at family). This is your <vocabulary>immediate family</vocabulary> because these are the people you live with and give birth to, etc.",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "family/members-of-a-family",
+    "Mnemonic": "Your <kanji>house</kanji> <kanji>tribe</kanji> is your <vocabulary>family</vocabulary>. They live in the same house as you and they're part of your \"tribe.\" This is closer than family, though (depending on how you look at family). This is your <vocabulary>immediate family</vocabulary> because these are the people you live with and give birth to, etc.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
       {
-        "fileName": "家族_b.mp3",
-        "voiceGender": "male"
+        "FileName": "家族_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "家族_g.mp3",
-        "voiceGender": "female"
+        "FileName": "家族_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "fd4d14b6-14fc-444d-82ee-0b6518e84898",
-  "tags": [
+  "Id": "fd4d14b6-14fc-444d-82ee-0b6518e84898",
+  "Tags": [
     "source::wani::level::12"
   ]
 }

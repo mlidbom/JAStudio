@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "ないか",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ないか",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{isn't}-{there/it}?/{doesn't}-{it/he}? | {isn't/doesn't/not}-huh | won't-{you}?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "{isn't}-{there/it}?/{doesn't}-{it/he}? | {isn't/doesn't/not}-huh | won't-{you}?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ない",
-        "disambiguation": ""
+        "Text": "ない",
+        "Disambiguation": ""
       },
       {
-        "text": "か",
-        "disambiguation": ""
+        "Text": "か",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ないか"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 433,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 433,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "won't/hasn't/isn't/doesn't | won't-you",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "won't/hasn't/isn't/doesn't | won't-you",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-02-22-18-55-58-079.mp3"
+        "FileName": "yomitan_audio_2025-02-22-18-55-58-079.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "0cfc4d3f-b8a6-46bb-93a6-740474c140aa",
-  "tags": [
+  "Id": "0cfc4d3f-b8a6-46bb-93a6-740474c140aa",
+  "Tags": [
     "source::yomitan"
   ]
 }

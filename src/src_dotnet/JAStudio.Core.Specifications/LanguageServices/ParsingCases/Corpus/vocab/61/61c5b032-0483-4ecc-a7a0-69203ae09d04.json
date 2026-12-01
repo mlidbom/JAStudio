@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "なぜ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なぜ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "why/how-come/for-what-reason/how",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "why/how-come/for-what-reason/how",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なぜ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "何故_b.mp3",
-      "voiceGender": "male"
+      "FileName": "何故_b.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "何故_g.mp3",
-      "voiceGender": "female"
+      "FileName": "何故_g.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "何故",
-      "isOwned": false
+      "Text": "何故",
+      "IsOwned": false
     },
     {
-      "text": "何ゆえ",
-      "isOwned": false
+      "Text": "何ゆえ",
+      "IsOwned": false
     },
     {
-      "text": "なにゆえ",
-      "isOwned": false
+      "Text": "なにゆえ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 104,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 104,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "why/how",
-    "mnemonic": "When you want to know <kanji>what</kanji> the <kanji>circumstances</kanji> are around you, you have to ask <vocabulary>why</vocabulary>. Why do things happen around you? Asking why is very important if you want to understand the world.",
-    "readingMnemonic": "The reading for this is an exception. The reading for <ja>何</ja> is just the first <ja>な</ja> from <ja>なに</ja>. You can remember the second part this way:\n\nNo one knows quite <vocabulary>how</vocabulary> or <vocabulary>why</vocabulary> that big <reading>ze</reading>ppelin (<ja>ぜ</ja>) crashed in the 1930s. People are still asking today and no one has any answers. We have to keep asking until we get some.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "why/how",
+    "Mnemonic": "When you want to know <kanji>what</kanji> the <kanji>circumstances</kanji> are around you, you have to ask <vocabulary>why</vocabulary>. Why do things happen around you? Asking why is very important if you want to understand the world.",
+    "ReadingMnemonic": "The reading for this is an exception. The reading for <ja>何</ja> is just the first <ja>な</ja> from <ja>なに</ja>. You can remember the second part this way:\n\nNo one knows quite <vocabulary>how</vocabulary> or <vocabulary>why</vocabulary> that big <reading>ze</reading>ppelin (<ja>ぜ</ja>) crashed in the 1930s. People are still asking today and no one has any answers. We have to keep asking until we get some.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "61c5b032-0483-4ecc-a7a0-69203ae09d04",
-  "tags": [
+  "Id": "61c5b032-0483-4ecc-a7a0-69203ae09d04",
+  "Tags": [
     "source::jastudio"
   ]
 }

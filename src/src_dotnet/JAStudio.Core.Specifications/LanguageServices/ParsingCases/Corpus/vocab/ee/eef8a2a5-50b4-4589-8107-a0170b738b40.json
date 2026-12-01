@@ -1,43 +1,43 @@
 {
-  "question": {
-    "text": "きれない",
-    "disambiguation": ""
+  "Question": {
+    "Text": "きれない",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>masu-stem-suff:</tag>unable-to-{complete/do-completely}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>masu-stem-suff:</tag>unable-to-{complete/do-completely}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きれない"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "切れ無い",
-      "isOwned": true
+      "Text": "切れ無い",
+      "IsOwned": true
     },
     {
-      "text": "切れない",
-      "isOwned": true
+      "Text": "切れない",
+      "IsOwned": true
     }
   ],
-  "sentenceCount": 10,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -46,35 +46,35 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "きれず",
-        "disambiguation": ""
+        "Text": "きれず",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "cannot-completely-...-(because-it-is-excessive)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "cannot-completely-...-(because-it-is-excessive)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-06-23-22-37-05-802.mp3"
+        "FileName": "yomitan_audio_2025-06-23-22-37-05-802.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "eef8a2a5-50b4-4589-8107-a0170b738b40",
-  "tags": [
+  "Id": "eef8a2a5-50b4-4589-8107-a0170b738b40",
+  "Tags": [
     "source::yomitan"
   ]
 }

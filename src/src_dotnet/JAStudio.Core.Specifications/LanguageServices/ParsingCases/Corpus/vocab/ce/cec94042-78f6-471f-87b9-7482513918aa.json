@@ -1,73 +1,73 @@
 {
-  "question": {
-    "text": "大丈夫",
-    "disambiguation": ""
+  "Question": {
+    "Text": "大丈夫",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "safe-and-sound | alright/okay | no-thanks/I'm-good",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "safe-and-sound | alright/okay | no-thanks/I'm-good",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "大",
-        "disambiguation": ""
+        "Text": "大",
+        "Disambiguation": ""
       },
       {
-        "text": "丈夫",
-        "disambiguation": ""
+        "Text": "丈夫",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だいじょうぶ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "na-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 329,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 329,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "safe/secure/sound/problem-free/without-fear/all-right/alright/OK/okay | certainly/surely/undoubtedly | no-thanks/I'm-good/that's-alright | great-man/fine-figure-of-a-man",
-    "mnemonic": "The <kanji>big</kanji> <kanji>height</kanji> of your <kanji>husband</kanji> makes everything <vocabulary>safe</vocabulary> and <vocabulary>all right</vocabulary>. Nothing you need to worry about when you have your super giant husband around to protect you. This is a really useful word, and it is used all the time. If someone asks: \"Are you alright?\" you could say in response \"<ja>大丈夫</ja>\" to mean you're doing all right.",
-    "readingMnemonic": "This is a jukugo word that uses the on'yomi readings of the kanji. You should be able to read this on your own. Watch out for the rendaku.",
-    "audio": [
+  "SourceData": {
+    "Answer": "safe/secure/sound/problem-free/without-fear/all-right/alright/OK/okay | certainly/surely/undoubtedly | no-thanks/I'm-good/that's-alright | great-man/fine-figure-of-a-man",
+    "Mnemonic": "The <kanji>big</kanji> <kanji>height</kanji> of your <kanji>husband</kanji> makes everything <vocabulary>safe</vocabulary> and <vocabulary>all right</vocabulary>. Nothing you need to worry about when you have your super giant husband around to protect you. This is a really useful word, and it is used all the time. If someone asks: \"Are you alright?\" you could say in response \"<ja>大丈夫</ja>\" to mean you're doing all right.",
+    "ReadingMnemonic": "This is a jukugo word that uses the on'yomi readings of the kanji. You should be able to read this on your own. Watch out for the rendaku.",
+    "Audio": [
       {
-        "fileName": "大丈夫_b.mp3",
-        "voiceGender": "male"
+        "FileName": "大丈夫_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "大丈夫_g.mp3",
-        "voiceGender": "female"
+        "FileName": "大丈夫_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "cec94042-78f6-471f-87b9-7482513918aa",
-  "tags": [
+  "Id": "cec94042-78f6-471f-87b9-7482513918aa",
+  "Tags": [
     "source::wani::level::18"
   ]
 }

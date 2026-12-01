@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "会",
-    "disambiguation": ""
+  "Question": {
+    "Text": "会",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "meeting/party/conference/athletic-meet | society/association/club",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "meeting/party/conference/athletic-meet | society/association/club",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 88,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 88,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "今",
-        "disambiguation": ""
+        "Text": "今",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "meeting/assembly/party/gathering/conference/athletic-meet | society/association/club",
-    "mnemonic": "This is the noun version of the kanji <kanji>meet</kanji>. So it means <vocabulary>meeting</vocabulary>.",
-    "readingMnemonic": "This has the same reading as the kanji you learned, meaning you know the reading!",
-    "audio": [
+  "SourceData": {
+    "Answer": "meeting/assembly/party/gathering/conference/athletic-meet | society/association/club",
+    "Mnemonic": "This is the noun version of the kanji <kanji>meet</kanji>. So it means <vocabulary>meeting</vocabulary>.",
+    "ReadingMnemonic": "This has the same reading as the kanji you learned, meaning you know the reading!",
+    "Audio": [
       {
-        "fileName": "会_b.mp3",
-        "voiceGender": "male"
+        "FileName": "会_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "会_g.mp3",
-        "voiceGender": "female"
+        "FileName": "会_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e4097402-ac2f-4e42-9b79-1b6c1d74b7f5",
-  "tags": [
+  "Id": "e4097402-ac2f-4e42-9b79-1b6c1d74b7f5",
+  "Tags": [
     "source::wani::level::05"
   ]
 }

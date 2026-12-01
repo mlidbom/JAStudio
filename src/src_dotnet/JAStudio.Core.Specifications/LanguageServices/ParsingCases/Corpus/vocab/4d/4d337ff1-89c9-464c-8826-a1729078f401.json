@@ -1,69 +1,69 @@
 {
-  "question": {
-    "text": "なら",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なら",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "if-so/that-being-the-case | if/in-case | as-for/on-the-topic-of",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "if-so/that-being-the-case | if/in-case | as-for/on-the-topic-of",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なら"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "conjunction",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "のなら",
-      "isOwned": false
+      "Text": "のなら",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 537,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 537,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "ならば",
-        "disambiguation": ""
+        "Text": "ならば",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "if/in-case/if-it-is-the-case-that/if-it-is-true-that | as-for/on-the-topic-of | if-that's-the-case/if-so/that-being-the-case | if-possible/if-circumstances-allow\n<tag><ja>楢</ja></tag>:: oak-(esp.-Quercus-serrata)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "if/in-case/if-it-is-the-case-that/if-it-is-true-that | as-for/on-the-topic-of | if-that's-the-case/if-so/that-being-the-case | if-possible/if-circumstances-allow\n<tag><ja>楢</ja></tag>:: oak-(esp.-Quercus-serrata)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_なら_なら_2023-05-16-02-57-16.mp3"
+        "FileName": "yomichan_audio_なら_なら_2023-05-16-02-57-16.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "4d337ff1-89c9-464c-8826-a1729078f401",
-  "tags": [
+  "Id": "4d337ff1-89c9-464c-8826-a1729078f401",
+  "Tags": [
     "source::yomitan"
   ]
 }

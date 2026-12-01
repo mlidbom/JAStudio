@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "平日",
-    "disambiguation": ""
+  "Question": {
+    "Text": "平日",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "weekday/non-holiday",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "weekday/non-holiday",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "へいじつ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 17,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 17,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "weekday/ordinary-days-(i.e.-non-holiday) | kanji-radical-73",
-    "mnemonic": "The <kanji>flat</kanji> <kanji>day</kanji>s are boring. They're the same. One day after another. That's definitely not your exciting weekends... that's your boring, flat <vocabulary>weekdays</vocabulary>.",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. Since <ja>日</ja> has two on'yomi readings, here's a mnemonic to help you remember which one to use:\n\n<vocabulary>Weekdays</vocabulary> are flat, but you do at least earn two entire bales of <reading>hay</reading>. <reading>Gee, two</reading> (<ja>へいじつ</ja>) of them! What a hard worker you are.",
-    "audio": [
+  "SourceData": {
+    "Answer": "weekday/ordinary-days-(i.e.-non-holiday) | kanji-radical-73",
+    "Mnemonic": "The <kanji>flat</kanji> <kanji>day</kanji>s are boring. They're the same. One day after another. That's definitely not your exciting weekends... that's your boring, flat <vocabulary>weekdays</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. Since <ja>日</ja> has two on'yomi readings, here's a mnemonic to help you remember which one to use:\n\n<vocabulary>Weekdays</vocabulary> are flat, but you do at least earn two entire bales of <reading>hay</reading>. <reading>Gee, two</reading> (<ja>へいじつ</ja>) of them! What a hard worker you are.",
+    "Audio": [
       {
-        "fileName": "平日_b.mp3",
-        "voiceGender": "male"
+        "FileName": "平日_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "平日_g.mp3",
-        "voiceGender": "female"
+        "FileName": "平日_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "879056e1-5283-4ead-a059-7d394b3d3d9d",
-  "tags": [
+  "Id": "879056e1-5283-4ead-a059-7d394b3d3d9d",
+  "Tags": [
     "source::wani::level::04"
   ]
 }

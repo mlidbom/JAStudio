@@ -1,46 +1,46 @@
 {
-  "question": {
-    "text": "んで",
-    "disambiguation": ""
+  "Question": {
+    "Text": "んで",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "and | then\n<tag>s.end</tag>: did-and-.../<tag>{you-figure-out-the-rest}</tag> | please-_/_!/<tag>{imperative}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "and | then\n<tag>s.end</tag>: did-and-.../<tag>{you-figure-out-the-rest}</tag> | please-_/_!/<tag>{imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "んで"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomitan_audio_2024-06-21-19-48-23-086.mp3"
+      "FileName": "yomitan_audio_2024-06-21-19-48-23-086.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "で",
-      "isOwned": false
+      "Text": "で",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 633,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 633,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -69,49 +69,49 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "いで",
-        "disambiguation": ""
+        "Text": "いで",
+        "Disambiguation": ""
       },
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "いで",
-        "disambiguation": ""
+        "Text": "いで",
+        "Disambiguation": ""
       },
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "で",
-        "disambiguation": ""
+        "Text": "で",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "<read>ので</read>|<read>んで</read>:: that-being-the-case/because-of-.../the-reason-is-.../given-that-...\nand-then/and-so/and/so-then",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<read>ので</read>|<read>んで</read>:: that-being-the-case/because-of-.../the-reason-is-.../given-that-...\nand-then/and-so/and/so-then",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "4a33fc3b-50b9-47c7-8d6a-7d6296652719",
-  "tags": [
+  "Id": "4a33fc3b-50b9-47c7-8d6a-7d6296652719",
+  "Tags": [
     "-::vocab::matching::uses::prefix-is-not",
     "-::vocab::matching::uses::required-prefix",
     "source::jastudio"

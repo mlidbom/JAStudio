@@ -1,80 +1,80 @@
 {
-  "question": {
-    "text": "やり過ぎる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "やり過ぎる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} overdo/go-too-far/go-to-excess",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{} overdo/go-too-far/go-to-excess",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "やる",
-        "disambiguation": ""
+        "Text": "やる",
+        "Disambiguation": ""
       },
       {
-        "text": "過ぎる",
-        "disambiguation": ""
+        "Text": "過ぎる",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "やりすぎる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-e1ed3b1299e00ec4f1c681f5f0a141f3009b6cd09e0c7da035789f9b.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-e1ed3b1299e00ec4f1c681f5f0a141f3009b6cd09e0c7da035789f9b.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "遣り過ぎる",
-      "isOwned": false
+      "Text": "遣り過ぎる",
+      "IsOwned": false
     },
     {
-      "text": "やりすぎる",
-      "isOwned": false
+      "Text": "やりすぎる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} overdo/go-too-far/go-to-excess",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to{} overdo/go-too-far/go-to-excess",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "fe8de85a-f01e-4eab-823e-9b3a0fa4ecac",
-  "tags": [
+  "Id": "fe8de85a-f01e-4eab-823e-9b3a0fa4ecac",
+  "Tags": [
     "source::yomitan"
   ]
 }

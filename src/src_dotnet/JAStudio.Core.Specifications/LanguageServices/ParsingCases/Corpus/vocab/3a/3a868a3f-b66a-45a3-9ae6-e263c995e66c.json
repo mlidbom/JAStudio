@@ -1,48 +1,48 @@
 {
-  "question": {
-    "text": "まし",
-    "disambiguation": ""
+  "Question": {
+    "Text": "まし",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{polite-imperative}</tag>/please | <tag>{increased-politeness-marker}</tag>\n<tag><ja>マシ</ja>:</tag> better/preferable | <tag>suff:</tag>more/extra | <tag>arch:</tag>increase/growth",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>{polite-imperative}</tag>/please | <tag>{increased-politeness-marker}</tag>\n<tag><ja>マシ</ja>:</tag> better/preferable | <tag>suff:</tag>more/extra | <tag>arch:</tag>increase/growth",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "まし"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-66fdb03c410fadf0f8e230f0b8be97c3e915b42e03dc892480300fdc.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-66fdb03c410fadf0f8e230f0b8be97c3e915b42e03dc892480300fdc.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ませ",
-      "isOwned": false
+      "Text": "ませ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 11,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -57,26 +57,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>増し</ja></tag>:: better/preferable/less-objectionable/least-worst | more/increase/extra | increase/growth\n<read>ませ</read>|<read>まし</read>:: please | used-to-increase-the-politeness-of-a-greeting",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>増し</ja></tag>:: better/preferable/less-objectionable/least-worst | more/increase/extra | increase/growth\n<read>ませ</read>|<read>まし</read>:: please | used-to-increase-the-politeness-of-a-greeting",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "3a868a3f-b66a-45a3-9ae6-e263c995e66c",
-  "tags": [
+  "Id": "3a868a3f-b66a-45a3-9ae6-e263c995e66c",
+  "Tags": [
     "-::vocab::matching::uses::suffix-is-not",
     "source::jastudio"
   ]

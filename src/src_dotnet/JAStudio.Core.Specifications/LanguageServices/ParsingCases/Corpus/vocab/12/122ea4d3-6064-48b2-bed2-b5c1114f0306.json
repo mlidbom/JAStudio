@@ -1,80 +1,80 @@
 {
-  "question": {
-    "text": "止む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "止む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: cease/stop/be-over / subside/die-down",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: cease/stop/be-over / subside/die-down",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "やむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "已む",
-      "isOwned": false
+      "Text": "已む",
+      "IsOwned": false
     },
     {
-      "text": "罷む",
-      "isOwned": false
+      "Text": "罷む",
+      "IsOwned": false
     },
     {
-      "text": "やむ",
-      "isOwned": false
+      "Text": "やむ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 126,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 126,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "止める",
-        "disambiguation": ""
+        "Text": "止める",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: cease/stop/be-over",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: cease/stop/be-over",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "02a1c1d02bbb109a57a7e246f4006ce3.mp3"
+        "FileName": "02a1c1d02bbb109a57a7e246f4006ce3.mp3"
       }
     ],
-    "images": [
+    "Images": [
       {
-        "fileName": "04ef8847586f68ba6c16a19e45de75d9.jpg"
+        "FileName": "04ef8847586f68ba6c16a19e45de75d9.jpg"
       }
     ]
   },
-  "id": "122ea4d3-6064-48b2-bed2-b5c1114f0306",
-  "tags": [
+  "Id": "122ea4d3-6064-48b2-bed2-b5c1114f0306",
+  "Tags": [
     "source::core2000::step09"
   ]
 }

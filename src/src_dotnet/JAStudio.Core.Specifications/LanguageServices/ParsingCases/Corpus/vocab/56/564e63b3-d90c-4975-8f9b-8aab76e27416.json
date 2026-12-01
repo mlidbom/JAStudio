@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "そんな",
-    "disambiguation": ""
+  "Question": {
+    "Text": "そんな",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>(near-listener)</tag> that-kind-of/like-that/such | <tag>int:</tag>no-way!/never!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>(near-listener)</tag> that-kind-of/like-that/such | <tag>int:</tag>no-way!/never!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "そんな"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 361,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 361,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "あんな",
-        "disambiguation": ""
+        "Text": "あんな",
+        "Disambiguation": ""
       },
       {
-        "text": "こんな",
-        "disambiguation": ""
+        "Text": "こんな",
+        "Disambiguation": ""
       },
       {
-        "text": "どんな",
-        "disambiguation": ""
+        "Text": "どんな",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "んな",
-        "disambiguation": ""
+        "Text": "んな",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "such/that-sort-of/that-kind-of/like-that | no-way!/never!",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "such/that-sort-of/that-kind-of/like-that | no-way!/never!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_そんな_そんな_2023-07-25-02-18-08.mp3"
+        "FileName": "yomichan_audio_そんな_そんな_2023-07-25-02-18-08.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "564e63b3-d90c-4975-8f9b-8aab76e27416",
-  "tags": [
+  "Id": "564e63b3-d90c-4975-8f9b-8aab76e27416",
+  "Tags": [
     "source::yomitan"
   ]
 }

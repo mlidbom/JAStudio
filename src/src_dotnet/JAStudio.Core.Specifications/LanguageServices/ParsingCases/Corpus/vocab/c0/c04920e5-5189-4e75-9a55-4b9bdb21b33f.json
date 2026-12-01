@@ -1,79 +1,79 @@
 {
-  "question": {
-    "text": "厳密に言えば",
-    "disambiguation": ""
+  "Question": {
+    "Text": "厳密に言えば",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "strictly-speaking",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "strictly-speaking",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "厳密に",
-        "disambiguation": ""
+        "Text": "厳密に",
+        "Disambiguation": ""
       },
       {
-        "text": "言う",
-        "disambiguation": ""
+        "Text": "言う",
+        "Disambiguation": ""
       },
       {
-        "text": "えば",
-        "disambiguation": ""
+        "Text": "えば",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "げんみつにいえば"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-59508422391a460c3c4c9a5ff8e2c33c32e7234250e16bf1c55a650e.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-59508422391a460c3c4c9a5ff8e2c33c32e7234250e16bf1c55a650e.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "厳密にいえば",
-      "isOwned": false
+      "Text": "厳密にいえば",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "strictly-speaking",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "strictly-speaking",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "c04920e5-5189-4e75-9a55-4b9bdb21b33f",
-  "tags": [
+  "Id": "c04920e5-5189-4e75-9a55-4b9bdb21b33f",
+  "Tags": [
     "source::yomitan"
   ]
 }

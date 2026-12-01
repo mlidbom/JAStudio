@@ -1,39 +1,39 @@
 {
-  "question": {
-    "text": "な",
-    "disambiguation": "dict"
+  "Question": {
+    "Text": "な",
+    "Disambiguation": "dict"
   },
-  "corpusAnswer": " <tag>dictionary-form-verb-[]:</tag>don't-_!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": " <tag>dictionary-form-verb-[]:</tag>don't-_!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "な"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomichan_audio_な_な_2023-07-22-11-23-07.mp3"
+      "FileName": "yomichan_audio_な_な_2023-07-22-11-23-07.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 358,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Forms": [],
+  "SentenceCount": 358,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -42,31 +42,31 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "なあ",
-        "disambiguation": ""
+        "Text": "なあ",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "don't | do | hey/listen/you | now,-.../well,-.../I-tell-you!/you-know | wow/ooh",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "don't | do | hey/listen/you | now,-.../well,-.../I-tell-you!/you-know | wow/ooh",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "a47ececb-300f-4763-a687-6a99463a8d8d",
-  "tags": [
+  "Id": "a47ececb-300f-4763-a687-6a99463a8d8d",
+  "Tags": [
     "source::jamdict"
   ]
 }

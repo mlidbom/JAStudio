@@ -1,38 +1,38 @@
 {
-  "question": {
-    "text": "で",
-    "disambiguation": "s.start"
+  "Question": {
+    "Text": "で",
+    "Disambiguation": "s.start"
   },
-  "corpusAnswer": "<tag>s.start:</tag>so?/and?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>s.start:</tag>so?/and?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "で"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "conjunction",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 83,
-  "technicalNotes": "",
-  "references": "Cure Dolly: {\n   <a href=\"https://youtu.be/OiKgudW9xB8?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=505\">Secrets of the で particle. Why do we say みんなで行く? and 世界で一番? | Lesson 55</a> \n}\n<br><a href=\"https://www.japanesewithanime.com/2019/07/de-particle.html\">で Particle | Japanese with Anime</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 83,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly: {\n   <a href=\"https://youtu.be/OiKgudW9xB8?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=505\">Secrets of the で particle. Why do we say みんなで行く? and 世界で一番? | Lesson 55</a> \n}\n<br><a href=\"https://www.japanesewithanime.com/2019/07/de-particle.html\">で Particle | Japanese with Anime</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "IsAtTheSentencesStart"
@@ -46,43 +46,43 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "いで",
-        "disambiguation": ""
+        "Text": "いで",
+        "Disambiguation": ""
       },
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       },
       {
-        "text": "んで",
-        "disambiguation": ""
+        "Text": "んで",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "<tag><ja>出</ja></tag>:: coming-out/going-out/outflow/efflux/rising-(of-the-Sun-or-the-Moon) | attending-(work)/appearing-(on-stage)/one's-turn-to-go-on | start/beginning | origins/background/person-(or-item)-originating-from-.../graduate-of-.../native-of-.../member-of-...-(lineage) | architectural-member-that-projects-outward | highest-point-of-the-stern-of-a-ship | amount-(comprising-something)/amount-of-time-or-effort-required-to-do-something\nat/in | at/when | by/with | and-then/so | and/then | let-me-tell-you/don't-you-know\nwithout-doing-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>出</ja></tag>:: coming-out/going-out/outflow/efflux/rising-(of-the-Sun-or-the-Moon) | attending-(work)/appearing-(on-stage)/one's-turn-to-go-on | start/beginning | origins/background/person-(or-item)-originating-from-.../graduate-of-.../native-of-.../member-of-...-(lineage) | architectural-member-that-projects-outward | highest-point-of-the-stern-of-a-ship | amount-(comprising-something)/amount-of-time-or-effort-required-to-do-something\nat/in | at/when | by/with | and-then/so | and/then | let-me-tell-you/don't-you-know\nwithout-doing-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_で_で_2023-07-22-22-46-05.mp3"
+        "FileName": "yomichan_audio_で_で_2023-07-22-22-46-05.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "dbdd7f1b-b77d-40d0-9cb5-d82d9c13e42f",
-  "tags": [
+  "Id": "dbdd7f1b-b77d-40d0-9cb5-d82d9c13e42f",
+  "Tags": [
     "source::yomitan"
   ]
 }

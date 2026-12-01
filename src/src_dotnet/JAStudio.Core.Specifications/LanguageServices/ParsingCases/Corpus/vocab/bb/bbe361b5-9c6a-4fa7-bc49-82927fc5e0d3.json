@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "時間",
-    "disambiguation": ""
+  "Question": {
+    "Text": "時間",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "time | hour | period/class/lesson",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "time | hour | period/class/lesson",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "じかん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 260,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 260,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "time | hour | period/class/lesson",
-    "mnemonic": "The <kanji>time</kanji> <kanji>interval of time</kanji> is just the <vocabulary>time</vocabulary>. As is often the case, if two similar meaning kanji are combined into one word, they tend to produce a word with a similar meaning. Excuse me, friend, what's the <ja>時間</ja>?",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "time | hour | period/class/lesson",
+    "Mnemonic": "The <kanji>time</kanji> <kanji>interval of time</kanji> is just the <vocabulary>time</vocabulary>. As is often the case, if two similar meaning kanji are combined into one word, they tend to produce a word with a similar meaning. Excuse me, friend, what's the <ja>時間</ja>?",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
       {
-        "fileName": "時間_b.mp3",
-        "voiceGender": "male"
+        "FileName": "時間_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "時間_g.mp3",
-        "voiceGender": "female"
+        "FileName": "時間_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "bbe361b5-9c6a-4fa7-bc49-82927fc5e0d3",
-  "tags": [
+  "Id": "bbe361b5-9c6a-4fa7-bc49-82927fc5e0d3",
+  "Tags": [
     "source::wani::level::08"
   ]
 }

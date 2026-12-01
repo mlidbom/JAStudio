@@ -1,84 +1,84 @@
 {
-  "question": {
-    "text": "一",
-    "disambiguation": ""
+  "Question": {
+    "Text": "一",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>pre:</tag>one/a-single/one-of | <tag>suff:</tag>best | first/foremost | beginning/start | <tag>pref:<read>ひと</read></tag>:one/a\n<tag>はじめ:</tag> ::Hajime (character)",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>pre:</tag>one/a-single/one-of | <tag>suff:</tag>best | first/foremost | beginning/start | <tag>pref:<read>ひと</read></tag>:one/a\n<tag>はじめ:</tag> ::Hajime (character)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いち",
     "ひと"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "numeral"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "１",
-      "isOwned": true
+      "Text": "１",
+      "IsOwned": true
     },
     {
-      "text": "1",
-      "isOwned": true
+      "Text": "1",
+      "IsOwned": true
     },
     {
-      "text": "壱",
-      "isOwned": false
+      "Text": "壱",
+      "IsOwned": false
     },
     {
-      "text": "壹",
-      "isOwned": false
+      "Text": "壹",
+      "IsOwned": false
     },
     {
-      "text": "弌",
-      "isOwned": false
+      "Text": "弌",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1016,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1016,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>いち</read>:: one | best | first/foremost | beginning/start | a-(single)/one-(of-many) | ace-(playing-card) | bottom-string-(on-a-shamisen,-etc.)\n<read>ひと</read>|<read>ひ</read>|<read>ひい</read>:: one | one",
-    "mnemonic": "As is the case with most vocab words that consist of a single kanji, this vocab word has the same meaning as the kanji it parallels, which is <vocabulary>one</vocabulary>.",
-    "readingMnemonic": "When a vocab word is all alone and has no okurigana (hiragana attached to kanji) connected to it, it usually uses the kun'yomi reading. Numbers are an exception, however. When a number is all alone, with no kanji or okurigana, it is going to be the on'yomi reading, which you learned with the kanji.  Just remember this exception for alone numbers and you'll be able to read future number-related vocab to come.",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>いち</read>:: one | best | first/foremost | beginning/start | a-(single)/one-(of-many) | ace-(playing-card) | bottom-string-(on-a-shamisen,-etc.)\n<read>ひと</read>|<read>ひ</read>|<read>ひい</read>:: one | one",
+    "Mnemonic": "As is the case with most vocab words that consist of a single kanji, this vocab word has the same meaning as the kanji it parallels, which is <vocabulary>one</vocabulary>.",
+    "ReadingMnemonic": "When a vocab word is all alone and has no okurigana (hiragana attached to kanji) connected to it, it usually uses the kun'yomi reading. Numbers are an exception, however. When a number is all alone, with no kanji or okurigana, it is going to be the on'yomi reading, which you learned with the kanji.  Just remember this exception for alone numbers and you'll be able to read future number-related vocab to come.",
+    "Audio": [
       {
-        "fileName": "一_b.mp3",
-        "voiceGender": "male"
+        "FileName": "一_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "一_g.mp3",
-        "voiceGender": "female"
+        "FileName": "一_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "1986c655-ab32-49f8-907a-8a1948671dab",
-  "tags": [
+  "Id": "1986c655-ab32-49f8-907a-8a1948671dab",
+  "Tags": [
     "-::counting",
     "source::wani::level::01"
   ]

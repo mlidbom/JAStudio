@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "よかった",
-    "disambiguation": ""
+  "Question": {
+    "Text": "よかった",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "was-good/thank-goodness",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "was-good/thank-goodness",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "いい",
-        "disambiguation": ""
+        "Text": "いい",
+        "Disambiguation": ""
       },
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "よかった"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-60dbd82bf813a4e977e6420f361c67f5bd138e36e1c32cea7693ed5d.mp3"
+      "FileName": "hypertts-60dbd82bf813a4e977e6420f361c67f5bd138e36e1c32cea7693ed5d.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 244,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Forms": [],
+  "SentenceCount": 244,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "いい",
-        "disambiguation": ""
+        "Text": "いい",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "Good",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>good</kanji>? It's also <vocabulary>good</vocabulary>.",
-    "readingMnemonic": "Since this word is made up of a single kanji, it probably uses the kun'yomi reading. You did not learn this reading, so here's a mnemonic to help you to remember: \n\nA <vocabulary>good</vocabulary> way to pass the time is with a <reading>yo</reading>-yo (<ja>よ</ja>). But it better be a good yo-yo. A bad one will just fall apart.",
-    "audio": [
+  "SourceData": {
+    "Answer": "Good",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>good</kanji>? It's also <vocabulary>good</vocabulary>.",
+    "ReadingMnemonic": "Since this word is made up of a single kanji, it probably uses the kun'yomi reading. You did not learn this reading, so here's a mnemonic to help you to remember: \n\nA <vocabulary>good</vocabulary> way to pass the time is with a <reading>yo</reading>-yo (<ja>よ</ja>). But it better be a good yo-yo. A bad one will just fall apart.",
+    "Audio": [
       {
-        "fileName": "Wani_3311_よい_female.mp3",
-        "voiceGender": "female"
+        "FileName": "Wani_3311_よい_female.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "cc8f11e0-578d-429e-8d64-97a16e8859f0",
-  "tags": [
+  "Id": "cc8f11e0-578d-429e-8d64-97a16e8859f0",
+  "Tags": [
     "source::wani::level::11"
   ]
 }

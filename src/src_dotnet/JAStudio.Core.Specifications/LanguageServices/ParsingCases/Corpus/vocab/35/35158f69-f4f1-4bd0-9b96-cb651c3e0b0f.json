@@ -1,69 +1,69 @@
 {
-  "question": {
-    "text": "んでた",
-    "disambiguation": ""
+  "Question": {
+    "Text": "んでた",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>activity-verb:</tag>was-_-ing | <tag>state-change-verb:</tag>{had-been/was}-_-{ed}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>activity-verb:</tag>was-_-ing | <tag>state-change-verb:</tag>{had-been/was}-_-{ed}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "てる",
-        "disambiguation": ""
+        "Text": "てる",
+        "Disambiguation": ""
       },
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "でた"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-e9b842fea35a868e24b2b9765ebae6bc2978ab31ec862db77d172750.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-MayuNeural",
-      "voiceGender": "female"
+      "FileName": "hypertts-e9b842fea35a868e24b2b9765ebae6bc2978ab31ec862db77d172750.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-MayuNeural",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ていた",
-      "isOwned": false
+      "Text": "ていた",
+      "IsOwned": false
     },
     {
-      "text": "てた",
-      "isOwned": false
+      "Text": "てた",
+      "IsOwned": false
     },
     {
-      "text": "でいた",
-      "isOwned": false
+      "Text": "でいた",
+      "IsOwned": false
     },
     {
-      "text": "でた",
-      "isOwned": false
+      "Text": "でた",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -85,35 +85,35 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "してた",
-        "disambiguation": ""
+        "Text": "してた",
+        "Disambiguation": ""
       },
       {
-        "text": "ていました",
-        "disambiguation": ""
+        "Text": "ていました",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "35158f69-f4f1-4bd0-9b96-cb651c3e0b0f",
-  "tags": [
+  "Id": "35158f69-f4f1-4bd0-9b96-cb651c3e0b0f",
+  "Tags": [
     "-::vocab::matching::uses::required-prefix",
     "-::vocab::matching::uses::surface-is-not",
     "source::jastudio"

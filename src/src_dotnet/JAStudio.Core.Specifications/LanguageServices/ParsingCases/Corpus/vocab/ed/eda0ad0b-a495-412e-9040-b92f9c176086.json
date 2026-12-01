@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "母",
-    "disambiguation": ""
+  "Question": {
+    "Text": "母",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "mother",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "mother",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "はは"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 155,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 155,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "mother",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well. This is the polite and humble form of <vocabulary>mother</vocabulary>. You use this when you're talking about your own mother to other people, especially if you aren't very close to them.",
-    "readingMnemonic": "The reading is the kun'yomi reading, but this is the reading you learned with the kanji. Just remember, your <vocabulary>mother</vocabulary> is a terrible person and won't stop laughing at you: \"<reading>HA HA</reading> HA HA HA!\"",
-    "audio": [
+  "SourceData": {
+    "Answer": "mother",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well. This is the polite and humble form of <vocabulary>mother</vocabulary>. You use this when you're talking about your own mother to other people, especially if you aren't very close to them.",
+    "ReadingMnemonic": "The reading is the kun'yomi reading, but this is the reading you learned with the kanji. Just remember, your <vocabulary>mother</vocabulary> is a terrible person and won't stop laughing at you: \"<reading>HA HA</reading> HA HA HA!\"",
+    "Audio": [
       {
-        "fileName": "母_b.mp3",
-        "voiceGender": "male"
+        "FileName": "母_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "母_g.mp3",
-        "voiceGender": "female"
+        "FileName": "母_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "eda0ad0b-a495-412e-9040-b92f9c176086",
-  "tags": [
+  "Id": "eda0ad0b-a495-412e-9040-b92f9c176086",
+  "Tags": [
     "source::wani::level::03"
   ]
 }

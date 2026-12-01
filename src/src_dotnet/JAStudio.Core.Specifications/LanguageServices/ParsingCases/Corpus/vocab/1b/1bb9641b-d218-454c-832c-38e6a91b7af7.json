@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "甘い",
-    "disambiguation": ""
+  "Question": {
+    "Text": "甘い",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "sweet/sugary(food/smell/music) | not-spicy | naive/soft-on | half-hearted | insufficient | mild | tempting",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "sweet/sugary(food/smell/music) | not-spicy | naive/soft-on | half-hearted | insufficient | mild | tempting",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あまい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression",
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 58,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 58,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "sweet-tasting/sweet/sugary/sugared | fragrant-(smelling)/sweet-(music) | lightly-salted/light-in-salt/not-spicy | naive/overly-optimistic/soft-on/generous/indulgent/easy-going/lenient | half-hearted/not-finished-properly | insufficient/not-satisfactory/inadequate/loose | mild | tempting/enticing/luring",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>sweet</kanji>? It's <vocabulary>sweet</vocabulary>.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "sweet-tasting/sweet/sugary/sugared | fragrant-(smelling)/sweet-(music) | lightly-salted/light-in-salt/not-spicy | naive/overly-optimistic/soft-on/generous/indulgent/easy-going/lenient | half-hearted/not-finished-properly | insufficient/not-satisfactory/inadequate/loose | mild | tempting/enticing/luring",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>sweet</kanji>? It's <vocabulary>sweet</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
       {
-        "fileName": "甘い_b.mp3",
-        "voiceGender": "male"
+        "FileName": "甘い_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "甘い_g.mp3",
-        "voiceGender": "female"
+        "FileName": "甘い_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "1bb9641b-d218-454c-832c-38e6a91b7af7",
-  "tags": [
+  "Id": "1bb9641b-d218-454c-832c-38e6a91b7af7",
+  "Tags": [
     "source::wani::level::36"
   ]
 }

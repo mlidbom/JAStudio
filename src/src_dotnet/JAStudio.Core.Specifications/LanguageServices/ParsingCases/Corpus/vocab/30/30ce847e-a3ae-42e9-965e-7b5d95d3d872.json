@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "長居する",
-    "disambiguation": ""
+  "Question": {
+    "Text": "長居する",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: stay-(too)-long/overstay",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: stay-(too)-long/overstay",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "長居",
-        "disambiguation": ""
+        "Text": "長居",
+        "Disambiguation": ""
       },
       {
-        "text": "する",
-        "disambiguation": ""
+        "Text": "する",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ながいする"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suru verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-c8dc8447cc3d30991f258d102a39a40c8581c4df03d0b0bf4718ab57.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-c8dc8447cc3d30991f258d102a39a40c8581c4df03d0b0bf4718ab57.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "長居をする",
-      "isOwned": false
+      "Text": "長居をする",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "30ce847e-a3ae-42e9-965e-7b5d95d3d872",
-  "tags": [
+  "Id": "30ce847e-a3ae-42e9-965e-7b5d95d3d872",
+  "Tags": [
     "source::jastudio"
   ]
 }

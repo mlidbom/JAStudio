@@ -1,109 +1,109 @@
 {
-  "question": {
-    "text": "これ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "これ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "this/this-one | this-situation/now",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "this/this-one | this-situation/now",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "こ",
-        "disambiguation": ""
+        "Text": "こ",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "これ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "pronoun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "之",
-      "isOwned": false
+      "Text": "之",
+      "IsOwned": false
     },
     {
-      "text": "惟",
-      "isOwned": false
+      "Text": "惟",
+      "IsOwned": false
     },
     {
-      "text": "是",
-      "isOwned": false
+      "Text": "是",
+      "IsOwned": false
     },
     {
-      "text": "是れ",
-      "isOwned": false
+      "Text": "是れ",
+      "IsOwned": false
     },
     {
-      "text": "維",
-      "isOwned": false
+      "Text": "維",
+      "IsOwned": false
     },
     {
-      "text": "此れ",
-      "isOwned": false
+      "Text": "此れ",
+      "IsOwned": false
     },
     {
-      "text": "此",
-      "isOwned": false
+      "Text": "此",
+      "IsOwned": false
     },
     {
-      "text": "之れ",
-      "isOwned": false
+      "Text": "之れ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 896,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 896,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "ここ",
-        "disambiguation": ""
+        "Text": "ここ",
+        "Disambiguation": ""
       },
       {
-        "text": "この",
-        "disambiguation": ""
+        "Text": "この",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "<tag><ja>此れ</ja></tag>:: this/this-one | this-person | now/this-point-(in-time) | here | used-to-stress-the-subject-of-a-sentence | I/me\nhey/oi/come-on/look/listen",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "This has the same reading as the kanji you learned, meaning you know the reading!",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>此れ</ja></tag>:: this/this-one | this-person | now/this-point-(in-time) | here | used-to-stress-the-subject-of-a-sentence | I/me\nhey/oi/come-on/look/listen",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "This has the same reading as the kanji you learned, meaning you know the reading!",
+    "Audio": [
       {
-        "fileName": "之_b.mp3",
-        "voiceGender": "male"
+        "FileName": "之_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "之_g.mp3",
-        "voiceGender": "female"
+        "FileName": "之_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e9f9b41a-6a88-489e-8528-a119fe90f003",
-  "tags": [
+  "Id": "e9f9b41a-6a88-489e-8528-a119fe90f003",
+  "Tags": [
     "source::wani::level::55"
   ]
 }

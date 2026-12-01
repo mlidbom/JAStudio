@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "知れる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "知れる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to-be: known/understood | revealed | evident/obvious",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to-be: known/understood | revealed | evident/obvious",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "知る",
-        "disambiguation": ""
+        "Text": "知る",
+        "Disambiguation": ""
       },
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しれる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-1fc282452d001d8e35740428f316db99a4bae790b28ff8e7b6f7c1b4.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-1fc282452d001d8e35740428f316db99a4bae790b28ff8e7b6f7c1b4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 12,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: {become-known/come-to-light/be-discovered} | be-{known/understood} | {obviously-not-amount-to-much/seem-trivial} | {be-evident/be-obvious/go-without-saying} | be-{very-intense-(worry,-hope,-etc.)/extremely-severe}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to: {become-known/come-to-light/be-discovered} | be-{known/understood} | {obviously-not-amount-to-much/seem-trivial} | {be-evident/be-obvious/go-without-saying} | be-{very-intense-(worry,-hope,-etc.)/extremely-severe}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "c0b8719b-ae3d-4964-8c46-0894a4f2b824",
-  "tags": [
+  "Id": "c0b8719b-ae3d-4964-8c46-0894a4f2b824",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::jastudio"
   ]

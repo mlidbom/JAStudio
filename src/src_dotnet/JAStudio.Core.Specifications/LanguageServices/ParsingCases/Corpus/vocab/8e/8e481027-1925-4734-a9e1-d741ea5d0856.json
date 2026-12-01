@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "習慣",
-    "disambiguation": ""
+  "Question": {
+    "Text": "習慣",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しゅうかん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 10,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "habit | (social)-custom/practice/convention",
-    "mnemonic": "I've <kanji>learn</kanji>ed to be <kanji>accustomed</kanji> to this. It has become my <vocabulary>custom</vocabulary> and <vocabulary>habit</vocabulary>.",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "habit | (social)-custom/practice/convention",
+    "Mnemonic": "I've <kanji>learn</kanji>ed to be <kanji>accustomed</kanji> to this. It has become my <vocabulary>custom</vocabulary> and <vocabulary>habit</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
       {
-        "fileName": "習慣_b.mp3",
-        "voiceGender": "male"
+        "FileName": "習慣_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "習慣_g.mp3",
-        "voiceGender": "female"
+        "FileName": "習慣_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "8e481027-1925-4734-a9e1-d741ea5d0856",
-  "tags": [
+  "Id": "8e481027-1925-4734-a9e1-d741ea5d0856",
+  "Tags": [
     "source::wani::level::25"
   ]
 }

@@ -1,82 +1,82 @@
 {
-  "question": {
-    "text": "きれず",
-    "disambiguation": ""
+  "Question": {
+    "Text": "きれず",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "unable-to-{complete/do-completely}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "unable-to-{complete/do-completely}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "きれる",
-        "disambiguation": ""
+        "Text": "きれる",
+        "Disambiguation": ""
       },
       {
-        "text": "ず",
-        "disambiguation": ""
+        "Text": "ず",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きれず"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-6d6f93f80ba254227d0be82afa2272e9330ec9236e72966a7a36eeb6.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-6d6f93f80ba254227d0be82afa2272e9330ec9236e72966a7a36eeb6.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "きれん",
-      "isOwned": false
+      "Text": "きれん",
+      "IsOwned": false
     },
     {
-      "text": "きれない",
-      "isOwned": false
+      "Text": "きれない",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 6,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "切れない",
-        "disambiguation": ""
+        "Text": "切れない",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "0858ee48-e5a8-4b1b-bbc4-7c01a072f34f",
-  "tags": [
+  "Id": "0858ee48-e5a8-4b1b-bbc4-7c01a072f34f",
+  "Tags": [
     "source::jastudio"
   ]
 }

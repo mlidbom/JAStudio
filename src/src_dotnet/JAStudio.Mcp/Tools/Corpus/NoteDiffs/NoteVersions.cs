@@ -19,7 +19,7 @@ namespace JAStudio.Mcp.Tools.Corpus.NoteDiffs;
 public class NoteVersions
 {
    /// <summary>The path of a sentence's parsed words, as the corpus stores a sentence: <see cref="ParsedWordsChange"/> compares them as words, not as stored values.</summary>
-   internal const string ParsedWordsProperty = "parsingResult.parsedWords";
+   internal const string ParsedWordsProperty = "ParsingResult.ParsedWords";
 
    static readonly IReadOnlySet<string> PropertiesComparedAsMoreThanStoredValues = new HashSet<string> { ParsedWordsProperty };
 

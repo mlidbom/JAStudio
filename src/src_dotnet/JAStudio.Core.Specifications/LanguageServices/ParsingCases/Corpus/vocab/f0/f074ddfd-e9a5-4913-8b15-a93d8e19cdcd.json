@@ -1,73 +1,73 @@
 {
-  "question": {
-    "text": "いく",
-    "disambiguation": ""
+  "Question": {
+    "Text": "いく",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: go/leave/head-towards | turn-out/go",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: go/leave/head-towards | turn-out/go",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "行く_b.mp3",
-      "voiceGender": "male"
+      "FileName": "行く_b.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "行く_g.mp3",
-      "voiceGender": "female"
+      "FileName": "行く_g.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "行く",
-      "isOwned": false
+      "Text": "行く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 565,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 565,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "てく",
-        "disambiguation": ""
+        "Text": "てく",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to:{go/move-(in-a-direction-or-towards-a-specific-location)/head-(towards)/be-transported-(towards)/reach} | to:{proceed/take-place} | to:{pass-through/come-and-go} | to:walk | to:{die/pass-away} | to:do-(in-a-specific-way) | to:{stream/flow} | to{?}continue | to:{have-an-orgasm/come/cum} | to:{trip/get-high/have-a-drug-induced-hallucination}",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>go</kanji> so the verb form of this is <vocabulary>to go</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou have to remember the <ja>い</ja> portion. To remember <ja>い</ja> we use the word \"eagle.\" \n\nYou want <vocabulary>to go</vocabulary> somewhere (anywhere!) but you can't. An <reading>ea</reading>gle (<ja>い</ja>) blocks your path. You try to go forward and it opens its wings and bites at you. You try to go back and it jumps at you. There's nowhere for you to go with this eagle standing there.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to:{go/move-(in-a-direction-or-towards-a-specific-location)/head-(towards)/be-transported-(towards)/reach} | to:{proceed/take-place} | to:{pass-through/come-and-go} | to:walk | to:{die/pass-away} | to:do-(in-a-specific-way) | to:{stream/flow} | to{?}continue | to:{have-an-orgasm/come/cum} | to:{trip/get-high/have-a-drug-induced-hallucination}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>go</kanji> so the verb form of this is <vocabulary>to go</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou have to remember the <ja>い</ja> portion. To remember <ja>い</ja> we use the word \"eagle.\" \n\nYou want <vocabulary>to go</vocabulary> somewhere (anywhere!) but you can't. An <reading>ea</reading>gle (<ja>い</ja>) blocks your path. You try to go forward and it opens its wings and bites at you. You try to go back and it jumps at you. There's nowhere for you to go with this eagle standing there.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "f074ddfd-e9a5-4913-8b15-a93d8e19cdcd",
-  "tags": [
+  "Id": "f074ddfd-e9a5-4913-8b15-a93d8e19cdcd",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,84 +1,84 @@
 {
-  "question": {
-    "text": "逢う",
-    "disambiguation": ""
+  "Question": {
+    "Text": "逢う",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: meet/encounter/see <tag>(close-friend | romance | pathos/drama)</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: meet/encounter/see <tag>(close-friend | romance | pathos/drama)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "遭う",
-      "isOwned": false
+      "Text": "遭う",
+      "IsOwned": false
     },
     {
-      "text": "遇う",
-      "isOwned": false
+      "Text": "遇う",
+      "IsOwned": false
     },
     {
-      "text": "あう",
-      "isOwned": false
+      "Text": "あう",
+      "IsOwned": false
     },
     {
-      "text": "会う",
-      "isOwned": false
+      "Text": "会う",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "合う",
-        "disambiguation": ""
+        "Text": "合う",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: meet/encounter/see | have-an-accident/have-a-bad-experience",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: meet/encounter/see | have-an-accident/have-a-bad-experience",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "da015d97df14f1bdfa73816296e91166.mp3"
+        "FileName": "da015d97df14f1bdfa73816296e91166.mp3"
       }
     ],
-    "images": [
+    "Images": [
       {
-        "fileName": "b4a722258e1f5b886a1ccc342b5b15a4.jpg"
+        "FileName": "b4a722258e1f5b886a1ccc342b5b15a4.jpg"
       }
     ]
   },
-  "id": "fe1178bc-0d66-4798-baf3-b534cc942ae7",
-  "tags": [
+  "Id": "fe1178bc-0d66-4798-baf3-b534cc942ae7",
+  "Tags": [
     "source::core2000::step05"
   ]
 }

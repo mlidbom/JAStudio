@@ -1,82 +1,82 @@
 {
-  "question": {
-    "text": "引き出し",
-    "disambiguation": ""
+  "Question": {
+    "Text": "引き出し",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "drawer | withdrawal",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "drawer | withdrawal",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ひきだし"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "抽匣",
-      "isOwned": false
+      "Text": "抽匣",
+      "IsOwned": false
     },
     {
-      "text": "抽斗",
-      "isOwned": false
+      "Text": "抽斗",
+      "IsOwned": false
     },
     {
-      "text": "引出し",
-      "isOwned": false
+      "Text": "引出し",
+      "IsOwned": false
     },
     {
-      "text": "抽き出し",
-      "isOwned": false
+      "Text": "抽き出し",
+      "IsOwned": false
     },
     {
-      "text": "抽出し",
-      "isOwned": false
+      "Text": "抽出し",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 12,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "drawer | withdrawal-(of-money-from-an-account) | variety-of-knowledge-and-experience-useful-for-handling-things-impromptu",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "drawer | withdrawal-(of-money-from-an-account) | variety-of-knowledge-and-experience-useful-for-handling-things-impromptu",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "4669d708df69b52424d71068b7d8dac9.mp3"
+        "FileName": "4669d708df69b52424d71068b7d8dac9.mp3"
       }
     ],
-    "images": [
+    "Images": [
       {
-        "fileName": "20f7a8fa330c8819e79b039dda990e20.jpg"
+        "FileName": "20f7a8fa330c8819e79b039dda990e20.jpg"
       }
     ]
   },
-  "id": "019a8c4f-b7d4-4bc7-bcc9-d0bba5edac6a",
-  "tags": [
+  "Id": "019a8c4f-b7d4-4bc7-bcc9-d0bba5edac6a",
+  "Tags": [
     "source::core2000::step08"
   ]
 }

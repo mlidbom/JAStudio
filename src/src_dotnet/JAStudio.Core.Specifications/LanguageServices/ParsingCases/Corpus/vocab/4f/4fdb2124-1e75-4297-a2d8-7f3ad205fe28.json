@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "けれども",
-    "disambiguation": ""
+  "Question": {
+    "Text": "けれども",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "but/however/although/though",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "but/however/although/though",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "けれども"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "けど",
-      "isOwned": false
+      "Text": "けど",
+      "IsOwned": false
     },
     {
-      "text": "けれど",
-      "isOwned": false
+      "Text": "けれど",
+      "IsOwned": false
     },
     {
-      "text": "けんど",
-      "isOwned": false
+      "Text": "けんど",
+      "IsOwned": false
     },
     {
-      "text": "けども",
-      "isOwned": false
+      "Text": "けども",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "but/however/although",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "but/however/although",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-05-02-16-12-56-857.mp3"
+        "FileName": "yomitan_audio_2025-05-02-16-12-56-857.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "4fdb2124-1e75-4297-a2d8-7f3ad205fe28",
-  "tags": [
+  "Id": "4fdb2124-1e75-4297-a2d8-7f3ad205fe28",
+  "Tags": [
     "source::yomitan"
   ]
 }

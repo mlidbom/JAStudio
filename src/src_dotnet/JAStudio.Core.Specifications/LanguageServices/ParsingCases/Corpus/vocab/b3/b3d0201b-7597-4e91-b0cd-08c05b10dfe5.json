@@ -1,99 +1,99 @@
 {
-  "question": {
-    "text": "落書きする",
-    "disambiguation": ""
+  "Question": {
+    "Text": "落書きする",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{:} doodle/draw/write-grafitti/scrawl/scribble/sketch",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{:} doodle/draw/write-grafitti/scrawl/scribble/sketch",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "落書き",
-        "disambiguation": ""
+        "Text": "落書き",
+        "Disambiguation": ""
       },
       {
-        "text": "する",
-        "disambiguation": ""
+        "Text": "する",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "らくがきする"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suru verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-b5f9bdf12ecbf688448bb348c5b4879ad5f2aae79493517685bd8ff8.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-b5f9bdf12ecbf688448bb348c5b4879ad5f2aae79493517685bd8ff8.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "楽書きする",
-      "isOwned": false
+      "Text": "楽書きする",
+      "IsOwned": false
     },
     {
-      "text": "楽書する",
-      "isOwned": false
+      "Text": "楽書する",
+      "IsOwned": false
     },
     {
-      "text": "落書する",
-      "isOwned": false
+      "Text": "落書する",
+      "IsOwned": false
     },
     {
-      "text": "楽書きをする",
-      "isOwned": false
+      "Text": "楽書きをする",
+      "IsOwned": false
     },
     {
-      "text": "楽書をする",
-      "isOwned": false
+      "Text": "楽書をする",
+      "IsOwned": false
     },
     {
-      "text": "落書をする",
-      "isOwned": false
+      "Text": "落書をする",
+      "IsOwned": false
     },
     {
-      "text": "落書きをする",
-      "isOwned": false
+      "Text": "落書きをする",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "b3d0201b-7597-4e91-b0cd-08c05b10dfe5",
-  "tags": [
+  "Id": "b3d0201b-7597-4e91-b0cd-08c05b10dfe5",
+  "Tags": [
     "source::jastudio"
   ]
 }

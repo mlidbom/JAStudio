@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "有名",
-    "disambiguation": ""
+  "Question": {
+    "Text": "有名",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "famous/well-known",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "famous/well-known",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ゆうめい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "na-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 84,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 84,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "e61720abdf554ecb989d479a6416ecf2.jpeg",
-      "altText": "蒙娜丽莎》为什么那么有名？_手机搜狐网"
+      "FileName": "e61720abdf554ecb989d479a6416ecf2.jpeg",
+      "AltText": "蒙娜丽莎》为什么那么有名？_手机搜狐网"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "famous | fame",
-    "mnemonic": "When you <kanji>have</kanji> a <kanji>name</kanji> (that is known to people) or you <kanji>have</kanji> <kanji>famous</kanji>ness, you are probably someone who is <vocabulary>famous</vocabulary>.",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "famous | fame",
+    "Mnemonic": "When you <kanji>have</kanji> a <kanji>name</kanji> (that is known to people) or you <kanji>have</kanji> <kanji>famous</kanji>ness, you are probably someone who is <vocabulary>famous</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
       {
-        "fileName": "有名_b.mp3",
-        "voiceGender": "male"
+        "FileName": "有名_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "有名_g.mp3",
-        "voiceGender": "female"
+        "FileName": "有名_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "3bfb070d-6840-40e7-96a1-46e60a2ce6fd",
-  "tags": [
+  "Id": "3bfb070d-6840-40e7-96a1-46e60a2ce6fd",
+  "Tags": [
     "source::wani::level::06"
   ]
 }

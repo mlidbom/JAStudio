@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "機械",
-    "disambiguation": ""
+  "Question": {
+    "Text": "機械",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "machine/mechanism | instrument/appliance",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "machine/mechanism | instrument/appliance",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きかい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "器械",
-      "isOwned": false
+      "Text": "器械",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 63,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 63,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "machine/mechanism | instrument/appliance/apparatus",
-    "mnemonic": "A <kanji>machine</kanji> <kanji>contraption</kanji> is just a <vocabulary>machine</vocabulary>",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "machine/mechanism | instrument/appliance/apparatus",
+    "Mnemonic": "A <kanji>machine</kanji> <kanji>contraption</kanji> is just a <vocabulary>machine</vocabulary>",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
       {
-        "fileName": "機械_b.mp3",
-        "voiceGender": "male"
+        "FileName": "機械_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "機械_g.mp3",
-        "voiceGender": "female"
+        "FileName": "機械_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "cdcdd019-3b74-48d2-90a7-ad4ad64d12c7",
-  "tags": [
+  "Id": "cdcdd019-3b74-48d2-90a7-ad4ad64d12c7",
+  "Tags": [
     "source::wani::level::20"
   ]
 }

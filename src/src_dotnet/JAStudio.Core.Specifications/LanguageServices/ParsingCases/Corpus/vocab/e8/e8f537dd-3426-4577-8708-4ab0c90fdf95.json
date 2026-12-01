@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "大声",
-    "disambiguation": ""
+  "Question": {
+    "Text": "大声",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "loud-voice",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "loud-voice",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おおごえ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 17,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 17,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "loud-voice",
-    "mnemonic": "A <kanji>large</kanji> <kanji>voice</kanji> is probably pretty large. Maybe even annoying, too. That's why this is a <vocabulary>large voice</vocabulary> or a <vocabulary>loud voice</vocabulary>.",
-    "readingMnemonic": "The reading for <ja>声</ja> is <ja>ごえ</ja> (rendaku'd version of the reading you know: <ja>こえ</ja>). The reading for <ja>大</ja> is the kun'yomi reading, like with the word <ja>大きい</ja> (<ja>おおきい</ja>). Just imagine a loud voice saying \"<ja>おお！</ja>.\"",
-    "audio": [
+  "SourceData": {
+    "Answer": "loud-voice",
+    "Mnemonic": "A <kanji>large</kanji> <kanji>voice</kanji> is probably pretty large. Maybe even annoying, too. That's why this is a <vocabulary>large voice</vocabulary> or a <vocabulary>loud voice</vocabulary>.",
+    "ReadingMnemonic": "The reading for <ja>声</ja> is <ja>ごえ</ja> (rendaku'd version of the reading you know: <ja>こえ</ja>). The reading for <ja>大</ja> is the kun'yomi reading, like with the word <ja>大きい</ja> (<ja>おおきい</ja>). Just imagine a loud voice saying \"<ja>おお！</ja>.\"",
+    "Audio": [
       {
-        "fileName": "大声_b.mp3",
-        "voiceGender": "male"
+        "FileName": "大声_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "大声_g.mp3",
-        "voiceGender": "female"
+        "FileName": "大声_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e8f537dd-3426-4577-8708-4ab0c90fdf95",
-  "tags": [
+  "Id": "e8f537dd-3426-4577-8708-4ab0c90fdf95",
+  "Tags": [
     "source::wani::level::05"
   ]
 }

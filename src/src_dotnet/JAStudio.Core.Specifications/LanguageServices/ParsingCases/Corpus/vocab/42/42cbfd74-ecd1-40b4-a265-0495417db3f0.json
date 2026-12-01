@@ -1,57 +1,57 @@
 {
-  "question": {
-    "text": "おう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "おう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{volitional}</tag>/I'll/let's | might-it-be/maybe | right?/isn't-it",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>{volitional}</tag>/I'll/let's | might-it-be/maybe | right?/isn't-it",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-aa1c0e0e2761b388270e07646fb73814ff9e644e35a090ecf6e7afe9.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-aa1c0e0e2761b388270e07646fb73814ff9e644e35a090ecf6e7afe9.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "よう",
-      "isOwned": false
+      "Text": "よう",
+      "IsOwned": false
     },
     {
-      "text": "う",
-      "isOwned": false
+      "Text": "う",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1770,
-  "technicalNotes": "",
-  "references": "<a href=\"https://youtu.be/IE7WgIOOGbM?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=129\">Cure dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 1770,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://youtu.be/IE7WgIOOGbM?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=129\">Cure dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "forbidden"
     },
-    "flags": [
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -83,40 +83,40 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "ましょう",
-        "disambiguation": ""
+        "Text": "ましょう",
+        "Disambiguation": ""
       },
       {
-        "text": "よう",
-        "disambiguation": ""
+        "Text": "よう",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "おお",
-        "disambiguation": ""
+        "Text": "おお",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "oh!/good-heavens! | ugh!/oh-no! | ah!/the-penny-drops! | yes!/okay!",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "oh!/good-heavens! | ugh!/oh-no! | ah!/the-penny-drops! | yes!/okay!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "42cbfd74-ecd1-40b4-a265-0495417db3f0",
-  "tags": [
+  "Id": "42cbfd74-ecd1-40b4-a265-0495417db3f0",
+  "Tags": [
     "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
     "-::vocab::matching::uses::required-prefix",
     "source::jastudio"

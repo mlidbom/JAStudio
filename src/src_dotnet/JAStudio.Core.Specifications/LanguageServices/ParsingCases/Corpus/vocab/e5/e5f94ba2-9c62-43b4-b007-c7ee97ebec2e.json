@@ -1,58 +1,58 @@
 {
-  "question": {
-    "text": "強引",
-    "disambiguation": ""
+  "Question": {
+    "Text": "強引",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>な:</tag>pushy/forceful/aggressive/coercive",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>な:</tag>pushy/forceful/aggressive/coercive",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ごういん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "na-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "overbearing/coercive/pushy/forcible/high-handed",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "overbearing/coercive/pushy/forcible/high-handed",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-03-02-10-32-31-995.mp3"
+        "FileName": "yomitan_audio_2025-03-02-10-32-31-995.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e5f94ba2-9c62-43b4-b007-c7ee97ebec2e",
-  "tags": [
+  "Id": "e5f94ba2-9c62-43b4-b007-c7ee97ebec2e",
+  "Tags": [
     "source::yomitan"
   ]
 }

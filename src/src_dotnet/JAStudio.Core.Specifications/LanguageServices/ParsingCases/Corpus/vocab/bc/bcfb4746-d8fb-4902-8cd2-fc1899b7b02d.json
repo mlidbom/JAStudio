@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "無理をする",
-    "disambiguation": ""
+  "Question": {
+    "Text": "無理をする",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: work-too-hard/try-too-hard/overdo-it",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: work-too-hard/try-too-hard/overdo-it",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "無理を",
-        "disambiguation": ""
+        "Text": "無理を",
+        "Disambiguation": ""
       },
       {
-        "text": "する",
-        "disambiguation": ""
+        "Text": "する",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "むりをする"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suru verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-7a670ce58b7f688de926f934841de326bd683cb982838c19f725626e.mp3"
+      "FileName": "hypertts-7a670ce58b7f688de926f934841de326bd683cb982838c19f725626e.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "無理する",
-      "isOwned": false
+      "Text": "無理する",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{work-too-hard/try-too-hard/force-oneself}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to{?}{work-too-hard/try-too-hard/force-oneself}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "bcfb4746-d8fb-4902-8cd2-fc1899b7b02d",
-  "tags": [
+  "Id": "bcfb4746-d8fb-4902-8cd2-fc1899b7b02d",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "レベル",
-    "disambiguation": ""
+  "Question": {
+    "Text": "レベル",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "level/standard/grade | level(amount|quantity) | level(plane) ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "level/standard/grade | level(amount|quantity) | level(plane) ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "レベル"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "レヴェル",
-      "isOwned": false
+      "Text": "レヴェル",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 25,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 25,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "level/standard/amount/degree/grade/rank/class | level-(plane)/floor/storey-(story)/layer/stratum | spirit-level/(surveyor's)-level | minor-release-sequence-number-(software-versioning) | rebel",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "level/standard/amount/degree/grade/rank/class | level-(plane)/floor/storey-(story)/layer/stratum | spirit-level/(surveyor's)-level | minor-release-sequence-number-(software-versioning) | rebel",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-14-08-16-46-260.mp3"
+        "FileName": "yomitan_audio_2024-07-14-08-16-46-260.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a329b6d8-a11c-4c57-9dfa-b1025ae9fcda",
-  "tags": [
+  "Id": "a329b6d8-a11c-4c57-9dfa-b1025ae9fcda",
+  "Tags": [
     "source::yomitan"
   ]
 }

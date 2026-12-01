@@ -1,35 +1,35 @@
 {
-  "question": {
-    "text": "え",
-    "disambiguation": ""
+  "Question": {
+    "Text": "え",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "eh?/what?/huh? | yes | <tag>arch:</tag>{ strengthens-{question|assertion} | hey}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "eh?/what?/huh? | yes | <tag>arch:</tag>{ strengthens-{question|assertion} | hey}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "え"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 272,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 272,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -38,39 +38,39 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "よ",
-        "disambiguation": ""
+        "Text": "よ",
+        "Disambiguation": ""
       },
       {
-        "text": "ろ",
-        "disambiguation": ""
+        "Text": "ろ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "eh?/what?/oh? | yes/that's-correct | strengthens-a-question,-assertion,-etc. | hey",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "eh?/what?/oh? | yes/that's-correct | strengthens-a-question,-assertion,-etc. | hey",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-04-22-12-00-33-915.mp3"
+        "FileName": "yomitan_audio_2024-04-22-12-00-33-915.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "7a58356a-0ec3-4fd5-9c4d-e44e69f0167e",
-  "tags": [
+  "Id": "7a58356a-0ec3-4fd5-9c4d-e44e69f0167e",
+  "Tags": [
     "source::yomitan"
   ]
 }

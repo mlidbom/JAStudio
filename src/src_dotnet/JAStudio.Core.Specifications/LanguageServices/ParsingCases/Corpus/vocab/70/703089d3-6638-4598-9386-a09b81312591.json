@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "見え",
-    "disambiguation": ""
+  "Question": {
+    "Text": "見え",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "seeing | appearance/airs/pretensions/show/ostentation/display/vanity/charm",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "seeing | appearance/airs/pretensions/show/ostentation/display/vanity/charm",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "みえ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "見栄",
-      "isOwned": false
+      "Text": "見栄",
+      "IsOwned": false
     },
     {
-      "text": "見栄え",
-      "isOwned": false
+      "Text": "見栄え",
+      "IsOwned": false
     },
     {
-      "text": "見映",
-      "isOwned": false
+      "Text": "見映",
+      "IsOwned": false
     },
     {
-      "text": "見映え",
-      "isOwned": false
+      "Text": "見映え",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 12,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "airs/pretensions/show/ostentation/display/appearance/vanity/charm",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "airs/pretensions/show/ostentation/display/appearance/vanity/charm",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-05-15-07-28-21-924.mp3"
+        "FileName": "yomitan_audio_2025-05-15-07-28-21-924.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "703089d3-6638-4598-9386-a09b81312591",
-  "tags": [
+  "Id": "703089d3-6638-4598-9386-a09b81312591",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "死ぬ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "死ぬ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: die",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: die",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しぬ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 118,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 118,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: die/pass-away | lose-spirit/lose-vigor/look-dead | cease/stop",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>death</kanji>, so the verb version is <vocabulary>to die</vocabulary>.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: die/pass-away | lose-spirit/lose-vigor/look-dead | cease/stop",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>death</kanji>, so the verb version is <vocabulary>to die</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
       {
-        "fileName": "死ぬ_b.mp3",
-        "voiceGender": "male"
+        "FileName": "死ぬ_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "死ぬ_g.mp3",
-        "voiceGender": "female"
+        "FileName": "死ぬ_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "10594388-4413-4301-b971-af1744248e0e",
-  "tags": [
+  "Id": "10594388-4413-4301-b971-af1744248e0e",
+  "Tags": [
     "source::wani::level::06"
   ]
 }

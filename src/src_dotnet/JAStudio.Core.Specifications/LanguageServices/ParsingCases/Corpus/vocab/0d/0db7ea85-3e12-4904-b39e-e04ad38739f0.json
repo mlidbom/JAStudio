@@ -1,78 +1,78 @@
 {
-  "question": {
-    "text": "せん",
-    "disambiguation": ""
+  "Question": {
+    "Text": "せん",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>archaic:literary:ksb:</tag> <ja>せぬ</ja>/<ja>しない</ja>/{does/will}-not-do",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>archaic:literary:ksb:</tag> <ja>せぬ</ja>/<ja>しない</ja>/{does/will}-not-do",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "せん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 18,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 18,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "ず",
-        "disambiguation": ""
+        "Text": "ず",
+        "Disambiguation": ""
       },
       {
-        "text": "ない",
-        "disambiguation": ""
+        "Text": "ない",
+        "Disambiguation": ""
       },
       {
-        "text": "ぬ",
-        "disambiguation": ""
+        "Text": "ぬ",
+        "Disambiguation": ""
       },
       {
-        "text": "ん",
-        "disambiguation": ""
+        "Text": "ん",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>はなむけ</read>|<read>せん</read>:<tag><ja>餞</ja></tag>:: farewell-gift/parting-gift/viaticum\nwill-not-do/do-not/does-not",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>はなむけ</read>|<read>せん</read>:<tag><ja>餞</ja></tag>:: farewell-gift/parting-gift/viaticum\nwill-not-do/do-not/does-not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-06-21-21-27-01-144.mp3"
+        "FileName": "yomitan_audio_2024-06-21-21-27-01-144.mp3"
       },
       {
-        "fileName": "yomitan_audio_2024-06-21-21-27-12-324.mp3"
+        "FileName": "yomitan_audio_2024-06-21-21-27-12-324.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "0db7ea85-3e12-4904-b39e-e04ad38739f0",
-  "tags": [
+  "Id": "0db7ea85-3e12-4904-b39e-e04ad38739f0",
+  "Tags": [
     "source::yomitan"
   ]
 }

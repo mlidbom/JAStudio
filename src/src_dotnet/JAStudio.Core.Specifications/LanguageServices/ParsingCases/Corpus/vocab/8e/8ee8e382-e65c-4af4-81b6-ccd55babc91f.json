@@ -1,77 +1,77 @@
 {
-  "question": {
-    "text": "た",
-    "disambiguation": ""
+  "Question": {
+    "Text": "た",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>past-tense:</tag> _-{ed} | was-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>past-tense:</tag> _-{ed} | was-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "た"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 13620,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 13620,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "んだ",
-        "disambiguation": ""
+        "Text": "んだ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "でした",
-        "disambiguation": ""
+        "Text": "でした",
+        "Disambiguation": ""
       },
       {
-        "text": "る",
-        "disambiguation": ""
+        "Text": "る",
+        "Disambiguation": ""
       },
       {
-        "text": "んだ",
-        "disambiguation": ""
+        "Text": "んだ",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "did/(have)-done | (please)-do",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "did/(have)-done | (please)-do",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_た_た_2023-07-20-12-04-32.mp3"
+        "FileName": "yomichan_audio_た_た_2023-07-20-12-04-32.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "8ee8e382-e65c-4af4-81b6-ccd55babc91f",
-  "tags": [
+  "Id": "8ee8e382-e65c-4af4-81b6-ccd55babc91f",
+  "Tags": [
     "source::yomitan"
   ]
 }

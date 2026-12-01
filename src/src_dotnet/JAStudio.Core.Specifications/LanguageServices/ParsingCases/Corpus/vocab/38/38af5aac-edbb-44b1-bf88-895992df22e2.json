@@ -1,89 +1,89 @@
 {
-  "question": {
-    "text": "かもしれません",
-    "disambiguation": ""
+  "Question": {
+    "Text": "かもしれません",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "may/might/perhaps/may-be/possibly",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "may/might/perhaps/may-be/possibly",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "かも",
-        "disambiguation": ""
+        "Text": "かも",
+        "Disambiguation": ""
       },
       {
-        "text": "知れる",
-        "disambiguation": ""
+        "Text": "知れる",
+        "Disambiguation": ""
       },
       {
-        "text": "ません",
-        "disambiguation": ""
+        "Text": "ません",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かもしれません"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "2024-09-28-05-15-29.mp3"
+      "FileName": "2024-09-28-05-15-29.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "かも知れません",
-      "isOwned": false
+      "Text": "かも知れません",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 41,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 41,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "かもしれない",
-        "disambiguation": ""
+        "Text": "かもしれない",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "かもしれない",
-        "disambiguation": ""
+        "Text": "かもしれない",
+        "Disambiguation": ""
       },
       {
-        "text": "かも知れない",
-        "disambiguation": ""
+        "Text": "かも知れない",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "may/might/perhaps/may-be/possibly",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "may/might/perhaps/may-be/possibly",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "38af5aac-edbb-44b1-bf88-895992df22e2",
-  "tags": [
+  "Id": "38af5aac-edbb-44b1-bf88-895992df22e2",
+  "Tags": [
     "source::yomitan"
   ]
 }

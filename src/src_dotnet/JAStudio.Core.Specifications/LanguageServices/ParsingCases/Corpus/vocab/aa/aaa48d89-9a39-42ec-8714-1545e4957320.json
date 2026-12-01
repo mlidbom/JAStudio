@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "たまる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たまる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>溜まる:</tag>to: collect/accumulate/pile-up\n<tag>堪る:</tag>to: bear/endure/put-up-with",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>溜まる:</tag>to: collect/accumulate/pile-up\n<tag>堪る:</tag>to: bear/endure/put-up-with",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たまる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "溜まる",
-      "isOwned": false
+      "Text": "溜まる",
+      "IsOwned": false
     },
     {
-      "text": "溜る",
-      "isOwned": false
+      "Text": "溜る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 20,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 20,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>溜まる</ja></tag>:: to: collect/gather/save/accumulate/pile-up\n<tag><ja>堪る</ja></tag>:: to: bear/endure",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>溜まる</ja></tag>:: to: collect/gather/save/accumulate/pile-up\n<tag><ja>堪る</ja></tag>:: to: bear/endure",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-10-14-34-00-144.mp3"
+        "FileName": "yomitan_audio_2024-07-10-14-34-00-144.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "aaa48d89-9a39-42ec-8714-1545e4957320",
-  "tags": [
+  "Id": "aaa48d89-9a39-42ec-8714-1545e4957320",
+  "Tags": [
     "source::yomitan"
   ]
 }

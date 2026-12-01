@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "母様",
-    "disambiguation": ""
+  "Question": {
+    "Text": "母様",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "mother",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "mother",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "様",
-        "disambiguation": ""
+        "Text": "様",
+        "Disambiguation": ""
       }
     ],
-    "alternative": [
+    "Alternative": [
       {
-        "text": "母",
-        "disambiguation": ""
+        "Text": "母",
+        "Disambiguation": ""
       }
     ]
   },
-  "readings": [
+  "Readings": [
     "かあさま"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "larcjdprocgpudb.mp3"
+      "FileName": "larcjdprocgpudb.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "母さま",
-      "isOwned": false
+      "Text": "母さま",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 10,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "mother",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "mother",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "38daab8f-0707-4ef0-860a-7b1b0ae816a3",
-  "tags": [
+  "Id": "38daab8f-0707-4ef0-860a-7b1b0ae816a3",
+  "Tags": [
     "source::jastudio"
   ]
 }

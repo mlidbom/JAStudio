@@ -1,101 +1,101 @@
 {
-  "question": {
-    "text": "て下さい",
-    "disambiguation": ""
+  "Question": {
+    "Text": "て下さい",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "please-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "please-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       },
       {
-        "text": "下さい",
-        "disambiguation": ""
+        "Text": "下さい",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "てください"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-c8096a5a8be633d7df8c304c88e156ffe0b92be81e430e60d36bb8a1.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-c8096a5a8be633d7df8c304c88e156ffe0b92be81e430e60d36bb8a1.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "てください",
-      "isOwned": false
+      "Text": "てください",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 123,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 123,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "てください",
-        "disambiguation": ""
+        "Text": "てください",
+        "Disambiguation": ""
       },
       {
-        "text": "んでください",
-        "disambiguation": ""
+        "Text": "んでください",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "てください",
-        "disambiguation": ""
+        "Text": "てください",
+        "Disambiguation": ""
       },
       {
-        "text": "てちょうだい",
-        "disambiguation": ""
+        "Text": "てちょうだい",
+        "Disambiguation": ""
       },
       {
-        "text": "んでください",
-        "disambiguation": ""
+        "Text": "んでください",
+        "Disambiguation": ""
       },
       {
-        "text": "んでちょうだい",
-        "disambiguation": ""
+        "Text": "んでちょうだい",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "3480ddaf-87c5-40fa-93c9-3a4cd2a17b29",
-  "tags": [
+  "Id": "3480ddaf-87c5-40fa-93c9-3a4cd2a17b29",
+  "Tags": [
     "source::jastudio"
   ]
 }

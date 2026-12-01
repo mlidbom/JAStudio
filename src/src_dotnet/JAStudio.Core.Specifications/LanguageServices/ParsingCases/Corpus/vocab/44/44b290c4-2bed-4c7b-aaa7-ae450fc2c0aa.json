@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "等",
-    "disambiguation": ""
+  "Question": {
+    "Text": "等",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>suff:</tag>{pluralizing} | {nominalizing} | or-so/rough-indicator(direction|location|amount..)",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>suff:</tag>{pluralizing} | {nominalizing} | or-so/rough-indicator(direction|location|amount..)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ら"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ら",
-      "isOwned": false
+      "Text": "ら",
+      "IsOwned": false
     },
     {
-      "text": "〜等",
-      "isOwned": false
+      "Text": "〜等",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "pluralizing-suffix | or-so/rough-indicator-of-direction,-location,-amount,-etc. | nominalizing-suffix",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "pluralizing-suffix | or-so/rough-indicator-of-direction,-location,-amount,-etc. | nominalizing-suffix",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ら_等_2023-09-09-08-04-18.mp3"
+        "FileName": "yomichan_audio_ら_等_2023-09-09-08-04-18.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "44b290c4-2bed-4c7b-aaa7-ae450fc2c0aa",
-  "tags": [
+  "Id": "44b290c4-2bed-4c7b-aaa7-ae450fc2c0aa",
+  "Tags": [
     "source::yomitan"
   ]
 }

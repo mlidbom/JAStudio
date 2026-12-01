@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "ません",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ません",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "doesn't/don't/isn't",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "doesn't/don't/isn't",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ます",
-        "disambiguation": ""
+        "Text": "ます",
+        "Disambiguation": ""
       },
       {
-        "text": "ん",
-        "disambiguation": ""
+        "Text": "ん",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ません"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 988,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 988,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "ませぬ",
-        "disambiguation": ""
+        "Text": "ませぬ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "not",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ません_ません_2023-08-21-22-19-05.mp3"
+        "FileName": "yomichan_audio_ません_ません_2023-08-21-22-19-05.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "87a1d61e-2ec6-4d98-9b75-1ff2ca9a7bd0",
-  "tags": [
+  "Id": "87a1d61e-2ec6-4d98-9b75-1ff2ca9a7bd0",
+  "Tags": [
     "source::yomitan"
   ]
 }

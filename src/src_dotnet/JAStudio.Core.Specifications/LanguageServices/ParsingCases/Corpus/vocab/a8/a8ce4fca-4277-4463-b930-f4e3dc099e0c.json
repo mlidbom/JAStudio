@@ -1,77 +1,77 @@
 {
-  "question": {
-    "text": "吐く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "吐く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: vomit | breathe-out | tell | confess | <tag><ja>つく</ja>:</tag>lie | use-foul-language",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: vomit | breathe-out | tell | confess | <tag><ja>つく</ja>:</tag>lie | use-foul-language",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "はく",
     "つく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomitan_audio_2024-04-23-03-31-12-959.mp3"
+      "FileName": "yomitan_audio_2024-04-23-03-31-12-959.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "つく",
-      "isOwned": false
+      "Text": "つく",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 9,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "paste-858080a327ea7979521d8329b342ca54b377daef.jpg"
+      "FileName": "paste-858080a327ea7979521d8329b342ca54b377daef.jpg"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>つく</read>:: to{} breathe-out/breathe | tell-(a-lie)/use-(foul-language) | vomit/throw-up/spit-up\n<read>はく</read>:: to{} vomit/throw-up/spit-up | emit/send-forth/breathe-out | give-(an-opinion)/make-(a-comment)/express/tell | confess",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>throw up</kanji> so the verb version is <vocabulary>to throw up</vocabulary> or <vocabulary>to puke</vocabulary> or <vocabulary>to spit</vocabulary>.",
-    "readingMnemonic": "The reading is from the reading you learned with the kanji. HA HA HA! Barf.",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>つく</read>:: to{} breathe-out/breathe | tell-(a-lie)/use-(foul-language) | vomit/throw-up/spit-up\n<read>はく</read>:: to{} vomit/throw-up/spit-up | emit/send-forth/breathe-out | give-(an-opinion)/make-(a-comment)/express/tell | confess",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>throw up</kanji> so the verb version is <vocabulary>to throw up</vocabulary> or <vocabulary>to puke</vocabulary> or <vocabulary>to spit</vocabulary>.",
+    "ReadingMnemonic": "The reading is from the reading you learned with the kanji. HA HA HA! Barf.",
+    "Audio": [
       {
-        "fileName": "吐く_b.mp3",
-        "voiceGender": "male"
+        "FileName": "吐く_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "吐く_g.mp3",
-        "voiceGender": "female"
+        "FileName": "吐く_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a8ce4fca-4277-4463-b930-f4e3dc099e0c",
-  "tags": [
+  "Id": "a8ce4fca-4277-4463-b930-f4e3dc099e0c",
+  "Tags": [
     "source::wani::level::34"
   ]
 }

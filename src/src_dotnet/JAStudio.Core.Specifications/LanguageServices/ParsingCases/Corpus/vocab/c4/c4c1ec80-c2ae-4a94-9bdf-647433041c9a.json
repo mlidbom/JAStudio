@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "長い",
-    "disambiguation": ""
+  "Question": {
+    "Text": "長い",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "long | far | protracted/prolonged",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "long | far | protracted/prolonged",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ながい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "永い",
-      "isOwned": false
+      "Text": "永い",
+      "IsOwned": false
     },
     {
-      "text": "長え",
-      "isOwned": false
+      "Text": "長え",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 100,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 100,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "長居",
-        "disambiguation": ""
+        "Text": "長居",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "long-(distance,-length) | long-(time)/protracted/prolonged",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>long</kanji>? It's also <vocabulary>long</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou have something that's really long. It's this crazy hair growing out of the tip of your nose. You don't really care either way if it stays or goes, but you're too lazy to cut it off. Your parents, though, keep trying to <reading>nag</reading> (<ja>なが</ja>) you to trim it. Imagine this process happening and be irritated about it. What naggers.",
-    "audio": [
+  "SourceData": {
+    "Answer": "long-(distance,-length) | long-(time)/protracted/prolonged",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>long</kanji>? It's also <vocabulary>long</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou have something that's really long. It's this crazy hair growing out of the tip of your nose. You don't really care either way if it stays or goes, but you're too lazy to cut it off. Your parents, though, keep trying to <reading>nag</reading> (<ja>なが</ja>) you to trim it. Imagine this process happening and be irritated about it. What naggers.",
+    "Audio": [
       {
-        "fileName": "長い_b.mp3",
-        "voiceGender": "male"
+        "FileName": "長い_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "長い_g.mp3",
-        "voiceGender": "female"
+        "FileName": "長い_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "c4c1ec80-c2ae-4a94-9bdf-647433041c9a",
-  "tags": [
+  "Id": "c4c1ec80-c2ae-4a94-9bdf-647433041c9a",
+  "Tags": [
     "source::wani::level::06"
   ]
 }

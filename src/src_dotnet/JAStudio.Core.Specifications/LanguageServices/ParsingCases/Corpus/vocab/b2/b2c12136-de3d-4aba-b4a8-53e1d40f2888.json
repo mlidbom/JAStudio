@@ -1,57 +1,57 @@
 {
-  "question": {
-    "text": "逝く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "逝く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: die/pass-away",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: die/pass-away",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to:{go/move-(in-a-direction-or-towards-a-specific-location)/head-(towards)/be-transported-(towards)/reach} | to:{proceed/take-place} | to:{pass-through/come-and-go} | to:walk | to:{die/pass-away} | to:do-(in-a-specific-way) | to:{stream/flow} | to{?}continue | to:{have-an-orgasm/come/cum} | to:{trip/get-high/have-a-drug-induced-hallucination}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to:{go/move-(in-a-direction-or-towards-a-specific-location)/head-(towards)/be-transported-(towards)/reach} | to:{proceed/take-place} | to:{pass-through/come-and-go} | to:walk | to:{die/pass-away} | to:do-(in-a-specific-way) | to:{stream/flow} | to{?}continue | to:{have-an-orgasm/come/cum} | to:{trip/get-high/have-a-drug-induced-hallucination}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-22-21-32-05-443.mp3"
+        "FileName": "yomitan_audio_2024-07-22-21-32-05-443.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b2c12136-de3d-4aba-b4a8-53e1d40f2888",
-  "tags": [
+  "Id": "b2c12136-de3d-4aba-b4a8-53e1d40f2888",
+  "Tags": [
     "source::yomitan"
   ]
 }

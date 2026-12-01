@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "かも",
-    "disambiguation": ""
+  "Question": {
+    "Text": "かも",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<ja>かもしれない</ja> maybe/may/might/possibly",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<ja>かもしれない</ja> maybe/may/might/possibly",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かも"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "鳧",
-      "isOwned": false
+      "Text": "鳧",
+      "IsOwned": false
     },
     {
-      "text": "鴨",
-      "isOwned": false
+      "Text": "鴨",
+      "IsOwned": false
     },
     {
-      "text": "カモ",
-      "isOwned": false
+      "Text": "カモ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 399,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 399,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>鴨</ja></tag>:: duck | easy-mark/sucker/sitting-duck\nmay/might/perhaps/may-be/possibly",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>鴨</ja></tag>:: duck | easy-mark/sucker/sitting-duck\nmay/might/perhaps/may-be/possibly",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_かも_かも_2023-07-20-15-35-41.mp3"
+        "FileName": "yomichan_audio_かも_かも_2023-07-20-15-35-41.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9790c834-1977-4a34-bc4a-b0af0e116db3",
-  "tags": [
+  "Id": "9790c834-1977-4a34-bc4a-b0af0e116db3",
+  "Tags": [
     "source::yomitan"
   ]
 }

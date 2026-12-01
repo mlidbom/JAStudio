@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "やる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "やる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: do/undertake | give/let-have | harm/injure/kill | perform/broadcast/show ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: do/undertake | give/let-have | harm/injure/kill | perform/broadcast/show ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "やる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "遣る",
-      "isOwned": false
+      "Text": "遣る",
+      "IsOwned": false
     },
     {
-      "text": "行る",
-      "isOwned": false
+      "Text": "行る",
+      "IsOwned": false
     },
     {
-      "text": "犯る",
-      "isOwned": false
+      "Text": "犯る",
+      "IsOwned": false
     },
     {
-      "text": "ヤる",
-      "isOwned": false
+      "Text": "ヤる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 809,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": [
+  "SentenceCount": 809,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": [
       "やれ"
     ]
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>遣る</ja></tag>:: to{}{do/undertake/perform/play-(a-game)/study} | to{}{send/dispatch/despatch} | to{}{put/move/turn-(one's-head,-glance,-etc.)} | to{}{give-(esp.-to-someone-of-equal-or-lower-status)/let-have/present/bestow/confer} | to{}make-(a-vehicle)-go-faster | to{}{run-(a-business)/keep/be-engaged-in/practice-(law,-medicine,-etc.)/practise} | to{}{have-(food,-drink,-etc.)/eat/drink/smoke} | to{}{hold-(a-performance)/perform/show} | to{}ease-(one's-mind) | to{}{harm/injure/kill} | to{}have-sex-with | to:{live/get-by/get-along} | to{?}do-...-completely | to{?}{do-...-broadly/do-...-to-a-great-distance} | to{?}{do-...-for-(someone-of-equal-or-lower-status)/do-...-to-(sometimes-with-negative-nuance)} | to{?}make-active-efforts-to-...\n<tag><ja>犯る</ja></tag>:: to{} have-sex-with",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>遣る</ja></tag>:: to{}{do/undertake/perform/play-(a-game)/study} | to{}{send/dispatch/despatch} | to{}{put/move/turn-(one's-head,-glance,-etc.)} | to{}{give-(esp.-to-someone-of-equal-or-lower-status)/let-have/present/bestow/confer} | to{}make-(a-vehicle)-go-faster | to{}{run-(a-business)/keep/be-engaged-in/practice-(law,-medicine,-etc.)/practise} | to{}{have-(food,-drink,-etc.)/eat/drink/smoke} | to{}{hold-(a-performance)/perform/show} | to{}ease-(one's-mind) | to{}{harm/injure/kill} | to{}have-sex-with | to:{live/get-by/get-along} | to{?}do-...-completely | to{?}{do-...-broadly/do-...-to-a-great-distance} | to{?}{do-...-for-(someone-of-equal-or-lower-status)/do-...-to-(sometimes-with-negative-nuance)} | to{?}make-active-efforts-to-...\n<tag><ja>犯る</ja></tag>:: to{} have-sex-with",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_やる_遣る_2023-07-17-20-33-10.mp3"
+        "FileName": "yomichan_audio_やる_遣る_2023-07-17-20-33-10.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "c55ce9c1-95a9-45de-b8e4-c89204c918f8",
-  "tags": [
+  "Id": "c55ce9c1-95a9-45de-b8e4-c89204c918f8",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "頂く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "頂く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>humble:</tag> to{} recieve/accept | partake/recieve/consume",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>humble:</tag> to{} recieve/accept | partake/recieve/consume",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いただく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [
+  "Register": [
     "humble"
   ],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "いただく",
-      "isOwned": false
+      "Text": "いただく",
+      "IsOwned": false
     },
     {
-      "text": "戴く",
-      "isOwned": false
+      "Text": "戴く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 48,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 48,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{}{receive/get/accept/take/buy} | to{}{eat/drink} | to{}{be-crowned-with/wear-(on-one's-head)/have-(on-top)} | to{}{have-(as-one's-leader)/live-under-(a-ruler)/install-(a-president)} | to{?}get-somebody-to-do-something",
-    "mnemonic": "If you <kanji>humbly</kanji> do something you are going <vocabulary>to humbly receive</vocabulary>, <vocabulary>to humbly accept</vocabulary>, or eat or drink it. Basically you're humbly doing a lot of things. And you can use this word for all of them!",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn this reading yet, so here's a mnemonic to help you:\n\nYou technically already know this reading! You know how people say <ja>いただきます</ja>? Well that's the same as this! You're humbly receiving your meal. So <vocabulary>to humbly receive</vocabulary> is <ja><reading>いただく</reading></ja>!",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{}{receive/get/accept/take/buy} | to{}{eat/drink} | to{}{be-crowned-with/wear-(on-one's-head)/have-(on-top)} | to{}{have-(as-one's-leader)/live-under-(a-ruler)/install-(a-president)} | to{?}get-somebody-to-do-something",
+    "Mnemonic": "If you <kanji>humbly</kanji> do something you are going <vocabulary>to humbly receive</vocabulary>, <vocabulary>to humbly accept</vocabulary>, or eat or drink it. Basically you're humbly doing a lot of things. And you can use this word for all of them!",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn this reading yet, so here's a mnemonic to help you:\n\nYou technically already know this reading! You know how people say <ja>いただきます</ja>? Well that's the same as this! You're humbly receiving your meal. So <vocabulary>to humbly receive</vocabulary> is <ja><reading>いただく</reading></ja>!",
+    "Audio": [
       {
-        "fileName": "頂く_b.mp3",
-        "voiceGender": "male"
+        "FileName": "頂く_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "頂く_g.mp3",
-        "voiceGender": "female"
+        "FileName": "頂く_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "179cf029-06c7-4642-b45c-6e4244d11bbf",
-  "tags": [
+  "Id": "179cf029-06c7-4642-b45c-6e4244d11bbf",
+  "Tags": [
     "source::wani::level::51"
   ]
 }

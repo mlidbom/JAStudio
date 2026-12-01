@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "わあ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "わあ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "wow!/oh!/eek!/gee! | yeah!/alright!/hurray! | waah!/boohoo!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "wow!/oh!/eek!/gee! | yeah!/alright!/hurray! | waah!/boohoo!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "わあ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "わあっ",
-      "isOwned": false
+      "Text": "わあっ",
+      "IsOwned": false
     },
     {
-      "text": "わっ",
-      "isOwned": false
+      "Text": "わっ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 25,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 25,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "wow!/oh!/eek!/gee! | yeah!/alright!/hurray! | waah!/boohoo!",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "wow!/oh!/eek!/gee! | yeah!/alright!/hurray! | waah!/boohoo!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-05-19-16-03-05-626.mp3"
+        "FileName": "yomitan_audio_2025-05-19-16-03-05-626.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9e000110-a4cb-434b-93f2-86704077c6e8",
-  "tags": [
+  "Id": "9e000110-a4cb-434b-93f2-86704077c6e8",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,73 +1,73 @@
 {
-  "question": {
-    "text": "澄む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "澄む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: become-{clear/transparent | serene/tranquil}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: become-{clear/transparent | serene/tranquil}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "すむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "清む",
-      "isOwned": false
+      "Text": "清む",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "澄ます",
-        "disambiguation": ""
+        "Text": "澄ます",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: become-clear-(water,-air,-etc.)/become-transparent | resonate-clearly-(e.g.-voice) | become-serene/become-tranquil/be-free-of-worries | pronounce-as-an-unvoiced-sound",
-    "mnemonic": "Something with <kanji>lucidity</kanji> is clear. That's why this word is <vocabulary>to become clear</vocabulary> or <vocabulary>to become transparent</vocabulary>.",
-    "readingMnemonic": "You learned this reading when you learned the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: become-clear-(water,-air,-etc.)/become-transparent | resonate-clearly-(e.g.-voice) | become-serene/become-tranquil/be-free-of-worries | pronounce-as-an-unvoiced-sound",
+    "Mnemonic": "Something with <kanji>lucidity</kanji> is clear. That's why this word is <vocabulary>to become clear</vocabulary> or <vocabulary>to become transparent</vocabulary>.",
+    "ReadingMnemonic": "You learned this reading when you learned the kanji.",
+    "Audio": [
       {
-        "fileName": "澄む_b.mp3",
-        "voiceGender": "male"
+        "FileName": "澄む_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "澄む_g.mp3",
-        "voiceGender": "female"
+        "FileName": "澄む_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "421a3022-9063-4299-a0ec-6f0c0641b3ea",
-  "tags": [
+  "Id": "421a3022-9063-4299-a0ec-6f0c0641b3ea",
+  "Tags": [
     "source::wani::level::45"
   ]
 }

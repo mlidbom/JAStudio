@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "量",
-    "disambiguation": ""
+  "Question": {
+    "Text": "量",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "quantity/amount | generosity ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "quantity/amount | generosity ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "りょう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 20,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 20,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "quantity/amount/volume/capacity/portion-(of-food) | generosity/magnanimity/tolerance | pramana/(in-Indian-philosophy)-means-by-which-one-gains-accurate-and-valid-knowledge",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "quantity/amount/volume/capacity/portion-(of-food) | generosity/magnanimity/tolerance | pramana/(in-Indian-philosophy)-means-by-which-one-gains-accurate-and-valid-knowledge",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
       {
-        "fileName": "量_b.mp3",
-        "voiceGender": "male"
+        "FileName": "量_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "量_g.mp3",
-        "voiceGender": "female"
+        "FileName": "量_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9e33b6e2-5594-481a-b1fd-90ca609f6e65",
-  "tags": [
+  "Id": "9e33b6e2-5594-481a-b1fd-90ca609f6e65",
+  "Tags": [
     "source::wani::level::24"
   ]
 }

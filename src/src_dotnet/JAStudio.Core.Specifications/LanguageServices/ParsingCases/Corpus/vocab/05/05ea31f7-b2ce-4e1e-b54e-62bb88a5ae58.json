@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "ねえ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ねえ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "right? | hey! | you-know | will-you?| nonexistent | not ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "right? | hey! | you-know | will-you?| nonexistent | not ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ねぇ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "expression",
     "i-adjective",
     "interjection",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ねー",
-      "isOwned": true
+      "Text": "ねー",
+      "IsOwned": true
     },
     {
-      "text": "ね",
-      "isOwned": false
+      "Text": "ね",
+      "IsOwned": false
     },
     {
-      "text": "ねぇ",
-      "isOwned": false
+      "Text": "ねぇ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 236,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 236,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "right?/don't-you-think | hey/come-on/listen\nnonexistent/not-being-(there)/not-having | not",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "right?/don't-you-think | hey/come-on/listen\nnonexistent/not-being-(there)/not-having | not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ねぇ_ねぇ_2023-08-24-16-24-00.mp3"
+        "FileName": "yomichan_audio_ねぇ_ねぇ_2023-08-24-16-24-00.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "05ea31f7-b2ce-4e1e-b54e-62bb88a5ae58",
-  "tags": [
+  "Id": "05ea31f7-b2ce-4e1e-b54e-62bb88a5ae58",
+  "Tags": [
     "source::yomitan"
   ]
 }

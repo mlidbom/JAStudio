@@ -18,7 +18,7 @@ public record NoteDiff(
    IReadOnlyList<ListChange> ListsChanged,
    ParsedWordsChange? ParsedWords)
 {
-   /// <summary>The paths of the properties that changed, as the corpus stores the note, such as <c>forms</c>.</summary>
+   /// <summary>The paths of the properties that changed, as the corpus stores the note, such as <c>Forms</c>.</summary>
    public IEnumerable<string> PropertiesChanged() =>
       ValuesChanged.Select(it => it.Property)
                    .Concat(ListsChanged.Select(it => it.Property))

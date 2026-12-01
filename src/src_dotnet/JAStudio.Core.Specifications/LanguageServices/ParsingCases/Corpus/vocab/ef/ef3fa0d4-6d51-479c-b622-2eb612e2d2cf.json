@@ -1,35 +1,35 @@
 {
-  "question": {
-    "text": "がる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "がる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>suff:</tag>for-sb-not-the-speaker-to-{feel/think/be}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>suff:</tag>for-sb-not-the-speaker-to-{feel/think/be}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "がる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 49,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 49,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -44,30 +44,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{show-signs-of-being/feel/think} | to{?}{behave-as-if-one-were/pretend/act-as-if}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{?}{show-signs-of-being/feel/think} | to{?}{behave-as-if-one-were/pretend/act-as-if}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-05-17-22-30-52-633.mp3"
+        "FileName": "yomitan_audio_2024-05-17-22-30-52-633.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ef3fa0d4-6d51-479c-b622-2eb612e2d2cf",
-  "tags": [
+  "Id": "ef3fa0d4-6d51-479c-b622-2eb612e2d2cf",
+  "Tags": [
     "-::vocab::matching::uses::prefix-is-not",
     "source::yomitan"
   ]

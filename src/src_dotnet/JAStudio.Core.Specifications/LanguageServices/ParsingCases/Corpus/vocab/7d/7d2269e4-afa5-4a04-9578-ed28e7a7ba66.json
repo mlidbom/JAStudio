@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "頼み",
-    "disambiguation": ""
+  "Question": {
+    "Text": "頼み",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "request/favor | reliance/trust",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "request/favor | reliance/trust",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たのみ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "憑み",
-      "isOwned": false
+      "Text": "憑み",
+      "IsOwned": false
     },
     {
-      "text": "恃み",
-      "isOwned": false
+      "Text": "恃み",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 16,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 16,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "request/favor/favour | reliance/dependence/trust/hope",
-    "mnemonic": "To <ja>頼む</ja> is \"to ask for\" or \"to request.\" The noun version of that is <vocabulary>a favor</vocabulary> or <vocabulary>a request</vocabulary>.",
-    "readingMnemonic": "The reading comes from <ja>頼む</ja>.",
-    "audio": [
+  "SourceData": {
+    "Answer": "request/favor/favour | reliance/dependence/trust/hope",
+    "Mnemonic": "To <ja>頼む</ja> is \"to ask for\" or \"to request.\" The noun version of that is <vocabulary>a favor</vocabulary> or <vocabulary>a request</vocabulary>.",
+    "ReadingMnemonic": "The reading comes from <ja>頼む</ja>.",
+    "Audio": [
       {
-        "fileName": "頼み_b.mp3",
-        "voiceGender": "male"
+        "FileName": "頼み_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "頼み_g.mp3",
-        "voiceGender": "female"
+        "FileName": "頼み_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "7d2269e4-afa5-4a04-9578-ed28e7a7ba66",
-  "tags": [
+  "Id": "7d2269e4-afa5-4a04-9578-ed28e7a7ba66",
+  "Tags": [
     "source::wani::level::38"
   ]
 }

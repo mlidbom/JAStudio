@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "胸",
-    "disambiguation": ""
+  "Question": {
+    "Text": "胸",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "chest/breast | breasts/bosom | heart | lungs | stomach | heart-mind",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "chest/breast | breasts/bosom | heart | lungs | stomach | heart-mind",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "むね"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 33,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 33,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "b9050fc9-aed4-4fce-aa50-69208a0daff9.jpg",
-      "altText": "Chest pain: Causes other than the heart - Harvard Health"
+      "FileName": "b9050fc9-aed4-4fce-aa50-69208a0daff9.jpg",
+      "AltText": "Chest pain: Causes other than the heart - Harvard Health"
     },
     {
-      "fileName": "iStock_000015641412Small-2.jpg",
-      "altText": "Male Chest Enlargement, Pectoral Shaping for Men"
+      "FileName": "iStock_000015641412Small-2.jpg",
+      "AltText": "Male Chest Enlargement, Pectoral Shaping for Men"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "chest/breast | breasts/bosom/bust | heart | lungs | stomach | heart/mind/feelings",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "This vocab word uses the same reading as the one you learned with the kanji. At least I won't have to bring up the image of you <reading>moon</reading>ing (<ja>むね</ja>) people with your breasts or whatnot. Oh dang, I just went and did it.",
-    "audio": [
+  "SourceData": {
+    "Answer": "chest/breast | breasts/bosom/bust | heart | lungs | stomach | heart/mind/feelings",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "This vocab word uses the same reading as the one you learned with the kanji. At least I won't have to bring up the image of you <reading>moon</reading>ing (<ja>むね</ja>) people with your breasts or whatnot. Oh dang, I just went and did it.",
+    "Audio": [
       {
-        "fileName": "胸_b.mp3",
-        "voiceGender": "male"
+        "FileName": "胸_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "胸_g.mp3",
-        "voiceGender": "female"
+        "FileName": "胸_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "af13f810-cd27-4391-b562-8439f86040eb",
-  "tags": [
+  "Id": "af13f810-cd27-4391-b562-8439f86040eb",
+  "Tags": [
     "source::wani::level::18"
   ]
 }

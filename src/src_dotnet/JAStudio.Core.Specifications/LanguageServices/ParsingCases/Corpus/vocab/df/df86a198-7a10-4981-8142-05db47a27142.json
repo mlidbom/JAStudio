@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "聴く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "聴く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} listen-to | hear | enquire ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} listen-to | hear | enquire ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 11,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} hear | listen-(e.g.-to-music) | ask/enquire/query | hear-about/hear-of/learn-of | follow-(advice,-order,-etc.)/obey/listen-to/comply-with | hear-(e.g.-a-plea)/grant-(a-request)/accept-(e.g.-an-argument)/give-consideration-to | smell-(esp.-incense)/sample-(a-fragrance) | taste-(alcohol)/try",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>listen</kanji> and the verb vocab version is <vocabulary>to listen to</vocabulary> or <vocabulary>to hear</vocabulary>.",
-    "readingMnemonic": "The meaning is really similar to <ja>聞く</ja>, right? The reading is the same.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} hear | listen-(e.g.-to-music) | ask/enquire/query | hear-about/hear-of/learn-of | follow-(advice,-order,-etc.)/obey/listen-to/comply-with | hear-(e.g.-a-plea)/grant-(a-request)/accept-(e.g.-an-argument)/give-consideration-to | smell-(esp.-incense)/sample-(a-fragrance) | taste-(alcohol)/try",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>listen</kanji> and the verb vocab version is <vocabulary>to listen to</vocabulary> or <vocabulary>to hear</vocabulary>.",
+    "ReadingMnemonic": "The meaning is really similar to <ja>聞く</ja>, right? The reading is the same.",
+    "Audio": [
       {
-        "fileName": "聴く_b.mp3",
-        "voiceGender": "male"
+        "FileName": "聴く_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "聴く_g.mp3",
-        "voiceGender": "female"
+        "FileName": "聴く_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "df86a198-7a10-4981-8142-05db47a27142",
-  "tags": [
+  "Id": "df86a198-7a10-4981-8142-05db47a27142",
+  "Tags": [
     "source::wani::level::37"
   ]
 }

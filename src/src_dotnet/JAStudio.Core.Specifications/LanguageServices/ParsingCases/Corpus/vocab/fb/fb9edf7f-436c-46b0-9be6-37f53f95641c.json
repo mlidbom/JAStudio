@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "たろう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たろう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{was/did}-right?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "{was/did}-right?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       },
       {
-        "text": "ろう",
-        "disambiguation": ""
+        "Text": "ろう",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たろう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-1e1ff45e70de45c520f0cedd3972450d4406c751f8d6ac5f0510b12b.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-1e1ff45e70de45c520f0cedd3972450d4406c751f8d6ac5f0510b12b.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "たろ",
-      "isOwned": false
+      "Text": "たろ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 17,
-  "technicalNotes": "TODO: たろ is parsed as a single token with た as the base. Without a vocabulary word it will never even be displayed.\nWhen we encounter this combination of base and surface, perhaps we should automatically split the token into た and ろ",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 17,
+  "TechnicalNotes": "TODO: たろ is parsed as a single token with た as the base. Without a vocabulary word it will never even be displayed.\nWhen we encounter this combination of base and surface, perhaps we should automatically split the token into た and ろ",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "ought-to-have-been/was-...-right? | to-do-for-(inferiors)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "ought-to-have-been/was-...-right? | to-do-for-(inferiors)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "fb9edf7f-436c-46b0-9be6-37f53f95641c",
-  "tags": [
+  "Id": "fb9edf7f-436c-46b0-9be6-37f53f95641c",
+  "Tags": [
     "-::TODO::studio::vocab::matching",
     "source::jastudio"
   ]

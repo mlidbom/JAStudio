@@ -1,55 +1,55 @@
 {
-  "question": {
-    "text": "んじゃう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "んじゃう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: end-up-_-ing/unfortunately-_ | <tag>ksb:</tag> no/that's-wrong/it's-not-like-that | isn't-it?/wasn't-it?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: end-up-_-ing/unfortunately-_ | <tag>ksb:</tag> no/that's-wrong/it's-not-like-that | isn't-it?/wasn't-it?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ちゃう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-4cd482143804587e9ac2d3d5c532dce99a516d185a8b3a5dac77adca.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-4cd482143804587e9ac2d3d5c532dce99a516d185a8b3a5dac77adca.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "じゃう",
-      "isOwned": false
+      "Text": "じゃう",
+      "IsOwned": false
     },
     {
-      "text": "ちゃう",
-      "isOwned": false
+      "Text": "ちゃう",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 19,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure Dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -62,44 +62,44 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "ちゃう",
-        "disambiguation": ""
+        "Text": "ちゃう",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "ちゃう",
-        "disambiguation": ""
+        "Text": "ちゃう",
+        "Disambiguation": ""
       },
       {
-        "text": "てしまいます",
-        "disambiguation": ""
+        "Text": "てしまいます",
+        "Disambiguation": ""
       },
       {
-        "text": "てしまう",
-        "disambiguation": ""
+        "Text": "てしまう",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to do: completely | accidentally",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to do: completely | accidentally",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "490c22e6-8133-4dd0-bccd-619f12997004",
-  "tags": [
+  "Id": "490c22e6-8133-4dd0-bccd-619f12997004",
+  "Tags": [
     "-::vocab::matching::uses::required-prefix",
     "source::jastudio"
   ]

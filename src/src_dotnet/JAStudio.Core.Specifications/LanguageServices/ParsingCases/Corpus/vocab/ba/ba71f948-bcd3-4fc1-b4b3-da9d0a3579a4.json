@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "座る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "座る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: sit",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: sit",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "すわる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "据わる",
-      "isOwned": false
+      "Text": "据わる",
+      "IsOwned": false
     },
     {
-      "text": "坐る",
-      "isOwned": false
+      "Text": "坐る",
+      "IsOwned": false
     },
     {
-      "text": "据る",
-      "isOwned": false
+      "Text": "据る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 45,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 45,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: sit/squat | assume-(a-position) | hold-steady/hold-still",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>sit</kanji> so the verb vocab version is <vocabulary>to sit</vocabulary>.",
-    "readingMnemonic": "The reading is unlike the kanji reading, so let's use a separate mnemonic to remember this. Just imagine yourself going <vocabulary>to sit</vocabulary> down. You sit down, and the ground collapses below you and you fall. When you land, you find yourself in a nasty, stinking <reading>sewer</reading> (<ja>すわ</ja>). It is so gross. Taste the sewage in your mouth. Smell it. Feel gross. You shouldn't have sat down on that spot, it was looking awfully dangerous, now that you think about it.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: sit/squat | assume-(a-position) | hold-steady/hold-still",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>sit</kanji> so the verb vocab version is <vocabulary>to sit</vocabulary>.",
+    "ReadingMnemonic": "The reading is unlike the kanji reading, so let's use a separate mnemonic to remember this. Just imagine yourself going <vocabulary>to sit</vocabulary> down. You sit down, and the ground collapses below you and you fall. When you land, you find yourself in a nasty, stinking <reading>sewer</reading> (<ja>すわ</ja>). It is so gross. Taste the sewage in your mouth. Smell it. Feel gross. You shouldn't have sat down on that spot, it was looking awfully dangerous, now that you think about it.",
+    "Audio": [
       {
-        "fileName": "座る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "座る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "座る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "座る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ba71f948-bcd3-4fc1-b4b3-da9d0a3579a4",
-  "tags": [
+  "Id": "ba71f948-bcd3-4fc1-b4b3-da9d0a3579a4",
+  "Tags": [
     "source::wani::level::18"
   ]
 }

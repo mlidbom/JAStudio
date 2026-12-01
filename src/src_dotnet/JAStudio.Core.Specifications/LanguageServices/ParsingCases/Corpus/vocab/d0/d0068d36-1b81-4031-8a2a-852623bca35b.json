@@ -1,64 +1,64 @@
 {
-  "question": {
-    "text": "切れ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "切れ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag><read>きれ</read>:</tag> piece/slice/strip/scrap | cloth | sharpness | agility | <tag>ctr:</tag>scraps/pieces\n<tag><read>ぎれ</read>:</tag> running-out-of/exhausting/completely-using-up",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag><read>きれ</read>:</tag> piece/slice/strip/scrap | cloth | sharpness | agility | <tag>ctr:</tag>scraps/pieces\n<tag><read>ぎれ</read>:</tag> running-out-of/exhausting/completely-using-up",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きれ",
     "ぎれ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "counter",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "きれ",
-      "isOwned": false
+      "Text": "きれ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>きれ</read>:: piece/slice/strip/scrap | cloth | sharpness | agility | counter-for-scraps,-pieces,-etc.\n<read>ぎれ</read>:: completely-using-up-.../running-out-of-.../exhausting-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>きれ</read>:: piece/slice/strip/scrap | cloth | sharpness | agility | counter-for-scraps,-pieces,-etc.\n<read>ぎれ</read>:: completely-using-up-.../running-out-of-.../exhausting-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-25-20-06-45-590.mp3"
+        "FileName": "yomitan_audio_2024-07-25-20-06-45-590.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "d0068d36-1b81-4031-8a2a-852623bca35b",
-  "tags": [
+  "Id": "d0068d36-1b81-4031-8a2a-852623bca35b",
+  "Tags": [
     "source::yomitan"
   ]
 }

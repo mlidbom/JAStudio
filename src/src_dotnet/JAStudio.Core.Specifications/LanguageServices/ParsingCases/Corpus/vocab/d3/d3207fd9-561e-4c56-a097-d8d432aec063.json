@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "感じ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "感じ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "feeling/sensation | impression/sentiment/feeling",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "feeling/sensation | impression/sentiment/feeling",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かんじ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 102,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 102,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "feeling/sense/impression",
-    "mnemonic": "This is a noun version of the kanji <kanji>feeling</kanji>. What is that? It's a <vocabulary>feeling</vocabulary> as well.",
-    "readingMnemonic": "The reading for both on'yomi and kun'yomi of this kanji are the same, actually. So long as you learned the reading that was with the kanji, you can't go wrong. Feel good?",
-    "audio": [
+  "SourceData": {
+    "Answer": "feeling/sense/impression",
+    "Mnemonic": "This is a noun version of the kanji <kanji>feeling</kanji>. What is that? It's a <vocabulary>feeling</vocabulary> as well.",
+    "ReadingMnemonic": "The reading for both on'yomi and kun'yomi of this kanji are the same, actually. So long as you learned the reading that was with the kanji, you can't go wrong. Feel good?",
+    "Audio": [
       {
-        "fileName": "感じ_b.mp3",
-        "voiceGender": "male"
+        "FileName": "感じ_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "感じ_g.mp3",
-        "voiceGender": "female"
+        "FileName": "感じ_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "d3207fd9-561e-4c56-a097-d8d432aec063",
-  "tags": [
+  "Id": "d3207fd9-561e-4c56-a097-d8d432aec063",
+  "Tags": [
     "source::wani::level::13"
   ]
 }

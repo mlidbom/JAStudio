@@ -1,69 +1,69 @@
 {
-  "question": {
-    "text": "うる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "うる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} acquire/gain/obtain | <tag>suff:nidan:</tag>be-{able-to/possible}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} acquire/gain/obtain | <tag>suff:nidan:</tag>be-{able-to/possible}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "うる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-c5294117858180edcc306e9a1bd7df2fbabcb009ac0ed54b3746dc78.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-c5294117858180edcc306e9a1bd7df2fbabcb009ac0ed54b3746dc78.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "得る",
-      "isOwned": false
+      "Text": "得る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "forbidden"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "To Acquire, To Gain, To Obtain",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>acquire</kanji> so the verb vocab version is <vocabulary>to acquire</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: You need <vocabulary>to acquire</vocabulary> an <reading>e</reading>lephant (<ja>え</ja>) for your elephant collection. If you don't acquire an elephant, you'll look like an idiot in front of your elephant collecting friends.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "To Acquire, To Gain, To Obtain",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>acquire</kanji> so the verb vocab version is <vocabulary>to acquire</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: You need <vocabulary>to acquire</vocabulary> an <reading>e</reading>lephant (<ja>え</ja>) for your elephant collection. If you don't acquire an elephant, you'll look like an idiot in front of your elephant collecting friends.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "6b751596-6377-486f-82d5-57e6a984629f",
-  "tags": [
+  "Id": "6b751596-6377-486f-82d5-57e6a984629f",
+  "Tags": [
     "source::jastudio"
   ]
 }

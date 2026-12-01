@@ -1,82 +1,82 @@
 {
-  "question": {
-    "text": "所が",
-    "disambiguation": ""
+  "Question": {
+    "Text": "所が",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>s.start:</tag>but/however/even-so/still",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>s.start:</tag>but/however/even-so/still",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ところ",
-        "disambiguation": ""
+        "Text": "ところ",
+        "Disambiguation": ""
       },
       {
-        "text": "が",
-        "disambiguation": ""
+        "Text": "が",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ところが"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-d0b81f0d311e69f5a39085669fc740139df00153ed4925a71b5b7124.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-d0b81f0d311e69f5a39085669fc740139df00153ed4925a71b5b7124.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ところが",
-      "isOwned": false
+      "Text": "ところが",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 0,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "IsAtTheSentencesStart"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "even-so/however/still/whereupon/even-though/nevertheless/on-the-contrary/as-a-matter-of-fact/despite",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "even-so/however/still/whereupon/even-though/nevertheless/on-the-contrary/as-a-matter-of-fact/despite",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "73f37795-bc2a-4067-ac72-63911c3d1698",
-  "tags": [
+  "Id": "73f37795-bc2a-4067-ac72-63911c3d1698",
+  "Tags": [
     "source::jastudio"
   ]
 }

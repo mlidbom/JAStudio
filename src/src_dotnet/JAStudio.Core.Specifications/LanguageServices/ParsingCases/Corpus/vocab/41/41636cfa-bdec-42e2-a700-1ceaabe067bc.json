@@ -1,58 +1,58 @@
 {
-  "question": {
-    "text": "位",
-    "disambiguation": ""
+  "Question": {
+    "Text": "位",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag><read>くらい</read>:</tag> throne/crown/(nobleman's)-seat | position/rank (government/court/social)\n<tag><read>い</read>:counter/suffix:</tag> rank/place",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag><read>くらい</read>:</tag> throne/crown/(nobleman's)-seat | position/rank (government/court/social)\n<tag><read>い</read>:counter/suffix:</tag> rank/place",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "くらい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 19,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "throne/crown/(nobleman's)-seat | government-position/court-rank | social-standing/rank/class/echelon/rung | grade-(of-quality,-etc.)/level/tier/rank | position-of-a-figure-(e.g.-tens,-thousands)/digit/(decimal)-place | degree/extent/amount",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "throne/crown/(nobleman's)-seat | government-position/court-rank | social-standing/rank/class/echelon/rung | grade-(of-quality,-etc.)/level/tier/rank | position-of-a-figure-(e.g.-tens,-thousands)/digit/(decimal)-place | degree/extent/amount",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_くらい_位_2023-07-24-00-26-54.mp3"
+        "FileName": "yomichan_audio_くらい_位_2023-07-24-00-26-54.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "41636cfa-bdec-42e2-a700-1ceaabe067bc",
-  "tags": [
+  "Id": "41636cfa-bdec-42e2-a700-1ceaabe067bc",
+  "Tags": [
     "source::yomitan"
   ]
 }

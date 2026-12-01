@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "陰",
-    "disambiguation": ""
+  "Question": {
+    "Text": "陰",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "shadow/shade | behind{something | someone's-back} | gloom/darkness",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "shadow/shade | behind{something | someone's-back} | gloom/darkness",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かげ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "翳",
-      "isOwned": false
+      "Text": "翳",
+      "IsOwned": false
     },
     {
-      "text": "蔭",
-      "isOwned": false
+      "Text": "蔭",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 7,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "shade/shadow | behind-(something)/other-side/back | background/behind-the-scenes/behind-someone's-back | gloom-(in-someone's-expression,-nature,-etc.)/darkness",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well. Also means <vocabulary>shadow</vocabulary>.",
-    "readingMnemonic": "Look at a <vocabulary>shadow</vocabulary>. It's long, surprisingly long. It's in the shape of a <reading>cage</reading> (<ja>かげ</ja>), because that's what is producing the long shadow. Check out each bar of the cage. Maybe you're inside the cage? Whatever is going on, a long shadow is being created by the cage and shade.",
-    "audio": [
+  "SourceData": {
+    "Answer": "shade/shadow | behind-(something)/other-side/back | background/behind-the-scenes/behind-someone's-back | gloom-(in-someone's-expression,-nature,-etc.)/darkness",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well. Also means <vocabulary>shadow</vocabulary>.",
+    "ReadingMnemonic": "Look at a <vocabulary>shadow</vocabulary>. It's long, surprisingly long. It's in the shape of a <reading>cage</reading> (<ja>かげ</ja>), because that's what is producing the long shadow. Check out each bar of the cage. Maybe you're inside the cage? Whatever is going on, a long shadow is being created by the cage and shade.",
+    "Audio": [
       {
-        "fileName": "陰_b.mp3",
-        "voiceGender": "male"
+        "FileName": "陰_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "陰_g.mp3",
-        "voiceGender": "female"
+        "FileName": "陰_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "691284fe-52b5-4b68-ae79-b9c7459a0f88",
-  "tags": [
+  "Id": "691284fe-52b5-4b68-ae79-b9c7459a0f88",
+  "Tags": [
     "source::wani::level::45"
   ]
 }

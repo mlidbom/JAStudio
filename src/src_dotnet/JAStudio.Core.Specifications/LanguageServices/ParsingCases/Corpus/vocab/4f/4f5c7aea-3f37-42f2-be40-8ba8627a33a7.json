@@ -1,65 +1,65 @@
 {
-  "question": {
-    "text": "ったら",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ったら",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>suffix:noun-</tag>:{geez/honestly/come-on/I-can't-believe-(you)}-_\nI-{said/tell-you}!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>suffix:noun-</tag>:{geez/honestly/come-on/I-can't-believe-(you)}-_\nI-{said/tell-you}!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ったら"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-2c4cbde5e72322aeba6f42181b49cab421933cd9d9c16a66ebcb42fa.mp3"
+      "FileName": "hypertts-2c4cbde5e72322aeba6f42181b49cab421933cd9d9c16a66ebcb42fa.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Forms": [],
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "たら",
-        "disambiguation": ""
+        "Text": "たら",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "indicates-supposition/if-...-then/when/after | (typically-after-someone's-name)-indicates-exasperation",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "indicates-supposition/if-...-then/when/after | (typically-after-someone's-name)-indicates-exasperation",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "4f5c7aea-3f37-42f2-be40-8ba8627a33a7",
-  "tags": [
+  "Id": "4f5c7aea-3f37-42f2-be40-8ba8627a33a7",
+  "Tags": [
     "source::jastudio"
   ]
 }

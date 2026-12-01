@@ -64,7 +64,7 @@ public class When_diffing_the_changed_notes : CorpusRepositorySpecification
       [XF] public void the_diff_is_to_the_working_tree() => _diff.To.Must().Be("the working tree");
 
       [XF] public void the_vocab_行く_is_changed() => TheVocab("行く").Change.Must().Be(NoteChangeKind.Changed);
-      [XF] public void the_only_list_of_行く_that_changed_is_its_forms() => TheVocab("行く").ListsChanged.Select(it => it.Property).Must().SequenceEqual(["forms"]);
+      [XF] public void the_only_list_of_行く_that_changed_is_its_forms() => TheVocab("行く").ListsChanged.Select(it => it.Property).Must().SequenceEqual(["Forms"]);
       [XF] public void the_form_逝く_is_added_to_the_forms_of_行く() => TheVocab("行く").ListsChanged.Single().Added.Single()?["text"]?.GetValue<string>().Must().Be("逝く");
       [XF] public void no_value_of_行く_changed() => TheVocab("行く").ValuesChanged.Must().BeEmpty();
       [XF] public void the_vocab_学校_is_added() => TheVocab("学校").Change.Must().Be(NoteChangeKind.Added);
@@ -75,7 +75,7 @@ public class When_diffing_the_changed_notes : CorpusRepositorySpecification
       [XF] public void the_vocab_来る_is_not_listed() => _diff.Vocab.Notes.Must().Satisfy(notes => !notes.Any(it => it.Question == "来る"));
 
       [XF] public void the_forms_are_the_one_property_of_vocab_counted_as_changed_in_one_vocab() =>
-         _diff.Vocab.PropertiesChanged.Select(it => (it.Property, it.Notes)).Must().SequenceEqual([("forms", 1)]);
+         _diff.Vocab.PropertiesChanged.Select(it => (it.Property, it.Notes)).Must().SequenceEqual([("Forms", 1)]);
 
       [XF] public void the_kanji_行_whose_file_was_deleted_is_listed_as_deleted_by_its_question() =>
          _diff.Kanji.Notes.Select(it => (it.Question, it.Change)).Must().SequenceEqual([("行", NoteChangeKind.Deleted)]);
@@ -92,7 +92,7 @@ public class When_diffing_the_changed_notes : CorpusRepositorySpecification
       [XF] public void no_parsed_word_is_now_displayed_in_the_sentence() => TheSentence.ParsedWords?.NowDisplayed.Must().BeEmpty();
 
       [XF] public void the_hidden_matches_and_the_parsed_words_are_the_properties_of_sentences_counted_as_changed() =>
-         _diff.Sentences.PropertiesChanged.Select(it => it.Property).Order().Must().SequenceEqual(["configuration.hiddenMatches", "parsingResult.parsedWords"]);
+         _diff.Sentences.PropertiesChanged.Select(it => it.Property).Order().Must().SequenceEqual(["Configuration.HiddenMatches", "ParsingResult.ParsedWords"]);
 
       [XF] public void the_parsed_words_changed_by_word_count_one_added_for_the_vocab_学校() =>
          _diff.ParsedWordsChangedByWord.Single(it => it.VocabId == IdOfTheVocab学校).Added.Must().Be(1);

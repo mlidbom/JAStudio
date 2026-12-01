@@ -1,87 +1,87 @@
 {
-  "question": {
-    "text": "逃がす",
-    "disambiguation": ""
+  "Question": {
+    "Text": "逃がす",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} let-get-away | set-free",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} let-get-away | set-free",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "にがす"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "迯がす",
-      "isOwned": false
+      "Text": "迯がす",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 19,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "d14296-3-986710-19.jpg",
-      "altText": "気をつけてね♡』ひとり暮らし女性のいまどき「虫対応」は “殺さない、逃がす”の「スイープウーマン」 | ダイオ化成株式会社のプレスリリース"
+      "FileName": "d14296-3-986710-19.jpg",
+      "AltText": "気をつけてね♡』ひとり暮らし女性のいまどき「虫対応」は “殺さない、逃がす”の「スイープウーマン」 | ダイオ化成株式会社のプレスリリース"
     },
     {
-      "fileName": "fe20048adc9dad6b00a48a1633110c54_t.jpeg",
-      "altText": "逃がすイラスト｜無料イラスト・フリー素材なら「イラストAC」"
+      "FileName": "fe20048adc9dad6b00a48a1633110c54_t.jpeg",
+      "AltText": "逃がすイラスト｜無料イラスト・フリー素材なら「イラストAC」"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "逃す",
-        "disambiguation": ""
+        "Text": "逃す",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "逃す",
-        "disambiguation": ""
+        "Text": "逃す",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} set-free/let-go/release | miss-(e.g.-a-chance)/lose/let-get-away/fail-to-catch",
-    "mnemonic": "Remember how <ja>逃げる</ja> means \"to escape\"? Well this verbs means <vocabulary>to let go</vocabulary>, <vocabulary>to set free</vocabulary>, or <vocabulary>to let escape</vocabulary>.",
-    "readingMnemonic": "You learned the <ja>に</ja> reading for this kanji when you learned <ja>逃げる</ja>.\n\nIf you have trouble telling the two words apart, remember that if you're going <vocabulary>to let go</vocabulary> of someone, make sure they have their <reading>knee gua</reading>rds (<ja>にが</ja>). It's a dangerous world, you can't have them running free without some extra protection, you know.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} set-free/let-go/release | miss-(e.g.-a-chance)/lose/let-get-away/fail-to-catch",
+    "Mnemonic": "Remember how <ja>逃げる</ja> means \"to escape\"? Well this verbs means <vocabulary>to let go</vocabulary>, <vocabulary>to set free</vocabulary>, or <vocabulary>to let escape</vocabulary>.",
+    "ReadingMnemonic": "You learned the <ja>に</ja> reading for this kanji when you learned <ja>逃げる</ja>.\n\nIf you have trouble telling the two words apart, remember that if you're going <vocabulary>to let go</vocabulary> of someone, make sure they have their <reading>knee gua</reading>rds (<ja>にが</ja>). It's a dangerous world, you can't have them running free without some extra protection, you know.",
+    "Audio": [
       {
-        "fileName": "逃がす_b.mp3",
-        "voiceGender": "male"
+        "FileName": "逃がす_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "逃がす_g.mp3",
-        "voiceGender": "female"
+        "FileName": "逃がす_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "0c17f57c-d989-4030-bab4-9d7893ecd6e9",
-  "tags": [
+  "Id": "0c17f57c-d989-4030-bab4-9d7893ecd6e9",
+  "Tags": [
     "source::wani::level::42"
   ]
 }

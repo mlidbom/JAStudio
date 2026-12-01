@@ -1,43 +1,43 @@
 {
-  "question": {
-    "text": "だの",
-    "disambiguation": ""
+  "Question": {
+    "Text": "だの",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "and-{the-like/what-not}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "and-{the-like/what-not}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "だ",
-        "disambiguation": ""
+        "Text": "だ",
+        "Disambiguation": ""
       },
       {
-        "text": "の",
-        "disambiguation": ""
+        "Text": "の",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だの"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -52,30 +52,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "and/or/and-the-like/and-so-forth/and-what-not",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "and/or/and-the-like/and-so-forth/and-what-not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-03-13-13-59-11-645.mp3"
+        "FileName": "yomitan_audio_2025-03-13-13-59-11-645.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "52f38313-49cc-4399-ab08-8a7242b40b53",
-  "tags": [
+  "Id": "52f38313-49cc-4399-ab08-8a7242b40b53",
+  "Tags": [
     "-::vocab::matching::uses::prefix-is-not",
     "source::yomitan"
   ]

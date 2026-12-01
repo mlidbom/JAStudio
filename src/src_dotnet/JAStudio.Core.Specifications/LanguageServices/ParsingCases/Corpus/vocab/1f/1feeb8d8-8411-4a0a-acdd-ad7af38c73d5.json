@@ -1,78 +1,78 @@
 {
-  "question": {
-    "text": "隠れる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "隠れる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: hide/conceal-oneself/take-cover | be-hidden/go-out-of-sight",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: hide/conceal-oneself/take-cover | be-hidden/go-out-of-sight",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かくれる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "匿れる",
-      "isOwned": false
+      "Text": "匿れる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 37,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 37,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "1KjU8faHITH19vgpaLO2C0Q.jpeg",
-      "altText": "Are you Hiding or Hidden?. …and how to tell the difference | by Comfort  Kehinde Egbanubi | Medium"
+      "FileName": "1KjU8faHITH19vgpaLO2C0Q.jpeg",
+      "AltText": "Are you Hiding or Hidden?. …and how to tell the difference | by Comfort  Kehinde Egbanubi | Medium"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "隠す",
-        "disambiguation": ""
+        "Text": "隠す",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: hide/be-hidden/conceal-oneself/disappear",
-    "mnemonic": "<ja>隠す</ja> is \"to hide.\" <ja>隠れる</ja> is <vocabulary>to be hidden</vocabulary>. You know that this is the version where something is hidden (and you're not doing the hiding) because it is <reading>rare</reading> (<ja>れる</ja>) that you ever find something that has been hidden (not by you).",
-    "readingMnemonic": "The reading is the same as <ja>隠す</ja>. So as long as you know that you know this as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: hide/be-hidden/conceal-oneself/disappear",
+    "Mnemonic": "<ja>隠す</ja> is \"to hide.\" <ja>隠れる</ja> is <vocabulary>to be hidden</vocabulary>. You know that this is the version where something is hidden (and you're not doing the hiding) because it is <reading>rare</reading> (<ja>れる</ja>) that you ever find something that has been hidden (not by you).",
+    "ReadingMnemonic": "The reading is the same as <ja>隠す</ja>. So as long as you know that you know this as well.",
+    "Audio": [
       {
-        "fileName": "隠れる_b.mp3",
-        "voiceGender": "male"
+        "FileName": "隠れる_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "隠れる_g.mp3",
-        "voiceGender": "female"
+        "FileName": "隠れる_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "1feeb8d8-8411-4a0a-acdd-ad7af38c73d5",
-  "tags": [
+  "Id": "1feeb8d8-8411-4a0a-acdd-ad7af38c73d5",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::wani::level::27"
   ]

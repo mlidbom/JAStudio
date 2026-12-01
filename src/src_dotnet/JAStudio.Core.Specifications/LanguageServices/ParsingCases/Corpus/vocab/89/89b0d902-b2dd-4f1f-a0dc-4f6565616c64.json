@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "な",
-    "disambiguation": ""
+  "Question": {
+    "Text": "な",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{connective-<ja>だ</ja>}</tag>/<tag>{adjective}</tag>/<tag>{attributive-copula}</tag>\n<tag>int:</tag>listen!/hey!　... | <tag>s.end:</tag>right?/no? | you-know/see  | <tag>dictionary-form-verb-[]:</tag>don't-_! | <tag>masu-stem:</tag>_-!/do-_!",
-  "explanation": "",
-  "explanationLong": "The&nbsp;<i>na</i>&nbsp;な particle which creates&nbsp;<i>na</i>-adjectives is actually an&nbsp;<b>attributive copula</b>. The counterpart is&nbsp;<i>da</i>&nbsp;だ, which is the&nbsp;<b>predicative copula</b>.",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>{connective-<ja>だ</ja>}</tag>/<tag>{adjective}</tag>/<tag>{attributive-copula}</tag>\n<tag>int:</tag>listen!/hey!　... | <tag>s.end:</tag>right?/no? | you-know/see  | <tag>dictionary-form-verb-[]:</tag>don't-_! | <tag>masu-stem:</tag>_-!/do-_!",
+  "Explanation": "",
+  "ExplanationLong": "The&nbsp;<i>na</i>&nbsp;な particle which creates&nbsp;<i>na</i>-adjectives is actually an&nbsp;<b>attributive copula</b>. The counterpart is&nbsp;<i>da</i>&nbsp;だ, which is the&nbsp;<b>predicative copula</b>.",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "な"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 5536,
-  "technicalNotes": "",
-  "references": "Cure Dolly {&nbsp;<a href=\"https://youtu.be/lYvIOi8Q3I8?t=334\">な is connective だ</a>&nbsp;|&nbsp;<a href=\"https://www.youtube.com/watch?v=zayeW4AQ0Is&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=85\">Commands: て, なさい, な</a>&nbsp;|&nbsp;<a href=\"https://www.youtube.com/watch?v=iyVZlaEqU24\">Japanese \"Adjectives\"</a>&nbsp;|&nbsp;<a href=\"https://www.youtube.com/watch?v=IWEok4Ivfyc\">Sentence ender particles</a>&nbsp;|&nbsp;<a href=\"https://www.youtube.com/watch?v=GB8fWjQuz9A&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=40\">na vs no, naru &amp; taru adjectives</a>&nbsp;}&nbsp;<a href=\"https://www.japanesewithanime.com/2019/05/na-particle.html?m=1\">な Particle | Japanese with Anime</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 5536,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly {&nbsp;<a href=\"https://youtu.be/lYvIOi8Q3I8?t=334\">な is connective だ</a>&nbsp;|&nbsp;<a href=\"https://www.youtube.com/watch?v=zayeW4AQ0Is&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=85\">Commands: て, なさい, な</a>&nbsp;|&nbsp;<a href=\"https://www.youtube.com/watch?v=iyVZlaEqU24\">Japanese \"Adjectives\"</a>&nbsp;|&nbsp;<a href=\"https://www.youtube.com/watch?v=IWEok4Ivfyc\">Sentence ender particles</a>&nbsp;|&nbsp;<a href=\"https://www.youtube.com/watch?v=GB8fWjQuz9A&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=40\">na vs no, naru &amp; taru adjectives</a>&nbsp;}&nbsp;<a href=\"https://www.japanesewithanime.com/2019/05/na-particle.html?m=1\">な Particle | Japanese with Anime</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": {
-      "text": "だ",
-      "disambiguation": ""
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "だ",
+      "Disambiguation": ""
     },
-    "perfectSynonyms": [],
-    "synonyms": [
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "な",
-        "disambiguation": "s.start"
+        "Text": "な",
+        "Disambiguation": "s.start"
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "なあ",
-        "disambiguation": ""
+        "Text": "なあ",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "don't | do | hey/listen/you | now,-.../well,-.../I-tell-you!/you-know | wow/ooh",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "don't | do | hey/listen/you | now,-.../well,-.../I-tell-you!/you-know | wow/ooh",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_な_な_2023-07-22-11-23-07.mp3"
+        "FileName": "yomichan_audio_な_な_2023-07-22-11-23-07.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "89b0d902-b2dd-4f1f-a0dc-4f6565616c64",
-  "tags": [
+  "Id": "89b0d902-b2dd-4f1f-a0dc-4f6565616c64",
+  "Tags": [
     "source::yomitan"
   ]
 }

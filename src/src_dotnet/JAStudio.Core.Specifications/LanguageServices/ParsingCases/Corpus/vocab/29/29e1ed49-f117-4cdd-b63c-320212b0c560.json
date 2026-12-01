@@ -1,44 +1,44 @@
 {
-  "question": {
-    "text": "れる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "れる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "can-_/possible-to-_",
-  "explanation": "attaches to the masu stem of ichidan verbs to form the short potential form",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "can-_/possible-to-_",
+  "Explanation": "attaches to the masu stem of ichidan verbs to form the short potential form",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "れる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-03592742e9a3435928d003df87eb0d4be893b8a4f1b2af881b54f657.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Google ja-JP-Neural2-D",
-      "voiceGender": "male"
+      "FileName": "hypertts-03592742e9a3435928d003df87eb0d4be893b8a4f1b2af881b54f657.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Google ja-JP-Neural2-D",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 24,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Forms": [],
+  "SentenceCount": 24,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -52,56 +52,56 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "〜られる",
-        "disambiguation": ""
+        "Text": "〜られる",
+        "Disambiguation": ""
       },
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       },
       {
-        "text": "えれる",
-        "disambiguation": ""
+        "Text": "えれる",
+        "Disambiguation": ""
       },
       {
-        "text": "られる",
-        "disambiguation": ""
+        "Text": "られる",
+        "Disambiguation": ""
       },
       {
-        "text": "得る",
-        "disambiguation": ""
+        "Text": "得る",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "あれる",
-        "disambiguation": ""
+        "Text": "あれる",
+        "Disambiguation": ""
       },
       {
-        "text": "による",
-        "disambiguation": ""
+        "Text": "による",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "indicates-passive-voice-(incl.-the-\"suffering-passive\") | indicates-the-potential-form | indicates-spontaneous-occurrence | used-as-an-honorific-for-others'-actions",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "indicates-passive-voice-(incl.-the-\"suffering-passive\") | indicates-the-potential-form | indicates-spontaneous-occurrence | used-as-an-honorific-for-others'-actions",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "29e1ed49-f117-4cdd-b63c-320212b0c560",
-  "tags": [
+  "Id": "29e1ed49-f117-4cdd-b63c-320212b0c560",
+  "Tags": [
     "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
     "source::yomitan"
   ]

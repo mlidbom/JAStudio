@@ -1,87 +1,87 @@
 {
-  "question": {
-    "text": "ちょいと",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ちょいと",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>=<ja>ちょっと</ja>:</tag> a-little/slightly | for-a-{minute/moment} | somewhat/rather | not-{easily/readily} | hey!/hold-on!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>=<ja>ちょっと</ja>:</tag> a-little/slightly | for-a-{minute/moment} | somewhat/rather | not-{easily/readily} | hey!/hold-on!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ちょっと"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-218b8503dc2d14ad16f93999ca34382baf20a720b18747caa4ad0cdc.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-218b8503dc2d14ad16f93999ca34382baf20a720b18747caa4ad0cdc.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "チョッと",
-      "isOwned": false
+      "Text": "チョッと",
+      "IsOwned": false
     },
     {
-      "text": "鳥渡",
-      "isOwned": false
+      "Text": "鳥渡",
+      "IsOwned": false
     },
     {
-      "text": "チョット",
-      "isOwned": false
+      "Text": "チョット",
+      "IsOwned": false
     },
     {
-      "text": "ちょっと",
-      "isOwned": false
+      "Text": "ちょっと",
+      "IsOwned": false
     },
     {
-      "text": "一寸",
-      "isOwned": false
+      "Text": "一寸",
+      "IsOwned": false
     },
     {
-      "text": "ちょと",
-      "isOwned": false
+      "Text": "ちょと",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "a-little/a-bit/slightly | just-a-minute/for-a-moment/briefly | somewhat/rather/fairly/pretty/quite | (not)-easily/(not)-readily | hey!/come-on/excuse-me",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "a-little/a-bit/slightly | just-a-minute/for-a-moment/briefly | somewhat/rather/fairly/pretty/quite | (not)-easily/(not)-readily | hey!/come-on/excuse-me",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "774d18bb-e73a-4335-988d-961d118565dc",
-  "tags": [
+  "Id": "774d18bb-e73a-4335-988d-961d118565dc",
+  "Tags": [
     "source::core2000::step10"
   ]
 }

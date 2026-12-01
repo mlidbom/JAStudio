@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "くださる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "くださる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} {give/bestow-on}-one | kindly-do-for-one/oblige-one-with/do-one-a-favor",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} {give/bestow-on}-one | kindly-do-for-one/oblige-one-with/do-one-a-favor",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "くださる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "special-class-aru"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "下さる",
-      "isOwned": false
+      "Text": "下さる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 825,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 825,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "くれる",
-        "disambiguation": ""
+        "Text": "くれる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "ください",
-        "disambiguation": ""
+        "Text": "ください",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "to{?}{give/confer/bestow} | to{?}{kindly-do-for-one/oblige/favour/favor}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{?}{give/confer/bestow} | to{?}{kindly-do-for-one/oblige/favour/favor}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-06-16-22-32-45-213.mp3"
+        "FileName": "yomitan_audio_2024-06-16-22-32-45-213.mp3"
       },
       {
-        "fileName": "yomitan_audio_2024-06-16-22-33-07-944.mp3"
+        "FileName": "yomitan_audio_2024-06-16-22-33-07-944.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ba1ea3ad-3901-4877-9059-9744180d47fb",
-  "tags": [
+  "Id": "ba1ea3ad-3901-4877-9059-9744180d47fb",
+  "Tags": [
     "source::yomitan"
   ]
 }

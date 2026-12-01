@@ -1,97 +1,97 @@
 {
-  "question": {
-    "text": "なくなる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なくなる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: be-{gone/lost/missing/used-up} | stop-being | stop-_-ing",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: be-{gone/lost/missing/used-up} | stop-being | stop-_-ing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ない",
-        "disambiguation": ""
+        "Text": "ない",
+        "Disambiguation": ""
       },
       {
-        "text": "なる",
-        "disambiguation": ""
+        "Text": "なる",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なくなる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "無くなる",
-      "isOwned": false
+      "Text": "無くなる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 65,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 65,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "a489534943969936052a2fd823859303_t.jpeg",
-      "altText": "無くすイラスト｜無料イラスト・フリー素材なら「イラストAC」"
+      "FileName": "a489534943969936052a2fd823859303_t.jpeg",
+      "AltText": "無くすイラスト｜無料イラスト・フリー素材なら「イラストAC」"
     },
     {
-      "fileName": "paste-ac69a9585e16e01b601e77a737729c3cba03dcde.jpg"
+      "FileName": "paste-ac69a9585e16e01b601e77a737729c3cba03dcde.jpg"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "無くす",
-        "disambiguation": ""
+        "Text": "無くす",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "居なくなる",
-        "disambiguation": ""
+        "Text": "居なくなる",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: be-{lost-(e.g.-luggage)/missing} | {be-used-up/be-run-out/be-exhausted/be-consumed/be-reduced-to-zero/not-occur-any-more} | {disappear-(e.g.-pain)/be-lost-(e.g.-a-dream,-confidence)}",
-    "mnemonic": "Here we have <kanji>nothing</kanji>, followed by the verb <ja>なる</ja>. A verb that means \"become nothing\"? That'll be <vocabulary>to be gone</vocabulary>, <vocabulary>to run out</vocabulary>, <vocabulary>to be lost</vocabulary>, or <vocabulary>to disappear</vocabulary>.\n\nThis can be translated in various ways depending on the situation, but just remember that it always refers to something changing from being there, to not being there.",
-    "readingMnemonic": "This uses the kun'yomi reading, which you learned with <ja>無し</ja>, so you should be good to go.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: be-{lost-(e.g.-luggage)/missing} | {be-used-up/be-run-out/be-exhausted/be-consumed/be-reduced-to-zero/not-occur-any-more} | {disappear-(e.g.-pain)/be-lost-(e.g.-a-dream,-confidence)}",
+    "Mnemonic": "Here we have <kanji>nothing</kanji>, followed by the verb <ja>なる</ja>. A verb that means \"become nothing\"? That'll be <vocabulary>to be gone</vocabulary>, <vocabulary>to run out</vocabulary>, <vocabulary>to be lost</vocabulary>, or <vocabulary>to disappear</vocabulary>.\n\nThis can be translated in various ways depending on the situation, but just remember that it always refers to something changing from being there, to not being there.",
+    "ReadingMnemonic": "This uses the kun'yomi reading, which you learned with <ja>無し</ja>, so you should be good to go.",
+    "Audio": [
       {
-        "fileName": "Wani_9085_male.mp3",
-        "voiceGender": "male"
+        "FileName": "Wani_9085_male.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "Wani_9085_female.mp3",
-        "voiceGender": "female"
+        "FileName": "Wani_9085_female.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "33a73c1e-1b0f-439f-824c-c646e6ff0071",
-  "tags": [
+  "Id": "33a73c1e-1b0f-439f-824c-c646e6ff0071",
+  "Tags": [
     "source::wani::level::20"
   ]
 }

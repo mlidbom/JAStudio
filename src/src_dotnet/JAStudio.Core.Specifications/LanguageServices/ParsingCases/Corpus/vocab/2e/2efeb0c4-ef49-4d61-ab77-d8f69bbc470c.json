@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "思い",
-    "disambiguation": ""
+  "Question": {
+    "Text": "思い",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "thought | feeling(s) | reminiscence | love/affection | desire",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "thought | feeling(s) | reminiscence | love/affection | desire",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おもい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "念い",
-      "isOwned": false
+      "Text": "念い",
+      "IsOwned": false
     },
     {
-      "text": "想い",
-      "isOwned": false
+      "Text": "想い",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 52,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 52,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "thought | imagination/mind/heart | desire/wish/hope/expectation | love/affection | feelings/emotion/sentiment/experience",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "thought | imagination/mind/heart | desire/wish/hope/expectation | love/affection | feelings/emotion/sentiment/experience",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_おもい_想い_2023-04-26-21-53-05.mp3"
+        "FileName": "yomichan_audio_おもい_想い_2023-04-26-21-53-05.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "2efeb0c4-ef49-4d61-ab77-d8f69bbc470c",
-  "tags": [
+  "Id": "2efeb0c4-ef49-4d61-ab77-d8f69bbc470c",
+  "Tags": [
     "source::lyrics::未来のひとへ",
     "source::yomitan"
   ]

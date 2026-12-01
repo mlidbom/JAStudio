@@ -1,134 +1,134 @@
 {
-  "question": {
-    "text": "っていうか",
-    "disambiguation": ""
+  "Question": {
+    "Text": "っていうか",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "how-should-I-put-it | I-mean/like/or-something | <tag title=\"sentence start\">s.st:</tag>rather/more-like/actually",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "how-should-I-put-it | I-mean/like/or-something | <tag title=\"sentence start\">s.st:</tag>rather/more-like/actually",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "っていう",
-        "disambiguation": ""
+        "Text": "っていう",
+        "Disambiguation": ""
       },
       {
-        "text": "か",
-        "disambiguation": ""
+        "Text": "か",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "っていうか"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-67b23d4d5848f4446271a71bf50e8699ead24f5122e400770952a89e.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-67b23d4d5848f4446271a71bf50e8699ead24f5122e400770952a89e.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "と言うか",
-      "isOwned": false
+      "Text": "と言うか",
+      "IsOwned": false
     },
     {
-      "text": "というか",
-      "isOwned": false
+      "Text": "というか",
+      "IsOwned": false
     },
     {
-      "text": "って言うか",
-      "isOwned": false
+      "Text": "って言うか",
+      "IsOwned": false
     },
     {
-      "text": "ってゆーか",
-      "isOwned": false
+      "Text": "ってゆーか",
+      "IsOwned": false
     },
     {
-      "text": "ってゆうか",
-      "isOwned": false
+      "Text": "ってゆうか",
+      "IsOwned": false
     },
     {
-      "text": "ていうか",
-      "isOwned": false
+      "Text": "ていうか",
+      "IsOwned": false
     },
     {
-      "text": "てゆーか",
-      "isOwned": false
+      "Text": "てゆーか",
+      "IsOwned": false
     },
     {
-      "text": "てゆうか",
-      "isOwned": false
+      "Text": "てゆうか",
+      "IsOwned": false
     },
     {
-      "text": "て言うか",
-      "isOwned": false
+      "Text": "て言うか",
+      "IsOwned": false
     },
     {
-      "text": "つうか",
-      "isOwned": false
+      "Text": "つうか",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 26,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 26,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "ていうか",
-        "disambiguation": ""
+        "Text": "ていうか",
+        "Disambiguation": ""
       },
       {
-        "text": "というか",
-        "disambiguation": ""
+        "Text": "というか",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "つうか",
-        "disambiguation": ""
+        "Text": "つうか",
+        "Disambiguation": ""
       },
       {
-        "text": "ていうか",
-        "disambiguation": ""
+        "Text": "ていうか",
+        "Disambiguation": ""
       },
       {
-        "text": "というか",
-        "disambiguation": ""
+        "Text": "というか",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "or-rather-(say)/or-better-(say)/or-perhaps-I-should-say/or,-how-should-I-put-it/I-mean",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "or-rather-(say)/or-better-(say)/or-perhaps-I-should-say/or,-how-should-I-put-it/I-mean",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "fc04df6d-7771-4c1e-9075-c5be63ffc30c",
-  "tags": [
+  "Id": "fc04df6d-7771-4c1e-9075-c5be63ffc30c",
+  "Tags": [
     "source::jastudio"
   ]
 }

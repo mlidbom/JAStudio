@@ -1,83 +1,83 @@
 {
-  "question": {
-    "text": "こもる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "こもる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: seclude-oneself/hide-away | be-{filled-with | heavy-with} ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: seclude-oneself/hide-away | be-{filled-with | heavy-with} ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "こもる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-594766d578ddc98e8f5af3dbbf118040c17d0b5e3817f792703536d1.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-594766d578ddc98e8f5af3dbbf118040c17d0b5e3817f792703536d1.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "籠る",
-      "isOwned": false
+      "Text": "籠る",
+      "IsOwned": false
     },
     {
-      "text": "篭もる",
-      "isOwned": false
+      "Text": "篭もる",
+      "IsOwned": false
     },
     {
-      "text": "隠る",
-      "isOwned": false
+      "Text": "隠る",
+      "IsOwned": false
     },
     {
-      "text": "篭る",
-      "isOwned": false
+      "Text": "篭る",
+      "IsOwned": false
     },
     {
-      "text": "籠もる",
-      "isOwned": false
+      "Text": "籠もる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 45,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 45,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: {shut-oneself-in-(e.g.-one's-room)/be-confined-in/seclude-oneself/hide-away/stay-inside-(one's-shell)} | be-filled-with-(emotion,-enthusiasm,-etc.) | {fill-the-room-(of-a-gas,-smell,-etc.)/be-heavy-with-(e.g.-smoke)/be-stuffy/be-dense} | be-muffled-(e.g.-voice) | hold-(a-castle,-fortress,-etc.) | confine-oneself-in-a-temple-to-pray",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to: {shut-oneself-in-(e.g.-one's-room)/be-confined-in/seclude-oneself/hide-away/stay-inside-(one's-shell)} | be-filled-with-(emotion,-enthusiasm,-etc.) | {fill-the-room-(of-a-gas,-smell,-etc.)/be-heavy-with-(e.g.-smoke)/be-stuffy/be-dense} | be-muffled-(e.g.-voice) | hold-(a-castle,-fortress,-etc.) | confine-oneself-in-a-temple-to-pray",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "452a142e-7896-4089-8846-3feebd0b9912",
-  "tags": [
+  "Id": "452a142e-7896-4089-8846-3feebd0b9912",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "極",
-    "disambiguation": ""
+  "Question": {
+    "Text": "極",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "very/extremely/exceedingly | 10^48/quindecillion",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "very/extremely/exceedingly | 10^48/quindecillion",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ごく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "numeric"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomitan_audio_2025-04-22-21-27-49-870.mp3"
+      "FileName": "yomitan_audio_2025-04-22-21-27-49-870.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ごく",
-      "isOwned": false
+      "Text": "ごく",
+      "IsOwned": false
     },
     {
-      "text": "極く",
-      "isOwned": false
+      "Text": "極く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "quite/very | 10^48/quindecillion",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "quite/very | 10^48/quindecillion",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "57893583-4ba7-4bdd-837a-20a0a047ce5a",
-  "tags": [
+  "Id": "57893583-4ba7-4bdd-837a-20a0a047ce5a",
+  "Tags": [
     "source::jastudio"
   ]
 }

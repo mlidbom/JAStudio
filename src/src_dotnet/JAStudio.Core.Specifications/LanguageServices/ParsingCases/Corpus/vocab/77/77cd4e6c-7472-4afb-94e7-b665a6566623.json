@@ -1,111 +1,111 @@
 {
-  "question": {
-    "text": "じゃん",
-    "disambiguation": ""
+  "Question": {
+    "Text": "じゃん",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<ja>じゃないか</ja> isn't-it?/right?/don't-you-think? | <tag><ja>じゃーん</ja>:</tag>ta-dah!/voilà!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<ja>じゃないか</ja> isn't-it?/right?/don't-you-think? | <tag><ja>じゃーん</ja>:</tag>ta-dah!/voilà!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "じゃ",
-        "disambiguation": ""
+        "Text": "じゃ",
+        "Disambiguation": ""
       },
       {
-        "text": "ん",
-        "disambiguation": ""
+        "Text": "ん",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "じゃん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "particle",
     "to-adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ジャン",
-      "isOwned": false
+      "Text": "ジャン",
+      "IsOwned": false
     },
     {
-      "text": "ジャーン",
-      "isOwned": false
+      "Text": "ジャーン",
+      "IsOwned": false
     },
     {
-      "text": "じゃーん",
-      "isOwned": false
+      "Text": "じゃーん",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 96,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 96,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "のでは",
-        "disambiguation": ""
+        "Text": "のでは",
+        "Disambiguation": ""
       },
       {
-        "text": "のではないか",
-        "disambiguation": ""
+        "Text": "のではないか",
+        "Disambiguation": ""
       },
       {
-        "text": "んじゃ",
-        "disambiguation": ""
+        "Text": "んじゃ",
+        "Disambiguation": ""
       },
       {
-        "text": "んじゃないか",
-        "disambiguation": ""
+        "Text": "んじゃないか",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "じゃない",
-        "disambiguation": ""
+        "Text": "じゃない",
+        "Disambiguation": ""
       },
       {
-        "text": "じゃないか",
-        "disambiguation": ""
+        "Text": "じゃないか",
+        "Disambiguation": ""
       },
       {
-        "text": "じゃーん",
-        "disambiguation": ""
+        "Text": "じゃーん",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "<read>じゃ゜ん</read>|<read>じゃん</read>:: ta-dah!/ta-da!/voilà! | clash/crash/bang\nisn't-it?/don't-you-think?/right?/surely/come-on",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>じゃ゜ん</read>|<read>じゃん</read>:: ta-dah!/ta-da!/voilà! | clash/crash/bang\nisn't-it?/don't-you-think?/right?/surely/come-on",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_じゃん_じゃん_2023-08-24-04-02-18.mp3"
+        "FileName": "yomichan_audio_じゃん_じゃん_2023-08-24-04-02-18.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "77cd4e6c-7472-4afb-94e7-b665a6566623",
-  "tags": [
+  "Id": "77cd4e6c-7472-4afb-94e7-b665a6566623",
+  "Tags": [
     "source::yomitan"
   ]
 }

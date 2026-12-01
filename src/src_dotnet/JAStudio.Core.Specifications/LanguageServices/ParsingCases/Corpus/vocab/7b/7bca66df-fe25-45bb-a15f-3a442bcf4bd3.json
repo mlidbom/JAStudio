@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "同じくらい",
-    "disambiguation": ""
+  "Question": {
+    "Text": "同じくらい",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "approximately-the-same",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "approximately-the-same",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "同じ",
-        "disambiguation": ""
+        "Text": "同じ",
+        "Disambiguation": ""
       },
       {
-        "text": "くらい",
-        "disambiguation": ""
+        "Text": "くらい",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おなじくらい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "同じ位",
-      "isOwned": false
+      "Text": "同じ位",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 7,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "approximately-the-same",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "approximately-the-same",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-06-03-00-37-45-914.mp3"
+        "FileName": "yomitan_audio_2025-06-03-00-37-45-914.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "7bca66df-fe25-45bb-a15f-3a442bcf4bd3",
-  "tags": [
+  "Id": "7bca66df-fe25-45bb-a15f-3a442bcf4bd3",
+  "Tags": [
     "source::yomitan"
   ]
 }

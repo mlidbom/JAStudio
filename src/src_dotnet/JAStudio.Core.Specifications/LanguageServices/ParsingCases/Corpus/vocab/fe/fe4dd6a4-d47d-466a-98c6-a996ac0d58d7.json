@@ -1,86 +1,86 @@
 {
-  "question": {
-    "text": "そうだ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "そうだ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "that's-right/that's-how-it-seems-to-me | <tag>suff:dict:</tag>people-say",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "that's-right/that's-how-it-seems-to-me | <tag>suff:dict:</tag>people-say",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "そう",
-        "disambiguation": ""
+        "Text": "そう",
+        "Disambiguation": ""
       },
       {
-        "text": "だ",
-        "disambiguation": ""
+        "Text": "だ",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "そうだ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression",
     "interjection",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ソーダ",
-      "isOwned": false
+      "Text": "ソーダ",
+      "IsOwned": false
     },
     {
-      "text": "曹達",
-      "isOwned": false
+      "Text": "曹達",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 159,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=uSJukXcyccw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Cure Dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 159,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=uSJukXcyccw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "condition": {
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "fact": "matchedByItsSurface"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "that-is-so/that-is-right/it-looks-to-me/that's-my-impression | people-say-that/it-is-said-that/I-hear-that\n<tag><ja>曹達</ja></tag>:: soda",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "that-is-so/that-is-right/it-looks-to-me/that's-my-impression | people-say-that/it-is-said-that/I-hear-that\n<tag><ja>曹達</ja></tag>:: soda",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-06-06-09-05-53-605.mp3"
+        "FileName": "yomitan_audio_2024-06-06-09-05-53-605.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "fe4dd6a4-d47d-466a-98c6-a996ac0d58d7",
-  "tags": [
+  "Id": "fe4dd6a4-d47d-466a-98c6-a996ac0d58d7",
+  "Tags": [
     "source::yomitan"
   ]
 }

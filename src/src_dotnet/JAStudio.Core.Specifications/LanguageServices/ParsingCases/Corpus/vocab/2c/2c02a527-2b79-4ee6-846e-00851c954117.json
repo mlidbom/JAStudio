@@ -1,78 +1,78 @@
 {
-  "question": {
-    "text": "話し",
-    "disambiguation": ""
+  "Question": {
+    "Text": "話し",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "talking | conversation | topic | tale/story",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "talking | conversation | topic | tale/story",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "はなし"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "話_b.mp3",
-      "voiceGender": "male"
+      "FileName": "話_b.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "話_g.mp3",
-      "voiceGender": "female"
+      "FileName": "話_g.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "話",
-      "isOwned": false
+      "Text": "話",
+      "IsOwned": false
     },
     {
-      "text": "咄",
-      "isOwned": false
+      "Text": "咄",
+      "IsOwned": false
     },
     {
-      "text": "噺",
-      "isOwned": false
+      "Text": "噺",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": {
-      "text": "話す",
-      "disambiguation": ""
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "話す",
+      "Disambiguation": ""
     },
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "talk/speech/chat/conversation | topic/subject | discussions/negotiation/argument | rumor/talk/hearsay | tale/story/fable | circumstances/particulars",
-    "mnemonic": "The kanji version of <ja>話</ja> means <kanji>talk</kanji>. This word also means <vocabulary>talk</vocabulary>, but it means a few other things as well. This can refer to a <vocabulary>speech</vocabulary> or <vocabulary>story</vocabulary> as well. Basically anything that involves a talking session. So, before you go, I hope you stay awhile and listen to my <ja>話</ja>.",
-    "readingMnemonic": "Who tells a great <vocabulary>story</vocabulary>? <reading>Hana, she</reading> (<ja>はなし</ja>) tells a great story! If you know someone named Hana or Hanna you can use that person to help you to remember this one better too. \n\nYou can also use <ja>話す</ja>'s reading to help you to remember this one, as well.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "talk/speech/chat/conversation | topic/subject | discussions/negotiation/argument | rumor/talk/hearsay | tale/story/fable | circumstances/particulars",
+    "Mnemonic": "The kanji version of <ja>話</ja> means <kanji>talk</kanji>. This word also means <vocabulary>talk</vocabulary>, but it means a few other things as well. This can refer to a <vocabulary>speech</vocabulary> or <vocabulary>story</vocabulary> as well. Basically anything that involves a talking session. So, before you go, I hope you stay awhile and listen to my <ja>話</ja>.",
+    "ReadingMnemonic": "Who tells a great <vocabulary>story</vocabulary>? <reading>Hana, she</reading> (<ja>はなし</ja>) tells a great story! If you know someone named Hana or Hanna you can use that person to help you to remember this one better too. \n\nYou can also use <ja>話す</ja>'s reading to help you to remember this one, as well.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "2c02a527-2b79-4ee6-846e-00851c954117",
-  "tags": [
+  "Id": "2c02a527-2b79-4ee6-846e-00851c954117",
+  "Tags": [
     "source::jastudio"
   ]
 }

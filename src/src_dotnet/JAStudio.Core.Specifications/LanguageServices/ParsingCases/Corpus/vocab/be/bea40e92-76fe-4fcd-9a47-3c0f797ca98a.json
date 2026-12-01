@@ -1,91 +1,91 @@
 {
-  "question": {
-    "text": "落ち着ける",
-    "disambiguation": ""
+  "Question": {
+    "Text": "落ち着ける",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} quiet/calm-down/compose-oneself/settle-down",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{} quiet/calm-down/compose-oneself/settle-down",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "落ち着く",
-        "disambiguation": ""
+        "Text": "落ち着く",
+        "Disambiguation": ""
       },
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おちつける"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "落付ける",
-      "isOwned": false
+      "Text": "落付ける",
+      "IsOwned": false
     },
     {
-      "text": "落ちつける",
-      "isOwned": false
+      "Text": "落ちつける",
+      "IsOwned": false
     },
     {
-      "text": "落ち付ける",
-      "isOwned": false
+      "Text": "落ち付ける",
+      "IsOwned": false
     },
     {
-      "text": "落着ける",
-      "isOwned": false
+      "Text": "落着ける",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 0,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "fact": "singleToken"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} quiet/calm-down/compose-oneself/settle-down",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} quiet/calm-down/compose-oneself/settle-down",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-03-11-09-13-45-333.mp3"
+        "FileName": "yomitan_audio_2025-03-11-09-13-45-333.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "bea40e92-76fe-4fcd-9a47-3c0f797ca98a",
-  "tags": [
+  "Id": "bea40e92-76fe-4fcd-9a47-3c0f797ca98a",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::yomitan"
   ]

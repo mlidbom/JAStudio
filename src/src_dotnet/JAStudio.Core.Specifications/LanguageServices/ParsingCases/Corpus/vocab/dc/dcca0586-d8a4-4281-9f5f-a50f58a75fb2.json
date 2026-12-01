@@ -1,79 +1,79 @@
 {
-  "question": {
-    "text": "う",
-    "disambiguation": "non-past"
+  "Question": {
+    "Text": "う",
+    "Disambiguation": "non-past"
   },
-  "corpusAnswer": "<tag>{activity/state-change}-verb:</tag> will-_ | {generally/habitually/recurringly}-_-s　| to-_ | <tag>{non-past-verb-tense}</tag>\n<tag>stative-verb:</tag> is-_/is-in-state-_ | is-the-case/is-a-general-truth | <tag>{non-past-verb-tense}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>{activity/state-change}-verb:</tag> will-_ | {generally/habitually/recurringly}-_-s　| to-_ | <tag>{non-past-verb-tense}</tag>\n<tag>stative-verb:</tag> is-_/is-in-state-_ | is-the-case/is-a-general-truth | <tag>{non-past-verb-tense}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "う"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-4f9e0988324835102c15a6f8c4dfe123bc0226ca394ab3ec36764997.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-4f9e0988324835102c15a6f8c4dfe123bc0226ca394ab3ec36764997.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 11999,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Forms": [],
+  "SentenceCount": 11999,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "required"
     },
-    "flags": [
+    "Flags": [
       "questionOverridesForm"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "る",
-        "disambiguation": ""
+        "Text": "る",
+        "Disambiguation": ""
       },
       {
-        "text": "る",
-        "disambiguation": "non-past"
+        "Text": "る",
+        "Disambiguation": "non-past"
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "ます",
-        "disambiguation": ""
+        "Text": "ます",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "<read>うさぎ</read>|<read>う</read>:<tag><ja>兎</ja></tag>:: rabbit/hare/coney/cony/lagomorph-(esp.-leporids)\nindicates-speculation | indicates-will | indicates-invitation\n<read>うな</read>|<read>う</read>:<tag><ja>鰻</ja></tag>:: eel-(esp.-the-Japanese-eel,-Anguilla-japonica)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<read>うさぎ</read>|<read>う</read>:<tag><ja>兎</ja></tag>:: rabbit/hare/coney/cony/lagomorph-(esp.-leporids)\nindicates-speculation | indicates-will | indicates-invitation\n<read>うな</read>|<read>う</read>:<tag><ja>鰻</ja></tag>:: eel-(esp.-the-Japanese-eel,-Anguilla-japonica)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "dcca0586-d8a4-4281-9f5f-a50f58a75fb2",
-  "tags": [
+  "Id": "dcca0586-d8a4-4281-9f5f-a50f58a75fb2",
+  "Tags": [
     "source::jamdict"
   ]
 }

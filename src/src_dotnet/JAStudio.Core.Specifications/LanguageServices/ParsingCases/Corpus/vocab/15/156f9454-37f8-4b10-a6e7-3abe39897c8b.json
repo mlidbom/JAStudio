@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "も",
-    "disambiguation": ""
+  "Question": {
+    "Text": "も",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "also/too/and | even/as-{much-/long}-as/no-less-than",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "also/too/and | even/as-{much-/long}-as/no-less-than",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "も"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 3620,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 3620,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "もう",
-        "disambiguation": ""
+        "Text": "もう",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "too/also/in-addition/as-well/(not)-either-(in-a-negative-sentence) | both-A-and-B/A-as-well-as-B/neither-A-nor-B-(in-a-negative-sentence) | even/as-much-as/as-many-as/as-far-as/as-long-as/no-less-than/no-fewer-than | even-if/even-though/although/in-spite-of | further/more/again/another/the-other",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "too/also/in-addition/as-well/(not)-either-(in-a-negative-sentence) | both-A-and-B/A-as-well-as-B/neither-A-nor-B-(in-a-negative-sentence) | even/as-much-as/as-many-as/as-far-as/as-long-as/no-less-than/no-fewer-than | even-if/even-though/although/in-spite-of | further/more/again/another/the-other",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_も_も_2023-07-18-19-14-09.mp3"
+        "FileName": "yomichan_audio_も_も_2023-07-18-19-14-09.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "156f9454-37f8-4b10-a6e7-3abe39897c8b",
-  "tags": [
+  "Id": "156f9454-37f8-4b10-a6e7-3abe39897c8b",
+  "Tags": [
     "source::yomitan"
   ]
 }

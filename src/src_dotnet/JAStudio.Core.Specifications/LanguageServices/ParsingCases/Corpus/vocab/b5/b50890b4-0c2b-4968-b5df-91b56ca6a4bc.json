@@ -1,45 +1,45 @@
 {
-  "question": {
-    "text": "でも",
-    "disambiguation": ""
+  "Question": {
+    "Text": "でも",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "but/however | even/also | {even/no-matter}-{if/which} | or-{something/whatever}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "but/however | even/also | {even/no-matter}-{if/which} | or-{something/whatever}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "で",
-        "disambiguation": ""
+        "Text": "で",
+        "Disambiguation": ""
       },
       {
-        "text": "も",
-        "disambiguation": ""
+        "Text": "も",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "でも"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "particle",
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 1108,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 1108,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -50,35 +50,35 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "ても",
-        "disambiguation": ""
+        "Text": "ても",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "but/however/though/nevertheless/still/yet/even-so/also/as-well | even | however/no-matter-how/even-if/even-though | ...-or-something | either-...-or-.../neither-...-nor-... | pseudo-/quack/in-name-only | for-lack-of-anything-better-to-do",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "but/however/though/nevertheless/still/yet/even-so/also/as-well | even | however/no-matter-how/even-if/even-though | ...-or-something | either-...-or-.../neither-...-nor-... | pseudo-/quack/in-name-only | for-lack-of-anything-better-to-do",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_でも_でも_2023-07-16-00-34-54.mp3"
+        "FileName": "yomichan_audio_でも_でも_2023-07-16-00-34-54.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b50890b4-0c2b-4968-b5df-91b56ca6a4bc",
-  "tags": [
+  "Id": "b50890b4-0c2b-4968-b5df-91b56ca6a4bc",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,42 +1,42 @@
 {
-  "question": {
-    "text": "無い",
-    "disambiguation": ""
+  "Question": {
+    "Text": "無い",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "is-not/doesn't-exist | unowned | impossible/won't-happen",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "is-not/doesn't-exist | unowned | impossible/won't-happen",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ない"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ない",
-      "isOwned": false
+      "Text": "ない",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 106,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 106,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -47,30 +47,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "nonexistent/not-being-(there) | unowned/not-had/unpossessed | unique | not/impossible/won't-happen | not | to-not-be/to-have-not",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "nonexistent/not-being-(there) | unowned/not-had/unpossessed | unique | not/impossible/won't-happen | not | to-not-be/to-have-not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ない_ない_2023-07-20-04-41-08.mp3"
+        "FileName": "yomichan_audio_ない_ない_2023-07-20-04-41-08.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ba2dd925-71e4-4ea5-8171-b59fa72ea268",
-  "tags": [
+  "Id": "ba2dd925-71e4-4ea5-8171-b59fa72ea268",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,77 +1,77 @@
 {
-  "question": {
-    "text": "得る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "得る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} acquire/gain/obtain | <tag>aux:</tag>be-possible",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} acquire/gain/obtain | <tag>aux:</tag>be-possible",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "える",
     "うる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "獲る",
-      "isOwned": false
+      "Text": "獲る",
+      "IsOwned": false
     },
     {
-      "text": "える",
-      "isOwned": false
+      "Text": "える",
+      "IsOwned": false
     },
     {
-      "text": "うる",
-      "isOwned": false
+      "Text": "うる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 60,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 60,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>うる</read>:: to-be-able-to-.../can-... | to-get/to-acquire/to-obtain/to-procure/to-earn/to-win/to-gain/to-secure/to-attain\n<read>える</read>:: to{} get/earn/acquire/procure/gain/secure/attain/obtain/win | understand/comprehend | receive-something-undesirable-(e.g.-a-punishment)/get-(ill) | to-be:able-to-...,-can-...",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>acquire</kanji> so the verb vocab version is <vocabulary>to acquire</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: You need <vocabulary>to acquire</vocabulary> an <reading>e</reading>lephant (<ja>え</ja>) for your elephant collection. If you don't acquire an elephant, you'll look like an idiot in front of your elephant collecting friends.",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>うる</read>:: to-be-able-to-.../can-... | to-get/to-acquire/to-obtain/to-procure/to-earn/to-win/to-gain/to-secure/to-attain\n<read>える</read>:: to{} get/earn/acquire/procure/gain/secure/attain/obtain/win | understand/comprehend | receive-something-undesirable-(e.g.-a-punishment)/get-(ill) | to-be:able-to-...,-can-...",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>acquire</kanji> so the verb vocab version is <vocabulary>to acquire</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: You need <vocabulary>to acquire</vocabulary> an <reading>e</reading>lephant (<ja>え</ja>) for your elephant collection. If you don't acquire an elephant, you'll look like an idiot in front of your elephant collecting friends.",
+    "Audio": [
       {
-        "fileName": "得る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "得る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "得る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "得る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "6368edec-e4e0-416c-ab29-043287be837a",
-  "tags": [
+  "Id": "6368edec-e4e0-416c-ab29-043287be837a",
+  "Tags": [
     "source::wani::level::19"
   ]
 }

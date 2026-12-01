@@ -1,47 +1,47 @@
 {
-  "question": {
-    "text": "お",
-    "disambiguation": ""
+  "Question": {
+    "Text": "お",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>pre:</tag> <tag>{honorific}</tag>/<tag>{humble}</tag>/honorable/honored\n<tag>interjection:</tag>oh!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>pre:</tag> <tag>{honorific}</tag>/<tag>{humble}</tag>/honorable/honored\n<tag>interjection:</tag>oh!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "お"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "katakana_5_o.mp3"
+      "FileName": "katakana_5_o.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "御",
-      "isOwned": false
+      "Text": "御",
+      "IsOwned": false
     },
     {
-      "text": "ご",
-      "isOwned": false
+      "Text": "ご",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1156,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 1156,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -57,26 +57,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "oh!-(expression-of-slight-surprise)\n<tag><ja>御</ja></tag>:: honorific/polite/humble-prefix",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "oh!-(expression-of-slight-surprise)\n<tag><ja>御</ja></tag>:: honorific/polite/humble-prefix",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "25afbecf-5751-4f2b-a02a-ab0a5bf739d8",
-  "tags": [
+  "Id": "25afbecf-5751-4f2b-a02a-ab0a5bf739d8",
+  "Tags": [
     "source::jastudio"
   ]
 }

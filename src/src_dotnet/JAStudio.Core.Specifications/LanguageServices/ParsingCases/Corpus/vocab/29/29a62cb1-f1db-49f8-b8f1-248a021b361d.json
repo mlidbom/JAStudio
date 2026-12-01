@@ -1,82 +1,82 @@
 {
-  "question": {
-    "text": "おっせぇ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "おっせぇ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "late/behind/overdue | too-late　|　late-in-the-{day/night} | slow/sluggish",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "late/behind/overdue | too-late　|　late-in-the-{day/night} | slow/sluggish",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おそい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-15a9b6fa4c64aa98edced6119eb66061aa9f6e0d66ae503af3b6d9ae.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-15a9b6fa4c64aa98edced6119eb66061aa9f6e0d66ae503af3b6d9ae.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "遲い",
-      "isOwned": false
+      "Text": "遲い",
+      "IsOwned": false
     },
     {
-      "text": "晩い",
-      "isOwned": false
+      "Text": "晩い",
+      "IsOwned": false
     },
     {
-      "text": "鈍い",
-      "isOwned": false
+      "Text": "鈍い",
+      "IsOwned": false
     },
     {
-      "text": "遅い",
-      "isOwned": false
+      "Text": "遅い",
+      "IsOwned": false
     },
     {
-      "text": "おっせえ",
-      "isOwned": false
+      "Text": "おっせえ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "Slow, Late",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>slow</kanji>? It's <vocabulary>slow</vocabulary> (or, if you're slow, you're probably <vocabulary>late</vocabulary>, too).",
-    "readingMnemonic": "How <vocabulary>slow</vocabulary> are you? You are <reading>oh so</reading> slow (<ja>おそ</ja>).",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "Slow, Late",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>slow</kanji>? It's <vocabulary>slow</vocabulary> (or, if you're slow, you're probably <vocabulary>late</vocabulary>, too).",
+    "ReadingMnemonic": "How <vocabulary>slow</vocabulary> are you? You are <reading>oh so</reading> slow (<ja>おそ</ja>).",
+    "Audio": [],
+    "Images": []
   },
-  "id": "29a62cb1-f1db-49f8-b8f1-248a021b361d",
-  "tags": [
+  "Id": "29a62cb1-f1db-49f8-b8f1-248a021b361d",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "とは",
-    "disambiguation": ""
+  "Question": {
+    "Text": "とは",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "as-for/speaking-of | with | compared-to/in-relation-to | \"_\"/<tag>{quote}</tag>\n<tag>s.end:</tag>{to-think/imagine/I'can't-believe}-that",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "as-for/speaking-of | with | compared-to/in-relation-to | \"_\"/<tag>{quote}</tag>\n<tag>s.end:</tag>{to-think/imagine/I'can't-believe}-that",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "と",
-        "disambiguation": ""
+        "Text": "と",
+        "Disambiguation": ""
       },
       {
-        "text": "は",
-        "disambiguation": ""
+        "Text": "は",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "とは"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 365,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 365,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "indicates-word-or-phrase-being-defined | used-for-quoting-(thoughts,-speech,-etc.) | with | (not)-as-much-as/(not)-so-much-as | the-fact-that/to-think-that/such-a-thing-as",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "indicates-word-or-phrase-being-defined | used-for-quoting-(thoughts,-speech,-etc.) | with | (not)-as-much-as/(not)-so-much-as | the-fact-that/to-think-that/such-a-thing-as",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_とは_とは_2023-09-19-08-05-09.mp3"
+        "FileName": "yomichan_audio_とは_とは_2023-09-19-08-05-09.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "cf7e9c66-ebda-4d37-8f7f-ae32bad802ee",
-  "tags": [
+  "Id": "cf7e9c66-ebda-4d37-8f7f-ae32bad802ee",
+  "Tags": [
     "source::yomitan"
   ]
 }

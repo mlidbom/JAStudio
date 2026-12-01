@@ -1,73 +1,73 @@
 {
-  "question": {
-    "text": "居る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "居る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: be/exist/live | reside/stay",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: be/exist/live | reside/stay",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "いる",
-      "isOwned": false
+      "Text": "いる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 12,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "おる",
-        "disambiguation": ""
+        "Text": "おる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to:{be-(of-animate-objects)/exist} | to:stay | to{?}{be-...-ing/have-been-...-ing}",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>alive</kanji> and the verb version means <vocabulary>to exist</vocabulary> or <vocabulary>to be</vocabulary>, for anything that is alive and moving, like people and animals. \n\nThe kanji isn't used too often for this word, so when you're writing just use the kana. But you'll see the kanji used sometimes so it's important to be able to recognize it!",
-    "readingMnemonic": "Do you know the word <ja>いる</ja>? This is the kanji version! If you've been studying Japanese up to this point you probably already know that word. You can associate these two things together into one and remember the reading at the same time!",
-    "audio": [
+  "SourceData": {
+    "Answer": "to:{be-(of-animate-objects)/exist} | to:stay | to{?}{be-...-ing/have-been-...-ing}",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>alive</kanji> and the verb version means <vocabulary>to exist</vocabulary> or <vocabulary>to be</vocabulary>, for anything that is alive and moving, like people and animals. \n\nThe kanji isn't used too often for this word, so when you're writing just use the kana. But you'll see the kanji used sometimes so it's important to be able to recognize it!",
+    "ReadingMnemonic": "Do you know the word <ja>いる</ja>? This is the kanji version! If you've been studying Japanese up to this point you probably already know that word. You can associate these two things together into one and remember the reading at the same time!",
+    "Audio": [
       {
-        "fileName": "居る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "居る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "居る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "居る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "67ee2209-c9f8-4d2c-b094-87b5514b8016",
-  "tags": [
+  "Id": "67ee2209-c9f8-4d2c-b094-87b5514b8016",
+  "Tags": [
     "source::wani::level::25"
   ]
 }

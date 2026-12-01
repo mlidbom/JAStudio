@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "謝る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "謝る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} apologize",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} apologize",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あやまる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 39,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 39,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{apologize/apologise}",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>apologize</kanji> so the verb vocab version is <vocabulary>to apologize</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: When you say you're sorry <vocabulary>to apologize</vocabulary>, you'd probably start with: \"<reading>I am</reading> (<ja>あやま</ja>) sorry!\"",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{?}{apologize/apologise}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>apologize</kanji> so the verb vocab version is <vocabulary>to apologize</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: When you say you're sorry <vocabulary>to apologize</vocabulary>, you'd probably start with: \"<reading>I am</reading> (<ja>あやま</ja>) sorry!\"",
+    "Audio": [
       {
-        "fileName": "謝る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "謝る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "謝る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "謝る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a2a28a55-baf3-4780-ad77-ff71ed1e1c81",
-  "tags": [
+  "Id": "a2a28a55-baf3-4780-ad77-ff71ed1e1c81",
+  "Tags": [
     "source::wani::level::13"
   ]
 }

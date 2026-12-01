@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "うるせえ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "うるせえ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "shut-up!/be-quiet!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "shut-up!/be-quiet!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "うるせえ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "ATTS うるせえ (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "ATTS うるせえ (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "うるせー",
-      "isOwned": false
+      "Text": "うるせー",
+      "IsOwned": false
     },
     {
-      "text": "うるせぇ",
-      "isOwned": false
+      "Text": "うるせぇ",
+      "IsOwned": false
     },
     {
-      "text": "うっせえ",
-      "isOwned": false
+      "Text": "うっせえ",
+      "IsOwned": false
     },
     {
-      "text": "うっせー",
-      "isOwned": false
+      "Text": "うっせー",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "forbidden"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "煩い",
-        "disambiguation": ""
+        "Text": "煩い",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "shut-up!/be-quiet!",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "shut-up!/be-quiet!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "a3481554-0703-4b2d-a24c-49f462bd8746",
-  "tags": [
+  "Id": "a3481554-0703-4b2d-a24c-49f462bd8746",
+  "Tags": [
     "source::yomitan"
   ]
 }

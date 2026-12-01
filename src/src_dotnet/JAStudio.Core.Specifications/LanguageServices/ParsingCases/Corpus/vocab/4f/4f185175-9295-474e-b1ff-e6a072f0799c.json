@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "すんな",
-    "disambiguation": ""
+  "Question": {
+    "Text": "すんな",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "don't",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "don't",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "すん",
-        "disambiguation": ""
+        "Text": "すん",
+        "Disambiguation": ""
       },
       {
-        "text": "な",
-        "disambiguation": "dict"
+        "Text": "な",
+        "Disambiguation": "dict"
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "すんな"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-b143d0e8bfbffa488584012ef698104628d64f32fb8100761572cd53.mp3"
+      "FileName": "hypertts-b143d0e8bfbffa488584012ef698104628d64f32fb8100761572cd53.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "すな",
-      "isOwned": false
+      "Text": "すな",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 6,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "don't",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "don't",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "4f185175-9295-474e-b1ff-e6a072f0799c",
-  "tags": [
+  "Id": "4f185175-9295-474e-b1ff-e6a072f0799c",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,59 +1,59 @@
 {
-  "question": {
-    "text": "計",
-    "disambiguation": ""
+  "Question": {
+    "Text": "計",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "measuring-device/meter | plan | (in)-total/total-(of)",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "measuring-device/meter | plan | (in)-total/total-(of)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "けい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "prefix",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "plan | meter/measuring-device | (in)-total/total-(of)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "plan | meter/measuring-device | (in)-total/total-(of)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-02-20-11-17-56-724.mp3"
+        "FileName": "yomitan_audio_2025-02-20-11-17-56-724.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "0badc8b4-c27a-4d1c-a962-e054a88806b1",
-  "tags": [
+  "Id": "0badc8b4-c27a-4d1c-a962-e054a88806b1",
+  "Tags": [
     "source::yomitan"
   ]
 }

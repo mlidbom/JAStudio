@@ -1,84 +1,84 @@
 {
-  "question": {
-    "text": "ます",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ます",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{activity/state-change}-verb:</tag> will-_ | {generally/habitually/recurringly}-_-s | to-_\n<tag>stative-verb:</tag> is-_/is-in-state-_ | is-the-case/is-a-general-truth",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>{activity/state-change}-verb:</tag> will-_ | {generally/habitually/recurringly}-_-s | to-_\n<tag>stative-verb:</tag> is-_/is-in-state-_ | is-the-case/is-a-general-truth",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ます"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [
+  "Register": [
     "polite"
   ],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "ATTS ます (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "ATTS ます (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "マス",
-      "isOwned": false
+      "Text": "マス",
+      "IsOwned": false
     },
     {
-      "text": "鱒",
-      "isOwned": false
+      "Text": "鱒",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 7346,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 7346,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "う",
-        "disambiguation": "non-past"
+        "Text": "う",
+        "Disambiguation": "non-past"
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "う",
-        "disambiguation": ""
+        "Text": "う",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "<tag><ja>鱒</ja></tag>:: trout/sea-trout\nused-to-indicate-respect-for-the-listener-(or-reader) | used-to-indicate-respect-for-those-affected-by-the-action",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>鱒</ja></tag>:: trout/sea-trout\nused-to-indicate-respect-for-the-listener-(or-reader) | used-to-indicate-respect-for-those-affected-by-the-action",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "d3765dc0-d7b5-439a-81ab-84ba2f89b7b7",
-  "tags": [
+  "Id": "d3765dc0-d7b5-439a-81ab-84ba2f89b7b7",
+  "Tags": [
     "source::yomitan"
   ]
 }

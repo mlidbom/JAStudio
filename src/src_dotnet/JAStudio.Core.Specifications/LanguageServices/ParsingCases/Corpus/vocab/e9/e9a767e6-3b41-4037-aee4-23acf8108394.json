@@ -1,95 +1,95 @@
 {
-  "question": {
-    "text": "之",
-    "disambiguation": ""
+  "Question": {
+    "Text": "之",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "this/this-one",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "this/this-one",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "これ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "pronoun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "惟",
-      "isOwned": false
+      "Text": "惟",
+      "IsOwned": false
     },
     {
-      "text": "是れ",
-      "isOwned": false
+      "Text": "是れ",
+      "IsOwned": false
     },
     {
-      "text": "此れ",
-      "isOwned": false
+      "Text": "此れ",
+      "IsOwned": false
     },
     {
-      "text": "之れ",
-      "isOwned": false
+      "Text": "之れ",
+      "IsOwned": false
     },
     {
-      "text": "維",
-      "isOwned": false
+      "Text": "維",
+      "IsOwned": false
     },
     {
-      "text": "是",
-      "isOwned": false
+      "Text": "是",
+      "IsOwned": false
     },
     {
-      "text": "これ",
-      "isOwned": false
+      "Text": "これ",
+      "IsOwned": false
     },
     {
-      "text": "此",
-      "isOwned": false
+      "Text": "此",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "this/this-one | this-person | now/this-point-(in-time) | here | used-to-stress-the-subject-of-a-sentence | I/me",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.\n\nNote that this is almost always written in kana in modern Japanese.",
-    "readingMnemonic": "This has the same reading as the kanji you learned, meaning you know the reading!",
-    "audio": [
+  "SourceData": {
+    "Answer": "this/this-one | this-person | now/this-point-(in-time) | here | used-to-stress-the-subject-of-a-sentence | I/me",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.\n\nNote that this is almost always written in kana in modern Japanese.",
+    "ReadingMnemonic": "This has the same reading as the kanji you learned, meaning you know the reading!",
+    "Audio": [
       {
-        "fileName": "Wani_8177_これ_male.mp3",
-        "voiceGender": "male"
+        "FileName": "Wani_8177_これ_male.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "Wani_8177_これ_female.mp3",
-        "voiceGender": "female"
+        "FileName": "Wani_8177_これ_female.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e9a767e6-3b41-4037-aee4-23acf8108394",
-  "tags": [
+  "Id": "e9a767e6-3b41-4037-aee4-23acf8108394",
+  "Tags": [
     "source::wani::level::55"
   ]
 }

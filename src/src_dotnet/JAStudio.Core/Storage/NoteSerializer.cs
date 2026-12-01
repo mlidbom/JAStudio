@@ -10,23 +10,27 @@ using JAStudio.Core.SysUtils.Json;
 
 namespace JAStudio.Core.Storage;
 
+/// <summary>
+/// Writes a note as the corpus stores it, its file's text, and reads a note from such a text: for what reads or writes a note's file outside the<br/>
+/// memory image state store that keeps the notes, such as the MCP tools that show a note as stored or read a note file of another version of the<br/>
+/// corpus, and the specifications.
+/// </summary>
 public class NoteSerializer
 {
    /// <summary>
-   /// How the corpus's note files are written and read. A file with a property the notes don't have fails to load (<see cref="JsonUnmappedMemberHandling.Disallow"/>):<br/>
-   /// such as a file of an older format, which would otherwise load as a note without what that property held.
+   /// How Compze's serializer, with which the store writes the note files (<see cref="CorpusNoteFiles"/>), writes and reads them: indented, the names of<br/>
+   /// properties as the DTOs have them, PascalCase, and a file with a property the DTO doesn't have refused.
    /// </summary>
-   internal static readonly JsonSerializerOptions JsonOptions = new()
+   /// <remarks>
+   /// todo:compze: a second definition of the note files' format, beside the store's. Compze has no public way to write or read a snapshot as the<br/>
+   /// store does: its snapshot serializer is internal. compze-owner-rep put the API to Magnus (2026-12-01): the store's JSON-files API offering a<br/>
+   /// snapshot's text, and a snapshot from its text. Once it's released, write and read through it, and delete these options.
+   /// </remarks>
+   static readonly JsonSerializerOptions JsonOptions = new()
                                                        {
                                                           WriteIndented = true,
                                                           UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-                                                          PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
                                                           Encoder = FullUnicodeJsonEncoder.Instance,
-                                                          TypeInfoResolver = new NoteSerializationContext(new JsonSerializerOptions
-                                                                                                          {
-                                                                                                             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-                                                                                                             Encoder = FullUnicodeJsonEncoder.Instance,
-                                                                                                          }),
                                                        };
 
    readonly NoteServices _noteServices;

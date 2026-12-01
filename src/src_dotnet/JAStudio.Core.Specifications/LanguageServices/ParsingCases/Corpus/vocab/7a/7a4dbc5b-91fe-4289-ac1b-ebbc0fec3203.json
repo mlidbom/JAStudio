@@ -1,47 +1,47 @@
 {
-  "question": {
-    "text": "出し",
-    "disambiguation": ""
+  "Question": {
+    "Text": "出し",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "dashi/soup-stock | pretext/excuse | <tag><ja>出す</ja>:</tag>{taking/getting}-out | revealing",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "dashi/soup-stock | pretext/excuse | <tag><ja>出す</ja>:</tag>{taking/getting}-out | revealing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だし"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ダシ",
-      "isOwned": false
+      "Text": "ダシ",
+      "IsOwned": false
     },
     {
-      "text": "出汁",
-      "isOwned": false
+      "Text": "出汁",
+      "IsOwned": false
     },
     {
-      "text": "だし",
-      "isOwned": false
+      "Text": "だし",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -50,30 +50,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "dashi-(Japanese-soup-stock-made-from-fish-and-kelp) | pretext/excuse/pretense-(pretence)/dupe/front-man",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "dashi-(Japanese-soup-stock-made-from-fish-and-kelp) | pretext/excuse/pretense-(pretence)/dupe/front-man",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-03-14-20-53-40-245.mp3"
+        "FileName": "yomitan_audio_2025-03-14-20-53-40-245.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "7a4dbc5b-91fe-4289-ac1b-ebbc0fec3203",
-  "tags": [
+  "Id": "7a4dbc5b-91fe-4289-ac1b-ebbc0fec3203",
+  "Tags": [
     "source::yomitan"
   ]
 }

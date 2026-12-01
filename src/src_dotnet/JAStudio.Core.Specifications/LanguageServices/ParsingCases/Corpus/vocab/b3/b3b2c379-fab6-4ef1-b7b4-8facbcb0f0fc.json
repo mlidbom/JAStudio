@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "毎日",
-    "disambiguation": ""
+  "Question": {
+    "Text": "毎日",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "every-day/daily/day-{after/by}-day",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "every-day/daily/day-{after/by}-day",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "まいにち"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 165,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 165,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "every-day",
-    "mnemonic": "<kanji>Every</kanji> <kanji>day</kanji> is <vocabulary>daily</vocabulary> (or just <vocabulary>every day</vocabulary>).",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. Since <ja>日</ja> has two on'yomi readings, here's a mnemonic to help you remember which one to use:\n\n<vocabulary>Every day</vocabulary> you watch your favorite program, <reading>My</reading> <reading>Nietzsche</reading> (<ja>まいにち</ja>). It's a <vocabulary>daily</vocabulary> cartoon about Nietzsche and his life, which you follow religiously. Oh how much you love Nietzsche.",
-    "audio": [
+  "SourceData": {
+    "Answer": "every-day",
+    "Mnemonic": "<kanji>Every</kanji> <kanji>day</kanji> is <vocabulary>daily</vocabulary> (or just <vocabulary>every day</vocabulary>).",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. Since <ja>日</ja> has two on'yomi readings, here's a mnemonic to help you remember which one to use:\n\n<vocabulary>Every day</vocabulary> you watch your favorite program, <reading>My</reading> <reading>Nietzsche</reading> (<ja>まいにち</ja>). It's a <vocabulary>daily</vocabulary> cartoon about Nietzsche and his life, which you follow religiously. Oh how much you love Nietzsche.",
+    "Audio": [
       {
-        "fileName": "毎日_b.mp3",
-        "voiceGender": "male"
+        "FileName": "毎日_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "毎日_g.mp3",
-        "voiceGender": "female"
+        "FileName": "毎日_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b3b2c379-fab6-4ef1-b7b4-8facbcb0f0fc",
-  "tags": [
+  "Id": "b3b2c379-fab6-4ef1-b7b4-8facbcb0f0fc",
+  "Tags": [
     "source::wani::level::05"
   ]
 }

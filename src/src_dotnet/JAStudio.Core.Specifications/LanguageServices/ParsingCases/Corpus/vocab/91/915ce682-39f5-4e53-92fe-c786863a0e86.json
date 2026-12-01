@@ -1,139 +1,139 @@
 {
-  "question": {
-    "text": "える",
-    "disambiguation": ""
+  "Question": {
+    "Text": "える",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: {be-able/possible}-to-_/<tag>{godan-potential}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: {be-able/possible}-to-_/<tag>{godan-potential}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "える"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "ichidan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "得る_b.mp3",
-      "voiceGender": "male"
+      "FileName": "得る_b.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "得る_g.mp3",
-      "voiceGender": "female"
+      "FileName": "得る_g.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "べる",
-      "isOwned": true
+      "Text": "べる",
+      "IsOwned": true
     },
     {
-      "text": "ける",
-      "isOwned": true
+      "Text": "ける",
+      "IsOwned": true
     },
     {
-      "text": "せる",
-      "isOwned": true
+      "Text": "せる",
+      "IsOwned": true
     },
     {
-      "text": "てる",
-      "isOwned": true
+      "Text": "てる",
+      "IsOwned": true
     },
     {
-      "text": "ねる",
-      "isOwned": true
+      "Text": "ねる",
+      "IsOwned": true
     },
     {
-      "text": "へる",
-      "isOwned": true
+      "Text": "へる",
+      "IsOwned": true
     },
     {
-      "text": "める",
-      "isOwned": true
+      "Text": "める",
+      "IsOwned": true
     },
     {
-      "text": "れる",
-      "isOwned": true
+      "Text": "れる",
+      "IsOwned": true
     },
     {
-      "text": "げる",
-      "isOwned": true
+      "Text": "げる",
+      "IsOwned": true
     },
     {
-      "text": "ぜる",
-      "isOwned": true
+      "Text": "ぜる",
+      "IsOwned": true
     },
     {
-      "text": "でる",
-      "isOwned": true
+      "Text": "でる",
+      "IsOwned": true
     },
     {
-      "text": "ぺる",
-      "isOwned": true
+      "Text": "ぺる",
+      "IsOwned": true
     }
   ],
-  "sentenceCount": 3079,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 3079,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "StartsInAGodanPotentialForm"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "〜られる",
-        "disambiguation": ""
+        "Text": "〜られる",
+        "Disambiguation": ""
       },
       {
-        "text": "〜れる",
-        "disambiguation": ""
+        "Text": "〜れる",
+        "Disambiguation": ""
       },
       {
-        "text": "えれる",
-        "disambiguation": ""
+        "Text": "えれる",
+        "Disambiguation": ""
       },
       {
-        "text": "られる",
-        "disambiguation": ""
+        "Text": "られる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "Eru",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>acquire</kanji> so the verb vocab version is <vocabulary>to acquire</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: You need <vocabulary>to acquire</vocabulary> an <reading>e</reading>lephant (<ja>え</ja>) for your elephant collection. If you don't acquire an elephant, you'll look like an idiot in front of your elephant collecting friends.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "Eru",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>acquire</kanji> so the verb vocab version is <vocabulary>to acquire</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: You need <vocabulary>to acquire</vocabulary> an <reading>e</reading>lephant (<ja>え</ja>) for your elephant collection. If you don't acquire an elephant, you'll look like an idiot in front of your elephant collecting friends.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "915ce682-39f5-4e53-92fe-c786863a0e86",
-  "tags": [
+  "Id": "915ce682-39f5-4e53-92fe-c786863a0e86",
+  "Tags": [
     "source::jastudio"
   ]
 }

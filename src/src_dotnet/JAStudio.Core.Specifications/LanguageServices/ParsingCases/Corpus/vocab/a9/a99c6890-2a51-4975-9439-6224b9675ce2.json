@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "一寸",
-    "disambiguation": ""
+  "Question": {
+    "Text": "一寸",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "one-sun/3.03-cm | little-bit-of-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "one-sun/3.03-cm | little-bit-of-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "一",
-        "disambiguation": ""
+        "Text": "一",
+        "Disambiguation": ""
       },
       {
-        "text": "寸",
-        "disambiguation": ""
+        "Text": "寸",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いっすん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "1寸",
-      "isOwned": false
+      "Text": "1寸",
+      "IsOwned": false
     },
     {
-      "text": "１寸",
-      "isOwned": false
+      "Text": "１寸",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "one-sun-(approx.-3.03-cm) | little-bit-(of-time,-distance,-etc.)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "one-sun-(approx.-3.03-cm) | little-bit-(of-time,-distance,-etc.)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2026-00-28-05-27-33-295.mp3"
+        "FileName": "yomitan_audio_2026-00-28-05-27-33-295.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a99c6890-2a51-4975-9439-6224b9675ce2",
-  "tags": [
+  "Id": "a99c6890-2a51-4975-9439-6224b9675ce2",
+  "Tags": [
     "source::yomitan"
   ]
 }

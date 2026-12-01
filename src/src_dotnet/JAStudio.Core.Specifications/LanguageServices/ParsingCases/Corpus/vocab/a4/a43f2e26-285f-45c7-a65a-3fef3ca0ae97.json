@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "いい",
-    "disambiguation": ""
+  "Question": {
+    "Text": "いい",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "good/excellent | sufficient/no-thanks | beneficial | OK/no-problem | <tag>s.start:</tag>look-here/listen-up",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "good/excellent | sufficient/no-thanks | beneficial | OK/no-problem | <tag>s.start:</tag>look-here/listen-up",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "Wani_3311_いい_male.mp3",
-      "voiceGender": "male"
+      "FileName": "Wani_3311_いい_male.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "Wani_3311_いい_female.mp3",
-      "voiceGender": "female"
+      "FileName": "Wani_3311_いい_female.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [],
-  "sentenceCount": 1502,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 1502,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "よかった",
-        "disambiguation": ""
+        "Text": "よかった",
+        "Disambiguation": ""
       },
       {
-        "text": "良い",
-        "disambiguation": ""
+        "Text": "良い",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>謂</ja></tag>:: what-was-said/what-it-means/origin-of-a-story-(or-tradition,-etc.)\ngood/excellent/fine/nice/pleasant/agreeable | sufficient/enough/ready/prepared | profitable-(deal,-business-offer,-etc.)/beneficial | OK/all-right/fine/no-problem",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>謂</ja></tag>:: what-was-said/what-it-means/origin-of-a-story-(or-tradition,-etc.)\ngood/excellent/fine/nice/pleasant/agreeable | sufficient/enough/ready/prepared | profitable-(deal,-business-offer,-etc.)/beneficial | OK/all-right/fine/no-problem",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "a43f2e26-285f-45c7-a65a-3fef3ca0ae97",
-  "tags": [
+  "Id": "a43f2e26-285f-45c7-a65a-3fef3ca0ae97",
+  "Tags": [
     "source::yomitan"
   ]
 }

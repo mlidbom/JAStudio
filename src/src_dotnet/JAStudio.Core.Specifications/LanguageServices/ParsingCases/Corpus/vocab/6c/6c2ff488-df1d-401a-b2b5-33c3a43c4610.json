@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "ので",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ので",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "given-that/that-being-the-case/therefore/so/because",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "given-that/that-being-the-case/therefore/so/because",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "の",
-        "disambiguation": ""
+        "Text": "の",
+        "Disambiguation": ""
       },
       {
-        "text": "で",
-        "disambiguation": ""
+        "Text": "で",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ので"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "んで",
-      "isOwned": false
+      "Text": "んで",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 489,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 489,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "condition": {
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "fact": "singleToken"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "のだ",
-        "disambiguation": ""
+        "Text": "のだ",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "that-being-the-case/because-of-.../the-reason-is-.../given-that-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "that-being-the-case/because-of-.../the-reason-is-.../given-that-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ので_ので_2023-07-22-22-19-54.mp3"
+        "FileName": "yomichan_audio_ので_ので_2023-07-22-22-19-54.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "6c2ff488-df1d-401a-b2b5-33c3a43c4610",
-  "tags": [
+  "Id": "6c2ff488-df1d-401a-b2b5-33c3a43c4610",
+  "Tags": [
     "source::yomitan"
   ]
 }

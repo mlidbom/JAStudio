@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "結構です",
-    "disambiguation": ""
+  "Question": {
+    "Text": "結構です",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "けっこうです"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 9,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "No Thank You, No Thanks",
-    "mnemonic": "<ja>結構</ja> is something like \"fine\" or \"alright.\" This is just a little more polite. You can use this to say <vocabulary>no thank you</vocabulary> to someone trying to offer you something.",
-    "readingMnemonic": "The reading comes from <ja>結構</ja>.",
-    "audio": [
+  "SourceData": {
+    "Answer": "No Thank You, No Thanks",
+    "Mnemonic": "<ja>結構</ja> is something like \"fine\" or \"alright.\" This is just a little more polite. You can use this to say <vocabulary>no thank you</vocabulary> to someone trying to offer you something.",
+    "ReadingMnemonic": "The reading comes from <ja>結構</ja>.",
+    "Audio": [
       {
-        "fileName": "結構です_b.mp3",
-        "voiceGender": "male"
+        "FileName": "結構です_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "結構です_g.mp3",
-        "voiceGender": "female"
+        "FileName": "結構です_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "fe1eef60-90af-4e1e-87ad-c71fd7e848b1",
-  "tags": [
+  "Id": "fe1eef60-90af-4e1e-87ad-c71fd7e848b1",
+  "Tags": [
     "source::wani::level::27"
   ]
 }

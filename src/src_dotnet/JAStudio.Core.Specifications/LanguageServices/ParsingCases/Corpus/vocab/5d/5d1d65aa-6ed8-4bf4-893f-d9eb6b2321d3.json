@@ -1,46 +1,46 @@
 {
-  "question": {
-    "text": "ない",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ない",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "isn't/aren't/doesn't-exist | impossible/won't-happen\n<tag>s.end:</tag> how-about?/why-not? | {isn't}-{it/there}?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "isn't/aren't/doesn't-exist | impossible/won't-happen\n<tag>s.end:</tag> how-about?/why-not? | {isn't}-{it/there}?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ない"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomichan_audio_ない_ない_2023-07-20-04-41-08.mp3"
+      "FileName": "yomichan_audio_ない_ない_2023-07-20-04-41-08.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "無い",
-      "isOwned": false
+      "Text": "無い",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2580,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 2580,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -62,51 +62,51 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "あらず",
-        "disambiguation": ""
+        "Text": "あらず",
+        "Disambiguation": ""
       },
       {
-        "text": "ざる",
-        "disambiguation": ""
+        "Text": "ざる",
+        "Disambiguation": ""
       },
       {
-        "text": "ず",
-        "disambiguation": ""
+        "Text": "ず",
+        "Disambiguation": ""
       },
       {
-        "text": "せん",
-        "disambiguation": ""
+        "Text": "せん",
+        "Disambiguation": ""
       },
       {
-        "text": "ぬ",
-        "disambiguation": ""
+        "Text": "ぬ",
+        "Disambiguation": ""
       },
       {
-        "text": "ん",
-        "disambiguation": ""
+        "Text": "ん",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>無い</ja></tag>:: nonexistent/not-being-(there) | unowned/not-had/unpossessed | unique | not/impossible/won't-happen | not | to-not-be/to-have-not\nnot | emphatic-suffix",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>無い</ja></tag>:: nonexistent/not-being-(there) | unowned/not-had/unpossessed | unique | not/impossible/won't-happen | not | to-not-be/to-have-not\nnot | emphatic-suffix",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "5d1d65aa-6ed8-4bf4-893f-d9eb6b2321d3",
-  "tags": [
+  "Id": "5d1d65aa-6ed8-4bf4-893f-d9eb6b2321d3",
+  "Tags": [
     "-::vocab::matching::uses::surface-is-not",
     "source::jastudio"
   ]

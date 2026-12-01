@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "声",
-    "disambiguation": ""
+  "Question": {
+    "Text": "声",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<read>こえ:</read> voice | (animal)singing/chirping/hooting | opinion-expressed-in-words/view/attitude\n<read>せい:</read> voice/sound/tone | musical-sound/scale/tune | vocalization",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<read>こえ:</read> voice | (animal)singing/chirping/hooting | opinion-expressed-in-words/view/attitude\n<read>せい:</read> voice/sound/tone | musical-sound/scale/tune | vocalization",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "こえ",
     "せい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "聲",
-      "isOwned": false
+      "Text": "聲",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 172,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 172,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "voice | singing-(of-a-bird)/chirping-(of-an-insect)/hoot | voice/opinion-(as-expressed-in-words)/view/wish/attitude/will | sound | sense-(of-something's-arrival)/feeling | voice/voiced-sound",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading for this word is the same as the one you learned with the kanji making it easy to remember!",
-    "audio": [
+  "SourceData": {
+    "Answer": "voice | singing-(of-a-bird)/chirping-(of-an-insect)/hoot | voice/opinion-(as-expressed-in-words)/view/wish/attitude/will | sound | sense-(of-something's-arrival)/feeling | voice/voiced-sound",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading for this word is the same as the one you learned with the kanji making it easy to remember!",
+    "Audio": [
       {
-        "fileName": "声_b.mp3",
-        "voiceGender": "male"
+        "FileName": "声_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "声_g.mp3",
-        "voiceGender": "female"
+        "FileName": "声_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ed0fc961-024e-4b37-a0ab-419e96d5c175",
-  "tags": [
+  "Id": "ed0fc961-024e-4b37-a0ab-419e96d5c175",
+  "Tags": [
     "source::wani::level::05"
   ]
 }

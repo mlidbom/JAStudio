@@ -133,7 +133,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
    public class a_sentence_that_is_not_one_written_as_the_corpus_stores_it : When_a_sentence_is_marked_as_a_parsing_case
    {
-      [XF] public void has_nothing_about_a_parsing_case() => GetService<NoteSerializer>().Serialize(CreateSentence("毎日走る")).Must().NotContain("parsingCase");
+      [XF] public void has_nothing_about_a_parsing_case() => GetService<NoteSerializer>().Serialize(CreateSentence("毎日走る")).Must().NotContain("ParsingCase");
    }
 
    public class a_sentence_that_is_not_one : When_a_sentence_is_marked_as_a_parsing_case

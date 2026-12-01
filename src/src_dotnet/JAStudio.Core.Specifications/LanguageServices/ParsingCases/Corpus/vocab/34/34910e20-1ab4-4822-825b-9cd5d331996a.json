@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "独り",
-    "disambiguation": ""
+  "Question": {
+    "Text": "独り",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<ja>一人:</ja> alone | one-person",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<ja>一人:</ja> alone | one-person",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ひとり"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "一人",
-        "disambiguation": ""
+        "Text": "一人",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "one-person | being-alone/being-by-oneself | being-single/being-unmarried | by-oneself/alone | just/only/simply",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is different from the one you learned (this is kun'yomi). There's an easy way to remember it, though. <ja>一人</ja> and <ja>独り</ja> share the same readings and mean almost the same thing. Just try to remember that this <ja>ひとり</ja> is used to emphasize solitude and independence.",
-    "audio": [
+  "SourceData": {
+    "Answer": "one-person | being-alone/being-by-oneself | being-single/being-unmarried | by-oneself/alone | just/only/simply",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is different from the one you learned (this is kun'yomi). There's an easy way to remember it, though. <ja>一人</ja> and <ja>独り</ja> share the same readings and mean almost the same thing. Just try to remember that this <ja>ひとり</ja> is used to emphasize solitude and independence.",
+    "Audio": [
       {
-        "fileName": "独り_b.mp3",
-        "voiceGender": "male"
+        "FileName": "独り_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "独り_g.mp3",
-        "voiceGender": "female"
+        "FileName": "独り_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "34910e20-1ab4-4822-825b-9cd5d331996a",
-  "tags": [
+  "Id": "34910e20-1ab4-4822-825b-9cd5d331996a",
+  "Tags": [
     "source::wani::level::26"
   ]
 }

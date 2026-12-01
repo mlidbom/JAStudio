@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "いらっしゃいませ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "いらっしゃいませ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "welcome/come-on-in",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "welcome/come-on-in",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "いらっしゃる",
-        "disambiguation": ""
+        "Text": "いらっしゃる",
+        "Disambiguation": ""
       },
       {
-        "text": "ませ",
-        "disambiguation": ""
+        "Text": "ませ",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いらっしゃいませ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "1600442010000.mp3"
+      "FileName": "1600442010000.mp3"
     },
     {
-      "fileName": "ny3-nodup_09_0.17.10.600-0.17.12.790.mp3"
+      "FileName": "ny3-nodup_09_0.17.10.600-0.17.12.790.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "いらしゃいませ",
-      "isOwned": false
+      "Text": "いらしゃいませ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 7,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "welcome",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "welcome",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "abfec284-3413-498f-91ec-b01bf6ad8670",
-  "tags": [
+  "Id": "abfec284-3413-498f-91ec-b01bf6ad8670",
+  "Tags": [
     "source::yomitan"
   ]
 }

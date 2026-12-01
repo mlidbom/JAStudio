@@ -1,107 +1,107 @@
 {
-  "question": {
-    "text": "分かっている",
-    "disambiguation": ""
+  "Question": {
+    "Text": "分かっている",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "knows/understands/has-realized | has-{come-clear/become-apparent/been-discovered}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "knows/understands/has-realized | has-{come-clear/become-apparent/been-discovered}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "分かる",
-        "disambiguation": ""
+        "Text": "分かる",
+        "Disambiguation": ""
       },
       {
-        "text": "ている",
-        "disambiguation": ""
+        "Text": "ている",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "わかっている"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-22ae56ecf743b9265883532e5615259c47281cb3aefea26eb761a7d8.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-22ae56ecf743b9265883532e5615259c47281cb3aefea26eb761a7d8.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "わかっている",
-      "isOwned": false
+      "Text": "わかっている",
+      "IsOwned": false
     },
     {
-      "text": "分っている",
-      "isOwned": false
+      "Text": "分っている",
+      "IsOwned": false
     },
     {
-      "text": "判っている",
-      "isOwned": false
+      "Text": "判っている",
+      "IsOwned": false
     },
     {
-      "text": "解っている",
-      "isOwned": false
+      "Text": "解っている",
+      "IsOwned": false
     },
     {
-      "text": "わかってる",
-      "isOwned": false
+      "Text": "わかってる",
+      "IsOwned": false
     },
     {
-      "text": "分ってる",
-      "isOwned": false
+      "Text": "分ってる",
+      "IsOwned": false
     },
     {
-      "text": "判ってる",
-      "isOwned": false
+      "Text": "判ってる",
+      "IsOwned": false
     },
     {
-      "text": "分かってる",
-      "isOwned": false
+      "Text": "分かってる",
+      "IsOwned": false
     },
     {
-      "text": "解ってる",
-      "isOwned": false
+      "Text": "解ってる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 74,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 74,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "9caea479-9894-44a3-b5b9-d0cea35c77a1",
-  "tags": [
+  "Id": "9caea479-9894-44a3-b5b9-d0cea35c77a1",
+  "Tags": [
     "source::jastudio"
   ]
 }

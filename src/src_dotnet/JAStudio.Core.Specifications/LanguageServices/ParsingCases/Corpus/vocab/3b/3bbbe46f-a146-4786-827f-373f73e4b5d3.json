@@ -1,88 +1,88 @@
 {
-  "question": {
-    "text": "ちょっと",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ちょっと",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "a-little/slightly | for-a-{minute/moment} | somewhat/rather | not-{easily/readily} | hey!/hold-on!",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "a-little/slightly | for-a-{minute/moment} | somewhat/rather | not-{easily/readily} | hey!/hold-on!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ちょっと"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "チョッと",
-      "isOwned": false
+      "Text": "チョッと",
+      "IsOwned": false
     },
     {
-      "text": "鳥渡",
-      "isOwned": false
+      "Text": "鳥渡",
+      "IsOwned": false
     },
     {
-      "text": "チョット",
-      "isOwned": false
+      "Text": "チョット",
+      "IsOwned": false
     },
     {
-      "text": "ちょいと",
-      "isOwned": false
+      "Text": "ちょいと",
+      "IsOwned": false
     },
     {
-      "text": "一寸",
-      "isOwned": false
+      "Text": "一寸",
+      "IsOwned": false
     },
     {
-      "text": "ちょと",
-      "isOwned": false
+      "Text": "ちょと",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 414,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 414,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "ちょっ",
-        "disambiguation": ""
+        "Text": "ちょっ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "a-little/a-bit/slightly | just-a-minute/for-a-moment/briefly | somewhat/rather/fairly/pretty/quite | (not)-easily/(not)-readily | hey!/come-on/excuse-me",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "a-little/a-bit/slightly | just-a-minute/for-a-moment/briefly | somewhat/rather/fairly/pretty/quite | (not)-easily/(not)-readily | hey!/come-on/excuse-me",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "1b2aa4c4ed3f3d9beaefcfafe230ba6b.mp3"
+        "FileName": "1b2aa4c4ed3f3d9beaefcfafe230ba6b.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "3bbbe46f-a146-4786-827f-373f73e4b5d3",
-  "tags": [
+  "Id": "3bbbe46f-a146-4786-827f-373f73e4b5d3",
+  "Tags": [
     "source::core2000::step10"
   ]
 }

@@ -1,20 +1,20 @@
 {
-  "question": {
-    "text": "ん",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ん",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<ja>の</ja>/_-{is-the-thing | 's/of} | <ja>ぬ</ja>/not | <ja>うん</ja>/yeah/yes | huh? | <ja>に</ja>/at/in",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<ja>の</ja>/_-{is-the-thing | 's/of} | <ja>ぬ</ja>/not | <ja>うん</ja>/yeah/yes | huh? | <ja>に</ja>/at/in",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "interjection",
     "noun",
@@ -22,62 +22,62 @@
     "prefix",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 5984,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 5984,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "forbidden"
     },
-    "flags": [
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "ず",
-        "disambiguation": ""
+        "Text": "ず",
+        "Disambiguation": ""
       },
       {
-        "text": "せん",
-        "disambiguation": ""
+        "Text": "せん",
+        "Disambiguation": ""
       },
       {
-        "text": "ない",
-        "disambiguation": ""
+        "Text": "ない",
+        "Disambiguation": ""
       },
       {
-        "text": "ぬ",
-        "disambiguation": ""
+        "Text": "ぬ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "yes/yeah/uh-huh | huh?/what? | not | 's/of/belonging-to | at-(place,-time)/in/on/during\n<read>ん</read>|<read>うん</read>:: some-(at-the-start-of-a-number-in-place-of-a-digit)\nprobably | will/intend-to | would-like-to-have-done-(for-me)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "yes/yeah/uh-huh | huh?/what? | not | 's/of/belonging-to | at-(place,-time)/in/on/during\n<read>ん</read>|<read>うん</read>:: some-(at-the-start-of-a-number-in-place-of-a-digit)\nprobably | will/intend-to | would-like-to-have-done-(for-me)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-08-19-11-03-00-415.mp3"
+        "FileName": "yomitan_audio_2024-08-19-11-03-00-415.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "cc6433c2-80a1-498d-8f0d-9da2a46c2885",
-  "tags": [
+  "Id": "cc6433c2-80a1-498d-8f0d-9da2a46c2885",
+  "Tags": [
     "source::yomitan"
   ]
 }

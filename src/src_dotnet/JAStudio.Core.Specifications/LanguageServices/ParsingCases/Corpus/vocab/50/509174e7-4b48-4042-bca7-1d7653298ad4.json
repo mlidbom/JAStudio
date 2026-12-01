@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "男友達",
-    "disambiguation": ""
+  "Question": {
+    "Text": "男友達",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{male/guy/man}-friend",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "{male/guy/man}-friend",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "男",
-        "disambiguation": ""
+        "Text": "男",
+        "Disambiguation": ""
       },
       {
-        "text": "友達",
-        "disambiguation": ""
+        "Text": "友達",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おとこともだち"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "男友だち",
-      "isOwned": false
+      "Text": "男友だち",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "male-friend/man-friend",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "male-friend/man-friend",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-06-17-18-53-25-380.mp3"
+        "FileName": "yomitan_audio_2025-06-17-18-53-25-380.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "509174e7-4b48-4042-bca7-1d7653298ad4",
-  "tags": [
+  "Id": "509174e7-4b48-4042-bca7-1d7653298ad4",
+  "Tags": [
     "source::yomitan"
   ]
 }

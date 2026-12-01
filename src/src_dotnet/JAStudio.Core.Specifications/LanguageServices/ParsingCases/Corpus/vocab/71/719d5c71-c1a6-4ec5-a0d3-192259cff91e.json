@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "たとえ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たとえ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "even-if/no-matter-(what)/if/though/although/supposing/supposing-that/-ever",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "even-if/no-matter-(what)/if/though/although/supposing/supposing-that/-ever",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たとえ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "縦令",
-      "isOwned": false
+      "Text": "縦令",
+      "IsOwned": false
     },
     {
-      "text": "縦え",
-      "isOwned": false
+      "Text": "縦え",
+      "IsOwned": false
     },
     {
-      "text": "たとい",
-      "isOwned": false
+      "Text": "たとい",
+      "IsOwned": false
     },
     {
-      "text": "仮令",
-      "isOwned": false
+      "Text": "仮令",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 12,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "even-if/no-matter-(what)/if/though/although/supposing/supposing-that/-ever",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "even-if/no-matter-(what)/if/though/although/supposing/supposing-that/-ever",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-03-14-21-31-32-782.mp3"
+        "FileName": "yomitan_audio_2025-03-14-21-31-32-782.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "719d5c71-c1a6-4ec5-a0d3-192259cff91e",
-  "tags": [
+  "Id": "719d5c71-c1a6-4ec5-a0d3-192259cff91e",
+  "Tags": [
     "source::yomitan"
   ]
 }

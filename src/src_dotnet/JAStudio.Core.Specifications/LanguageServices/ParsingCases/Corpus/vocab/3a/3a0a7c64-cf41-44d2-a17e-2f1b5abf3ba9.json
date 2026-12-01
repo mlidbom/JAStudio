@@ -1,137 +1,137 @@
 {
-  "question": {
-    "text": "えそう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "えそう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "seems-able-to",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "seems-able-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       },
       {
-        "text": "そう",
-        "disambiguation": ""
+        "Text": "そう",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "えそう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-c5c9686daf0285348021bb560eee03834fa67508c433855e0b07eb3c.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-c5c9686daf0285348021bb560eee03834fa67508c433855e0b07eb3c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "げそう",
-      "isOwned": false
+      "Text": "げそう",
+      "IsOwned": false
     },
     {
-      "text": "れそう",
-      "isOwned": false
+      "Text": "れそう",
+      "IsOwned": false
     },
     {
-      "text": "でそう",
-      "isOwned": false
+      "Text": "でそう",
+      "IsOwned": false
     },
     {
-      "text": "えそう:",
-      "isOwned": false
+      "Text": "えそう:",
+      "IsOwned": false
     },
     {
-      "text": "へそう",
-      "isOwned": false
+      "Text": "へそう",
+      "IsOwned": false
     },
     {
-      "text": "めそう",
-      "isOwned": false
+      "Text": "めそう",
+      "IsOwned": false
     },
     {
-      "text": "せそう",
-      "isOwned": false
+      "Text": "せそう",
+      "IsOwned": false
     },
     {
-      "text": "べそう",
-      "isOwned": false
+      "Text": "べそう",
+      "IsOwned": false
     },
     {
-      "text": "えそう=",
-      "isOwned": false
+      "Text": "えそう=",
+      "IsOwned": false
     },
     {
-      "text": "てそう",
-      "isOwned": false
+      "Text": "てそう",
+      "IsOwned": false
     },
     {
-      "text": "ぺそう",
-      "isOwned": false
+      "Text": "ぺそう",
+      "IsOwned": false
     },
     {
-      "text": "けそう",
-      "isOwned": false
+      "Text": "けそう",
+      "IsOwned": false
     },
     {
-      "text": "ねそう",
-      "isOwned": false
+      "Text": "ねそう",
+      "IsOwned": false
     },
     {
-      "text": "ぜそう",
-      "isOwned": false
+      "Text": "ぜそう",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 32,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 32,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "StartsInAGodanPotentialForm"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "3a0a7c64-cf41-44d2-a17e-2f1b5abf3ba9",
-  "tags": [
+  "Id": "3a0a7c64-cf41-44d2-a17e-2f1b5abf3ba9",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -7,6 +7,7 @@ using System.Text.Json.Nodes;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
+using JAStudio.Core.Storage;
 using JAStudio.Mcp.Tools.Corpus.JsonDiffs;
 
 // ReSharper disable InconsistentNaming
@@ -14,9 +15,10 @@ using JAStudio.Mcp.Tools.Corpus.JsonDiffs;
 namespace JAStudio.Mcp.Specifications.Tools.Corpus;
 
 /// <summary>
-/// The corpus repository has a commit with the files of the vocab 行く and 来る and the kanji 行. Since then, every file has been written again with<br/>
-/// its property names in PascalCase, as a move to another serializer could: 来る's with nothing else changed, and 行く's with its corpus answer<br/>
-/// changed, a <c>$type</c> added, and its matching written as a string. 行's file has been deleted, and the vocab 学校's file added.
+/// The corpus repository has a commit with the files of the vocab 行く and 来る and the kanji 行, their property names in camelCase, as JAStudio<br/>
+/// wrote them before its move to Compze's serializer. Since then, every file has been written again with its property names in PascalCase, as that<br/>
+/// move did: 来る's with nothing else changed, and 行く's with its corpus answer changed, a <c>$type</c> added, and its matching written as a string.<br/>
+/// 行's file has been deleted, and the vocab 学校's file added.
 /// </summary>
 public class When_diffing_the_note_files_as_json : CorpusRepositorySpecification
 {
@@ -28,7 +30,7 @@ public class When_diffing_the_note_files_as_json : CorpusRepositorySpecification
       var vocab行く = CreateVocab("行く", "to go", "いく");
       var vocab来る = CreateVocab("来る", "to come", "くる");
       var kanji行 = CreateKanji("行", "go", "コウ", "い");
-      WriteTheFilesOf(vocab行く, vocab来る, kanji行);
+      WriteInCamelCase(vocab行く, vocab来る, kanji行);
       _firstCommit = CommitEverything();
 
       WriteInPascalCase(vocab来る, _ => {});
@@ -69,22 +71,33 @@ public class When_diffing_the_note_files_as_json : CorpusRepositorySpecification
    [XF] public void a_property_nested_in_an_object_has_its_path_from_the_root() =>
       _diff.PropertyNamesWhoseCaseChanged.Single(it => it.Before == "text").ExamplePath.Must().Be("question.text");
 
+   /// <summary>Writes the file of each of <paramref name="notes"/> with its property names in camelCase, as JAStudio wrote the notes' files before.</summary>
+   void WriteInCamelCase(params JPNote[] notes)
+   {
+      foreach(var note in notes)
+      {
+         var asStored = JsonNode.Parse(GetService<NoteSerializer>().Serialize(note))?.AsObject() ?? throw new JsonException($"{note.GetId()} was written as null");
+         Write(FileOf(note), WithTheFirstLetterOfEachName(asStored, char.ToLowerInvariant).ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+      }
+   }
+
    /// <summary>Writes the file of <paramref name="note"/> again with its property names in PascalCase, after <paramref name="change"/> has changed its root object.</summary>
    void WriteInPascalCase(JPNote note, Action<JsonObject> change)
    {
       var file = FileOf(note);
-      var inPascalCase = InPascalCase(JsonNode.Parse(File.ReadAllText(file.FullName))?.AsObject() ?? throw new JsonException($"{file.FullName} holds null"));
+      var inPascalCase = WithTheFirstLetterOfEachName(JsonNode.Parse(File.ReadAllText(file.FullName))?.AsObject() ?? throw new JsonException($"{file.FullName} holds null"),
+                                                      char.ToUpperInvariant);
       change(inPascalCase);
       Write(file, inPascalCase.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
    }
 
-   static JsonObject InPascalCase(JsonObject json) =>
-      new(json.Select(it => KeyValuePair.Create(char.ToUpperInvariant(it.Key[0]) + it.Key[1..], InPascalCase(it.Value))));
+   static JsonObject WithTheFirstLetterOfEachName(JsonObject json, Func<char, char> changed) =>
+      new(json.Select(it => KeyValuePair.Create(changed(it.Key[0]) + it.Key[1..], WithTheFirstLetterOfEachName(it.Value, changed))));
 
-   static JsonNode? InPascalCase(JsonNode? node) => node switch
+   static JsonNode? WithTheFirstLetterOfEachName(JsonNode? node, Func<char, char> changed) => node switch
    {
-      JsonObject json => InPascalCase(json),
-      JsonArray array => new JsonArray([.. array.Select(InPascalCase)]),
+      JsonObject json => WithTheFirstLetterOfEachName(json, changed),
+      JsonArray array => new JsonArray([.. array.Select(it => WithTheFirstLetterOfEachName(it, changed))]),
       _ => node?.DeepClone()
    };
 }

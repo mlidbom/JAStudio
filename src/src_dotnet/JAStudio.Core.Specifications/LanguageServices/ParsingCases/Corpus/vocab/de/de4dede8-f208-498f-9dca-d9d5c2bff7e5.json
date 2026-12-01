@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "俺",
-    "disambiguation": ""
+  "Question": {
+    "Text": "俺",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "I/me",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "I/me",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おれ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "オレ",
-      "isOwned": false
+      "Text": "オレ",
+      "IsOwned": false
     },
     {
-      "text": "おれ",
-      "isOwned": false
+      "Text": "おれ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1123,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1123,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "I/me",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "I/me",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
       {
-        "fileName": "俺_b.mp3",
-        "voiceGender": "male"
+        "FileName": "俺_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "俺_g.mp3",
-        "voiceGender": "female"
+        "FileName": "俺_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "de4dede8-f208-498f-9dca-d9d5c2bff7e5",
-  "tags": [
+  "Id": "de4dede8-f208-498f-9dca-d9d5c2bff7e5",
+  "Tags": [
     "source::wani::level::13"
   ]
 }

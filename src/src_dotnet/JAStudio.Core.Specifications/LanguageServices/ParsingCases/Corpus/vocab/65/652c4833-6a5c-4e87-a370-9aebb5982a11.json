@@ -1,81 +1,81 @@
 {
-  "question": {
-    "text": "本当に",
-    "disambiguation": ""
+  "Question": {
+    "Text": "本当に",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "really/truly",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "really/truly",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "本当",
-        "disambiguation": ""
+        "Text": "本当",
+        "Disambiguation": ""
       },
       {
-        "text": "当に",
-        "disambiguation": ""
+        "Text": "当に",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ほんとうに"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ほんとうに",
-      "isOwned": false
+      "Text": "ほんとうに",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 288,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 288,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "ホントに",
-        "disambiguation": ""
+        "Text": "ホントに",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "really/truly",
-    "mnemonic": "<ja>本当</ja> is <kanji>reality</kanji> or <kanji>truth</kanji> (level 5 vocab). If you add on <ja>に</ja>, this changes the word to an adverb, and we get <vocabulary>really</vocabulary> or <vocabulary>truly</vocabulary>. <ja>本当に</ja>!",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well. It shares the reading with the level 5 <ja>本当</ja> as well, but just has a particle on the end. Really!",
-    "audio": [
+  "SourceData": {
+    "Answer": "really/truly",
+    "Mnemonic": "<ja>本当</ja> is <kanji>reality</kanji> or <kanji>truth</kanji> (level 5 vocab). If you add on <ja>に</ja>, this changes the word to an adverb, and we get <vocabulary>really</vocabulary> or <vocabulary>truly</vocabulary>. <ja>本当に</ja>!",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well. It shares the reading with the level 5 <ja>本当</ja> as well, but just has a particle on the end. Really!",
+    "Audio": [
       {
-        "fileName": "本当に_b.mp3",
-        "voiceGender": "male"
+        "FileName": "本当に_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "本当に_g.mp3",
-        "voiceGender": "female"
+        "FileName": "本当に_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "652c4833-6a5c-4e87-a370-9aebb5982a11",
-  "tags": [
+  "Id": "652c4833-6a5c-4e87-a370-9aebb5982a11",
+  "Tags": [
     "source::wani::level::07"
   ]
 }

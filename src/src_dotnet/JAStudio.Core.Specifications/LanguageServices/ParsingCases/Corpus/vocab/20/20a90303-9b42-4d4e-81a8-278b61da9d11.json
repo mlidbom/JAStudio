@@ -1,86 +1,86 @@
 {
-  "question": {
-    "text": "ください",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ください",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "please",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "please",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "くださる",
-        "disambiguation": ""
+        "Text": "くださる",
+        "Disambiguation": ""
       },
       {
-        "text": "い",
-        "disambiguation": "imperative"
+        "Text": "い",
+        "Disambiguation": "imperative"
       }
     ],
-    "alternative": [
+    "Alternative": [
       {
-        "text": "下さい",
-        "disambiguation": ""
+        "Text": "下さい",
+        "Disambiguation": ""
       }
     ]
   },
-  "readings": [
+  "Readings": [
     "ください"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "下さい",
-      "isOwned": false
+      "Text": "下さい",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 601,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 601,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "くださる",
-        "disambiguation": ""
+        "Text": "くださる",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "please-(give-me) | please-(do-for-me)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "please-(give-me) | please-(do-for-me)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "下さい_b.mp3",
-        "voiceGender": "male"
+        "FileName": "下さい_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "下さい_g.mp3",
-        "voiceGender": "female"
+        "FileName": "下さい_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "20a90303-9b42-4d4e-81a8-278b61da9d11",
-  "tags": [
+  "Id": "20a90303-9b42-4d4e-81a8-278b61da9d11",
+  "Tags": [
     "source::wani::level::01"
   ]
 }

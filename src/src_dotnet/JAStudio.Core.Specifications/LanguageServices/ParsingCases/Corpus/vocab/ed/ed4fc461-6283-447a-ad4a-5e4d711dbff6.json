@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "気遣う",
-    "disambiguation": ""
+  "Question": {
+    "Text": "気遣う",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} {worry/care/be-concerned}-about | be-{considerate/caring}-towards",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{} {worry/care/be-concerned}-about | be-{considerate/caring}-towards",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "気",
-        "disambiguation": ""
+        "Text": "気",
+        "Disambiguation": ""
       },
       {
-        "text": "遣う",
-        "disambiguation": ""
+        "Text": "遣う",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きづかう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "気づかう",
-      "isOwned": false
+      "Text": "気づかう",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "気を遣う",
-        "disambiguation": ""
+        "Text": "気を遣う",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} worry-about-(someone's-welfare-or-comfort)/feel-anxious-about/have-apprehensions-of",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} worry-about-(someone's-welfare-or-comfort)/feel-anxious-about/have-apprehensions-of",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-03-09-04-36-56-683.mp3"
+        "FileName": "yomitan_audio_2025-03-09-04-36-56-683.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ed4fc461-6283-447a-ad4a-5e4d711dbff6",
-  "tags": [
+  "Id": "ed4fc461-6283-447a-ad4a-5e4d711dbff6",
+  "Tags": [
     "source::yomitan"
   ]
 }

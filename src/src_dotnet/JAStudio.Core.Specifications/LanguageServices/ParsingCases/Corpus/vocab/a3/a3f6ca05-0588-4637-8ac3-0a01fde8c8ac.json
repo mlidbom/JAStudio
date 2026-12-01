@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "程",
-    "disambiguation": ""
+  "Question": {
+    "Text": "程",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "extent/degree | limit/bounds | as-much-as | the-more-_-the-more-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "extent/degree | limit/bounds | as-much-as | the-more-_-the-more-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ほど"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ほど",
-      "isOwned": false
+      "Text": "ほど",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 15,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=6PEQTcDnbBk&amp;list=PLg9uYxuZf8x-W5kcce4zVNwK_JHjxHK5x&amp;index=25\">Cure Dolly: くらい (kurai) VS ほど (hodo) What they mean and why they mean it. - YouTube</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 15,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=6PEQTcDnbBk&amp;list=PLg9uYxuZf8x-W5kcce4zVNwK_JHjxHK5x&amp;index=25\">Cure Dolly: くらい (kurai) VS ほど (hodo) What they mean and why they mean it. - YouTube</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "歩道",
-        "disambiguation": ""
+        "Text": "歩道",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "extent/degree/measure | limit/bounds | (span-of)-time | (a)-distance | the-state-of/the-status-of/the-condition-of | about/around/approximately/or-so | as-much-as-.../to-the-extent-of-.../like-... | the-more-...-the-more-...",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.\n\nNote that <ja>程</ja> is a word that works in conjunction with other words or phrases to express the extent, degree, amount, or time related to a particular action or event.",
-    "readingMnemonic": "You'll remember this kanji to the <vocabulary>extent</vocabulary> that you study it. If you study it like <reading>Hodo</reading>r (<ja>ほど</ja>) would study it, you won't learn it at all. You would only be able to say \"hodor, hodor,\" over and over again, which isn't helpful at all.",
-    "audio": [
+  "SourceData": {
+    "Answer": "extent/degree/measure | limit/bounds | (span-of)-time | (a)-distance | the-state-of/the-status-of/the-condition-of | about/around/approximately/or-so | as-much-as-.../to-the-extent-of-.../like-... | the-more-...-the-more-...",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.\n\nNote that <ja>程</ja> is a word that works in conjunction with other words or phrases to express the extent, degree, amount, or time related to a particular action or event.",
+    "ReadingMnemonic": "You'll remember this kanji to the <vocabulary>extent</vocabulary> that you study it. If you study it like <reading>Hodo</reading>r (<ja>ほど</ja>) would study it, you won't learn it at all. You would only be able to say \"hodor, hodor,\" over and over again, which isn't helpful at all.",
+    "Audio": [
       {
-        "fileName": "程_b.mp3",
-        "voiceGender": "male"
+        "FileName": "程_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "程_g.mp3",
-        "voiceGender": "female"
+        "FileName": "程_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a3f6ca05-0588-4637-8ac3-0a01fde8c8ac",
-  "tags": [
+  "Id": "a3f6ca05-0588-4637-8ac3-0a01fde8c8ac",
+  "Tags": [
     "source::wani::level::28"
   ]
 }

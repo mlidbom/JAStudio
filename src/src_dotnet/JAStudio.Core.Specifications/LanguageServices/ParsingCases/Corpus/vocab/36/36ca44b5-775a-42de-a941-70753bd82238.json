@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "オレ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "オレ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "I/me",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "I/me",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おれ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "俺",
-      "isOwned": false
+      "Text": "俺",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 31,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 31,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "olé",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji.",
-    "audio": [
+  "SourceData": {
+    "Answer": "olé",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
       {
-        "fileName": "俺_b.mp3",
-        "voiceGender": "male"
+        "FileName": "俺_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "俺_g.mp3",
-        "voiceGender": "female"
+        "FileName": "俺_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "36ca44b5-775a-42de-a941-70753bd82238",
-  "tags": [
+  "Id": "36ca44b5-775a-42de-a941-70753bd82238",
+  "Tags": [
     "source::wani::level::13"
   ]
 }

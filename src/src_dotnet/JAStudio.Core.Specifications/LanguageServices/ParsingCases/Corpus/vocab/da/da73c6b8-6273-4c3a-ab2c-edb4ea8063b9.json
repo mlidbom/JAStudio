@@ -1,48 +1,48 @@
 {
-  "question": {
-    "text": "たち",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たち",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>suff:</tag>{plural} | <tag><ja>質</ja>:</tag>nature/disposition/temperament",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>suff:</tag>{plural} | <tag><ja>質</ja>:</tag>nature/disposition/temperament",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たち"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "〜達_b.mp3",
-      "voiceGender": "male"
+      "FileName": "〜達_b.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "〜達_g.mp3",
-      "voiceGender": "female"
+      "FileName": "〜達_g.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "達",
-      "isOwned": false
+      "Text": "達",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 570,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 570,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -51,31 +51,31 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "タチ",
-        "disambiguation": ""
+        "Text": "タチ",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "pluralizing-suffix-(esp.-for-people-and-animals;-formerly-honorific)",
-    "mnemonic": "You'll see this attached to other words to make them <kanji>plural</kanji>. That's why it's called a <vocabulary>pluralizing suffix</vocabulary>. ",
-    "readingMnemonic": "This is almost the same reading you learned with the kanji. Remember <ja>たつ</ja>? Well this is read <ja>たち</ja>. Here's a mnemonic to help you remember it:\n\nIf you want to pluralize something, <reading>touch</reading> (<ja>たち</ja>) it to something else. One egg touches another egg, well now they're eggs. Plural eggs! One friend? No. Touch them! Touch them right on the face. Now there are two friends. Plural friends! Thanks to the good ol' pluralizing suffix touch!\n\nOh, and don't type the <ja>〜</ja> out when writing the answer. It's just there to let you know that there's usually something attached to this word.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "pluralizing-suffix-(esp.-for-people-and-animals;-formerly-honorific)",
+    "Mnemonic": "You'll see this attached to other words to make them <kanji>plural</kanji>. That's why it's called a <vocabulary>pluralizing suffix</vocabulary>. ",
+    "ReadingMnemonic": "This is almost the same reading you learned with the kanji. Remember <ja>たつ</ja>? Well this is read <ja>たち</ja>. Here's a mnemonic to help you remember it:\n\nIf you want to pluralize something, <reading>touch</reading> (<ja>たち</ja>) it to something else. One egg touches another egg, well now they're eggs. Plural eggs! One friend? No. Touch them! Touch them right on the face. Now there are two friends. Plural friends! Thanks to the good ol' pluralizing suffix touch!\n\nOh, and don't type the <ja>〜</ja> out when writing the answer. It's just there to let you know that there's usually something attached to this word.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "da73c6b8-6273-4c3a-ab2c-edb4ea8063b9",
-  "tags": [
+  "Id": "da73c6b8-6273-4c3a-ab2c-edb4ea8063b9",
+  "Tags": [
     "source::jastudio"
   ]
 }

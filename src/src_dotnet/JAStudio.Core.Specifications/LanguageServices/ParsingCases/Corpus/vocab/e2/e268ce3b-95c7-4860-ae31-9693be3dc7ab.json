@@ -1,45 +1,45 @@
 {
-  "question": {
-    "text": "よ",
-    "disambiguation": "imperative"
+  "Question": {
+    "Text": "よ",
+    "Disambiguation": "imperative"
   },
-  "corpusAnswer": "<tag>archaic:</tag>　_!/do-_!/<tag>{ichidan-imperative}</tag>\n<tag>abbr:<ja>よう</ja>:</tag><tag> {volitional}</tag>/I'll/let's",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>archaic:</tag>　_!/do-_!/<tag>{ichidan-imperative}</tag>\n<tag>abbr:<ja>よう</ja>:</tag><tag> {volitional}</tag>/I'll/let's",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "よ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-33baf6acf974ec1abe4cebd6c42e43af5c00a6e4720fc64134ca7900.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-33baf6acf974ec1abe4cebd6c42e43af5c00a6e4720fc64134ca7900.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 11,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Forms": [],
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -57,35 +57,35 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "え",
-        "disambiguation": ""
+        "Text": "え",
+        "Disambiguation": ""
       },
       {
-        "text": "ろ",
-        "disambiguation": ""
+        "Text": "ろ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "hey/you | hey | hey/hold-on | yo/hey",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "hey/you | hey | hey/hold-on | yo/hey",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "e268ce3b-95c7-4860-ae31-9693be3dc7ab",
-  "tags": [
+  "Id": "e268ce3b-95c7-4860-ae31-9693be3dc7ab",
+  "Tags": [
     "-::vocab::matching::uses::prefix-is-not",
     "source::jastudio"
   ]

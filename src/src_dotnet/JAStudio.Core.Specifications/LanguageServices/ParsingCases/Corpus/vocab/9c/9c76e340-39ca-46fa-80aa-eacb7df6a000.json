@@ -1,142 +1,142 @@
 {
-  "question": {
-    "text": "ていた",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ていた",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>activity-verb:</tag>{was}-_-ing | used-to-_\n<tag>state-change-verb:</tag> had-_/was-in-the-state-of-having-_ | used-to-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>activity-verb:</tag>{was}-_-ing | used-to-_\n<tag>state-change-verb:</tag> had-_/was-in-the-state-of-having-_ | used-to-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "ている",
-        "disambiguation": ""
+        "Text": "ている",
+        "Disambiguation": ""
       },
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ていた"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-0b84aad8d94761f3136db7eb3b0e84164c111fb367a5878e0af9edfd.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-0b84aad8d94761f3136db7eb3b0e84164c111fb367a5878e0af9edfd.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "てた",
-      "isOwned": false
+      "Text": "てた",
+      "IsOwned": false
     },
     {
-      "text": "でいた",
-      "isOwned": false
+      "Text": "でいた",
+      "IsOwned": false
     },
     {
-      "text": "でた",
-      "isOwned": false
+      "Text": "でた",
+      "IsOwned": false
     },
     {
-      "text": "んでいた",
-      "isOwned": false
+      "Text": "んでいた",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 588,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 588,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "fact": "matchedByItsSurface"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "ていました",
-        "disambiguation": ""
+        "Text": "ていました",
+        "Disambiguation": ""
       },
       {
-        "text": "ておった",
-        "disambiguation": ""
+        "Text": "ておった",
+        "Disambiguation": ""
       },
       {
-        "text": "ておりました",
-        "disambiguation": ""
+        "Text": "ておりました",
+        "Disambiguation": ""
       },
       {
-        "text": "てた",
-        "disambiguation": ""
+        "Text": "てた",
+        "Disambiguation": ""
       },
       {
-        "text": "てました",
-        "disambiguation": ""
+        "Text": "てました",
+        "Disambiguation": ""
       },
       {
-        "text": "んでいた",
-        "disambiguation": ""
+        "Text": "んでいた",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "ていました",
-        "disambiguation": ""
+        "Text": "ていました",
+        "Disambiguation": ""
       },
       {
-        "text": "ておった",
-        "disambiguation": ""
+        "Text": "ておった",
+        "Disambiguation": ""
       },
       {
-        "text": "ておりました",
-        "disambiguation": ""
+        "Text": "ておりました",
+        "Disambiguation": ""
       },
       {
-        "text": "てた",
-        "disambiguation": ""
+        "Text": "てた",
+        "Disambiguation": ""
       },
       {
-        "text": "てました",
-        "disambiguation": ""
+        "Text": "てました",
+        "Disambiguation": ""
       },
       {
-        "text": "んでいた",
-        "disambiguation": ""
+        "Text": "んでいた",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "9c76e340-39ca-46fa-80aa-eacb7df6a000",
-  "tags": [
+  "Id": "9c76e340-39ca-46fa-80aa-eacb7df6a000",
+  "Tags": [
     "source::jastudio"
   ]
 }

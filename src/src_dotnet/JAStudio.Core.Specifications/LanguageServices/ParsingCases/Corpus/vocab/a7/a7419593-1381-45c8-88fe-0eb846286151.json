@@ -1,79 +1,79 @@
 {
-  "question": {
-    "text": "ある",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ある",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: be/exist | have | happen/occur/come-about | located | equipped-with\n<tag>pre:</tag>a-certain/some",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: be/exist | have | happen/occur/come-about | located | equipped-with\n<tag>pre:</tag>a-certain/some",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ある"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "在る",
-      "isOwned": false
+      "Text": "在る",
+      "IsOwned": false
     },
     {
-      "text": "有る",
-      "isOwned": false
+      "Text": "有る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2652,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 2652,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "あります",
-        "disambiguation": ""
+        "Text": "あります",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>有る</ja></tag>:: to: {be/exist/live} | have | be-located | be-equipped-with | {happen/come-about}\n<tag><ja>或る</ja></tag>:: a-certain-.../some-...",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>have</kanji> and so the verb version means <vocabulary>to have</vocabulary>. An alternative meaning is <vocabulary>to exist</vocabulary> though this refers only to non-living inanimate things, not moving and living things. So really, this is similar to \"to have\" as well.\n\nThe kanji isn't used too often for this word, so when you're writing just use the kana. But you'll see the kanji used sometimes so it's important to be able to recognize it!",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\n<vocabulary>To have</vocabulary> something is very nice. But now, the only thing you possess are screams. Imagine this. You are in a totally empty room with no possessions. You open a little box and look inside. It contains screams that yell: \"<reading>AAAAHHHH</reading>\" (<ja>あ</ja>).",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>有る</ja></tag>:: to: {be/exist/live} | have | be-located | be-equipped-with | {happen/come-about}\n<tag><ja>或る</ja></tag>:: a-certain-.../some-...",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>have</kanji> and so the verb version means <vocabulary>to have</vocabulary>. An alternative meaning is <vocabulary>to exist</vocabulary> though this refers only to non-living inanimate things, not moving and living things. So really, this is similar to \"to have\" as well.\n\nThe kanji isn't used too often for this word, so when you're writing just use the kana. But you'll see the kanji used sometimes so it's important to be able to recognize it!",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\n<vocabulary>To have</vocabulary> something is very nice. But now, the only thing you possess are screams. Imagine this. You are in a totally empty room with no possessions. You open a little box and look inside. It contains screams that yell: \"<reading>AAAAHHHH</reading>\" (<ja>あ</ja>).",
+    "Audio": [
       {
-        "fileName": "有る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "有る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "有る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "有る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a7419593-1381-45c8-88fe-0eb846286151",
-  "tags": [
+  "Id": "a7419593-1381-45c8-88fe-0eb846286151",
+  "Tags": [
     "source::wani::level::06"
   ]
 }

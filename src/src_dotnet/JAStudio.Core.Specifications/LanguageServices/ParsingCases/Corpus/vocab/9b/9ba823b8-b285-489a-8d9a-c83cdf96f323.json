@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "なあ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なあ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>s.start:</tag>hey/say/look <tag>s.end:</tag>right!?/{isn't/aren-t}-_?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>s.start:</tag>hey/say/look <tag>s.end:</tag>right!?/{isn't/aren-t}-_?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なあ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "ny1-nodup_13_0.19.16.890-0.19.17.250.mp3"
+      "FileName": "ny1-nodup_13_0.19.16.890-0.19.17.250.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "なー",
-      "isOwned": false
+      "Text": "なー",
+      "IsOwned": false
     },
     {
-      "text": "なぁ",
-      "isOwned": false
+      "Text": "なぁ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 416,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 416,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "な",
-        "disambiguation": ""
+        "Text": "な",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "hey/say/look",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "hey/say/look",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "9ba823b8-b285-489a-8d9a-c83cdf96f323",
-  "tags": [
+  "Id": "9ba823b8-b285-489a-8d9a-c83cdf96f323",
+  "Tags": [
     "source::yomitan"
   ]
 }

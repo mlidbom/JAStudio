@@ -1,79 +1,79 @@
 {
-  "question": {
-    "text": "やり過ぎ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "やり過ぎ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "overdoing/going-too-far/overkill",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "overdoing/going-too-far/overkill",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "やる",
-        "disambiguation": ""
+        "Text": "やる",
+        "Disambiguation": ""
       },
       {
-        "text": "過ぎ",
-        "disambiguation": ""
+        "Text": "過ぎ",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "やりすぎ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-ba0fe28caf68c5f6a204b4fa2a9ece88b36045137dd5622e573d6dd5.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-ba0fe28caf68c5f6a204b4fa2a9ece88b36045137dd5622e573d6dd5.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "遣り過ぎ",
-      "isOwned": false
+      "Text": "遣り過ぎ",
+      "IsOwned": false
     },
     {
-      "text": "やりすぎ",
-      "isOwned": false
+      "Text": "やりすぎ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "overdoing-(something)/doing-too-much/going-too-far/overkill",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "overdoing-(something)/doing-too-much/going-too-far/overkill",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "1734fc10-15a9-447c-a8b8-2e3e9b2d2b34",
-  "tags": [
+  "Id": "1734fc10-15a9-447c-a8b8-2e3e9b2d2b34",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,83 +1,83 @@
 {
-  "question": {
-    "text": "ちゃう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ちゃう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: end-up-_-ing/unfortunately-_ | <tag>ksb:</tag> no/that's-wrong/it's-not-like-that | isn't-it?/wasn't-it?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: end-up-_-ing/unfortunately-_ | <tag>ksb:</tag> no/that's-wrong/it's-not-like-that | isn't-it?/wasn't-it?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ちゃう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "じゃう",
-      "isOwned": false
+      "Text": "じゃう",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 437,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure Dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 437,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "んじゃう",
-        "disambiguation": ""
+        "Text": "んじゃう",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "てしまいます",
-        "disambiguation": ""
+        "Text": "てしまいます",
+        "Disambiguation": ""
       },
       {
-        "text": "てしまう",
-        "disambiguation": ""
+        "Text": "てしまう",
+        "Disambiguation": ""
       },
       {
-        "text": "んじゃう",
-        "disambiguation": ""
+        "Text": "んじゃう",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}do-completely | to{?}{do-accidentally/do-without-meaning-to/happen-to-do}\nno/that's-wrong/it's-not-like-that | isn't-it?/wasn't-it?",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{?}do-completely | to{?}{do-accidentally/do-without-meaning-to/happen-to-do}\nno/that's-wrong/it's-not-like-that | isn't-it?/wasn't-it?",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ちゃう_ちゃう_2023-07-16-18-50-15.mp3"
+        "FileName": "yomichan_audio_ちゃう_ちゃう_2023-07-16-18-50-15.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9992954d-cb2d-4651-a838-a55edf1c0dc7",
-  "tags": [
+  "Id": "9992954d-cb2d-4651-a838-a55edf1c0dc7",
+  "Tags": [
     "source::yomitan"
   ]
 }

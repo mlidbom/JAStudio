@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "コーヒー",
-    "disambiguation": ""
+  "Question": {
+    "Text": "コーヒー",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "coffee",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "coffee",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "コーヒー"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "珈琲",
-      "isOwned": false
+      "Text": "珈琲",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 55,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 55,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "coffee",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "coffee",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "daa504b0d7f45e76983fd8b2bd311a1c.mp3"
+        "FileName": "daa504b0d7f45e76983fd8b2bd311a1c.mp3"
       }
     ],
-    "images": [
+    "Images": [
       {
-        "fileName": "d36de9d4312b1ec9e375e52749a572e8.jpg"
+        "FileName": "d36de9d4312b1ec9e375e52749a572e8.jpg"
       }
     ]
   },
-  "id": "de164f3a-a34e-478f-9e9f-f7401464e1ee",
-  "tags": [
+  "Id": "de164f3a-a34e-478f-9e9f-f7401464e1ee",
+  "Tags": [
     "source::core2000::step06"
   ]
 }

@@ -1,78 +1,78 @@
 {
-  "question": {
-    "text": "寝る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "寝る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: lie-{sleeping | down-(in-bed) | flat | idle | fermenting) | have-sex",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: lie-{sleeping | down-(in-bed) | flat | idle | fermenting) | have-sex",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ねる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "寐る",
-      "isOwned": false
+      "Text": "寐る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 129,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 129,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "眠る",
-        "disambiguation": ""
+        "Text": "眠る",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "帰る",
-        "disambiguation": ""
+        "Text": "帰る",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: sleep-(lying-down) | go-to-bed/lie-in-bed | lie-down | sleep-(with-someone,-i.e.-have-intercourse) | lie-flat-(e.g.-of-hair) | lie-idle-(of-funds,-stock,-etc.) | ferment-(of-soy-sauce,-miso,-etc.)",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>lie down</kanji> so the verb vocab version is <vocabulary>to lie down</vocabulary>, but what you're really doing is trying <vocabulary>to sleep</vocabulary>.",
-    "readingMnemonic": "The reading is the same as the reading you learned with the kanji. So, you can go ahead and lie down for a moment before moving on to the next item.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: sleep-(lying-down) | go-to-bed/lie-in-bed | lie-down | sleep-(with-someone,-i.e.-have-intercourse) | lie-flat-(e.g.-of-hair) | lie-idle-(of-funds,-stock,-etc.) | ferment-(of-soy-sauce,-miso,-etc.)",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>lie down</kanji> so the verb vocab version is <vocabulary>to lie down</vocabulary>, but what you're really doing is trying <vocabulary>to sleep</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the reading you learned with the kanji. So, you can go ahead and lie down for a moment before moving on to the next item.",
+    "Audio": [
       {
-        "fileName": "寝る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "寝る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "寝る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "寝る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9c10be1a-cf8a-48f4-9780-c48d02464acd",
-  "tags": [
+  "Id": "9c10be1a-cf8a-48f4-9780-c48d02464acd",
+  "Tags": [
     "source::wani::level::22"
   ]
 }

@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "っぱなし",
-    "disambiguation": ""
+  "Question": {
+    "Text": "っぱなし",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "leave-smt-{open|on|unfinished} | <tag>masu:</tag>{continuously/constantly}-do",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "leave-smt-{open|on|unfinished} | <tag>masu:</tag>{continuously/constantly}-do",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "っぱなし"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "rec1717853012.mp3"
+      "FileName": "rec1717853012.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "っ放し",
-      "isOwned": false
+      "Text": "っ放し",
+      "IsOwned": false
     },
     {
-      "text": "っはなし",
-      "isOwned": false
+      "Text": "っはなし",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 11,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "keep-...-ing/have-been-...-ing/leaving-(something)-on/leaving-(something)-still-in-use",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "keep-...-ing/have-been-...-ing/leaving-(something)-on/leaving-(something)-still-in-use",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "39e43c48-ded9-4b95-94bd-4b8c425e5a3f",
-  "tags": [
+  "Id": "39e43c48-ded9-4b95-94bd-4b8c425e5a3f",
+  "Tags": [
     "source::yomitan"
   ]
 }

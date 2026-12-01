@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "なの",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なの",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>fem:s.end:col:</tag> is-the-thing/that's-the-way-it-is/yes | is-_-so?/is-{it}?/is-that-how-it-is?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>fem:s.end:col:</tag> is-the-thing/that's-the-way-it-is/yes | is-_-so?/is-{it}?/is-that-how-it-is?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "な",
-        "disambiguation": ""
+        "Text": "な",
+        "Disambiguation": ""
       },
       {
-        "text": "の",
-        "disambiguation": ""
+        "Text": "の",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なの"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "なん",
-      "isOwned": false
+      "Text": "なん",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1480,
-  "technicalNotes": "",
-  "references": "\nCure Dolly: {<a href=\"https://www.youtube.com/watch?v=oayY4kBHGlM&amp;list=TLPQMDcwODIwMjQmA4jJ2UHXoA&amp;index=10\">Japanese NA NO ending. Completely different from NA NO DESU</a> |<br>&nbsp;&nbsp;<a href=\"https://youtu.be/lYvIOi8Q3I8?t=258\">んです、のです、なのです、なんです</a> \n}",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1480,
+  "TechnicalNotes": "",
+  "References": "\nCure Dolly: {<a href=\"https://www.youtube.com/watch?v=oayY4kBHGlM&amp;list=TLPQMDcwODIwMjQmA4jJ2UHXoA&amp;index=10\">Japanese NA NO ending. Completely different from NA NO DESU</a> |<br>&nbsp;&nbsp;<a href=\"https://youtu.be/lYvIOi8Q3I8?t=258\">んです、のです、なのです、なんです</a> \n}",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": {
-      "text": "なのだ",
-      "disambiguation": ""
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "なのだ",
+      "Disambiguation": ""
     },
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "that's-the-way-it-is/yes | is-that-so?/is-it?",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "that's-the-way-it-is/yes | is-that-so?/is-it?",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_なの_なの_2023-08-01-18-31-56.mp3"
+        "FileName": "yomichan_audio_なの_なの_2023-08-01-18-31-56.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "32ba637c-7d49-41bf-b978-54532d4d4299",
-  "tags": [
+  "Id": "32ba637c-7d49-41bf-b978-54532d4d4299",
+  "Tags": [
     "source::yomitan"
   ]
 }

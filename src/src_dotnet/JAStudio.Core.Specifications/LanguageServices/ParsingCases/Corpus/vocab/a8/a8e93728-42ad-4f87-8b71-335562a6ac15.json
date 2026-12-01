@@ -1,64 +1,64 @@
 {
-  "question": {
-    "text": "和",
-    "disambiguation": ""
+  "Question": {
+    "Text": "和",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "sum/and | harmony/peace | Japan/Japanese-style",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "sum/and | harmony/peace | Japan/Japanese-style",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "わ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun",
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "倭",
-      "isOwned": false
+      "Text": "倭",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "sum | harmony/peace | Japan/Japanese-style",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "sum | harmony/peace | Japan/Japanese-style",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-08-08-06-27-46-217.mp3"
+        "FileName": "yomitan_audio_2024-08-08-06-27-46-217.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a8e93728-42ad-4f87-8b71-335562a6ac15",
-  "tags": [
+  "Id": "a8e93728-42ad-4f87-8b71-335562a6ac15",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,61 +1,61 @@
 {
-  "question": {
-    "text": "む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>arch, aux:</tag> probably/must-be/will | I'll/let's/shall | should/ought-to/why-not",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>arch, aux:</tag> probably/must-be/will | I'll/let's/shall | should/ought-to/why-not",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "む"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-27e02240c7059c49f5a26fc2809f1261845195e7ea5377438ee7c4c7.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-27e02240c7059c49f5a26fc2809f1261845195e7ea5377438ee7c4c7.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 1,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "unh/oof | wow/whoa | yes/yeah/uh-huh\n<read>ん</read>|<read>む</read>:: probably | will/intend-to | would-like-to-have-done-(for-me)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "unh/oof | wow/whoa | yes/yeah/uh-huh\n<read>ん</read>|<read>む</read>:: probably | will/intend-to | would-like-to-have-done-(for-me)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "912b58a9-7824-4742-9970-6912ca49b451",
-  "tags": [
+  "Id": "912b58a9-7824-4742-9970-6912ca49b451",
+  "Tags": [
     "source::jamdict"
   ]
 }

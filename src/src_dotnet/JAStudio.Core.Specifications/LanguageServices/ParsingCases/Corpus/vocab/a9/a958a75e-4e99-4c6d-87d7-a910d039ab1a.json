@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "薄情",
-    "disambiguation": ""
+  "Question": {
+    "Text": "薄情",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "unfeeling/cold-hearted/heartless/cruel",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "unfeeling/cold-hearted/heartless/cruel",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "はくじょう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "na-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "白鳥",
-        "disambiguation": ""
+        "Text": "白鳥",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "unfeeling/heartless/cold-hearted/cruel",
-    "mnemonic": "If you <kanji>dilute</kanji> <kanji>feeling</kanji> from someone, they have no feelings. They become <vocabulary>cold hearted</vocabulary>.",
-    "readingMnemonic": "This is a jukugo word that uses the on'yomi readings of the kanji. You should be able to read this on your own.",
-    "audio": [
+  "SourceData": {
+    "Answer": "unfeeling/heartless/cold-hearted/cruel",
+    "Mnemonic": "If you <kanji>dilute</kanji> <kanji>feeling</kanji> from someone, they have no feelings. They become <vocabulary>cold hearted</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word that uses the on'yomi readings of the kanji. You should be able to read this on your own.",
+    "Audio": [
       {
-        "fileName": "薄情_b.mp3",
-        "voiceGender": "male"
+        "FileName": "薄情_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "薄情_g.mp3",
-        "voiceGender": "female"
+        "FileName": "薄情_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a958a75e-4e99-4c6d-87d7-a910d039ab1a",
-  "tags": [
+  "Id": "a958a75e-4e99-4c6d-87d7-a910d039ab1a",
+  "Tags": [
     "source::wani::level::40"
   ]
 }

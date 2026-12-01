@@ -1,64 +1,64 @@
 {
-  "question": {
-    "text": "見",
-    "disambiguation": ""
+  "Question": {
+    "Text": "見",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "looking/viewing | (please)-try-(to)",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "looking/viewing | (please)-try-(to)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "み"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression",
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "み",
-      "isOwned": false
+      "Text": "み",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 39,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 39,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "looking/viewing | (please)-try-(to)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "looking/viewing | (please)-try-(to)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-15-14-20-58-341.mp3"
+        "FileName": "yomitan_audio_2024-07-15-14-20-58-341.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a0e7f4d2-b231-4f47-a369-453c4273cc82",
-  "tags": [
+  "Id": "a0e7f4d2-b231-4f47-a369-453c4273cc82",
+  "Tags": [
     "source::yomitan"
   ]
 }

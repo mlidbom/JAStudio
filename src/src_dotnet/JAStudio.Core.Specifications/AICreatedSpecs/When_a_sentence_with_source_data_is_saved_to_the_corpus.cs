@@ -12,7 +12,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 
 /// <summary>
 /// A sentence with what its source gave it and an answer of the corpus's own, written as the corpus's JSON and read back, as JAStudio saves and loads<br/>
-/// the corpus. The source's values are kept apart, in <c>sourceData</c>; the answer and question shown aren't stored, since they follow from the others.
+/// the corpus. The source's values are kept apart, in <c>SourceData</c>; the answer and question shown aren't stored, since they follow from the others.
 /// </summary>
 public class When_a_sentence_with_source_data_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
@@ -36,16 +36,16 @@ public class When_a_sentence_with_source_data_is_saved_to_the_corpus : Specifica
       _readBackReference = serializer.DeserializeSentence(json).Reference();
    }
 
-   string SourceDataProperty(string name) => _json.GetProperty("sourceData").GetProperty(name).ToString();
+   string SourceDataProperty(string name) => _json.GetProperty("SourceData").GetProperty(name).ToString();
 
-   [XF] public void the_source_question_is_stored_in_the_source_data() => SourceDataProperty("question").Must().Be("川に行く");
-   [XF] public void the_source_answer_is_stored_in_the_source_data() => SourceDataProperty("answer").Must().Be("I go to the river");
-   [XF] public void the_source_comments_are_stored_in_the_source_data() => SourceDataProperty("comments").Must().Be("A comment from the source");
-   [XF] public void the_external_id_is_stored_in_the_source_data() => SourceDataProperty("externalId").Must().Be("anime_the_garden_of_words_000000346");
-   [XF] public void the_corpus_answer_is_stored_on_the_sentence() => _json.GetProperty("corpusAnswer").ToString().Must().Be("go to the river");
-   [XF] public void the_corpus_comments_are_stored_on_the_sentence() => _json.GetProperty("comments").ToString().Must().Be("A comment of the corpus's own");
-   [XF] public void the_answer_shown_is_not_stored() => _json.Must().Satisfy(it => !it.TryGetProperty("activeAnswer", out _));
-   [XF] public void the_question_shown_is_not_stored() => _json.Must().Satisfy(it => !it.TryGetProperty("activeQuestion", out _));
+   [XF] public void the_source_question_is_stored_in_the_source_data() => SourceDataProperty("Question").Must().Be("川に行く");
+   [XF] public void the_source_answer_is_stored_in_the_source_data() => SourceDataProperty("Answer").Must().Be("I go to the river");
+   [XF] public void the_source_comments_are_stored_in_the_source_data() => SourceDataProperty("Comments").Must().Be("A comment from the source");
+   [XF] public void the_external_id_is_stored_in_the_source_data() => SourceDataProperty("ExternalId").Must().Be("anime_the_garden_of_words_000000346");
+   [XF] public void the_corpus_answer_is_stored_on_the_sentence() => _json.GetProperty("CorpusAnswer").ToString().Must().Be("go to the river");
+   [XF] public void the_corpus_comments_are_stored_on_the_sentence() => _json.GetProperty("Comments").ToString().Must().Be("A comment of the corpus's own");
+   [XF] public void the_answer_shown_is_not_stored() => _json.Must().Satisfy(it => !it.TryGetProperty("ActiveAnswer", out _));
+   [XF] public void the_question_shown_is_not_stored() => _json.Must().Satisfy(it => !it.TryGetProperty("ActiveQuestion", out _));
 
    [XF] public void it_is_read_back_showing_the_corpus_answer() => _readBack.GetAnswer().Must().Be("go to the river");
    [XF] public void it_is_read_back_with_the_source_answer() => _readBack.SourceData.Answer.Must().Be("I go to the river");

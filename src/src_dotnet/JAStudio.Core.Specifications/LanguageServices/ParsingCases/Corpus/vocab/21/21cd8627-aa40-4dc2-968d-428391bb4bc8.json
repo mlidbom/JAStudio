@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "後で",
-    "disambiguation": ""
+  "Question": {
+    "Text": "後で",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "later-on/afterwards",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "later-on/afterwards",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あとで"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "あとで",
-      "isOwned": false
+      "Text": "あとで",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 53,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 53,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "afterwards",
-    "mnemonic": "This shares one of the meanings you learned for the kanji: <vocabulary>after</vocabulary>. You can differentiate this one from <ja>後ろ</ja> (which you may or may not have seen yet) thanks to the <ja>で</ja> on the end. Some people believe that after something's dead (<ja>で</ja>), it goes to an afterlife.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\n<vocabulary>After</vocabulary>. Everything happens after. It's a cause and effect chain. One thing happens, and then another thing happens after. This is life. This is the universe. Everything is after. It's an <reading>auto</reading>matic (<ja>あと</ja>) cycle that just keeps going and going and going.",
-    "audio": [
+  "SourceData": {
+    "Answer": "afterwards",
+    "Mnemonic": "This shares one of the meanings you learned for the kanji: <vocabulary>after</vocabulary>. You can differentiate this one from <ja>後ろ</ja> (which you may or may not have seen yet) thanks to the <ja>で</ja> on the end. Some people believe that after something's dead (<ja>で</ja>), it goes to an afterlife.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\n<vocabulary>After</vocabulary>. Everything happens after. It's a cause and effect chain. One thing happens, and then another thing happens after. This is life. This is the universe. Everything is after. It's an <reading>auto</reading>matic (<ja>あと</ja>) cycle that just keeps going and going and going.",
+    "Audio": [
       {
-        "fileName": "後で_b.mp3",
-        "voiceGender": "male"
+        "FileName": "後で_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "後で_g.mp3",
-        "voiceGender": "female"
+        "FileName": "後で_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "21cd8627-aa40-4dc2-968d-428391bb4bc8",
-  "tags": [
+  "Id": "21cd8627-aa40-4dc2-968d-428391bb4bc8",
+  "Tags": [
     "source::wani::level::06"
   ]
 }

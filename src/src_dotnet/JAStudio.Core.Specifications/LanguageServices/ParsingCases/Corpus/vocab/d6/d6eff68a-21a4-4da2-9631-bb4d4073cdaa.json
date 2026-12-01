@@ -1,78 +1,78 @@
 {
-  "question": {
-    "text": "あいつ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "あいつ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>derog:</tag>he/she/that-guy | that/that-one/that-thing",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>derog:</tag>he/she/that-guy | that/that-one/that-thing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あいつ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "pronoun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "KoenoKatachi_1_0.22.28.163-0.22.29.539.mp3"
+      "FileName": "KoenoKatachi_1_0.22.28.163-0.22.29.539.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "彼奴",
-      "isOwned": false
+      "Text": "彼奴",
+      "IsOwned": false
     },
     {
-      "text": "きゃつ",
-      "isOwned": false
+      "Text": "きゃつ",
+      "IsOwned": false
     },
     {
-      "text": "あやつ",
-      "isOwned": true
+      "Text": "あやつ",
+      "IsOwned": true
     },
     {
-      "text": "かやつ",
-      "isOwned": false
+      "Text": "かやつ",
+      "IsOwned": false
     },
     {
-      "text": "アイツ",
-      "isOwned": false
+      "Text": "アイツ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 227,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 227,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "he/she/that-guy",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "he/she/that-guy",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "d6eff68a-21a4-4da2-9631-bb4d4073cdaa",
-  "tags": [
+  "Id": "d6eff68a-21a4-4da2-9631-bb4d4073cdaa",
+  "Tags": [
     "source::yomitan"
   ]
 }

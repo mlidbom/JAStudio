@@ -1,56 +1,56 @@
 {
-  "question": {
-    "text": "うんだ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "うんだ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>s.end</tag>{will/must}-_-! | _!/<tag>{imperative}</tag> | _-{you-see/is-the-thing}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>s.end</tag>{will/must}-_-! | _!/<tag>{imperative}</tag> | _-{you-see/is-the-thing}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "う",
-        "disambiguation": "non-past"
+        "Text": "う",
+        "Disambiguation": "non-past"
       },
       {
-        "text": "んだ",
-        "disambiguation": ""
+        "Text": "んだ",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "うんだ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-f8173f31b2fbe75072cd7edeb20aca077ac1799af2b9afe068a34a0b.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-f8173f31b2fbe75072cd7edeb20aca077ac1799af2b9afe068a34a0b.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 3,
-  "technicalNotes": "The meanings that are not just the combination of the particles are rare and can usually be intuited without the vocab. 441 hits most of which won't be relevant.... Poison word it is. Highlight in sentences where it actually helps.",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Forms": [],
+  "SentenceCount": 3,
+  "TechnicalNotes": "The meanings that are not just the combination of the particles are rare and can usually be intuited without the vocab. 441 hits most of which won't be relevant.... Poison word it is. Highlight in sentences where it actually helps.",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "required"
     },
-    "flags": [
+    "Flags": [
       "isPoisonWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "lastToken": {
@@ -59,26 +59,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "3abc2197-331e-49cf-ac45-d8eb57d64e61",
-  "tags": [
+  "Id": "3abc2197-331e-49cf-ac45-d8eb57d64e61",
+  "Tags": [
     "source::jastudio"
   ]
 }

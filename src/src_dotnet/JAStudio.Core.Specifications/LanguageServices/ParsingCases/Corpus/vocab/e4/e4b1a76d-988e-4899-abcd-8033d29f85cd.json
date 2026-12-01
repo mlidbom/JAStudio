@@ -1,81 +1,81 @@
 {
-  "question": {
-    "text": "何て",
-    "disambiguation": ""
+  "Question": {
+    "Text": "何て",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "what |　something-like/such-a-thing | to-think-that/can-you-believe",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "what |　something-like/such-a-thing | to-think-that/can-you-believe",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "何",
-        "disambiguation": ""
+        "Text": "何",
+        "Disambiguation": ""
       },
       {
-        "text": "って",
-        "disambiguation": ""
+        "Text": "って",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なんて"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "interjection",
     "particle",
     "prenominal"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomitan_audio_2024-04-22-06-39-59-213.mp3"
+      "FileName": "yomitan_audio_2024-04-22-06-39-59-213.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "なんて",
-      "isOwned": false
+      "Text": "なんて",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 21,
-  "technicalNotes": "",
-  "references": "Cure Dolly: <a href=\"https://youtu.be/OlUG9ym-b4Y?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=520\">なんて、なんか、など</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 21,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly: <a href=\"https://youtu.be/OlUG9ym-b4Y?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=520\">なんて、なんか、など</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "なんか",
-        "disambiguation": ""
+        "Text": "なんか",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "how-...!/what-...! | what?/what's-that?",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "how-...!/what-...! | what?/what's-that?",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "e4b1a76d-988e-4899-abcd-8033d29f85cd",
-  "tags": [
+  "Id": "e4b1a76d-988e-4899-abcd-8033d29f85cd",
+  "Tags": [
     "source::jastudio"
   ]
 }

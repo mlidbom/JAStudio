@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "ど",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ど",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>:pre:</tag> totally/precisely | damn/stupid | <tag>arch:</tag>but/however | even-{though/if}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>:pre:</tag> totally/precisely | damn/stupid | <tag>arch:</tag>but/however | even-{though/if}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ど"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle",
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "どう",
-      "isOwned": false
+      "Text": "どう",
+      "IsOwned": false
     },
     {
-      "text": "ド",
-      "isOwned": false
+      "Text": "ド",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 33,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 33,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "precisely/exactly/plumb/totally/very-much | damn/stupid/cursed\nbut/however | even-though/even-if",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "precisely/exactly/plumb/totally/very-much | damn/stupid/cursed\nbut/however | even-though/even-if",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-04-30-11-20-53-691.mp3"
+        "FileName": "yomitan_audio_2025-04-30-11-20-53-691.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a825bf3a-3515-4a5a-9961-82a2e0f5a1fb",
-  "tags": [
+  "Id": "a825bf3a-3515-4a5a-9961-82a2e0f5a1fb",
+  "Tags": [
     "source::yomitan"
   ]
 }

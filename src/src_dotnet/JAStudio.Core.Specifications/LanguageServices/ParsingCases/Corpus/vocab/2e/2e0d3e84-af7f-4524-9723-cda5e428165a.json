@@ -1,59 +1,59 @@
 {
-  "question": {
-    "text": "んだら",
-    "disambiguation": ""
+  "Question": {
+    "Text": "んだら",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "if/when/should-there-be | when-it-comes-to | why-not/how-about  | I-tell-you! | _-{would/could}-{be/have}?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "if/when/should-there-be | when-it-comes-to | why-not/how-about  | I-tell-you! | _-{would/could}-{be/have}?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "んだら"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-cb0da90327dfbcf9d6cc9a7a64da3f03031051c6b2d86bda3703d3f4.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-MayuNeural",
-      "voiceGender": "female"
+      "FileName": "hypertts-cb0da90327dfbcf9d6cc9a7a64da3f03031051c6b2d86bda3703d3f4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-MayuNeural",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "たら",
-      "isOwned": false
+      "Text": "たら",
+      "IsOwned": false
     },
     {
-      "text": "ったら",
-      "isOwned": false
+      "Text": "ったら",
+      "IsOwned": false
     },
     {
-      "text": "だら",
-      "isOwned": false
+      "Text": "だら",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 16,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 16,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -66,26 +66,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "2e0d3e84-af7f-4524-9723-cda5e428165a",
-  "tags": [
+  "Id": "2e0d3e84-af7f-4524-9723-cda5e428165a",
+  "Tags": [
     "-::vocab::matching::uses::required-prefix",
     "source::jastudio"
   ]

@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "跳ぶ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "跳ぶ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "とぶ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "翔ぶ",
-      "isOwned": false
+      "Text": "翔ぶ",
+      "IsOwned": false
     },
     {
-      "text": "飛ぶ",
-      "isOwned": false
+      "Text": "飛ぶ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: fly/soar | jump/leap/spring/bound/hop | spatter/scatter/splash/fly-(e.g.-of-sparks) | hurry/rush | flee/run-off/escape | disappear/vanish/fade/thin-out | break-off/come-off/fall-off/blow-(of-a-fuse) | be-sent-out-(of-an-order)/fly-(of-false-rumours,-catcalls,-etc.) | come-flying-(of-a-punch,-kick,-etc.) | be-missing-(of-a-page,-stitch,-etc.)/skip/jump-(e.g.-of-a-conversation)",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>hop</kanji> and the verb vocab version is <vocabulary>to hop</vocabulary> or <vocabulary>to jump</vocabulary> or <vocabulary>to leap</vocabulary>. Basically anything that gets both feet off the ground via your own foot propulsion.",
-    "readingMnemonic": "Know how <ja>飛ぶ</ja> means \"to fly\"? This is a similar idea, though this time you're not flying nearly as much, because you're just hopping or jumping. Anyways, the readings are the same.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: fly/soar | jump/leap/spring/bound/hop | spatter/scatter/splash/fly-(e.g.-of-sparks) | hurry/rush | flee/run-off/escape | disappear/vanish/fade/thin-out | break-off/come-off/fall-off/blow-(of-a-fuse) | be-sent-out-(of-an-order)/fly-(of-false-rumours,-catcalls,-etc.) | come-flying-(of-a-punch,-kick,-etc.) | be-missing-(of-a-page,-stitch,-etc.)/skip/jump-(e.g.-of-a-conversation)",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>hop</kanji> and the verb vocab version is <vocabulary>to hop</vocabulary> or <vocabulary>to jump</vocabulary> or <vocabulary>to leap</vocabulary>. Basically anything that gets both feet off the ground via your own foot propulsion.",
+    "ReadingMnemonic": "Know how <ja>飛ぶ</ja> means \"to fly\"? This is a similar idea, though this time you're not flying nearly as much, because you're just hopping or jumping. Anyways, the readings are the same.",
+    "Audio": [
       {
-        "fileName": "跳ぶ_b.mp3",
-        "voiceGender": "male"
+        "FileName": "跳ぶ_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "跳ぶ_g.mp3",
-        "voiceGender": "female"
+        "FileName": "跳ぶ_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "bcee3ba4-79e5-4cca-8673-6cd08feb6c47",
-  "tags": [
+  "Id": "bcee3ba4-79e5-4cca-8673-6cd08feb6c47",
+  "Tags": [
     "source::wani::level::37"
   ]
 }

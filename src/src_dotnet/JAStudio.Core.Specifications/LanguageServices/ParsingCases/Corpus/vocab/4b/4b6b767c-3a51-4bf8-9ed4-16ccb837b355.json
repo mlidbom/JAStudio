@@ -1,79 +1,79 @@
 {
-  "question": {
-    "text": "じゃ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "じゃ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>s.start:</tag> well-then/then/well/so | bye-then | <tag>s.end:</tag>what-about/how-about\nat/in/by | by-means-of/using/with | as-for | given/considering",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>s.start:</tag> well-then/then/well/so | bye-then | <tag>s.end:</tag>what-about/how-about\nat/in/by | by-means-of/using/with | as-for | given/considering",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "じゃ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "copula"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "じゃあ",
-      "isOwned": false
+      "Text": "じゃあ",
+      "IsOwned": false
     },
     {
-      "text": "じゃぁ",
-      "isOwned": false
+      "Text": "じゃぁ",
+      "IsOwned": false
     },
     {
-      "text": "じゃー",
-      "isOwned": false
+      "Text": "じゃー",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1247,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1247,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": {
-      "text": "では",
-      "disambiguation": ""
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "では",
+      "Disambiguation": ""
     },
-    "perfectSynonyms": [],
-    "synonyms": [
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "では",
-        "disambiguation": ""
+        "Text": "では",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "then/well/so/well-then | be/is",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "then/well/so/well-then | be/is",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_じゃ_じゃ_2023-08-20-04-11-10.mp3"
+        "FileName": "yomichan_audio_じゃ_じゃ_2023-08-20-04-11-10.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "4b6b767c-3a51-4bf8-9ed4-16ccb837b355",
-  "tags": [
+  "Id": "4b6b767c-3a51-4bf8-9ed4-16ccb837b355",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,57 +1,57 @@
 {
-  "question": {
-    "text": "どやす",
-    "disambiguation": ""
+  "Question": {
+    "Text": "どやす",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} scold/tell-off/{yell/shout}-at | drub/beat/thrash/hit",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} scold/tell-off/{yell/shout}-at | drub/beat/thrash/hit",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "どやす"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} hit/beat | shout-at/yell-at",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} hit/beat | shout-at/yell-at",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-06-30-21-09-30-196.mp3"
+        "FileName": "yomitan_audio_2025-06-30-21-09-30-196.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9b52a926-5642-49e8-b025-4b4976e95bf6",
-  "tags": [
+  "Id": "9b52a926-5642-49e8-b025-4b4976e95bf6",
+  "Tags": [
     "source::yomitan"
   ]
 }

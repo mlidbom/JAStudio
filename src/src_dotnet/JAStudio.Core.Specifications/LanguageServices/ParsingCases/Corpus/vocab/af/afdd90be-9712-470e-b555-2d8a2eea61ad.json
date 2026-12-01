@@ -1,40 +1,40 @@
 {
-  "question": {
-    "text": "合う",
-    "disambiguation": ""
+  "Question": {
+    "Text": "合う",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: suit/go-well-with/fit | get-along | come-together/merge/meet  | be-correct/be-right | <tag>masu:</tag>_-{mutually/together/to-each-other}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: suit/go-well-with/fit | get-along | come-together/merge/meet  | be-correct/be-right | <tag>masu:</tag>_-{mutually/together/to-each-other}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "あう",
-      "isOwned": false
+      "Text": "あう",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 57,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 57,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -45,45 +45,45 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "逢う",
-        "disambiguation": ""
+        "Text": "逢う",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "会う",
-        "disambiguation": ""
+        "Text": "会う",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to:{come-together/merge/unite/meet} | to:{fit/match/suit/agree-with/be-correct} | to-be:{profitable/equitable} | to{?}{do-...-to-each-other/do-...-together}",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>suit</kanji> so the verb version is <vocabulary>to suit</vocabulary>. \n\nThis word also means <vocabulary>to come together</vocabulary> as well. Presumably when something suits something else, it comes together with it flawlessly. That's why this word also has this other meaning (and it will be important for future vocab as well).",
-    "readingMnemonic": "You want to find a pet <vocabulary>to suit</vocabulary> your personal style, so you get matched with an <reading>a</reading>ardvark (<ja>あ</ja>). An aardvark will match the ant mounds you use for chairs and couches, it's the perfect match.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to:{come-together/merge/unite/meet} | to:{fit/match/suit/agree-with/be-correct} | to-be:{profitable/equitable} | to{?}{do-...-to-each-other/do-...-together}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>suit</kanji> so the verb version is <vocabulary>to suit</vocabulary>. \n\nThis word also means <vocabulary>to come together</vocabulary> as well. Presumably when something suits something else, it comes together with it flawlessly. That's why this word also has this other meaning (and it will be important for future vocab as well).",
+    "ReadingMnemonic": "You want to find a pet <vocabulary>to suit</vocabulary> your personal style, so you get matched with an <reading>a</reading>ardvark (<ja>あ</ja>). An aardvark will match the ant mounds you use for chairs and couches, it's the perfect match.",
+    "Audio": [
       {
-        "fileName": "合う_b.mp3",
-        "voiceGender": "male"
+        "FileName": "合う_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "合う_g.mp3",
-        "voiceGender": "female"
+        "FileName": "合う_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "afdd90be-9712-470e-b555-2d8a2eea61ad",
-  "tags": [
+  "Id": "afdd90be-9712-470e-b555-2d8a2eea61ad",
+  "Tags": [
     "source::wani::level::12"
   ]
 }

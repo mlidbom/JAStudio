@@ -1,54 +1,54 @@
 {
-  "question": {
-    "text": "離れ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "離れ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "detached-building/solitary-house/room-detached-from-main-house | separation-from/loss-of-interest-in/independence-of/distancing-(of-oneself)-from/disillusionment-with/alienation-from-(something)",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "detached-building/solitary-house/room-detached-from-main-house | separation-from/loss-of-interest-in/independence-of/distancing-(of-oneself)-from/disillusionment-with/alienation-from-(something)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "はなれ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "detached-building/solitary-house/room-detached-from-main-house | separation-from/loss-of-interest-in/independence-of/distancing-(of-oneself)-from/disillusionment-with/alienation-from-(something)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "detached-building/solitary-house/room-detached-from-main-house | separation-from/loss-of-interest-in/independence-of/distancing-(of-oneself)-from/disillusionment-with/alienation-from-(something)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "7a423ea1-4cb0-45a0-ba68-73b5324a76eb",
-  "tags": [
+  "Id": "7a423ea1-4cb0-45a0-ba68-73b5324a76eb",
+  "Tags": [
     "source::jastudio"
   ]
 }

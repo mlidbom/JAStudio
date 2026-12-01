@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "まさに",
-    "disambiguation": ""
+  "Question": {
+    "Text": "まさに",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "truly/surely/really/exactly/just | right-when/just-as | on-the-verge-of | duly/naturally",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "truly/surely/really/exactly/just | right-when/just-as | on-the-verge-of | duly/naturally",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "まさに"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "正に",
-      "isOwned": false
+      "Text": "正に",
+      "IsOwned": false
     },
     {
-      "text": "将に",
-      "isOwned": false
+      "Text": "将に",
+      "IsOwned": false
     },
     {
-      "text": "当に",
-      "isOwned": false
+      "Text": "当に",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 13,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 13,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "exactly/surely/certainly/just | right-then/just-then/at-that-moment | just-(about-to)/on-the-verge-(of-doing-or-happening) | duly/naturally",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "exactly/surely/certainly/just | right-then/just-then/at-that-moment | just-(about-to)/on-the-verge-(of-doing-or-happening) | duly/naturally",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-21-18-48-53-796.mp3"
+        "FileName": "yomitan_audio_2024-07-21-18-48-53-796.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ec74fcdf-cb2b-4d8c-a58a-00763f7d18fe",
-  "tags": [
+  "Id": "ec74fcdf-cb2b-4d8c-a58a-00763f7d18fe",
+  "Tags": [
     "source::yomitan"
   ]
 }

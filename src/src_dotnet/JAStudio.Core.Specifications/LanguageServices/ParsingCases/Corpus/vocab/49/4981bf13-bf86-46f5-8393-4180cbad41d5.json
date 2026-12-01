@@ -1,78 +1,78 @@
 {
-  "question": {
-    "text": "壱",
-    "disambiguation": ""
+  "Question": {
+    "Text": "壱",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>legal/documents:</tag>one",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>legal/documents:</tag>one",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いち"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun",
     "numeric",
     "prefix",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "一",
-      "isOwned": false
+      "Text": "一",
+      "IsOwned": false
     },
     {
-      "text": "１",
-      "isOwned": false
+      "Text": "１",
+      "IsOwned": false
     },
     {
-      "text": "壹",
-      "isOwned": false
+      "Text": "壹",
+      "IsOwned": false
     },
     {
-      "text": "弌",
-      "isOwned": false
+      "Text": "弌",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "one | best | first/foremost | beginning/start | a-(single)/one-(of-many) | ace-(playing-card) | bottom-string-(on-a-shamisen,-etc.)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "one | best | first/foremost | beginning/start | a-(single)/one-(of-many) | ace-(playing-card) | bottom-string-(on-a-shamisen,-etc.)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-07-13-15-45-34-745.mp3"
+        "FileName": "yomitan_audio_2025-07-13-15-45-34-745.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "4981bf13-bf86-46f5-8393-4180cbad41d5",
-  "tags": [
+  "Id": "4981bf13-bf86-46f5-8393-4180cbad41d5",
+  "Tags": [
     "source::yomitan"
   ]
 }

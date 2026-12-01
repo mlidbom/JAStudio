@@ -1,35 +1,35 @@
 {
-  "question": {
-    "text": "おる",
-    "disambiguation": "masu"
+  "Question": {
+    "Text": "おる",
+    "Disambiguation": "masu"
   },
-  "corpusAnswer": "<tag>arch:masu-stem:{contempt/disdain}:</tag> {bloody}-_/have-the-{bloody}-nerve-to-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>arch:masu-stem:{contempt/disdain}:</tag> {bloody}-_/have-the-{bloody}-nerve-to-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 15,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 15,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -52,56 +52,56 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "あります",
-        "disambiguation": ""
+        "Text": "あります",
+        "Disambiguation": ""
       },
       {
-        "text": "います",
-        "disambiguation": ""
+        "Text": "います",
+        "Disambiguation": ""
       },
       {
-        "text": "いる",
-        "disambiguation": ""
+        "Text": "いる",
+        "Disambiguation": ""
       },
       {
-        "text": "おります",
-        "disambiguation": ""
+        "Text": "おります",
+        "Disambiguation": ""
       },
       {
-        "text": "居る",
-        "disambiguation": ""
+        "Text": "居る",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "よって",
-        "disambiguation": ""
+        "Text": "よって",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "to:{be-(animate)/be/exist} | to-be:..ing | to{?}(have-the-audacity-to)-do",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to:{be-(animate)/be/exist} | to-be:..ing | to{?}(have-the-audacity-to)-do",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-06-31-04-56-43-191.mp3"
+        "FileName": "yomitan_audio_2024-06-31-04-56-43-191.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "2a8ce214-af70-41c3-835d-601c0f592bf0",
-  "tags": [
+  "Id": "2a8ce214-af70-41c3-835d-601c0f592bf0",
+  "Tags": [
     "source::yomitan"
   ]
 }

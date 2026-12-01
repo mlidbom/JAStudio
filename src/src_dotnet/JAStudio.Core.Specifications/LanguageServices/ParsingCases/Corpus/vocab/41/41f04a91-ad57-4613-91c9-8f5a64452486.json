@@ -1,83 +1,83 @@
 {
-  "question": {
-    "text": "っていう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "っていう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<ja>の</ja> | saying/to-say | called/named/the-fact | {they/you}-say",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<ja>の</ja> | saying/to-say | called/named/the-fact | {they/you}-say",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "って",
-        "disambiguation": ""
+        "Text": "って",
+        "Disambiguation": ""
       },
       {
-        "text": "いう",
-        "disambiguation": ""
+        "Text": "いう",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "っていう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "って言う",
-      "isOwned": false
+      "Text": "って言う",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 129,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 129,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "という",
-        "disambiguation": ""
+        "Text": "という",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "って",
-        "disambiguation": ""
+        "Text": "って",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "meaning/called/said",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "meaning/called/said",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-06-04-14-49-00-993.mp3"
+        "FileName": "yomitan_audio_2024-06-04-14-49-00-993.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "41f04a91-ad57-4613-91c9-8f5a64452486",
-  "tags": [
+  "Id": "41f04a91-ad57-4613-91c9-8f5a64452486",
+  "Tags": [
     "source::yomitan"
   ]
 }

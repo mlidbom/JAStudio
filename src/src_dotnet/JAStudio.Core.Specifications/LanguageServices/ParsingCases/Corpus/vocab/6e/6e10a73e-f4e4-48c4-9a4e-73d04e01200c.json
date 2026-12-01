@@ -1,52 +1,52 @@
 {
-  "question": {
-    "text": "あせる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "あせる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} {let/make/cause}-_-to",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} {let/make/cause}-_-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あせる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-c56c484e76dc96f2064af76ff8ac745eff1dbd0d080753b99bce924e.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-c56c484e76dc96f2064af76ff8ac745eff1dbd0d080753b99bce924e.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "せる",
-      "isOwned": false
+      "Text": "せる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 419,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 419,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -62,47 +62,47 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "〜させる",
-        "disambiguation": ""
+        "Text": "〜させる",
+        "Disambiguation": ""
       },
       {
-        "text": "あす",
-        "disambiguation": ""
+        "Text": "あす",
+        "Disambiguation": ""
       },
       {
-        "text": "さす",
-        "disambiguation": ""
+        "Text": "さす",
+        "Disambiguation": ""
       },
       {
-        "text": "させる",
-        "disambiguation": ""
+        "Text": "させる",
+        "Disambiguation": ""
       },
       {
-        "text": "せる",
-        "disambiguation": ""
+        "Text": "せる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "6e10a73e-f4e4-48c4-9a4e-73d04e01200c",
-  "tags": [
+  "Id": "6e10a73e-f4e4-48c4-9a4e-73d04e01200c",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "思い出す",
-    "disambiguation": ""
+  "Question": {
+    "Text": "思い出す",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} remember/recall | be-reminded-of",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{} remember/recall | be-reminded-of",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "思い",
-        "disambiguation": ""
+        "Text": "思い",
+        "Disambiguation": ""
       },
       {
-        "text": "出す",
-        "disambiguation": "masu"
+        "Text": "出す",
+        "Disambiguation": "masu"
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おもいだす"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "おもい出す",
-      "isOwned": false
+      "Text": "おもい出す",
+      "IsOwned": false
     },
     {
-      "text": "思いだす",
-      "isOwned": false
+      "Text": "思いだす",
+      "IsOwned": false
     },
     {
-      "text": "思出す",
-      "isOwned": false
+      "Text": "思出す",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 98,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 98,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} recall/remember/recollect",
-    "mnemonic": "You know that <ja>思う</ja> means to think (so <ja>思い</ja> is <kanji>a thought</kanji>). You also know that <ja>出す</ja> means <kanji>to remove</kanji>. So, when you remove a thought, you are remembering something. This is a verb, so the verb form of remembering something is <vocabulary>to remember</vocabulary>.",
-    "readingMnemonic": "The reading for this word is the kun'yomi readings. You should know the words <ja>思う</ja> and <ja>出す</ja> and their readings, so you should be able to read this word if you know those words.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} recall/remember/recollect",
+    "Mnemonic": "You know that <ja>思う</ja> means to think (so <ja>思い</ja> is <kanji>a thought</kanji>). You also know that <ja>出す</ja> means <kanji>to remove</kanji>. So, when you remove a thought, you are remembering something. This is a verb, so the verb form of remembering something is <vocabulary>to remember</vocabulary>.",
+    "ReadingMnemonic": "The reading for this word is the kun'yomi readings. You should know the words <ja>思う</ja> and <ja>出す</ja> and their readings, so you should be able to read this word if you know those words.",
+    "Audio": [
       {
-        "fileName": "思い出す_b.mp3",
-        "voiceGender": "male"
+        "FileName": "思い出す_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "思い出す_g.mp3",
-        "voiceGender": "female"
+        "FileName": "思い出す_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e3ca5ec2-1a33-4a05-9cb6-2d589690271f",
-  "tags": [
+  "Id": "e3ca5ec2-1a33-4a05-9cb6-2d589690271f",
+  "Tags": [
     "source::wani::level::08"
   ]
 }

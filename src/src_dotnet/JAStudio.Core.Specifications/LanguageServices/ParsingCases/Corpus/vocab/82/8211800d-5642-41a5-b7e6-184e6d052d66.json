@@ -1,89 +1,89 @@
 {
-  "question": {
-    "text": "いる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "いる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<ja>居る</ja> to: be/exist/live | reside/stay\n<ja>要る</ja> to-be: needed/necessary/wanted",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<ja>居る</ja> to: be/exist/live | reside/stay\n<ja>要る</ja> to-be: needed/necessary/wanted",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "intransitive",
     "verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "要る",
-      "isOwned": false
+      "Text": "要る",
+      "IsOwned": false
     },
     {
-      "text": "居る",
-      "isOwned": false
+      "Text": "居る",
+      "IsOwned": false
     },
     {
-      "text": "癒る",
-      "isOwned": false
+      "Text": "癒る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 4878,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 4878,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "あります",
-        "disambiguation": ""
+        "Text": "あります",
+        "Disambiguation": ""
       },
       {
-        "text": "います",
-        "disambiguation": ""
+        "Text": "います",
+        "Disambiguation": ""
       },
       {
-        "text": "おります",
-        "disambiguation": ""
+        "Text": "おります",
+        "Disambiguation": ""
       },
       {
-        "text": "おる",
-        "disambiguation": ""
+        "Text": "おる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>要る</ja></tag>:: to-be: needed/wanted\n<tag><ja>居る</ja></tag>:: to:{be-(of-animate-objects)/exist} | to:stay | to{?}{be-...-ing/have-been-...-ing}\n<tag><ja>癒る</ja></tag>:: to: calm-down",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>要る</ja></tag>:: to-be: needed/wanted\n<tag><ja>居る</ja></tag>:: to:{be-(of-animate-objects)/exist} | to:stay | to{?}{be-...-ing/have-been-...-ing}\n<tag><ja>癒る</ja></tag>:: to: calm-down",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-02-21-17-46-52-720.mp3"
+        "FileName": "yomitan_audio_2025-02-21-17-46-52-720.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "8211800d-5642-41a5-b7e6-184e6d052d66",
-  "tags": [
+  "Id": "8211800d-5642-41a5-b7e6-184e6d052d66",
+  "Tags": [
     "source::yomitan"
   ]
 }

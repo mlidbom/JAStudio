@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "カモ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "カモ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "duck | easy-mark/sucker/sitting-duck",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "duck | easy-mark/sucker/sitting-duck",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "カモ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "かも",
-      "isOwned": false
+      "Text": "かも",
+      "IsOwned": false
     },
     {
-      "text": "鴨",
-      "isOwned": false
+      "Text": "鴨",
+      "IsOwned": false
     },
     {
-      "text": "鳧",
-      "isOwned": false
+      "Text": "鳧",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "duck | easy-mark/sucker/sitting-duck",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "duck | easy-mark/sucker/sitting-duck",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-11-17-08-40-48-046.mp3"
+        "FileName": "yomitan_audio_2025-11-17-08-40-48-046.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "df838e13-b69e-463e-b951-28a1ae6e1474",
-  "tags": [
+  "Id": "df838e13-b69e-463e-b951-28a1ae6e1474",
+  "Tags": [
     "source::yomitan"
   ]
 }

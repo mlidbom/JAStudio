@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "ず",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ず",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>suff:</tag> without-doing | pluralizing | possessive",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>suff:</tag> without-doing | pluralizing | possessive",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ず"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ズ",
-      "isOwned": false
+      "Text": "ズ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 219,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 219,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "せん",
-        "disambiguation": ""
+        "Text": "せん",
+        "Disambiguation": ""
       },
       {
-        "text": "ない",
-        "disambiguation": ""
+        "Text": "ない",
+        "Disambiguation": ""
       },
       {
-        "text": "ないで",
-        "disambiguation": ""
+        "Text": "ないで",
+        "Disambiguation": ""
       },
       {
-        "text": "ぬ",
-        "disambiguation": ""
+        "Text": "ぬ",
+        "Disambiguation": ""
       },
       {
-        "text": "ん",
-        "disambiguation": ""
+        "Text": "ん",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "s-(pluralizing-suffix)/es | 's-(possessive-suffix)/s'/es'\nnot-doing",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "s-(pluralizing-suffix)/es | 's-(possessive-suffix)/s'/es'\nnot-doing",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-06-09-10-59-34-075.mp3"
+        "FileName": "yomitan_audio_2024-06-09-10-59-34-075.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "4c75f83e-b419-49e2-a548-2fe793d1f45c",
-  "tags": [
+  "Id": "4c75f83e-b419-49e2-a548-2fe793d1f45c",
+  "Tags": [
     "source::yomitan"
   ]
 }

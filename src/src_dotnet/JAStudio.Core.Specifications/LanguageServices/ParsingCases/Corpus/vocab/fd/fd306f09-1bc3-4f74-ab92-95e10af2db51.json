@@ -1,87 +1,87 @@
 {
-  "question": {
-    "text": "けど",
-    "disambiguation": ""
+  "Question": {
+    "Text": "けど",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "but/however/although/though | <tag>s.end:</tag>though/you-know/FYI/you-figure-out-what-I'm-implying",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "but/however/although/though | <tag>s.end:</tag>though/you-know/FYI/you-figure-out-what-I'm-implying",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "けど"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "けれど",
-      "isOwned": false
+      "Text": "けれど",
+      "IsOwned": false
     },
     {
-      "text": "けんど",
-      "isOwned": false
+      "Text": "けんど",
+      "IsOwned": false
     },
     {
-      "text": "けれども",
-      "isOwned": false
+      "Text": "けれども",
+      "IsOwned": false
     },
     {
-      "text": "けども",
-      "isOwned": false
+      "Text": "けども",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1130,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1130,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "が",
-        "disambiguation": ""
+        "Text": "が",
+        "Disambiguation": ""
       },
       {
-        "text": "が",
-        "disambiguation": "s.end"
+        "Text": "が",
+        "Disambiguation": "s.end"
       },
       {
-        "text": "だけど",
-        "disambiguation": ""
+        "Text": "だけど",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "but/however/although",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "but/however/although",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_けど_けど_2023-05-03-21-43-33.mp3"
+        "FileName": "yomichan_audio_けど_けど_2023-05-03-21-43-33.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "fd306f09-1bc3-4f74-ab92-95e10af2db51",
-  "tags": [
+  "Id": "fd306f09-1bc3-4f74-ab92-95e10af2db51",
+  "Tags": [
     "source::yomitan"
   ]
 }

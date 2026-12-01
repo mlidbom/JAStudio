@@ -1,80 +1,80 @@
 {
-  "question": {
-    "text": "うわ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "うわ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "yikes/oops/eep/wow",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "yikes/oops/eep/wow",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "うわ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "うわあ",
-      "isOwned": false
+      "Text": "うわあ",
+      "IsOwned": false
     },
     {
-      "text": "うわっ",
-      "isOwned": false
+      "Text": "うわっ",
+      "IsOwned": false
     },
     {
-      "text": "うわー",
-      "isOwned": false
+      "Text": "うわー",
+      "IsOwned": false
     },
     {
-      "text": "わぁ",
-      "isOwned": false
+      "Text": "わぁ",
+      "IsOwned": false
     },
     {
-      "text": "うぁ",
-      "isOwned": false
+      "Text": "うぁ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 65,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 65,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "forbidden"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "yikes/oops/eep/wow",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "yikes/oops/eep/wow",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_うわ_うわ_2023-09-16-02-52-56.mp3"
+        "FileName": "yomichan_audio_うわ_うわ_2023-09-16-02-52-56.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "8e5d7005-0538-4131-a09b-7f8317fb09f6",
-  "tags": [
+  "Id": "8e5d7005-0538-4131-a09b-7f8317fb09f6",
+  "Tags": [
     "source::yomitan"
   ]
 }

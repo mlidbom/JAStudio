@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "だったら",
-    "disambiguation": ""
+  "Question": {
+    "Text": "だったら",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "if-so/in-that-case/if-that-was-the-case/if-thats-the-case/then",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "if-so/in-that-case/if-that-was-the-case/if-thats-the-case/then",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "だ",
-        "disambiguation": ""
+        "Text": "だ",
+        "Disambiguation": ""
       },
       {
-        "text": "たら",
-        "disambiguation": ""
+        "Text": "たら",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "だったら"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 117,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 117,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "でしたら",
-        "disambiguation": ""
+        "Text": "でしたら",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "if-it's-the-case",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "if-it's-the-case",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_だったら_だったら_2023-08-29-15-30-26.mp3"
+        "FileName": "yomichan_audio_だったら_だったら_2023-08-29-15-30-26.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "496d5af2-5468-403a-855f-363bb79b8d81",
-  "tags": [
+  "Id": "496d5af2-5468-403a-855f-363bb79b8d81",
+  "Tags": [
     "source::yomitan"
   ]
 }

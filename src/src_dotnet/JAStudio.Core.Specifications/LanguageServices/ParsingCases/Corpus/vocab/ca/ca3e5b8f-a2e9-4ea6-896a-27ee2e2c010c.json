@@ -1,58 +1,58 @@
 {
-  "question": {
-    "text": "落し",
-    "disambiguation": ""
+  "Question": {
+    "Text": "落し",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "dropping/losing | missing-item | trap ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "dropping/losing | missing-item | trap ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おとし"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "落とし",
-      "isOwned": false
+      "Text": "落とし",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 0,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "dropping/losing | missing-item/something-one-forgot-to-write-down | trap | wooden-protrusion-from-a-Japanese-door-frame-that-fits-a-hole-in-the-threshold,-acting-as-a-lock-when-closed | conclusion-(of-a-speech,-etc.) | metallic-bowl-used-to-hold-the-charcoal-in-a-wooden-hibachi",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "dropping/losing | missing-item/something-one-forgot-to-write-down | trap | wooden-protrusion-from-a-Japanese-door-frame-that-fits-a-hole-in-the-threshold,-acting-as-a-lock-when-closed | conclusion-(of-a-speech,-etc.) | metallic-bowl-used-to-hold-the-charcoal-in-a-wooden-hibachi",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "ca3e5b8f-a2e9-4ea6-896a-27ee2e2c010c",
-  "tags": [
+  "Id": "ca3e5b8f-a2e9-4ea6-896a-27ee2e2c010c",
+  "Tags": [
     "source::jastudio"
   ]
 }

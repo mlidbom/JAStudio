@@ -1,77 +1,77 @@
 {
-  "question": {
-    "text": "驚く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "驚く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to-be: surprised/astonished/taken-aback/startled",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to-be: surprised/astonished/taken-aback/startled",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おどろく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "愕く",
-      "isOwned": false
+      "Text": "愕く",
+      "IsOwned": false
     },
     {
-      "text": "駭く",
-      "isOwned": false
+      "Text": "駭く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 35,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 35,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "驚かす",
-        "disambiguation": ""
+        "Text": "驚かす",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to-be: surprised/astonished",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>surprised</kanji>, so the verb vocab version is <vocabulary>to be surprised</vocabulary>.",
-    "readingMnemonic": "What are you so surprised by? Your friend's <reading>odor</reading> (<ja>おどろ</ja>). Think of a friend that you wouldn't expect to be so smelly. Then, be surprised by the odor. Eww, bro, you have to take a shower.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to-be: surprised/astonished",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>surprised</kanji>, so the verb vocab version is <vocabulary>to be surprised</vocabulary>.",
+    "ReadingMnemonic": "What are you so surprised by? Your friend's <reading>odor</reading> (<ja>おどろ</ja>). Think of a friend that you wouldn't expect to be so smelly. Then, be surprised by the odor. Eww, bro, you have to take a shower.",
+    "Audio": [
       {
-        "fileName": "驚く_b.mp3",
-        "voiceGender": "male"
+        "FileName": "驚く_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "驚く_g.mp3",
-        "voiceGender": "female"
+        "FileName": "驚く_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "1440f1ff-94e5-49fd-a09c-72b656395552",
-  "tags": [
+  "Id": "1440f1ff-94e5-49fd-a09c-72b656395552",
+  "Tags": [
     "source::wani::level::31"
   ]
 }

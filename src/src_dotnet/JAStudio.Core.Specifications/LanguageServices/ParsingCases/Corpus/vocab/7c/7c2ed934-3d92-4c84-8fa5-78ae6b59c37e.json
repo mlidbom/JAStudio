@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "構う",
-    "disambiguation": ""
+  "Question": {
+    "Text": "構う",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: mind/be-concerned | be-{an-issue/a-problem} | interfere/meddle",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: mind/be-concerned | be-{an-issue/a-problem} | interfere/meddle",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かまう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "かまう",
-      "isOwned": false
+      "Text": "かまう",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 62,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 62,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{mind/care-about/be-concerned-about/have-a-regard-for} | to:{be-an-issue/matter/create-inconvenience} | to{?}{keep-company/care-for/look-after/entertain/pay-attention-to/spend-time-with} | to:{interfere-with/meddle-in} | to{}tease | to{}{banish/prohibit}",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>care</kanji> so the verb vocab version is <vocabulary>to care about</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: Do you care a lot about grammar? I don't care, unless it has to do with <reading>comma</reading>s (<ja>かま</ja>). Then I do flip out.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{?}{mind/care-about/be-concerned-about/have-a-regard-for} | to:{be-an-issue/matter/create-inconvenience} | to{?}{keep-company/care-for/look-after/entertain/pay-attention-to/spend-time-with} | to:{interfere-with/meddle-in} | to{}tease | to{}{banish/prohibit}",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>care</kanji> so the verb vocab version is <vocabulary>to care about</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: Do you care a lot about grammar? I don't care, unless it has to do with <reading>comma</reading>s (<ja>かま</ja>). Then I do flip out.",
+    "Audio": [
       {
-        "fileName": "構う_b.mp3",
-        "voiceGender": "male"
+        "FileName": "構う_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "構う_g.mp3",
-        "voiceGender": "female"
+        "FileName": "構う_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "7c2ed934-3d92-4c84-8fa5-78ae6b59c37e",
-  "tags": [
+  "Id": "7c2ed934-3d92-4c84-8fa5-78ae6b59c37e",
+  "Tags": [
     "source::wani::level::25"
   ]
 }

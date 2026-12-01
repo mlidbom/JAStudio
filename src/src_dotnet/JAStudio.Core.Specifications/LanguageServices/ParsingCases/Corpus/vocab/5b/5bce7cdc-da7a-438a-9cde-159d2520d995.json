@@ -1,92 +1,92 @@
 {
-  "question": {
-    "text": "たん",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たん",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{diminutive-adjective-ending}</tag> | <ja>ちゃん</ja> | <tag><ja>痰</ja>:</tag>phlegm/sputum | {was/did}-{you-know/is-the-thing} <b title=\"When entountered, split using word break tag function since this adds no value and confuses tenses such as てたん\">split</b>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>{diminutive-adjective-ending}</tag> | <ja>ちゃん</ja> | <tag><ja>痰</ja>:</tag>phlegm/sputum | {was/did}-{you-know/is-the-thing} <b title=\"When entountered, split using word break tag function since this adds no value and confuses tenses such as てたん\">split</b>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "た",
-        "disambiguation": ""
+        "Text": "た",
+        "Disambiguation": ""
       },
       {
-        "text": "ん",
-        "disambiguation": ""
+        "Text": "ん",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-2b9721a8ad50ee6a3b1036cc0662f72e2ed9f95a82ec5710ce31d5ac.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-2b9721a8ad50ee6a3b1036cc0662f72e2ed9f95a82ec5710ce31d5ac.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "たの",
-      "isOwned": false
+      "Text": "たの",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1,
-  "technicalNotes": "When encountering the was/did meaning, split using word break tag function since this adds no value and confuses tenses such as てたん",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 1,
+  "TechnicalNotes": "When encountering the was/did meaning, split using word break tag function since this adds no value and confuses tenses such as てたん",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "fact": "singleToken"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "たの",
-        "disambiguation": ""
+        "Text": "たの",
+        "Disambiguation": ""
       },
       {
-        "text": "ちゃん",
-        "disambiguation": ""
+        "Text": "ちゃん",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "<tag><ja>痰</ja></tag>:: phlegm/sputum\n(cute)-suffix-for-familiar-person | cute-adjective-form",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>痰</ja></tag>:: phlegm/sputum\n(cute)-suffix-for-familiar-person | cute-adjective-form",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "5bce7cdc-da7a-438a-9cde-159d2520d995",
-  "tags": [
+  "Id": "5bce7cdc-da7a-438a-9cde-159d2520d995",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "おれ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "おれ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "I/me",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "I/me",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おれ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "俺_b.mp3",
-      "voiceGender": "male"
+      "FileName": "俺_b.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "俺_g.mp3",
-      "voiceGender": "female"
+      "FileName": "俺_g.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "俺",
-      "isOwned": false
+      "Text": "俺",
+      "IsOwned": false
     },
     {
-      "text": "オレ",
-      "isOwned": false
+      "Text": "オレ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 29,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 29,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "I, Me",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "I, Me",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "5e01baca-e2e4-416f-9772-14093993bd15",
-  "tags": [
+  "Id": "5e01baca-e2e4-416f-9772-14093993bd15",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "丈夫",
-    "disambiguation": ""
+  "Question": {
+    "Text": "丈夫",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "healthy/robust/strong",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "healthy/robust/strong",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "じょうぶ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "na-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 11,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "main-qimg-8c52e24e6431e9e418c23d8af59adcd8-pjlq.jpg",
-      "altText": "Is it healthy to be stocky in physique? - Quora"
+      "FileName": "main-qimg-8c52e24e6431e9e418c23d8af59adcd8-pjlq.jpg",
+      "AltText": "Is it healthy to be stocky in physique? - Quora"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "healthy/robust/strong/solid/durable",
-    "mnemonic": "With the <kanji>height</kanji> of my <kanji>husband</kanji>, he's very <vocabulary>firm</vocabulary>. Try to push him over. Impossible. He's so tall and <vocabulary>sturdy</vocabulary> due to his height.",
-    "readingMnemonic": "This is a jukugo word that uses the on'yomi readings of the kanji. You should be able to read this on your own. Watch out for the rendaku.",
-    "audio": [
+  "SourceData": {
+    "Answer": "healthy/robust/strong/solid/durable",
+    "Mnemonic": "With the <kanji>height</kanji> of my <kanji>husband</kanji>, he's very <vocabulary>firm</vocabulary>. Try to push him over. Impossible. He's so tall and <vocabulary>sturdy</vocabulary> due to his height.",
+    "ReadingMnemonic": "This is a jukugo word that uses the on'yomi readings of the kanji. You should be able to read this on your own. Watch out for the rendaku.",
+    "Audio": [
       {
-        "fileName": "丈夫_b.mp3",
-        "voiceGender": "male"
+        "FileName": "丈夫_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "丈夫_g.mp3",
-        "voiceGender": "female"
+        "FileName": "丈夫_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "1ff9dec9-c23b-4ddc-aacc-08e6ea5b3218",
-  "tags": [
+  "Id": "1ff9dec9-c23b-4ddc-aacc-08e6ea5b3218",
+  "Tags": [
     "source::wani::level::15"
   ]
 }

@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "読む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "読む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} read {text | mood | intention ... }",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} read {text | mood | intention ... }",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "よむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 147,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 147,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} read | count | guess/predict/read-(someone's-thoughts)/see-(e.g.-into-someone's-heart)/divine",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>read</kanji> so the verb vocab version is <vocabulary>to read</vocabulary>.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji. Go read something else, now.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} read | count | guess/predict/read-(someone's-thoughts)/see-(e.g.-into-someone's-heart)/divine",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>read</kanji> so the verb vocab version is <vocabulary>to read</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji. Go read something else, now.",
+    "Audio": [
       {
-        "fileName": "読む_b.mp3",
-        "voiceGender": "male"
+        "FileName": "読む_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "読む_g.mp3",
-        "voiceGender": "female"
+        "FileName": "読む_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "68289ba9-8512-49cb-b6c6-b9185ec53434",
-  "tags": [
+  "Id": "68289ba9-8512-49cb-b6c6-b9185ec53434",
+  "Tags": [
     "source::wani::level::10"
   ]
 }

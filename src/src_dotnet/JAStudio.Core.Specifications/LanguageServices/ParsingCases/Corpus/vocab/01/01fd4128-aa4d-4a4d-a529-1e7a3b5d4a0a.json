@@ -1,34 +1,34 @@
 {
-  "question": {
-    "text": "です",
-    "disambiguation": ""
+  "Question": {
+    "Text": "です",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>formal:<ja>だ:</ja></tag> <tag>{copula}</tag>/_-{is/are}-_ | <tag>adjective-:{formality-marker}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>formal:<ja>だ:</ja></tag> <tag>{copula}</tag>/_-{is/are}-_ | <tag>adjective-:{formality-marker}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "です"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 6051,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 6051,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -41,30 +41,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "be/is",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "be/is",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_です_です_2023-08-19-13-19-16.mp3"
+        "FileName": "yomichan_audio_です_です_2023-08-19-13-19-16.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "01fd4128-aa4d-4a4d-a529-1e7a3b5d4a0a",
-  "tags": [
+  "Id": "01fd4128-aa4d-4a4d-a529-1e7a3b5d4a0a",
+  "Tags": [
     "-::vocab::matching::uses::surface-is-not",
     "source::yomitan"
   ]

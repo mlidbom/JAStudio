@@ -1,61 +1,61 @@
 {
-  "question": {
-    "text": "テレビ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "テレビ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "TV | TV-program",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "TV | TV-program",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "テレビ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 56,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 56,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "television/TV | TV-program/TV-programme/TV-broadcast",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "television/TV | TV-program/TV-programme/TV-broadcast",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "2363d051a10ad47be705ab211b6c7e2a.mp3"
+        "FileName": "2363d051a10ad47be705ab211b6c7e2a.mp3"
       }
     ],
-    "images": [
+    "Images": [
       {
-        "fileName": "b4a48a76b79829fd26b6c12534fb62f0.jpg"
+        "FileName": "b4a48a76b79829fd26b6c12534fb62f0.jpg"
       }
     ]
   },
-  "id": "f6d90268-dbbc-4462-b21d-fdf458f9046d",
-  "tags": [
+  "Id": "f6d90268-dbbc-4462-b21d-fdf458f9046d",
+  "Tags": [
     "source::core2000::step03"
   ]
 }

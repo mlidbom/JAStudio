@@ -1,49 +1,49 @@
 {
-  "question": {
-    "text": "あれる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "あれる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: {get/be}-_ | <tag>{{honorific/formality}-marker}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: {get/be}-_ | <tag>{{honorific/formality}-marker}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "あれる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-bf819c22d6cc23b1a5127e6b114954327ac5f41c5a407c94da585fa6.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-bf819c22d6cc23b1a5127e6b114954327ac5f41c5a407c94da585fa6.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "れる",
-      "isOwned": false
+      "Text": "れる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1550,
-  "technicalNotes": "We forbid ichidan rather than require godan since this works with suru etc as well as godan",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 1550,
+  "TechnicalNotes": "We forbid ichidan rather than require godan since this works with suru etc as well as godan",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -64,36 +64,36 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "られる",
-        "disambiguation": ""
+        "Text": "られる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "えれる",
-        "disambiguation": ""
+        "Text": "えれる",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "de54cf82-4edc-4afa-9996-189f8a4811f0",
-  "tags": [
+  "Id": "de54cf82-4edc-4afa-9996-189f8a4811f0",
+  "Tags": [
     "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::jastudio"

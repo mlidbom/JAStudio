@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "しな",
-    "disambiguation": ""
+  "Question": {
+    "Text": "しな",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag><ja>しなさい</ja>:</tag>!/do! | <tag>suff:masu-stem:</tag>having-just-started",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag><ja>しなさい</ja>:</tag>!/do! | <tag>suff:masu-stem:</tag>having-just-started",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "する",
-        "disambiguation": ""
+        "Text": "する",
+        "Disambiguation": ""
       },
       {
-        "text": "な",
-        "disambiguation": "masu"
+        "Text": "な",
+        "Disambiguation": "masu"
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しな"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": {
-      "text": "しなさい",
-      "disambiguation": ""
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "しなさい",
+      "Disambiguation": ""
     },
-    "perfectSynonyms": [],
-    "synonyms": [
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "しなさい",
-        "disambiguation": ""
+        "Text": "しなさい",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>品</ja></tag>:: article/item/thing/goods/stock | quality | flirtatiousness/coquetry\n<tag><ja>支那</ja></tag>:: China\nhaving-just-started...\n<tag><ja>科</ja></tag>:: Japanese-linden-(Tilia-japonica)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>品</ja></tag>:: article/item/thing/goods/stock | quality | flirtatiousness/coquetry\n<tag><ja>支那</ja></tag>:: China\nhaving-just-started...\n<tag><ja>科</ja></tag>:: Japanese-linden-(Tilia-japonica)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-03-18-21-12-13-998.mp3"
+        "FileName": "yomitan_audio_2025-03-18-21-12-13-998.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9ddbc34e-9d6e-42ea-b738-0cbf92ff7237",
-  "tags": [
+  "Id": "9ddbc34e-9d6e-42ea-b738-0cbf92ff7237",
+  "Tags": [
     "source::yomitan"
   ]
 }

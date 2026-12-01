@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "おうと",
-    "disambiguation": ""
+  "Question": {
+    "Text": "おうと",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "if/whether | !{even/no-matter}-if | \"I'll/let's\" | trying-to  | ....",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "if/whether | !{even/no-matter}-if | \"I'll/let's\" | trying-to  | ....",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "おう",
-        "disambiguation": ""
+        "Text": "おう",
+        "Disambiguation": ""
       },
       {
-        "text": "と",
-        "disambiguation": ""
+        "Text": "と",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おうと"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-1362823e398723764628c9bf91e93f88a49de365cc005c137603352c.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-1362823e398723764628c9bf91e93f88a49de365cc005c137603352c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "ようと",
-      "isOwned": false
+      "Text": "ようと",
+      "IsOwned": false
     },
     {
-      "text": "うと",
-      "isOwned": false
+      "Text": "うと",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 266,
-  "technicalNotes": "",
-  "references": "<a href=\"https://youtu.be/IE7WgIOOGbM?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=129\">Cure dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 266,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://youtu.be/IE7WgIOOGbM?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=129\">Cure dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "way, like, kind SOURCE",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "way, like, kind SOURCE",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "e3ccb231-ba95-4a18-b693-85b2fe7593bc",
-  "tags": [
+  "Id": "e3ccb231-ba95-4a18-b693-85b2fe7593bc",
+  "Tags": [
     "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
     "source::jastudio"
   ]

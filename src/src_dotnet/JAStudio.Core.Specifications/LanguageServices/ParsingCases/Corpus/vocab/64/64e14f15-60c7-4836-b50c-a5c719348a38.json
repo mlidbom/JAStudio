@@ -1,74 +1,74 @@
 {
-  "question": {
-    "text": "すぎ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "すぎ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>suff:</tag> to: be-{too-much/excessive} | overdo-_/take-_-to-far\n<tag>adverb-verb-[]:</tag> {verb}-too-{adverb}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>suff:</tag> to: be-{too-much/excessive} | overdo-_/take-_-to-far\n<tag>adverb-verb-[]:</tag> {verb}-too-{adverb}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "すぎ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "過ぎ_b.mp3",
-      "voiceGender": "male"
+      "FileName": "過ぎ_b.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "過ぎ_g.mp3",
-      "voiceGender": "female"
+      "FileName": "過ぎ_g.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "過ぎ",
-      "isOwned": false
+      "Text": "過ぎ",
+      "IsOwned": false
     },
     {
-      "text": "〜過ぎ",
-      "isOwned": false
+      "Text": "〜過ぎ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 39,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 39,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>過ぎ</ja></tag>:: past/after | too-(much)/over--(e.g.-eating)\n<tag><ja>須義</ja></tag>:: cobia-(Rachycentron-canadum)/sergeant-fish",
-    "mnemonic": "<ja>過ぎる</ja> is <vocabulary>to pass</vocabulary>. When you pass what is needed, what are you left with? Just this word: <vocabulary>too much</vocabulary>. This can also mean <vocabulary>after</vocabulary>, as in \"after 5pm\", and <vocabulary>past</vocabulary>, as in \"past sixty\".",
-    "readingMnemonic": "The reading comes from <ja>過ぎる</ja>. Know that and you know <vocabulary>too much</vocabulary>. Dial it down to get <ja>過ぎ</ja>.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>過ぎ</ja></tag>:: past/after | too-(much)/over--(e.g.-eating)\n<tag><ja>須義</ja></tag>:: cobia-(Rachycentron-canadum)/sergeant-fish",
+    "Mnemonic": "<ja>過ぎる</ja> is <vocabulary>to pass</vocabulary>. When you pass what is needed, what are you left with? Just this word: <vocabulary>too much</vocabulary>. This can also mean <vocabulary>after</vocabulary>, as in \"after 5pm\", and <vocabulary>past</vocabulary>, as in \"past sixty\".",
+    "ReadingMnemonic": "The reading comes from <ja>過ぎる</ja>. Know that and you know <vocabulary>too much</vocabulary>. Dial it down to get <ja>過ぎ</ja>.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "64e14f15-60c7-4836-b50c-a5c719348a38",
-  "tags": [
+  "Id": "64e14f15-60c7-4836-b50c-a5c719348a38",
+  "Tags": [
     "source::jastudio"
   ]
 }

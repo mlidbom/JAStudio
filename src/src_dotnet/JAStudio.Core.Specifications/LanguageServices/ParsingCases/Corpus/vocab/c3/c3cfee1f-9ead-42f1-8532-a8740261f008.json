@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "なんて",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なんて",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{something/someone}-like/such-a-thing | to-think-that/can-you-believe",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "{something/someone}-like/such-a-thing | to-think-that/can-you-believe",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なんて"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "interjection",
     "particle",
     "prenominal"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "何て",
-      "isOwned": false
+      "Text": "何て",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 428,
-  "technicalNotes": "",
-  "references": "Cure Dolly: <a href=\"https://youtu.be/OlUG9ym-b4Y?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=520\">なんて、なんか、など</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 428,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly: <a href=\"https://youtu.be/OlUG9ym-b4Y?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=520\">なんて、なんか、など</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "なんか",
-        "disambiguation": ""
+        "Text": "なんか",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>何て</ja></tag>:: how-...!/what-...! | what?/what's-that?\nthings-like/something-like/someone-like/such-a-thing-as/(the-fact)-that/to-think-that",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>何て</ja></tag>:: how-...!/what-...! | what?/what's-that?\nthings-like/something-like/someone-like/such-a-thing-as/(the-fact)-that/to-think-that",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-04-22-06-39-59-213.mp3"
+        "FileName": "yomitan_audio_2024-04-22-06-39-59-213.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "c3cfee1f-9ead-42f1-8532-a8740261f008",
-  "tags": [
+  "Id": "c3cfee1f-9ead-42f1-8532-a8740261f008",
+  "Tags": [
     "source::yomitan"
   ]
 }

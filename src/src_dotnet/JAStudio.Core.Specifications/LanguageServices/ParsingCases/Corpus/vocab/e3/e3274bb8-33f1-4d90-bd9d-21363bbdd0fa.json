@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "どう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "どう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "how/in-what-way | how-is-it/how-about",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "how/in-what-way | how-is-it/how-about",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "どう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "interjection",
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ド",
-      "isOwned": false
+      "Text": "ド",
+      "IsOwned": false
     },
     {
-      "text": "ど",
-      "isOwned": false
+      "Text": "ど",
+      "IsOwned": false
     },
     {
-      "text": "如何",
-      "isOwned": false
+      "Text": "如何",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 865,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>&nbsp;#&nbsp;<a href=\"https://www.youtube.com/watch?v=uSJukXcyccw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Like/Hearsay :Cure Dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 865,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>&nbsp;#&nbsp;<a href=\"https://www.youtube.com/watch?v=uSJukXcyccw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Like/Hearsay :Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>如何</ja></tag>:: how/in-what-way/how-about\n<read>ど</read>|<read>どう</read>:: precisely/exactly/plumb/totally/very-much | damn/stupid/cursed\nwhoa-(command-used-to-stop-a-horse,-etc.)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<tag><ja>如何</ja></tag>:: how/in-what-way/how-about\n<read>ど</read>|<read>どう</read>:: precisely/exactly/plumb/totally/very-much | damn/stupid/cursed\nwhoa-(command-used-to-stop-a-horse,-etc.)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_どう_どう_2023-07-20-06-20-29.mp3"
+        "FileName": "yomichan_audio_どう_どう_2023-07-20-06-20-29.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e3274bb8-33f1-4d90-bd9d-21363bbdd0fa",
-  "tags": [
+  "Id": "e3274bb8-33f1-4d90-bd9d-21363bbdd0fa",
+  "Tags": [
     "-::directional",
     "source::yomitan"
   ]

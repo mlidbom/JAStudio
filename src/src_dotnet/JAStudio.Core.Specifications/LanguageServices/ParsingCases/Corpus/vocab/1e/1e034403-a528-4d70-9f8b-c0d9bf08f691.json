@@ -1,69 +1,69 @@
 {
-  "question": {
-    "text": "待つ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "待つ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{:} wait | await/anticipate",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{:} wait | await/anticipate",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "まつ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "俟つ",
-      "isOwned": false
+      "Text": "俟つ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 361,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 361,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} to:wait | to:await/look-forward-to/anticipate | to:depend-on/need",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>wait</kanji> so the verb version is <vocabulary>to wait</vocabulary>.",
-    "readingMnemonic": "You need <vocabulary>to wait</vocabulary> for your <reading>ma</reading>ma (<ja>ま</ja>) all the time. You want to go out? You have to wait for mama to drive you. Want to eat dinner? You have to wait for mama to make you food. Hmm. Maybe all this waiting is really a you problem.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} to:wait | to:await/look-forward-to/anticipate | to:depend-on/need",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>wait</kanji> so the verb version is <vocabulary>to wait</vocabulary>.",
+    "ReadingMnemonic": "You need <vocabulary>to wait</vocabulary> for your <reading>ma</reading>ma (<ja>ま</ja>) all the time. You want to go out? You have to wait for mama to drive you. Want to eat dinner? You have to wait for mama to make you food. Hmm. Maybe all this waiting is really a you problem.",
+    "Audio": [
       {
-        "fileName": "待つ_b.mp3",
-        "voiceGender": "male"
+        "FileName": "待つ_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "待つ_g.mp3",
-        "voiceGender": "female"
+        "FileName": "待つ_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "1e034403-a528-4d70-9f8b-c0d9bf08f691",
-  "tags": [
+  "Id": "1e034403-a528-4d70-9f8b-c0d9bf08f691",
+  "Tags": [
     "source::wani::level::12"
   ]
 }

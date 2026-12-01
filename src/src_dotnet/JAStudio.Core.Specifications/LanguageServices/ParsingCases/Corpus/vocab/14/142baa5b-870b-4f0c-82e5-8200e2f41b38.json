@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "逆に",
-    "disambiguation": ""
+  "Question": {
+    "Text": "逆に",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "conversely/on-the-contrary",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "conversely/on-the-contrary",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ぎゃくに"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 10,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "rhinoceros-782278_1280-1200x675.jpg",
-      "altText": "逆」は英語で何て言う？反対、逆さま、逆に等、意味ごとに詳しく解説| Kimini英会話"
+      "FileName": "rhinoceros-782278_1280-1200x675.jpg",
+      "AltText": "逆」は英語で何て言う？反対、逆さま、逆に等、意味ごとに詳しく解説| Kimini英会話"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "conversely/on-the-contrary",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "conversely/on-the-contrary",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ぎゃくに_逆に_2023-09-14-04-02-19.mp3"
+        "FileName": "yomichan_audio_ぎゃくに_逆に_2023-09-14-04-02-19.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "142baa5b-870b-4f0c-82e5-8200e2f41b38",
-  "tags": [
+  "Id": "142baa5b-870b-4f0c-82e5-8200e2f41b38",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,43 +1,43 @@
 {
-  "question": {
-    "text": "とん",
-    "disambiguation": ""
+  "Question": {
+    "Text": "とん",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>questioning/challenging:activity-verb:</tag>{is}-_-ing",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>questioning/challenging:activity-verb:</tag>{is}-_-ing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "とん"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "to-adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-7435c6916bc082ec8c669a581ddc309f8fb4b6c6a6fd57789b261f1c.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-7435c6916bc082ec8c669a581ddc309f8fb4b6c6a6fd57789b261f1c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Forms": [],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "firstToken": {
@@ -46,36 +46,36 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "てん",
-        "disambiguation": ""
+        "Text": "てん",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "ておる",
-        "disambiguation": ""
+        "Text": "ておる",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "tap/knock/bonk",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "tap/knock/bonk",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "9e52e87f-7287-4b6c-a383-b6c4664afd5e",
-  "tags": [
+  "Id": "9e52e87f-7287-4b6c-a383-b6c4664afd5e",
+  "Tags": [
     "source::jastudio"
   ]
 }

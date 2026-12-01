@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "おっ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "おっ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "oh/oops",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "oh/oops",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おっ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "ATTS おっ (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "ATTS おっ (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "押っ",
-      "isOwned": false
+      "Text": "押っ",
+      "IsOwned": false
     },
     {
-      "text": "追っ",
-      "isOwned": false
+      "Text": "追っ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 28,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 28,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "oh/oops\n<tag><ja>押っ</ja></tag>:: vigorously-.../suddenly-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "oh/oops\n<tag><ja>押っ</ja></tag>:: vigorously-.../suddenly-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "5e13242f-7005-43d6-b739-85d431cde16d",
-  "tags": [
+  "Id": "5e13242f-7005-43d6-b739-85d431cde16d",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,79 +1,79 @@
 {
-  "question": {
-    "text": "付き",
-    "disambiguation": ""
+  "Question": {
+    "Text": "付き",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "attached-to | including/furnished-with ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "attached-to | including/furnished-with ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "つき"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "つき",
-      "isOwned": false
+      "Text": "つき",
+      "IsOwned": false
     },
     {
-      "text": "付",
-      "isOwned": false
+      "Text": "付",
+      "IsOwned": false
     },
     {
-      "text": "ツキ",
-      "isOwned": false
+      "Text": "ツキ",
+      "IsOwned": false
     },
     {
-      "text": "&nbsp; づき",
-      "isOwned": false
+      "Text": "&nbsp; づき",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 25,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 25,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "furnished-with/including | attached-to | impression/appearance | luck | sociality | under/assistant-(e.g.-to-a-manager) | soup-base",
-    "mnemonic": "You know that the kanji <ja>付</ja> means <kanji>attach</kanji> and words like <ja>付く</ja> mean \"to be attached.\" This has the same idea. When you see this attached to another word, for example, you might know that something is attached to something else, or perhaps <vocabulary>included</vocabulary> with it. For example, if you stay at a hotel room, maybe it is a breakfast<ja>付き</ja>, i.e. \"<vocabulary>including</vocabulary> breakfast.\"",
-    "readingMnemonic": "The reading comes from the reading of the kanji as well as from words like <ja>付く</ja> and <ja>付ける</ja>.",
-    "audio": [
+  "SourceData": {
+    "Answer": "furnished-with/including | attached-to | impression/appearance | luck | sociality | under/assistant-(e.g.-to-a-manager) | soup-base",
+    "Mnemonic": "You know that the kanji <ja>付</ja> means <kanji>attach</kanji> and words like <ja>付く</ja> mean \"to be attached.\" This has the same idea. When you see this attached to another word, for example, you might know that something is attached to something else, or perhaps <vocabulary>included</vocabulary> with it. For example, if you stay at a hotel room, maybe it is a breakfast<ja>付き</ja>, i.e. \"<vocabulary>including</vocabulary> breakfast.\"",
+    "ReadingMnemonic": "The reading comes from the reading of the kanji as well as from words like <ja>付く</ja> and <ja>付ける</ja>.",
+    "Audio": [
       {
-        "fileName": "〜付き_b.mp3",
-        "voiceGender": "male"
+        "FileName": "〜付き_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "〜付き_g.mp3",
-        "voiceGender": "female"
+        "FileName": "〜付き_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "55853a83-3823-4aa1-bbf2-edd10e05a12b",
-  "tags": [
+  "Id": "55853a83-3823-4aa1-bbf2-edd10e05a12b",
+  "Tags": [
     "source::wani::level::11"
   ]
 }

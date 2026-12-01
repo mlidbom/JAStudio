@@ -1,70 +1,70 @@
 {
-  "question": {
-    "text": "でかい",
-    "disambiguation": ""
+  "Question": {
+    "Text": "でかい",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "huge/big/gargantuan",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "huge/big/gargantuan",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "でかい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "デッカい",
-      "isOwned": false
+      "Text": "デッカい",
+      "IsOwned": false
     },
     {
-      "text": "デカい",
-      "isOwned": false
+      "Text": "デカい",
+      "IsOwned": false
     },
     {
-      "text": "でっかい",
-      "isOwned": false
+      "Text": "でっかい",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 46,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 46,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "huge/big/gargantuan",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "huge/big/gargantuan",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_でかい_でかい_2023-09-07-07-58-41.mp3"
+        "FileName": "yomichan_audio_でかい_でかい_2023-09-07-07-58-41.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "0de5ca3b-aadf-4d6c-b65b-de72e6747450",
-  "tags": [
+  "Id": "0de5ca3b-aadf-4d6c-b65b-de72e6747450",
+  "Tags": [
     "source::yomitan"
   ]
 }

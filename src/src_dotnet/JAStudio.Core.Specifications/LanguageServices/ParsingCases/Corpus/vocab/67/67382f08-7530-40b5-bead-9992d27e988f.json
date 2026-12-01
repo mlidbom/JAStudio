@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "話す",
-    "disambiguation": ""
+  "Question": {
+    "Text": "話す",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} talk/speak | tell/explain",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} talk/speak | tell/explain",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "はなす"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "咄す",
-      "isOwned": false
+      "Text": "咄す",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 281,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 281,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} talk/speak/converse/chat | tell/explain/narrate/mention/describe/discuss | speak-(a-language)",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>talk</kanji> so the verb version of this is <vocabulary>to talk</vocabulary> or <vocabulary>to speak</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nEvery time you try <vocabulary>to speak</vocabulary>, <ja>花</ja>s (<ja>はな</ja>) just sprout out of your mouth preventing you. Imagine your mouth full of flowers. Taste them, spit them out, and try to speak again. Same problem.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} talk/speak/converse/chat | tell/explain/narrate/mention/describe/discuss | speak-(a-language)",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>talk</kanji> so the verb version of this is <vocabulary>to talk</vocabulary> or <vocabulary>to speak</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nEvery time you try <vocabulary>to speak</vocabulary>, <ja>花</ja>s (<ja>はな</ja>) just sprout out of your mouth preventing you. Imagine your mouth full of flowers. Taste them, spit them out, and try to speak again. Same problem.",
+    "Audio": [
       {
-        "fileName": "話す_b.mp3",
-        "voiceGender": "male"
+        "FileName": "話す_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "話す_g.mp3",
-        "voiceGender": "female"
+        "FileName": "話す_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "67382f08-7530-40b5-bead-9992d27e988f",
-  "tags": [
+  "Id": "67382f08-7530-40b5-bead-9992d27e988f",
+  "Tags": [
     "source::wani::level::08"
   ]
 }

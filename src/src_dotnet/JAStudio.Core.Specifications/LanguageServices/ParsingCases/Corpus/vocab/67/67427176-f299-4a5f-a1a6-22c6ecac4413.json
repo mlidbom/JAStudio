@@ -1,83 +1,83 @@
 {
-  "question": {
-    "text": "バラ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "バラ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "rose",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "rose",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "バラ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "薔薇",
-      "isOwned": false
+      "Text": "薔薇",
+      "IsOwned": false
     },
     {
-      "text": "しょうび",
-      "isOwned": false
+      "Text": "しょうび",
+      "IsOwned": false
     },
     {
-      "text": "そうび",
-      "isOwned": false
+      "Text": "そうび",
+      "IsOwned": false
     },
     {
-      "text": "肋",
-      "isOwned": false
+      "Text": "肋",
+      "IsOwned": false
     },
     {
-      "text": "ばら",
-      "isOwned": false
+      "Text": "ばら",
+      "IsOwned": false
     },
     {
-      "text": "散",
-      "isOwned": false
+      "Text": "散",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 16,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 16,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>ばら</read>|<read>しょうび</read>|<read>そうび</read>:<tag><ja>薔薇</ja></tag>:: rose\n<read>ばら</read>:<tag><ja>散</ja></tag>:: loose-articles-(not-packaged-with-other-things)/bulk-items/individual-items | coins/small-change\n<read>ばら</read>:<tag><ja>肋</ja></tag>:: boneless-rib-(esp.-of-pork-or-beef)/boned-rib",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>ばら</read>|<read>しょうび</read>|<read>そうび</read>:<tag><ja>薔薇</ja></tag>:: rose\n<read>ばら</read>:<tag><ja>散</ja></tag>:: loose-articles-(not-packaged-with-other-things)/bulk-items/individual-items | coins/small-change\n<read>ばら</read>:<tag><ja>肋</ja></tag>:: boneless-rib-(esp.-of-pork-or-beef)/boned-rib",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-03-22-06-07-59-728.mp3"
+        "FileName": "yomitan_audio_2025-03-22-06-07-59-728.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "67427176-f299-4a5f-a1a6-22c6ecac4413",
-  "tags": [
+  "Id": "67427176-f299-4a5f-a1a6-22c6ecac4413",
+  "Tags": [
     "source::yomitan"
   ]
 }

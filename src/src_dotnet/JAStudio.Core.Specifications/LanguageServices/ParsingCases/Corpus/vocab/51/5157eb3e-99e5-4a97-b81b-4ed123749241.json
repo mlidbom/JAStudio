@@ -1,81 +1,81 @@
 {
-  "question": {
-    "text": "捕まえる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "捕まえる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} catch/capture/arrest | grab/grasp/clutch | catch-hold-of/stop/hail",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} catch/capture/arrest | grab/grasp/clutch | catch-hold-of/stop/hail",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "つかまえる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "掴まえる",
-      "isOwned": false
+      "Text": "掴まえる",
+      "IsOwned": false
     },
     {
-      "text": "捉まえる",
-      "isOwned": false
+      "Text": "捉まえる",
+      "IsOwned": false
     },
     {
-      "text": "つかまえる",
-      "isOwned": false
+      "Text": "つかまえる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 41,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 41,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "8u9Ewfly_400x400.jpeg",
-      "altText": "好きな人を捕まえる方法とは。 (@rio_319_) / X"
+      "FileName": "8u9Ewfly_400x400.jpeg",
+      "AltText": "好きな人を捕まえる方法とは。 (@rio_319_) / X"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "捕まる",
-        "disambiguation": ""
+        "Text": "捕まる",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} catch/capture/arrest/seize/restrain | grab/clutch/grasp/seize/hold-on-to | catch-hold-of-(someone)/stop-(e.g.-a-stranger-in-the-street)/hail-(a-taxi,-waiter,-etc.)/hold-(someone)-back/detain | towards-(someone)/at-(someone)/in-(someone's)-face",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} catch/capture/arrest/seize/restrain | grab/clutch/grasp/seize/hold-on-to | catch-hold-of-(someone)/stop-(e.g.-a-stranger-in-the-street)/hail-(a-taxi,-waiter,-etc.)/hold-(someone)-back/detain | towards-(someone)/at-(someone)/in-(someone's)-face",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_つかまえる_捕まえる_2023-09-19-15-41-00.mp3"
+        "FileName": "yomichan_audio_つかまえる_捕まえる_2023-09-19-15-41-00.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5157eb3e-99e5-4a97-b81b-4ed123749241",
-  "tags": [
+  "Id": "5157eb3e-99e5-4a97-b81b-4ed123749241",
+  "Tags": [
     "source::yomitan"
   ]
 }

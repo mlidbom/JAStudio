@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "付き合う",
-    "disambiguation": ""
+  "Question": {
+    "Text": "付き合う",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: associate-with/keep-company-with | go-out-with/date | go-along-with/follow-sb's-lead",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: associate-with/keep-company-with | go-out-with/date | go-along-with/follow-sb's-lead",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "付き",
-        "disambiguation": ""
+        "Text": "付き",
+        "Disambiguation": ""
       },
       {
-        "text": "合う",
-        "disambiguation": "masu"
+        "Text": "合う",
+        "Disambiguation": "masu"
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "つきあう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "付合う",
-      "isOwned": false
+      "Text": "付合う",
+      "IsOwned": false
     },
     {
-      "text": "つき合う",
-      "isOwned": false
+      "Text": "つき合う",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 62,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 62,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: associate-with/keep-company-with/go-out-with/go-steady-with/get-on-with | go-along-with/follow-someone's-lead/accompany-someone/compromise",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: associate-with/keep-company-with/go-out-with/go-steady-with/get-on-with | go-along-with/follow-someone's-lead/accompany-someone/compromise",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_つきあう_付き合う_2023-08-21-12-22-46.mp3"
+        "FileName": "yomichan_audio_つきあう_付き合う_2023-08-21-12-22-46.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "7a2446dd-71cf-414d-9f50-4741b83049d2",
-  "tags": [
+  "Id": "7a2446dd-71cf-414d-9f50-4741b83049d2",
+  "Tags": [
     "source::yomitan"
   ]
 }

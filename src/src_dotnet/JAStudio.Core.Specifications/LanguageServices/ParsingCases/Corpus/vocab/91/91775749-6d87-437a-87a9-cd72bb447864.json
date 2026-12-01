@@ -1,83 +1,83 @@
 {
-  "question": {
-    "text": "ばら撒く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ばら撒く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} hand-out/pass-around | spread/scatter/disseminate/broadcast | spend-recklessly",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{} hand-out/pass-around | spread/scatter/disseminate/broadcast | spend-recklessly",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "散",
-        "disambiguation": ""
+        "Text": "散",
+        "Disambiguation": ""
       },
       {
-        "text": "撒く",
-        "disambiguation": ""
+        "Text": "撒く",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ばらまく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-5ebf257917b142c99acbd9ee7e24aad25daac8fa4a26156de3f81dc9.mp3"
+      "FileName": "hypertts-5ebf257917b142c99acbd9ee7e24aad25daac8fa4a26156de3f81dc9.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "散播く",
-      "isOwned": false
+      "Text": "散播く",
+      "IsOwned": false
     },
     {
-      "text": "散蒔く",
-      "isOwned": false
+      "Text": "散蒔く",
+      "IsOwned": false
     },
     {
-      "text": "ばらまく",
-      "isOwned": false
+      "Text": "ばらまく",
+      "IsOwned": false
     },
     {
-      "text": "ばら蒔く",
-      "isOwned": false
+      "Text": "ばら蒔く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} scatter/disseminate-(e.g.-a-rumor)/spread-(e.g.-germs)/broadcast | distribute-widely-(e.g.-leaflets)/hand-out-freely/spend-recklessly",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to{} scatter/disseminate-(e.g.-a-rumor)/spread-(e.g.-germs)/broadcast | distribute-widely-(e.g.-leaflets)/hand-out-freely/spend-recklessly",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "91775749-6d87-437a-87a9-cd72bb447864",
-  "tags": [
+  "Id": "91775749-6d87-437a-87a9-cd72bb447864",
+  "Tags": [
     "source::yomitan"
   ]
 }

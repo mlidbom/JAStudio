@@ -1,77 +1,77 @@
 {
-  "question": {
-    "text": "笑う",
-    "disambiguation": ""
+  "Question": {
+    "Text": "笑う",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{:} laugh | smile | sneer/ridicule",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{:} laugh | smile | sneer/ridicule",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "わらう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "嗤う",
-      "isOwned": false
+      "Text": "嗤う",
+      "IsOwned": false
     },
     {
-      "text": "咲う",
-      "isOwned": false
+      "Text": "咲う",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 106,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "SentenceCount": 106,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "shutterstock_67651108.jpg",
-      "altText": "営業パーソンは商談で笑顔をつくれ。笑う気分でなくても口角をあげよ"
+      "FileName": "shutterstock_67651108.jpg",
+      "AltText": "営業パーソンは商談で笑顔をつくれ。笑う気分でなくても口角をあげよ"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: laugh | smile | {sneer/ridicule} | be-{dumbfounded/flabbergasted}",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>laugh</kanji> so the verb vocab version is <vocabulary>to laugh</vocabulary>.",
-    "readingMnemonic": "The reading is the same as the one you learned with the kanji. You can laugh freely, now!",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: laugh | smile | {sneer/ridicule} | be-{dumbfounded/flabbergasted}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>laugh</kanji> so the verb vocab version is <vocabulary>to laugh</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji. You can laugh freely, now!",
+    "Audio": [
       {
-        "fileName": "笑う_b.mp3",
-        "voiceGender": "male"
+        "FileName": "笑う_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "笑う_g.mp3",
-        "voiceGender": "female"
+        "FileName": "笑う_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "909921d4-4d6c-4913-844a-162826170138",
-  "tags": [
+  "Id": "909921d4-4d6c-4913-844a-162826170138",
+  "Tags": [
     "source::lyrics::未来のひとへ",
     "source::wani::level::16"
   ]

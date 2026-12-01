@@ -1,83 +1,83 @@
 {
-  "question": {
-    "text": "うとは",
-    "disambiguation": ""
+  "Question": {
+    "Text": "うとは",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>usu:incredulity/questioning</tag> {to-think-that}-_-{did/would-do}-_ | {about/regarding}-{when/if}-_-s",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>usu:incredulity/questioning</tag> {to-think-that}-_-{did/would-do}-_ | {about/regarding}-{when/if}-_-s",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "うと",
-        "disambiguation": ""
+        "Text": "うと",
+        "Disambiguation": ""
       },
       {
-        "text": "は",
-        "disambiguation": ""
+        "Text": "は",
+        "Disambiguation": ""
       },
       {
-        "text": "う",
-        "disambiguation": "non-past"
+        "Text": "う",
+        "Disambiguation": "non-past"
       },
       {
-        "text": "とは",
-        "disambiguation": ""
+        "Text": "とは",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "うとは"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-7fdb647b4c1f38ccc09c6be42254e619f4111ec3efc9c2b46f66b65e.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-7fdb647b4c1f38ccc09c6be42254e619f4111ec3efc9c2b46f66b65e.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 89,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Forms": [],
+  "SentenceCount": 89,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "required",
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [
+    "Flags": [
       "questionOverridesForm"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "2eab38a6-dfda-4a81-a391-f1b7df88b1f1",
-  "tags": [
+  "Id": "2eab38a6-dfda-4a81-a391-f1b7df88b1f1",
+  "Tags": [
     "source::jastudio"
   ]
 }

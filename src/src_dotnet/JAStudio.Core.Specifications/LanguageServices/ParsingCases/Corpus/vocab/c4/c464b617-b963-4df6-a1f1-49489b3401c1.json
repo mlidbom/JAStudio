@@ -1,131 +1,131 @@
 {
-  "question": {
-    "text": "すげー",
-    "disambiguation": ""
+  "Question": {
+    "Text": "すげー",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "incredible/unbelievable/terrific/impressive",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "incredible/unbelievable/terrific/impressive",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "すげー"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression",
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "Angel_Beats!_7_0.09.35.060-0.09.36.800.mp3"
+      "FileName": "Angel_Beats!_7_0.09.35.060-0.09.36.800.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "すっげー",
-      "isOwned": false
+      "Text": "すっげー",
+      "IsOwned": false
     },
     {
-      "text": "すげぇ",
-      "isOwned": false
+      "Text": "すげぇ",
+      "IsOwned": false
     },
     {
-      "text": "すげえ",
-      "isOwned": false
+      "Text": "すげえ",
+      "IsOwned": false
     },
     {
-      "text": "スッゲェ",
-      "isOwned": false
+      "Text": "スッゲェ",
+      "IsOwned": false
     },
     {
-      "text": "スンゲー",
-      "isOwned": false
+      "Text": "スンゲー",
+      "IsOwned": false
     },
     {
-      "text": "すんげぇ",
-      "isOwned": false
+      "Text": "すんげぇ",
+      "IsOwned": false
     },
     {
-      "text": "スッゲー",
-      "isOwned": false
+      "Text": "スッゲー",
+      "IsOwned": false
     },
     {
-      "text": "すんげー",
-      "isOwned": false
+      "Text": "すんげー",
+      "IsOwned": false
     },
     {
-      "text": "スゲイ",
-      "isOwned": false
+      "Text": "スゲイ",
+      "IsOwned": false
     },
     {
-      "text": "すっげぇ",
-      "isOwned": false
+      "Text": "すっげぇ",
+      "IsOwned": false
     },
     {
-      "text": "スゲエ",
-      "isOwned": false
+      "Text": "スゲエ",
+      "IsOwned": false
     },
     {
-      "text": "すんげえ",
-      "isOwned": false
+      "Text": "すんげえ",
+      "IsOwned": false
     },
     {
-      "text": "すげい",
-      "isOwned": false
+      "Text": "すげい",
+      "IsOwned": false
     },
     {
-      "text": "スゲー",
-      "isOwned": false
+      "Text": "スゲー",
+      "IsOwned": false
     },
     {
-      "text": "すっげえ",
-      "isOwned": false
+      "Text": "すっげえ",
+      "IsOwned": false
     },
     {
-      "text": "スッゲエ",
-      "isOwned": false
+      "Text": "スッゲエ",
+      "IsOwned": false
     },
     {
-      "text": "スンゲェ",
-      "isOwned": false
+      "Text": "スンゲェ",
+      "IsOwned": false
     },
     {
-      "text": "スゲェ",
-      "isOwned": false
+      "Text": "スゲェ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 28,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 28,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "incredible/unbelievable/terrific/impressive",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "incredible/unbelievable/terrific/impressive",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "c464b617-b963-4df6-a1f1-49489b3401c1",
-  "tags": [
+  "Id": "c464b617-b963-4df6-a1f1-49489b3401c1",
+  "Tags": [
     "source::yomitan"
   ]
 }

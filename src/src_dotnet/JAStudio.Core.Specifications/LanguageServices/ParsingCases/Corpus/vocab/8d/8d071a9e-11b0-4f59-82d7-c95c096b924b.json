@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "よ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "よ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "prt: <tag>s.end</tag>:<tag>{emphasis}</tag>/! | you-know | hey(!)/hold-on(!)",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "prt: <tag>s.end</tag>:<tag>{emphasis}</tag>/! | you-know | hey(!)/hold-on(!)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "よ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 4648,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=IWEok4Ivfyc\">CD:Sentence ender particles: ne, yo. na, kana, yone</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4648,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=IWEok4Ivfyc\">CD:Sentence ender particles: ne, yo. na, kana, yone</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "え",
-        "disambiguation": ""
+        "Text": "え",
+        "Disambiguation": ""
       },
       {
-        "text": "ろ",
-        "disambiguation": ""
+        "Text": "ろ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "hey/you | hey | hey/hold-on | yo/hey",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "hey/you | hey | hey/hold-on | yo/hey",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_よ_よ_2023-07-16-04-16-17.mp3"
+        "FileName": "yomichan_audio_よ_よ_2023-07-16-04-16-17.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "8d071a9e-11b0-4f59-82d7-c95c096b924b",
-  "tags": [
+  "Id": "8d071a9e-11b0-4f59-82d7-c95c096b924b",
+  "Tags": [
     "source::yomitan"
   ]
 }

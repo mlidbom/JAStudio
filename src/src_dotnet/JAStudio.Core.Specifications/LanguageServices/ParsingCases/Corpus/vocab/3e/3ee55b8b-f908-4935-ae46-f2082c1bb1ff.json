@@ -1,89 +1,89 @@
 {
-  "question": {
-    "text": "付く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "付く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: be:{attached/connected | imprinted | aquired | lit/turned-on | settled} | bear-fruit | take-root | accompany | side-with | possess...",
-  "explanation": "to be(come) attached/connected/adhering/sticking\ninterpreted very broadly and abstractly",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: be:{attached/connected | imprinted | aquired | lit/turned-on | settled} | bear-fruit | take-root | accompany | side-with | possess...",
+  "Explanation": "to be(come) attached/connected/adhering/sticking\ninterpreted very broadly and abstractly",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "つく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "つく",
-      "isOwned": false
+      "Text": "つく",
+      "IsOwned": false
     },
     {
-      "text": "着く",
-      "isOwned": false
+      "Text": "着く",
+      "IsOwned": false
     },
     {
-      "text": "点く",
-      "isOwned": false
+      "Text": "点く",
+      "IsOwned": false
     },
     {
-      "text": "就く",
-      "isOwned": false
+      "Text": "就く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 81,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 81,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "つける",
-        "disambiguation": ""
+        "Text": "つける",
+        "Disambiguation": ""
       },
       {
-        "text": "付ける",
-        "disambiguation": ""
+        "Text": "付ける",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to:{be-attached/be-connected-with/adhere/stick/cling} | to:{remain-imprinted/scar/stain/dye} | to:bear-(fruit,-interest,-etc.) | to:{be-acquired-(of-a-habit,-ability,-etc.)/increase-(of-strength,-etc.)} | to:take-root | to:{accompany/attend/follow/study-with} | to:{side-with/belong-to} | to:{possess/haunt} | to-be:{lit/lighted} | to-be:{settled/resolved/decided} | to-be:given-(of-a-name,-price,-etc.) | to-be:{sensed/perceived} | to-be:lucky | to{?}become-(a-state,-condition,-etc.)",
-    "mnemonic": "You know that the word <ja>付ける</ja> means \"to attach\" and you know that the kanji <ja>付</ja> means <kanji>attach</kanji>. So, this word probably has something to do with attaching. This is the intransitive version, though, where something is attached (and you're not doing the attaching). You can use the <ja>く</ja> as a hint. You see something attached on the wall. You say \"Coo'\"",
-    "readingMnemonic": "The reading can be derived from <ja>付ける</ja>, a word you should have seen a few levels ago. If you know that word's reading you should be able to figure out this word's reading as well (and vice versa).",
-    "audio": [
+  "SourceData": {
+    "Answer": "to:{be-attached/be-connected-with/adhere/stick/cling} | to:{remain-imprinted/scar/stain/dye} | to:bear-(fruit,-interest,-etc.) | to:{be-acquired-(of-a-habit,-ability,-etc.)/increase-(of-strength,-etc.)} | to:take-root | to:{accompany/attend/follow/study-with} | to:{side-with/belong-to} | to:{possess/haunt} | to-be:{lit/lighted} | to-be:{settled/resolved/decided} | to-be:given-(of-a-name,-price,-etc.) | to-be:{sensed/perceived} | to-be:lucky | to{?}become-(a-state,-condition,-etc.)",
+    "Mnemonic": "You know that the word <ja>付ける</ja> means \"to attach\" and you know that the kanji <ja>付</ja> means <kanji>attach</kanji>. So, this word probably has something to do with attaching. This is the intransitive version, though, where something is attached (and you're not doing the attaching). You can use the <ja>く</ja> as a hint. You see something attached on the wall. You say \"Coo'\"",
+    "ReadingMnemonic": "The reading can be derived from <ja>付ける</ja>, a word you should have seen a few levels ago. If you know that word's reading you should be able to figure out this word's reading as well (and vice versa).",
+    "Audio": [
       {
-        "fileName": "付く_b.mp3",
-        "voiceGender": "male"
+        "FileName": "付く_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "付く_g.mp3",
-        "voiceGender": "female"
+        "FileName": "付く_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "3ee55b8b-f908-4935-ae46-f2082c1bb1ff",
-  "tags": [
+  "Id": "3ee55b8b-f908-4935-ae46-f2082c1bb1ff",
+  "Tags": [
     "source::wani::level::09"
   ]
 }

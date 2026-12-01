@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "と言うと",
-    "disambiguation": ""
+  "Question": {
+    "Text": "と言うと",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "if-{one}-{were/had}-to-{say | hear} | when-_-{say/said}-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "if-{one}-{were/had}-to-{say | hear} | when-_-{say/said}-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "というと"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-4c1c865d2adfb7510b60b2f464d3ad19dcf2bb103aa60ac26ce188e2.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-4c1c865d2adfb7510b60b2f464d3ad19dcf2bb103aa60ac26ce188e2.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "というと",
-      "isOwned": false
+      "Text": "というと",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 7,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "when-it-comes-to-.../if-one-were-to-speak-of-.../when-one-hears-... | by-...-you-mean-.../when-you-say-...-you-mean-that-.../so-that-means | whenever-.../if-it's-...-then-(without-fail)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "when-it-comes-to-.../if-one-were-to-speak-of-.../when-one-hears-... | by-...-you-mean-.../when-you-say-...-you-mean-that-.../so-that-means | whenever-.../if-it's-...-then-(without-fail)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "9c7c76f8-38b1-4a41-a2ac-0d3b2cb91e0d",
-  "tags": [
+  "Id": "9c7c76f8-38b1-4a41-a2ac-0d3b2cb91e0d",
+  "Tags": [
     "source::jastudio"
   ]
 }

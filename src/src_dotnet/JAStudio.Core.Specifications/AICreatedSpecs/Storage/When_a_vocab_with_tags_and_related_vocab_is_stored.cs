@@ -33,8 +33,8 @@ public class When_a_vocab_with_tags_and_related_vocab_is_stored : SpecificationS
       });
 
       using var stored = JsonDocument.Parse(TheStoredFileOf(vocab));
-      _storedTags = [.. stored.RootElement.GetProperty("tags").EnumerateArray().Select(it => it.GetString())];
-      _storedConfusedWith = [.. stored.RootElement.GetProperty("relatedVocab").GetProperty("confusedWith").EnumerateArray().Select(it => it.GetProperty("text").GetString())];
+      _storedTags = [.. stored.RootElement.GetProperty("Tags").EnumerateArray().Select(it => it.GetString())];
+      _storedConfusedWith = [.. stored.RootElement.GetProperty("RelatedVocab").GetProperty("ConfusedWith").EnumerateArray().Select(it => it.GetProperty("Text").GetString())];
    }
 
    [XF] public void its_tags_are_in_ordinal_order_capitals_before_lower_case() => _storedTags.Must().SequenceEqual(["Zebra", "apple"]);

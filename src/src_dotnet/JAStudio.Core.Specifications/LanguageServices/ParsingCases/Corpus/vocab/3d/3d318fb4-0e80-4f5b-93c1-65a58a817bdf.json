@@ -1,73 +1,73 @@
 {
-  "question": {
-    "text": "何なんだろう",
-    "disambiguation": ""
+  "Question": {
+    "Text": "何なんだろう",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "I-wonder-what-{in-the-world/the-heck}-{is}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "I-wonder-what-{in-the-world/the-heck}-{is}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "何なん",
-        "disambiguation": ""
+        "Text": "何なん",
+        "Disambiguation": ""
       },
       {
-        "text": "だろう",
-        "disambiguation": ""
+        "Text": "だろう",
+        "Disambiguation": ""
       }
     ],
-    "alternative": [
+    "Alternative": [
       {
-        "text": "なんだ",
-        "disambiguation": ""
+        "Text": "なんだ",
+        "Disambiguation": ""
       }
     ]
   },
-  "readings": [
+  "Readings": [
     "なんなんだろう"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-e7869f37d49e1b8554b98cadab70d4e9a21d5b3ae24a427a61c6fcdb.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-e7869f37d49e1b8554b98cadab70d4e9a21d5b3ae24a427a61c6fcdb.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 3,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "3d318fb4-0e80-4f5b-93c1-65a58a817bdf",
-  "tags": [
+  "Id": "3d318fb4-0e80-4f5b-93c1-65a58a817bdf",
+  "Tags": [
     "source::jastudio"
   ]
 }

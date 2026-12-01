@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "にして",
-    "disambiguation": ""
+  "Question": {
+    "Text": "にして",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "{turn-into/decide-on/be}-and | as-_ | (even)-{as/turned-into/at-_-stage}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "{turn-into/decide-on/be}-and | as-_ | (even)-{as/turned-into/at-_-stage}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "にする",
-        "disambiguation": ""
+        "Text": "にする",
+        "Disambiguation": ""
       },
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "にして"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 232,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 232,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "only/just-because | although/even | at-(place,-time)/in-(time-span) | and-then/moreover/furthermore",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "only/just-because | although/even | at-(place,-time)/in-(time-span) | and-then/moreover/furthermore",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-07-04-01-29-11-935.mp3"
+        "FileName": "yomitan_audio_2024-07-04-01-29-11-935.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "6f8f126e-3da8-4e09-b283-9023e53a138f",
-  "tags": [
+  "Id": "6f8f126e-3da8-4e09-b283-9023e53a138f",
+  "Tags": [
     "source::yomitan"
   ]
 }

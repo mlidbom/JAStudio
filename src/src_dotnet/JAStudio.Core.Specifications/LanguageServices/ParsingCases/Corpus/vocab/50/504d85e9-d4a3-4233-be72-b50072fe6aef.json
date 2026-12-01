@@ -1,64 +1,64 @@
 {
-  "question": {
-    "text": "止め",
-    "disambiguation": ""
+  "Question": {
+    "Text": "止め",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "stop/discontinuance/cessation | end/finish/conclusion",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "stop/discontinuance/cessation | end/finish/conclusion",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "やめ",
     "とめ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-059d327ec5183eba50d4697645d58c4e8a7adb3947334f3c741eb06c.mp3"
+      "FileName": "hypertts-059d327ec5183eba50d4697645d58c4e8a7adb3947334f3c741eb06c.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "やめ",
-      "isOwned": false
+      "Text": "やめ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 22,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 22,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "(a)-stop-(e.g.-in-a-timber-joint,-or-at-the-end-of-a-kanji-stroke) | remaining-(e.g.-poste-restante) | forty-five-degree-angle",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "(a)-stop-(e.g.-in-a-timber-joint,-or-at-the-end-of-a-kanji-stroke) | remaining-(e.g.-poste-restante) | forty-five-degree-angle",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "504d85e9-d4a3-4233-be72-b50072fe6aef",
-  "tags": [
+  "Id": "504d85e9-d4a3-4233-be72-b50072fe6aef",
+  "Tags": [
     "source::yomitan"
   ]
 }

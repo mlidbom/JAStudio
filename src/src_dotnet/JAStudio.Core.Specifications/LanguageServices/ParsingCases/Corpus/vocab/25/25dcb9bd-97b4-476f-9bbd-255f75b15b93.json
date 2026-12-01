@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "楽しむ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "楽しむ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{}  enjoy/take-pleasure-in/have-fun",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{}  enjoy/take-pleasure-in/have-fun",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たのしむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "楽む",
-      "isOwned": false
+      "Text": "楽む",
+      "IsOwned": false
     },
     {
-      "text": "愉しむ",
-      "isOwned": false
+      "Text": "愉しむ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 49,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 49,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}enjoy-(oneself)",
-    "mnemonic": "You've hopefully seen the word <ja>楽しい</ja>, which means \"fun.\" Now you're going to figure out the verb version (ends in an <ja>う</ja> sound, right?) of it. That would be <vocabulary>to enjoy</vocabulary>. Speaking of which, I hope you're enjoying WaniKani so far!",
-    "readingMnemonic": "The reading is the same as the word <ja>楽しい</ja>, so be sure to know that word and you'll be able to apply it over here.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{?}enjoy-(oneself)",
+    "Mnemonic": "You've hopefully seen the word <ja>楽しい</ja>, which means \"fun.\" Now you're going to figure out the verb version (ends in an <ja>う</ja> sound, right?) of it. That would be <vocabulary>to enjoy</vocabulary>. Speaking of which, I hope you're enjoying WaniKani so far!",
+    "ReadingMnemonic": "The reading is the same as the word <ja>楽しい</ja>, so be sure to know that word and you'll be able to apply it over here.",
+    "Audio": [
       {
-        "fileName": "楽しむ_b.mp3",
-        "voiceGender": "male"
+        "FileName": "楽しむ_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "楽しむ_g.mp3",
-        "voiceGender": "female"
+        "FileName": "楽しむ_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "25dcb9bd-97b4-476f-9bbd-255f75b15b93",
-  "tags": [
+  "Id": "25dcb9bd-97b4-476f-9bbd-255f75b15b93",
+  "Tags": [
     "source::wani::level::10"
   ]
 }

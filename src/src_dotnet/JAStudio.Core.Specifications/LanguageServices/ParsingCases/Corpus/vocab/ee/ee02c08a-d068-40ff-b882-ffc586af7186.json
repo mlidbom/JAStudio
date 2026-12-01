@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "聞く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "聞く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} hear | listen | ask/enquire | hear-about | follow-{advice/order}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} hear | listen | ask/enquire | hear-about | follow-{advice/order}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "聴く",
-      "isOwned": false
+      "Text": "聴く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 491,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 491,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} hear | listen-(e.g.-to-music) | ask/enquire/query | hear-about/hear-of/learn-of | follow-(advice,-order,-etc.)/obey/listen-to/comply-with | hear-(e.g.-a-plea)/grant-(a-request)/accept-(e.g.-an-argument)/give-consideration-to | smell-(esp.-incense)/sample-(a-fragrance) | taste-(alcohol)/try",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>hear</kanji> so the vocab verb version is <vocabulary>to hear</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou need <vocabulary>to hear</vocabulary> something very important, but you can't. In order to hear, you have to take a <reading>key</reading> (<ja>き</ja>) and unlock the doors covering your ears. Go ahead and imagine yourself doing that, focusing on the key.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} hear | listen-(e.g.-to-music) | ask/enquire/query | hear-about/hear-of/learn-of | follow-(advice,-order,-etc.)/obey/listen-to/comply-with | hear-(e.g.-a-plea)/grant-(a-request)/accept-(e.g.-an-argument)/give-consideration-to | smell-(esp.-incense)/sample-(a-fragrance) | taste-(alcohol)/try",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>hear</kanji> so the vocab verb version is <vocabulary>to hear</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou need <vocabulary>to hear</vocabulary> something very important, but you can't. In order to hear, you have to take a <reading>key</reading> (<ja>き</ja>) and unlock the doors covering your ears. Go ahead and imagine yourself doing that, focusing on the key.",
+    "Audio": [
       {
-        "fileName": "聞く_b.mp3",
-        "voiceGender": "male"
+        "FileName": "聞く_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "聞く_g.mp3",
-        "voiceGender": "female"
+        "FileName": "聞く_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ee02c08a-d068-40ff-b882-ffc586af7186",
-  "tags": [
+  "Id": "ee02c08a-d068-40ff-b882-ffc586af7186",
+  "Tags": [
     "source::wani::level::10"
   ]
 }

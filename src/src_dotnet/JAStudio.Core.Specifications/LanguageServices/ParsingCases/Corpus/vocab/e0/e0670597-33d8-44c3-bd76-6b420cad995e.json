@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "きれる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "きれる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>aux:</tag>to-be-able-to: do-completely/complete",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>aux:</tag>to-be-able-to: do-completely/complete",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "きる",
-        "disambiguation": ""
+        "Text": "きる",
+        "Disambiguation": ""
       },
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きれる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "ichidan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 19,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to:{break/snap/be-cut/split/crack} | to-be:injured | to:{wear-out/be-worn-out} | to:{break/burst/collapse} | to:{wear-off/stop-working/go-dead} | to:{expire-(time-limit,-etc.)/run-out/become-due} | to:{run-out-(of-stock,-etc.)/be-exhausted/be-used-up/be-sold-out/be-out-of} | to:{be-broken-off-(e.g.-of-a-relationship)/break-up/have-severed-ties/be-cut-off/be-disconnected} | to:{cut-well/be-sharp} | to-be:{sharp-minded/keen/shrewd/quick-witted/able} | to:{be-short-of/drop-under-(a-certain-figure)/beat-(e.g.-a-record-time)} | to:dry-off | to:{curve/veer} | to:shuffle-(cards) | to:{get-angry/snap/blow-one's-top/lose-one's-temper/flip} | to-be:able-to-do-completely",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to:{break/snap/be-cut/split/crack} | to-be:injured | to:{wear-out/be-worn-out} | to:{break/burst/collapse} | to:{wear-off/stop-working/go-dead} | to:{expire-(time-limit,-etc.)/run-out/become-due} | to:{run-out-(of-stock,-etc.)/be-exhausted/be-used-up/be-sold-out/be-out-of} | to:{be-broken-off-(e.g.-of-a-relationship)/break-up/have-severed-ties/be-cut-off/be-disconnected} | to:{cut-well/be-sharp} | to-be:{sharp-minded/keen/shrewd/quick-witted/able} | to:{be-short-of/drop-under-(a-certain-figure)/beat-(e.g.-a-record-time)} | to:dry-off | to:{curve/veer} | to:shuffle-(cards) | to:{get-angry/snap/blow-one's-top/lose-one's-temper/flip} | to-be:able-to-do-completely",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-05-27-18-06-18-398.mp3"
+        "FileName": "yomitan_audio_2025-05-27-18-06-18-398.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e0670597-33d8-44c3-bd76-6b420cad995e",
-  "tags": [
+  "Id": "e0670597-33d8-44c3-bd76-6b420cad995e",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::yomitan"
   ]

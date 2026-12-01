@@ -1,80 +1,80 @@
 {
-  "question": {
-    "text": "出ていく",
-    "disambiguation": ""
+  "Question": {
+    "Text": "出ていく",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: go-out-and-away/leave",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: go-out-and-away/leave",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "出る",
-        "disambiguation": ""
+        "Text": "出る",
+        "Disambiguation": ""
       },
       {
-        "text": "ていく",
-        "disambiguation": ""
+        "Text": "ていく",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "でていく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "special-class"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "ATTS 出ていく (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "ATTS 出ていく (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "出て行く",
-      "isOwned": false
+      "Text": "出て行く",
+      "IsOwned": false
     },
     {
-      "text": "出てゆく",
-      "isOwned": false
+      "Text": "出てゆく",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 40,
-  "technicalNotes": "Make detection of godan imperatives work with this word",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 40,
+  "TechnicalNotes": "Make detection of godan imperatives work with this word",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{go-out-and-away/leave}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to{?}{go-out-and-away/leave}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "ca969fa9-98b6-4bc9-b932-f881397504b4",
-  "tags": [
+  "Id": "ca969fa9-98b6-4bc9-b932-f881397504b4",
+  "Tags": [
     "-::TODO",
     "source::yomitan"
   ]

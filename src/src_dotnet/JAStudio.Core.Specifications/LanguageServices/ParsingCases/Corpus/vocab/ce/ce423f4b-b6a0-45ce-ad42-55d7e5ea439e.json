@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "なさる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なさる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>honorific:</tag> to{} do",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>honorific:</tag> to{} do",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なさる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "special-class-aru",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "為さる",
-      "isOwned": false
+      "Text": "為さる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 170,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": [
+  "SentenceCount": 170,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": [
       "なさい"
     ]
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} do",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} do",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-08-07-10-53-10-142.mp3"
+        "FileName": "yomitan_audio_2024-08-07-10-53-10-142.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ce423f4b-b6a0-45ce-ad42-55d7e5ea439e",
-  "tags": [
+  "Id": "ce423f4b-b6a0-45ce-ad42-55d7e5ea439e",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,77 +1,77 @@
 {
-  "question": {
-    "text": "止める",
-    "disambiguation": ""
+  "Question": {
+    "Text": "止める",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<read>とめる:</read> to{} stop-{somebody/something}: turn-off | park | prevent/suppress/hold-back | dissuade/forbid | detain\n<read>やめる:</read>　to{} stop-an-activity: cease/end/quit | cancel/abandon/give-up",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<read>とめる:</read> to{} stop-{somebody/something}: turn-off | park | prevent/suppress/hold-back | dissuade/forbid | detain\n<read>やめる:</read>　to{} stop-an-activity: cease/end/quit | cancel/abandon/give-up",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "とめる",
     "やめる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "留める",
-      "isOwned": false
+      "Text": "留める",
+      "IsOwned": false
     },
     {
-      "text": "停める",
-      "isOwned": false
+      "Text": "停める",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 97,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 97,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "止まる",
-        "disambiguation": ""
+        "Text": "止まる",
+        "Disambiguation": ""
       },
       {
-        "text": "止む",
-        "disambiguation": ""
+        "Text": "止む",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>とめる</read>:: to{} stop/turn-off | park | prevent/suppress-(a-cough)/hold-back-(tears)/hold-(one's-breath)/relieve-(pain) | stop-(someone-from-doing-something)/dissuade/forbid/prohibit | notice/be-aware-of/concentrate-on/pay-attention-to/remember/bear-in-mind | fix-(in-place)/fasten/tack/pin/nail/button/staple | detain/keep-in-custody\n<read>やめる</read>:: to{} stop-(an-activity)/cease/discontinue/end/quit | cancel/abandon/give-up/abolish/abstain/refrain",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>とめる</read>:: to{} stop/turn-off | park | prevent/suppress-(a-cough)/hold-back-(tears)/hold-(one's-breath)/relieve-(pain) | stop-(someone-from-doing-something)/dissuade/forbid/prohibit | notice/be-aware-of/concentrate-on/pay-attention-to/remember/bear-in-mind | fix-(in-place)/fasten/tack/pin/nail/button/staple | detain/keep-in-custody\n<read>やめる</read>:: to{} stop-(an-activity)/cease/discontinue/end/quit | cancel/abandon/give-up/abolish/abstain/refrain",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2026-00-16-11-13-38-451.mp3"
+        "FileName": "yomitan_audio_2026-00-16-11-13-38-451.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e5de34e0-ad94-4a63-aac6-ed79b969f62a",
-  "tags": [
+  "Id": "e5de34e0-ad94-4a63-aac6-ed79b969f62a",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::yomitan"
   ]

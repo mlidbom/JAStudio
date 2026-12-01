@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "逆",
-    "disambiguation": ""
+  "Question": {
+    "Text": "逆",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag><read>ぎゃく</read>:</tag> (the)-{reverse/opposite/other-way-around | converse | <tag>pre:</tag> inverse\n<tag><read>さか</read>:</tag> <tag>pre:</tag>inverse/reverse",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag><read>ぎゃく</read>:</tag> (the)-{reverse/opposite/other-way-around | converse | <tag>pre:</tag> inverse\n<tag><read>さか</read>:</tag> <tag>pre:</tag>inverse/reverse",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ぎゃく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "na-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 19,
-  "technicalNotes": "",
-  "references": "",
-  "images": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
     {
-      "fileName": "rhinoceros-782278_1280-1200x675.jpg",
-      "altText": "逆」は英語で何て言う？反対、逆さま、逆に等、意味ごとに詳しく解説| Kimini英会話"
+      "FileName": "rhinoceros-782278_1280-1200x675.jpg",
+      "AltText": "逆」は英語で何て言う？反対、逆さま、逆に等、意味ごとに詳しく解説| Kimini英会話"
     }
   ],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "reverse/opposite | converse-(of-a-hypothesis,-etc.) | inverse-(function)",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is the same as what you learned with the kanji as well. Lucky! <kanji>Reverse</kanji> face time!",
-    "audio": [
+  "SourceData": {
+    "Answer": "reverse/opposite | converse-(of-a-hypothesis,-etc.) | inverse-(function)",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as what you learned with the kanji as well. Lucky! <kanji>Reverse</kanji> face time!",
+    "Audio": [
       {
-        "fileName": "逆_b.mp3",
-        "voiceGender": "male"
+        "FileName": "逆_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "逆_g.mp3",
-        "voiceGender": "female"
+        "FileName": "逆_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5c4e35d4-953f-4e9f-833e-078aa8358d80",
-  "tags": [
+  "Id": "5c4e35d4-953f-4e9f-833e-078aa8358d80",
+  "Tags": [
     "source::wani::level::28"
   ]
 }

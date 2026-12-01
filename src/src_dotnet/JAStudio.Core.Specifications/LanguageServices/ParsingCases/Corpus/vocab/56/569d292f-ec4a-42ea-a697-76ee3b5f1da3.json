@@ -1,80 +1,80 @@
 {
-  "question": {
-    "text": "うまい",
-    "disambiguation": ""
+  "Question": {
+    "Text": "うまい",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "good-{taste | skill-level | deal | idea | luck}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "good-{taste | skill-level | deal | idea | luck}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "うまい",
     "うま"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "旨い_b.mp3",
-      "voiceGender": "male"
+      "FileName": "旨い_b.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "旨い_g.mp3",
-      "voiceGender": "female"
+      "FileName": "旨い_g.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "旨い",
-      "isOwned": false
+      "Text": "旨い",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 155,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 155,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "forbidden",
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "condition": {
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "fact": "singleToken"
         }
       ]
     },
-    "yieldToSurface": [
+    "YieldToSurface": [
       "うまく"
     ]
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "skillful/skilful/clever/expert/wise/successful | delicious/appetizing/appetising/tasty | fortunate/splendid/promising",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>delicious</kanji>? It's <vocabulary>delicious</vocabulary>. It also means \"<vocabulary>skillful</vocabulary>\" and \"<vocabulary>clever</vocabulary>\" as well, because delicious things are skillfully delicious, right?",
-    "readingMnemonic": "What's especially delicious? <reading>Horse</reading> (<ja>うま</ja>) is delicious. Mmm, that delicious horse.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "skillful/skilful/clever/expert/wise/successful | delicious/appetizing/appetising/tasty | fortunate/splendid/promising",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>delicious</kanji>? It's <vocabulary>delicious</vocabulary>. It also means \"<vocabulary>skillful</vocabulary>\" and \"<vocabulary>clever</vocabulary>\" as well, because delicious things are skillfully delicious, right?",
+    "ReadingMnemonic": "What's especially delicious? <reading>Horse</reading> (<ja>うま</ja>) is delicious. Mmm, that delicious horse.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "569d292f-ec4a-42ea-a697-76ee3b5f1da3",
-  "tags": [
+  "Id": "569d292f-ec4a-42ea-a697-76ee3b5f1da3",
+  "Tags": [
     "source::jastudio"
   ]
 }

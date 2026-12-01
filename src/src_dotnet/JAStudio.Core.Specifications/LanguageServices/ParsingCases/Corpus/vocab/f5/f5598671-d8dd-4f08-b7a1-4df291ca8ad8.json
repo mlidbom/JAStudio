@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "ちゃ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ちゃ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>{emphatic}:</tag> if-_/as-for-doing-_ | one-after-another",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>{emphatic}:</tag> if-_/as-for-doing-_ | one-after-another",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ちゃ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "ちゃあ",
-      "isOwned": false
+      "Text": "ちゃあ",
+      "IsOwned": false
     },
     {
-      "text": "ては",
-      "isOwned": false
+      "Text": "ては",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 139,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 139,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "if-(an-action,-etc.) | since-.../if-you-are-going-to-... | one-after-another/indicates-repeated-action | adds-emphasis",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "if-(an-action,-etc.) | since-.../if-you-are-going-to-... | one-after-another/indicates-repeated-action | adds-emphasis",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-05-23-23-56-25-741.mp3"
+        "FileName": "yomitan_audio_2024-05-23-23-56-25-741.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "f5598671-d8dd-4f08-b7a1-4df291ca8ad8",
-  "tags": [
+  "Id": "f5598671-d8dd-4f08-b7a1-4df291ca8ad8",
+  "Tags": [
     "source::yomitan"
   ]
 }

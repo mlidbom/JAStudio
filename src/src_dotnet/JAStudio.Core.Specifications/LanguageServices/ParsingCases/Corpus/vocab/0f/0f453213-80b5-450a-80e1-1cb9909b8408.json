@@ -1,65 +1,65 @@
 {
-  "question": {
-    "text": "たり",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たり",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "and-such/etc | or-something | !or-anything",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "and-such/etc | or-something | !or-anything",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たり"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "だり",
-      "isOwned": false
+      "Text": "だり",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 221,
-  "technicalNotes": "",
-  "references": "<a href=\"https://japanese.stackexchange.com/questions/52637/what-does-%e8%89%af%e3%81%84%e3%81%a8%e3%81%93%e3%82%8d%e3%81%a0%e3%81%a3%e3%81%9f%e3%82%8a%e3%81%99%e3%82%8b-mean-in-this-sentence\">grammar ... だったりする</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 221,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://japanese.stackexchange.com/questions/52637/what-does-%e8%89%af%e3%81%84%e3%81%a8%e3%81%93%e3%82%8d%e3%81%a0%e3%81%a3%e3%81%9f%e3%82%8a%e3%81%99%e3%82%8b-mean-in-this-sentence\">grammar ... だったりする</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "-ing-and--ing-(e.g.-\"coming-and-going\") | doing-such-things-as... | expresses-a-command | to-be | indicates-completion-or-continuation-of-an-action",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "-ing-and--ing-(e.g.-\"coming-and-going\") | doing-such-things-as... | expresses-a-command | to-be | indicates-completion-or-continuation-of-an-action",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_たり_たり_2023-07-22-13-08-28.mp3"
+        "FileName": "yomichan_audio_たり_たり_2023-07-22-13-08-28.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "0f453213-80b5-450a-80e1-1cb9909b8408",
-  "tags": [
+  "Id": "0f453213-80b5-450a-80e1-1cb9909b8408",
+  "Tags": [
     "source::yomitan"
   ]
 }

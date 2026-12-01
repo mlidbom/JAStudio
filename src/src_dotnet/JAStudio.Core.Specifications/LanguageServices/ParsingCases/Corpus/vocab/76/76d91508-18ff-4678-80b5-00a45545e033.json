@@ -1,76 +1,76 @@
 {
-  "question": {
-    "text": "目",
-    "disambiguation": ""
+  "Question": {
+    "Text": "目",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "eye(sight) | look/stare | <tag>suff:</tag>nth/no/number   .....",
-  "explanation": "more everyday than <ja>眼</ja>. Less fancy-pants:formal/literary/poetic/technical",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "eye(sight) | look/stare | <tag>suff:</tag>nth/no/number   .....",
+  "Explanation": "more everyday than <ja>眼</ja>. Less fancy-pants:formal/literary/poetic/technical",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "め"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": false,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": false,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "眼",
-      "isOwned": false
+      "Text": "眼",
+      "IsOwned": false
     },
     {
-      "text": "め",
-      "isOwned": false
+      "Text": "め",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 256,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 256,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "眼",
-        "disambiguation": ""
+        "Text": "眼",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "eye/eyeball | eyesight/sight/vision | look/stare/gaze/glance | notice/attention/observation/eyes-(of-the-world,-public,-etc.) | an-experience | viewpoint | discrimination/discernment/judgement/eye-(e.g.-for-quality) | appearance | chance-to-succeed/possibility | spacing-(between-crossed-strands-of-a-net,-mesh,-etc.)/opening/stitch/texture/weave | grain-(of-wood) | eye-(of-a-storm,-needle,-etc.) | intersection-(on-a-go-board)/square-(on-a-chess-board) | dot-(on-a-dice)/pip/rolled-number | graduation/division-(of-a-scale) | tooth-(of-a-saw,-comb,-etc.) | ordinal-number-suffix | somewhat/-ish | point-(e.g.-of-change)",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "The reading is the same as the one you learned for the kanji, meaning you should already know it!",
-    "audio": [
+  "SourceData": {
+    "Answer": "eye/eyeball | eyesight/sight/vision | look/stare/gaze/glance | notice/attention/observation/eyes-(of-the-world,-public,-etc.) | an-experience | viewpoint | discrimination/discernment/judgement/eye-(e.g.-for-quality) | appearance | chance-to-succeed/possibility | spacing-(between-crossed-strands-of-a-net,-mesh,-etc.)/opening/stitch/texture/weave | grain-(of-wood) | eye-(of-a-storm,-needle,-etc.) | intersection-(on-a-go-board)/square-(on-a-chess-board) | dot-(on-a-dice)/pip/rolled-number | graduation/division-(of-a-scale) | tooth-(of-a-saw,-comb,-etc.) | ordinal-number-suffix | somewhat/-ish | point-(e.g.-of-change)",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as the one you learned for the kanji, meaning you should already know it!",
+    "Audio": [
       {
-        "fileName": "目_b.mp3",
-        "voiceGender": "male"
+        "FileName": "目_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "目_g.mp3",
-        "voiceGender": "female"
+        "FileName": "目_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "76d91508-18ff-4678-80b5-00a45545e033",
-  "tags": [
+  "Id": "76d91508-18ff-4678-80b5-00a45545e033",
+  "Tags": [
     "source::wani::level::02"
   ]
 }

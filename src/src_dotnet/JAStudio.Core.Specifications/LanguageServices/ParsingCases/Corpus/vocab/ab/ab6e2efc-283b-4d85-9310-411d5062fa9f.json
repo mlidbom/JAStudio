@@ -1,64 +1,64 @@
 {
-  "question": {
-    "text": "すぐ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "すぐ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "right-away/immediately | soon/shortly | easily/readily | /nearby/just- | frank",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "right-away/immediately | soon/shortly | easily/readily | /nearby/just- | frank",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "すぐ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb",
     "na-adjective",
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "直ぐ",
-      "isOwned": false
+      "Text": "直ぐ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 197,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 197,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "immediately/at-once/right-away/directly | soon/before-long/shortly | easily/readily/without-difficulty | right-(near)/nearby/just-(handy) | honest/upright/frank/straightforward",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "immediately/at-once/right-away/directly | soon/before-long/shortly | easily/readily/without-difficulty | right-(near)/nearby/just-(handy) | honest/upright/frank/straightforward",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "4cf9ed1073a1b50e7da433256510d28c-951e29df42fde2a9e2e168d12f0b2661f54d1c69.mp3"
+        "FileName": "4cf9ed1073a1b50e7da433256510d28c-951e29df42fde2a9e2e168d12f0b2661f54d1c69.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ab6e2efc-283b-4d85-9310-411d5062fa9f",
-  "tags": [
+  "Id": "ab6e2efc-283b-4d85-9310-411d5062fa9f",
+  "Tags": [
     "source::core2000::step01"
   ]
 }

@@ -1,88 +1,88 @@
 {
-  "question": {
-    "text": "られない",
-    "disambiguation": ""
+  "Question": {
+    "Text": "られない",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "can't/cannot | doesn't-get/isn't",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "can't/cannot | doesn't-get/isn't",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "られる",
-        "disambiguation": ""
+        "Text": "られる",
+        "Disambiguation": ""
       },
       {
-        "text": "ない",
-        "disambiguation": ""
+        "Text": "ない",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "られない"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-a43e57abcc1f062e144bcf49db5111705c8ea27fb0847b9ea918fe7a.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-a43e57abcc1f062e144bcf49db5111705c8ea27fb0847b9ea918fe7a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "られん",
-      "isOwned": false
+      "Text": "られん",
+      "IsOwned": false
     },
     {
-      "text": "られぬ",
-      "isOwned": false
+      "Text": "られぬ",
+      "IsOwned": false
     },
     {
-      "text": "られず",
-      "isOwned": false
+      "Text": "られず",
+      "IsOwned": false
     },
     {
-      "text": "られません",
-      "isOwned": false
+      "Text": "られません",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 159,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 159,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "ef567631-2987-4056-a05a-2c228b721529",
-  "tags": [
+  "Id": "ef567631-2987-4056-a05a-2c228b721529",
+  "Tags": [
     "source::jastudio"
   ]
 }

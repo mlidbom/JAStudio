@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "貸し",
-    "disambiguation": ""
+  "Question": {
+    "Text": "貸し",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "debt/loan | debt/favor/obligation | <tag>pre:</tag>rental",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "debt/loan | debt/favor/obligation | <tag>pre:</tag>rental",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かし"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "貸",
-      "isOwned": false
+      "Text": "貸",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 5,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "loan/lending | favor/favour/debt/obligation | creditor/method-of-lending/credit-side",
-    "mnemonic": "To lend or to rent is <ja>貸す</ja>. This is the noun version of that, used as a prefix. It is something that has been rented, a <vocabulary>rental</vocabulary>.",
-    "readingMnemonic": "The reading is the same as <ja>貸す</ja>.",
-    "audio": [
+  "SourceData": {
+    "Answer": "loan/lending | favor/favour/debt/obligation | creditor/method-of-lending/credit-side",
+    "Mnemonic": "To lend or to rent is <ja>貸す</ja>. This is the noun version of that, used as a prefix. It is something that has been rented, a <vocabulary>rental</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as <ja>貸す</ja>.",
+    "Audio": [
       {
-        "fileName": "Wani_5289_male.mp3",
-        "voiceGender": "male"
+        "FileName": "Wani_5289_male.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "Wani_5289_female.mp3",
-        "voiceGender": "female"
+        "FileName": "Wani_5289_female.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "d4a5550f-0d6d-4433-a308-b1021938abc9",
-  "tags": [
+  "Id": "d4a5550f-0d6d-4433-a308-b1021938abc9",
+  "Tags": [
     "source::wani::level::29"
   ]
 }

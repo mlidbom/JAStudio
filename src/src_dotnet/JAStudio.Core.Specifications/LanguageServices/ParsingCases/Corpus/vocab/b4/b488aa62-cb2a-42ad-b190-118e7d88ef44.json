@@ -1,34 +1,34 @@
 {
-  "question": {
-    "text": "ぜ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ぜ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>male:sent.end:</tag> I-can-tell-you<tag> (light-force/emphasis)</tag> |  heh <tag>(ironic|threatening)</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>male:sent.end:</tag> I-can-tell-you<tag> (light-force/emphasis)</tag> |  heh <tag>(ironic|threatening)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ぜ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 127,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 127,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -37,30 +37,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "I-can-tell-you | heh",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "I-can-tell-you | heh",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ぜ_ぜ_2023-09-17-14-22-09.mp3"
+        "FileName": "yomichan_audio_ぜ_ぜ_2023-09-17-14-22-09.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b488aa62-cb2a-42ad-b190-118e7d88ef44",
-  "tags": [
+  "Id": "b488aa62-cb2a-42ad-b190-118e7d88ef44",
+  "Tags": [
     "source::yomitan"
   ]
 }

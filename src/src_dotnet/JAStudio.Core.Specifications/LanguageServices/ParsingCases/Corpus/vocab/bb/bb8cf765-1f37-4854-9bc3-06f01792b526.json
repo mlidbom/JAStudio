@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "いいえ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "いいえ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "no | you're-welcome/not-at-all/don't-mention-it",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "no | you're-welcome/not-at-all/don't-mention-it",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いいえ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "Wani_5624_いいえ_male.mp3",
-      "voiceGender": "male"
+      "FileName": "Wani_5624_いいえ_male.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "Wani_5624_いえ_male.mp3",
-      "voiceGender": "male"
+      "FileName": "Wani_5624_いえ_male.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "Wani_5624_いいえ_female.mp3",
-      "voiceGender": "female"
+      "FileName": "Wani_5624_いいえ_female.mp3",
+      "VoiceGender": "female"
     },
     {
-      "fileName": "Wani_5624_いえ_female.mp3",
-      "voiceGender": "female"
+      "FileName": "Wani_5624_いえ_female.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "いえ",
-      "isOwned": false
+      "Text": "いえ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 161,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 161,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "no/nay | well/er/why | you're-welcome/not-at-all/don't-mention-it",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "no/nay | well/er/why | you're-welcome/not-at-all/don't-mention-it",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "bb8cf765-1f37-4854-9bc3-06f01792b526",
-  "tags": [
+  "Id": "bb8cf765-1f37-4854-9bc3-06f01792b526",
+  "Tags": [
     "source::yomitan"
   ]
 }

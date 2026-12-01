@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "っていうのは",
-    "disambiguation": ""
+  "Question": {
+    "Text": "っていうのは",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "speaking-of/about/regarding/as-for | the-reason-being/because",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "speaking-of/about/regarding/as-for | the-reason-being/because",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "っていう",
-        "disambiguation": ""
+        "Text": "っていう",
+        "Disambiguation": ""
       },
       {
-        "text": "のは",
-        "disambiguation": ""
+        "Text": "のは",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "っていうのは"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "conjunction",
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-ee9f95e4d5d925e3b3688fa9e65c5994cfabc13da5dd72ca1e7b556c.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-ee9f95e4d5d925e3b3688fa9e65c5994cfabc13da5dd72ca1e7b556c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "と言うのは",
-      "isOwned": false
+      "Text": "と言うのは",
+      "IsOwned": false
     },
     {
-      "text": "というのは",
-      "isOwned": false
+      "Text": "というのは",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 22,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 22,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "のは",
-        "disambiguation": ""
+        "Text": "のは",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "851d2d02-ee4a-4430-8dc2-77fbc1cf92db",
-  "tags": [
+  "Id": "851d2d02-ee4a-4430-8dc2-77fbc1cf92db",
+  "Tags": [
     "source::jastudio"
   ]
 }

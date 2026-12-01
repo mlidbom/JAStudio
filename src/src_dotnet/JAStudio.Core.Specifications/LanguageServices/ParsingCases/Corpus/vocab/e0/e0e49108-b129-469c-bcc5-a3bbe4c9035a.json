@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "どうやって",
-    "disambiguation": ""
+  "Question": {
+    "Text": "どうやって",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "how/in-what-way | by-what-means",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "how/in-what-way | by-what-means",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "どう",
-        "disambiguation": ""
+        "Text": "どう",
+        "Disambiguation": ""
       },
       {
-        "text": "やる",
-        "disambiguation": ""
+        "Text": "やる",
+        "Disambiguation": ""
       },
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "どうやって"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 64,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 64,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "どうやったら",
-        "disambiguation": ""
+        "Text": "どうやったら",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "how/in-what-way/by-what-means",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "how/in-what-way/by-what-means",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_どうやって_どうやって_2023-07-20-06-20-26.mp3"
+        "FileName": "yomichan_audio_どうやって_どうやって_2023-07-20-06-20-26.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "e0e49108-b129-469c-bcc5-a3bbe4c9035a",
-  "tags": [
+  "Id": "e0e49108-b129-469c-bcc5-a3bbe4c9035a",
+  "Tags": [
     "source::yomitan"
   ]
 }

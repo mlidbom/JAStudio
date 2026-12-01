@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "友達",
-    "disambiguation": ""
+  "Question": {
+    "Text": "友達",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "friend/companion",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "friend/companion",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ともだち"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "友だち",
-      "isOwned": false
+      "Text": "友だち",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 303,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 303,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "friend/companion",
-    "mnemonic": "A <kanji>friend</kanji> that you <kanji>attain</kanji> is your <vocabulary>friend</vocabulary>. This is the most common way to say \"friend,\" so learn it if you want to make any!",
-    "readingMnemonic": "The readings for both of these are readings you haven't learned yet, though maybe you already know this word since it's fairly common. Think of it this way. You have your friend <reading>Tom</reading> (<ja>とも</ja>) Cruise. You like him, and he likes you. You're close enough friends that you can <reading>touch</reading> (<ja>だち</ja>) each other too. Like, on the shoulder or on the hand or whatever, without it being awkward. So, you like to <reading>Tom touch</reading> (<ja>ともだち</ja>) when you can, because he has nice skin.",
-    "audio": [
+  "SourceData": {
+    "Answer": "friend/companion",
+    "Mnemonic": "A <kanji>friend</kanji> that you <kanji>attain</kanji> is your <vocabulary>friend</vocabulary>. This is the most common way to say \"friend,\" so learn it if you want to make any!",
+    "ReadingMnemonic": "The readings for both of these are readings you haven't learned yet, though maybe you already know this word since it's fairly common. Think of it this way. You have your friend <reading>Tom</reading> (<ja>とも</ja>) Cruise. You like him, and he likes you. You're close enough friends that you can <reading>touch</reading> (<ja>だち</ja>) each other too. Like, on the shoulder or on the hand or whatever, without it being awkward. So, you like to <reading>Tom touch</reading> (<ja>ともだち</ja>) when you can, because he has nice skin.",
+    "Audio": [
       {
-        "fileName": "友達_b.mp3",
-        "voiceGender": "male"
+        "FileName": "友達_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "友達_g.mp3",
-        "voiceGender": "female"
+        "FileName": "友達_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "0e27fc9a-cf14-4782-be62-d7172e38816e",
-  "tags": [
+  "Id": "0e27fc9a-cf14-4782-be62-d7172e38816e",
+  "Tags": [
     "source::wani::level::18"
   ]
 }

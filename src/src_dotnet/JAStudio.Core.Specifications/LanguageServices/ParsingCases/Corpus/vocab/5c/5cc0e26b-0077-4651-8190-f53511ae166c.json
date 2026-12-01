@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "腹",
-    "disambiguation": ""
+  "Question": {
+    "Text": "腹",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "abdomen/belly | womb | one's-real-intentions | courage | generosity | feelings",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "abdomen/belly | womb | one's-real-intentions | courage | generosity | feelings",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "はら"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "肚",
-      "isOwned": false
+      "Text": "肚",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 34,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 34,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "abdomen/belly/stomach | womb | one's-mind/one's-real-intentions/one's-true-motive | courage/nerve/willpower | generosity/magnanimity | feelings/emotions | wide-middle-part/bulging-part | inside/interior/inner-part | anti-node | counter-for-hard-roe | counter-for-containers-with-bulging-middles-(pots,-vases,-etc.)",
-    "mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
-    "readingMnemonic": "If anyone ever tries to touch your <kanji>belly</kanji> make sure you yell \"Seku<reading>hara</reading> (<ja>はら</ja>)! Sekuhara!” Sekuhara is short for sexual harassment in Japan. And if you don't want someone to touch your belly, but they're trying to, then that's sekuhara!",
-    "audio": [
+  "SourceData": {
+    "Answer": "abdomen/belly/stomach | womb | one's-mind/one's-real-intentions/one's-true-motive | courage/nerve/willpower | generosity/magnanimity | feelings/emotions | wide-middle-part/bulging-part | inside/interior/inner-part | anti-node | counter-for-hard-roe | counter-for-containers-with-bulging-middles-(pots,-vases,-etc.)",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "If anyone ever tries to touch your <kanji>belly</kanji> make sure you yell \"Seku<reading>hara</reading> (<ja>はら</ja>)! Sekuhara!” Sekuhara is short for sexual harassment in Japan. And if you don't want someone to touch your belly, but they're trying to, then that's sekuhara!",
+    "Audio": [
       {
-        "fileName": "腹_b.mp3",
-        "voiceGender": "male"
+        "FileName": "腹_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "腹_g.mp3",
-        "voiceGender": "female"
+        "FileName": "腹_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5cc0e26b-0077-4651-8190-f53511ae166c",
-  "tags": [
+  "Id": "5cc0e26b-0077-4651-8190-f53511ae166c",
+  "Tags": [
     "source::wani::level::27"
   ]
 }

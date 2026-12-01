@@ -40,7 +40,7 @@ public class When_a_vocab_with_an_owned_form_is_saved_to_the_corpus : Specificat
 
    string[] FormsInTheJson() =>
    [
-      .. JsonDocument.Parse(_json).RootElement.GetProperty("forms").EnumerateArray()
-                     .Select(it => $"{it.GetProperty("text").GetString()}:{it.GetProperty("isOwned").GetBoolean()}")
+      .. JsonDocument.Parse(_json).RootElement.GetProperty("Forms").EnumerateArray()
+                     .Select(it => $"{it.GetProperty("Text").GetString()}:{it.GetProperty("IsOwned").GetBoolean()}")
    ];
 }

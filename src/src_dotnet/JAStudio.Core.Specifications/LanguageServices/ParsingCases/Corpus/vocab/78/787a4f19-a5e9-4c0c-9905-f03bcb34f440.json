@@ -1,87 +1,87 @@
 {
-  "question": {
-    "text": "しまいます",
-    "disambiguation": ""
+  "Question": {
+    "Text": "しまいます",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} finish/stop/end | close-down | put:away/back",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{} finish/stop/end | close-down | put:away/back",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "しまう",
-        "disambiguation": ""
+        "Text": "しまう",
+        "Disambiguation": ""
       },
       {
-        "text": "ます",
-        "disambiguation": ""
+        "Text": "ます",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "しまいます"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-1974a97e6dfc474dd764dbb1d64014cfc00c61d2836e6754469405f6.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-1974a97e6dfc474dd764dbb1d64014cfc00c61d2836e6754469405f6.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "仕舞います",
-      "isOwned": false
+      "Text": "仕舞います",
+      "IsOwned": false
     },
     {
-      "text": "蔵います",
-      "isOwned": false
+      "Text": "蔵います",
+      "IsOwned": false
     },
     {
-      "text": "了います",
-      "isOwned": false
+      "Text": "了います",
+      "IsOwned": false
     },
     {
-      "text": "終います",
-      "isOwned": false
+      "Text": "終います",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 112,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 112,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "put away SOURCE",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "put away SOURCE",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "787a4f19-a5e9-4c0c-9905-f03bcb34f440",
-  "tags": [
+  "Id": "787a4f19-a5e9-4c0c-9905-f03bcb34f440",
+  "Tags": [
     "source::jastudio"
   ]
 }

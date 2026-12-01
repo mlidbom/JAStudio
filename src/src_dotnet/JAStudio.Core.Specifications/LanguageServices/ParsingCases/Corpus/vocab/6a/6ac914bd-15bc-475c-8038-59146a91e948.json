@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "その",
-    "disambiguation": ""
+  "Question": {
+    "Text": "その",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>near-listener:</tag>that/the | um/er/uh | <ja>それの</ja>/its/your/their | part-{one|two..}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>near-listener:</tag>that/the | um/er/uh | <ja>それの</ja>/its/your/their | part-{one|two..}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "その"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "そん",
-      "isOwned": false
+      "Text": "そん",
+      "IsOwned": false
     },
     {
-      "text": "其の",
-      "isOwned": false
+      "Text": "其の",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 1248,
-  "technicalNotes": "",
-  "references": "\nCure Dolly: <a href=\"https://youtu.be/UCmnwgCc54A?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=475\">その for possesion etc</a> |&nbsp;<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 1248,
+  "TechnicalNotes": "",
+  "References": "\nCure Dolly: <a href=\"https://youtu.be/UCmnwgCc54A?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=475\">その for possesion etc</a> |&nbsp;<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "そこ",
-        "disambiguation": ""
+        "Text": "そこ",
+        "Disambiguation": ""
       },
       {
-        "text": "それ",
-        "disambiguation": ""
+        "Text": "それ",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "that/the | part-(as-in-\"part-two\") | um-.../er-.../uh-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "that/the | part-(as-in-\"part-two\") | um-.../er-.../uh-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_その_その_2023-07-19-03-58-06.mp3"
+        "FileName": "yomichan_audio_その_その_2023-07-19-03-58-06.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "6ac914bd-15bc-475c-8038-59146a91e948",
-  "tags": [
+  "Id": "6ac914bd-15bc-475c-8038-59146a91e948",
+  "Tags": [
     "-::directional",
     "source::yomitan"
   ]

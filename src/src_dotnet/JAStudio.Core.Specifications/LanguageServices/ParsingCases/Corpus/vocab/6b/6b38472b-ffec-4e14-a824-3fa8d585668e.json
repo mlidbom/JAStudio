@@ -1,81 +1,81 @@
 {
-  "question": {
-    "text": "込む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "込む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag title=\"after masu stem\">suff:</tag>{go-into | become-completely | do-thoroughly}\nto-be: {complex/intricate | crowded/packed<tag>(usu:<ja>混む</ja>)</tag>} ",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag title=\"after masu stem\">suff:</tag>{go-into | become-completely | do-thoroughly}\nto-be: {complex/intricate | crowded/packed<tag>(usu:<ja>混む</ja>)</tag>} ",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "こむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "籠む",
-      "isOwned": false
+      "Text": "籠む",
+      "IsOwned": false
     },
     {
-      "text": "混む",
-      "isOwned": false
+      "Text": "混む",
+      "IsOwned": false
     },
     {
-      "text": "篭む",
-      "isOwned": false
+      "Text": "篭む",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [
+  "RelatedVocab": {
+    "ErgativeTwins": [
       {
-        "text": "込める",
-        "disambiguation": ""
+        "Text": "込める",
+        "Disambiguation": ""
       }
     ],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to-be:{crowded/packed} | to-be:complex | to-go-into/to-put-into/to-remain-(seated)/to-be-plunged-into-(silence)/to-do-thoroughly | to-do-intently | to-continue-in-the-same-state",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>crowded</kanji> and the verb vocab version is <vocabulary>to be crowded</vocabulary>.",
-    "readingMnemonic": "Lucky for you, the reading you learned with the kanji is the one you use here.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to-be:{crowded/packed} | to-be:complex | to-go-into/to-put-into/to-remain-(seated)/to-be-plunged-into-(silence)/to-do-thoroughly | to-do-intently | to-continue-in-the-same-state",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>crowded</kanji> and the verb vocab version is <vocabulary>to be crowded</vocabulary>.",
+    "ReadingMnemonic": "Lucky for you, the reading you learned with the kanji is the one you use here.",
+    "Audio": [
       {
-        "fileName": "込む_b.mp3",
-        "voiceGender": "male"
+        "FileName": "込む_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "込む_g.mp3",
-        "voiceGender": "female"
+        "FileName": "込む_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "6b38472b-ffec-4e14-a824-3fa8d585668e",
-  "tags": [
+  "Id": "6b38472b-ffec-4e14-a824-3fa8d585668e",
+  "Tags": [
     "source::wani::level::32"
   ]
 }

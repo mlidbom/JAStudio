@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "んでいく",
-    "disambiguation": ""
+  "Question": {
+    "Text": "んでいく",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>activity-verb:</tag> will-{_-and-go | {go-on/keep}-_-ing | go-_-ing }\n<tag>state-change-verb:</tag> {is}-_-ing",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag>activity-verb:</tag> will-{_-and-go | {go-on/keep}-_-ing | go-_-ing }\n<tag>state-change-verb:</tag> {is}-_-ing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "で",
-        "disambiguation": ""
+        "Text": "で",
+        "Disambiguation": ""
       },
       {
-        "text": "いく",
-        "disambiguation": ""
+        "Text": "いく",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "んでいく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-cabc077bd64f86d8e0dbee7cfffb2f18a3749f96b3bed34703dd928c.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-cabc077bd64f86d8e0dbee7cfffb2f18a3749f96b3bed34703dd928c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "でく",
-      "isOwned": false
+      "Text": "でく",
+      "IsOwned": false
     },
     {
-      "text": "てく",
-      "isOwned": false
+      "Text": "てく",
+      "IsOwned": false
     },
     {
-      "text": "ていく",
-      "isOwned": false
+      "Text": "ていく",
+      "IsOwned": false
     },
     {
-      "text": "でいく",
-      "isOwned": false
+      "Text": "でいく",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 17,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 17,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -83,44 +83,44 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "ていく",
-        "disambiguation": ""
+        "Text": "ていく",
+        "Disambiguation": ""
       },
       {
-        "text": "てく",
-        "disambiguation": ""
+        "Text": "てく",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "ていく",
-        "disambiguation": ""
+        "Text": "ていく",
+        "Disambiguation": ""
       },
       {
-        "text": "てく",
-        "disambiguation": ""
+        "Text": "てく",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to continue",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to continue",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "f29708aa-a51d-4ac5-a740-6d29664c2d01",
-  "tags": [
+  "Id": "f29708aa-a51d-4ac5-a740-6d29664c2d01",
+  "Tags": [
     "-::vocab::matching::uses::required-prefix",
     "source::jastudio"
   ]

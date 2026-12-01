@@ -1,80 +1,80 @@
 {
-  "question": {
-    "text": "鈍い",
-    "disambiguation": ""
+  "Question": {
+    "Text": "鈍い",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "dull/blunt | thickheaded/obtuse/stupid | dull/dim | slow/sluggish | insensitive/dull/unperceptive",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "dull/blunt | thickheaded/obtuse/stupid | dull/dim | slow/sluggish | insensitive/dull/unperceptive",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "にぶい",
     "のろい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "にぶい",
-      "isOwned": false
+      "Text": "にぶい",
+      "IsOwned": false
     },
     {
-      "text": "のろい",
-      "isOwned": false
+      "Text": "のろい",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 8,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<read>にぶい</read>:: dull-(e.g.-a-knife)/blunt | thickheaded/obtuse/stupid | dull-(sound,-color,-etc.)/dim-(light) | slow/sluggish/inert/lethargic | insensitive/dull-(e.g.-reflexes)/unperceptive/unfeeling\n<read>のろい</read>:: thickheaded/obtuse/stupid | slow/sluggish/inert/lethargic | indulgent-(esp.-to-the-opposite-sex)/doting",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>dull</kanji>? It's <vocabulary>dull</vocabulary>.",
-    "readingMnemonic": "To remember the reading, think about how when you're i<reading>neb</reading>riated (<ja>にぶ</ja>) you need to use a <vocabulary>dull</vocabulary> knife. The <ja>にぶい</ja> reading talks about a thing that is dull. For <ja>のろい</ja>, which refers to a dull mind (someone who's <vocabulary>thickheaded</vocabulary>). Think about a <reading>Nor</reading>se (<ja>のろ</ja>) God, the God of dullbrains.",
-    "audio": [
+  "SourceData": {
+    "Answer": "<read>にぶい</read>:: dull-(e.g.-a-knife)/blunt | thickheaded/obtuse/stupid | dull-(sound,-color,-etc.)/dim-(light) | slow/sluggish/inert/lethargic | insensitive/dull-(e.g.-reflexes)/unperceptive/unfeeling\n<read>のろい</read>:: thickheaded/obtuse/stupid | slow/sluggish/inert/lethargic | indulgent-(esp.-to-the-opposite-sex)/doting",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>dull</kanji>? It's <vocabulary>dull</vocabulary>.",
+    "ReadingMnemonic": "To remember the reading, think about how when you're i<reading>neb</reading>riated (<ja>にぶ</ja>) you need to use a <vocabulary>dull</vocabulary> knife. The <ja>にぶい</ja> reading talks about a thing that is dull. For <ja>のろい</ja>, which refers to a dull mind (someone who's <vocabulary>thickheaded</vocabulary>). Think about a <reading>Nor</reading>se (<ja>のろ</ja>) God, the God of dullbrains.",
+    "Audio": [
       {
-        "fileName": "Wani_6972_にぶい_male.mp3",
-        "voiceGender": "male"
+        "FileName": "Wani_6972_にぶい_male.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "Wani_6972_のろい_male.mp3",
-        "voiceGender": "male"
+        "FileName": "Wani_6972_のろい_male.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "Wani_6972_にぶい_female.mp3",
-        "voiceGender": "female"
+        "FileName": "Wani_6972_にぶい_female.mp3",
+        "VoiceGender": "female"
       },
       {
-        "fileName": "Wani_6972_のろい_female.mp3",
-        "voiceGender": "female"
+        "FileName": "Wani_6972_のろい_female.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a0ae23b5-c5ce-4140-afb2-f831d128cf55",
-  "tags": [
+  "Id": "a0ae23b5-c5ce-4140-afb2-f831d128cf55",
+  "Tags": [
     "source::wani::level::46"
   ]
 }

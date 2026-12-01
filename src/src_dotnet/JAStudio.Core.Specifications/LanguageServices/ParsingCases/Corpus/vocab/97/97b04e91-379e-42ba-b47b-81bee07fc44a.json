@@ -1,61 +1,61 @@
 {
-  "question": {
-    "text": "んでくる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "んでくる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: _-and-come | _-come/come-_-ing | come-to-be-_",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: _-and-come | _-come/come-_-ing | come-to-be-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       },
       {
-        "text": "くる",
-        "disambiguation": ""
+        "Text": "くる",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "んでくる"
   ],
-  "partsOfSpeech": [],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-dbd709745fb22ba4b866b211fe6e46bad58acda454d1f826263f1485.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-dbd709745fb22ba4b866b211fe6e46bad58acda454d1f826263f1485.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "でくる",
-      "isOwned": false
+      "Text": "でくる",
+      "IsOwned": false
     },
     {
-      "text": "てくる",
-      "isOwned": false
+      "Text": "てくる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 47,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 47,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "precedingToken": {
@@ -68,44 +68,44 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "てきます",
-        "disambiguation": ""
+        "Text": "てきます",
+        "Disambiguation": ""
       },
       {
-        "text": "てくる",
-        "disambiguation": ""
+        "Text": "てくる",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "てきます",
-        "disambiguation": ""
+        "Text": "てきます",
+        "Disambiguation": ""
       },
       {
-        "text": "てくる",
-        "disambiguation": ""
+        "Text": "てくる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "97b04e91-379e-42ba-b47b-81bee07fc44a",
-  "tags": [
+  "Id": "97b04e91-379e-42ba-b47b-81bee07fc44a",
+  "Tags": [
     "-::vocab::matching::uses::required-prefix",
     "source::jastudio"
   ]

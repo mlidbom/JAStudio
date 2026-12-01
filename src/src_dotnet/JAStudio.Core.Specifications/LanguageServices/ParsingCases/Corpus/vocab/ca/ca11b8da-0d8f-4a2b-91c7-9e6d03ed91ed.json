@@ -1,89 +1,89 @@
 {
-  "question": {
-    "text": "落ち着く",
-    "disambiguation": ""
+  "Question": {
+    "Text": "落ち着く",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to:　calm-down | settle-in ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to:　calm-down | settle-in ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "落ちる",
-        "disambiguation": ""
+        "Text": "落ちる",
+        "Disambiguation": ""
       },
       {
-        "text": "着く",
-        "disambiguation": ""
+        "Text": "着く",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おちつく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "落ち着く_b.mp3",
-      "voiceGender": "male"
+      "FileName": "落ち着く_b.mp3",
+      "VoiceGender": "male"
     },
     {
-      "fileName": "落ち着く_g.mp3",
-      "voiceGender": "female"
+      "FileName": "落ち着く_g.mp3",
+      "VoiceGender": "female"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "落付く",
-      "isOwned": false
+      "Text": "落付く",
+      "IsOwned": false
     },
     {
-      "text": "落着く",
-      "isOwned": false
+      "Text": "落着く",
+      "IsOwned": false
     },
     {
-      "text": "落ち付く",
-      "isOwned": false
+      "Text": "落ち付く",
+      "IsOwned": false
     },
     {
-      "text": "落ちつく",
-      "isOwned": false
+      "Text": "落ちつく",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 50,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 50,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: {calm-down/compose-oneself/regain-presence-of-mind} | {calm-down/settle-down/die-down/become-stable/abate} | {settle-down-(in-a-location,-job,-etc.)/settle-in} | {be-settled/be-fixed/have-been-reached} | {harmonize-with/harmonise-with/match/suit/fit} | be-{unobtrusive/quiet/subdued}",
-    "mnemonic": "Hey. <kanji>Drop</kanji> yourself down and <kanji>arrive</kanji> back to me. You're going nuts over there. Lower down. Come back. Arrive. You need to do these things <vocabulary>to calm down</vocabulary>.",
-    "readingMnemonic": "The readings come from <ja>落ちる</ja> and <ja>着く</ja>. Hopefully you know these words so you can read this word as well! If you don't, just <ja>落ち着く</ja> and everything will be okay.",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "to: {calm-down/compose-oneself/regain-presence-of-mind} | {calm-down/settle-down/die-down/become-stable/abate} | {settle-down-(in-a-location,-job,-etc.)/settle-in} | {be-settled/be-fixed/have-been-reached} | {harmonize-with/harmonise-with/match/suit/fit} | be-{unobtrusive/quiet/subdued}",
+    "Mnemonic": "Hey. <kanji>Drop</kanji> yourself down and <kanji>arrive</kanji> back to me. You're going nuts over there. Lower down. Come back. Arrive. You need to do these things <vocabulary>to calm down</vocabulary>.",
+    "ReadingMnemonic": "The readings come from <ja>落ちる</ja> and <ja>着く</ja>. Hopefully you know these words so you can read this word as well! If you don't, just <ja>落ち着く</ja> and everything will be okay.",
+    "Audio": [],
+    "Images": []
   },
-  "id": "ca11b8da-0d8f-4a2b-91c7-9e6d03ed91ed",
-  "tags": [
+  "Id": "ca11b8da-0d8f-4a2b-91c7-9e6d03ed91ed",
+  "Tags": [
     "source::jastudio"
   ]
 }

@@ -1,99 +1,99 @@
 {
-  "question": {
-    "text": "決まってる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "決まってる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "is: decided/unchanging/a-fixed-{rule/convention} | obvious",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "is: decided/unchanging/a-fixed-{rule/convention} | obvious",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "決まる",
-        "disambiguation": ""
+        "Text": "決まる",
+        "Disambiguation": ""
       },
       {
-        "text": "てる",
-        "disambiguation": ""
+        "Text": "てる",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きまってる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-b933095c038e1285d3b459fd93b5dd64bc59cdfc5f09a8fb9f34d51a.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-b933095c038e1285d3b459fd93b5dd64bc59cdfc5f09a8fb9f34d51a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "決っている",
-      "isOwned": false
+      "Text": "決っている",
+      "IsOwned": false
     },
     {
-      "text": "決まっている",
-      "isOwned": false
+      "Text": "決まっている",
+      "IsOwned": false
     },
     {
-      "text": "極っている",
-      "isOwned": false
+      "Text": "極っている",
+      "IsOwned": false
     },
     {
-      "text": "決ってる",
-      "isOwned": false
+      "Text": "決ってる",
+      "IsOwned": false
     },
     {
-      "text": "極ってる",
-      "isOwned": false
+      "Text": "極ってる",
+      "IsOwned": false
     },
     {
-      "text": "決まってん",
-      "isOwned": false
+      "Text": "決まってん",
+      "IsOwned": false
     },
     {
-      "text": "決まっておる",
-      "isOwned": false
+      "Text": "決まっておる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 24,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 24,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "b22d97c7-e594-4544-a026-9f331a17b814",
-  "tags": [
+  "Id": "b22d97c7-e594-4544-a026-9f331a17b814",
+  "Tags": [
     "source::jastudio"
   ]
 }

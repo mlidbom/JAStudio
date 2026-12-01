@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "進む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "進む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: advance/go-forward | precede/go-ahead-of | improve/make-progress",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: advance/go-forward | precede/go-ahead-of | improve/make-progress",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "すすむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "intransitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 47,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 47,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: {advance/go-forward} | {precede/go-ahead-(of)} | {make-progress/improve} | {deepen/heighten} | be-{fast-(of-a-clock)/ahead} | do-of-one's-own-free-will",
-    "mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>advance</kanji> so the verb vocab version means <vocabulary>to advance</vocabulary>.\n\nThis is an intransitive verb, meaning that it is about something or someone advancing forward. ",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nIn order <vocabulary>to advance</vocabulary>, you must <reading>sue Sue</reading> for her misdeeds against you. Imagine her standing in your way, literally. She keeps saying, \"You'll have to sue me if you want to get past me!\" So you do. You sue Sue. Now tell her to <reading>mo</reading>ve (<ja>む</ja>). ",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: {advance/go-forward} | {precede/go-ahead-(of)} | {make-progress/improve} | {deepen/heighten} | be-{fast-(of-a-clock)/ahead} | do-of-one's-own-free-will",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>advance</kanji> so the verb vocab version means <vocabulary>to advance</vocabulary>.\n\nThis is an intransitive verb, meaning that it is about something or someone advancing forward. ",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nIn order <vocabulary>to advance</vocabulary>, you must <reading>sue Sue</reading> for her misdeeds against you. Imagine her standing in your way, literally. She keeps saying, \"You'll have to sue me if you want to get past me!\" So you do. You sue Sue. Now tell her to <reading>mo</reading>ve (<ja>む</ja>). ",
+    "Audio": [
       {
-        "fileName": "進む_b.mp3",
-        "voiceGender": "male"
+        "FileName": "進む_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "進む_g.mp3",
-        "voiceGender": "female"
+        "FileName": "進む_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "29f86a96-94a0-4471-87a8-0d5ca5e5ac3b",
-  "tags": [
+  "Id": "29f86a96-94a0-4471-87a8-0d5ca5e5ac3b",
+  "Tags": [
     "source::wani::level::10"
   ]
 }

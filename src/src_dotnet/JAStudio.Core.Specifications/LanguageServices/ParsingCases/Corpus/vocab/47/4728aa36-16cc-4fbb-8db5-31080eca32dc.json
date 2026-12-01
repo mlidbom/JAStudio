@@ -1,71 +1,71 @@
 {
-  "question": {
-    "text": "難しい",
-    "disambiguation": ""
+  "Question": {
+    "Text": "難しい",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "difficult/hard ...",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "difficult/hard ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "むずかしい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "六ヶ敷い",
-      "isOwned": false
+      "Text": "六ヶ敷い",
+      "IsOwned": false
     },
     {
-      "text": "六借しい",
-      "isOwned": false
+      "Text": "六借しい",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 86,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 86,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "difficult/hard/troublesome/complicated/serious-(disease,-problem,-etc.) | impossible/unfeasible | fussy/particular/fastidious/hard-to-please/displeased | gloomy/glum/sullen/serious-(look) | dirty/unclean/filthy/detestable | unpleasant/uncomfortable/creepy/spooky",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>difficult</kanji>? It's also <vocabulary>difficult</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: It's awfully difficult to load a cow into your <reading>Moo-zooka</reading> (<ja>むずか</ja>). Click. Boom!",
-    "audio": [
+  "SourceData": {
+    "Answer": "difficult/hard/troublesome/complicated/serious-(disease,-problem,-etc.) | impossible/unfeasible | fussy/particular/fastidious/hard-to-please/displeased | gloomy/glum/sullen/serious-(look) | dirty/unclean/filthy/detestable | unpleasant/uncomfortable/creepy/spooky",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>difficult</kanji>? It's also <vocabulary>difficult</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: It's awfully difficult to load a cow into your <reading>Moo-zooka</reading> (<ja>むずか</ja>). Click. Boom!",
+    "Audio": [
       {
-        "fileName": "難しい_b.mp3",
-        "voiceGender": "male"
+        "FileName": "難しい_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "難しい_g.mp3",
-        "voiceGender": "female"
+        "FileName": "難しい_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "4728aa36-16cc-4fbb-8db5-31080eca32dc",
-  "tags": [
+  "Id": "4728aa36-16cc-4fbb-8db5-31080eca32dc",
+  "Tags": [
     "source::wani::level::20"
   ]
 }

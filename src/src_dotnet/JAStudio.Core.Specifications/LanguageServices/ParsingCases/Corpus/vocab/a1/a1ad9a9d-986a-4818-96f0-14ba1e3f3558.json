@@ -1,58 +1,58 @@
 {
-  "question": {
-    "text": "入れ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "入れ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "container/receptacle/case/bag/pouch/box/holder | inserting/putting-in",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "container/receptacle/case/bag/pouch/box/holder | inserting/putting-in",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いれ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 6,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "container/receptacle/case/bag/pouch/box/holder | inserting/putting-in",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "container/receptacle/case/bag/pouch/box/holder | inserting/putting-in",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-06-28-17-36-45-593.mp3"
+        "FileName": "yomitan_audio_2025-06-28-17-36-45-593.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "a1ad9a9d-986a-4818-96f0-14ba1e3f3558",
-  "tags": [
+  "Id": "a1ad9a9d-986a-4818-96f0-14ba1e3f3558",
+  "Tags": [
     "source::yomitan"
   ]
 }

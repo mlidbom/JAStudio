@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "馴染む",
-    "disambiguation": ""
+  "Question": {
+    "Text": "馴染む",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: {get-used/adapt}-to | {blend/fit}-in | {make-friends/harmonize}-with",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: {get-used/adapt}-to | {blend/fit}-in | {make-friends/harmonize}-with",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なじむ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "に馴染む",
-      "isOwned": false
+      "Text": "に馴染む",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 4,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to: become-familiar-with/fit-in/adapt-oneself/get-used-to/grow-accustomed-to",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to: become-familiar-with/fit-in/adapt-oneself/get-used-to/grow-accustomed-to",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-08-06-17-57-14-734.mp3"
+        "FileName": "yomitan_audio_2024-08-06-17-57-14-734.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "3c068fa3-a7ac-4466-a0a0-6dd1a71b3b4a",
-  "tags": [
+  "Id": "3c068fa3-a7ac-4466-a0a0-6dd1a71b3b4a",
+  "Tags": [
     "source::yomitan"
   ]
 }

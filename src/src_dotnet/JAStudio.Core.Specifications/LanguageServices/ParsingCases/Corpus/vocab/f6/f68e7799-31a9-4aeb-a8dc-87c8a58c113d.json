@@ -1,58 +1,58 @@
 {
-  "question": {
-    "text": "解放",
-    "disambiguation": ""
+  "Question": {
+    "Text": "解放",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "release/liberation/deliverance/emancipation",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "release/liberation/deliverance/emancipation",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "かいほう"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun",
     "suru verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 22,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 22,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "release/unleashing/liberation/emancipation/setting-free | deallocation-(of-computer-memory)",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "release/unleashing/liberation/emancipation/setting-free | deallocation-(of-computer-memory)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_かいほう_解放_2023-09-16-10-37-19.mp3"
+        "FileName": "yomichan_audio_かいほう_解放_2023-09-16-10-37-19.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "f68e7799-31a9-4aeb-a8dc-87c8a58c113d",
-  "tags": [
+  "Id": "f68e7799-31a9-4aeb-a8dc-87c8a58c113d",
+  "Tags": [
     "source::yomitan"
   ]
 }

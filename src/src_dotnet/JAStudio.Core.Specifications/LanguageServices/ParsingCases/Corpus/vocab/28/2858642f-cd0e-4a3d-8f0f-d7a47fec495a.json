@@ -1,77 +1,77 @@
 {
-  "question": {
-    "text": "いただける",
-    "disambiguation": ""
+  "Question": {
+    "Text": "いただける",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: be-able-to-{receive/take/accept | eat/drink}",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to: be-able-to-{receive/take/accept | eat/drink}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "頂く",
-        "disambiguation": ""
+        "Text": "頂く",
+        "Disambiguation": ""
       },
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いただける"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "戴ける",
-      "isOwned": true
+      "Text": "戴ける",
+      "IsOwned": true
     },
     {
-      "text": "頂ける",
-      "isOwned": true
+      "Text": "頂ける",
+      "IsOwned": true
     }
   ],
-  "sentenceCount": 40,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 40,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isCompositionallyTransparentCompound"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to-be: able-to-receive/able-to-take/able-to-accept | able-to-eat/able-to-drink | acceptable/satisfactory",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to-be: able-to-receive/able-to-take/able-to-accept | able-to-eat/able-to-drink | acceptable/satisfactory",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-07-27-17-54-04-846.mp3"
+        "FileName": "yomitan_audio_2025-07-27-17-54-04-846.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "2858642f-cd0e-4a3d-8f0f-d7a47fec495a",
-  "tags": [
+  "Id": "2858642f-cd0e-4a3d-8f0f-d7a47fec495a",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::yomitan",
     "tmp::godan-potential"

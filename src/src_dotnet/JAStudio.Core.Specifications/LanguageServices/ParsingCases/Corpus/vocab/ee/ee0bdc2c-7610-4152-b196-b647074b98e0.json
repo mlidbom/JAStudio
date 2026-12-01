@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "思える",
-    "disambiguation": ""
+  "Question": {
+    "Text": "思える",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} seem/appear-likely/feel | be-able-to-think",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "to{} seem/appear-likely/feel | be-able-to-think",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "思う",
-        "disambiguation": ""
+        "Text": "思う",
+        "Disambiguation": ""
       },
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おもえる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 28,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 28,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{seem/appear-likely}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{?}{seem/appear-likely}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_おもえる_思える_2023-04-26-18-58-46.mp3"
+        "FileName": "yomichan_audio_おもえる_思える_2023-04-26-18-58-46.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "ee0bdc2c-7610-4152-b196-b647074b98e0",
-  "tags": [
+  "Id": "ee0bdc2c-7610-4152-b196-b647074b98e0",
+  "Tags": [
     "-::vocab::is-ichidan-hiding-godan-potential",
     "source::lyrics::未来のひとへ",
     "source::yomitan"

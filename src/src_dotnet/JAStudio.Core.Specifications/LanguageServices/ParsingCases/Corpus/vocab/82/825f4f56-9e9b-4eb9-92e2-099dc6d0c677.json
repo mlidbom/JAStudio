@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "は",
-    "disambiguation": ""
+  "Question": {
+    "Text": "は",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "as-for/<tag>{topic}</tag>/<tag>{contrast}</tag>/<tag>{emphasis}</tag> | <tag>s.end:</tag>what-about?/how-about?",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "as-for/<tag>{topic}</tag>/<tag>{contrast}</tag>/<tag>{emphasis}</tag> | <tag>s.end:</tag>what-about?/how-about?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "わ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "katakana_44_wa.mp3"
+      "FileName": "katakana_44_wa.mp3"
     }
   ],
-  "forms": [],
-  "sentenceCount": 15374,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Forms": [],
+  "SentenceCount": 15374,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "って",
-        "disambiguation": ""
+        "Text": "って",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "825f4f56-9e9b-4eb9-92e2-099dc6d0c677",
-  "tags": [
+  "Id": "825f4f56-9e9b-4eb9-92e2-099dc6d0c677",
+  "Tags": [
     "source::yomitan"
   ]
 }

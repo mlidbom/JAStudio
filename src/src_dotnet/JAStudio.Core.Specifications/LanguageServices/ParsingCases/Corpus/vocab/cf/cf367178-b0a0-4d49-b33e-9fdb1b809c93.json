@@ -1,62 +1,62 @@
 {
-  "question": {
-    "text": "電気",
-    "disambiguation": ""
+  "Question": {
+    "Text": "電気",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "electricity | electric-light",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "electricity | electric-light",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "でんき"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 39,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 39,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "electricity | (electric)-light",
-    "mnemonic": "<kanji>Electricity</kanji> <kanji>energy</kanji> is just a fancy way to say <vocabulary>electricity</vocabulary>.",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "electricity | (electric)-light",
+    "Mnemonic": "<kanji>Electricity</kanji> <kanji>energy</kanji> is just a fancy way to say <vocabulary>electricity</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
       {
-        "fileName": "電気_b.mp3",
-        "voiceGender": "male"
+        "FileName": "電気_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "電気_g.mp3",
-        "voiceGender": "female"
+        "FileName": "電気_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "cf367178-b0a0-4d49-b33e-9fdb1b809c93",
-  "tags": [
+  "Id": "cf367178-b0a0-4d49-b33e-9fdb1b809c93",
+  "Tags": [
     "source::wani::level::08"
   ]
 }

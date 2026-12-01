@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "うまく",
-    "disambiguation": ""
+  "Question": {
+    "Text": "うまく",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "skillfully/well | successfully/smoothly",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "skillfully/well | successfully/smoothly",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "上手い",
-        "disambiguation": ""
+        "Text": "上手い",
+        "Disambiguation": ""
       },
       {
-        "text": "く",
-        "disambiguation": ""
+        "Text": "く",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "うまく"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "adverb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "yomichan_audio_うまく_旨く_2023-04-26-19-03-21.mp3"
+      "FileName": "yomichan_audio_うまく_旨く_2023-04-26-19-03-21.mp3"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "巧く",
-      "isOwned": false
+      "Text": "巧く",
+      "IsOwned": false
     },
     {
-      "text": "上手く",
-      "isOwned": false
+      "Text": "上手く",
+      "IsOwned": false
     },
     {
-      "text": "甘く",
-      "isOwned": false
+      "Text": "甘く",
+      "IsOwned": false
     },
     {
-      "text": "旨く",
-      "isOwned": false
+      "Text": "旨く",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 19,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "dictionaryFormStart": "forbidden"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "skilfully/skillfully/well/aptly/cleverly | successfully/smoothly | deliciously",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "skilfully/skillfully/well/aptly/cleverly | successfully/smoothly | deliciously",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "a5cc413e-1e98-4256-8d60-43c4334b16c7",
-  "tags": [
+  "Id": "a5cc413e-1e98-4256-8d60-43c4334b16c7",
+  "Tags": [
     "source::jastudio"
   ]
 }

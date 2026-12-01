@@ -1,84 +1,84 @@
 {
-  "question": {
-    "text": "思い出",
-    "disambiguation": ""
+  "Question": {
+    "Text": "思い出",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "memory/recollection/reminiscence",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "memory/recollection/reminiscence",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おもいで"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "思出",
-      "isOwned": false
+      "Text": "思出",
+      "IsOwned": false
     },
     {
-      "text": "思いで",
-      "isOwned": false
+      "Text": "思いで",
+      "IsOwned": false
     },
     {
-      "text": "想い出",
-      "isOwned": false
+      "Text": "想い出",
+      "IsOwned": false
     },
     {
-      "text": "想いで",
-      "isOwned": false
+      "Text": "想いで",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 25,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 25,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
       {
-        "text": "思い出す",
-        "disambiguation": ""
+        "Text": "思い出す",
+        "Disambiguation": ""
       }
     ],
-    "seeAlso": []
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "memories/recollections/reminiscence",
-    "mnemonic": "Do you remember the word <ja>思う</ja>? It means \"to think.\" What you are <kanji>think</kanji>ing is <kanji>exit</kanji>ing—it's coming out of your head! You're recalling <vocabulary>a memory</vocabulary> and/or <vocabulary>memories</vocabulary>.",
-    "readingMnemonic": "The readings are both kun'yomi, but based off of previous experience with the two separate words that make up this word, you should be able to read it. Just remember that it's kun'yomi. One hint is the hiragana sticking out of the <ja>思</ja>.",
-    "audio": [
+  "SourceData": {
+    "Answer": "memories/recollections/reminiscence",
+    "Mnemonic": "Do you remember the word <ja>思う</ja>? It means \"to think.\" What you are <kanji>think</kanji>ing is <kanji>exit</kanji>ing—it's coming out of your head! You're recalling <vocabulary>a memory</vocabulary> and/or <vocabulary>memories</vocabulary>.",
+    "ReadingMnemonic": "The readings are both kun'yomi, but based off of previous experience with the two separate words that make up this word, you should be able to read it. Just remember that it's kun'yomi. One hint is the hiragana sticking out of the <ja>思</ja>.",
+    "Audio": [
       {
-        "fileName": "思い出_b.mp3",
-        "voiceGender": "male"
+        "FileName": "思い出_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "思い出_g.mp3",
-        "voiceGender": "female"
+        "FileName": "思い出_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "38b26099-a5eb-4fe4-83b8-3fdad4465fe7",
-  "tags": [
+  "Id": "38b26099-a5eb-4fe4-83b8-3fdad4465fe7",
+  "Tags": [
     "source::wani::level::08"
   ]
 }

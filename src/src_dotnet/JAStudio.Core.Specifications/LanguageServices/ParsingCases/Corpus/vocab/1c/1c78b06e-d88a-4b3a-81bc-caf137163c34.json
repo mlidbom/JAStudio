@@ -1,67 +1,67 @@
 {
-  "question": {
-    "text": "以外",
-    "disambiguation": ""
+  "Question": {
+    "Text": "以外",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "other-than/except-for",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "other-than/except-for",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いがい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 38,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 38,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "しか",
-        "disambiguation": ""
+        "Text": "しか",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "with-the-exception-of/excepting",
-    "mnemonic": "<kanji>Compared with</kanji> this, it's <kanji>outside</kanji> what you wanted. You'll have anything <vocabulary>other than</vocabulary> that.",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
-    "audio": [
+  "SourceData": {
+    "Answer": "with-the-exception-of/excepting",
+    "Mnemonic": "<kanji>Compared with</kanji> this, it's <kanji>outside</kanji> what you wanted. You'll have anything <vocabulary>other than</vocabulary> that.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
       {
-        "fileName": "以外_b.mp3",
-        "voiceGender": "male"
+        "FileName": "以外_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "以外_g.mp3",
-        "voiceGender": "female"
+        "FileName": "以外_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "1c78b06e-d88a-4b3a-81bc-caf137163c34",
-  "tags": [
+  "Id": "1c78b06e-d88a-4b3a-81bc-caf137163c34",
+  "Tags": [
     "source::wani::level::07"
   ]
 }

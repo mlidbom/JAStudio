@@ -1,68 +1,68 @@
 {
-  "question": {
-    "text": "のに",
-    "disambiguation": ""
+  "Question": {
+    "Text": "のに",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "even-though/and-yet | whereas/while | in-order-to | you-see",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "even-though/and-yet | whereas/while | in-order-to | you-see",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "の",
-        "disambiguation": ""
+        "Text": "の",
+        "Disambiguation": ""
       },
       {
-        "text": "に",
-        "disambiguation": ""
+        "Text": "に",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "のに"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 528,
-  "technicalNotes": "",
-  "references": "Cure Dolly <a href=\"https://www.youtube.com/watch?v=Au5JOtcwE7A&amp;t=53s\">のに、なのに</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 528,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly <a href=\"https://www.youtube.com/watch?v=Au5JOtcwE7A&amp;t=53s\">のに、なのに</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
       "yieldLastTokenToOverlappingCompound": "required"
     },
-    "flags": [],
-    "yieldToSurface": []
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "although/despite/even-though/and-yet | whereas/while | if-only/I-wish | in-order-to",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "although/despite/even-though/and-yet | whereas/while | if-only/I-wish | in-order-to",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_のに_のに_2023-07-16-04-08-52.mp3"
+        "FileName": "yomichan_audio_のに_のに_2023-07-16-04-08-52.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "6e603b14-fa17-4d0a-8ddb-ed04644d57a3",
-  "tags": [
+  "Id": "6e603b14-fa17-4d0a-8ddb-ed04644d57a3",
+  "Tags": [
     "source::yomitan"
   ]
 }

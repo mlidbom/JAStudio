@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "下り",
-    "disambiguation": ""
+  "Question": {
+    "Text": "下り",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "くだり"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "no-adjective",
     "noun",
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 2,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "down-train/train-heading-toward-the-ending-point-of-its-route | down-slope/downward-going | downbound-(esp.-away-from-Tokyo) | downstream/downhill",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "down-train/train-heading-toward-the-ending-point-of-its-route | down-slope/downward-going | downbound-(esp.-away-from-Tokyo) | downstream/downhill",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "ca3b06260eaa54b89075645a3fdafa45.mp3"
+        "FileName": "ca3b06260eaa54b89075645a3fdafa45.mp3"
       }
     ],
-    "images": [
+    "Images": [
       {
-        "fileName": "b952177c36833f009afe93ced0749d22.jpg"
+        "FileName": "b952177c36833f009afe93ced0749d22.jpg"
       }
     ]
   },
-  "id": "0d9bb3e7-98de-44fb-8520-71a26501f456",
-  "tags": [
+  "Id": "0d9bb3e7-98de-44fb-8520-71a26501f456",
+  "Tags": [
     "source::core2000::step08"
   ]
 }

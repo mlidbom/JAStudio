@@ -1,64 +1,64 @@
 {
-  "question": {
-    "text": "無理",
-    "disambiguation": ""
+  "Question": {
+    "Text": "無理",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "unreasonable/unjustifiable | impossible | excessive/immoderate | to-work-to-hard/try-to-hard | <tag>col:</tag>no-way/not-a-chance",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "unreasonable/unjustifiable | impossible | excessive/immoderate | to-work-to-hard/try-to-hard | <tag>col:</tag>no-way/not-a-chance",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "むり"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "na-adjective",
     "noun",
     "suru verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 113,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 113,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "unreasonable/unnatural/unjustifiable | impossible | forcible/forced/compulsory | excessive-(work,-etc.)/immoderate | to{?}{work-too-hard/try-too-hard} | no-way/not-a-chance/never/dream-on | irrational",
-    "mnemonic": "If you can do <kanji>nothing</kanji> within <kanji>reason</kanji>, then what you're trying to do is <vocabulary>unreasonable</vocabulary> and probably downright <vocabulary>impossible</vocabulary>. If you still try, you're probably just <vocabulary>overdoing</vocabulary> it.",
-    "readingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. As long as you know the readings for these kanji, you should be able to read this word just fine.",
-    "audio": [
+  "SourceData": {
+    "Answer": "unreasonable/unnatural/unjustifiable | impossible | forcible/forced/compulsory | excessive-(work,-etc.)/immoderate | to{?}{work-too-hard/try-too-hard} | no-way/not-a-chance/never/dream-on | irrational",
+    "Mnemonic": "If you can do <kanji>nothing</kanji> within <kanji>reason</kanji>, then what you're trying to do is <vocabulary>unreasonable</vocabulary> and probably downright <vocabulary>impossible</vocabulary>. If you still try, you're probably just <vocabulary>overdoing</vocabulary> it.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. As long as you know the readings for these kanji, you should be able to read this word just fine.",
+    "Audio": [
       {
-        "fileName": "無理_b.mp3",
-        "voiceGender": "male"
+        "FileName": "無理_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "無理_g.mp3",
-        "voiceGender": "female"
+        "FileName": "無理_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "2bbe4ef8-2693-4a23-ac96-7e31ce47bce6",
-  "tags": [
+  "Id": "2bbe4ef8-2693-4a23-ac96-7e31ce47bce6",
+  "Tags": [
     "source::wani::level::17"
   ]
 }

@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "たがる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "たがる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag><ja>たい</ja>-<ja>がる</ja></tag> for-sb-not-the-speaker-to: want-to",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "<tag><ja>たい</ja>-<ja>がる</ja></tag> for-sb-not-the-speaker-to: want-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "たい",
-        "disambiguation": ""
+        "Text": "たい",
+        "Disambiguation": ""
       },
       {
-        "text": "がる",
-        "disambiguation": ""
+        "Text": "がる",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "たがる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary",
     "godan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "〜たがる",
-      "isOwned": false
+      "Text": "〜たがる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 25,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 25,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{?}{(seem)-eager-to/want-to/be-anxious-to}",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{?}{(seem)-eager-to/want-to/be-anxious-to}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2024-08-01-23-38-08-434.mp3"
+        "FileName": "yomitan_audio_2024-08-01-23-38-08-434.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5261682a-ca2f-4ee6-afb3-d8c73d514d02",
-  "tags": [
+  "Id": "5261682a-ca2f-4ee6-afb3-d8c73d514d02",
+  "Tags": [
     "source::yomitan"
   ]
 }

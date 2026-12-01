@@ -1,66 +1,66 @@
 {
-  "question": {
-    "text": "さ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "さ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag>int:</tag>come-{on/now}! | <tag>s.end:</tag><tag>{assertion}</tag>/you-know | <tag>{nominalizer}</tag>/-ness",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag>int:</tag>come-{on/now}! | <tag>s.end:</tag><tag>{assertion}</tag>/you-know | <tag>{nominalizer}</tag>/-ness",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "さ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "particle",
     "suffix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 587,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 587,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
       {
-        "text": "さあ",
-        "disambiguation": ""
+        "Text": "さあ",
+        "Disambiguation": ""
       }
     ]
   },
-  "sourceData": {
-    "answer": "-ness | indicates-assertion | come/come-now",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "-ness | indicates-assertion | come/come-now",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_さ_さ_2023-07-24-01-14-43.mp3"
+        "FileName": "yomichan_audio_さ_さ_2023-07-24-01-14-43.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "10abfe8f-b536-47d9-b129-bfa04813dfae",
-  "tags": [
+  "Id": "10abfe8f-b536-47d9-b129-bfa04813dfae",
+  "Tags": [
     "source::yomitan"
   ]
 }

@@ -1,72 +1,72 @@
 {
-  "question": {
-    "text": "殴る",
-    "disambiguation": ""
+  "Question": {
+    "Text": "殴る",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to{} strike/hit/beat/punch",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to{} strike/hit/beat/punch",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なぐる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "godan verb",
     "transitive"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "擲る",
-      "isOwned": false
+      "Text": "擲る",
+      "IsOwned": false
     },
     {
-      "text": "撲る",
-      "isOwned": false
+      "Text": "撲る",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 12,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "to{} strike/hit/beat/punch",
-    "mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>assault</kanji>. What are some ways to assault a person? How about <vocabulary>to punch</vocabulary>, <vocabulary>to strike</vocabulary>, or <vocabulary>to hit</vocabulary>, to name a few?",
-    "readingMnemonic": "Someone is <reading>nag</reading>ging (<ja>なぐ</ja>) you and nagging you about something. You can't take it any more, so you turn around <vocabulary>to punch</vocabulary> them in the face.",
-    "audio": [
+  "SourceData": {
+    "Answer": "to{} strike/hit/beat/punch",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>assault</kanji>. What are some ways to assault a person? How about <vocabulary>to punch</vocabulary>, <vocabulary>to strike</vocabulary>, or <vocabulary>to hit</vocabulary>, to name a few?",
+    "ReadingMnemonic": "Someone is <reading>nag</reading>ging (<ja>なぐ</ja>) you and nagging you about something. You can't take it any more, so you turn around <vocabulary>to punch</vocabulary> them in the face.",
+    "Audio": [
       {
-        "fileName": "殴る_b.mp3",
-        "voiceGender": "male"
+        "FileName": "殴る_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "殴る_g.mp3",
-        "voiceGender": "female"
+        "FileName": "殴る_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "5ffcdf93-350b-496d-8341-3bb3bbc2e678",
-  "tags": [
+  "Id": "5ffcdf93-350b-496d-8341-3bb3bbc2e678",
+  "Tags": [
     "source::wani::level::48"
   ]
 }

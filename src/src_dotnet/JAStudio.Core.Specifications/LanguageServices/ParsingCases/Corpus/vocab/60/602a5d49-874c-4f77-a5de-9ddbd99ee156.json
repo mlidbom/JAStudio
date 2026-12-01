@@ -1,124 +1,124 @@
 {
-  "question": {
-    "text": "え",
-    "disambiguation": "imperative"
+  "Question": {
+    "Text": "え",
+    "Disambiguation": "imperative"
   },
-  "corpusAnswer": "_!/do!/<tag>{godan imperative}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "_!/do!/<tag>{godan imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "え"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [
+  "Register": [
     "roughMasculine"
   ],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "hypertts-5bf20240643dbc1d6c5cab3b9e986189f78d174a0bdd72b78c83194d.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-5bf20240643dbc1d6c5cab3b9e986189f78d174a0bdd72b78c83194d.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "で",
-      "isOwned": false
+      "Text": "で",
+      "IsOwned": false
     },
     {
-      "text": "せ",
-      "isOwned": false
+      "Text": "せ",
+      "IsOwned": false
     },
     {
-      "text": "へ",
-      "isOwned": false
+      "Text": "へ",
+      "IsOwned": false
     },
     {
-      "text": "け",
-      "isOwned": false
+      "Text": "け",
+      "IsOwned": false
     },
     {
-      "text": "べ",
-      "isOwned": false
+      "Text": "べ",
+      "IsOwned": false
     },
     {
-      "text": "ぺ",
-      "isOwned": false
+      "Text": "ぺ",
+      "IsOwned": false
     },
     {
-      "text": "げ",
-      "isOwned": false
+      "Text": "げ",
+      "IsOwned": false
     },
     {
-      "text": "れ",
-      "isOwned": false
+      "Text": "れ",
+      "IsOwned": false
     },
     {
-      "text": "ぜ",
-      "isOwned": false
+      "Text": "ぜ",
+      "IsOwned": false
     },
     {
-      "text": "め",
-      "isOwned": false
+      "Text": "め",
+      "IsOwned": false
     },
     {
-      "text": "ね",
-      "isOwned": false
+      "Text": "ね",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 634,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 634,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "sharedCondition": "StartsInAGodanImperative"
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "よ",
-        "disambiguation": ""
+        "Text": "よ",
+        "Disambiguation": ""
       },
       {
-        "text": "ろ",
-        "disambiguation": ""
+        "Text": "ろ",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "eh?/what?/oh? | yes/that's-correct | strengthens-a-question,-assertion,-etc. | hey",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "eh?/what?/oh? | yes/that's-correct | strengthens-a-question,-assertion,-etc. | hey",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "602a5d49-874c-4f77-a5de-9ddbd99ee156",
-  "tags": [
+  "Id": "602a5d49-874c-4f77-a5de-9ddbd99ee156",
+  "Tags": [
     "source::jastudio"
   ]
 }

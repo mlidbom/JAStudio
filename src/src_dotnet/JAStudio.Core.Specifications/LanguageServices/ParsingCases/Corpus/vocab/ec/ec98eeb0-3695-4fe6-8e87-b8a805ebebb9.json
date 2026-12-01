@@ -1,103 +1,103 @@
 {
-  "question": {
-    "text": "えぬ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "えぬ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "can't/cannot/unable-to",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "can't/cannot/unable-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       },
       {
-        "text": "ぬ",
-        "disambiguation": ""
+        "Text": "ぬ",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "えぬ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "expression"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-bab1f22858f959e5a535d16ba5216d97724bec1e299b350127a5071d.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-bab1f22858f959e5a535d16ba5216d97724bec1e299b350127a5071d.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "べぬ",
-      "isOwned": false
+      "Text": "べぬ",
+      "IsOwned": false
     },
     {
-      "text": "けぬ",
-      "isOwned": false
+      "Text": "けぬ",
+      "IsOwned": false
     },
     {
-      "text": "せぬ",
-      "isOwned": false
+      "Text": "せぬ",
+      "IsOwned": false
     },
     {
-      "text": "てぬ",
-      "isOwned": false
+      "Text": "てぬ",
+      "IsOwned": false
     },
     {
-      "text": "ねぬ",
-      "isOwned": false
+      "Text": "ねぬ",
+      "IsOwned": false
     },
     {
-      "text": "へぬ",
-      "isOwned": false
+      "Text": "へぬ",
+      "IsOwned": false
     },
     {
-      "text": "めぬ",
-      "isOwned": false
+      "Text": "めぬ",
+      "IsOwned": false
     },
     {
-      "text": "れぬ",
-      "isOwned": false
+      "Text": "れぬ",
+      "IsOwned": false
     },
     {
-      "text": "げぬ",
-      "isOwned": false
+      "Text": "げぬ",
+      "IsOwned": false
     },
     {
-      "text": "ぜぬ",
-      "isOwned": false
+      "Text": "ぜぬ",
+      "IsOwned": false
     },
     {
-      "text": "でぬ",
-      "isOwned": false
+      "Text": "でぬ",
+      "IsOwned": false
     },
     {
-      "text": "ぺぬ",
-      "isOwned": false
+      "Text": "ぺぬ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 56,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 56,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord",
       "questionOverridesForm"
     ],
-    "condition": {
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -109,44 +109,44 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "えない",
-        "disambiguation": ""
+        "Text": "えない",
+        "Disambiguation": ""
       },
       {
-        "text": "えん",
-        "disambiguation": ""
+        "Text": "えん",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "えない",
-        "disambiguation": ""
+        "Text": "えない",
+        "Disambiguation": ""
       },
       {
-        "text": "えん",
-        "disambiguation": ""
+        "Text": "えん",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "ec98eeb0-3695-4fe6-8e87-b8a805ebebb9",
-  "tags": [
+  "Id": "ec98eeb0-3695-4fe6-8e87-b8a805ebebb9",
+  "Tags": [
     "source::jastudio"
   ]
 }

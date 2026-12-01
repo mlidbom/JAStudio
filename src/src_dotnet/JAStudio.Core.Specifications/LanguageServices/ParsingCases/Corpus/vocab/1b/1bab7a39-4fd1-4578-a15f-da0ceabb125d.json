@@ -1,42 +1,42 @@
 {
-  "question": {
-    "text": "聞え",
-    "disambiguation": ""
+  "Question": {
+    "Text": "聞え",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "<tag><tag>rare:</tag>　being-able-to-hear-something-(clearly)/clearness-of-{a-sound/reception}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "<tag><tag>rare:</tag>　being-able-to-hear-something-(clearly)/clearness-of-{a-sound/reception}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "きこえ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
     {
-      "fileName": "hypertts-ac8620aeb23f11177924527c2c044056146a766e3a1ead0ae604de3f.mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "hypertts-ac8620aeb23f11177924527c2c044056146a766e3a1ead0ae604de3f.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [],
-  "sentenceCount": 0,
-  "technicalNotes": "We need to keep this because without it the rare word is shown directly from the dictionary instead...",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "Forms": [],
+  "SentenceCount": 0,
+  "TechnicalNotes": "We need to keep this because without it the rare word is shown directly from the dictionary instead...",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -54,26 +54,26 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "being-able-to-hear-something-(clearly)/clearness-of-a-sound/reception-(e.g.-of-a-radio-station) | reputation/renown/fame/hearsay | impression-(that-something-gives-off)/respectability | sonority",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "being-able-to-hear-something-(clearly)/clearness-of-a-sound/reception-(e.g.-of-a-radio-station) | reputation/renown/fame/hearsay | impression-(that-something-gives-off)/respectability | sonority",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "1bab7a39-4fd1-4578-a15f-da0ceabb125d",
-  "tags": [
+  "Id": "1bab7a39-4fd1-4578-a15f-da0ceabb125d",
+  "Tags": [
     "-::vocab::matching::uses::surface-is-not",
     "source::jamdict"
   ]

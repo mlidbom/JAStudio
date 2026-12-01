@@ -67,21 +67,21 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       [XF] public void the_corpuss_own_images_are_read_back_as_its_own_with_their_alt_texts_and_whether_they_are_ours() => _readBack.Images.All.Must().SequenceEqual([WebImage, AIImage]);
 
       [XF] public void a_file_of_which_nothing_is_known_is_written_as_its_name_alone() =>
-         PropertiesOf(TheWrittenVocab.GetProperty("audio")[0]).Select(it => it.Name).Must().SequenceEqual(["fileName"]);
+         PropertiesOf(TheWrittenVocab.GetProperty("Audio")[0]).Select(it => it.Name).Must().SequenceEqual(["FileName"]);
 
       [XF] public void the_facts_known_are_written_with_the_voices_gender_in_lower_case() =>
-         PropertiesOf(TheWrittenVocab.GetProperty("audio")[1]).Must().SequenceEqual([
-            ("fileName", "\"jastudio-tts-1.mp3\""), ("isOurs", "true"), ("isTextToSpeech", "true"), ("textToSpeechVoice", "\"Azure ja-JP-NanamiNeural\""), ("voiceGender", "\"female\"")]);
+         PropertiesOf(TheWrittenVocab.GetProperty("Audio")[1]).Must().SequenceEqual([
+            ("FileName", "\"jastudio-tts-1.mp3\""), ("IsOurs", "true"), ("IsTextToSpeech", "true"), ("TextToSpeechVoice", "\"Azure ja-JP-NanamiNeural\""), ("VoiceGender", "\"female\"")]);
 
       [XF] public void its_sources_media_is_written_in_its_source_data() =>
-         PropertiesOf(TheWrittenVocab.GetProperty("sourceData").GetProperty("audio")[0]).Must().SequenceEqual([("fileName", "\"文句_b.mp3\""), ("voiceGender", "\"male\"")]);
+         PropertiesOf(TheWrittenVocab.GetProperty("SourceData").GetProperty("Audio")[0]).Must().SequenceEqual([("FileName", "\"文句_b.mp3\""), ("VoiceGender", "\"male\"")]);
 
       [XF] public void the_vocab_is_written_the_same_again_after_being_read_back() => Serializer.Serialize(_readBack).Must().Be(_json);
 
       public class read_from_a_file_with_a_property_the_vocab_does_not_have : a_vocab_with_audio_and_images_from_its_source_and_of_the_corpuss_own
       {
          [XF] public void such_as_an_older_formats_audio_field_reading_it_fails_rather_than_reading_a_vocab_without_what_it_held() =>
-            Invoking(() => Serializer.DeserializeVocab(_json.Replace("\"audio\": [", "\"audioB\": \"[sound:文句_b.mp3]\",\n  \"audio\": ["))).Must().Throw<JsonException>();
+            Invoking(() => Serializer.DeserializeVocab(_json.Replace("\"Audio\": [", "\"AudioB\": \"[sound:文句_b.mp3]\",\n  \"Audio\": ["))).Must().Throw<JsonException>();
       }
    }
 

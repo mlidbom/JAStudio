@@ -1,63 +1,63 @@
 {
-  "question": {
-    "text": "寒い",
-    "disambiguation": ""
+  "Question": {
+    "Text": "寒い",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "cold-(weather) | uninteresting/lame",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "cold-(weather) | uninteresting/lame",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "さむい",
     "さぶい"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "i-adjective"
   ],
-  "register": [],
-  "usuallyWrittenInKana": null,
-  "audio": [],
-  "forms": [],
-  "sentenceCount": 67,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 67,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "cold-(e.g.-weather) | uninteresting-(esp.-joke)/lame/dull/weak/corny",
-    "mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>cold</kanji>? It's <vocabulary>cold</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading which you learned with the kanji (<reading>Sam</reading>urai (<ja>さむ</ja>)). Remember?",
-    "audio": [
+  "SourceData": {
+    "Answer": "cold-(e.g.-weather) | uninteresting-(esp.-joke)/lame/dull/weak/corny",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>cold</kanji>? It's <vocabulary>cold</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading which you learned with the kanji (<reading>Sam</reading>urai (<ja>さむ</ja>)). Remember?",
+    "Audio": [
       {
-        "fileName": "寒い_b.mp3",
-        "voiceGender": "male"
+        "FileName": "寒い_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "寒い_g.mp3",
-        "voiceGender": "female"
+        "FileName": "寒い_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "9dd3fab9-e649-4377-ad02-882e90f3cd22",
-  "tags": [
+  "Id": "9dd3fab9-e649-4377-ad02-882e90f3cd22",
+  "Tags": [
     "source::wani::level::12"
   ]
 }

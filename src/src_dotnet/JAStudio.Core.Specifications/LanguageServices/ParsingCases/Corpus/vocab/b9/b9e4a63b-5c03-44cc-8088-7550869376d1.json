@@ -1,52 +1,52 @@
 {
-  "question": {
-    "text": "いけ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "いけ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "go! | <tag>pre:</tag> <tag>{strengthen-derogatory-adjective}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "go! | <tag>pre:</tag> <tag>{strengthen-derogatory-adjective}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "いく",
-        "disambiguation": ""
+        "Text": "いく",
+        "Disambiguation": ""
       },
       {
-        "text": "え",
-        "disambiguation": "imperative"
+        "Text": "え",
+        "Disambiguation": "imperative"
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "いけ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "prefix"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "いっけ",
-      "isOwned": false
+      "Text": "いっけ",
+      "IsOwned": false
     },
     {
-      "text": "いけ〜",
-      "isOwned": false
+      "Text": "いけ〜",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 9,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "condition": {
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
       "allOf": [
         {
           "not": {
@@ -55,30 +55,30 @@
         }
       ]
     },
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "prefix-used-to-strengthen-a-derogatory-adjective",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "prefix-used-to-strengthen-a-derogatory-adjective",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomitan_audio_2025-03-16-18-19-50-694.mp3"
+        "FileName": "yomitan_audio_2025-03-16-18-19-50-694.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "b9e4a63b-5c03-44cc-8088-7550869376d1",
-  "tags": [
+  "Id": "b9e4a63b-5c03-44cc-8088-7550869376d1",
+  "Tags": [
     "source::yomitan"
   ]
 }

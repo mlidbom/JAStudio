@@ -1,90 +1,90 @@
 {
-  "question": {
-    "text": "ても",
-    "disambiguation": ""
+  "Question": {
+    "Text": "ても",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "no-matter-_/even-if/no-matter-if",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "no-matter-_/even-if/no-matter-if",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "て",
-        "disambiguation": ""
+        "Text": "て",
+        "Disambiguation": ""
       },
       {
-        "text": "も",
-        "disambiguation": ""
+        "Text": "も",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "ても"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "interjection",
     "particle"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "っても",
-      "isOwned": false
+      "Text": "っても",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 506,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 506,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
       {
-        "text": "んでも",
-        "disambiguation": ""
+        "Text": "んでも",
+        "Disambiguation": ""
       }
     ],
-    "synonyms": [
+    "Synonyms": [
       {
-        "text": "いでも",
-        "disambiguation": ""
+        "Text": "いでも",
+        "Disambiguation": ""
       },
       {
-        "text": "でも",
-        "disambiguation": ""
+        "Text": "でも",
+        "Disambiguation": ""
       },
       {
-        "text": "んでも",
-        "disambiguation": ""
+        "Text": "んでも",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "even-if/even-though | wow",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [
+  "SourceData": {
+    "Answer": "even-if/even-though | wow",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
       {
-        "fileName": "yomichan_audio_ても_ても_2023-08-20-19-14-16.mp3"
+        "FileName": "yomichan_audio_ても_ても_2023-08-20-19-14-16.mp3"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "0fd262c2-58c4-481f-9d0a-1a396c7ec21e",
-  "tags": [
+  "Id": "0fd262c2-58c4-481f-9d0a-1a396c7ec21e",
+  "Tags": [
     "source::yomitan"
   ]
 }

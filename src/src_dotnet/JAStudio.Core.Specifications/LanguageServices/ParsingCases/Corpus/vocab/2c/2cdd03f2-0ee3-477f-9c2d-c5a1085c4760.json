@@ -1,75 +1,75 @@
 {
-  "question": {
-    "text": "落ち",
-    "disambiguation": ""
+  "Question": {
+    "Text": "落ち",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "fall/decline | loss | slip/omission | upshot/outcome | punchline",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "fall/decline | loss | slip/omission | upshot/outcome | punchline",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "おち"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "noun"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [],
-  "forms": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
     {
-      "text": "落",
-      "isOwned": false
+      "Text": "落",
+      "IsOwned": false
     },
     {
-      "text": "オチ",
-      "isOwned": false
+      "Text": "オチ",
+      "IsOwned": false
     },
     {
-      "text": "おち",
-      "isOwned": false
+      "Text": "おち",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 7,
-  "technicalNotes": "",
-  "references": "",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "slip/omission | outcome/final-result/the-end | punch-line-(of-a-joke)",
-    "mnemonic": "When you're talking or writing a paper, the part that <kanji>falls</kanji> at the end is the <vocabulary>conclusion</vocabulary>.",
-    "readingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You learned this reading already so you should be able to read it!",
-    "audio": [
+  "SourceData": {
+    "Answer": "slip/omission | outcome/final-result/the-end | punch-line-(of-a-joke)",
+    "Mnemonic": "When you're talking or writing a paper, the part that <kanji>falls</kanji> at the end is the <vocabulary>conclusion</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You learned this reading already so you should be able to read it!",
+    "Audio": [
       {
-        "fileName": "落ち_b.mp3",
-        "voiceGender": "male"
+        "FileName": "落ち_b.mp3",
+        "VoiceGender": "male"
       },
       {
-        "fileName": "落ち_g.mp3",
-        "voiceGender": "female"
+        "FileName": "落ち_g.mp3",
+        "VoiceGender": "female"
       }
     ],
-    "images": []
+    "Images": []
   },
-  "id": "2cdd03f2-0ee3-477f-9c2d-c5a1085c4760",
-  "tags": [
+  "Id": "2cdd03f2-0ee3-477f-9c2d-c5a1085c4760",
+  "Tags": [
     "source::wani::level::12"
   ]
 }

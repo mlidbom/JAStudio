@@ -1,85 +1,85 @@
 {
-  "question": {
-    "text": "られる",
-    "disambiguation": ""
+  "Question": {
+    "Text": "られる",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "to: be-{able/possible}-to-_ | {get/be}-_ | <tag>{{honorific/formality}-marker}</tag>",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [],
-    "alternative": []
+  "CorpusAnswer": "to: be-{able/possible}-to-_ | {get/be}-_ | <tag>{{honorific/formality}-marker}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "られる"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "ichidan verb"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "ATTS られる (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "ATTS られる (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "えられる",
-      "isOwned": false
+      "Text": "えられる",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 630,
-  "technicalNotes": "",
-  "references": "<a href=\"https://www.youtube.com/watch?v=cvV6d-RETs8&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=16\">Receiving, NOT Passive: Cure dolly</a> # <a href=\"https://www.youtube.com/watch?v=LCvGHWbhDKw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=22\">Causative and Receiving(Passive): Cure Dolly</a>",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [
+  "SentenceCount": 630,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=cvV6d-RETs8&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=16\">Receiving, NOT Passive: Cure dolly</a> # <a href=\"https://www.youtube.com/watch?v=LCvGHWbhDKw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=22\">Causative and Receiving(Passive): Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
       "isInflectingWord"
     ],
-    "yieldToSurface": []
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "あれる",
-        "disambiguation": ""
+        "Text": "あれる",
+        "Disambiguation": ""
       },
       {
-        "text": "える",
-        "disambiguation": ""
+        "Text": "える",
+        "Disambiguation": ""
       },
       {
-        "text": "えれる",
-        "disambiguation": ""
+        "Text": "えれる",
+        "Disambiguation": ""
       },
       {
-        "text": "れる",
-        "disambiguation": ""
+        "Text": "れる",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "indicates-passive-voice-(incl.-the-\"suffering-passive\") | indicates-the-potential-form | indicates-spontaneous-occurrence | used-as-an-honorific-for-others'-actions",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "indicates-passive-voice-(incl.-the-\"suffering-passive\") | indicates-the-potential-form | indicates-spontaneous-occurrence | used-as-an-honorific-for-others'-actions",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "71ebf1ac-c158-4c74-9405-500b747c5d62",
-  "tags": [
+  "Id": "71ebf1ac-c158-4c74-9405-500b747c5d62",
+  "Tags": [
     "source::yomitan"
   ]
 }

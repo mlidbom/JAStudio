@@ -1,84 +1,84 @@
 {
-  "question": {
-    "text": "なんだ",
-    "disambiguation": ""
+  "Question": {
+    "Text": "なんだ",
+    "Disambiguation": ""
   },
-  "corpusAnswer": "is-the-{thing/case}/is-so-for-sure | <tag>ksb:</tag>did-not | <tag>s.end:</tag> what-is? | is-it?\n<tag>s.start:</tag> what-the-hell!/what-the! | oh!/well-now! ",
-  "explanation": "",
-  "explanationLong": "",
-  "mnemonic": "",
-  "compoundParts": {
-    "primary": [
+  "CorpusAnswer": "is-the-{thing/case}/is-so-for-sure | <tag>ksb:</tag>did-not | <tag>s.end:</tag> what-is? | is-it?\n<tag>s.start:</tag> what-the-hell!/what-the! | oh!/well-now! ",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
       {
-        "text": "なの",
-        "disambiguation": ""
+        "Text": "なの",
+        "Disambiguation": ""
       },
       {
-        "text": "だ",
-        "disambiguation": ""
+        "Text": "だ",
+        "Disambiguation": ""
       }
     ],
-    "alternative": []
+    "Alternative": []
   },
-  "readings": [
+  "Readings": [
     "なんだ"
   ],
-  "partsOfSpeech": [
+  "PartsOfSpeech": [
     "auxiliary"
   ],
-  "register": [],
-  "usuallyWrittenInKana": true,
-  "audio": [
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
     {
-      "fileName": "ATTS なんだ (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
-      "isOurs": true,
-      "isTextToSpeech": true,
-      "textToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "voiceGender": "male"
+      "FileName": "ATTS なんだ (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
-  "forms": [
+  "Forms": [
     {
-      "text": "なのだ",
-      "isOwned": false
+      "Text": "なのだ",
+      "IsOwned": false
     }
   ],
-  "sentenceCount": 585,
-  "technicalNotes": "",
-  "references": "Cure Dolly: {&nbsp;<a href=\"https://youtu.be/lYvIOi8Q3I8?t=258\">んです、のです、なのです、なんです</a>}",
-  "images": [],
-  "matching": {
-    "requiredOrForbidden": {},
-    "flags": [],
-    "yieldToSurface": []
+  "SentenceCount": 585,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly: {&nbsp;<a href=\"https://youtu.be/lYvIOi8Q3I8?t=258\">んです、のです、なのです、なんです</a>}",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
   },
-  "relatedVocab": {
-    "ergativeTwins": [],
-    "derivedFrom": null,
-    "perfectSynonyms": [],
-    "synonyms": [
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
       {
-        "text": "なのです",
-        "disambiguation": ""
+        "Text": "なのです",
+        "Disambiguation": ""
       },
       {
-        "text": "なんです",
-        "disambiguation": ""
+        "Text": "なんです",
+        "Disambiguation": ""
       }
     ],
-    "antonyms": [],
-    "confusedWith": [],
-    "seeAlso": []
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
   },
-  "sourceData": {
-    "answer": "<tag><ja>何だ</ja></tag>:: what!/oh | what-the-heck/what-the/damn\n<read>なのだ</read>|<read>なんだ</read>:: it-is-assuredly-that-.../can-say-with-confidence-that-... | did-not-...",
-    "mnemonic": "",
-    "readingMnemonic": "",
-    "audio": [],
-    "images": []
+  "SourceData": {
+    "Answer": "<tag><ja>何だ</ja></tag>:: what!/oh | what-the-heck/what-the/damn\n<read>なのだ</read>|<read>なんだ</read>:: it-is-assuredly-that-.../can-say-with-confidence-that-... | did-not-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
   },
-  "id": "5029b6ff-ebe3-48b9-8842-1c6c676f887f",
-  "tags": [
+  "Id": "5029b6ff-ebe3-48b9-8842-1c6c676f887f",
+  "Tags": [
     "source::yomitan"
   ]
 }
