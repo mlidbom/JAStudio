@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
 using Compze.Teventive.TaggregateStores;
@@ -139,6 +140,8 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
       RestoreTheNoteFrom(new SentenceId(snapshot.Id), snapshot);
       BuildThePartsFrom(snapshot);
    }
+
+   protected override NoteId NoteIdOf(EntityId id) => new SentenceId(id.Value);
 
    /// <summary>Builds the parts that hold the sentence's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(SourceName), nameof(Reading), nameof(CorpusQuestion), nameof(CorpusAnswer), nameof(Comments), nameof(SourceData), nameof(Audio),

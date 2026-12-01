@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Compze.Abstractions;
 using Compze.Contracts;
 using Compze.Internals.SystemCE;
 using Compze.Teventive;
@@ -102,6 +103,8 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       RestoreTheNoteFrom(new KanjiId(snapshot.Id), snapshot);
       BuildThePartsFrom(snapshot);
    }
+
+   protected override NoteId NoteIdOf(EntityId id) => new KanjiId(id.Value);
 
    /// <summary>Builds the parts that hold the kanji's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(_question), nameof(CorpusAnswer), nameof(Mnemonic), nameof(SourceData), nameof(Readings), nameof(KanjiReferences), nameof(Images),

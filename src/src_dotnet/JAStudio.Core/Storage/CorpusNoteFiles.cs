@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json;
 using Compze.Teventive.MemoryImageStateStore;
 using Compze.Teventive.MemoryImageStateStore.MemoryPack;
 using Compze.Teventive.MemoryImageStateStore.Testing;
@@ -12,8 +13,8 @@ namespace JAStudio.Core.Storage;
 /// <summary>
 /// The notes' files in a corpus checkout, a JSON file for each note, where the memory image state store that keeps the notes stores them:<br/>
 /// Compze's storage of<br/>
-/// taggregates in files (<see cref="MemoryImageStateStoreBuilder.StoredInJsonFiles{TService}"/>), each file holding exactly what<br/>
-/// <see cref="NoteSerializer.JsonOptions"/> make of the note's snapshot, its DTO.
+/// taggregates in files (<see cref="MemoryImageStateStoreBuilder.StoredInJsonFiles{TService}"/>), each file holding what Compze's snapshot<br/>
+/// serializer on System.Text.Json makes of the note's snapshot, its DTO.
 /// </summary>
 /// <remarks>
 /// Each class of note has a folder of its own in the corpus checkout, <c>vocab</c>, <c>kanji</c> and <c>sentences</c>, and each note's file in it is<br/>
@@ -51,20 +52,18 @@ public sealed class CorpusNoteFiles(DirectoryInfo corpusCheckout)
    internal static void DeclareOnAFileSystemInMemoryIn(MemoryImageStateStoreBuilder store) => DeclareIn(store, onAFileSystemInMemory: true);
 
    static void DeclareIn(MemoryImageStateStoreBuilder store, bool onAFileSystemInMemory) =>
-      //todo:compze: JAStudio waits for Compze's serializer on System.Text.Json before it lets go of NoteSerializer.JsonOptions here
-      //   (Magnus, 2026-11-29). Compze's releases after 2026-11-29 drop these options and serialize snapshots only with Compze's
-      //   serializer, on Newtonsoft. Composing it to fix the compile error would have it read today's note files as if it had
-      //   written them, which may lose data silently: Compze's serializer doesn't fail on properties it doesn't know. Once the
-      //   System.Text.Json serializer lands, move the corpus to it in one deliberate migration, through the skill
-      //   changing-what-the-corpus-stores, and delete this comment.
-      store.StoredInJsonFiles((CorpusNoteFiles files) => files.CorpusCheckout,
-                          NoteSerializer.JsonOptions,
-                          files =>
-                          {
-                             files.StartingFromAMemoryPackCache();
-                             if(onAFileSystemInMemory) files.OnAFileSystemInMemory();
-                             files.FolderOf<VocabNote>(VocabFolder)
-                                  .FolderOf<KanjiNote>(KanjiFolder)
-                                  .FolderOf<SentenceNote>(SentencesFolder);
-                          });
+      //wip: the move of the corpus to Compze's System.Text.Json serializer (2026-12-01). The store's migration build reads, once, each note
+      //   file as JAStudio wrote it with NoteSerializer.JsonOptions, writes them all anew with Compze's serializer, and records that in
+      //   written-by-compzes-serializer.txt beside the note folders. Once the corpus has moved, the store's release, which has no such
+      //   reading: delete it then, and the record in the corpus.
+      store.ReadingOnceWhatAnEarlierSerializerWrote((snapshotType, text) => JsonSerializer.Deserialize(text, snapshotType, NoteSerializer.JsonOptions))
+           .StoredInJsonFiles((CorpusNoteFiles files) => files.CorpusCheckout,
+                              files =>
+                              {
+                                 files.StartingFromAMemoryPackCache();
+                                 if(onAFileSystemInMemory) files.OnAFileSystemInMemory();
+                                 files.FolderOf<VocabNote>(VocabFolder)
+                                      .FolderOf<KanjiNote>(KanjiFolder)
+                                      .FolderOf<SentenceNote>(SentencesFolder);
+                              });
 }

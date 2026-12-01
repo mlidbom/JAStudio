@@ -9,7 +9,7 @@ public abstract class NoteTevent : TaggregateTevent, INoteTevent
 {
    protected NoteTevent() {}
 
-   protected NoteTevent(NoteId noteId) : base(noteId) {}
+   protected NoteTevent(NoteId noteId) : base(noteId.EntityId) {}
 
    public class TagsUpdated(IReadOnlySet<Tag> tags) : NoteTevent, INoteTevent.PropertyUpdated.Tags { public IReadOnlySet<Tag> Tags { get; } = tags; }
 }

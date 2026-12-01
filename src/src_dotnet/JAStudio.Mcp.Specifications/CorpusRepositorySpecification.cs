@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using Compze.Abstractions;
 using Compze.Teventive.MemoryImageStateStore;
 using JAStudio.Core;
 using JAStudio.Core.TestUtils;
@@ -24,7 +25,7 @@ public abstract class CorpusRepositorySpecification : McpServerSpecification
    protected FileInfo FileOf(JPNote note) => new(GetService<ITaggregateJsonFiles>().PathOf(note));
 
    /// <summary>The file a vocab with the id <paramref name="id"/> would have, whether the collection has such a vocab or not.</summary>
-   protected FileInfo FileOfTheVocabWithTheId(Guid id) => new(GetService<ITaggregateJsonFiles>().PathOf<VocabNote>(new VocabId(id)));
+   protected FileInfo FileOfTheVocabWithTheId(Guid id) => new(GetService<ITaggregateJsonFiles>().PathOf<VocabNote>(new EntityId(id)));
 
    /// <summary>Writes the files of <paramref name="notes"/>, each as the corpus stores the note as it is now.</summary>
    protected void WriteTheFilesOf(params JPNote[] notes)

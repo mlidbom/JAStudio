@@ -22,13 +22,13 @@ sealed class NoteReference<TNote> : ITaggregateReference<TNote> where TNote : JP
    internal NoteReference(TNote note)
    {
       _collection = note.Services.Collection;
-      _id = note.Id;
+      _id = note.GetId();
    }
 
-   public TaggregateId Id => _id;
+   public EntityId Id => _id.EntityId;
 
    public TNote Current => _collection.NoteFromNoteId(_id) as TNote ?? throw new InvalidOperationException($"The collection holds no {typeof(TNote).Name} with the id {Id}.");
 
-   public override bool Equals(object? other) => other is NoteReference<TNote> reference && reference.Id == Id;
-   public override int GetHashCode() => Id.GetHashCode();
+   public override bool Equals(object? other) => other is NoteReference<TNote> reference && reference._id == _id;
+   public override int GetHashCode() => _id.GetHashCode();
 }

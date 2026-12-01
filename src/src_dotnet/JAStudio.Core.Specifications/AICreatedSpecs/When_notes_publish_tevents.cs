@@ -56,7 +56,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
 
       [XF] public void it_published_its_created_tevent_alone() => _published.Must().Satisfy(it => it is [IVocabTevent.Created]);
       [XF] public void the_created_tevent_carries_its_question() => ((IVocabTevent.Created)_published[0]).Text.Must().Be("走る");
-      [XF] public void the_created_tevent_gave_it_its_id() => _vocab.GetId().Must().Be(_published[0].TaggregateId);
+      [XF] public void the_created_tevent_gave_it_its_id() => _vocab.Id.Must().Be(_published[0].TaggregateId);
       [XF] public void its_question_is_the_created_tevents() => _vocab.GetQuestion().Must().Be("走る");
    }
 
@@ -72,7 +72,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
       }
 
       [XF] public void it_published_its_created_tevent_alone() => _published.Must().Satisfy(it => it is [IKanjiTevent.Created]);
-      [XF] public void the_created_tevent_gave_it_its_id() => _kanji.GetId().Must().Be(_published[0].TaggregateId);
+      [XF] public void the_created_tevent_gave_it_its_id() => _kanji.Id.Must().Be(_published[0].TaggregateId);
       [XF] public void its_question_is_the_created_tevents() => _kanji.GetQuestion().Must().Be("漢");
    }
 
@@ -89,7 +89,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
 
       [XF] public void it_published_its_created_tevent_alone() => _published.Must().Satisfy(it => it is [ISentenceTevent.Created]);
       [XF] public void the_created_tevent_carries_its_source_question() => ((ISentenceTevent.Created)_published[0]).Question.Must().Be("家に帰る");
-      [XF] public void the_created_tevent_gave_it_its_id() => _sentence.GetId().Must().Be(_published[0].TaggregateId);
+      [XF] public void the_created_tevent_gave_it_its_id() => _sentence.Id.Must().Be(_published[0].TaggregateId);
       [XF] public void its_question_is_the_created_tevents() => _sentence.GetQuestion().Must().Be("家に帰る");
    }
 

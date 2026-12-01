@@ -19,7 +19,7 @@ class VisibleTaskRunner(ScopeProgressPresenter presenter, bool allowCancel) : IT
       using var _ = this.Log().Info().ExecutionTime(message);
       _presenter.ShowSpinnerForTaskNamed(message);
 
-      var task = TaskCE.Run(action);
+      var task = TaskCE.RunAsync(action);
       _presenter.KeepUIResponsiveUntilTaskIsDone(task);
       return task.Result;
    }
@@ -28,7 +28,7 @@ class VisibleTaskRunner(ScopeProgressPresenter presenter, bool allowCancel) : IT
    {
       using var _ = this.Log().Info().ExecutionTime(message);
       _presenter.ShowSpinnerForTaskNamed(message);
-      return await TaskCE.Run(action);
+      return await TaskCE.RunAsync(action);
    }
 
    public List<TOutput> RunBatch<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
@@ -78,7 +78,7 @@ class VisibleTaskRunner(ScopeProgressPresenter presenter, bool allowCancel) : IT
    }
 
    public async Task<List<TOutput>> RunBatchAsync<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
-      await TaskCE.Run(() => RunBatch(items, processItem, message, threads));
+      await TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads));
 
    public void Dispose() => _presenter.Dispose();
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Contracts;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
@@ -183,6 +184,8 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
       RestoreTheNoteFrom(new VocabId(snapshot.Id), snapshot);
       BuildThePartsFrom(snapshot);
    }
+
+   protected override NoteId NoteIdOf(EntityId id) => new VocabId(id.Value);
 
    /// <summary>Builds the parts that hold the vocab's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(CorpusAnswer), nameof(Explanation), nameof(ExplanationLong), nameof(Mnemonic), nameof(SourceData), nameof(Audio), nameof(Images),

@@ -284,11 +284,11 @@ public class JPCollection
       var reloaded = LoadFromBackendTellingWhyItFailedIfNoLoadHasSucceeded(changeToTheCorpusCheckout);
       WhyItHasNoNotesToUseYet = null;
 
-      List<JPNote> notesChangedOnDisk = [.. reloaded.Changed.Select(it => NoteFromNoteId((NoteId)it)).OfType<JPNote>()];
+      List<JPNote> notesChangedOnDisk = [.. reloaded.Changed.Select(it => NoteFromNoteId(NoteId.Of(it))).OfType<JPNote>()];
       _tevents.Value.Publish(new CollectionReloaded(NoteIds(reloaded.Added), NoteIds(reloaded.Changed), NoteIds(reloaded.Removed)));
       return notesChangedOnDisk;
 
-      static IReadOnlyCollection<NoteId> NoteIds(IReadOnlyCollection<TaggregateId> taggregateIds) => [.. taggregateIds.Cast<NoteId>()];
+      static IReadOnlyCollection<NoteId> NoteIds(IReadOnlyCollection<EntityId> ids) => [.. ids.Select(NoteId.Of)];
    });
 
    /// <summary>
@@ -318,22 +318,22 @@ public class JPCollection
    {
       using var runner = NoteServices.TaskRunner.Current("=== Populating JAStudio data from file system ===");
 
-      var dictionaryLoad = TaskCE.Run(() => runner.RunIndeterminate("Loading the dictionary", DictLookup.LoadTheDictionary));
+      var dictionaryLoad = TaskCE.RunAsync(() => runner.RunIndeterminate("Loading the dictionary", DictLookup.LoadTheDictionary));
       var studyNoteIdsHeldWhenTheReadBegan = NoteServices.StudyNoteIds.Snapshot();
-      var studyNotesRead = TaskCE.Run(() => runner.RunIndeterminate("Reading the study-notes from Anki", _studyNotesInTheSRS.ReadAll));
+      var studyNotesRead = TaskCE.RunAsync(() => runner.RunIndeterminate("Reading the study-notes from Anki", _studyNotesInTheSRS.ReadAll));
       Task? mediaIndexBuild = null;
       try
       {
          return runner.RunIndeterminate("Loading the notes", () => _store.Value.LoadFromStorage(() =>
          {
             changeToTheCorpusCheckout();
-            mediaIndexBuild = TaskCE.Run(() => _mediaFileIndex.Build());
+            mediaIndexBuild = TaskCE.RunAsync(() => _mediaFileIndex.Build());
             runner.RunIndeterminate("Loading the shared-conditions", NoteServices.SharedConditions.Load);
          }));
       }
       finally
       {
-         Task.WaitAll(mediaIndexBuild ?? TaskCE.Run(() => _mediaFileIndex.Build()), studyNotesRead, dictionaryLoad);
+         Task.WaitAll(mediaIndexBuild ?? TaskCE.RunAsync(() => _mediaFileIndex.Build()), studyNotesRead, dictionaryLoad);
 
          runner.RunIndeterminate("Giving each note what Anki holds of its study-note", () => GiveEachNoteItsStudyNoteFrom(studyNotesRead.Result, studyNoteIdsHeldWhenTheReadBegan));
 
