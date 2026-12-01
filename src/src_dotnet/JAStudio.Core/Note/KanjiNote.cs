@@ -93,9 +93,6 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    /// <summary>A new kanji, for the character <paramref name="question"/>.</summary>
    public KanjiNote(NoteServices services, string question) : this(services) => Publish(new KanjiTevent.Created(KanjiId.New(), question));
 
-   /// <summary>The kanji <paramref name="data"/> holds, as it was stored.</summary>
-   public KanjiNote(NoteServices services, KanjiDto data) : this(services) => RestoreFrom(data);
-
    public KanjiDto TakeSnapshot() => KanjiNoteConverter.ToDto(this);
 
    public void RestoreFrom(KanjiDto snapshot)
