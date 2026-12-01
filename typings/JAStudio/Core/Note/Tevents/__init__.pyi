@@ -5,7 +5,6 @@ from JAStudio.Core.Note.Tagging import Tag
 from Compze.Abstractions import EntityId
 from System import DateTime
 from Compze.Teventive.Taggregates.BaseClasses import TaggregateTevent_1
-from JAStudio.Core.Note import NoteId
 
 class INoteTevent_GenericClasses(abc.ABCMeta):
     Generic_INoteTevent_GenericClasses_INoteTevent_1_TTevent = typing.TypeVar('Generic_INoteTevent_GenericClasses_INoteTevent_1_TTevent')
@@ -69,5 +68,5 @@ class NoteTevent_1(typing.Generic[NoteTevent_1_TTevent], TaggregateTevent_1[Note
 
 class NoteTeventExtensions(abc.ABC):
     @staticmethod
-    def get_NoteId(tevent: INoteTevent) -> NoteId: ...
+    def get_NoteId(tevent: INoteTevent) -> EntityId: ...
 

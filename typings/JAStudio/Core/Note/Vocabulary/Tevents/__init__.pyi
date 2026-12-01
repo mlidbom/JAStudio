@@ -1,7 +1,7 @@
 import typing, abc
 from JAStudio.Core.Note.Tevents import INoteTevent, INoteTevent_1, NoteTevent, NoteTevent_1
 from Compze.Teventive.Taggregates.Tevents import ITaggregateCreatedTevent
-from JAStudio.Core.Note import VocabId
+from Compze.Abstractions import EntityId
 from JAStudio.Core.Storage.Dto import VocabDto
 from System.Collections.Generic import IReadOnlySet_1, IReadOnlyList_1
 from JAStudio.Core.Note.Vocabulary import WordReference, EnteredForm, PartOfSpeech, UsuallyWrittenInKanaDecision
@@ -9,7 +9,6 @@ from JAStudio.Core.Note.Vocabulary.Matching import RequireForbidChoice
 from JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping import AllOfGroup_1
 from JAStudio.Core.LanguageServices.JanomeEx.WordExtraction import CandidateWordVariant
 from JAStudio.Core.Note.Media import AudioReference, ImageReference
-from Compze.Abstractions import EntityId
 from System import DateTime
 
 class IVocabTevent_GenericClasses(abc.ABCMeta):
@@ -22,7 +21,7 @@ class IVocabTevent_0(INoteTevent, typing.Protocol):
 
     class Cloned(IVocabTevent_0, ITaggregateCreatedTevent, typing.Protocol):
         @property
-        def Original(self) -> VocabId: ...
+        def Original(self) -> EntityId: ...
         @property
         def State(self) -> VocabDto: ...
 
@@ -410,9 +409,9 @@ class VocabTevent_0(NoteTevent, IVocabTevent_0):
 
 
     class Cloned(VocabTevent_0, IVocabTevent.Cloned):
-        def __init__(self, original: VocabId, state: VocabDto) -> None: ...
+        def __init__(self, original: EntityId, state: VocabDto) -> None: ...
         @property
-        def Original(self) -> VocabId: ...
+        def Original(self) -> EntityId: ...
         @property
         def State(self) -> VocabDto: ...
         @property
@@ -469,7 +468,7 @@ class VocabTevent_0(NoteTevent, IVocabTevent_0):
 
 
     class Created(VocabTevent_0, IVocabTevent.Created):
-        def __init__(self, vocabId: VocabId, question: str) -> None: ...
+        def __init__(self, vocabId: EntityId, question: str) -> None: ...
         @property
         def TaggregateId(self) -> EntityId: ...
         @property

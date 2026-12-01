@@ -9,7 +9,6 @@ from JAStudio.Core.Note.Sentences.ParsingCases import ParsingCase
 from JAStudio.Core.Note.Sentences import ParsingResult
 from Compze.Abstractions import EntityId
 from System import DateTime
-from JAStudio.Core.Note import SentenceId
 
 class ISentenceTevent_GenericClasses(abc.ABCMeta):
     Generic_ISentenceTevent_GenericClasses_ISentenceTevent_1_TTevent = typing.TypeVar('Generic_ISentenceTevent_GenericClasses_ISentenceTevent_1_TTevent')
@@ -251,7 +250,7 @@ class SentenceTevent_0(NoteTevent_0, ISentenceTevent_0):
 
 
     class Created(SentenceTevent_0, ISentenceTevent.Created):
-        def __init__(self, sentenceId: SentenceId, question: str) -> None: ...
+        def __init__(self, sentenceId: EntityId, question: str) -> None: ...
         @property
         def Question(self) -> str: ...
         @property

@@ -7,7 +7,6 @@ from JAStudio.Core.Note.Vocabulary import WordReference
 from JAStudio.Core.Note.KanjiReadings import KanjiReading
 from Compze.Abstractions import EntityId
 from System import DateTime
-from JAStudio.Core.Note import KanjiId
 
 class IKanjiTevent_GenericClasses(abc.ABCMeta):
     Generic_IKanjiTevent_GenericClasses_IKanjiTevent_1_TTevent = typing.TypeVar('Generic_IKanjiTevent_GenericClasses_IKanjiTevent_1_TTevent')
@@ -262,7 +261,7 @@ class KanjiTevent_0(NoteTevent_0, IKanjiTevent_0):
 
 
     class Created(KanjiTevent_0, IKanjiTevent.Created):
-        def __init__(self, kanjiId: KanjiId, question: str) -> None: ...
+        def __init__(self, kanjiId: EntityId, question: str) -> None: ...
         @property
         def Question(self) -> str: ...
         @property

@@ -1,6 +1,6 @@
 import typing, clr, abc
 from System import IEquatable_1, Action_2
-from JAStudio.Core.Note import NoteId, JPNote, IHasTextToSpeechAudio, NoteServices
+from Compze.Abstractions import EntityId
 from JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches import Match
 from JAStudio.Core.Note.Collection import JPCollection
 from System.Collections.Generic import IReadOnlyList_1, List_1, IEnumerable_1, IReadOnlySet_1, HashSet_1
@@ -8,20 +8,20 @@ from JAStudio.Core.Note.Commands import NoteChangingCommand_1, NoteChangingComma
 from JAStudio.Core.LanguageServices.JanomeEx.WordExtraction import WordExclusion, TextAnalysis, BreakdownParsingOptions
 from JAStudio.Core.Note.EditableFields import EditableTextField_1, EditableSetField_2, EditableTextSetField_1, EditableTagsField_1, IEditableField_1
 from JAStudio.Core.Note.Sentences.ParsingCases import EditableVerdictOnTheDisplayedVocabField, ParsingCase, ParsingCaseComparison, ParsingCaseResult, Verdict
+from JAStudio.Core.Note import JPNote, IHasTextToSpeechAudio, NoteServices
 from Compze.Teventive.Taggregates import ISnapshotable_2
 from JAStudio.Core.Storage.Dto import SentenceDto, CorpusNoteDto, SentenceSourceDataDto
 from JAStudio.Core.Note.Media import AllAudioOfANote, ImageReference, AudioReferenceList, MediaReference, MediaReferenceList_1
 from JAStudio.Core.Note.Tagging import Tag, AnkiTags, NoteTags
 from JAStudio.Core.LanguageServices.JanomeEx import AnalysisServices
 from JAStudio.Core.Note.NoteFields import StripHtmlOnReadFallbackStringField, SentenceQuestionField
-from Compze.Abstractions import EntityId
 from JAStudio.Core.Storage.Media import AudioAttachment, SourceTag
 from Compze.Teventive.Taggregates.BaseClasses import TeventiveComponent_6
 from JAStudio.Core.Note.Tevents import INoteTevent, NoteTevent
 from JAStudio.Core.Note.Sentences.Tevents import ISentenceTevent, SentenceTevent
 
 class ParsedMatch(IEquatable_1[ParsedMatch]):
-    def __init__(self, variant: str, startIndex: int, isDisplayed: bool, word: str, vocabId: NoteId) -> None: ...
+    def __init__(self, variant: str, startIndex: int, isDisplayed: bool, word: str, vocabId: EntityId) -> None: ...
     BaseVariant : str
     SurfaceVariant : str
     @property
@@ -35,7 +35,7 @@ class ParsedMatch(IEquatable_1[ParsedMatch]):
     @property
     def Variant(self) -> str: ...
     @property
-    def VocabId(self) -> NoteId: ...
+    def VocabId(self) -> EntityId: ...
     @staticmethod
     def FromMatch(match: Match) -> ParsedMatch: ...
     def GetHashCode(self) -> int: ...
