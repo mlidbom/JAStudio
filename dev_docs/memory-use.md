@@ -66,6 +66,11 @@ measurement of one sentence. They come to about 10 KB a sentence.
    - **Done (2026-11-12):** the `ParsedMatch` constructor takes the constant for the variant and interns the form, and
      loading gives each match `VocabId.Shared`. Right after a start, the strings went from 180.9 MB to 149.7 MB, their
      copies from 63.1 MB to 31.9 MB, and the `VocabId`s from 691,877, 22.1 MB, to 81,343, 2.6 MB.
+   - **The shared ids undone (2026-12-01):** each note has one id now, Compze's `EntityId`, and `VocabId.Shared` went
+     with `VocabId`: each stored match holds an `EntityId` of its own again, read from its Guid. Right after a start,
+     the `EntityId`s went from 184,951, 5.9 MB, to 796,674, 25.5 MB. Less what went with the typed ids, 81,344
+     `VocabId`s, 98,499 `SentenceId`s, the shared ids' dictionary and each note's cached `NoteId`, about 12 MB more,
+     on a heap of about 565 MB without its `byte[]`s: kept simple, as the cost is small.
 4. **Smaller:** one string for the parser version every sentence repeats (`text_analysis_0.1`, 2.8 MB); the audio's
    voice names (`Azure ja-JP-DaichiNeural` 18,640 times, the voices together about 4 MB); the card statuses and the
    empty media lists made only when needed (about 30 MB).
