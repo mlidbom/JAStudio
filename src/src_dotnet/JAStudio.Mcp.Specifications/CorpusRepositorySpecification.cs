@@ -17,7 +17,15 @@ namespace JAStudio.Mcp.Specifications;
 /// </summary>
 public abstract class CorpusRepositorySpecification : McpServerSpecification
 {
-   protected CorpusRepositorySpecification() : base(NotesKept.InTheirFiles) => Git("init", "--quiet");
+   /// <summary>
+   /// A git repository of the corpus folder, which ignores the store's own files in <c>.state-store</c>, as the corpus repository does: such as the lock<br/>
+   /// file the store holds while it runs, which a commit of everything would otherwise take along.
+   /// </summary>
+   protected CorpusRepositorySpecification() : base(NotesKept.InTheirFiles)
+   {
+      Git("init", "--quiet");
+      Write(new FileInfo(Path.Combine(CorpusFolder.FullName, ".gitignore")), "/.state-store/" + Environment.NewLine);
+   }
 
    DirectoryInfo CorpusFolder => new(GetService<IEnvironmentPaths>().DatabaseDir);
 
