@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.EditableFields;
@@ -27,12 +28,12 @@ class SentenceEditorSectionViewModel : INoteEditorSectionViewModel
 {
    readonly TemporaryServiceCollection _services;
    readonly IFatalErrorHandler _fatalErrorHandler;
-   readonly NoteId _sentenceId;
+   readonly EntityId _sentenceId;
 
    /// <param name="services">The application's services.</param>
    /// <param name="sentenceId">The sentence to edit.</param>
    /// <param name="tab">The workspace tab showing the sentence, which shows the notes the parsing view's menus open.</param>
-   public SentenceEditorSectionViewModel(TemporaryServiceCollection services, NoteId sentenceId, INotePageHost tab)
+   public SentenceEditorSectionViewModel(TemporaryServiceCollection services, EntityId sentenceId, INotePageHost tab)
    {
       _services = services;
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();

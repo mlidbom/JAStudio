@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.DependencyInjection.Abstractions;
 using JAStudio.Core.LanguageServices;
 using JAStudio.Core.Note.Vocabulary;
@@ -25,7 +26,7 @@ public class KanjiCollection
 
    public List<KanjiNote> All() => _notes.All();
 
-   public KanjiNote? WithIdOrNone(NoteId noteId) => _notes.WithIdOrNone(noteId);
+   public KanjiNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
    public KanjiNote? WithTheStudyNoteOrNone(long studyNoteId) => _notes.WithTheStudyNoteOrNone(studyNoteId);
 
    public List<KanjiNote> WithAnyKanjiIn(List<string> kanjiList)

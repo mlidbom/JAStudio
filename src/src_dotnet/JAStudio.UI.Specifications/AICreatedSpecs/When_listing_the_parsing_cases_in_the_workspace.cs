@@ -182,6 +182,6 @@ public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsin
    {
       public opening_a_listed_case() => TheParsingCases.Open(RowOf(ThePastTense));
 
-      [XF] public void the_workspace_shows_the_cases_sentence() => Workspace.SelectedTab!.ShownNoteId.Must().Be(_thePastTense.GetId());
+      [XF] public void the_workspace_shows_the_cases_sentence() => Workspace.SelectedTab!.ShownNoteId.Must().Be(_thePastTense.Id);
    }
 }

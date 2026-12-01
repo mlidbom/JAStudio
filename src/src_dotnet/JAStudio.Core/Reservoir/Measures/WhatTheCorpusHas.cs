@@ -51,5 +51,5 @@ public sealed class WhatTheCorpusHas
          _sentencesDisplayingUnmatchedWord.CountOneMore(form);
    }
 
-   static string NoteIdOf(VocabMatch match) => match.Vocab.GetId().ToString();
+   static string NoteIdOf(VocabMatch match) => match.Vocab.Id.ToString();
 }

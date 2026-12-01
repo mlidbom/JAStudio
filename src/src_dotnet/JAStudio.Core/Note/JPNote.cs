@@ -39,7 +39,7 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    public NoteTags Tags { get; private set; }
 
    /// <summary>The tags the note's study-note has in Anki, below <c>anki::</c>: the student's, read from Anki and never stored or changed in JAStudio.</summary>
-   public AnkiTags AnkiTags => Services.WhatTheSRSHoldsOfTheStudyNotes.AnkiTagsOf(GetId());
+   public AnkiTags AnkiTags => Services.WhatTheSRSHoldsOfTheStudyNotes.AnkiTagsOf(Id);
 
    /// <summary>Every tag the note shows: its own <see cref="Tags"/> and its <see cref="AnkiTags"/>. These are what a person browses and searches.</summary>
    public IEnumerable<Tag> AllTags => Tags.Concat(AnkiTags);
@@ -52,13 +52,12 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    }
 
    /// <summary>
-   /// Gives this empty note, being restored from <paramref name="data"/>, what every note stores: its id, <paramref name="id"/>, which the note's<br/>
-   /// class makes of <paramref name="data"/>'s, and its <see cref="Tags"/>. A note's restoring calls it first.
+   /// Gives this empty note, being restored from <paramref name="data"/>, what every note stores: its <see cref="Compze.Abstractions.Entity{TEntity}.Id"/><br/>
+   /// and its <see cref="Tags"/>. A note's restoring calls it first.
    /// </summary>
-   protected void RestoreTheNoteFrom(NoteId id, CorpusNoteDto data)
+   protected void RestoreTheNoteFrom(CorpusNoteDto data)
    {
-      RestoreIdentity(id.EntityId);
-      _noteId = id;
+      RestoreIdentity(new EntityId(data.Id));
       TakeTheTagsOf(data);
    }
 
@@ -69,7 +68,7 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    protected void TakeTheTagsOf(CorpusNoteDto data) => Tags = new NoteTags(this, data.Tags);
 
    /// <summary>Holds <paramref name="status"/> as the studying status of the card it is of, of the note's study-note (<see cref="WhatTheSRSHoldsOfTheStudyNotes"/>).</summary>
-   public void SetStudyingStatus(CardStudyingStatus status) => Services.WhatTheSRSHoldsOfTheStudyNotes.SetStudyingStatus(GetId(), status);
+   public void SetStudyingStatus(CardStudyingStatus status) => Services.WhatTheSRSHoldsOfTheStudyNotes.SetStudyingStatus(Id, status);
 
    /// <summary>
    /// The fields JAStudio writes into the note's Anki study-note, by their names in Anki: the <see cref="StudyNoteFieldsBesidesTheId"/>, and the id of<br/>
@@ -95,27 +94,27 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    /// Whether the note is studied: through the card of <paramref name="cardType"/>, such as <see cref="CardTypes.Reading"/>, or through any of its<br/>
    /// cards when it's null. A card that isn't suspended is studied.
    /// </summary>
-   public bool IsStudying(string? cardType = null) => Services.WhatTheSRSHoldsOfTheStudyNotes.IsStudying(GetId(), cardType);
+   public bool IsStudying(string? cardType = null) => Services.WhatTheSRSHoldsOfTheStudyNotes.IsStudying(Id, cardType);
 
    /// <summary>
    /// Whether the note has a study-note in the SRS, the spaced repetition system, which holds its cards and their review history: in Anki, an Anki<br/>
    /// note in the Anki profile JAStudio works with.
    /// </summary>
    /// <remarks>review-naming:studying: HasAStudyNote was HasAnAnkiNote (Claude, 2026-11-15).</remarks>
-   public bool HasAStudyNote() => Services.StudyNoteIds.StudyNoteIdOf(GetId()).HasValue;
+   public bool HasAStudyNote() => Services.StudyNoteIds.StudyNoteIdOf(Id).HasValue;
 
    public bool IsStudyingRead() => IsStudying(CardTypes.Reading);
    public bool IsStudyingListening() => IsStudying(CardTypes.Listening);
 
    public void SuspendAllCards()
    {
-      Services.SRSStudyNotes.SuspendAllCardsForNote(GetId());
+      Services.SRSStudyNotes.SuspendAllCardsForNote(Id);
       SetTheStatusOfEveryKnownCard(isActive: false);
    }
 
    public void UnsuspendAllCards()
    {
-      Services.SRSStudyNotes.UnsuspendAllCardsForNote(GetId());
+      Services.SRSStudyNotes.UnsuspendAllCardsForNote(Id);
       SetTheStatusOfEveryKnownCard(isActive: true);
    }
 
@@ -125,11 +124,11 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    /// </summary>
    void SetTheStatusOfEveryKnownCard(bool isActive)
    {
-      Services.WhatTheSRSHoldsOfTheStudyNotes.SetTheStatusOfEveryKnownCard(GetId(), isActive);
+      Services.WhatTheSRSHoldsOfTheStudyNotes.SetTheStatusOfEveryKnownCard(Id, isActive);
       Services.Collection.PublishThatTheStudyNoteChangedFor(this);
    }
 
-   public bool HasSuspendedCards() => Services.WhatTheSRSHoldsOfTheStudyNotes.HasSuspendedCards(GetId());
+   public bool HasSuspendedCards() => Services.WhatTheSRSHoldsOfTheStudyNotes.HasSuspendedCards(Id);
 
    public bool HasActiveCards() => IsStudying();
 
@@ -148,14 +147,6 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    /// and for vocab and kanji also their readings, in kana and in romaji, so that typing <c>taberu</c> finds 食べる.
    /// </summary>
    public virtual IEnumerable<string> SearchableTexts() => [GetQuestion(), GetAnswer()];
-
-   NoteId? _noteId;
-
-   /// <summary>The note's id: its <see cref="Compze.Abstractions.Entity{TEntity}.Id"/> as its class of note's own id, such as a <see cref="VocabId"/>.</summary>
-   public NoteId GetId() => _noteId ??= NoteIdOf(Id);
-
-   /// <summary>The id of <paramref name="id"/> that is this class of note's own, such as a <see cref="VocabId"/> for a vocab.</summary>
-   protected abstract NoteId NoteIdOf(EntityId id);
 
    /// <summary>
    /// Recomputes the note's generated data: what JAStudio derives from the note and the rest of the corpus, such as a vocab's sentence count or a<br/>

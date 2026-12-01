@@ -25,7 +25,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
    public When_running_a_command_on_a_note() => VocabReference = CreateVocab("勉強", "study", "べんきょう").Reference();
 
    protected CallToolResult Run(JPNote note, string command, string? text = null) =>
-      CallTool("run_a_command_on_a_note", new Dictionary<string, object?> { ["noteId"] = note.GetId().ToString(), ["command"] = command, ["text"] = text });
+      CallTool("run_a_command_on_a_note", new Dictionary<string, object?> { ["noteId"] = note.Id.ToString(), ["command"] = command, ["text"] = text });
 
    /// <summary>Each change <paramref name="run"/> reports, as <c>field: before -> after</c>, the values in JSON.</summary>
    protected static string[] ChangesReportedBy(NoteCommandRun run) =>

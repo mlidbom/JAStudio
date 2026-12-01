@@ -1,3 +1,4 @@
+@using Compze.Abstractions
 @using JAStudio.Core.Note
 @using JAStudio.Core.Note.Vocabulary
 @using JAStudio.Web
@@ -45,11 +46,11 @@
         return string.Join(" ", vocab.GetMetaTags()) + $" compound_part_depth_{depth}";
     }
 
-    static List<CompoundPartItem> GetCompoundPartsRecursive(VocabNote vocabNote, int depth = 0, HashSet<NoteId>? visited = null)
+    static List<CompoundPartItem> GetCompoundPartsRecursive(VocabNote vocabNote, int depth = 0, HashSet<EntityId>? visited = null)
     {
         visited ??= [];
-        if(visited.Contains(vocabNote.GetId())) return [];
-        visited.Add(vocabNote.GetId());
+        if(visited.Contains(vocabNote.Id)) return [];
+        visited.Add(vocabNote.Id);
 
         var result = new List<CompoundPartItem>();
         foreach(var part in vocabNote.CompoundParts.PrimaryPartsNotes())

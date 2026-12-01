@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Tagging;
@@ -25,14 +26,14 @@ namespace JAStudio.Core.Studying;
 /// </remarks>
 partial class WhatTheSRSHoldsOfTheStudyNotes
 {
-   readonly ConcurrentDictionary<NoteId, OfOneStudyNote> _ofTheStudyNoteOfEachNote = new();
+   readonly ConcurrentDictionary<EntityId, OfOneStudyNote> _ofTheStudyNoteOfEachNote = new();
 
    /// <summary>
    /// Takes in what the spaced repetition system holds of the study-note of the note with the id <paramref name="noteId"/>, in place of what was<br/>
    /// held: the studying statuses of its cards, <paramref name="cardStatuses"/>, and its tags there, <paramref name="tagsInTheSRS"/>. Whether that<br/>
    /// differs from what was held.
    /// </summary>
-   public bool TakeIn(NoteId noteId, IEnumerable<CardStudyingStatus> cardStatuses, IEnumerable<string> tagsInTheSRS)
+   public bool TakeIn(EntityId noteId, IEnumerable<CardStudyingStatus> cardStatuses, IEnumerable<string> tagsInTheSRS)
    {
       var heldBefore = Of(noteId);
       var takenIn = new OfOneStudyNote(cardStatuses.ToDictionary(it => it.CardType, it => !it.IsSuspended), new AnkiTags(tagsInTheSRS));
@@ -41,13 +42,13 @@ partial class WhatTheSRSHoldsOfTheStudyNotes
    }
 
    /// <summary>Forgets what was held of the study-note of the note with the id <paramref name="noteId"/>: as when it's gone from the spaced repetition system.</summary>
-   public void Forget(NoteId noteId) => _ofTheStudyNoteOfEachNote.TryRemove(noteId, out _);
+   public void Forget(EntityId noteId) => _ofTheStudyNoteOfEachNote.TryRemove(noteId, out _);
 
    /// <summary>
    /// Holds <paramref name="status"/> as the studying status of the card it is of, of the study-note of the note with the id <paramref name="noteId"/>,<br/>
    /// in place of what was held of that card.
    /// </summary>
-   public void SetStudyingStatus(NoteId noteId, CardStudyingStatus status) =>
+   public void SetStudyingStatus(EntityId noteId, CardStudyingStatus status) =>
       _ofTheStudyNoteOfEachNote.AddOrUpdate(noteId,
                                             _ => OfOneStudyNote.None.WithTheCard(status.CardType, isActive: !status.IsSuspended),
                                             (_, held) => held.WithTheCard(status.CardType, isActive: !status.IsSuspended));
@@ -56,7 +57,7 @@ partial class WhatTheSRSHoldsOfTheStudyNotes
    /// Marks every card held of the study-note of the note with the id <paramref name="noteId"/> as active, that is unsuspended, or as suspended:<br/>
    /// after the spaced repetition system was told to do the same.
    /// </summary>
-   public void SetTheStatusOfEveryKnownCard(NoteId noteId, bool isActive)
+   public void SetTheStatusOfEveryKnownCard(EntityId noteId, bool isActive)
    {
       if(_ofTheStudyNoteOfEachNote.TryGetValue(noteId, out var held))
          _ofTheStudyNoteOfEachNote[noteId] = held.WithEveryCard(isActive);
@@ -66,17 +67,17 @@ partial class WhatTheSRSHoldsOfTheStudyNotes
    /// Whether the note with the id <paramref name="noteId"/> is studied: through the card of <paramref name="cardType"/>, such as<br/>
    /// <see cref="CardTypes.Reading"/>, or through any of its cards when it's null. A card that isn't suspended is studied.
    /// </summary>
-   public bool IsStudying(NoteId noteId, string? cardType) => Of(noteId).IsStudying(cardType);
+   public bool IsStudying(EntityId noteId, string? cardType) => Of(noteId).IsStudying(cardType);
 
    /// <summary>Whether any card of the study-note of the note with the id <paramref name="noteId"/> is suspended.</summary>
-   public bool HasSuspendedCards(NoteId noteId) => Of(noteId).HasSuspendedCards;
+   public bool HasSuspendedCards(EntityId noteId) => Of(noteId).HasSuspendedCards;
 
    /// <summary>The tags the study-note of the note with the id <paramref name="noteId"/> has in Anki: none when it has no study-note.</summary>
-   public AnkiTags AnkiTagsOf(NoteId noteId) => Of(noteId).AnkiTags;
+   public AnkiTags AnkiTagsOf(EntityId noteId) => Of(noteId).AnkiTags;
 
-   OfOneStudyNote Of(NoteId noteId) => _ofTheStudyNoteOfEachNote.GetValueOrDefault(noteId, OfOneStudyNote.None);
+   OfOneStudyNote Of(EntityId noteId) => _ofTheStudyNoteOfEachNote.GetValueOrDefault(noteId, OfOneStudyNote.None);
 
-   void Hold(NoteId noteId, OfOneStudyNote ofTheStudyNote)
+   void Hold(EntityId noteId, OfOneStudyNote ofTheStudyNote)
    {
       if(ofTheStudyNote.IsNothing)
          Forget(noteId);

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using JAStudio.Core.Note.Tevents;
@@ -47,5 +46,5 @@ public class When_a_sentence_with_media_is_deleted_in_JAStudio : SpecificationSt
    [XF] public void its_audio_file_that_no_other_note_uses_is_deleted_from_the_media_layer() => _ownAudioPath.Must().Satisfy(it => !File.Exists(it));
    [XF] public void the_media_file_index_no_longer_has_its_audio_file() => GetService<MediaFileIndex>().ContainsByOriginalFileName("own-audio.mp3").Must().BeFalse();
    [XF] public void its_screenshot_that_another_sentence_uses_stays() => _sharedScreenshotPath.Must().Satisfy(File.Exists);
-   [XF] public void the_deletion_is_observed() => TeventsObservedSoFar().OfType<INoteTevent.Deleted>().Select(it => it.NoteId).Must().SequenceEqual([_deleted.GetId()]);
+   [XF] public void the_deletion_is_observed() => TeventsObservedSoFar().OfType<INoteTevent.Deleted>().Select(it => it.NoteId).Must().SequenceEqual([_deleted.Id]);
 }

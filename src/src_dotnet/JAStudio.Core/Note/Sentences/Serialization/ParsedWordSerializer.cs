@@ -1,4 +1,5 @@
 using System;
+using Compze.Abstractions;
 
 namespace JAStudio.Core.Note.Sentences.Serialization;
 
@@ -24,11 +25,11 @@ public class ParsedWordSerializer
       var values = serialized.Split([Separator], StringSplitOptions.None);
 
       // Parse VocabId: supports both Guid format (new) and legacy long format
-      NoteId? vocabId;
+      EntityId? vocabId;
       var idStr = values[4];
       if(Guid.TryParse(idStr, out var guid) && guid != Guid.Empty)
       {
-         vocabId = new VocabId(guid);
+         vocabId = new EntityId(guid);
       } else if(long.TryParse(idStr, out _) && idStr != "-1")
       {
          // Legacy long Anki ID from before GUID migration — cannot resolve.

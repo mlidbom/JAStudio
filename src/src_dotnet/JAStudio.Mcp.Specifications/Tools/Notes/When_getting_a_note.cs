@@ -25,7 +25,7 @@ public class When_getting_a_note : McpServerSpecification
       public by_the_id_of_a_vocab()
       {
          _vocabReference = CreateVocab("行く", "to go", "いく").Reference();
-         _result = GetNote(_vocab.GetId().ToString());
+         _result = GetNote(_vocab.Id.ToString());
       }
 
       [XF] public void the_answer_is_the_vocabs_json_as_the_corpus_stores_it() => TextOf(_result).Must().Be(GetService<NoteSerializer>().Serialize(_vocab));
@@ -40,7 +40,7 @@ public class When_getting_a_note : McpServerSpecification
       public by_the_id_of_a_kanji()
       {
          _kanjiReference = CreateKanji("行", "go", "コウ", "い").Reference();
-         _result = GetNote(_kanji.GetId().ToString());
+         _result = GetNote(_kanji.Id.ToString());
       }
 
       [XF] public void the_answer_is_the_kanjis_json_as_the_corpus_stores_it() => TextOf(_result).Must().Be(GetService<NoteSerializer>().Serialize(_kanji));

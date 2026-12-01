@@ -1,9 +1,10 @@
 using System;
 using System.ComponentModel;
+using Compze.Abstractions;
 using JAStudio.Core.LanguageServices.JamdictEx;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.SysUtils;
 using ModelContextProtocol.Server;
 
 namespace JAStudio.Mcp.Tools.Dictionary;
@@ -43,5 +44,5 @@ public class DictionaryTools
    };
 
    VocabNote VocabWithTheId(string noteId) =>
-      _collection.Vocab.WithIdOrNone(NoteId.Parse(noteId)) ?? throw new ArgumentException($"No vocab has the id {noteId}.", nameof(noteId));
+      _collection.Vocab.WithIdOrNone(EntityId.Parse(noteId)) ?? throw new ArgumentException($"No vocab has the id {noteId}.", nameof(noteId));
 }

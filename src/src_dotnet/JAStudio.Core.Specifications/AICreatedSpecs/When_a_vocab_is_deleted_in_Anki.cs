@@ -26,7 +26,7 @@ public class When_a_vocab_is_deleted_in_Anki : SpecificationStartingWithAnEmptyC
    public When_a_vocab_is_deleted_in_Anki()
    {
       _vocab = GetService<VocabCollection>();
-      var idOfTheVocab = WithAStudyNote(CreateVocab("部屋", "room", "へや")).GetId();
+      var idOfTheVocab = WithAStudyNote(CreateVocab("部屋", "room", "へや")).Id;
       GetService<JPCollection>().ReloadFromBackend();
       _deletedInAnkiReference = (_vocab.WithIdOrNone(idOfTheVocab) ?? throw new InvalidOperationException("The vocab is gone.")).Reference();
       _deletedInAnki.SetStudyingStatus(new CardStudyingStatus(GetService<StudyNoteIds>().RequiredStudyNoteIdOf(idOfTheVocab), CardTypes.Reading, isSuspended: false, NoteTypes.Vocab));
@@ -42,6 +42,6 @@ public class When_a_vocab_is_deleted_in_Anki : SpecificationStartingWithAnEmptyC
 
       [XF] public void JAStudio_still_has_it() => _vocab.WithQuestion("部屋").Must().Contain(_deletedInAnki);
       [XF] public void it_is_no_longer_studied() => _deletedInAnki.IsStudying().Must().BeFalse();
-      [XF] public void its_Anki_note_is_forgotten() => GetService<StudyNoteIds>().StudyNoteIdOf(_deletedInAnki.GetId()).HasValue.Must().BeFalse();
+      [XF] public void its_Anki_note_is_forgotten() => GetService<StudyNoteIds>().StudyNoteIdOf(_deletedInAnki.Id).HasValue.Must().BeFalse();
    }
 }

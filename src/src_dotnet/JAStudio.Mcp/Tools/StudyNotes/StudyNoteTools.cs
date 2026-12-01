@@ -2,9 +2,11 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Studying.StudyNotes;
+using JAStudio.Core.SysUtils;
 using ModelContextProtocol.Server;
 
 namespace JAStudio.Mcp.Tools.StudyNotes;
@@ -69,5 +71,5 @@ public class StudyNoteTools
 
    StudyNoteComparison Comparison() => new(_collection, _studyNotes.ReadAll());
 
-   JPNote NoteWithTheId(string noteId) => _collection.NoteFromNoteId(NoteId.Parse(noteId)) ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId));
+   JPNote NoteWithTheId(string noteId) => _collection.NoteFromNoteId(EntityId.Parse(noteId)) ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId));
 }

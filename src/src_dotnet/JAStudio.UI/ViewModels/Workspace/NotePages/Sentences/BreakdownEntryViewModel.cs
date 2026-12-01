@@ -24,7 +24,7 @@ sealed class BreakdownEntryViewModel : INotePageElement
                    : [];
       Audio = AudioButtonViewModel.For(vocab?.PreferredAudio);
       Word = match.ParsedForm;
-      WordLinkedToItsVocab = vocab is null ? null : new NoteLinkViewModel(match.ParsedForm, vocab.GetId());
+      WordLinkedToItsVocab = vocab is null ? null : new NoteLinkViewModel(match.ParsedForm, vocab.Id);
       VocabForm = match.DisplayVocabForm ? match.VocabForm : null;
       Readings = match.DisplayReadings ? match.Readings : null;
       MetaTags = MetaTagViewModel.RowOf(match.MetaTags);

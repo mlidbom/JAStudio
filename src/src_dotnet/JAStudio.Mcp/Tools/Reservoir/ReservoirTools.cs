@@ -2,9 +2,10 @@ using System;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.LanguageServices.JanomeEx;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.SysUtils;
 using ModelContextProtocol.Server;
 
 namespace JAStudio.Mcp.Tools.Reservoir;
@@ -46,13 +47,13 @@ public class ReservoirTools
    VocabNote TheVocabWithIdOrQuestion(string noteIdOrQuestion)
    {
       if(Guid.TryParse(noteIdOrQuestion, out _))
-         return _analysisServices.Vocab.WithIdOrNone(NoteId.Parse(noteIdOrQuestion)) ?? throw new ArgumentException($"No vocab has the id {noteIdOrQuestion}.");
+         return _analysisServices.Vocab.WithIdOrNone(EntityId.Parse(noteIdOrQuestion)) ?? throw new ArgumentException($"No vocab has the id {noteIdOrQuestion}.");
 
       return _analysisServices.Vocab.WithQuestion(noteIdOrQuestion) switch
       {
          [var only] => only,
          [] => throw new ArgumentException($"No vocab has the question {noteIdOrQuestion}."),
-         var several => throw new ArgumentException($"{several.Count} vocab have the question {noteIdOrQuestion}: give one's note id, {string.Join(", ", several.Select(it => it.GetId()))}.")
+         var several => throw new ArgumentException($"{several.Count} vocab have the question {noteIdOrQuestion}: give one's note id, {string.Join(", ", several.Select(it => it.Id))}.")
       };
    }
 }

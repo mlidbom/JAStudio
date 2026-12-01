@@ -59,7 +59,7 @@ public class JPCollection
    /// None of it is stored with the note, so no unit of work changes the note for it. A reload sets every note's without publishing it for each:<br/>
    /// <see cref="ICollectionReloaded"/> tells of the reload.
    /// </remarks>
-   internal void PublishThatTheStudyNoteChangedFor(JPNote note) => _tevents.Value.Publish(new StudyNoteChanged(note.GetId()));
+   internal void PublishThatTheStudyNoteChangedFor(JPNote note) => _tevents.Value.Publish(new StudyNoteChanged(note.Id));
 
    /// <summary>
    /// Renames every word-reference that names <paramref name="oldName"/> exactly to <paramref name="newName"/>, after the vocab that had the one name got the<br/>
@@ -95,7 +95,7 @@ public class JPCollection
 
    IReadOnlyList<JPNote> AllNotes() => [..Vocab.All(), ..Kanji.All(), ..Sentences.All()];
 
-   public JPNote? NoteFromNoteId(NoteId noteId)
+   public JPNote? NoteFromNoteId(EntityId noteId)
    {
       JPNote? note = Vocab.WithIdOrNone(noteId);
       if(note != null) return note;
@@ -208,7 +208,7 @@ public class JPCollection
       theNoteAsItIs.Delete();
       unitOfWork.OnceCommitted(() =>
       {
-         if(itsStudyNote == ItsStudyNote.IsDeleted) _studyNotesInTheSRS.DeleteTheStudyNoteOf(theNoteAsItIs.GetId());
+         if(itsStudyNote == ItsStudyNote.IsDeleted) _studyNotesInTheSRS.DeleteTheStudyNoteOf(theNoteAsItIs.Id);
          DeleteTheMediaFilesNoNoteUses(theNoteAsItIs.MediaReferences.Select(it => it.FileName));
       });
    });
@@ -284,11 +284,9 @@ public class JPCollection
       var reloaded = LoadFromBackendTellingWhyItFailedIfNoLoadHasSucceeded(changeToTheCorpusCheckout);
       WhyItHasNoNotesToUseYet = null;
 
-      List<JPNote> notesChangedOnDisk = [.. reloaded.Changed.Select(it => NoteFromNoteId(NoteId.Of(it))).OfType<JPNote>()];
-      _tevents.Value.Publish(new CollectionReloaded(NoteIds(reloaded.Added), NoteIds(reloaded.Changed), NoteIds(reloaded.Removed)));
+      List<JPNote> notesChangedOnDisk = [.. reloaded.Changed.Select(NoteFromNoteId).OfType<JPNote>()];
+      _tevents.Value.Publish(new CollectionReloaded(reloaded.Added, reloaded.Changed, reloaded.Removed));
       return notesChangedOnDisk;
-
-      static IReadOnlyCollection<NoteId> NoteIds(IReadOnlyCollection<EntityId> ids) => [.. ids.Select(NoteId.Of)];
    });
 
    /// <summary>
@@ -348,10 +346,10 @@ public class JPCollection
    /// spaced repetition system, is left with none.
    /// </summary>
    /// <returns>What was read, with the notes whose study-note differs from before, at a load every note with one, and those whose study-note is gone.</returns>
-   StudyNotesReadFromTheSRS GiveEachNoteItsStudyNoteFrom(IReadOnlyList<StudyNoteInTheSRS> studyNotesRead, IReadOnlyDictionary<long, NoteId> studyNoteIdsHeldWhenTheReadBegan)
+   StudyNotesReadFromTheSRS GiveEachNoteItsStudyNoteFrom(IReadOnlyList<StudyNoteInTheSRS> studyNotesRead, IReadOnlyDictionary<long, EntityId> studyNoteIdsHeldWhenTheReadBegan)
    {
       List<JPNote> notesWhoseStudyNoteThenIsGone = [.. NoteServices.StudyNoteIds.TakeIn(NoteIdOfEachStudyNoteThatHoldsOne(), studyNoteIdsHeldWhenTheReadBegan).Select(NoteFromNoteId).OfType<JPNote>()];
-      notesWhoseStudyNoteThenIsGone.ForEach(it => NoteServices.WhatTheSRSHoldsOfTheStudyNotes.Forget(it.GetId()));
+      notesWhoseStudyNoteThenIsGone.ForEach(it => NoteServices.WhatTheSRSHoldsOfTheStudyNotes.Forget(it.Id));
 
       List<JPNote> notesWhoseStudyNoteChanged = [];
       foreach(var studyNote in studyNotesRead)
@@ -366,15 +364,15 @@ public class JPCollection
 
       bool ItHasNoOtherStudyNoteNow(JPNote note) => !note.HasAStudyNote();
 
-      Dictionary<long, NoteId> NoteIdOfEachStudyNoteThatHoldsOne()
+      Dictionary<long, EntityId> NoteIdOfEachStudyNoteThatHoldsOne()
       {
-         Dictionary<long, NoteId> noteIdOfEachStudyNote = [];
+         Dictionary<long, EntityId> noteIdOfEachStudyNote = [];
          foreach(var studyNote in studyNotesRead)
             if(studyNote.NoteId is {} noteId) noteIdOfEachStudyNote[studyNote.StudyNoteId] = noteId;
          return noteIdOfEachStudyNote;
       }
 
-      bool ItIsANewStudyNote(long studyNoteId, NoteId noteId) => !(studyNoteIdsHeldWhenTheReadBegan.TryGetValue(studyNoteId, out var heldThen) && heldThen.Equals(noteId));
+      bool ItIsANewStudyNote(long studyNoteId, EntityId noteId) => !(studyNoteIdsHeldWhenTheReadBegan.TryGetValue(studyNoteId, out var heldThen) && heldThen.Equals(noteId));
    }
 
 }

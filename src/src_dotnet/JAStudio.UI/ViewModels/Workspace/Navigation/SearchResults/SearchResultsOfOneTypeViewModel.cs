@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 
@@ -54,7 +55,7 @@ abstract partial class SearchResultsOfOneTypeViewModel : ObservableObject
    public abstract void ShowTheChangeTo(JPNote updated);
 
    /// <summary>Removes the rows of the notes <paramref name="deleted"/>, those there are.</summary>
-   public abstract void ShowThatTheyWereDeleted(IReadOnlySet<NoteId> deleted);
+   public abstract void ShowThatTheyWereDeleted(IReadOnlySet<EntityId> deleted);
 
    /// <summary>
    /// After <paramref name="collection"/> was reloaded, which replaces every note object: each row shows the object that now has its note's id,<br/>

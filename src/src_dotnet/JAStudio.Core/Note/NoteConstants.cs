@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 // ReSharper disable MemberCanBeInternal
 // ReSharper disable MemberCanBePrivate.Global
@@ -20,17 +19,6 @@ public static class NoteTypes
    public static readonly HashSet<string> All = [Kanji, Vocab, Sentence];
 
    public static readonly IReadOnlyList<string> AllList = [Kanji, Vocab, Sentence];
-
-   public static Func<Guid, NoteId> IdFactoryFromName(string noteTypeName) => IDFactoriesByName[noteTypeName];
-
-   //create a dictionary from type to string for our supported type her
-
-   static readonly Dictionary<string, Func<Guid, NoteId>> IDFactoriesByName = new()
-                                                                              {
-                                                                                 [Kanji] = g => new KanjiId(g),
-                                                                                 [Vocab] = g => new VocabId(g),
-                                                                                 [Sentence] = g => new SentenceId(g),
-                                                                              };
 }
 
 /// <summary>Keywords of Anki's search language, such as the <c>note:</c> of <c>note:"Immersion Kit Sentence"</c>.</summary>

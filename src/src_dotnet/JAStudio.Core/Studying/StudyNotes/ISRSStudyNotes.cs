@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 
 namespace JAStudio.Core.Studying.StudyNotes;
@@ -33,14 +34,14 @@ public interface ISRSStudyNotes
    void Write(JPNote note);
 
    /// <summary>Suspends all the cards of the study-note of the note with the id <paramref name="noteId"/>, which has one.</summary>
-   void SuspendAllCardsForNote(NoteId noteId);
+   void SuspendAllCardsForNote(EntityId noteId);
 
    /// <summary>Unsuspends all the cards of the study-note of the note with the id <paramref name="noteId"/>, which has one.</summary>
-   void UnsuspendAllCardsForNote(NoteId noteId);
+   void UnsuspendAllCardsForNote(EntityId noteId);
 
    /// <summary>
    /// Deletes the study-note of the note with the id <paramref name="noteId"/> from the spaced repetition system, if the note has one, with its<br/>
    /// cards and their review history. The note itself stays.
    /// </summary>
-   void DeleteTheStudyNoteOf(NoteId noteId);
+   void DeleteTheStudyNoteOf(EntityId noteId);
 }

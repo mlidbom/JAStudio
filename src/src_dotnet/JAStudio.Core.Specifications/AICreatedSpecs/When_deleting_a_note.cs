@@ -73,6 +73,6 @@ public class When_deleting_a_note : SpecificationStartingWithAnEmptyCollection, 
            .Must().Throw<InvalidOperationException>();
 
       [XF] public void no_deleted_tevent_is_observed() => DeletedTeventsObserved().Must().BeEmpty();
-      [XF] public void the_vocab_is_still_in_the_collection() => GetService<JPCollection>().NoteFromNoteId(Vocab.GetId()).Must().NotBeNull();
+      [XF] public void the_vocab_is_still_in_the_collection() => GetService<JPCollection>().NoteFromNoteId(Vocab.Id).Must().NotBeNull();
    }
 }

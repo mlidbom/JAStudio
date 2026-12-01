@@ -176,11 +176,11 @@ sealed class SentenceElementMenus
       selection.Length > 0 ? [TheSentencesMenu(), TheSelectionsMenu(selection)] : [TheSentencesMenu()];
 
    /// <summary>The sentence's menu, as a right-click on no element gives it with nothing selected.</summary>
-   SpecMenuItem TheSentencesMenu() => SpecMenuItem.Submenu(ShortcutFinger.Down2("Sentence"), _noteMenus.BuildSentenceContextMenuSpec(Sentence.GetId(), "", ""));
+   SpecMenuItem TheSentencesMenu() => SpecMenuItem.Submenu(ShortcutFinger.Down2("Sentence"), _noteMenus.BuildSentenceContextMenuSpec(Sentence.Id, "", ""));
 
    /// <summary>What can be done with <paramref name="selection"/>: the submenu the sentence's menu has for the text selected.</summary>
    SpecMenuItem TheSelectionsMenu(string selection) => _noteMenus.BuildSelectionMenuSpec(ShortcutFinger.Down3("Selection:"), selection, Sentence);
 
    /// <summary>A link to <paramref name="vocab"/>, by its question, which the items opening it and its menu are labelled with.</summary>
-   static NoteLinkViewModel TheLinkTo(VocabNote vocab) => new(vocab.GetQuestion(), vocab.GetId());
+   static NoteLinkViewModel TheLinkTo(VocabNote vocab) => new(vocab.GetQuestion(), vocab.Id);
 }

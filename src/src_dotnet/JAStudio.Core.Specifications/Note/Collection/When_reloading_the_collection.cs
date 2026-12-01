@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -35,7 +36,7 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
    protected ReloadObserved[] ReloadsObserved() =>
       [.. TeventsObservedSoFar().Skip(_teventsObservedInTheSetup).OfType<ICollectionReloaded>().Select(it => new ReloadObserved(QuestionsOf(it.Added), QuestionsOf(it.Changed), QuestionsOf(it.Removed)))];
 
-   string[] QuestionsOf(IReadOnlyCollection<NoteId> notes) => [.. notes.Select(it => _collection.NoteFromNoteId(it)?.GetQuestion() ?? "<not in the collection>").Order(StringComparer.Ordinal)];
+   string[] QuestionsOf(IReadOnlyCollection<EntityId> notes) => [.. notes.Select(it => _collection.NoteFromNoteId(it)?.GetQuestion() ?? "<not in the collection>").Order(StringComparer.Ordinal)];
 
    protected record ReloadObserved(string[] Added, string[] Changed, string[] Removed);
 
@@ -61,7 +62,7 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
          return copy;
       }
 
-      [XF] public void the_collection_holds_the_vocab_as_changed_on_disk() => _collection.Vocab.All().Single(it => it.GetId() == _vocab行く.GetId()).GetAnswer().Must().Be("to walk");
+      [XF] public void the_collection_holds_the_vocab_as_changed_on_disk() => _collection.Vocab.All().Single(it => it.Id == _vocab行く.Id).GetAnswer().Must().Be("to walk");
       [XF] public void the_vocab_changed_on_disk_is_the_one_note_reported() => _notesChangedOnDisk.Select(it => it.GetQuestion()).Must().SequenceEqual(["行く"]);
 
       [XF] public void one_reload_is_observed_with_the_vocab_changed_on_disk_as_its_only_change() =>

@@ -14,7 +14,7 @@ static class SentenceNoteConverter
 
       return new SentenceDto
              {
-                Id = note.GetId().Value,
+                Id = note.Id.Value,
                 CorpusQuestion = note.CorpusQuestion,
                 CorpusAnswer = note.CorpusAnswer,
                 Comments = note.Comments,

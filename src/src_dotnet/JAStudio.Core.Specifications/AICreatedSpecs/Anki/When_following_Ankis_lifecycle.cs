@@ -1,10 +1,10 @@
 using System;
 using System.Linq;
 using System.Threading;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Anki;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.TaskRunners;
@@ -31,11 +31,11 @@ public class When_following_Ankis_lifecycle : SpecificationStartingWithAnEmptyCo
    protected readonly PretendAnki Anki;
    protected readonly AnkisAvailability Availability = new();
    readonly FollowingAnkisLifecycle _followingAnkisLifecycle;
-   readonly NoteId _idOfTheSentence;
+   readonly EntityId _idOfTheSentence;
 
    public When_following_Ankis_lifecycle()
    {
-      _idOfTheSentence = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).GetId();
+      _idOfTheSentence = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Id;
       Collection = GetService<JPCollection>();
       Anki = GetService<PretendAnki>();
       _followingAnkisLifecycle = new FollowingAnkisLifecycle(Collection, Availability, GetService<BackgroundTaskManager>());

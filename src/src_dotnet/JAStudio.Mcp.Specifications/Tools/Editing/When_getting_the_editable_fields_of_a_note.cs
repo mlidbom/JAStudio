@@ -6,7 +6,6 @@ using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary.EditableFields;
-using JAStudio.Mcp.Tools.Editing;
 using JAStudio.Mcp.Tools.Editing.Fields;
 using ModelContextProtocol.Protocol;
 
@@ -24,7 +23,7 @@ public class When_getting_the_editable_fields_of_a_note : McpServerSpecification
    {
       readonly EditableFieldsReported _fields;
 
-      public of_a_vocab() => _fields = ResultOf<EditableFieldsReported>(GetTheEditableFieldsOf(CreateVocab("行った", "went", "いった").GetId().ToString()));
+      public of_a_vocab() => _fields = ResultOf<EditableFieldsReported>(GetTheEditableFieldsOf(CreateVocab("行った", "went", "いった").Id.ToString()));
 
       EditableFieldReported Field(string name) => _fields.Fields.Single(it => it.Name == name);
 
@@ -46,7 +45,7 @@ public class When_getting_the_editable_fields_of_a_note : McpServerSpecification
    {
       readonly EditableFieldsReported _fields;
 
-      public of_a_kanji() => _fields = ResultOf<EditableFieldsReported>(GetTheEditableFieldsOf(CreateKanji("行", "go", "コウ", "い").GetId().ToString()));
+      public of_a_kanji() => _fields = ResultOf<EditableFieldsReported>(GetTheEditableFieldsOf(CreateKanji("行", "go", "コウ", "い").Id.ToString()));
 
       EditableFieldReported Field(string name) => _fields.Fields.Single(it => it.Name == name);
 
@@ -60,7 +59,7 @@ public class When_getting_the_editable_fields_of_a_note : McpServerSpecification
    {
       readonly EditableFieldsReported _fields;
 
-      public of_a_sentence() => _fields = ResultOf<EditableFieldsReported>(GetTheEditableFieldsOf(CreateSentence("行った").GetId().ToString()));
+      public of_a_sentence() => _fields = ResultOf<EditableFieldsReported>(GetTheEditableFieldsOf(CreateSentence("行った").Id.ToString()));
 
       [XF] public void every_field_the_sentences_editor_edits_is_listed_by_its_name_in_order() => _fields.Fields.Select(it => it.Name).Must().SequenceEqual(SentenceEditableFields.All.Select(it => it.Name));
    }

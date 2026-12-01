@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Anki.AnkisFunctions;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Note;
@@ -28,17 +29,17 @@ public class AnkiStudyNotes : ISRSStudyNotes
 
    public IReadOnlyList<StudyNoteInTheSRS> ReadAll() => StudyNotesInAnkisDatabase.ReadAll(_database);
 
-   public void Write(JPNote note) => _ankisNotes.WriteTheFields(_studyNoteIds.RequiredStudyNoteIdOf(note.GetId()), note.StudyNoteFields());
+   public void Write(JPNote note) => _ankisNotes.WriteTheFields(_studyNoteIds.RequiredStudyNoteIdOf(note.Id), note.StudyNoteFields());
 
-   public void SuspendAllCardsForNote(NoteId noteId) => _ankisNotes.SuspendAllCardsOf(_studyNoteIds.RequiredStudyNoteIdOf(noteId));
+   public void SuspendAllCardsForNote(EntityId noteId) => _ankisNotes.SuspendAllCardsOf(_studyNoteIds.RequiredStudyNoteIdOf(noteId));
 
-   public void UnsuspendAllCardsForNote(NoteId noteId) => _ankisNotes.UnsuspendAllCardsOf(_studyNoteIds.RequiredStudyNoteIdOf(noteId));
+   public void UnsuspendAllCardsForNote(EntityId noteId) => _ankisNotes.UnsuspendAllCardsOf(_studyNoteIds.RequiredStudyNoteIdOf(noteId));
 
    /// <summary>
    /// Removes the note's Anki note, if it has one, then resets the search of Anki's browser, which would otherwise fail when it refreshes the note<br/>
    /// that no longer exists.
    /// </summary>
-   public void DeleteTheStudyNoteOf(NoteId noteId)
+   public void DeleteTheStudyNoteOf(EntityId noteId)
    {
       var studyNoteId = _studyNoteIds.StudyNoteIdOf(noteId);
       if(!studyNoteId.HasValue) return;

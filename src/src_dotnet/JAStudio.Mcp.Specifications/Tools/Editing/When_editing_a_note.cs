@@ -35,7 +35,7 @@ public class When_editing_a_note : McpServerSpecification
    protected CallToolResult Edit(JsonObject changes) => Edit(Vocab, changes);
 
    protected CallToolResult Edit(JPNote note, JsonObject changes) =>
-      CallTool("edit_a_note", new Dictionary<string, object?> { ["noteId"] = note.GetId().ToString(), ["changes"] = changes });
+      CallTool("edit_a_note", new Dictionary<string, object?> { ["noteId"] = note.Id.ToString(), ["changes"] = changes });
 
    /// <summary>The vocab as its file holds it.</summary>
    protected VocabNote VocabStored() => GetService<NoteSerializer>().DeserializeVocab(TheStoredFileOf(Vocab));
@@ -85,8 +85,8 @@ public class When_editing_a_note : McpServerSpecification
          ResultOf<NoteEdit>(Edit(new JsonObject { ["Matching.Flags.isPoisonWord"] = true }));
       }
 
-      [XF] public void the_sentence_matched_the_vocab_before() => _theSentencesParsedWordsBefore.Must().Satisfy(words => words.Any(it => it.VocabId == Vocab.GetId()));
-      [XF] public void the_sentence_is_reparsed_and_no_longer_matches_the_vocab() => TheSentencesParsedWords().Must().Satisfy(words => !words.Any(it => it.VocabId == Vocab.GetId()));
+      [XF] public void the_sentence_matched_the_vocab_before() => _theSentencesParsedWordsBefore.Must().Satisfy(words => words.Any(it => it.VocabId == Vocab.Id));
+      [XF] public void the_sentence_is_reparsed_and_no_longer_matches_the_vocab() => TheSentencesParsedWords().Must().Satisfy(words => !words.Any(it => it.VocabId == Vocab.Id));
    }
 
    public class of_a_vocab_writing_its_forms : When_editing_a_note
@@ -183,8 +183,8 @@ public class When_editing_a_note : McpServerSpecification
          _edit = ResultOf<NoteEdit>(Edit(Sentence, new JsonObject { ["Configuration.IncorrectMatches"] = new JsonArray(new JsonObject { ["word"] = "行った" }) }));
       }
 
-      [XF] public void the_sentence_matched_the_vocab_before() => _theSentencesParsedWordsBefore.Must().Satisfy(words => words.Any(it => it.VocabId == Vocab.GetId()));
-      [XF] public void the_sentence_is_reparsed_and_no_longer_matches_the_vocab() => TheSentencesParsedWords().Must().Satisfy(words => !words.Any(it => it.VocabId == Vocab.GetId()));
+      [XF] public void the_sentence_matched_the_vocab_before() => _theSentencesParsedWordsBefore.Must().Satisfy(words => words.Any(it => it.VocabId == Vocab.Id));
+      [XF] public void the_sentence_is_reparsed_and_no_longer_matches_the_vocab() => TheSentencesParsedWords().Must().Satisfy(words => !words.Any(it => it.VocabId == Vocab.Id));
       [XF] public void the_edit_reports_the_incorrect_match_wherever_it_is_as_at_the_index_minus_one() =>
          _edit.Changes.Single().After.Must().Satisfy(it => JsonNode.DeepEquals(it, new JsonArray(new JsonObject { ["word"] = "行った", ["index"] = -1 })));
    }

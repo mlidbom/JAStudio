@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using Compze.Teventive.Taggregates.BaseClasses;
 using Compze.Teventive.Taggregates.Tevents;
 using JAStudio.Core.Note.Tagging;
@@ -9,7 +10,7 @@ public abstract class NoteTevent : TaggregateTevent, INoteTevent
 {
    protected NoteTevent() {}
 
-   protected NoteTevent(NoteId noteId) : base(noteId.EntityId) {}
+   protected NoteTevent(EntityId noteId) : base(noteId) {}
 
    public class TagsUpdated(IReadOnlySet<Tag> tags) : NoteTevent, INoteTevent.PropertyUpdated.Tags { public IReadOnlySet<Tag> Tags { get; } = tags; }
 }

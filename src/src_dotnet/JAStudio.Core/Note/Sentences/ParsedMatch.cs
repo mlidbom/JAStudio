@@ -1,4 +1,5 @@
 using System;
+using Compze.Abstractions;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches;
 using JAStudio.Core.Note.Sentences.Serialization;
 
@@ -24,9 +25,9 @@ public sealed record ParsedMatch
    public bool IsDisplayed { get; }
    public string Variant { get; }
    public string ParsedForm { get; }
-   public NoteId? VocabId { get; }
+   public EntityId? VocabId { get; }
 
-   public ParsedMatch(string variant, int startIndex, bool isDisplayed, string word, NoteId? vocabId)
+   public ParsedMatch(string variant, int startIndex, bool isDisplayed, string word, EntityId? vocabId)
    {
       StartIndex = startIndex;
       IsDisplayed = isDisplayed;
@@ -43,7 +44,7 @@ public sealed record ParsedMatch
          match.StartIndex,
          match.IsValidForDisplay,
          match.ParsedForm,
-         match is VocabMatch vocabMatch ? vocabMatch.Vocab.GetId() : null
+         match is VocabMatch vocabMatch ? vocabMatch.Vocab.Id : null
       );
 
    public override string ToString() => ParsedWordSerializer.ToRow(this);

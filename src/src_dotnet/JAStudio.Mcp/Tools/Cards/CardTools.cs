@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.SysUtils;
 using JAStudio.Core.UI.Web;
 using JAStudio.Mcp.UI;
 using ModelContextProtocol.Protocol;
@@ -47,7 +49,7 @@ public class CardTools
       [Description("The card's side: \"front\" or \"back\".")] string side = "back",
       [Description("How wide to lay the card out, in pixels.")] int width = ViewportWidthByDefault)
    {
-      var note = _collection.NoteFromNoteId(NoteId.Parse(noteId)) ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId));
+      var note = _collection.NoteFromNoteId(EntityId.Parse(noteId)) ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId));
       var cardTypeAsNamed = OneOf(CardTypesThereAre, cardType, nameof(cardType));
       var sideAsNamed = OneOf(SidesThereAre, side, nameof(side));
 

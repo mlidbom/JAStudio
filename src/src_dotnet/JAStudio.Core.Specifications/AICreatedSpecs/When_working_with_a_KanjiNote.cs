@@ -16,7 +16,7 @@ public class When_working_with_a_KanjiNote : SpecificationStartingWithAnEmptyCol
 
       [XF] public void the_question_is_set() => _kanji.GetQuestion().Must().Be("漢");
       [XF] public void the_answer_is_set() => _kanji.GetAnswer().Must().Be("Chinese character");
-      [XF] public void it_has_an_id() => _kanji.GetId().Must().NotBeNull();
+      [XF] public void it_has_an_id() => _kanji.Id.Must().NotBeNull();
    }
 
    public class given_a_kanji_whose_radicals_are_set_to_itself_water_and_mouth : When_working_with_a_KanjiNote

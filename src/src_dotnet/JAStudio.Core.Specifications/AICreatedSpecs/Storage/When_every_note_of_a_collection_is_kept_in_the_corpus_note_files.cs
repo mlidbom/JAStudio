@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using Compze.xUnitBDD;
@@ -34,7 +35,7 @@ public class When_every_note_of_a_collection_is_kept_in_the_corpus_note_files : 
    IReadOnlyList<JPNote> EveryNoteHeld() => [.. NoteServices.Collection.Kanji.All(), .. NoteServices.Collection.Vocab.All(), .. NoteServices.Collection.Sentences.All()];
 
    /// <summary>Each note, as JAStudio writes a note's file (<see cref="NoteSerializer"/>), by its id.</summary>
-   IReadOnlyDictionary<NoteId, string> AsJAStudioWritesThem(IEnumerable<JPNote> notes) => notes.ToDictionary(it => it.GetId(), _serializer.Serialize);
+   IReadOnlyDictionary<EntityId, string> AsJAStudioWritesThem(IEnumerable<JPNote> notes) => notes.ToDictionary(it => it.Id, _serializer.Serialize);
 
    [XF] public void the_collection_holds_notes_of_each_class() =>
       _notes.Select(it => it.GetType().Name).Distinct().Order().Must().SequenceEqual([nameof(KanjiNote), nameof(SentenceNote), nameof(VocabNote)]);
@@ -49,7 +50,7 @@ public class When_every_note_of_a_collection_is_kept_in_the_corpus_note_files : 
 
    public class loading_the_collection_again_from_the_files : When_every_note_of_a_collection_is_kept_in_the_corpus_note_files
    {
-      readonly IReadOnlyDictionary<NoteId, string> _heldBefore;
+      readonly IReadOnlyDictionary<EntityId, string> _heldBefore;
       readonly IReadOnlyList<JPNote> _notesChangedOnDisk;
 
       public loading_the_collection_again_from_the_files()

@@ -1,4 +1,5 @@
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -19,8 +20,8 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Tagging;
 /// </summary>
 public class When_changing_the_notes_Anki_tags : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly NoteId _goingHomeId;
-   readonly NoteId _goingToTheStationId;
+   readonly EntityId _goingHomeId;
+   readonly EntityId _goingToTheStationId;
    protected readonly JPCollection Collection;
    protected readonly PretendAnki Anki;
    protected readonly AnkiTagChanges AnkiTagChanges;
@@ -32,8 +33,8 @@ public class When_changing_the_notes_Anki_tags : SpecificationStartingWithAnEmpt
       var goingToTheStation = WithAStudyNote(CreateTestSentence("駅に行く", "Go to the station"));
       Anki = GetService<PretendAnki>();
       Anki.Tag(goingHome, "marked", "tmp::a", "tmp::a::b");
-      _goingHomeId = goingHome.GetId();
-      _goingToTheStationId = goingToTheStation.GetId();
+      _goingHomeId = goingHome.Id;
+      _goingToTheStationId = goingToTheStation.Id;
 
       Collection = GetService<JPCollection>();
       AnkiTagChanges = GetService<AnkiTagChanges>();

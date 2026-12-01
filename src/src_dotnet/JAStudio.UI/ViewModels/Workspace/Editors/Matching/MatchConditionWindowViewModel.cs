@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.LanguageServices.JanomeEx;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Editing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
@@ -27,7 +27,7 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors.Matching;
 sealed class MatchConditionWindowViewModel : ObservableObject, IEditorWindowViewModel
 {
    readonly TemporaryServiceCollection _services;
-   readonly NoteId _vocabId;
+   readonly EntityId _vocabId;
 
    /// <param name="services">The application's services.</param>
    /// <param name="vocab">The vocab whose match-condition the window edits.</param>
@@ -41,7 +41,7 @@ sealed class MatchConditionWindowViewModel : ObservableObject, IEditorWindowView
                                         Action<IReadOnlyCollection<VocabNote>> sentencesReparsedFor)
    {
       _services = services;
-      _vocabId = vocab.GetId();
+      _vocabId = vocab.Id;
       WordToCheckAgainst = new WordToCheckAgainstViewModel(services.Resolve<AnalysisServices>(), CurrentVocab, CheckTheTreeAgainst);
       //review:matching: this reparse and the vocab's editors' are separate (VocabEditorSectionViewModel.SentencesReparser), so a flag or rule changed
       //   on the Matching tab, or a form on the Text tab, while this one reads the vocab, or the other way around, changes the vocab under it, as a

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using Compze.Teventive.Taggregates.Tevents;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note.Media;
@@ -40,7 +41,7 @@ public interface IVocabTevent : INoteTevent
    /// </summary>
    public interface Cloned : IVocabTevent, ITaggregateCreatedTevent
    {
-      VocabId Original { get; }
+      EntityId Original { get; }
       VocabDto State { get; }
    }
 

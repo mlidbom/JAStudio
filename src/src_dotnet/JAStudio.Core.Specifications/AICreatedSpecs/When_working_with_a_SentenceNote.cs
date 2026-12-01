@@ -16,7 +16,7 @@ public class When_working_with_a_SentenceNote : SpecificationStartingWithAnEmpty
 
       [XF] public void the_question_is_set() => _sentence.GetQuestion().Must().Be("これは本です。");
       [XF] public void the_answer_is_set() => _sentence.GetAnswer().Must().Be("This is a book.");
-      [XF] public void it_has_an_id() => _sentence.GetId().Must().NotBeNull();
+      [XF] public void it_has_an_id() => _sentence.Id.Must().NotBeNull();
    }
 
    public class given_an_answer_with_html : When_working_with_a_SentenceNote

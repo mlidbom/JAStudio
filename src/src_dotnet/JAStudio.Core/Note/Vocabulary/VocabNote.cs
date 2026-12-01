@@ -149,7 +149,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    public VocabNote(NoteServices services, string question) : this(services)
    {
       Question.AssertCanBeTheText(question);
-      Publish(new VocabTevent.Created(VocabId.New(), question));
+      Publish(new VocabTevent.Created(EntityId.New(), question));
    }
 
    /// <summary>The vocab <paramref name="data"/> holds, as it was stored.</summary>
@@ -162,7 +162,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    internal static VocabNote Clone(VocabNote original, VocabDto state)
    {
       var clone = new VocabNote(original.Services);
-      clone.Publish(new VocabTevent.Cloned(new VocabId(original.Id.Value), state));
+      clone.Publish(new VocabTevent.Cloned(original.Id, state));
       //refactor: a participation handler of IVocabTevent.Cloned could give each of the clone's synonyms the clone, as the one of
       //   IVocabTevent.RelatedVocab.PropertyUpdated.Synonyms.Added does for an added synonym, instead of the synonyms being added again here.
       foreach(var synonym in clone.RelatedNotes.Synonyms.Words.ToList()) clone.RelatedNotes.Synonyms.Add(synonym);
@@ -181,11 +181,9 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
 
    public void RestoreFrom(VocabDto snapshot)
    {
-      RestoreTheNoteFrom(new VocabId(snapshot.Id), snapshot);
+      RestoreTheNoteFrom(snapshot);
       BuildThePartsFrom(snapshot);
    }
-
-   protected override NoteId NoteIdOf(EntityId id) => new VocabId(id.Value);
 
    /// <summary>Builds the parts that hold the vocab's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(CorpusAnswer), nameof(Explanation), nameof(ExplanationLong), nameof(Mnemonic), nameof(SourceData), nameof(Audio), nameof(Images),

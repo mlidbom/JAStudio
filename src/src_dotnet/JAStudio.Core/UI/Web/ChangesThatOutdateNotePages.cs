@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Tessaging.TessageBus;
 using JAStudio.Core.Configuration;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Studying.StudyNotes;
@@ -28,7 +28,7 @@ public sealed class ChangesThatOutdateNotePages(IDynamicTeventObservers dynamicO
    /// once it has committed, on a thread of the tevents' observation, until what this returns is disposed. A call may still start just after the<br/>
    /// disposing returns (<see cref="IDynamicTeventObservers.ObserveTevents"/>).
    /// </summary>
-   public IDisposable Observe(NoteId shownNote, Action thePageIsOutdated) =>
+   public IDisposable Observe(EntityId shownNote, Action thePageIsOutdated) =>
       _dynamicObservers.ObserveTevents(observe => observe
                                             .ForTeventsOfEachUnitOfWork<INoteTevent>(changes =>
                                              {

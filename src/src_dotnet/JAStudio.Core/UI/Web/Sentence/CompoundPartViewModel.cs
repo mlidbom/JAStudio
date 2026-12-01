@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.Configuration;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
@@ -47,15 +47,15 @@ public class CompoundPartViewModel
       Settings settings,
       VocabCollection vocab,
       int depth = 0,
-      HashSet<NoteId>? visited = null)
+      HashSet<EntityId>? visited = null)
    {
       if(!settings.HideAllCompounds())
       {
          if(!settings.ShowCompoundPartsInSentenceBreakdown()) return [];
          visited ??= [];
-         if(visited.Contains(vocabNote.GetId())) return [];
+         if(visited.Contains(vocabNote.Id)) return [];
 
-         visited.Add(vocabNote.GetId());
+         visited.Add(vocabNote.Id);
 
          var result = new List<CompoundPartViewModel>();
 

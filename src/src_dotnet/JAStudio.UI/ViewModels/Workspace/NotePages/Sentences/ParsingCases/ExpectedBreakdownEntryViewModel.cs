@@ -1,7 +1,7 @@
-using System;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences.ParsingCases.Breakdowns;
+using JAStudio.Core.SysUtils;
 
 namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences.ParsingCases;
 
@@ -17,10 +17,10 @@ sealed class ExpectedBreakdownEntryViewModel
 {
    public ExpectedBreakdownEntryViewModel(BreakdownWord expected, JPCollection collection)
    {
-      var vocab = expected.VocabId is {} vocabId ? collection.Vocab.WithIdOrNone(new VocabId(Guid.Parse(vocabId))) : null;
+      var vocab = expected.VocabId is {} vocabId ? collection.Vocab.WithIdOrNone(EntityId.Parse(vocabId)) : null;
 
       Word = expected.Form;
-      WordLinkedToItsVocab = vocab is null ? null : new NoteLinkViewModel(expected.Form, vocab.GetId());
+      WordLinkedToItsVocab = vocab is null ? null : new NoteLinkViewModel(expected.Form, vocab.Id);
       FormShownBesideTheWord = expected.ShownAs;
       Readings = vocab is null ? null : string.Join(", ", vocab.GetReadings());
       Answer = vocab?.GetAnswer() ?? (expected.VocabId != null ? "(its vocab is no longer in the corpus)" : "");

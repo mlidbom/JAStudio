@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
@@ -23,5 +24,5 @@ record NoteList(string Title, IReadOnlyList<JPNote> Notes)
       new($"Vocab depending on {sharedCondition.FullName}", [.. vocab.WhoseMatchConditionsDependOnTheDefinitionOf(sharedCondition)]);
 
    /// <summary>The same list without the note <paramref name="deleted"/>.</summary>
-   public NoteList Without(NoteId deleted) => this with { Notes = [.. Notes.Where(it => !it.GetId().Equals(deleted))] };
+   public NoteList Without(EntityId deleted) => this with { Notes = [.. Notes.Where(it => !it.Id.Equals(deleted))] };
 }

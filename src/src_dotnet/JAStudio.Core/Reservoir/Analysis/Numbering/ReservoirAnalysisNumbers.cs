@@ -77,5 +77,5 @@ public sealed class ReservoirAnalysisNumbers
       return reason;
    }
 
-   static string NoteIdOf(VocabNote vocab) => vocab.GetId().ToString();
+   static string NoteIdOf(VocabNote vocab) => vocab.Id.ToString();
 }

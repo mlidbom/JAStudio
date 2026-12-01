@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Compze.Abstractions;
 using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using JAStudio.Core;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
+using JAStudio.Core.Note.Sentences.Tevents;
+using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.TaskRunners;
 using JAStudio.UI.Utils;
 using JAStudio.UI.ViewModels.Workspace.ParsingCases;
 using JAStudio.UI.Views.Workspace.Navigation.ParsingCases;
-using JAStudio.Core.Note.Sentences.Tevents;
-using JAStudio.Core.Note.Tevents;
 
 namespace JAStudio.UI.ViewModels.Workspace.Navigation.ParsingCases;
 
@@ -39,7 +39,7 @@ partial class ParsingCasesViewModel : ObservableObject
    readonly WorkspaceViewModel _workspace;
    readonly JPCollection _collection;
    readonly IFatalErrorHandler _fatalErrorHandler;
-   readonly Dictionary<NoteId, ListedParsingCaseViewModel> _casesBySentenceId = [];
+   readonly Dictionary<EntityId, ListedParsingCaseViewModel> _casesBySentenceId = [];
 
    /// <summary>Whether the cases have been compared at least once: until the tab is first shown, nothing is listed, and nothing is kept up to date.</summary>
    bool _hasComparedTheCases;
@@ -157,7 +157,7 @@ partial class ParsingCasesViewModel : ObservableObject
    /// <summary>Shows <paramref name="compared"/>, every parsing case of the corpus, just compared, and lists those the filters let through.</summary>
    void Show(IReadOnlyList<ComparedParsingCase> compared)
    {
-      var sentenceIdsCompared = compared.Select(it => it.Sentence.GetId()).ToHashSet();
+      var sentenceIdsCompared = compared.Select(it => it.Sentence.Id).ToHashSet();
       foreach(var noLongerACase in _casesBySentenceId.Keys.Where(it => !sentenceIdsCompared.Contains(it)).ToList())
          _casesBySentenceId.Remove(noLongerACase);
 
@@ -184,11 +184,11 @@ partial class ParsingCasesViewModel : ObservableObject
 
       if(sentence.ParsingCase == null)
       {
-         StopListing(sentence.GetId());
+         StopListing(sentence.Id);
          return;
       }
 
-      var isNewlyACase = !_casesBySentenceId.ContainsKey(sentence.GetId());
+      var isNewlyACase = !_casesBySentenceId.ContainsKey(sentence.Id);
       var row = ShowInItsRow(ComparedParsingCase.Of(sentence));
       if(isNewlyACase && TheFiltersLetThrough(row)) Cases.Add(row);
 
@@ -199,16 +199,16 @@ partial class ParsingCasesViewModel : ObservableObject
    /// <summary>Shows <paramref name="compared"/> in the row of its case, which is made if the case has none. The row.</summary>
    ListedParsingCaseViewModel ShowInItsRow(ComparedParsingCase compared)
    {
-      if(_casesBySentenceId.TryGetValue(compared.Sentence.GetId(), out var row))
+      if(_casesBySentenceId.TryGetValue(compared.Sentence.Id, out var row))
          row.Show(compared);
       else
-         _casesBySentenceId.Add(compared.Sentence.GetId(), row = new ListedParsingCaseViewModel(compared));
+         _casesBySentenceId.Add(compared.Sentence.Id, row = new ListedParsingCaseViewModel(compared));
 
       return row;
    }
 
    /// <summary>Takes away the row of the sentence with the id <paramref name="sentenceId"/>, if it has one: it was deleted, or is no longer a parsing case.</summary>
-   void StopListing(NoteId sentenceId)
+   void StopListing(EntityId sentenceId)
    {
       if(!_casesBySentenceId.Remove(sentenceId, out var row)) return;
 

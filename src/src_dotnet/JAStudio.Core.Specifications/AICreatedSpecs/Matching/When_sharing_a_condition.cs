@@ -139,7 +139,7 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
          [XF] public void the_reload_fails_since_the_vocab_as_stored_uses_a_shared_condition_there_is_none_of() =>
             _theReloadsFailure.Message.Must().Contain("There's no shared-condition Word.FollowsAVerb");
 
-         [XF] public void the_failure_names_the_vocabs_file() => _theReloadsFailure.Message.Must().Contain($"{_vocab.GetId().Value}.json");
+         [XF] public void the_failure_names_the_vocabs_file() => _theReloadsFailure.Message.Must().Contain($"{_vocab.Id.Value}.json");
       }
    }
 

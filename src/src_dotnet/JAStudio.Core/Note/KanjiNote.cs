@@ -91,17 +91,15 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    internal KanjiNote(NoteServices services) : base(services) => BuildThePartsFrom(null);
 
    /// <summary>A new kanji, for the character <paramref name="question"/>.</summary>
-   public KanjiNote(NoteServices services, string question) : this(services) => Publish(new KanjiTevent.Created(KanjiId.New(), question));
+   public KanjiNote(NoteServices services, string question) : this(services) => Publish(new KanjiTevent.Created(EntityId.New(), question));
 
    public KanjiDto TakeSnapshot() => KanjiNoteConverter.ToDto(this);
 
    public void RestoreFrom(KanjiDto snapshot)
    {
-      RestoreTheNoteFrom(new KanjiId(snapshot.Id), snapshot);
+      RestoreTheNoteFrom(snapshot);
       BuildThePartsFrom(snapshot);
    }
-
-   protected override NoteId NoteIdOf(EntityId id) => new KanjiId(id.Value);
 
    /// <summary>Builds the parts that hold the kanji's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(_question), nameof(CorpusAnswer), nameof(Mnemonic), nameof(SourceData), nameof(Readings), nameof(KanjiReferences), nameof(Images),

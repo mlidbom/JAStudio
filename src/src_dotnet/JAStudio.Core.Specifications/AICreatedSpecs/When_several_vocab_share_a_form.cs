@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
-using JAStudio.Core.Note;
 
 // ReSharper disable InconsistentNaming
 
@@ -21,14 +21,14 @@ public class When_several_vocab_share_a_form : SpecificationStartingWithAnEmptyC
 {
    const string TheSharedForm = "共有";
 
-   readonly IReadOnlyList<NoteId> _idsInTheOrderTheyWereCreated;
+   readonly IReadOnlyList<EntityId> _idsInTheOrderTheyWereCreated;
 
    public When_several_vocab_share_a_form() =>
-      _idsInTheOrderTheyWereCreated = [.. new[] { "一", "二", "三", "四", "五", "六", "七", "八" }.Select(question => CreateVocab(question, "a word", [], [TheSharedForm]).GetId())];
+      _idsInTheOrderTheyWereCreated = [.. new[] { "一", "二", "三", "四", "五", "六", "七", "八" }.Select(question => CreateVocab(question, "a word", [], [TheSharedForm]).Id)];
 
    [XF] public void looking_them_up_by_the_form_gives_every_one() =>
-      NoteServices.Collection.Vocab.WithForm(TheSharedForm).Select(it => it.GetId().Value).Order().Must().SequenceEqual(_idsInTheOrderTheyWereCreated.Select(it => it.Value).Order());
+      NoteServices.Collection.Vocab.WithForm(TheSharedForm).Select(it => it.Id.Value).Order().Must().SequenceEqual(_idsInTheOrderTheyWereCreated.Select(it => it.Value).Order());
 
    [XF] public void looking_them_up_by_the_form_gives_them_in_the_order_of_their_ids() =>
-      NoteServices.Collection.Vocab.WithForm(TheSharedForm).Select(it => it.GetId().Value).Must().SequenceEqual(_idsInTheOrderTheyWereCreated.Select(it => it.Value).Order());
+      NoteServices.Collection.Vocab.WithForm(TheSharedForm).Select(it => it.Id.Value).Must().SequenceEqual(_idsInTheOrderTheyWereCreated.Select(it => it.Value).Order());
 }

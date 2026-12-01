@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 
 namespace JAStudio.Core.Studying;
@@ -17,27 +18,27 @@ namespace JAStudio.Core.Studying;
 /// </remarks>
 public class StudyNoteIds
 {
-   readonly ConcurrentDictionary<NoteId, long> _studyNoteIdOfEachNote = new();
-   readonly ConcurrentDictionary<long, NoteId> _noteIdOfEachStudyNote = new();
+   readonly ConcurrentDictionary<EntityId, long> _studyNoteIdOfEachNote = new();
+   readonly ConcurrentDictionary<long, EntityId> _noteIdOfEachStudyNote = new();
 
    /// <summary>Records that the study-note with the id <paramref name="studyNoteId"/> is that of the note with the id <paramref name="noteId"/>.</summary>
-   public void Register(long studyNoteId, NoteId noteId)
+   public void Register(long studyNoteId, EntityId noteId)
    {
       _noteIdOfEachStudyNote[studyNoteId] = noteId;
       _studyNoteIdOfEachNote[noteId] = studyNoteId;
    }
 
    /// <summary>The id of the note that the study-note with the id <paramref name="studyNoteId"/> belongs to, or null when no note is known to have it.</summary>
-   public NoteId? NoteIdOfTheStudyNote(long studyNoteId) => _noteIdOfEachStudyNote.GetValueOrDefault(studyNoteId);
+   public EntityId? NoteIdOfTheStudyNote(long studyNoteId) => _noteIdOfEachStudyNote.GetValueOrDefault(studyNoteId);
 
    /// <summary>The id of the study-note of the note with the id <paramref name="noteId"/>, or null when the note has none.</summary>
-   public long? StudyNoteIdOf(NoteId noteId) => _studyNoteIdOfEachNote.TryGetValue(noteId, out var studyNoteId) ? studyNoteId : null;
+   public long? StudyNoteIdOf(EntityId noteId) => _studyNoteIdOfEachNote.TryGetValue(noteId, out var studyNoteId) ? studyNoteId : null;
 
    /// <summary>The ids of the study-notes of <paramref name="notes"/>: of those of them that have one.</summary>
-   public IReadOnlyList<long> StudyNoteIdsOf(IEnumerable<JPNote> notes) => [.. notes.Select(it => StudyNoteIdOf(it.GetId())).OfType<long>()];
+   public IReadOnlyList<long> StudyNoteIdsOf(IEnumerable<JPNote> notes) => [.. notes.Select(it => StudyNoteIdOf(it.Id)).OfType<long>()];
 
    /// <summary>The id of the study-note of the note with the id <paramref name="noteId"/>, which must have one.</summary>
-   public long RequiredStudyNoteIdOf(NoteId noteId) => _studyNoteIdOfEachNote.TryGetValue(noteId, out var studyNoteId)
+   public long RequiredStudyNoteIdOf(EntityId noteId) => _studyNoteIdOfEachNote.TryGetValue(noteId, out var studyNoteId)
                                                           ? studyNoteId
                                                           : throw new KeyNotFoundException($"The note {noteId} has no study-note.");
 
@@ -61,7 +62,7 @@ public class StudyNoteIds
    /// The id of every study-note's note as held now, by the study-note's id: to give to <see cref="TakeIn"/> once the study-notes are read from the<br/>
    /// spaced repetition system again.
    /// </summary>
-   public IReadOnlyDictionary<long, NoteId> Snapshot() => new Dictionary<long, NoteId>(_noteIdOfEachStudyNote);
+   public IReadOnlyDictionary<long, EntityId> Snapshot() => new Dictionary<long, EntityId>(_noteIdOfEachStudyNote);
 
    /// <summary>
    /// Takes in <paramref name="readFromTheSRS"/>, the id of every study-note's note as read from the spaced repetition system again,<br/>
@@ -73,9 +74,9 @@ public class StudyNoteIds
    /// The notes whose study-note is gone from the spaced repetition system: held when the read began, and no longer in<br/>
    /// <paramref name="readFromTheSRS"/>.
    /// </returns>
-   public IReadOnlyList<NoteId> TakeIn(IReadOnlyDictionary<long, NoteId> readFromTheSRS, IReadOnlyDictionary<long, NoteId> heldWhenTheReadBegan)
+   public IReadOnlyList<EntityId> TakeIn(IReadOnlyDictionary<long, EntityId> readFromTheSRS, IReadOnlyDictionary<long, EntityId> heldWhenTheReadBegan)
    {
-      List<NoteId> notesWhoseStudyNoteIsGone = [];
+      List<EntityId> notesWhoseStudyNoteIsGone = [];
       foreach(var (studyNoteId, noteId) in heldWhenTheReadBegan)
       {
          if(readFromTheSRS.ContainsKey(studyNoteId)) continue;

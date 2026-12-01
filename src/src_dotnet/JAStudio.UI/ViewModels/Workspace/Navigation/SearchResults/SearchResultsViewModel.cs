@@ -2,14 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.Note;
-using JAStudio.Core.Note.Sentences;
-using JAStudio.Core.Note.Vocabulary;
-using JAStudio.UI.Views.Workspace.Navigation.SearchResults;
-using JAStudio.Core.Note.Tevents;
-using JAStudio.Core.Studying.StudyNotes;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.Note.Sentences;
+using JAStudio.Core.Note.Tevents;
+using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.Studying.StudyNotes;
+using JAStudio.UI.Views.Workspace.Navigation.SearchResults;
 
 namespace JAStudio.UI.ViewModels.Workspace.Navigation.SearchResults;
 
@@ -101,7 +102,7 @@ class SearchResultsViewModel : ObservableObject
             ShowTheChangeTo(changed);
       }
 
-      void ShowTheChangeTo(NoteId changed)
+      void ShowTheChangeTo(EntityId changed)
       {
          if(collection.NoteFromNoteId(changed) is {} note) ForEachType(it => it.ShowTheChangeTo(note));
       }

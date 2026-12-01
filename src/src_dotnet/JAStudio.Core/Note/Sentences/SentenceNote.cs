@@ -100,7 +100,7 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
    /// <summary>A new sentence, whose source's question is <paramref name="question"/>.</summary>
    public SentenceNote(NoteServices services, string question) : this(services)
    {
-      Publish(new SentenceTevent.Created(SentenceId.New(), question.Trim()));
+      Publish(new SentenceTevent.Created(EntityId.New(), question.Trim()));
    }
 
    /// <summary>The sentence <paramref name="data"/> holds, as it was stored.</summary>
@@ -137,11 +137,9 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
 
    public void RestoreFrom(SentenceDto snapshot)
    {
-      RestoreTheNoteFrom(new SentenceId(snapshot.Id), snapshot);
+      RestoreTheNoteFrom(snapshot);
       BuildThePartsFrom(snapshot);
    }
-
-   protected override NoteId NoteIdOf(EntityId id) => new SentenceId(id.Value);
 
    /// <summary>Builds the parts that hold the sentence's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(SourceName), nameof(Reading), nameof(CorpusQuestion), nameof(CorpusAnswer), nameof(Comments), nameof(SourceData), nameof(Audio),

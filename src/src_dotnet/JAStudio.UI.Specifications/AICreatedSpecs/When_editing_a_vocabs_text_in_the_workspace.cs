@@ -115,7 +115,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
 
       public with_a_sentence_containing_another_form_of_it() => _sentenceReference = CreateSentence("毎日駆ける。").Reference();
 
-      [XF] public void the_sentence_does_not_match_the_vocab() => _vocab.Sentences.All().Select(it => it.GetId()).Must().Satisfy(it => !it.Contains(_sentence.GetId()));
+      [XF] public void the_sentence_does_not_match_the_vocab() => _vocab.Sentences.All().Select(it => it.Id).Must().Satisfy(it => !it.Contains(_sentence.Id));
 
       public class after_adding_that_form : with_a_sentence_containing_another_form_of_it
       {

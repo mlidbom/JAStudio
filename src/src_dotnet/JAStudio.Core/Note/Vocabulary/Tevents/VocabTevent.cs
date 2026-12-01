@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Tevents;
@@ -12,7 +13,7 @@ public abstract class VocabTevent : NoteTevent, IVocabTevent
 {
    protected VocabTevent() {}
 
-   VocabTevent(VocabId vocabId) : base(vocabId) {}
+   VocabTevent(EntityId vocabId) : base(vocabId) {}
 
    public class CorpusAnswerUpdated(string corpusAnswer) : VocabTevent, IVocabTevent.PropertyUpdated.CorpusAnswer { public string CorpusAnswer { get; } = corpusAnswer; }
    public class ExplanationUpdated(string explanation) : VocabTevent, IVocabTevent.PropertyUpdated.Explanation { public string Explanation { get; } = explanation; }
@@ -29,15 +30,15 @@ public abstract class VocabTevent : NoteTevent, IVocabTevent
       public IReadOnlyList<PartOfSpeech> PartsOfSpeech { get; } = partsOfSpeech;
    }
 
-   public class Created(VocabId vocabId, string question) : VocabTevent(vocabId), IVocabTevent.Created
+   public class Created(EntityId vocabId, string question) : VocabTevent(vocabId), IVocabTevent.Created
    {
       public string Text { get; } = question;
    }
 
    /// <summary>The clone's creation, with its id <paramref name="state"/>'s.</summary>
-   public class Cloned(VocabId original, VocabDto state) : VocabTevent(new VocabId(state.Id)), IVocabTevent.Cloned
+   public class Cloned(EntityId original, VocabDto state) : VocabTevent(new EntityId(state.Id)), IVocabTevent.Cloned
    {
-      public VocabId Original { get; } = original;
+      public EntityId Original { get; } = original;
       public VocabDto State { get; } = state;
    }
 

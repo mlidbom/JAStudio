@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using Compze.Tessaging.TessageTypes;
 
 namespace JAStudio.Core.Note.Collection;
@@ -10,7 +11,7 @@ namespace JAStudio.Core.Note.Collection;
 /// </summary>
 public interface ICollectionReloaded : ITevent
 {
-   IReadOnlyCollection<NoteId> Added { get; }
-   IReadOnlyCollection<NoteId> Changed { get; }
-   IReadOnlyCollection<NoteId> Removed { get; }
+   IReadOnlyCollection<EntityId> Added { get; }
+   IReadOnlyCollection<EntityId> Changed { get; }
+   IReadOnlyCollection<EntityId> Removed { get; }
 }

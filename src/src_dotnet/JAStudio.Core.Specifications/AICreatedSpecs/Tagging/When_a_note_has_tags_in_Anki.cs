@@ -1,4 +1,5 @@
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -20,7 +21,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Tagging;
 /// </summary>
 public class When_a_note_has_tags_in_Anki : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly NoteId _sentenceId;
+   readonly EntityId _sentenceId;
    protected readonly JPCollection Collection;
 
    public When_a_note_has_tags_in_Anki()
@@ -33,7 +34,7 @@ public class When_a_note_has_tags_in_Anki : SpecificationStartingWithAnEmptyColl
       });
       WithAStudyNote(CreateTestSentence("駅に行く", "Go to the station"));
       GetService<PretendAnki>().Tag(sentence, "marked", "-::priority::high::5");
-      _sentenceId = sentence.GetId();
+      _sentenceId = sentence.Id;
 
       Collection = GetService<JPCollection>();
       Collection.ReloadFromBackend();
@@ -51,7 +52,7 @@ public class When_a_note_has_tags_in_Anki : SpecificationStartingWithAnEmptyColl
    [XF] public void all_its_tags_are_its_own_and_its_Anki_tags() => TheSentence.AllTags.Count().Must().Be(4);
 
    [XF] public void a_search_for_an_Anki_tag_finds_only_it() =>
-      Collection.NotesMatching(NoteProperties.Tags.Include("anki::marked")).Select(it => it.GetId()).Must().SequenceEqual([_sentenceId]);
+      Collection.NotesMatching(NoteProperties.Tags.Include("anki::marked")).Select(it => it.Id).Must().SequenceEqual([_sentenceId]);
 
    [XF] public void the_tag_tree_has_the_anki_branch_with_it() => (Collection.TagTree().NodeOf(Tags.Anki.Branch) ?? throw new System.InvalidOperationException("The tag tree has no anki branch.")).NumberOfNotesInTheBranch.Must().Be(1);
 
@@ -62,7 +63,7 @@ public class When_a_note_has_tags_in_Anki : SpecificationStartingWithAnEmptyColl
    [XF] public void its_Anki_tags_are_offered_as_tags_to_add_or_rename() => Collection.TagsInUse().Must().Satisfy(tagsInUse => tagsInUse.Any(it => it.Name == "anki::marked"));
 
    [XF] public void it_is_found_as_a_note_with_a_tag_in_the_branch_of_one_of_its_Anki_tags() =>
-      Collection.NotesWithATagIn(new TagBranch("anki::-::priority")).Select(it => it.GetId()).Must().SequenceEqual([_sentenceId]);
+      Collection.NotesWithATagIn(new TagBranch("anki::-::priority")).Select(it => it.Id).Must().SequenceEqual([_sentenceId]);
 
    /// <summary>
    /// During a session, the student's study-note in Anki is now tagged <c>leech</c> and <c>marked</c>, as after a review that made a card a leech, and the<br/>

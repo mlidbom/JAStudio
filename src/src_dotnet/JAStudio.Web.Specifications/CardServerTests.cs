@@ -43,7 +43,7 @@ public class CardServerTests : IAsyncLifetime
    {
       var collection = _appScope.CoreApp.Collection;
       var kanjiNote = collection.Kanji.WithKanji("病")!;
-      var noteId = kanjiNote.GetId();
+      var noteId = kanjiNote.Id;
 
       var response = await _http.GetAsync($"{_server.BaseUrl}/card/kanji/back?NoteId={noteId}");
       response.EnsureSuccessStatusCode();
@@ -59,7 +59,7 @@ public class CardServerTests : IAsyncLifetime
    {
       var collection = _appScope.CoreApp.Collection;
       var kanjiNote = collection.Kanji.WithKanji("病")!;
-      var noteId = kanjiNote.GetId();
+      var noteId = kanjiNote.Id;
 
       var response = await _http.GetAsync($"{_server.BaseUrl}/card/kanji/front?NoteId={noteId}");
       response.EnsureSuccessStatusCode();
@@ -88,7 +88,7 @@ public class CardServerTests : IAsyncLifetime
    {
       var collection = _appScope.CoreApp.Collection;
       var vocabNote = collection.Vocab.WithQuestion("入れる")[0];
-      var noteId = vocabNote.GetId();
+      var noteId = vocabNote.Id;
 
       var response = await _http.GetAsync($"{_server.BaseUrl}/card/vocab/front?NoteId={noteId}");
       response.EnsureSuccessStatusCode();

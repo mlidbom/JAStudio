@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -13,10 +14,10 @@ using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Studying.StudyNotes;
 using JAStudio.Core.TaskRunners;
+using JAStudio.Core.UI.Shortcuts;
 using JAStudio.Core.UI.Web;
 using JAStudio.UI.Menus;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
-using JAStudio.Core.UI.Shortcuts;
 using JAStudio.UI.ViewModels.Workspace.Editors;
 using JAStudio.UI.ViewModels.Workspace.NotePages;
 using JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
@@ -76,7 +77,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    /// <summary>Whether the shown note's page is its card's page, in the view's web view, rather than a page in Avalonia (<see cref="NotePage"/>).</summary>
    public bool ShowsTheCardPage => NotePage is null;
 
-   public NoteTabViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services, NoteId firstNote)
+   public NoteTabViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services, EntityId firstNote)
    {
       _workspace = workspace;
       _services = services;
@@ -107,7 +108,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
          ShowTheChangeIfItsTheShownNote(changes.Select(it => it.NoteId).Except(deletedNotes));
       }
 
-      void ShowTheChangeIfItsTheShownNote(IEnumerable<NoteId> changedNotes)
+      void ShowTheChangeIfItsTheShownNote(IEnumerable<EntityId> changedNotes)
       {
          if(changedNotes.Contains(ShownNoteId)) ShowTheChange();
       }
@@ -140,7 +141,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    /// Shows <paramref name="note"/> after the one shown, as following a link on the page does: going back shows the note shown now. Showing the note<br/>
    /// already shown changes nothing.
    /// </summary>
-   public void ShowNote(NoteId note)
+   public void ShowNote(EntityId note)
    {
       if(note.Equals(ShownNoteId)) return;
 
@@ -234,7 +235,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
       OpenNoteInBackgroundTab(CardServerUrl.NoteIdOfPage(pageUrl) ?? throw new ArgumentException($"{pageUrl} is no note's page.", nameof(pageUrl)));
 
    /// <summary>Opens <paramref name="note"/> in a new tab without showing it, as middle-clicking a link to it on the page does.</summary>
-   public void OpenNoteInBackgroundTab(NoteId note) => _workspace.OpenNoteInBackgroundTab(note);
+   public void OpenNoteInBackgroundTab(EntityId note) => _workspace.OpenNoteInBackgroundTab(note);
 
    [RelayCommand]
    public void Close() => _workspace.CloseTab(this);
@@ -242,10 +243,10 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    /// <summary>Unsubscribes from the notifications that tell the tab its page is outdated. Called when the tab is closed.</summary>
    public void Dispose() => _observedTevents.Dispose();
 
-   internal bool IsShowing(JPNote note) => note.GetId().Equals(ShownNoteId);
+   internal bool IsShowing(JPNote note) => note.Id.Equals(ShownNoteId);
 
    /// <summary>The id of the note the tab shows.</summary>
-   internal NoteId ShownNoteId => _history.Shown;
+   internal EntityId ShownNoteId => _history.Shown;
 
    /// <summary>Called by the workspace when this tab became, or stopped being, its <see cref="WorkspaceViewModel.SelectedTab"/>.</summary>
    internal void SelectionChanged()
@@ -262,7 +263,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    /// After notes left the collection, deleted or gone after a reload, the tab closes if it shows one of them, and otherwise forgets them, so that going<br/>
    /// back or forward never reaches one.
    /// </summary>
-   void LeaveTheNotesThatLeftTheCollection(Func<NoteId, bool> leftTheCollection)
+   void LeaveTheNotesThatLeftTheCollection(Func<EntityId, bool> leftTheCollection)
    {
       if(leftTheCollection(ShownNoteId))
       {
@@ -354,9 +355,9 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    void CreateTheEditorSectionForTheShownNote() =>
       EditorSection = TheShownNote() switch
       {
-         VocabNote vocab => new VocabEditorSectionViewModel(_services, vocab.GetId(), PageBecameOutdated, _workspace.EditNote),
-         KanjiNote kanji => new KanjiEditorSectionViewModel(_services, kanji.GetId()),
-         SentenceNote sentence => new SentenceEditorSectionViewModel(_services, sentence.GetId(), this),
+         VocabNote vocab => new VocabEditorSectionViewModel(_services, vocab.Id, PageBecameOutdated, _workspace.EditNote),
+         KanjiNote kanji => new KanjiEditorSectionViewModel(_services, kanji.Id),
+         SentenceNote sentence => new SentenceEditorSectionViewModel(_services, sentence.Id, this),
          var note => throw new InvalidOperationException($"No editors exist for notes of type {note.GetType().Name}.")
       };
 

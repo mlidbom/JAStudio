@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
@@ -122,7 +123,7 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
    /// Computed at each call, from the other vocab as they are then. Kept, it went stale whenever a compound was added, and a vocab can't keep what<br/>
    /// it computes from other notes once the notes are kept in Compze's memory image state store, where a committed vocab is never changed.
    /// </remarks>
-   internal HashSet<NoteId> InCompoundIds() => [.. InCompounds().Select(it => it.GetId())];
+   internal HashSet<EntityId> InCompoundIds() => [.. InCompounds().Select(it => it.Id)];
 
    /// <summary>
    /// Replaces <paramref name="oldName"/>, the old name of a vocab that was renamed, with its new name, <paramref name="newName"/>, in every relationship:<br/>

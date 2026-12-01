@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.EditableFields;
@@ -25,11 +26,11 @@ class KanjiEditorSectionViewModel : INoteEditorSectionViewModel
 {
    readonly TemporaryServiceCollection _services;
    readonly IFatalErrorHandler _fatalErrorHandler;
-   readonly NoteId _kanjiId;
+   readonly EntityId _kanjiId;
 
    /// <param name="services">The application's services.</param>
    /// <param name="kanjiId">The kanji to edit.</param>
-   public KanjiEditorSectionViewModel(TemporaryServiceCollection services, NoteId kanjiId)
+   public KanjiEditorSectionViewModel(TemporaryServiceCollection services, EntityId kanjiId)
    {
       _services = services;
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();

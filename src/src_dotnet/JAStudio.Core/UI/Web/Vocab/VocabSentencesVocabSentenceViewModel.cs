@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 
@@ -64,7 +64,7 @@ public class VocabSentenceViewModel
    public List<VocabSentenceMatchViewModel> DisplayedMatches { get; }
    public HashSet<SentenceNote> HighlightedSentences { get; }
    public List<VocabSentenceMatchViewModel> ShadedMatches { get; }
-   public HashSet<NoteId> MatchedVocabIds { get; }
+   public HashSet<EntityId> MatchedVocabIds { get; }
 
    public VocabSentenceViewModel(VocabNote vocabNote, SentenceNote sentenceNote)
    {
@@ -72,7 +72,7 @@ public class VocabSentenceViewModel
       Sentence = sentenceNote;
       Result = sentenceNote.GetParsingResult();
       Matches = Result.ParsedWords
-                      .Where(match => match.VocabId == vocabNote.GetId())
+                      .Where(match => match.VocabId == vocabNote.Id)
                       .Select(match => new VocabSentenceMatchViewModel(match, this))
                       .ToList();
       DisplayedMatches = Matches.Where(match => match.IsDisplayed).ToList();

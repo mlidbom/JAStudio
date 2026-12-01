@@ -54,7 +54,7 @@ public class When_listing_the_parsing_cases : McpServerSpecification
          readonly ParsingCaseListed _case;
          public including_those_that_parse_as_expected() => _case = List(includingThoseThatParseAsExpected: true).Cases.Single();
 
-         [XF] public void the_case_is_listed_with_the_id_of_its_sentence() => _case.SentenceId.Must().Be(Sentence.GetId().ToString());
+         [XF] public void the_case_is_listed_with_the_id_of_its_sentence() => _case.SentenceId.Must().Be(Sentence.Id.ToString());
          [XF] public void the_case_is_listed_with_its_sentence() => _case.Sentence.Must().Be("毎日走っている");
          [XF] public void the_case_is_listed_with_its_name() => _case.Name.Must().Be("the progressive");
          [XF] public void the_case_is_listed_with_its_why() => _case.Why.Must().Be("ている was matched as て and いる");

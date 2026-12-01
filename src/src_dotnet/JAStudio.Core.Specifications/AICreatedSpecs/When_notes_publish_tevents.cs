@@ -105,10 +105,10 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
                                                           SourceData = new SentenceSourceDataDto { Question = "家に帰る", Answer = "I go home." }
                                                        });
 
-      IReadOnlyList<INoteTevent> TheSentencesTevents => [.. TeventsObservedSoFar().OfType<INoteTevent>().Where(it => it.NoteId == _sentence.GetId())];
+      IReadOnlyList<INoteTevent> TheSentencesTevents => [.. TeventsObservedSoFar().OfType<INoteTevent>().Where(it => it.NoteId == _sentence.Id)];
 
       [XF] public void its_first_tevent_is_its_imported_tevent() => TheSentencesTevents.Must().Satisfy(it => it is [ISentenceTevent.Imported, ..]);
-      [XF] public void it_is_in_the_collection() => NoteServices.Collection.Sentences.WithIdOrNone(_sentence.GetId()).Must().NotBeNull();
+      [XF] public void it_is_in_the_collection() => NoteServices.Collection.Sentences.WithIdOrNone(_sentence.Id).Must().NotBeNull();
       [XF] public void its_question_is_the_imported_states() => _sentence.GetQuestion().Must().Be("家に帰る");
       [XF] public void its_tags_are_the_imported_states() => _sentence.Tags.ToStringList().Must().SequenceEqual(["immersion-kit"]);
    }
@@ -124,10 +124,10 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          _clone = _original.Cloner.CloneWithDisambiguation("masu").Vocab;
       }
 
-      IReadOnlyList<INoteTevent> TheClonesTevents => [.. TeventsObservedSoFar().OfType<INoteTevent>().Where(it => it.NoteId == _clone.GetId())];
+      IReadOnlyList<INoteTevent> TheClonesTevents => [.. TeventsObservedSoFar().OfType<INoteTevent>().Where(it => it.NoteId == _clone.Id)];
 
       [XF] public void its_first_tevent_is_its_cloned_tevent() => TheClonesTevents.Must().Satisfy(it => it is [IVocabTevent.Cloned, ..]);
-      [XF] public void the_cloned_tevent_names_the_original() => ((IVocabTevent.Cloned)TheClonesTevents[0]).Original.Value.Must().Be(_original.GetId().Value);
+      [XF] public void the_cloned_tevent_names_the_original() => ((IVocabTevent.Cloned)TheClonesTevents[0]).Original.Value.Must().Be(_original.Id.Value);
       [XF] public void its_question_is_the_cloned_states() => _clone.Question.DisambiguationName.Must().Be("走る:masu");
    }
 

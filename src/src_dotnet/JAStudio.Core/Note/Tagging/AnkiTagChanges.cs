@@ -34,7 +34,7 @@ public sealed class AnkiTagChanges
    public void AddTo(IReadOnlyCollection<JPNote> notes, Tag tag)
    {
       AssertItIsAnAnkiTag(tag);
-      _anki.AddTheTagToTheStudyNotesOf([..notes.Where(it => it.HasAStudyNote() && !it.AnkiTags.Contains(tag)).Select(it => it.GetId())], Tags.Anki.NameInAnkiOf(tag.Name));
+      _anki.AddTheTagToTheStudyNotesOf([..notes.Where(it => it.HasAStudyNote() && !it.AnkiTags.Contains(tag)).Select(it => it.Id)], Tags.Anki.NameInAnkiOf(tag.Name));
       _collection.ReadTheStudyNotesFromTheSRSAgain();
    }
 
@@ -45,7 +45,7 @@ public sealed class AnkiTagChanges
    public void RemoveFrom(IReadOnlyCollection<JPNote> notes, Tag tag)
    {
       AssertItIsAnAnkiTag(tag);
-      _anki.RemoveTheTagFromTheStudyNotesOf([..notes.Where(it => it.AnkiTags.Contains(tag)).Select(it => it.GetId())], Tags.Anki.NameInAnkiOf(tag.Name));
+      _anki.RemoveTheTagFromTheStudyNotesOf([..notes.Where(it => it.AnkiTags.Contains(tag)).Select(it => it.Id)], Tags.Anki.NameInAnkiOf(tag.Name));
       _collection.ReadTheStudyNotesFromTheSRSAgain();
    }
 

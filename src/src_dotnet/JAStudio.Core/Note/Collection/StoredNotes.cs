@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Teventive.TaggregateStores;
@@ -37,7 +38,7 @@ sealed class StoredNotes<TNote> where TNote : JPNote
    public List<TNote> All() => LookupRecorder.LookedUp([.. _reader.Value.ReferencesToAll<TNote>().Select(it => it.Current)]);
 
    /// <summary>The note with the id <paramref name="noteId"/>, or null when there is none of this class.</summary>
-   public TNote? WithIdOrNone(NoteId noteId) => LookupRecorder.LookedUp(_reader.Value.TryGet<JPNote>(noteId.EntityId, out var note) ? note as TNote : null);
+   public TNote? WithIdOrNone(EntityId noteId) => LookupRecorder.LookedUp(_reader.Value.TryGet<JPNote>(noteId, out var note) ? note as TNote : null);
 
    /// <summary>The note that the study-note with the id <paramref name="studyNoteId"/> belongs to, or null when there is none such of this class.</summary>
    public TNote? WithTheStudyNoteOrNone(long studyNoteId) =>

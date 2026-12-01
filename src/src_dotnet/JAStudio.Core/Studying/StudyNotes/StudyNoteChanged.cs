@@ -1,8 +1,8 @@
-using JAStudio.Core.Note;
+using Compze.Abstractions;
 
 namespace JAStudio.Core.Studying.StudyNotes;
 
-public sealed class StudyNoteChanged(NoteId noteId) : IStudyNoteChanged
+public sealed class StudyNoteChanged(EntityId noteId) : IStudyNoteChanged
 {
-   public NoteId NoteId { get; } = noteId;
+   public EntityId NoteId { get; } = noteId;
 }

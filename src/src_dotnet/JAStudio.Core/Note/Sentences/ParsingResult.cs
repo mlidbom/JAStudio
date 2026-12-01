@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 
 namespace JAStudio.Core.Note.Sentences;
@@ -22,7 +23,7 @@ public sealed class ParsingResult : IEquatable<ParsingResult>
       ParserVersion = parserVersion;
    }
 
-   internal HashSet<NoteId> MatchedVocabIds
+   internal HashSet<EntityId> MatchedVocabIds
    {
       get
       {

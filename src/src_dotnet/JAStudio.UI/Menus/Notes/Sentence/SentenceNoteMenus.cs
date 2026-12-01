@@ -1,16 +1,17 @@
-using Avalonia.Threading;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Avalonia.Threading;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
 using JAStudio.Core.Note.Vocabulary;
-using JAStudio.UI.Views.TextToSpeech;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 using JAStudio.UI.Utils;
 using JAStudio.UI.ViewModels.Workspace.ParsingCases;
+using JAStudio.UI.Views.TextToSpeech;
 using JAStudio.UI.Views.Workspace;
 
 namespace JAStudio.UI.Menus.Notes.Sentence;
@@ -110,7 +111,7 @@ class SentenceNoteMenus
    IEnumerable<VocabNote> ParsedWordsNotes(SentenceNote sentence) =>
       sentence.GetParsingResult().ParsedWords
               .Select(it => it.VocabId)
-              .OfType<NoteId>()
+              .OfType<EntityId>()
               .Distinct()
               .Select(Collection.Vocab.WithIdOrNone)
               .OfType<VocabNote>();

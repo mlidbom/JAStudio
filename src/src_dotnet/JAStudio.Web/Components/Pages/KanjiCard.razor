@@ -1,7 +1,9 @@
 @page "/card/kanji/{Side}"
 @layout CardLayout
+@using Compze.Abstractions
 @using JAStudio.Core.Note
 @using JAStudio.Core.Note.Collection
+@using JAStudio.Core.SysUtils
 
 @if(_note != null)
 {
@@ -58,7 +60,7 @@
     {
         if(NoteId is {} id)
         {
-            _note = Collection.NoteFromNoteId(JAStudio.Core.Note.NoteId.Parse(id)) as KanjiNote;
+            _note = Collection.NoteFromNoteId(EntityId.Parse(id)) as KanjiNote;
         }
     }
 

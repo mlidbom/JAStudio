@@ -49,7 +49,7 @@ public class When_diffing_the_changed_notes : CorpusRepositorySpecification
 
    protected NotesDiff Diff(Dictionary<string, object?> arguments) => ResultOf<NotesDiff>(CallTool("diff_the_changed_notes", arguments));
 
-   protected string IdOfTheVocab学校 => Vocab学校.GetId().ToString();
+   protected string IdOfTheVocab学校 => Vocab学校.Id.ToString();
 
    public class comparing_the_head_with_the_working_tree : When_diffing_the_changed_notes
    {

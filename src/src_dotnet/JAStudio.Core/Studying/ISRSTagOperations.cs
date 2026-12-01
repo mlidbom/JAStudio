@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
 using JAStudio.Core.Note.Tagging;
 
 namespace JAStudio.Core.Studying;
@@ -22,13 +22,13 @@ namespace JAStudio.Core.Studying;
 public interface ISRSTagOperations
 {
    /// <summary>Adds the tag <paramref name="tagInTheSRS"/> to the study-note of each of <paramref name="notes"/>, each of which has one.</summary>
-   void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<NoteId> notes, string tagInTheSRS);
+   void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS);
 
    /// <summary>
    /// Removes exactly the tag <paramref name="tagInTheSRS"/> from the study-note of each of <paramref name="notes"/>, each of which<br/>
    /// has one: the tags below it stay, unlike with Anki's own Remove Tags, which removes them too.
    /// </summary>
-   void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<NoteId> notes, string tagInTheSRS);
+   void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS);
 
    /// <summary>
    /// Renames the tag <paramref name="pathInTheSRS"/>, and every tag below it, to<br/>

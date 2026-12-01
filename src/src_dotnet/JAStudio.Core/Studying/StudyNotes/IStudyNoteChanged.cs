@@ -1,5 +1,5 @@
+using Compze.Abstractions;
 using Compze.Tessaging.TessageTypes;
-using JAStudio.Core.Note;
 
 namespace JAStudio.Core.Studying.StudyNotes;
 
@@ -10,5 +10,5 @@ namespace JAStudio.Core.Studying.StudyNotes;
 /// </summary>
 public interface IStudyNoteChanged : ITevent
 {
-   NoteId NoteId { get; }
+   EntityId NoteId { get; }
 }

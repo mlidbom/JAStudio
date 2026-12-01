@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
+using Compze.Abstractions;
 using JAStudio.Core.Note.Sentences;
-using JAStudio.Core.Note;
 using MemoryPack;
 
 namespace JAStudio.Core.Storage.Dto;
@@ -35,7 +35,7 @@ public partial class SentenceDto : CorpusNoteDto
    public ParsingCaseDto? ParsingCase { get; init; }
 
    static ParsedMatch FromParsedMatchDto(ParsedMatchDto d) =>
-      new(d.Variant, d.StartIndex, d.IsDisplayed, d.ParsedForm, d.VocabId.HasValue ? VocabId.Shared(d.VocabId.Value) : null);
+      new(d.Variant, d.StartIndex, d.IsDisplayed, d.ParsedForm, d.VocabId.HasValue ? new EntityId(d.VocabId.Value) : null);
 
    public static ParsingResult CreateParsingResult(SentenceParsingResultDto? data)
    {

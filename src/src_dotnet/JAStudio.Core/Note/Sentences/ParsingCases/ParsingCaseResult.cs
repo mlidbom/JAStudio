@@ -1,9 +1,10 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences.ParsingCases.Breakdowns;
+using JAStudio.Core.SysUtils;
 
 namespace JAStudio.Core.Note.Sentences.ParsingCases;
 
@@ -76,7 +77,7 @@ public sealed record ParsingCaseResult(IReadOnlyList<ParsedWordReported> ParsedW
       return new ParsingCaseResult([.. ParsedWords.Select(it => ParsedWordReported.Of(it.ToParsedMatch(), collection))],
                                    [.. Breakdowns.Select(breakdown => breakdown with { DisplayedWords = [.. breakdown.DisplayedWords.Select(it => it with { Vocab = QuestionOf(it.VocabId) })] })]);
 
-      string? QuestionOf(string? vocabId) => vocabId != null ? collection.NoteFromNoteId(new VocabId(Guid.Parse(vocabId)))?.GetQuestion() : null;
+      string? QuestionOf(string? vocabId) => vocabId != null ? collection.NoteFromNoteId(EntityId.Parse(vocabId))?.GetQuestion() : null;
    }
 
    /// <summary>This result without the questions of the vocab, as the corpus stores it.</summary>

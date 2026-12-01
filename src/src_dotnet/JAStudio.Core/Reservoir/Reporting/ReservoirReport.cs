@@ -218,7 +218,7 @@ public sealed class ReservoirReport
    /// <summary>Whether <paramref name="reason"/> rejects matches by design: a poison word's, which never matches, or an owned form's, which its owner takes.</summary>
    static bool IsByDesign(string reason) => reason == ForbidsIsPoisonWord.Failed.Reason || reason == ForbidsAnotherMatchIsHigherPriority.Failed.Reason;
 
-   static string NoteIdOf(VocabNote vocab) => vocab.GetId().ToString();
+   static string NoteIdOf(VocabNote vocab) => vocab.Id.ToString();
 
    static string Percent(long part, long whole) => whole == 0 ? "-" : Invariant($"{100.0 * part / whole:F1}%");
 

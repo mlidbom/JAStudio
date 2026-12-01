@@ -59,7 +59,7 @@ public class When_keeping_the_results_of_a_search_up_to_date : SpecificationUsin
    CardStudyingStatus UnsuspendedReadingCard() => ReadingCard(isSuspended: false);
 
    CardStudyingStatus ReadingCard(bool isSuspended) =>
-      new(GetService<StudyNoteIds>().RequiredStudyNoteIdOf(_sentenceAboutHome.GetId()), CardTypes.Reading, isSuspended, NoteTypes.Sentence);
+      new(GetService<StudyNoteIds>().RequiredStudyNoteIdOf(_sentenceAboutHome.Id), CardTypes.Reading, isSuspended, NoteTypes.Sentence);
 
    /// <summary>Whether the row told the grid to read its values again, once every tevent published so far has been observed.</summary>
    bool TheRowToldTheGridToReadItsValuesAgain

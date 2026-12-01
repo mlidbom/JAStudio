@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Contracts;
 using Compze.DependencyInjection.Abstractions;
 using JAStudio.Core.Note.Vocabulary;
@@ -64,7 +65,7 @@ public class VocabCollection
    public List<VocabNote> WhoseMatchConditionsUse(ISharedCondition sharedCondition) =>
       [.. All().Where(it => it.MatchingConfiguration.MatchCondition.Uses(sharedCondition))];
 
-   public VocabNote? WithIdOrNone(NoteId noteId) => _notes.WithIdOrNone(noteId);
+   public VocabNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
    public VocabNote? WithTheStudyNoteOrNone(long studyNoteId) => _notes.WithTheStudyNoteOrNone(studyNoteId);
    public List<VocabNote> WithForm(string form) => _byForm.NotesWith(new(form));
 

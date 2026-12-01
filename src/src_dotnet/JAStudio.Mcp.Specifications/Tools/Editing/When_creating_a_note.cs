@@ -36,7 +36,7 @@ public class When_creating_a_note : McpServerSpecification
       [XF] public void the_vocab_created_is_reported() => _created.Must().Be(NoteSummary.Of(Collection.Vocab.WithQuestion("要する").Single()));
       [XF] public void the_vocab_has_the_dictionarys_reading() => Collection.Vocab.WithQuestion("要する").Single().GetReadings().Must().SequenceEqual(["ようする"]);
       [XF] public void the_sentence_that_contains_it_is_reparsed_and_matches_it() =>
-         _sentence.GetParsingResult().ParsedWords.Must().Satisfy(parsedWords => parsedWords.Any(it => it.VocabId == Collection.Vocab.WithQuestion("要する").Single().GetId()));
+         _sentence.GetParsingResult().ParsedWords.Must().Satisfy(parsedWords => parsedWords.Any(it => it.VocabId == Collection.Vocab.WithQuestion("要する").Single().Id));
    }
 
    public class a_sentence : When_creating_a_note
@@ -45,7 +45,7 @@ public class When_creating_a_note : McpServerSpecification
 
       public a_sentence() => _created = ResultOf<NoteSummary>(Create("sentence", "時間を要する"));
 
-      [XF] public void the_sentence_is_in_the_collection_with_the_text_as_its_question() => Collection.Sentences.WithQuestion("時間を要する").Single().GetId().ToString().Must().Be(_created.Id);
+      [XF] public void the_sentence_is_in_the_collection_with_the_text_as_its_question() => Collection.Sentences.WithQuestion("時間を要する").Single().Id.ToString().Must().Be(_created.Id);
    }
 
    public class a_kanji : When_creating_a_note

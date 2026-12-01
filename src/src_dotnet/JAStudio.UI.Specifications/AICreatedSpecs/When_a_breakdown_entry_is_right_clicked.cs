@@ -44,7 +44,7 @@ public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorksp
 
    /// <summary>The menu of the entry of 食べる's match, on the page as it is now, with <paramref name="selection"/> selected on it.</summary>
    List<SpecMenuItem> TheMenuOf食べる(string selection = "") =>
-      Page.MenuOf(Page.Entries.First(it => it.Match is VocabMatch match && match.Vocab.GetId().Equals(_toEat.GetId())), selection);
+      Page.MenuOf(Page.Entries.First(it => it.Match is VocabMatch match && match.Vocab.Id.Equals(_toEat.Id)), selection);
 
    List<string> TheItemsOf食べる() => [.. TheMenuOf食べる().Select(it => it.Name)];
 

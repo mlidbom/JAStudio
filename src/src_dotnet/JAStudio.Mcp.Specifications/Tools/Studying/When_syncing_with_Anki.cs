@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Anki;
@@ -8,8 +9,8 @@ using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.TestUtils;
-using JAStudio.Mcp.Tools.Studying;
 using JAStudio.Mcp.Tools.StudyNotes;
+using JAStudio.Mcp.Tools.Studying;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming
@@ -23,11 +24,11 @@ namespace JAStudio.Mcp.Specifications.Tools.Studying;
 public class When_syncing_with_Anki : McpServerSpecification
 {
    protected readonly PretendAnki Anki;
-   readonly NoteId _idOfStudy;
+   readonly EntityId _idOfStudy;
 
    public When_syncing_with_Anki()
    {
-      _idOfStudy = WithAStudyNote(CreateVocab("勉強", "study", "べんきょう")).GetId();
+      _idOfStudy = WithAStudyNote(CreateVocab("勉強", "study", "べんきょう")).Id;
       WithAStudyNote(CreateVocab("部屋", "room", "へや"));
       Anki = GetService<PretendAnki>();
       GetService<JPCollection>().ReloadFromBackend();

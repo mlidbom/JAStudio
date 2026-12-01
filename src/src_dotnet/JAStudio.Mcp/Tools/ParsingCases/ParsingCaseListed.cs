@@ -24,7 +24,7 @@ public record ParsingCaseListed(string SentenceId,
 {
    /// <summary><paramref name="compared"/> as it's listed, with at most <paramref name="maxDifferencesListed"/> of its differences.</summary>
    public static ParsingCaseListed Of(ComparedParsingCase compared, int maxDifferencesListed) =>
-      new(compared.Sentence.GetId().ToString(),
+      new(compared.Sentence.Id.ToString(),
           compared.Sentence.GetQuestion(),
           compared.Case.Name,
           compared.Case.Why,

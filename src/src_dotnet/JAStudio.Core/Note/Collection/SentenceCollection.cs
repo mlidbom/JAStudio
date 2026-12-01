@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.DependencyInjection.Abstractions;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
@@ -56,14 +57,14 @@ public class SentenceCollection
    /// </summary>
    public List<ComparedParsingCase> ParsingCasesCompared() => [.. ThatAreParsingCases().AsParallel().Select(ComparedParsingCase.Of)];
 
-   public SentenceNote? WithIdOrNone(NoteId noteId) => _notes.WithIdOrNone(noteId);
+   public SentenceNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
    public SentenceNote? WithTheStudyNoteOrNone(long studyNoteId) => _notes.WithTheStudyNoteOrNone(studyNoteId);
 
    public List<SentenceNote> WithQuestion(string question) => _byQuestion.NotesWith(new(question));
 
    public List<SentenceNote> WithVocab(VocabNote vocabNote)
    {
-      var matches = _byMatchedVocab.NotesWith(new(vocabNote.GetId()));
+      var matches = _byMatchedVocab.NotesWith(new(vocabNote.Id));
       var question = vocabNote.GetQuestion();
       // TODO: isn't this check redundant, won't the match have been removed during indexing?
       return matches.Where(match => !match.Configuration.IncorrectMatches.Words().Contains(question)).ToList();

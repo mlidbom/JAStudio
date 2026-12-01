@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Threading;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -54,15 +55,15 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
 
    public IReadOnlyList<StudyNoteInTheSRS> ReadAll() => _monitor.Locked(() => _studyNotesByAnkiNoteId.Values.Select(it => it.AsReadFromAnki()).ToList());
 
-   public void Write(JPNote note) => _monitor.Locked(() => TheStudyNoteOf(note.GetId()).Fields = note.StudyNoteFields());
+   public void Write(JPNote note) => _monitor.Locked(() => TheStudyNoteOf(note.Id).Fields = note.StudyNoteFields());
 
    /// <summary>Does nothing: a study-note here has no cards but those specifications suspended (<see cref="SuspendTheCard"/>).</summary>
-   public void SuspendAllCardsForNote(NoteId noteId) {}
+   public void SuspendAllCardsForNote(EntityId noteId) {}
 
    /// <summary>Does nothing: a study-note here has no cards but those specifications suspended (<see cref="SuspendTheCard"/>).</summary>
-   public void UnsuspendAllCardsForNote(NoteId noteId) {}
+   public void UnsuspendAllCardsForNote(EntityId noteId) {}
 
-   public void DeleteTheStudyNoteOf(NoteId noteId) => _monitor.Locked(() =>
+   public void DeleteTheStudyNoteOf(EntityId noteId) => _monitor.Locked(() =>
    {
       if(TheStudyNoteOrNoneOf(noteId) is {} studyNote) _studyNotesByAnkiNoteId.Remove(studyNote.AnkiNoteId);
    });
@@ -74,8 +75,8 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
    /// </summary>
    public void GiveAStudyNoteTo(JPNote note)
    {
-      var ankiNoteId = AddAStudyNote(note.GetId(), note.StudyNoteFields());
-      note.Services.StudyNoteIds.Register(ankiNoteId, note.GetId());
+      var ankiNoteId = AddAStudyNote(note.Id, note.StudyNoteFields());
+      note.Services.StudyNoteIds.Register(ankiNoteId, note.Id);
    }
 
    /// <summary>
@@ -89,13 +90,13 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
    /// Gives <paramref name="note"/>'s study-note the tags <paramref name="tagsInAnki"/>, in place of those it had, as the student tagging it in Anki does.<br/>
    /// The note shows them as its Anki tags once the collection loads again.
    /// </summary>
-   public void Tag(JPNote note, params string[] tagsInAnki) => _monitor.Locked(() => TheStudyNoteOf(note.GetId()).Tags = tagsInAnki);
+   public void Tag(JPNote note, params string[] tagsInAnki) => _monitor.Locked(() => TheStudyNoteOf(note.Id).Tags = tagsInAnki);
 
    /// <summary>
    /// Suspends the card of <paramref name="cardType"/>, such as <see cref="CardTypes.Reading"/>, of <paramref name="note"/>'s study-note, as the student<br/>
    /// suspending it in Anki does. The note shows it once the collection loads, or reads the study-notes from Anki, again.
    /// </summary>
-   public void SuspendTheCard(JPNote note, string cardType) => _monitor.Locked(() => TheStudyNoteOf(note.GetId()).SuspendTheCard(cardType, NoteTypeNameOf(note)));
+   public void SuspendTheCard(JPNote note, string cardType) => _monitor.Locked(() => TheStudyNoteOf(note.Id).SuspendTheCard(cardType, NoteTypeNameOf(note)));
 
    /// <summary>
    /// Gives the field <paramref name="field"/> of <paramref name="note"/>'s study-note the value <paramref name="valueInAnki"/>, as a change made in<br/>
@@ -103,7 +104,7 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
    /// </summary>
    public void ChangeTheFieldOfTheStudyNoteOf(JPNote note, string field, string valueInAnki) => _monitor.Locked(() =>
    {
-      var studyNote = TheStudyNoteOf(note.GetId());
+      var studyNote = TheStudyNoteOf(note.Id);
       studyNote.Fields = new Dictionary<string, string>(studyNote.Fields) { [field] = valueInAnki };
    });
 
@@ -111,18 +112,18 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
    /// Deletes <paramref name="note"/>'s study-note, as the student deleting it in Anki on another device, and then syncing, does: nothing tells JAStudio.<br/>
    /// The note shows it once the collection loads, or reads the study-notes from Anki, again.
    /// </summary>
-   public void DeleteTheStudyNoteOf(JPNote note) => _monitor.Locked(() => _studyNotesByAnkiNoteId.Remove(TheStudyNoteOf(note.GetId()).AnkiNoteId));
+   public void DeleteTheStudyNoteOf(JPNote note) => _monitor.Locked(() => _studyNotesByAnkiNoteId.Remove(TheStudyNoteOf(note.Id).AnkiNoteId));
 
    /// <summary>The tags <paramref name="note"/>'s study-note has, as Anki names them, such as <c>marked</c>, in alphabetical order.</summary>
-   public IReadOnlyList<string> TagsOf(JPNote note) => _monitor.Locked(() => TheStudyNoteOf(note.GetId()).Tags.Order(StringComparer.OrdinalIgnoreCase).ToList());
+   public IReadOnlyList<string> TagsOf(JPNote note) => _monitor.Locked(() => TheStudyNoteOf(note.Id).Tags.Order(StringComparer.OrdinalIgnoreCase).ToList());
 
    /// <summary>The fields <paramref name="note"/>'s study-note has, by their names in Anki.</summary>
-   public IReadOnlyDictionary<string, string> FieldsOfTheStudyNoteOf(JPNote note) => _monitor.Locked(() => TheStudyNoteOf(note.GetId()).Fields);
+   public IReadOnlyDictionary<string, string> FieldsOfTheStudyNoteOf(JPNote note) => _monitor.Locked(() => TheStudyNoteOf(note.Id).Fields);
 
-   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<NoteId> notes, string tagInAnki) => _monitor.Locked(() =>
+   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInAnki) => _monitor.Locked(() =>
       ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => tags.Contains(tagInAnki, StringComparer.OrdinalIgnoreCase) ? tags : [..tags, tagInAnki]));
 
-   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<NoteId> notes, string tagInAnki) => _monitor.Locked(() =>
+   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInAnki) => _monitor.Locked(() =>
       ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => [..tags.Where(it => !it.Equals(tagInAnki, StringComparison.OrdinalIgnoreCase))]));
 
    public void RenameTheBranchOnEveryNoteInTheSRS(string pathInAnki, string renamedPathInAnki) => _monitor.Locked(() =>
@@ -150,16 +151,16 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
    }
 
    /// <summary>Adds a study-note with <paramref name="fields"/>, of the corpus note with the id <paramref name="corpusNoteId"/> or of none, under a new Anki note id, which it returns.</summary>
-   long AddAStudyNote(NoteId? corpusNoteId, IReadOnlyDictionary<string, string> fields) => _monitor.Locked(() =>
+   long AddAStudyNote(EntityId? corpusNoteId, IReadOnlyDictionary<string, string> fields) => _monitor.Locked(() =>
    {
       var studyNote = new StudyNote(++_lastAnkiNoteId, corpusNoteId, fields);
       _studyNotesByAnkiNoteId[studyNote.AnkiNoteId] = studyNote;
       return studyNote.AnkiNoteId;
    });
 
-   StudyNote TheStudyNoteOf(NoteId note) => _studyNotesByAnkiNoteId.Values.Single(it => note.Equals(it.CorpusNoteId));
+   StudyNote TheStudyNoteOf(EntityId note) => _studyNotesByAnkiNoteId.Values.Single(it => note.Equals(it.CorpusNoteId));
 
-   StudyNote? TheStudyNoteOrNoneOf(NoteId note) => _studyNotesByAnkiNoteId.Values.SingleOrDefault(it => note.Equals(it.CorpusNoteId));
+   StudyNote? TheStudyNoteOrNoneOf(EntityId note) => _studyNotesByAnkiNoteId.Values.SingleOrDefault(it => note.Equals(it.CorpusNoteId));
 
    static string NoteTypeNameOf(JPNote note) => note switch
    {

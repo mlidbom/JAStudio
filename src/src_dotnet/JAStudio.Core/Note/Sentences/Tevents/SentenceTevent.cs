@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Sentences.ParsingCases;
@@ -11,7 +12,7 @@ public abstract class SentenceTevent : NoteTevent, ISentenceTevent
 {
    protected SentenceTevent() {}
 
-   SentenceTevent(SentenceId sentenceId) : base(sentenceId) {}
+   SentenceTevent(EntityId sentenceId) : base(sentenceId) {}
 
    public class CorpusQuestionUpdated(string corpusQuestion) : SentenceTevent, ISentenceTevent.PropertyUpdated.CorpusQuestion
    {
@@ -40,13 +41,13 @@ public abstract class SentenceTevent : NoteTevent, ISentenceTevent
       public ParsingCase? ParsingCase { get; } = parsingCase;
    }
 
-   public class Created(SentenceId sentenceId, string question) : SentenceTevent(sentenceId), ISentenceTevent.Created
+   public class Created(EntityId sentenceId, string question) : SentenceTevent(sentenceId), ISentenceTevent.Created
    {
       public string Question { get; } = question;
    }
 
    /// <summary>The imported sentence's creation, with its id <paramref name="state"/>'s.</summary>
-   public class Imported(SentenceDto state) : SentenceTevent(new SentenceId(state.Id)), ISentenceTevent.Imported
+   public class Imported(SentenceDto state) : SentenceTevent(new EntityId(state.Id)), ISentenceTevent.Imported
    {
       public SentenceDto State { get; } = state;
    }

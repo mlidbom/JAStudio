@@ -60,8 +60,8 @@ sealed class ListedParsingCaseViewModel(ComparedParsingCase compared) : Observab
    /// <summary>Makes the row show <paramref name="compared"/>: the same case, compared again.</summary>
    public void Show(ComparedParsingCase compared)
    {
-      Contract.Argument.Assert(compared.Sentence.GetId() == Sentence.GetId(),
-                               () => $"A row shows one parsing case, {Sentence.GetId()}, and can't be made to show the parsing case {compared.Sentence.GetId()}.");
+      Contract.Argument.Assert(compared.Sentence.Id == Sentence.Id,
+                               () => $"A row shows one parsing case, {Sentence.Id}, and can't be made to show the parsing case {compared.Sentence.Id}.");
       _compared = compared;
       TellTheListThatEveryValueChanged();
    }

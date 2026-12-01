@@ -28,7 +28,7 @@ public class When_the_study_notes_are_read_from_Anki_again : SpecificationStarti
 
    public When_the_study_notes_are_read_from_Anki_again()
    {
-      var sentenceId = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).GetId();
+      var sentenceId = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Id;
       WithAStudyNote(CreateTestSentence("駅に行く", "Go to the station"));
       Collection = GetService<JPCollection>();
       Anki = GetService<PretendAnki>();

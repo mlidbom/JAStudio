@@ -17,18 +17,17 @@ namespace JAStudio.Core.Note;
 sealed class NoteReference<TNote> : ITaggregateReference<TNote> where TNote : JPNote
 {
    readonly JPCollection _collection;
-   readonly NoteId _id;
 
    internal NoteReference(TNote note)
    {
       _collection = note.Services.Collection;
-      _id = note.GetId();
+      Id = note.Id;
    }
 
-   public EntityId Id => _id.EntityId;
+   public EntityId Id { get; }
 
-   public TNote Current => _collection.NoteFromNoteId(_id) as TNote ?? throw new InvalidOperationException($"The collection holds no {typeof(TNote).Name} with the id {Id}.");
+   public TNote Current => _collection.NoteFromNoteId(Id) as TNote ?? throw new InvalidOperationException($"The collection holds no {typeof(TNote).Name} with the id {Id}.");
 
-   public override bool Equals(object? other) => other is NoteReference<TNote> reference && reference._id == _id;
-   public override int GetHashCode() => _id.GetHashCode();
+   public override bool Equals(object? other) => other is NoteReference<TNote> reference && reference.Id == Id;
+   public override int GetHashCode() => Id.GetHashCode();
 }

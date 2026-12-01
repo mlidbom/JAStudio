@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;
@@ -21,7 +22,7 @@ public sealed class AnkisStudyNotesWhileAnkiCanBeUsed(ISRSStudyNotes ankisStudyN
    public IReadOnlyList<StudyNoteInTheSRS> ReadAll() => _ankisAvailability.CanBeUsedNow ? _ankisStudyNotes.ReadAll() : [];
 
    public void Write(JPNote note) => _ankisStudyNotes.Write(note);
-   public void SuspendAllCardsForNote(NoteId noteId) => _ankisStudyNotes.SuspendAllCardsForNote(noteId);
-   public void UnsuspendAllCardsForNote(NoteId noteId) => _ankisStudyNotes.UnsuspendAllCardsForNote(noteId);
-   public void DeleteTheStudyNoteOf(NoteId noteId) => _ankisStudyNotes.DeleteTheStudyNoteOf(noteId);
+   public void SuspendAllCardsForNote(EntityId noteId) => _ankisStudyNotes.SuspendAllCardsForNote(noteId);
+   public void UnsuspendAllCardsForNote(EntityId noteId) => _ankisStudyNotes.UnsuspendAllCardsForNote(noteId);
+   public void DeleteTheStudyNoteOf(EntityId noteId) => _ankisStudyNotes.DeleteTheStudyNoteOf(noteId);
 }

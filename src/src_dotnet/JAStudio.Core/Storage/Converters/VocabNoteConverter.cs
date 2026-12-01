@@ -13,7 +13,7 @@ static class VocabNoteConverter
 
       return new VocabDto
              {
-                Id = note.GetId().Value,
+                Id = note.Id.Value,
                 Question = note.Question.ToDto(),
                 CorpusAnswer = note.CorpusAnswer,
                 Explanation = note.Explanation,

@@ -84,7 +84,7 @@ public class NoteVersions
                           parsedWords);
 
       NoteDiff WithNoPropertiesCompared(NoteChangeKind change) => new(IdOfTheNote(), Latest.GetQuestion(), change, [], [], null);
-      string IdOfTheNote() => Latest.GetId().ToString();
+      string IdOfTheNote() => Latest.Id.ToString();
    }
 
    /// <summary>How the parsed words changed between <paramref name="before"/> and <paramref name="after"/> when they're a sentence and the words did. Null otherwise.</summary>
@@ -97,5 +97,5 @@ public class NoteVersions
    }
 
    /// <summary>The note as the corpus stores it, written as JAStudio writes notes now, whatever the file it was read from looked like.</summary>
-   JsonObject Stored(JPNote note) => JsonNode.Parse(_serializer.Serialize(note))?.AsObject() ?? throw new InvalidOperationException($"The note {note.GetId()} was written as null.");
+   JsonObject Stored(JPNote note) => JsonNode.Parse(_serializer.Serialize(note))?.AsObject() ?? throw new InvalidOperationException($"The note {note.Id} was written as null.");
 }

@@ -40,13 +40,13 @@ public class When_a_page_shows_a_sentence_with_a_study_note : SpecificationStart
 
    public When_a_page_shows_a_sentence_with_a_study_note()
    {
-      var shownSentenceId = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).GetId();
-      var otherSentenceId = WithAStudyNote(CreateTestSentence("駅に行く", "Go to the station")).GetId();
+      var shownSentenceId = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Id;
+      var otherSentenceId = WithAStudyNote(CreateTestSentence("駅に行く", "Go to the station")).Id;
       Collection = GetService<JPCollection>();
       Collection.ReloadFromBackend();
       TheShownSentenceReference = (Collection.Sentences.WithIdOrNone(shownSentenceId) ?? throw new InvalidOperationException("The shown sentence is gone.")).Reference();
       TheOtherSentenceReference = (Collection.Sentences.WithIdOrNone(otherSentenceId) ?? throw new InvalidOperationException("The other sentence is gone.")).Reference();
-      ThePagesObservationOfTheChanges = GetService<ChangesThatOutdateNotePages>().Observe(TheShownSentence.GetId(), () => Interlocked.Increment(ref _timesThePageWasOutdated));
+      ThePagesObservationOfTheChanges = GetService<ChangesThatOutdateNotePages>().Observe(TheShownSentence.Id, () => Interlocked.Increment(ref _timesThePageWasOutdated));
    }
 
    public class and_nothing_changes : When_a_page_shows_a_sentence_with_a_study_note

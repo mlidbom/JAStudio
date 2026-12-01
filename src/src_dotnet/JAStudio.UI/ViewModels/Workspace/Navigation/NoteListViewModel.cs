@@ -2,10 +2,10 @@ using System;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Compze.Abstractions;
 using JAStudio.Core;
-using JAStudio.Core.Note;
-using JAStudio.UI.Views.Workspace.Navigation;
 using JAStudio.Core.Note.Tevents;
+using JAStudio.UI.Views.Workspace.Navigation;
 
 namespace JAStudio.UI.ViewModels.Workspace.Navigation;
 
@@ -48,9 +48,9 @@ partial class NoteListViewModel : ObservableObject
    }
 
    /// <summary>Takes the note <paramref name="deleted"/> off the list, if it's listed.</summary>
-   void StopListing(NoteId deleted)
+   void StopListing(EntityId deleted)
    {
-      if(_shownList.Notes.Any(it => it.GetId().Equals(deleted)))
+      if(_shownList.Notes.Any(it => it.Id.Equals(deleted)))
          Show(_shownList.Without(deleted));
    }
 
@@ -61,5 +61,5 @@ partial class NoteListViewModel : ObservableObject
    /// <summary>
    /// A note that isn't in Anki has no study-note for Anki's browser to show. If no listed note is in Anki, the browser would have none to open on.
    /// </summary>
-   bool AnyListedNoteIsInAnki() => _shownList.Notes.Any(it => _services.StudyNoteIds.StudyNoteIdOf(it.GetId()) != null);
+   bool AnyListedNoteIsInAnki() => _shownList.Notes.Any(it => _services.StudyNoteIds.StudyNoteIdOf(it.Id) != null);
 }

@@ -1,4 +1,5 @@
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Teventive.MemoryImageStateStore;
 using JAStudio.Core.Note.Sentences;
 
@@ -30,7 +31,7 @@ static class SentenceIndexes
    public readonly record struct Word(string Text);
 
    /// <summary>A vocab the sentence's parsing matched.</summary>
-   public readonly record struct MatchedVocab(NoteId Vocab);
+   public readonly record struct MatchedVocab(EntityId Vocab);
 
    /// <summary>A word the sentence highlights.</summary>
    public readonly record struct HighlightedWord(string Text);

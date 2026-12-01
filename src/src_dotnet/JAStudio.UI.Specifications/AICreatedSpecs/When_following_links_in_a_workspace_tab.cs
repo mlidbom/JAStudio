@@ -43,7 +43,7 @@ public class When_following_links_in_a_workspace_tab : SpecificationUsingAWorksp
    (string Question, bool CanGoBack, bool CanGoForward) TheTab() => (Tab.Header, Tab.GoBackCommand.CanExecute(null), Tab.GoForwardCommand.CanExecute(null));
 
    /// <summary>Follows a link to <paramref name="note"/> on the tab's page, as clicking it does: the page reports it, and the tab shows the note.</summary>
-   void FollowALinkTo(SentenceNote note) => Tab.ShowNote(note.GetId());
+   void FollowALinkTo(SentenceNote note) => Tab.ShowNote(note.Id);
 
    void Delete(SentenceNote note) => GetService<JPCollection>().Delete(note, ItsStudyNote.IsDeleted);
 

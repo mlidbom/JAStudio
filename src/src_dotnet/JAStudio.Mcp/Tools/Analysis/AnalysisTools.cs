@@ -3,18 +3,19 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
+using Compze.Abstractions;
+using Compze.Threading;
 using JAStudio.Core.Batches;
 using JAStudio.Core.LanguageServices.JanomeEx;
 using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
-using JAStudio.Core.TaskRunners;
-using JAStudio.Mcp.Tools.Timing;
-using JAStudio.Mcp.Tools.Memory;
-using JAStudio.Mcp.Tools.Memory.Allocations;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
-using Compze.Threading;
+using JAStudio.Core.SysUtils;
+using JAStudio.Core.TaskRunners;
+using JAStudio.Mcp.Tools.Memory;
+using JAStudio.Mcp.Tools.Memory.Allocations;
+using JAStudio.Mcp.Tools.Timing;
 using ModelContextProtocol.Server;
 
 namespace JAStudio.Mcp.Tools.Analysis;
@@ -110,7 +111,7 @@ public class AnalysisTools
 
       TimeToReparseTheSentencesOfAVocab TimeIt()
       {
-         var vocab = _collection.Vocab.WithIdOrNone(NoteId.Parse(vocabNoteId)) ?? throw new ArgumentException($"No vocab note has the id {vocabNoteId}.", nameof(vocabNoteId));
+         var vocab = _collection.Vocab.WithIdOrNone(EntityId.Parse(vocabNoteId)) ?? throw new ArgumentException($"No vocab note has the id {vocabNoteId}.", nameof(vocabNoteId));
 
          var finding = Stopwatch.StartNew();
          var sentences = _localNoteUpdater.SentencesToReparseAfterAChangeTo([vocab]).Count;
@@ -189,5 +190,5 @@ public class AnalysisTools
    };
 
    SentenceNote SentenceNoteWithTheId(string noteId) =>
-      _collection.Sentences.WithIdOrNone(NoteId.Parse(noteId)) ?? throw new ArgumentException($"No sentence note has the id {noteId}.", nameof(noteId));
+      _collection.Sentences.WithIdOrNone(EntityId.Parse(noteId)) ?? throw new ArgumentException($"No sentence note has the id {noteId}.", nameof(noteId));
 }

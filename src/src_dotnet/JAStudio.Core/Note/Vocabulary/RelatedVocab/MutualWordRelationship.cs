@@ -59,7 +59,7 @@ public class MutualWordRelationship : WordRelationship
    /// </summary>
    void ChangeTheOtherSidesOf(WordReference word, Action<MutualWordRelationship> change)
    {
-      foreach(var otherVocab in Collection.ReferredToBy(word).Where(it => it.GetId() != Vocab.GetId()))
+      foreach(var otherVocab in Collection.ReferredToBy(word).Where(it => it.Id != Vocab.Id))
          otherVocab.Edit(it => change(_theSameRelationshipIn(it.RelatedNotes)));
    }
 }

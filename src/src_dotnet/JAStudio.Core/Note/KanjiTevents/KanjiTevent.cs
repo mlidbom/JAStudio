@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Core.Note.KanjiReadings;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Tevents;
@@ -10,7 +11,7 @@ public abstract class KanjiTevent : NoteTevent, IKanjiTevent
 {
    protected KanjiTevent() {}
 
-   KanjiTevent(KanjiId kanjiId) : base(kanjiId) {}
+   KanjiTevent(EntityId kanjiId) : base(kanjiId) {}
 
    public class CorpusAnswerUpdated(string corpusAnswer) : KanjiTevent, IKanjiTevent.PropertyUpdated.CorpusAnswer { public string CorpusAnswer { get; } = corpusAnswer; }
    public class MnemonicUpdated(string mnemonic) : KanjiTevent, IKanjiTevent.PropertyUpdated.Mnemonic { public string Mnemonic { get; } = mnemonic; }
@@ -85,7 +86,7 @@ public abstract class KanjiTevent : NoteTevent, IKanjiTevent
       public IReadOnlyList<ImageReference> Images { get; } = images;
    }
 
-   public class Created(KanjiId kanjiId, string question) : KanjiTevent(kanjiId), IKanjiTevent.Created
+   public class Created(EntityId kanjiId, string question) : KanjiTevent(kanjiId), IKanjiTevent.Created
    {
       public string Question { get; } = question;
    }

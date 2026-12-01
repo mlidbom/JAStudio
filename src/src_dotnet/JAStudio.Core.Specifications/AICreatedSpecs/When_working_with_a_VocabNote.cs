@@ -20,7 +20,7 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
 
       [XF] public void the_question_is_set() => _vocab.GetQuestion().Must().Be("食べる");
       [XF] public void the_answer_is_set() => _vocab.GetAnswer().Must().Be("to eat");
-      [XF] public void it_has_an_id() => _vocab.GetId().Must().NotBeNull();
+      [XF] public void it_has_an_id() => _vocab.Id.Must().NotBeNull();
    }
 
    public class given_a_vocab_with_two_readings : When_working_with_a_VocabNote

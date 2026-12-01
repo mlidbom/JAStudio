@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Teventive.TaggregateStores;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -11,6 +12,7 @@ using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Commands;
 using JAStudio.Core.Note.Vocabulary.EditableFields;
+using JAStudio.Core.SysUtils;
 using JAStudio.Mcp.Tools.Editing.Commands;
 using JAStudio.Mcp.Tools.Editing.Fields;
 
@@ -42,7 +44,7 @@ public sealed class EditableNote
 
    /// <summary>The note in <paramref name="collection"/> with the id <paramref name="noteId"/>, as a tool takes it, or, when there's none, a failure saying so.</summary>
    public static EditableNote WithTheId(string noteId, JPCollection collection) =>
-      Of(collection.NoteFromNoteId(NoteId.Parse(noteId)) ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId)));
+      Of(collection.NoteFromNoteId(EntityId.Parse(noteId)) ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId)));
 
    /// <summary>The note as it is now.</summary>
    public JPNote Note => _note.Current;

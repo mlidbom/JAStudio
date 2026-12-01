@@ -76,7 +76,7 @@ public class When_diffing_the_note_files_as_json : CorpusRepositorySpecification
    {
       foreach(var note in notes)
       {
-         var asStored = JsonNode.Parse(GetService<NoteSerializer>().Serialize(note))?.AsObject() ?? throw new JsonException($"{note.GetId()} was written as null");
+         var asStored = JsonNode.Parse(GetService<NoteSerializer>().Serialize(note))?.AsObject() ?? throw new JsonException($"{note.Id} was written as null");
          Write(FileOf(note), WithTheFirstLetterOfEachName(asStored, char.ToLowerInvariant).ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
       }
    }

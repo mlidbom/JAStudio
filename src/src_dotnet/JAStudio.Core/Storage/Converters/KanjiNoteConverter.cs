@@ -9,7 +9,7 @@ static class KanjiNoteConverter
    public static KanjiDto ToDto(KanjiNote note) =>
       new()
       {
-         Id = note.GetId().Value,
+         Id = note.Id.Value,
          Kanji = note.GetQuestion(),
          CorpusAnswer = note.CorpusAnswer,
          Readings = note.Readings.ToDto(),

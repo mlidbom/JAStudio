@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
+using JAStudio.Core.SysUtils;
 using JAStudio.Core.UI.Web;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -72,7 +73,7 @@ public partial class RightClickMenu : IDisposable
    {
       List<Item> items = [];
       if(noteIdOfTheLinkClicked != null)
-         items.Add(new Item($"Open {textOfTheLinkClicked} in JAStudio's workspace", () => NoteLinkOpener.OpenInWorkspace(NoteId.Parse(noteIdOfTheLinkClicked))));
+         items.Add(new Item($"Open {textOfTheLinkClicked} in JAStudio's workspace", () => NoteLinkOpener.OpenInWorkspace(EntityId.Parse(noteIdOfTheLinkClicked))));
       if(CardServerUrl.NoteIdOfPage(new Uri(Navigation.Uri)) is {} theNoteOfThePage)
          items.Add(new Item("Open this note in JAStudio's workspace", () => NoteLinkOpener.OpenInWorkspace(theNoteOfThePage)));
       return items;

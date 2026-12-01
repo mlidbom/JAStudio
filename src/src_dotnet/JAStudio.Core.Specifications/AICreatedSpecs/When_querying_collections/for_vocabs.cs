@@ -1,4 +1,3 @@
-using System.Linq;
 using Compze.Must;
 using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
@@ -36,7 +35,7 @@ public class for_vocabs : SpecificationStartingWithAnEmptyCollection, IAIGenerat
          GetService<VocabCollection>().WithQuestion("存在しない").Must().BeEmpty();
 
       [XF] public void WithIdOrNone_returns_the_correct_note() =>
-         GetService<VocabCollection>().WithIdOrNone(_vocab1.GetId()).Must().Be(_vocab1);
+         GetService<VocabCollection>().WithIdOrNone(_vocab1.Id).Must().Be(_vocab1);
    }
 
    public class given_a_vocab_with_a_form_added : for_vocabs
