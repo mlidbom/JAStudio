@@ -7,4 +7,4 @@ using Xunit.v3;
 // parallel with every other, as in JAStudio.Core.Specifications: the windows of every specification share the one headless UI thread, which runs
 // what each specification sends it in turn, so that gained nothing (2026-11-09).
 [assembly: Parallelization(Mode = ParallelMode.Collections)]
-[assembly: AssemblyFixture(typeof(PythonServicesCleanupFixture))]
+[assembly: AssemblyFixture(typeof(TheDictionaryShutDownOnceEverySpecificationHasRun))]

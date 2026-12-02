@@ -7,6 +7,6 @@ using Xunit.v3;
 // state, and the parsing cases (Each_parsing_case) only read the collection they share, as the threads of a full rebuild do. That took a run
 // from 11.1 seconds to 6.2 (2026-11-09).
 [assembly: Parallelization(Mode = ParallelMode.All)]
-[assembly: AssemblyFixture(typeof(PythonServicesCleanupFixture))]
+[assembly: AssemblyFixture(typeof(TheDictionaryShutDownOnceEverySpecificationHasRun))]
 [assembly: AssemblyFixture(typeof(ThreadPoolSizedForParallelSpecifications))]
 [assembly: AssemblyFixture(typeof(TheDictionaryLoadedBeforeAnySpecification))]
