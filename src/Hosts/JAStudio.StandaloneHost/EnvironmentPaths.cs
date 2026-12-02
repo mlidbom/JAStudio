@@ -31,6 +31,6 @@ sealed class EnvironmentPaths : IEnvironmentPaths
    /// <summary>The user files, which git ignores: a new checkout has none until the standalone JAStudio starts on it, which makes the folder.</summary>
    public string UserFilesDir => Path.Combine(SourceCheckoutDir, "user-files");
 
-   public string DatabaseDir => Path.Combine(SourceCheckoutDir, "corpus");
-   public string MediaDir => Path.Combine(DatabaseDir, "media");
+   public string CorpusCheckoutDir => Path.Combine(SourceCheckoutDir, "corpus");
+   public string MediaDir => Path.Combine(CorpusCheckoutDir, "media");
 }

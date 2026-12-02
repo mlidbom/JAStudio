@@ -21,7 +21,7 @@ public class CoreApp : IDisposable
       Services = services;
       Paths = paths;
       _backgroundTasks = backgroundTasks;
-      _corpusCheckoutLock = CorpusCheckoutLock.On(paths.DatabaseDir);
+      _corpusCheckoutLock = CorpusCheckoutLock.On(paths.CorpusCheckoutDir);
    }
 
    public static bool IsTesting => TestEnvDetector.IsTesting;

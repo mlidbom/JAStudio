@@ -28,7 +28,7 @@ public sealed class CorpusNoteFiles(DirectoryInfo corpusCheckout)
    const string KanjiFolder = "kanji";
    const string SentencesFolder = "sentences";
 
-   /// <summary>The corpus checkout whose notes' files these are, such as <see cref="IEnvironmentPaths.DatabaseDir"/>.</summary>
+   /// <summary>The corpus checkout whose notes' files these are, such as <see cref="IEnvironmentPaths.CorpusCheckoutDir"/>.</summary>
    public DirectoryInfo CorpusCheckout { get; } = corpusCheckout;
 
    /// <summary>

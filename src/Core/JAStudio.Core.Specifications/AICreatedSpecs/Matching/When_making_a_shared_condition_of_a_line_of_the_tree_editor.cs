@@ -82,7 +82,7 @@ public class When_making_a_shared_condition_of_a_line_of_the_tree_editor : Speci
          SharedConditions.All.Select(it => $"{it.FullName} = {it.Definition}").Must().SequenceEqual(["""Token.EndsInN = Surface.EndsWithOneOf("ん")"""]);
 
       [XF] public void it_is_saved_in_its_file() =>
-         File.Exists(Path.Combine(GetService<IEnvironmentPaths>().DatabaseDir, "shared-conditions", "Token.EndsInN.json")).Must().BeTrue();
+         File.Exists(Path.Combine(GetService<IEnvironmentPaths>().CorpusCheckoutDir, "shared-conditions", "Token.EndsInN.json")).Must().BeTrue();
 
       [XF] public void the_vocab_whose_tree_it_was_made_from_uses_it_inside_the_negation() =>
          _だの.MatchingConfiguration.MatchCondition.ToString().Must().Be("AllOf(!PrecedingToken.EndsInN, PrecedingToken.IsAGodanVerb)");

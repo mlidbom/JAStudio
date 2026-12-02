@@ -27,7 +27,7 @@ public abstract class CorpusRepositorySpecification : McpServerSpecification
       Write(new FileInfo(Path.Combine(CorpusFolder.FullName, ".gitignore")), "/.state-store/" + Environment.NewLine);
    }
 
-   DirectoryInfo CorpusFolder => new(GetService<IEnvironmentPaths>().DatabaseDir);
+   DirectoryInfo CorpusFolder => new(GetService<IEnvironmentPaths>().CorpusCheckoutDir);
 
    /// <summary>The file of <paramref name="note"/>, where the corpus keeps it: <c>vocab/81/81020a41-d636-4ee9-a158-2443d8750482.json</c> for a vocab.</summary>
    protected FileInfo FileOf(JPNote note) => new(GetService<ITaggregateJsonFiles>().PathOf(note));

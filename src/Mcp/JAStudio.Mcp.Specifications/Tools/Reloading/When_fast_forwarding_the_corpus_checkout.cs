@@ -75,7 +75,7 @@ public abstract class When_fast_forwarding_the_corpus_checkout : CorpusRepositor
          var otherClone = new DirectoryInfo(Path.Combine(GetService<IEnvironmentPaths>().SourceCheckoutDir, "another-corpus-clone"));
          Git("clone", "--quiet", ".", otherClone.FullName);
          Git("-C", otherClone.FullName, "checkout", "--quiet", "--detach");
-         File.WriteAllText(Path.Combine(otherClone.FullName, Path.GetRelativePath(GetService<IEnvironmentPaths>().DatabaseDir, FileOf(_vocab来る).FullName)), TheFileOf(_vocab来る, withTheAnswer: "to arrive"));
+         File.WriteAllText(Path.Combine(otherClone.FullName, Path.GetRelativePath(GetService<IEnvironmentPaths>().CorpusCheckoutDir, FileOf(_vocab来る).FullName)), TheFileOf(_vocab来る, withTheAnswer: "to arrive"));
          Git("-C", otherClone.FullName, "-c", "user.name=Specification", "-c", "user.email=specification@localhost", "commit", "--quiet", "--all", "--message", "来る changed");
          _commitInTheOtherClone = Git("-C", otherClone.FullName, "rev-parse", "HEAD").Trim();
 

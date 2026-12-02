@@ -14,15 +14,15 @@ public class TestEnvironmentPaths : IEnvironmentPaths, IDisposable
    {
       SourceCheckoutDir = Path.Combine(Path.GetTempPath(), $"JAStudio_test_{Guid.NewGuid():N}");
       Directory.CreateDirectory(UserFilesDir);
-      Directory.CreateDirectory(DatabaseDir);
+      Directory.CreateDirectory(CorpusCheckoutDir);
       Directory.CreateDirectory(MediaDir);
    }
 
    public string SourceCheckoutDir { get; }
    public string AnkiMediaDir => Path.Combine(SourceCheckoutDir, "anki_media");
    public string UserFilesDir => Path.Combine(SourceCheckoutDir, "user-files");
-   public string DatabaseDir => Path.Combine(SourceCheckoutDir, "corpus");
-   public string MediaDir => Path.Combine(DatabaseDir, "media");
+   public string CorpusCheckoutDir => Path.Combine(SourceCheckoutDir, "corpus");
+   public string MediaDir => Path.Combine(CorpusCheckoutDir, "media");
    public string TextToSpeechSettingsFile => Path.Combine(UserFilesDir, "text-to-speech.json");
 
    /// <summary>Deletes the folder tree.</summary>

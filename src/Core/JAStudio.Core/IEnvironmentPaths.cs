@@ -16,7 +16,7 @@ public interface IEnvironmentPaths
    string SourceCheckoutDir { get; }
    string AnkiMediaDir { get; }
    string UserFilesDir { get; }
-   string DatabaseDir { get; }
+   string CorpusCheckoutDir { get; }
    string MediaDir { get; }
 
    /// <summary>

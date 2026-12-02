@@ -29,8 +29,8 @@ public class CollectionTools
                 """)]
    public CollectionDescription DescribeCollection() =>
       _collection.WhyItHasNoNotesToUseYet is {} why
-         ? new CollectionDescription(_paths.DatabaseDir, Vocab: null, Kanji: null, Sentences: null, why)
-         : new CollectionDescription(_paths.DatabaseDir,
+         ? new CollectionDescription(_paths.CorpusCheckoutDir, Vocab: null, Kanji: null, Sentences: null, why)
+         : new CollectionDescription(_paths.CorpusCheckoutDir,
                                      NoteCounts.Of(_collection.Vocab.All()),
                                      NoteCounts.Of(_collection.Kanji.All()),
                                      NoteCounts.Of(_collection.Sentences.All()),

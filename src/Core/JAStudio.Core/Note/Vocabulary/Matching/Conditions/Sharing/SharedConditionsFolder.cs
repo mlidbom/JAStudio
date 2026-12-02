@@ -19,7 +19,7 @@ sealed class SharedConditionsFolder
 
    readonly string _path;
 
-   internal SharedConditionsFolder(IEnvironmentPaths paths) => _path = Path.Combine(paths.DatabaseDir, "shared-conditions");
+   internal SharedConditionsFolder(IEnvironmentPaths paths) => _path = Path.Combine(paths.CorpusCheckoutDir, "shared-conditions");
 
    /// <summary>The name of the file that keeps <paramref name="sharedCondition"/>: its full name, such as <c>Word.FollowsAPastTenseStem.json</c>.</summary>
    internal static string FileNameOf(ISharedCondition sharedCondition) => $"{sharedCondition.FullName}.json";

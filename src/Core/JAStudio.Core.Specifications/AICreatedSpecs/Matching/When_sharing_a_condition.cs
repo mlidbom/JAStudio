@@ -41,7 +41,7 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
       _followsAVerb = _sharedConditions.Define(WordConditions.Level, "FollowsAVerb", PrecedingToken.Meets(_isAVerb));
    }
 
-   protected string TheFolderOfTheSharedConditions => Path.Combine(GetService<IEnvironmentPaths>().DatabaseDir, "shared-conditions");
+   protected string TheFolderOfTheSharedConditions => Path.Combine(GetService<IEnvironmentPaths>().CorpusCheckoutDir, "shared-conditions");
 
    protected IReadOnlyList<string> FullNamesOf(IEnumerable<ISharedCondition> sharedConditions) => [.. sharedConditions.Select(it => it.FullName)];
 

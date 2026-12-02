@@ -19,6 +19,6 @@ class HeadlessEnvironmentPaths : IEnvironmentPaths
    public string AnkiMediaDir => Path.Combine(_setup.AnkiProfileFolder.FullName, "collection.media");
 
    public string UserFilesDir => HeadlessUserFiles.Folder.FullName;
-   public string DatabaseDir => _setup.CorpusFolder.FullName;
-   public string MediaDir => Path.Combine(DatabaseDir, "media");
+   public string CorpusCheckoutDir => _setup.CorpusFolder.FullName;
+   public string MediaDir => Path.Combine(CorpusCheckoutDir, "media");
 }

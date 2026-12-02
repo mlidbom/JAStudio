@@ -4,7 +4,7 @@ using System.IO;
 namespace JAStudio.Core.Configuration;
 
 /// <summary>
-/// The readings mappings, kept in the corpus checkout (<see cref="IEnvironmentPaths.DatabaseDir"/>) as <c>readings-mappings.txt</c>: they are corpus<br/>
+/// The readings mappings, kept in the corpus checkout (<see cref="IEnvironmentPaths.CorpusCheckoutDir"/>) as <c>readings-mappings.txt</c>: they are corpus<br/>
 /// data, versioned with the notes whose readings they shape.
 /// </summary>
 /// <remarks>
@@ -17,7 +17,7 @@ public class FileReadingsMappingsSource : IReadingsMappingsSource
    readonly string _filePath;
 
    public FileReadingsMappingsSource(IEnvironmentPaths paths) =>
-      _filePath = Path.Combine(paths.DatabaseDir, "readings-mappings.txt");
+      _filePath = Path.Combine(paths.CorpusCheckoutDir, "readings-mappings.txt");
 
    public Dictionary<string, string> GetMappings() => ReadingsMappingsParser.Parse(ReadRawMappings());
    public string ReadRawMappings() => File.ReadAllText(_filePath);

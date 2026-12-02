@@ -26,7 +26,7 @@ public class When_describing_the_collection : McpServerSpecification
    }
 
    [XF] public void the_corpus_folder_is_the_folder_the_notes_are_loaded_from_and_saved_to() =>
-      _description.CorpusFolder.Must().Be(GetService<IEnvironmentPaths>().DatabaseDir);
+      _description.CorpusFolder.Must().Be(GetService<IEnvironmentPaths>().CorpusCheckoutDir);
 
    [XF] public void it_counts_the_two_vocab_one_of_them_studied() => _description.Vocab.Must().Be(new NoteCounts(Notes: 2, Studying: 1));
    [XF] public void it_counts_the_one_kanji_not_studied() => _description.Kanji.Must().Be(new NoteCounts(Notes: 1, Studying: 0));

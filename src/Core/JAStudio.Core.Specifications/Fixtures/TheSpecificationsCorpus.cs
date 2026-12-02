@@ -39,7 +39,7 @@ sealed class TheSpecificationsCorpus
    {
       using var maker = CollectionFactory.StartAnApp(NotesKept.InMemory);
       CreateTheNotes(data, maker.CoreApp);
-      var corpusCheckout = new DirectoryInfo(maker.CoreApp.Services.Resolve<IEnvironmentPaths>().DatabaseDir);
+      var corpusCheckout = new DirectoryInfo(maker.CoreApp.Services.Resolve<IEnvironmentPaths>().CorpusCheckoutDir);
       return new TheSpecificationsCorpus(TheFilesOfTheNotesIn(maker.CoreApp, corpusCheckout), TheFilesOnTheDiskIn(corpusCheckout));
    }
 
@@ -50,7 +50,7 @@ sealed class TheSpecificationsCorpus
    /// </summary>
    public void LoadInto(CoreApp app)
    {
-      var corpusCheckout = new DirectoryInfo(app.Services.Resolve<IEnvironmentPaths>().DatabaseDir);
+      var corpusCheckout = new DirectoryInfo(app.Services.Resolve<IEnvironmentPaths>().CorpusCheckoutDir);
       var storesFiles = app.Services.Resolve<IFileSystemInMemory>();
       foreach(var file in _filesOfTheNotes) storesFiles.WriteAllText(file.PathIn(corpusCheckout), file.Text);
       foreach(var file in _filesOnTheDisk) file.WriteTo(corpusCheckout);

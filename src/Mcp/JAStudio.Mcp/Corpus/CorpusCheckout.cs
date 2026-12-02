@@ -27,7 +27,7 @@ public class CorpusCheckout
 
    public CorpusCheckout(IEnvironmentPaths paths, ITaggregateJsonFiles noteFiles)
    {
-      _folder = new DirectoryInfo(paths.DatabaseDir);
+      _folder = new DirectoryInfo(paths.CorpusCheckoutDir);
       _git = new GitCommandLine(_folder);
       _noteFiles = noteFiles;
    }

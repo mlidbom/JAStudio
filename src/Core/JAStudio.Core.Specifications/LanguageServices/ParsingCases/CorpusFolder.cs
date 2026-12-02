@@ -33,7 +33,7 @@ public sealed class CorpusFolder(DirectoryInfo folder)
    /// </summary>
    public void AddTheVocabTo(CoreApp app)
    {
-      var corpusCheckoutOfTheApp = new DirectoryInfo(app.Services.Resolve<IEnvironmentPaths>().DatabaseDir);
+      var corpusCheckoutOfTheApp = new DirectoryInfo(app.Services.Resolve<IEnvironmentPaths>().CorpusCheckoutDir);
       CopyTheSharedConditionsTo(new CorpusFolder(corpusCheckoutOfTheApp));
       var storesFiles = app.Services.Resolve<IFileSystemInMemory>();
       foreach(var file in VocabFiles()) storesFiles.WriteAllText(Path.Combine(corpusCheckoutOfTheApp.FullName, Path.GetRelativePath(_folder.FullName, file.FullName)), File.ReadAllText(file.FullName));

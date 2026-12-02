@@ -33,7 +33,7 @@ public class SavedImportProfiles
 
    public SavedImportProfiles(IEnvironmentPaths paths)
    {
-      _filePath = Path.Combine(paths.DatabaseDir, "import-profiles.json");
+      _filePath = Path.Combine(paths.CorpusCheckoutDir, "import-profiles.json");
       _profiles = Load();
    }
 

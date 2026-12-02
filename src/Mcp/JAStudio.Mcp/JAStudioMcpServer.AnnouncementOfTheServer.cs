@@ -30,7 +30,7 @@ public sealed partial class JAStudioMcpServer
          var runningJAStudios = RunningJAStudios.OfThisUser();
          var jastudio = RunningJAStudio.InThisProcess(host,
                                                       url,
-                                                      corpusCheckout: new DirectoryInfo(paths.DatabaseDir).TheFolderItself(),
+                                                      corpusCheckout: new DirectoryInfo(paths.CorpusCheckoutDir).TheFolderItself(),
                                                       sourceCheckout: new DirectoryInfo(paths.SourceCheckoutDir).TheFolderItself());
          return new AnnouncementOfTheServer(runningJAStudios, runningJAStudios.Announce(jastudio));
       }

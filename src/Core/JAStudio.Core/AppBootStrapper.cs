@@ -133,11 +133,11 @@ public static class AppBootstrapper
    /// <summary>
    /// Composes the memory image state store that keeps the notes: the three classes of note, which it builds empty with <see cref="NoteServices"/> to restore
    /// from their snapshots, their DTOs; the indexes the collections look notes up by; and its storage, which <paramref name="environment"/> declares:
-   /// the notes' files in the corpus checkout (<see cref="CorpusNoteFiles"/>), in <see cref="IEnvironmentPaths.DatabaseDir"/>, unless it says otherwise.
+   /// the notes' files in the corpus checkout (<see cref="CorpusNoteFiles"/>), in <see cref="IEnvironmentPaths.CorpusCheckoutDir"/>, unless it says otherwise.
    /// </summary>
    static void ComposeTheMemoryImageStateStoreOfTheNotes(IComponentRegistrar registrar, IEnvironmentSpecificDependenciesRegistrar environment)
    {
-      registrar.Register(Singleton.For<CorpusNoteFiles>().CreatedBy((IEnvironmentPaths paths) => new CorpusNoteFiles(new DirectoryInfo(paths.DatabaseDir))));
+      registrar.Register(Singleton.For<CorpusNoteFiles>().CreatedBy((IEnvironmentPaths paths) => new CorpusNoteFiles(new DirectoryInfo(paths.CorpusCheckoutDir))));
       registrar.SystemTextJsonTaggregateSnapshotSerializer();
       registrar.MemoryImageStateStore(store =>
       {
