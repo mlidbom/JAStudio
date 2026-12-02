@@ -43,8 +43,7 @@ try {
    Confirm-That ($null -ne $venv -and $venv.LinkType -in 'Junction', 'SymbolicLink') 'venv is a link'
    Confirm-That ($null -ne $venv -and (Test-IsTheSameFolder $venv.LinkTarget (Join-Path $mainCheckout 'venv'))) "it links to the main checkout's venv"
    Confirm-That (Test-Path (Join-Path $worktree 'venv/pyvenv.cfg')) 'a venv is reached through it'
-   Confirm-That (Test-Path (Join-Path $worktree 'submodules/pythonnet-stub-generator/.git')) 'the stub-generator is checked out'
-   Confirm-That ($said -match 'Linked venv' -and $said -match 'Checked out the submodule') "it says what it did: $said"
+   Confirm-That ($said -match 'Linked venv') "it says what it did: $said"
    Confirm-That ($said -match 'check-out-the-corpus\.ps1') 'it says how to check out the corpus'
 
    "Another session starting there:"

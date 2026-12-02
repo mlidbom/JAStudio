@@ -20,7 +20,6 @@ __pycache__/
 *.speedscope.json
 bin
 obj
-runtime_binaries
 /src/jastudio_src/jastudio/user_files/logs/*
 card_history.json
 *.ncrunchsolution.user

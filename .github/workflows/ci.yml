@@ -17,9 +17,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Init required submodules
-        run: git submodule update --init submodules/pythonnet-stub-generator
-
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
@@ -42,8 +39,6 @@ jobs:
         run: ./setup-dev.sh
 
       - name: Run .NET tests
-        env:
-          JASTUDIO_VENV_PATH: ${{ github.workspace }}/venv
         run: >
           dotnet test JAStudio.slnx
           --verbosity quiet

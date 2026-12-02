@@ -7,7 +7,6 @@ $targetDir = Join-Path $scriptDir "src\jastudio_src\_lib"
 
 # One line per library and its dependencies
 $pipLibrariesToCopy = @(
-    "pythonnet", "clr_loader", "cffi", "_cffi_backend.cp313-win_amd64.pyd", "pycparser",
     "typed_linq_collections",
     "pyperclip",
     "beartype",

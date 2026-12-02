@@ -1,7 +1,6 @@
 """The functions JAStudio calls in Anki over HTTP that drive Anki's own windows, by the names JAStudio calls them by.
 
-They were the windows' part of jastudio.dotnet.anki_facade_backend, which .NET called through pythonnet while JAStudio ran inside Anki: see
-dev_docs/moving-jastudio-out-of-anki.md. Each returns at once: Anki does the work on its main thread afterwards (AnkisWindows).
+Each returns at once: Anki does the work on its main thread afterwards (AnkisWindows).
 """
 from __future__ import annotations
 

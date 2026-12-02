@@ -1,6 +1,6 @@
-"""What the Anki add-on serves JAStudio over HTTP, once JAStudio is a program of its own: see dev_docs/moving-jastudio-out-of-anki.md.
+"""What the Anki add-on serves JAStudio over HTTP, JAStudio being a program of its own: see dev_docs/moving-jastudio-out-of-anki.md.
 
-Nothing here needs .NET, and only the part that drives Anki's windows needs Anki's window.
+Only the part that drives Anki's windows needs Anki's window.
 """
 from __future__ import annotations
 

@@ -18,27 +18,21 @@
     },
     "files.exclude": {
         "src/jas_database/**": true,
-        "submodules/pythonnet-stub-generator/**": true,
         "**/.idea/**": true,
-        "typings/**": true,
         "**/obj/**": true,
         "**/bin/**": true,
         "**/.run/**": true,
         "**/.ruff_cache/**": true,
-        "**/.pytest_cache/**": true,
-        "src/runtime_binaries/**": true
+        "**/.pytest_cache/**": true
     },
     "files.watcherExclude": {
         "src/jas_database/**": true,
-        "submodules/pythonnet-stub-generator/**": true,
         "**/.idea/**": true,
-        "typings/**": true,
         "**/obj/**": true,
         "**/bin/**": true,
         "**/.run/**": true,
         "**/.ruff_cache/**": true,
-        "**/.pytest_cache/**": true,
-        "src/runtime_binaries/**": true
+        "**/.pytest_cache/**": true
     },
     "python.analysis.inlayHints.callArgumentNames": "all",
     "python.analysis.inlayHints.variableTypes": true,
