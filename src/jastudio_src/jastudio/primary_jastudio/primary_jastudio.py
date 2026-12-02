@@ -24,6 +24,20 @@ class PrimaryJAStudioAccess:
     process_id: int
 
 
+@dataclass(frozen=True)
+class ReviewerSettings:
+    """What JAStudio's settings change of how Anki's reviewer behaves. None is a behavior turned off, which leaves Anki's own."""
+    again_seconds_of_a_card_that_failed_earlier_today: int | None
+    """The again interval of a card whose last answer today was again too."""
+    seconds_before_the_answer_may_be_shown: float | None
+    """While auto-advance is on, a click that shows the answer sooner after the question showed is taken for an accidental double click, and
+    blocked."""
+    seconds_before_the_card_may_be_answered: float | None
+    """While auto-advance is on, an answer sooner after the answer showed is taken for an accidental double click, and blocked."""
+    copy_the_answer_to_the_clipboard: bool
+    """Whether the reviewer copies the card's sort field to the clipboard as it shows the answer, for Yomitan to look up."""
+
+
 class JAStudioDoesNotAnswer(Exception):
     """Nothing listens on the port the access file names: the JAStudio ended without stopping, as one stopped in the debugger does."""
 
@@ -93,6 +107,13 @@ class PrimaryJAStudio:
         """The minutes of a timebox for the cards of card_type, such as "Reading", of the note type named note_type, such as "_Vocab", or None
         for cards JAStudio has no timebox for."""
         return cast(int | None, self._answer_to("GET", "/anki/timebox-minutes", noteType=note_type, cardType=card_type)["minutes"])
+
+    def the_reviewers_settings(self) -> ReviewerSettings:
+        answer = self._answer_to("GET", "/anki/reviewer-settings")
+        return ReviewerSettings(again_seconds_of_a_card_that_failed_earlier_today=cast(int | None, answer["againSecondsOfACardThatFailedEarlierToday"]),
+                                seconds_before_the_answer_may_be_shown=cast(float | None, answer["secondsBeforeTheAnswerMayBeShown"]),
+                                seconds_before_the_card_may_be_answered=cast(float | None, answer["secondsBeforeTheCardMayBeAnswered"]),
+                                copy_the_answer_to_the_clipboard=cast(bool, answer["copyTheAnswerToTheClipboard"]))
 
     @property
     def _base_address(self) -> str: return f"http://127.0.0.1:{self.access.port}"

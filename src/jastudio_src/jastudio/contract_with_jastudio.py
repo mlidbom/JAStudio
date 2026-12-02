@@ -6,6 +6,7 @@ refuse each other, saying so, where they'd otherwise misunderstand each other. J
 """
 from __future__ import annotations
 
-CONTRACT_VERSION = 4
+CONTRACT_VERSION = 5
 """The version of the contract this add-on speaks. It changes whenever a function, a request, an argument or an answer does, together with
-JAStudio's AnkiAddOnContract.Version. Version 4 added the requests from Anki to JAStudio (2026-11-15)."""
+JAStudio's AnkiAddOnContract.Version. Version 4 added the requests from Anki to JAStudio (2026-11-15), and version 5 the reviewer's settings, as the add-on stopped
+loading .NET (2026-12-02)."""

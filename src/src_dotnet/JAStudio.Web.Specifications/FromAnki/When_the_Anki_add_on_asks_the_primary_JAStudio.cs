@@ -11,6 +11,7 @@ using Compze.Must;
 using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Anki.ThePrimaryJAStudio;
+using JAStudio.Core.Anki;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -83,7 +84,7 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
       readonly JsonElement _answer;
       public for_its_version_of_the_contract() => _answer = TheAddOnsAnswerTo("contract_version");
 
-      [XF] public void the_add_on_finds_that_it_speaks_the_add_ons_version() => _answer.GetProperty("answer").GetInt32().Must().Be(4);
+      [XF] public void the_add_on_finds_that_it_speaks_the_add_ons_version() => _answer.GetProperty("answer").GetInt32().Must().Be(AnkiAddOnContract.Version);
    }
 
    public class for_the_address_of_a_cards_page : When_the_Anki_add_on_asks_the_primary_JAStudio
@@ -205,6 +206,41 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
          MinutesAnswered(NoteTypes.Vocab, CardTypes.Listening).GetInt64().Must().Be(Config.TimeboxVocabListen.Value);
 
       [XF] public void of_cards_JAStudio_has_no_timebox_for_it_answers_with_none() => MinutesAnswered("Basic", CardTypes.Reading).ValueKind.Must().Be(JsonValueKind.Null);
+   }
+
+   public class for_the_reviewers_settings_with_double_clicks_prevented_and_failed_cards_coming_again_sooner : When_the_Anki_add_on_asks_the_primary_JAStudio
+   {
+      readonly JsonElement _settings;
+
+      public for_the_reviewers_settings_with_double_clicks_prevented_and_failed_cards_coming_again_sooner()
+      {
+         Config.PreventDoubleClicks.Value = true;
+         Config.MinimumTimeViewingQuestion.Value = 0.7;
+         Config.MinimumTimeViewingAnswer.Value = 1.5;
+         Config.DecreaseFailedCardIntervals.Value = true;
+         Config.DecreaseFailedCardIntervalsInterval.Value = 42;
+         Config.YomitanIntegrationCopyAnswerToClipboard.Value = false;
+         _settings = TheAddOnsAnswerTo("the_reviewers_settings").GetProperty("answer");
+      }
+
+      [XF] public void a_card_that_failed_earlier_today_comes_again_after_the_seconds_set() => _settings.GetProperty("again_seconds_of_a_card_that_failed_earlier_today").GetInt64().Must().Be(42L);
+      [XF] public void the_answer_may_be_shown_once_the_question_has_shown_for_the_least_time_set() => _settings.GetProperty("seconds_before_the_answer_may_be_shown").GetDouble().Must().Be(0.7);
+      [XF] public void the_card_may_be_answered_once_the_answer_has_shown_for_the_least_time_set() => _settings.GetProperty("seconds_before_the_card_may_be_answered").GetDouble().Must().Be(1.5);
+      [XF] public void the_answer_is_not_copied_to_the_clipboard() => _settings.GetProperty("copy_the_answer_to_the_clipboard").GetBoolean().Must().BeFalse();
+   }
+
+   public class for_the_names_of_JAStudios_own_note_types : When_the_Anki_add_on_asks_the_primary_JAStudio
+   {
+      readonly JsonElement _names = TheAddOnsClient.AnswerTo("""{"request": "the-names-of-jastudios-own-note-types"}""");
+
+      [XF] public void the_add_on_names_the_note_types_as_JAStudio_does() =>
+         _names.GetProperty("noteTypes").EnumerateArray().Select(it => it.GetString()!).Must().SequenceEqual(NoteTypes.AllList.Order(StringComparer.Ordinal));
+
+      [XF] public void the_add_on_names_the_card_types_as_JAStudio_does() =>
+         _names.GetProperty("cardTypes").EnumerateArray().Select(it => it.GetString()!).Must().SequenceEqual([CardTypes.Reading, CardTypes.Listening]);
+
+      [XF] public void the_add_on_names_the_field_that_holds_the_JAStudio_notes_id_as_JAStudio_does() =>
+         _names.GetProperty("theFieldThatHoldsTheJAStudioNotesId").GetString().Must().Be(AnkiFieldNames.JasNoteId);
    }
 
    public class once_the_JAStudio_has_stopped_being_the_primary_one : When_the_Anki_add_on_asks_the_primary_JAStudio

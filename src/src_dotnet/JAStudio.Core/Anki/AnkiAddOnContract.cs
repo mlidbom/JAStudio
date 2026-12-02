@@ -13,6 +13,7 @@ public static class AnkiAddOnContract
    /// The version of the contract this JAStudio speaks. It changes whenever a function, a request, an argument or an answer does, together with<br/>
    /// the add-on's <c>CONTRACT_VERSION</c>.
    /// </summary>
-   /// <remarks>Version 4 added the requests from Anki to JAStudio (2026-11-15).</remarks>
-   public const int Version = 4;
+   /// <remarks>Version 4 added the requests from Anki to JAStudio (2026-11-15), and version 5 the reviewer's settings, as the add-on stopped<br/>
+   /// loading .NET (2026-12-02).</remarks>
+   public const int Version = 5;
 }

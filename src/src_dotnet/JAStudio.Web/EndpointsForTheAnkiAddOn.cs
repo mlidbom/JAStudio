@@ -3,6 +3,7 @@ using System.Linq;
 using System.Net;
 using Compze.Abstractions;
 using JAStudio.Core.Anki;
+using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Studying;
@@ -16,8 +17,8 @@ namespace JAStudio.Web;
 
 /// <summary>
 /// The requests the Anki add-on makes of JAStudio, on the card server, under <c>/anki/</c>: what goes from Anki to JAStudio. They're the cards'<br/>
-/// pages, what Anki's keys and its JA Studio menu ask of JAStudio's windows and of the note Anki shows, and what Anki's scheduling asks of<br/>
-/// JAStudio's settings. Each names a note by JAStudio's own id, which the study-note holds, never by Anki's.
+/// pages, what Anki's keys and its JA Studio menu ask of JAStudio's windows and of the note Anki shows, and what Anki's scheduling and its<br/>
+/// reviewer ask of JAStudio's settings. Each names a note by JAStudio's own id, which the study-note holds, never by Anki's.
 /// </summary>
 /// <remarks>
 /// They're part of the contract between the two (<see cref="AnkiAddOnContract"/>): the add-on's <c>primary_jastudio</c> package makes them. An<br/>
@@ -86,6 +87,15 @@ static class EndpointsForTheAnkiAddOn
 
       anki.MapGet("/timebox-minutes", (string noteType, string cardType, TimeboxLengths timeboxLengths) =>
          Results.Json(new { minutes = timeboxLengths.MinutesFor(noteType, cardType) }));
+
+      // What JAStudio's settings change of how Anki's reviewer behaves. A null is a behavior turned off, which leaves Anki's own.
+      anki.MapGet("/reviewer-settings", (JapaneseConfig config) => Results.Json(new
+      {
+         againSecondsOfACardThatFailedEarlierToday = config.DecreaseFailedCardIntervals.Value ? config.DecreaseFailedCardIntervalsInterval.Value : (long?)null,
+         secondsBeforeTheAnswerMayBeShown = config.PreventDoubleClicks.Value ? config.MinimumTimeViewingQuestion.Value : (double?)null,
+         secondsBeforeTheCardMayBeAnswered = config.PreventDoubleClicks.Value ? config.MinimumTimeViewingAnswer.Value : (double?)null,
+         copyTheAnswerToTheClipboard = config.YomitanIntegrationCopyAnswerToClipboard.Value
+      }));
    }
 
    static IResult WithTheNote(JPCollection collection, string noteId, Func<JPNote, IResult> answer) =>

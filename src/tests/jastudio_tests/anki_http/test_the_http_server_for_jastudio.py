@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from anki.notes import NoteId
 from jastudio.anki_http.http_server_for_jastudio import HttpServerForJAStudio
+from jastudio.contract_with_jastudio import CONTRACT_VERSION
 from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow, Answered, JAStudioCallingAnki
 
 if TYPE_CHECKING:
@@ -44,7 +45,7 @@ def test_an_answer_says_that_the_server_closes_the_connection_after_it(jastudio:
 
 
 def test_the_contract_is_served_with_its_version(jastudio: JAStudioCallingAnki) -> None:
-    assert jastudio.get("/contract") == Answered(200, {"result": {"version": 4}})
+    assert jastudio.get("/contract") == Answered(200, {"result": {"version": CONTRACT_VERSION}})
 
 
 def test_the_collection_anki_has_open_is_served_by_its_path(jastudio: JAStudioCallingAnki) -> None:

@@ -9,6 +9,7 @@ using Compze.DependencyInjection.Abstractions;
 using Compze.Must;
 using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
+using JAStudio.Core.Anki;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -62,7 +63,7 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
       readonly HttpResponseMessage _answer;
       public for_the_contract() => _answer = Get("/anki/contract");
 
-      [XF] public void it_answers_with_the_version_this_JAStudio_speaks() => TheJsonOf(_answer).GetProperty("version").GetInt32().Must().Be(4);
+      [XF] public void it_answers_with_the_version_this_JAStudio_speaks() => TheJsonOf(_answer).GetProperty("version").GetInt32().Must().Be(AnkiAddOnContract.Version);
    }
 
    public class for_a_cards_page : When_the_Anki_add_on_asks_JAStudio
@@ -197,5 +198,41 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
 
       [XF] public void of_cards_JAStudio_has_no_timebox_for_it_answers_with_none() =>
          MinutesAnswered("Basic", CardTypes.Reading).ValueKind.Must().Be(JsonValueKind.Null);
+   }
+
+   public class for_the_reviewers_settings : When_the_Anki_add_on_asks_JAStudio
+   {
+      JsonElement _settings;
+
+      void SetEverySettingThatChangesTheReviewer(bool on)
+      {
+         Config.DecreaseFailedCardIntervals.Value = on;
+         Config.DecreaseFailedCardIntervalsInterval.Value = 42;
+         Config.PreventDoubleClicks.Value = on;
+         Config.MinimumTimeViewingQuestion.Value = 0.7;
+         Config.MinimumTimeViewingAnswer.Value = 1.5;
+         Config.YomitanIntegrationCopyAnswerToClipboard.Value = on;
+         _settings = TheJsonOf(Get("/anki/reviewer-settings"));
+      }
+
+      public class with_every_setting_that_changes_the_reviewer_on : for_the_reviewers_settings
+      {
+         public with_every_setting_that_changes_the_reviewer_on() => SetEverySettingThatChangesTheReviewer(on: true);
+
+         [XF] public void a_card_that_failed_earlier_today_comes_again_after_the_seconds_set() => _settings.GetProperty("againSecondsOfACardThatFailedEarlierToday").GetInt64().Must().Be(42L);
+         [XF] public void the_answer_may_be_shown_once_the_question_has_shown_for_the_least_time_set() => _settings.GetProperty("secondsBeforeTheAnswerMayBeShown").GetDouble().Must().Be(0.7);
+         [XF] public void the_card_may_be_answered_once_the_answer_has_shown_for_the_least_time_set() => _settings.GetProperty("secondsBeforeTheCardMayBeAnswered").GetDouble().Must().Be(1.5);
+         [XF] public void the_answer_is_copied_to_the_clipboard() => _settings.GetProperty("copyTheAnswerToTheClipboard").GetBoolean().Must().BeTrue();
+      }
+
+      public class with_every_setting_that_changes_the_reviewer_off : for_the_reviewers_settings
+      {
+         public with_every_setting_that_changes_the_reviewer_off() => SetEverySettingThatChangesTheReviewer(on: false);
+
+         [XF] public void a_card_that_failed_earlier_today_comes_again_as_Anki_schedules_it() => _settings.GetProperty("againSecondsOfACardThatFailedEarlierToday").ValueKind.Must().Be(JsonValueKind.Null);
+         [XF] public void showing_the_answer_is_never_blocked() => _settings.GetProperty("secondsBeforeTheAnswerMayBeShown").ValueKind.Must().Be(JsonValueKind.Null);
+         [XF] public void answering_is_never_blocked() => _settings.GetProperty("secondsBeforeTheCardMayBeAnswered").ValueKind.Must().Be(JsonValueKind.Null);
+         [XF] public void the_answer_is_not_copied_to_the_clipboard() => _settings.GetProperty("copyTheAnswerToTheClipboard").GetBoolean().Must().BeFalse();
+      }
    }
 }

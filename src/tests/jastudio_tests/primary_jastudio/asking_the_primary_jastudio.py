@@ -9,6 +9,8 @@ It reads requests from standard input, a JSON object a line, and answers each wi
                          class>, "why": <its message>}, or {"answer": null, "noPrimaryJAStudio": true} while the access file isn't there
     {"request": "access-file-of-this-user"}
                          the access file every JAStudio of this user writes, as the add-on names it: {"accessFile"}
+    {"request": "the-names-of-jastudios-own-note-types"}
+                         JAStudio's own note types, as the add-on names them: {"noteTypes", "cardTypes", "theFieldThatHoldsTheJAStudioNotesId"}
 
 It ends when standard input ends, as it does when the specifications' process ends.
 """
@@ -16,6 +18,7 @@ from __future__ import annotations
 
 import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 from typing import TYPE_CHECKING, TextIO, cast
 
@@ -30,6 +33,9 @@ def answer_to(request: dict[str, object]) -> dict[str, object]:
 
     if request["request"] == "access-file-of-this-user":
         return {"accessFile": str(the_primary_jastudios_access_file_of_this_user())}
+    if request["request"] == "the-names-of-jastudios-own-note-types":
+        from jastudio.note.jastudios_own_note_types import THE_FIELD_THAT_HOLDS_THE_JASTUDIO_NOTES_ID, CardTypes, NoteTypes
+        return {"noteTypes": sorted(NoteTypes.All), "cardTypes": [CardTypes.Reading, CardTypes.Listening], "theFieldThatHoldsTheJAStudioNotesId": THE_FIELD_THAT_HOLDS_THE_JASTUDIO_NOTES_ID}
 
     try:
         jastudio = PrimaryJAStudioAccessFile(Path(cast(str, request["accessFile"]))).the_primary_jastudio_or_none()
@@ -56,6 +62,7 @@ def the_answer_of(jastudio: PrimaryJAStudio, request: str, arguments: dict[str, 
         "run_the_note_view_shortcut": lambda: jastudio.run_the_note_view_shortcut(text("key"), text_or_none("note_id")),
         "seconds_to_show_the_question": lambda: jastudio.seconds_to_show_the_question(text("note_id"), cast(float, arguments["seconds_the_deck_gives"]), cast(int, arguments["again_answers_in_a_row_today"])),
         "timebox_minutes": lambda: jastudio.timebox_minutes(text("note_type"), text("card_type")),
+        "the_reviewers_settings": lambda: asdict(jastudio.the_reviewers_settings()),
     }
     return requests[request]()
 
