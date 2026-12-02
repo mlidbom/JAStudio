@@ -4,18 +4,20 @@ using System.IO;
 namespace JAStudio.Core.Configuration;
 
 /// <summary>
-/// The readings mappings, kept in the file <c>readings_mappings.txt</c> among the user files (<see cref="IEnvironmentPaths.UserFilesDir"/>).
+/// The readings mappings, kept in the corpus checkout (<see cref="IEnvironmentPaths.DatabaseDir"/>) as <c>readings-mappings.txt</c>: they are corpus<br/>
+/// data, versioned with the notes whose readings they shape.
 /// </summary>
 /// <remarks>
-/// The file is part of the install, so a missing one is a broken install, and JAStudio fails as it starts (Magnus, 2026-11-15: "Mappings are<br/>
-/// part of the install. If they are missing the install is broken.").
+/// A missing file is a broken corpus, and JAStudio fails as it starts. So it did while the file was among the user files, as part of the install<br/>
+/// (Magnus, 2026-11-15: "Mappings are part of the install. If they are missing the install is broken."), and they became corpus data on 2026-12-03<br/>
+/// (Magnus: "This is corpus data yes. Absolutely").
 /// </remarks>
 public class FileReadingsMappingsSource : IReadingsMappingsSource
 {
    readonly string _filePath;
 
    public FileReadingsMappingsSource(IEnvironmentPaths paths) =>
-      _filePath = Path.Combine(paths.UserFilesDir, "readings_mappings.txt");
+      _filePath = Path.Combine(paths.DatabaseDir, "readings-mappings.txt");
 
    public Dictionary<string, string> GetMappings() => ReadingsMappingsParser.Parse(ReadRawMappings());
    public string ReadRawMappings() => File.ReadAllText(_filePath);

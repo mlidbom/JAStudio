@@ -5,7 +5,7 @@ namespace JAStudio.HeadlessHost;
 
 /// <summary>
 /// The headless JAStudio's own user files: a copy of the add-on's user files, made as it starts, beside the copy of its build output it runs<br/>
-/// from. It reads them as the standalone JAStudio reads its own, such as the readings mappings, but what it writes, such as where its windows<br/>
+/// from. It reads them as the standalone JAStudio reads its own, such as the configuration, but what it writes, such as where its windows<br/>
 /// were, stays in the copy, apart from the live JAStudio's.
 /// </summary>
 /// <remarks>
