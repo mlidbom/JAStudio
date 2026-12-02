@@ -34,7 +34,8 @@ The workspace window is the same one, made by the same call (`UIApp.InitializeWo
 menu. It shows at once, and the collection loads in the background.
 
 The configuration was Anki's to keep until 2026-11-13, as the add-on's config in `src/meta.json`. JAStudio keeps it
-itself now; the first time it finds no `configuration.json`, it starts from what Anki kept.
+itself now, in `configuration.json` among its user files (`ConfigurationFile`). Until 2026-12-03 it started from what Anki
+kept where it found no `configuration.json`; by then every checkout with a configuration of Anki's had taken it over.
 
 ## What is Anki's, it calls the Anki that runs for
 

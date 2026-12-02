@@ -9,8 +9,8 @@ using JAStudio.Core.Configuration;
 namespace JAStudio.Core.Specifications.AICreatedSpecs.Configuration;
 
 /// <summary>
-/// JAStudio keeps its configuration in a file of its own in the add-on folder's user files (<see cref="ConfigurationFile"/>). Until 2026-11-13 Anki kept<br/>
-/// it, in the add-on folder's <c>meta.json</c>, and the first time JAStudio starts from that.
+/// JAStudio keeps its configuration in a file of its own among its user files (<see cref="ConfigurationFile"/>): each value has its default until it's<br/>
+/// changed.
 /// </summary>
 public class When_JAStudio_keeps_its_configuration : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
@@ -18,33 +18,22 @@ public class When_JAStudio_keeps_its_configuration : SpecificationStartingWithAn
 
    protected Dictionary<string, object> TheConfigurationSaved() => GetService<IConfigDictSource>().Load();
 
-   protected void AnkiKept(string configurationJson) =>
-      File.WriteAllText(Path.Combine(GetService<IEnvironmentPaths>().AddonRootDir, "meta.json"), $$"""{"config": {{configurationJson}}, "mod": 0}""");
+   protected void SavedEarlier(string configurationJson) =>
+      File.WriteAllText(Path.Combine(GetService<IEnvironmentPaths>().UserFilesDir, "configuration.json"), configurationJson);
 
-   public class in_an_add_on_folder_Anki_kept_no_configuration_in : When_JAStudio_keeps_its_configuration
+   public class with_no_configuration_saved : When_JAStudio_keeps_its_configuration
    {
       [XF] public void every_value_is_its_default() => Configuration.ReanalysisThreads.Value.Must().Be(4L);
    }
 
-   public class in_an_add_on_folder_Anki_kept_a_configuration_in : When_JAStudio_keeps_its_configuration
+   public class with_a_configuration_saved_earlier : When_JAStudio_keeps_its_configuration
    {
-      public in_an_add_on_folder_Anki_kept_a_configuration_in() =>
-         AnkiKept("""{"reanalysis_threads": 16, "autoadvance_vocab_hiragana_seconds": 0.7, "hide_all_compounds": true}""");
+      public with_a_configuration_saved_earlier() =>
+         SavedEarlier("""{"reanalysis_threads": 16, "autoadvance_vocab_hiragana_seconds": 0.7, "hide_all_compounds": true}""");
 
-      [XF] public void it_has_the_whole_numbers_Anki_kept() => Configuration.ReanalysisThreads.Value.Must().Be(16L);
-      [XF] public void it_has_the_other_numbers_Anki_kept() => Configuration.AutoadvanceVocabHiraganaSeconds.Value.Must().Be(0.7);
-      [XF] public void it_has_the_booleans_Anki_kept() => Configuration.HideAllCompounds.Value.Must().BeTrue();
-
-      public class and_Anki_s_configuration_changes_after_JAStudio_loaded_it : in_an_add_on_folder_Anki_kept_a_configuration_in
-      {
-         public and_Anki_s_configuration_changes_after_JAStudio_loaded_it()
-         {
-            _ = Configuration;
-            AnkiKept("""{"reanalysis_threads": 4}""");
-         }
-
-         [XF] public void JAStudio_keeps_its_own() => TheConfigurationSaved()["reanalysis_threads"].Must().Be(16L);
-      }
+      [XF] public void it_has_the_whole_numbers_saved() => Configuration.ReanalysisThreads.Value.Must().Be(16L);
+      [XF] public void it_has_the_other_numbers_saved() => Configuration.AutoadvanceVocabHiraganaSeconds.Value.Must().Be(0.7);
+      [XF] public void it_has_the_booleans_saved() => Configuration.HideAllCompounds.Value.Must().BeTrue();
    }
 
    public class after_values_are_changed : When_JAStudio_keeps_its_configuration
