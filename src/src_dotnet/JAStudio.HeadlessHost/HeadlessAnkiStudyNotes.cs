@@ -10,7 +10,7 @@ namespace JAStudio.HeadlessHost;
 
 /// <summary>
 /// The study-notes in the collection the headless JAStudio was started with, read from its file (<see cref="AnkiCollectionFile"/>), with the same<br/>
-/// SELECTs as JAStudio inside Anki reads them. Changing one is refused, since there is no Anki to change a study-note or its cards in.
+/// SELECTs as the standalone JAStudio reads them. Changing one is refused, since there is no Anki to change a study-note or its cards in.
 /// </summary>
 class HeadlessAnkiStudyNotes : ISRSStudyNotes
 {

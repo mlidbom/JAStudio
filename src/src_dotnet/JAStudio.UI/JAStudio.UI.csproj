@@ -30,8 +30,8 @@
    </ItemGroup>
 
    <ItemGroup>
-      <!-- rationale: the specifications drive the workspace through its view models, which are internal. In JAStudio, public
-           means reachable from Python, whose stubs cover every public type, so making them public would widen the Python layer.
+      <!-- rationale: the specifications drive the workspace through its view models, which are internal: JAStudio is an application,
+           not a library to be specified through the API it publishes.
            See dev_docs/code_standard_exceptions/the-ui-specifications-see-the-uis-internals.md -->
       <InternalsVisibleTo Include="JAStudio.UI.Specifications" />
       <InternalsVisibleTo Include="JAStudio.UI.Views.Specifications" />

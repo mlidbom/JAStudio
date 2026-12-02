@@ -7,8 +7,7 @@ namespace JAStudio.Anki.AnkisFunctions;
 /// are <see cref="IAnkisTags"/>, <see cref="IAnkisMedia"/>, <see cref="IAnkisDatabase"/> and <see cref="IAnkisWindows"/>. A note is named by Anki's id of it.
 /// </summary>
 /// <remarks>
-/// Each group has one implementation for each way JAStudio reaches Anki: through pythonnet while JAStudio runs inside Anki<br/>
-/// (<see cref="ThroughPythonnet.AnkiThroughPythonnet"/>), and over HTTP once JAStudio is a program of its own<br/>
+/// JAStudio calls each group over HTTP (<see cref="OverHttp.AnkiOverHttp"/>), as a program of its own beside Anki<br/>
 /// (<c>dev_docs/moving-jastudio-out-of-anki.md</c>). Each member is one function of the Anki add-on, which its doc comment names.
 /// </remarks>
 /// <remarks>

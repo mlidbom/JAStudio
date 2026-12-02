@@ -106,14 +106,6 @@ public class JPCollection
       return Sentences.WithIdOrNone(noteId);
    }
 
-   /// <summary>The note that the study-note with the id <paramref name="studyNoteId"/> belongs to, or null when no note is known to have it.</summary>
-   // ReSharper disable once UnusedMember.Global called from python
-   public JPNote? NoteOfTheStudyNote(long studyNoteId)
-   {
-      var noteId = NoteServices.StudyNoteIds.NoteIdOfTheStudyNote(studyNoteId);
-      return noteId != null ? NoteFromNoteId(noteId) : null;
-   }
-
    public NoteServices NoteServices { get; }
    public VocabNoteFactory VocabNoteFactory { get; }
    public DictLookup DictLookup { get; }

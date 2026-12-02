@@ -32,8 +32,8 @@ namespace JAStudio.UI.Views.Workspace;
 /// See <c>dev_docs/jastudio-workspace.md</c> for where it's heading: editors, and more workspaces.
 /// </summary>
 /// <remarks>
-/// There is a single workspace for now. Inside Anki, closing it only hides it, so it reopens instantly with its tabs intact. The standalone JAStudio,<br/>
-/// which runs without Anki, ends when it's closed (<see cref="ClosingItEndsJAStudio"/>).
+/// There is a single workspace for now. The standalone JAStudio ends when it's closed (<see cref="ClosingItEndsJAStudio"/>). In the headless<br/>
+/// JAStudio, closing it only hides it, so it reopens instantly with its tabs intact.
 /// </remarks>
 /// <remarks>
 /// Each tab's view is a <see cref="NoteTabView"/>, created by the item template of <c>TabViews</c>, given its tab's view model.<br/>
@@ -314,9 +314,9 @@ public partial class WorkspaceWindow : Window
    }
 
    /// <summary>
-   /// Puts the workspace away, as Ctrl+Shift+O does, here and in Anki, whose Ctrl+Shift+O brings it back. Inside Anki that hides it. The standalone<br/>
-   /// JAStudio minimizes it instead: hidden, it would have no window left to bring it back from while Anki doesn't run, and would hold its corpus<br/>
-   /// checkout unseen.
+   /// Puts the workspace away, as Ctrl+Shift+O does, here and in Anki, whose Ctrl+Shift+O brings it back. The standalone JAStudio minimizes it:<br/>
+   /// hidden, it would have no window left to bring it back from while Anki doesn't run, and would hold its corpus checkout unseen. The headless<br/>
+   /// JAStudio, which has no screen to minimize it on, hides it.
    /// </summary>
    void PutAway()
    {
@@ -326,7 +326,7 @@ public partial class WorkspaceWindow : Window
 
    /// <summary>
    /// Whether closing the workspace ends JAStudio: it does in the standalone JAStudio, whose application shuts down when its main window, the workspace,<br/>
-   /// closes. Inside Anki, JAStudio runs for as long as Anki does, shut down only when Anki closes, and the headless JAStudio has no desktop application.
+   /// closes. The headless JAStudio has no desktop application.
    /// </summary>
    static bool ClosingItEndsJAStudio =>
       Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { ShutdownMode: ShutdownMode.OnMainWindowClose };

@@ -29,7 +29,7 @@ public class When_a_card_page_is_served : IAsyncLifetime
 
    public async ValueTask InitializeAsync()
    {
-      _server.Start();
+      _server.StartOnAPortTheSystemPicks();
       _page = await _http.GetStringAsync($"{_server.BaseUrl}/", TestContext.Current.CancellationToken);
       _script = await _http.GetStringAsync($"{_server.BaseUrl}{VersionedPathOfTheScript.Match(_page).Value}", TestContext.Current.CancellationToken);
    }

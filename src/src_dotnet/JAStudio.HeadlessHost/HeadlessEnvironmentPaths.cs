@@ -4,7 +4,7 @@ using JAStudio.Core;
 namespace JAStudio.HeadlessHost;
 
 /// <summary>
-/// Where the headless JAStudio finds things: the add-on's files in a source checkout, as JAStudio inside Anki does, but the notes and their media<br/>
+/// Where the headless JAStudio finds things: the add-on's files in a source checkout, as the standalone JAStudio does, but the notes and their media<br/>
 /// in the corpus checkout it was started with, which needn't be the source checkout's own corpus repository, and the user files in a copy of<br/>
 /// its own (<see cref="HeadlessUserFiles"/>).
 /// </summary>

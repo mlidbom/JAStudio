@@ -8,7 +8,7 @@ namespace JAStudio.HeadlessHost;
 
 /// <summary>
 /// Anki's side of importing, as far as the headless JAStudio can do it without Anki: the note types for raw notes, read from the collection's<br/>
-/// database as JAStudio inside Anki reads them, so that the import profiles window opens. The rest it refuses, since there is no Anki to search,<br/>
+/// database as the standalone JAStudio reads them, so that the import profiles window opens. The rest it refuses, since there is no Anki to search,<br/>
 /// tag or delete raw notes in.
 /// </summary>
 class HeadlessAnkiRawNotes : IAnkiRawNotes

@@ -10,7 +10,7 @@ namespace JAStudio.Mcp.Gateway.Connections;
 
 /// <summary>
 /// A tool of the MCP server of a JAStudio the gateway is connected to, which the gateway offers Claude Code as its own, named after the connection,<br/>
-/// such as <c>anki-main__search_notes</c>, and forwards each call of to that JAStudio (<see cref="ConnectionToTheMcpServer"/>).
+/// such as <c>standalone-main__search_notes</c>, and forwards each call of to that JAStudio (<see cref="ConnectionToTheMcpServer"/>).
 /// </summary>
 sealed class JAStudioTool : McpServerTool
 {

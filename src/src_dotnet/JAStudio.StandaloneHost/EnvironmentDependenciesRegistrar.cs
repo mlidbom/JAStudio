@@ -16,9 +16,9 @@ namespace JAStudio.StandaloneHost;
 
 /// <summary>
 /// Wires the standalone JAStudio: JAStudio as a program of its own, working on the add-on folder it was started on, with Anki as a program beside<br/>
-/// it. What is Anki's, such as the study-notes, it reaches by calling the Anki that runs over HTTP (<see cref="AnkiOverHttp"/>), with the classes<br/>
-/// JAStudio inside Anki reaches it with. While no Anki runs, or Anki can't let JAStudio use its collection, it has no study-notes, and says why<br/>
-/// what is Anki's can't be used (<see cref="AnkisAvailabilityOverHttp"/>).
+/// it. What is Anki's, such as the study-notes, it reaches by calling the Anki that runs over HTTP (<see cref="AnkiOverHttp"/>). While no Anki<br/>
+/// runs, or Anki can't let JAStudio use its collection, it has no study-notes, and says why what is Anki's can't be used<br/>
+/// (<see cref="AnkisAvailabilityOverHttp"/>).
 /// </summary>
 sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependenciesRegistrar
 {

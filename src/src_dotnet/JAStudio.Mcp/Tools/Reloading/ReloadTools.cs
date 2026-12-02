@@ -47,8 +47,8 @@ public class ReloadTools
                 checked elsewhere reaches this JAStudio without restarting it. The fast-forward is made while the collection holds no notes, so
                 nothing JAStudio does meanwhile saves a note over it. Git refuses, changing nothing, when the commit isn't ahead of the checkout's
                 HEAD, or when the fast-forward would overwrite changes not committed; the collection is loaded again either way. Only for changes
-                to the notes that this JAStudio's code is meant for: a change that comes with new code needs Anki restarted on the new build,
-                with the fast-forward made while Anki is closed. Reports the commits before and after, and the notes whose files it changed. A
+                to the notes that this JAStudio's code is meant for: a change that comes with new code needs JAStudio restarted on the new build,
+                with the fast-forward made while JAStudio is closed. Reports the commits before and after, and the notes whose files it changed. A
                 commit made in another clone of the corpus repository, such as a linked worktree's src/jas_database, is fetched from it first,
                 given fetchingItFrom.
                 """)]

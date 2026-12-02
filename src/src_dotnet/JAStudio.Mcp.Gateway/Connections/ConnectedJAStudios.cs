@@ -12,9 +12,9 @@ namespace JAStudio.Mcp.Gateway.Connections;
 
 /// <summary>
 /// The JAStudios the gateway is connected to (<see cref="JAStudioConnection"/>), several at once, each under a name of its own, which their tools<br/>
-/// are offered under: <c>anki-main__search_notes</c> and <c>standalone-unidic__search_notes</c> are the same tool in two JAStudios. It finds them<br/>
+/// are offered under: <c>standalone-main__search_notes</c> and <c>headless-unidic__search_notes</c> are the same tool in two JAStudios. It finds them<br/>
 /// among the <see cref="RunningJAStudios"/>, and follows them as they run: when one stops, its tools are withdrawn, and when it runs again, such as<br/>
-/// when Anki has restarted, they're offered again.
+/// after a restart, they're offered again.
 /// </summary>
 sealed class ConnectedJAStudios : IAsyncDisposable
 {

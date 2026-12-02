@@ -23,7 +23,7 @@ namespace JAStudio.Core.TestUtils;
 /// (<see cref="ISRSMedia"/>).
 /// </summary>
 /// <remarks>
-/// Unlike JAStudio inside Anki, the test environment doesn't write a note's study-note when it updates the note: a study-note here has the fields<br/>
+/// Unlike the standalone JAStudio with Anki, the test environment doesn't write a note's study-note when it updates the note: a study-note here has the fields<br/>
 /// its note had when it got the study-note, until it's written (<see cref="Write"/>) or a specification changes them.
 /// </remarks>
 public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia

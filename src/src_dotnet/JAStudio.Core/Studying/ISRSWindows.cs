@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace JAStudio.Core.Studying;
 
 /// <summary>
-/// The own windows of the SRS, the spaced repetition system, such as Anki's reviewer, browser and previewer, while JAStudio runs inside Anki:<br/>
+/// The own windows of the SRS, the spaced repetition system, such as Anki's reviewer, browser and previewer, while Anki runs beside JAStudio:<br/>
 /// JAStudio has them draw their cards again once its collection has loaded, shows its passing messages in them, and opens notes in them. JAStudio running without a<br/>
 /// spaced repetition system has none (<see cref="NoSRSWindows"/>), and offers the commands that open notes in them only while there is one<br/>
 /// (<see cref="SRSAvailability"/>).

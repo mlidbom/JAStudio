@@ -10,7 +10,7 @@ using Compze.Threading;
 namespace JAStudio.Mcp.Discovery;
 
 /// <summary>
-/// The JAStudios running on this computer for this user, each as it announced itself (<see cref="RunningJAStudio"/>): inside Anki, standalone or<br/>
+/// The JAStudios running on this computer for this user, each as it announced itself (<see cref="RunningJAStudio"/>): standalone or<br/>
 /// headless, built from any source checkout. Claude's MCP gateway lists them, connects to their MCP servers, and follows them as they stop and start<br/>
 /// again, so that Claude can work in several at once, such as to compare how two branches parse the same sentences.
 /// </summary>

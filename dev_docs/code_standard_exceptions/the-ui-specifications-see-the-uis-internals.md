@@ -11,9 +11,9 @@ visibility.
 opens the windows themselves, was given the same on 2026-11-08, when Magnus asked for the headless window specifications.
 
 - The rule is aimed at libraries, which should be specified through the API they publish. JAStudio is an application.
-- In JAStudio, `public` already means something: reachable from Python, whose type stubs in `typings/` cover every public
-  type. Making the workspace's view models public for the specifications would widen what the Python layer can reach,
-  the opposite of keeping it thin.
+- Until 2026-12-02, `public` also meant reachable from Python, whose type stubs covered every public type, so making the
+  view models public would have widened what the Python layer could reach. That reason went with pythonnet, when the
+  Anki add-on stopped loading .NET: the exception stands on the first.
 
 **What stays the same:** the specifications are still black-box. They start the application's real services with an
 empty collection (`SpecificationStartingWithAnEmptyCollection`), and open notes through the `WorkspaceViewModel` the way

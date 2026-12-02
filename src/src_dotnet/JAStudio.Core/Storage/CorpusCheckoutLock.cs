@@ -6,7 +6,7 @@ namespace JAStudio.Core.Storage;
 
 /// <summary>
 /// A running JAStudio's hold on the corpus checkout it works on, which keeps every other JAStudio off it: two JAStudios saving notes to one corpus<br/>
-/// checkout, such as JAStudio inside Anki and the standalone JAStudio on the same source checkout, would each overwrite the other's edits.
+/// checkout, such as a standalone and a headless JAStudio started on the same source checkout, would each overwrite the other's edits.
 /// </summary>
 /// <remarks>
 /// The hold is a file beside the corpus checkout, named after it, such as <c>jas_database.lock</c> beside <c>jas_database</c>, which the JAStudio holds<br/>
@@ -23,8 +23,8 @@ public sealed class CorpusCheckoutLock : IDisposable
    {
       var lockFile = LockFileOf(corpusCheckoutFolder);
       return new CorpusCheckoutLock(ExclusiveHoldOnAFile.TakeUnlessAnotherProcessHasIt(lockFile)
-                                 ?? throw new InvalidOperationException($"Another JAStudio works on the corpus checkout {corpusCheckoutFolder}, which it holds ({lockFile}): JAStudio inside Anki, " +
-                                                                        "or a standalone or headless JAStudio. Two JAStudios would overwrite each other's edits, so close the other one first."));
+                                 ?? throw new InvalidOperationException($"Another JAStudio works on the corpus checkout {corpusCheckoutFolder}, which it holds ({lockFile}): a standalone or a headless " +
+                                                                        "JAStudio. Two JAStudios would overwrite each other's edits, so close the other one first."));
    }
 
    /// <summary>

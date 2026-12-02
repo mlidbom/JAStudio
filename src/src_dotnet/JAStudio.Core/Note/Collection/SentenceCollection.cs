@@ -87,8 +87,8 @@ public class SentenceCollection
    public List<SentenceNote> WithHighlightedVocab(string form) => _byHighlightedWord.NotesWith(new(form));
 
    /// <summary>
-   /// Adds <paramref name="note"/>, a note just created, to the collection and saves it to the corpus, in a unit of work. It gets no study-note in Anki: the corpus holds every note, and Anki only the notes being studied, whether JAStudio<br/>
-   /// runs inside Anki or not (Magnus, 2026-11-13).
+   /// Adds <paramref name="note"/>, a note just created, to the collection and saves it to the corpus, in a unit of work. It gets no study-note in Anki: the corpus holds every note, and Anki only the notes being<br/>
+   /// studied (Magnus, 2026-11-13).
    /// </summary>
    public void Add(SentenceNote note)
    {

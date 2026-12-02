@@ -37,7 +37,6 @@ public static class Mine
 {
    public const string AppName = "JA-Studio";
 
-   // ReSharper disable once UnusedMember.Global - Used from Python (dotnet_rendering_content_renderer_anki_shim.py, common.py)
    public static readonly string AppStillLoadingMessage = $"{AppName} still loading, the view will refresh when done...";
    public const string VocabPrefixSuffixMarker = "〜";
 }

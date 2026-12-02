@@ -55,46 +55,10 @@ public class CardServer
    public string BaseUrl => $"http://127.0.0.1:{Port}";
 
    /// <summary>
-   /// Starts the Kestrel web server, reusing the previously saved port if available.
-   /// Falls back to an OS-assigned port if the saved port is unavailable.
-   /// Call from Python on addon startup.
+   /// Starts the Kestrel web server on a port the system picks, which <see cref="Port"/> then gives: whoever calls the server is told the port, as<br/>
+   /// the Anki add-on is by the primary JAStudio's access file, so no port has to be kept free for it.
    /// </summary>
-   // ReSharper disable once UnusedMember.Global — called from Python
-   public void Start()
-   {
-      // Prevent ASP.NET from scanning for hosting startup assemblies (we're hosted in Anki's process)
-      Environment.SetEnvironmentVariable("ASPNETCORE_PREVENTHOSTINGSTARTUP", "true");
-
-      StartOnThePortItHadLastOrAnother();
-      SavePort(Port);
-   }
-
-   /// <summary>
-   /// Starts the Kestrel web server on a port the system picks, leaving alone the port the server inside Anki remembers, which <see cref="Start"/><br/>
-   /// reads and saves: how the headless JAStudio starts its own, while Anki's may be running.
-   /// </summary>
-   public void StartOnAPortTheSystemPicks() => StartOnPort(0);
-
-   void StartOnThePortItHadLastOrAnother()
-   {
-      var preferredPort = LoadSavedPort();
-      if(preferredPort > 0)
-      {
-         try
-         {
-            StartOnPort(preferredPort);
-            return;
-         }
-         catch(IOException)
-         {
-            Console.WriteLine($"[CardServer] Port {preferredPort} unavailable, falling back to OS-assigned port");
-         }
-      }
-
-      StartOnPort(0);
-   }
-
-   void StartOnPort(int port)
+   public void StartOnAPortTheSystemPicks()
    {
       var assemblyDir = JAStudiosAssemblies.Folder.FullName;
       var builder = WebApplication.CreateBuilder(new WebApplicationOptions
@@ -104,7 +68,7 @@ public class CardServer
          ContentRootPath = assemblyDir,
          WebRootPath = Path.Combine(assemblyDir, "wwwroot"),
       });
-      builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Loopback, port));
+      builder.WebHost.ConfigureKestrel(options => options.Listen(IPAddress.Loopback, 0));
       builder.WebHost.UseStaticWebAssets();
 
       builder.Services.AddRazorComponents()
@@ -235,7 +199,6 @@ public class CardServer
    /// <summary>
    /// Stops the web server, as JAStudio stops. The connections still open after <see cref="HowLongOpenConnectionsAreWaitedFor"/> are aborted.
    /// </summary>
-   // ReSharper disable once UnusedMember.Global — called from Python
    public async Task StopAsync()
    {
       if(_app != null)
@@ -254,40 +217,4 @@ public class CardServer
    /// ASP.NET's own shutdown timeout, after its window closed (2026-11-13).
    /// </summary>
    static readonly TimeSpan HowLongOpenConnectionsAreWaitedFor = TimeSpan.FromSeconds(1);
-
-   static string PortFilePath => Path.Combine(
-      Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-      "JAStudio",
-      "cardserver-port.txt");
-
-   /// <summary>
-   /// Returns the previously saved port, or 0 (let OS pick) if none saved or the saved port is unavailable.
-   /// </summary>
-   static int LoadSavedPort()
-   {
-      try
-      {
-         if(!File.Exists(PortFilePath)) return 0;
-         var text = File.ReadAllText(PortFilePath).Trim();
-         return int.TryParse(text, out var port) && port > 0 ? port : 0;
-      }
-      catch
-      {
-         return 0;
-      }
-   }
-
-   static void SavePort(int port)
-   {
-      try
-      {
-         var dir = Path.GetDirectoryName(PortFilePath)!;
-         Directory.CreateDirectory(dir);
-         File.WriteAllText(PortFilePath, port.ToString());
-      }
-      catch(Exception ex)
-      {
-         Console.WriteLine($"[CardServer] Failed to save port: {ex.Message}");
-      }
-   }
 }

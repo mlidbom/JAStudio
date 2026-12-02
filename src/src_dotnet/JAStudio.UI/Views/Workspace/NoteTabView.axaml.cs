@@ -212,7 +212,7 @@ public partial class NoteTabView : UserControl, INoteTabView
 
    /// <summary>
    /// Keeps the web view's profile in JAStudio's own folder:<br/>
-   /// left to itself, WebView2 puts it beside the executable, which inside Anki is Anki's install folder.<br/>
+   /// left to itself, WebView2 puts it beside the executable.<br/>
    /// Every tab's web view shares the profile, so they must all ask for the same browser arguments.<br/>
    /// Lets the page play the shown note's audio without a click first, as Anki does on a card.
    /// </summary>

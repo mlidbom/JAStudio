@@ -10,8 +10,8 @@ using JAStudio.Core.Storage;
 namespace JAStudio.Core.Specifications.AICreatedSpecs;
 
 /// <summary>
-/// A note JAStudio creates is JAStudio's own: it's added to the collection and saved to the corpus, and gets no study-note in Anki, whether JAStudio<br/>
-/// runs inside Anki or not (Magnus, 2026-11-13). Anki holds only the notes being studied.
+/// A note JAStudio creates is JAStudio's own: it's added to the collection and saved to the corpus, and gets no study-note in Anki<br/>
+/// (Magnus, 2026-11-13). Anki holds only the notes being studied.
 /// </summary>
 public class When_a_note_is_created : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {

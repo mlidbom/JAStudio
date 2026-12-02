@@ -4,8 +4,8 @@ namespace JAStudio.Core.Studying;
 
 /// <summary>
 /// Whether there's an SRS, a spaced repetition system, for JAStudio to work with, and whether it can be used right now: the system where the<br/>
-/// student studies, which schedules the reviews. Anki is the only one today. There is one for JAStudio inside Anki, and for the standalone<br/>
-/// JAStudio, which calls the Anki that runs beside it, and none for the headless JAStudio. What acts on what the spaced repetition system holds,<br/>
+/// student studies, which schedules the reviews. Anki is the only one today. There is one for the standalone JAStudio, which calls the Anki that<br/>
+/// runs beside it, and none for the headless JAStudio. What acts on what the spaced repetition system holds,<br/>
 /// such as importing Anki's notes or opening its windows (<see cref="ISRSWindows"/>), is offered only while there is. Everything else, creating<br/>
 /// notes included, works the same either way.
 /// </summary>
@@ -38,7 +38,7 @@ public abstract partial class SRSAvailability
    /// <summary>
    /// Whether the spaced repetition system can't be used right now because it has another collection open than the one JAStudio works with, whose<br/>
    /// study-notes JAStudio holds: in Anki, another profile's. JAStudio can then work with that one instead<br/>
-   /// (<see cref="WorkWithTheCollectionItHasOpen"/>). Never, for a JAStudio inside Anki, which is told of each profile that opens.
+   /// (<see cref="WorkWithTheCollectionItHasOpen"/>).
    /// </summary>
    public virtual bool HasAnotherCollectionOpenThanJAStudioWorksWith => false;
 

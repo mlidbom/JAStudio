@@ -6,7 +6,7 @@ namespace JAStudio.Mcp.Discovery;
 /// <summary>
 /// Which JAStudio a running one is, the same through its restarts: what hosts it, and the corpus checkout it works on. At most one JAStudio runs on a<br/>
 /// corpus checkout at a time (<c>JAStudio.Core.Storage.CorpusCheckoutLock</c>), so a JAStudio that announces itself with the identity of one that ran<br/>
-/// before, such as Anki's after Anki restarted, is that JAStudio again. Claude's MCP gateway keeps its connection to a JAStudio by it.
+/// before, such as the standalone JAStudio after it restarted, is that JAStudio again. Claude's MCP gateway keeps its connection to a JAStudio by it.
 /// </summary>
 public sealed class JAStudioIdentity : IEquatable<JAStudioIdentity>
 {
@@ -37,11 +37,10 @@ public sealed class JAStudioIdentity : IEquatable<JAStudioIdentity>
 
    public static bool operator !=(JAStudioIdentity? left, JAStudioIdentity? right) => !Equals(left, right);
 
-   /// <summary>The JAStudio as reports name it, such as <c>JAStudio inside Anki on the corpus checkout C:\Dev\JAStudio\src\jas_database</c>.</summary>
+   /// <summary>The JAStudio as reports name it, such as <c>the standalone JAStudio on the corpus checkout C:\Dev\JAStudio\src\jas_database</c>.</summary>
    public override string ToString() =>
       $"{Host switch
       {
-         JAStudioHost.Anki => "JAStudio inside Anki",
          JAStudioHost.Standalone => "the standalone JAStudio",
          JAStudioHost.Headless => "a headless JAStudio",
          _ => throw new ArgumentOutOfRangeException(nameof(Host), Host, "A host this build doesn't know.")

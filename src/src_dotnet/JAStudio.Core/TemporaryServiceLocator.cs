@@ -32,7 +32,4 @@ public class TemporaryServiceCollection
    // Note services
    public NoteServices NoteServices => Services.Resolve<NoteServices>();
    public VocabNoteFactory VocabNoteFactory => Services.Resolve<VocabNoteFactory>();
-
-   // ReSharper disable once UnusedMember.Global used from python
-   public AnkiHTMLRenderers AnkiHTMLRenderers => Services.Resolve<AnkiHTMLRenderers>();
 }

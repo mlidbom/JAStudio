@@ -10,8 +10,8 @@ using static Compze.Must.MustActions;
 namespace JAStudio.Core.Specifications.AICreatedSpecs.Storage;
 
 /// <summary>
-/// A running JAStudio holds the corpus checkout it works on (<see cref="CorpusCheckoutLock"/>), so that no two JAStudios, such as JAStudio inside Anki and<br/>
-/// the standalone JAStudio on the same source checkout, save notes to it at the same time.
+/// A running JAStudio holds the corpus checkout it works on (<see cref="CorpusCheckoutLock"/>), so that no two JAStudios, such as a standalone and a<br/>
+/// headless JAStudio started on the same source checkout, save notes to it at the same time.
 /// </summary>
 public class When_a_JAStudio_holds_its_corpus_checkout : IAIGeneratedSpec, IDisposable
 {

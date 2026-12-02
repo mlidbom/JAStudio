@@ -46,7 +46,7 @@ namespace JAStudio.Mcp;
 
 /// <summary>
 /// JAStudio's MCP server: the tools Claude works with JAStudio through, such as <see cref="NoteTools.SearchNotes"/>, served over HTTP to this<br/>
-/// computer only. The same server runs in every JAStudio: inside Anki and in the standalone JAStudio (<see cref="Live.LiveJAStudioMcpServer"/>), and<br/>
+/// computer only. The same server runs in every JAStudio: in the standalone JAStudio (<see cref="Live.LiveJAStudioMcpServer"/>), and<br/>
 /// in the headless JAStudio (<c>JAStudio.HeadlessHost</c>). Each announces it among the <see cref="RunningJAStudios"/> (<see cref="AnnounceAs"/>).
 /// </summary>
 /// <remarks>

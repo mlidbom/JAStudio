@@ -47,7 +47,7 @@ static class Program
       var jastudio = loaded.Root;
       var services = jastudio.Resolve<TemporaryServiceCollection>();
 
-      var cardServer = new CardServer(jastudio, new NoteLinkOpener(services), new AnkiDialogs());
+      var cardServer = new CardServer(jastudio, new NoteLinkOpener(services), new WorkspaceWindowToggles());
       cardServer.StartOnAPortTheSystemPicks();
 
       using var webPageImages = new PlaywrightWebPageImages();

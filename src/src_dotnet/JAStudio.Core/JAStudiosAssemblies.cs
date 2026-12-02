@@ -11,13 +11,13 @@ public static class JAStudiosAssemblies
    /// them, such as the tokenizer's dictionary.
    /// </summary>
    /// <remarks>
-   /// It's where to look for such files, never the current directory or <see cref="AppContext.BaseDirectory"/>: when Python hosts .NET, as inside<br/>
-   /// Anki, the current directory is the one Anki was started in, and <see cref="AppContext.BaseDirectory"/> is empty.
+   /// It's where to look for such files, never the current directory, which is the one JAStudio was started in. It was also where to look while<br/>
+   /// JAStudio ran inside Anki, until 2026-12-02, when Python hosted .NET and <see cref="AppContext.BaseDirectory"/> was empty.
    /// </remarks>
    /// <remarks>
-   /// A .NET host or web application built where Python hosts .NET has to be given it as its content root, for the same reason: left to itself<br/>
-   /// it takes the current directory, or, when that is Windows' system directory, <see cref="AppContext.BaseDirectory"/>, and then fails to<br/>
-   /// build, with "The path must be absolute". Windows' Start menu starts Anki in the system directory.
+   /// A .NET host or web application has to be given it as its content root, for the same reason: left to itself it takes the current directory.<br/>
+   /// Inside Anki, which Windows' Start menu starts in the system directory, it took <see cref="AppContext.BaseDirectory"/> instead, and then failed<br/>
+   /// to build, with "The path must be absolute".
    /// </remarks>
    public static DirectoryInfo Folder => new(Path.GetDirectoryName(typeof(JAStudiosAssemblies).Assembly.Location)
                                           ?? throw new InvalidOperationException("JAStudio's assemblies weren't loaded from files."));

@@ -39,9 +39,9 @@ sealed class StandaloneJAStudio
    }
 
    /// <summary>
-   /// Starts JAStudio's services on <paramref name="addOnFolder"/>, and its card server, on a port the system picks, leaving alone the one the card server<br/>
-   /// inside Anki remembers. It becomes Anki's primary JAStudio, which the Anki add-on sends what goes from Anki to JAStudio, unless another JAStudio<br/>
-   /// that runs is (<see cref="PrimaryJAStudioAccessFile"/>). Its MCP server starts with it, before the collection has loaded<br/>
+   /// Starts JAStudio's services on <paramref name="addOnFolder"/>, and its card server, on a port the system picks. It becomes Anki's primary<br/>
+   /// JAStudio, which the Anki add-on sends what goes from Anki to JAStudio, unless another JAStudio that runs is<br/>
+   /// (<see cref="PrimaryJAStudioAccessFile"/>). Its MCP server starts with it, before the collection has loaded<br/>
    /// (<see cref="LiveJAStudioMcpServer"/>), and is announced among the
    /// <see cref="RunningJAStudios"/>.
    /// </summary>
@@ -55,7 +55,7 @@ sealed class StandaloneJAStudio
 
       var resolver = host.Services.GetRequiredService<IRootResolver>();
       var coreApp = resolver.Resolve<CoreApp>();
-      var cardServer = new CardServer(resolver, new NoteLinkOpener(coreApp.Services), new AnkiDialogs());
+      var cardServer = new CardServer(resolver, new NoteLinkOpener(coreApp.Services), new WorkspaceWindowToggles());
       cardServer.StartOnAPortTheSystemPicks();
       var beingThePrimaryJAStudio = PrimaryJAStudioAccessFile.OfThisUser.TakeUnlessAnotherJAStudioIsIt(cardServer.Port);
       Console.WriteLine(beingThePrimaryJAStudio != null ? "[StandaloneJAStudio] Anki's primary JAStudio: the Anki add-on sends what goes from Anki to JAStudio here."
@@ -65,8 +65,8 @@ sealed class StandaloneJAStudio
    }
 
    /// <summary>
-   /// Creates the workspace window, JAStudio's main window, shows it, and loads the collection in the background, as JAStudio inside Anki does once an<br/>
-   /// Anki profile opens. Called on the UI thread, once Avalonia is set up.
+   /// Creates the workspace window, JAStudio's main window, shows it, and loads the collection in the background. Called on the UI thread, once<br/>
+   /// Avalonia is set up.
    /// </summary>
    public void ShowTheWorkspace()
    {
@@ -76,8 +76,9 @@ sealed class StandaloneJAStudio
    }
 
    /// <summary>
-   /// Stops JAStudio, once its workspace has closed: its MCP server, its being Anki's primary JAStudio, its card server, its services and its host. On a thread of its own, as JAStudio inside Anki is<br/>
-   /// stopped from Python's: this is called on the UI thread, which no longer runs its dispatcher, so the stops' continuations, posted to it, would never run.
+   /// Stops JAStudio, once its workspace has closed: its MCP server, its being Anki's primary JAStudio, its card server, its services and its host.<br/>
+   /// On a thread of its own: this is called on the UI thread, which no longer runs its dispatcher, so the stops' continuations, posted to it, would<br/>
+   /// never run.
    /// </summary>
    public void Stop() => Task.Run(StopOnThisThread).GetAwaiter().GetResult();
 

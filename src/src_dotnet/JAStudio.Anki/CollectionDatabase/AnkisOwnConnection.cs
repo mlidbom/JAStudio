@@ -4,7 +4,7 @@ namespace JAStudio.Anki.CollectionDatabase;
 
 /// <summary>
 /// The database of the collection Anki has open, read through Anki's own connection to it (<see cref="IAnkisDatabase"/>), with SELECTs only, as<br/>
-/// JAStudio inside Anki reads it. A read sees Anki's latest changes, and Anki keeps its undo history.
+/// the standalone JAStudio reads it. A read sees Anki's latest changes, and Anki keeps its undo history.
 /// </summary>
 /// <remarks>
 /// Anki discards its undo history whenever anything but a SELECT runs through that connection, so only SELECTs may. Until 2026-11-10 JAStudio<br/>

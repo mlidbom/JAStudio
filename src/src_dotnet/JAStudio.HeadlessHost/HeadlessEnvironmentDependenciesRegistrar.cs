@@ -11,7 +11,7 @@ using JAStudio.Core.TaskRunners;
 namespace JAStudio.HeadlessHost;
 
 /// <summary>
-/// Wires JAStudio for running without Anki or a UI: the notes come from a corpus checkout, as inside Anki, and the studying statuses from an<br/>
+/// Wires JAStudio for running without Anki or a UI: the notes come from a corpus checkout, as in the standalone JAStudio, and the studying statuses from an<br/>
 /// Anki profile's collection file, read while Anki may be running. Whatever needs Anki itself, such as creating a note's Anki note, refuses.
 /// </summary>
 class HeadlessEnvironmentDependenciesRegistrar : IEnvironmentSpecificDependenciesRegistrar

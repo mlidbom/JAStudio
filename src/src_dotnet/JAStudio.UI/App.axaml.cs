@@ -1,5 +1,4 @@
 using System;
-using System.Threading;
 using Avalonia;
 using Avalonia.Controls.Platform;
 using Avalonia.Markup.Xaml;
@@ -13,15 +12,12 @@ namespace JAStudio.UI;
 
 public class UIApp : Application
 {
-   static readonly ManualResetEventSlim Initialized = new();
-
    public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
    public override void OnFrameworkInitializationCompleted()
    {
       base.OnFrameworkInitializationCompleted();
       OpenSubmenusAtOnce();
-      Initialized.Set();
    }
 
    /// <summary>Opens a submenu as soon as the pointer is over its item, instead of after Avalonia's default delay.</summary>
@@ -32,16 +28,7 @@ public class UIApp : Application
 #pragma warning restore CS0618 // Type or member is obsolete
    }
 
-   public static void WaitForInitialization(TimeSpan timeout)
-   {
-      if(!Initialized.Wait(timeout))
-      {
-         throw new TimeoutException(
-            $"Avalonia did not initialize within {timeout.TotalSeconds}s.");
-      }
-   }
-
-   /// <summary>Creates JAStudio's workspace window, whose tabs show their pages in native web views (<see cref="NoteTabView"/>), as inside Anki.</summary>
+   /// <summary>Creates JAStudio's workspace window, whose tabs show their pages in native web views (<see cref="NoteTabView"/>).</summary>
    public static void InitializeWorkspaceWindow(TemporaryServiceCollection services) =>
       WorkspaceWindow.CreateAndRegister(services, tab => new NoteTabView(tab, services.Resolve<IFatalErrorHandler>()));
 

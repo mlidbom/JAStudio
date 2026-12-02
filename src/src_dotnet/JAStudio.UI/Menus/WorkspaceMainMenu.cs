@@ -12,7 +12,7 @@ namespace JAStudio.UI.Menus;
 /// </summary>
 /// <remarks>
 /// It was also Anki's "Japanese" menu until 2026-11-08. Anki now only toggles the workspace, or opens it on its search, from its JA Studio menu<br/>
-/// (the Anki add-on's <c>jastudio_menu.py</c>) or with Ctrl+Shift+O and Ctrl+S (<see cref="AnkiDialogs"/>).
+/// (the Anki add-on's <c>jastudio_menu.py</c>) or with Ctrl+Shift+O and Ctrl+S (<see cref="WorkspaceWindowToggles"/>).
 /// </remarks>
 public class WorkspaceMainMenu
 {

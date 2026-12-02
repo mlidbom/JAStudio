@@ -8,13 +8,14 @@ namespace JAStudio.Anki.CollectionDatabase;
 /// <summary>
 /// The SQLite database of an Anki collection, as JAStudio reads it. Each read is a SELECT returning one value: a JSON array that SQLite builds of<br/>
 /// one JSON object per row (<c>json_group_array(json_object(…))</c>), read into a row type whose properties have the objects' keys as names.<br/>
-/// Inside Anki it's read through Anki's own connection (<see cref="AnkisOwnConnection"/>); in the headless JAStudio, from the collection's file<br/>
-/// (<see cref="AnkiCollectionFile"/>). The SELECTs are the same for both.
+/// The standalone JAStudio reads it through Anki's own connection (<see cref="AnkisOwnConnection"/>); the headless JAStudio, from the collection's<br/>
+/// file (<see cref="AnkiCollectionFile"/>). The SELECTs are the same for both.
 /// </summary>
 /// <remarks>
-/// One JSON text per read, rather than one row after another, because inside Anki the rows come from Python, and converting each value from<br/>
-/// Python to .NET costs far more than converting one string: 20 to 185 ms a read rather than 4 to 15, measured on Magnus's collection on<br/>
-/// 2026-11-10. And because SQLite builds the JSON, it holds whatever text a field holds, tabs and newlines included.
+/// One JSON text per read, rather than one row after another, because through Anki's connection the rows come from Python: one JSON text is what<br/>
+/// a request over HTTP answers. When JAStudio ran inside Anki and called Python through pythonnet, converting each value from Python to .NET cost<br/>
+/// far more than converting one string: 20 to 185 ms a read rather than 4 to 15, measured on Magnus's collection on 2026-11-10. And because<br/>
+/// SQLite builds the JSON, it holds whatever text a field holds, tabs and newlines included.
 /// </remarks>
 public abstract class AnkiCollectionDatabase
 {

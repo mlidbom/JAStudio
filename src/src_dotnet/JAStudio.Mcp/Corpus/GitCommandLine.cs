@@ -57,9 +57,10 @@ public class GitCommandLine
 
    /// <summary>Runs git with <paramref name="arguments"/>, writing <paramref name="standardInput"/> to its standard input, and returns what it writes to its standard output.</summary>
    /// <remarks>
-   /// Git runs with no console window. Inside Anki, which has no console, git would otherwise get a console of its own, which Windows can show<br/>
-   /// as a terminal window for every git command. In the first fast-forward from inside Anki (2026-11-09), one git command was ended with<br/>
-   /// <c>STATUS_CONTROL_C_EXIT</c>, the exit code of a process whose console closed, though the same command run by hand succeeded.
+   /// Git runs with no console window. In a JAStudio with no console, such as the standalone one, git would otherwise get a console of its own,<br/>
+   /// which Windows can show as a terminal window for every git command. In the first fast-forward from inside Anki (2026-11-09), one git<br/>
+   /// command was ended with <c>STATUS_CONTROL_C_EXIT</c>, the exit code of a process whose console closed, though the same command run by hand<br/>
+   /// succeeded.
    /// </remarks>
    byte[] Run(IReadOnlyList<string> arguments, string standardInput)
    {

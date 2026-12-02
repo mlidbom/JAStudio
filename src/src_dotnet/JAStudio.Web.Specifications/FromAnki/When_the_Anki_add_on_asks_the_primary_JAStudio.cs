@@ -50,7 +50,7 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
    public When_the_Anki_add_on_asks_the_primary_JAStudio()
    {
       _server = new CardServer(_appScope.CoreApp.Services.Resolve<IRootResolver>(), _noteLinkOpener, _workspaceToggles);
-      _server.Start();
+      _server.StartOnAPortTheSystemPicks();
       _accessFile = new PrimaryJAStudioAccessFile(_folder);
       _beingThePrimaryJAStudio = _accessFile.TakeUnlessAnotherJAStudioIsIt(_server.Port) ?? throw new InvalidOperationException("No other JAStudio uses the specification's own folder.");
       _vocabReference = _appScope.CoreApp.Collection.Vocab.WithQuestion("入れる")[0].Reference();

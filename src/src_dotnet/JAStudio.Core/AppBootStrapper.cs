@@ -31,7 +31,6 @@ using JAStudio.Core.TaskRunners;
 using JAStudio.Core.TestUtils;
 using JAStudio.Core.UI.Shortcuts;
 using JAStudio.Core.UI.Web;
-using JAStudio.Core.UI.Web.Kanji;
 using JAStudio.Core.UI.Web.Sentence;
 using JAStudio.Core.UI.Web.Vocab;
 using JAStudio.Core.ViewModels.KanjiList;
@@ -62,7 +61,6 @@ public static class AppBootstrapper
       environmentSpecificDependenciesRegistrar.WireEnvironmentSpecificServices(registrar);
 
       registrar.Register(
-         Singleton.For<AnkiHTMLRenderers>().CreatedBy((IRootResolver resolver) => new AnkiHTMLRenderers(resolver)),
          Singleton.For<CoreApp>().CreatedBy((TemporaryServiceCollection services, IEnvironmentPaths paths, BackgroundTaskManager backgroundTasks) => new CoreApp(services, paths, backgroundTasks)),
          Singleton.For<ConfigurationStore>().CreatedBy((IReadingsMappingsSource readingsMappingsSource, IConfigDictSource configDictSource, IIndependentTeventPublisher tevents) =>
                                                           new ConfigurationStore(readingsMappingsSource, configDictSource, tevents)),
@@ -118,11 +116,8 @@ public static class AppBootstrapper
          // ViewModels
          Singleton.For<SentenceKanjiListViewModel>().CreatedBy((KanjiCollection kanji) => new SentenceKanjiListViewModel(kanji)),
 
-         // Note renderers
-         Singleton.For<ChangesThatOutdateNotePages>().CreatedBy((IDynamicTeventObservers dynamicObservers) => new ChangesThatOutdateNotePages(dynamicObservers)),
-         Singleton.For<VocabNoteRenderer>().CreatedBy(() => new VocabNoteRenderer()),
-         Singleton.For<SentenceNoteRenderer>().CreatedBy(() => new SentenceNoteRenderer()),
-         Singleton.For<KanjiNoteRenderer>().CreatedBy(() => new KanjiNoteRenderer())
+         // The note pages the card server serves
+         Singleton.For<ChangesThatOutdateNotePages>().CreatedBy((IDynamicTeventObservers dynamicObservers) => new ChangesThatOutdateNotePages(dynamicObservers))
       );
 
       ComposeTheMemoryImageStateStoreOfTheNotes(registrar, environmentSpecificDependenciesRegistrar);

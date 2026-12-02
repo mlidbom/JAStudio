@@ -32,8 +32,8 @@ class SourceCheckout
    public DirectoryInfo AddonFolder => new(Path.Combine(Folder.FullName, "src"));
 
    /// <summary>
-   /// The corpus repository's checkout in this source checkout, the submodule <c>src/jas_database</c>. In the main checkout it's the one JAStudio<br/>
-   /// inside Anki works on; in a linked worktree, the worktree's own, which git keeps a clone of the corpus repository of its own for.
+   /// The corpus repository's checkout in this source checkout, the submodule <c>src/jas_database</c>. In the main checkout it's the one Magnus's<br/>
+   /// standalone JAStudio works on; in a linked worktree, the worktree's own, which git keeps a clone of the corpus repository of its own for.
    /// </summary>
    public DirectoryInfo CorpusRepository => new(Path.Combine(AddonFolder.FullName, "jas_database"));
 
@@ -45,8 +45,8 @@ class SourceCheckout
 
    /// <summary>
    /// The corpus checkout the headless JAStudio works on unless told otherwise. In a linked worktree of the source repository, the worktree's own<br/>
-   /// <see cref="CorpusRepository"/>, at the commit its branch records: no JAStudio inside Anki works on it. In the main checkout, whose corpus<br/>
-   /// checkout JAStudio inside Anki works on, a git worktree of the corpus repository of its own (<see cref="TheMainCheckoutsHeadlessCorpusWorktreeAsync"/>).
+   /// <see cref="CorpusRepository"/>, at the commit its branch records. In the main checkout, whose corpus checkout Magnus's<br/>
+   /// standalone JAStudio works on, a git worktree of the corpus repository of its own (<see cref="TheMainCheckoutsHeadlessCorpusWorktreeAsync"/>).
    /// </summary>
    public async Task<DirectoryInfo> DefaultHeadlessCorpusFolderAsync(CancellationToken cancellationToken) =>
       IsTheMainCheckout ? await TheMainCheckoutsHeadlessCorpusWorktreeAsync(cancellationToken) : TheLinkedWorktreesCorpusCheckout();
@@ -68,7 +68,7 @@ class SourceCheckout
 
    /// <summary>
    /// The main checkout's headless corpus checkout: a git worktree of the <see cref="CorpusRepository"/> of its own, so that the headless JAStudio<br/>
-   /// never writes to the checkout JAStudio inside Anki works on. It sits with the source checkout's worktrees: for <c>C:\Dev\JAStudio</c>,<br/>
+   /// never writes to the checkout Magnus's standalone JAStudio works on. It sits with the source checkout's worktrees: for <c>C:\Dev\JAStudio</c>,<br/>
    /// <c>C:\Dev\JAStudio.worktrees\headless-corpus</c>.
    /// </summary>
    /// <remarks>

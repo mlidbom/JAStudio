@@ -1,8 +1,7 @@
 <Project>
    <!-- Central package management: every JAStudio project gets its packages at the versions this file names, also the packages it gets
         only through other packages (transitive pinning), so no two projects can run different versions of a package. A project names
-        the packages it references, without a version. It sits here rather than at the repository root, so that the stub generator
-        submodule keeps its own versions. -->
+        the packages it references, without a version. -->
    <PropertyGroup>
       <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
       <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
@@ -79,7 +78,6 @@
       <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
       <PackageVersion Include="MudBlazor" Version="9.12.0" />
       <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
-      <PackageVersion Include="pythonnet" Version="3.2.1" />
       <PackageVersion Include="SoundFlow" Version="1.4.2" />
       <PackageVersion Include="Wacton.Desu" Version="6.2.0" />
       <PackageVersion Include="ZstdSharp.Port" Version="0.8.5" />

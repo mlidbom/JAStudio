@@ -17,7 +17,7 @@ public class CardServerTests : IAsyncLifetime
 
    public ValueTask InitializeAsync()
    {
-      _server.Start();
+      _server.StartOnAPortTheSystemPicks();
       return ValueTask.CompletedTask;
    }
 

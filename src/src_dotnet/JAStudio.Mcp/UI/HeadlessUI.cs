@@ -18,8 +18,7 @@ namespace JAStudio.Mcp.UI;
 /// so that Claude can look at them, and drive them through <see cref="Screen"/>, on the real corpus.
 /// </summary>
 /// <remarks>
-/// It runs on a thread of its own, as the UI inside Anki does on the thread <c>JAStudioAnkiAppRoot</c> starts, so <see cref="Dispatcher.UIThread"/><br/>
-/// is that thread here too. Avalonia sets its application up only once in a process, so a process starts one headless UI at most.
+/// It runs on a thread of its own, which <see cref="Dispatcher.UIThread"/> is then. Avalonia sets its application up only once in a process, so a process starts one headless UI at most.
 /// </remarks>
 /// <remarks>
 /// Popups, such as a menu or a drop-down's list, are top levels of their own, as on a real screen, not drawn in their window's overlay layer as<br/>
@@ -124,7 +123,7 @@ public sealed class HeadlessUI
    });
 
    /// <summary>
-   /// Creates the workspace window of the JAStudio whose services are <paramref name="services"/>, as JAStudio inside Anki does as it starts,<br/>
+   /// Creates the workspace window of the JAStudio whose services are <paramref name="services"/>, as the standalone JAStudio does as it starts,<br/>
    /// with its tabs showing their pages as images.
    /// </summary>
    public void CreateTheWorkspaceWindow(TemporaryServiceCollection services) =>

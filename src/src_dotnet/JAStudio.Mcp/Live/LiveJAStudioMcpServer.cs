@@ -4,7 +4,7 @@ using JAStudio.Mcp.Discovery;
 namespace JAStudio.Mcp.Live;
 
 /// <summary>
-/// JAStudio's MCP server as a live JAStudio runs it, one with a person working in it, inside Anki or standalone: started as the JAStudio starts,<br/>
+/// JAStudio's MCP server as a live JAStudio runs it, one with a person working in it, the standalone JAStudio: started as the JAStudio starts,<br/>
 /// and announced among the <see cref="RunningJAStudios"/> for as long as it runs, for Claude's MCP gateway to find and connect to.
 /// </summary>
 /// <remarks>

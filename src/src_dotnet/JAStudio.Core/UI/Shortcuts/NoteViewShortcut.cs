@@ -27,10 +27,4 @@ public class NoteViewShortcut
    /// A shortcut that acts on one type of note does nothing for other types, or when no note is viewed.
    /// </summary>
    public void Run(JPNote? viewedNote) => _action(viewedNote);
-
-   /// <summary>
-   /// Does what the shortcut does when no note is being viewed: view toggles work, note actions do nothing.<br/>
-   /// Python needs this: its generated stubs can't say that <see cref="Run(JPNote)"/> accepts null.
-   /// </summary>
-   public void Run() => _action(null);
 }

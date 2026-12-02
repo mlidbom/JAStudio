@@ -5,8 +5,8 @@ using JAStudio.Core;
 namespace JAStudio.StandaloneHost;
 
 /// <summary>
-/// Where the standalone JAStudio finds things: its own in the add-on folder it was started on, a source checkout's <c>src</c> folder, as JAStudio<br/>
-/// inside Anki finds them in the add-on folder Anki loads it from. The notes are in the checkout's corpus checkout, <c>jas_database</c>, and the user<br/>
+/// Where the standalone JAStudio finds things: its own in the add-on folder it was started on, a source checkout's <c>src</c> folder, the<br/>
+/// folder Anki loads the add-on from. The notes are in the checkout's corpus checkout, <c>jas_database</c>, and the user<br/>
 /// files, such as the configuration, the window places and the workspace's state, are the add-on folder's own. Anki's media folder is asked of<br/>
 /// the Anki that runs.
 /// </summary>

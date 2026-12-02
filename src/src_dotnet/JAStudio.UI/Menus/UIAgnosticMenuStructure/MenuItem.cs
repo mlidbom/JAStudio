@@ -19,7 +19,6 @@ public enum SpecMenuItemKind
 /// UI-agnostic menu item specification. Represents either a leaf command, a submenu container, or a separator.
 /// This specification is independent of any UI framework (Avalonia, WPF, Qt, etc.) and can be passed to
 /// framework-specific adapters that recursively build the actual UI menu structure.
-/// Can also be passed to Python via pythonnet for building menus in PyQt.
 ///
 /// Create instances via the static factory methods: Command(), Submenu(), Separator().
 /// </summary>

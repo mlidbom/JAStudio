@@ -8,7 +8,7 @@ namespace JAStudio.HeadlessHost;
 /// <summary>
 /// The headless JAStudio's <see cref="IUIThreadDispatcher"/>: while JAStudio loads, before its <see cref="HeadlessUI"/> runs, there is no UI thread,<br/>
 /// and work runs on the calling thread; from <see cref="UseTheThreadOf"/> on, it runs on the headless UI's thread, which every window and view<br/>
-/// model lives on, as JAStudio inside Anki has Avalonia's UI thread.
+/// model lives on, as the standalone JAStudio has Avalonia's UI thread.
 /// </summary>
 /// <remarks>
 /// Run on the calling thread, a view model's refresh posted from a background thread, such as a note tab showing a note the editor's reparse<br/>

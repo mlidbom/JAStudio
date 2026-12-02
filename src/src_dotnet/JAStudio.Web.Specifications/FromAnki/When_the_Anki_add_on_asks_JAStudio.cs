@@ -39,7 +39,7 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
    public When_the_Anki_add_on_asks_JAStudio()
    {
       _server = new CardServer(_appScope.CoreApp.Services.Resolve<IRootResolver>(), _noteLinkOpener, _workspaceToggles);
-      _server.Start();
+      _server.StartOnAPortTheSystemPicks();
       _vocabReference = _appScope.CoreApp.Collection.Vocab.WithQuestion("入れる")[0].Reference();
       _kanjiReference = (_appScope.CoreApp.Collection.Kanji.WithKanji("病")!).Reference();
    }

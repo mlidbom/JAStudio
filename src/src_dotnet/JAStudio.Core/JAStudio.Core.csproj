@@ -48,6 +48,4 @@
       <PackageReference Include="Compze.Underscore" />
    </ItemGroup>
 
-   <!-- Stub regeneration moved to JAStudio.UI project (builds last, has all DLLs) -->
-
 </Project>

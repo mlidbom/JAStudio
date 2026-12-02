@@ -15,7 +15,7 @@ using JAStudio.Core.Studying.StudyNotes;
 namespace JAStudio.Core.Specifications.AICreatedSpecs.Anki;
 
 /// <summary>
-/// The test collection, read from its file (<see cref="AnkiCollectionFile"/>) with the SELECTs JAStudio inside Anki reads the collection Anki has<br/>
+/// The test collection, read from its file (<see cref="AnkiCollectionFile"/>) with the SELECTs the standalone JAStudio reads the collection Anki has<br/>
 /// open with. It has 1,217 study-notes, 253 vocab, 685 kanji and 279 sentences, every one with tags, and 1,749 cards, none suspended: a vocab's<br/>
 /// are of its note type's templates Reading and Listening, a kanji's of Reading only, a sentence's of Listening and Reading. Its one other note<br/>
 /// type, <c>_Basic</c>, has no notes.

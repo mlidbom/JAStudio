@@ -13,7 +13,7 @@ static class SourceCheckout
    public static DirectoryInfo Folder { get; } = TheFolderHoldingTheSolution();
 
    /// <summary>
-   /// The corpus checkout, the corpus repository's submodule in the source checkout, which JAStudio inside Anki works on. It must be checked out:<br/>
+   /// The corpus checkout, the corpus repository's submodule in the source checkout, which the standalone JAStudio works on. It must be checked out:<br/>
    /// a new linked worktree's isn't, as nothing in the Definition of Done reads it, and <c>dev_scripts/check-out-the-corpus.ps1</c> checks it out.
    /// </summary>
    public static CorpusFolder CorpusCheckout =>

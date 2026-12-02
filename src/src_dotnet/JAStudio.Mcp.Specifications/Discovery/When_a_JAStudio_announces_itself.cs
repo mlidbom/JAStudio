@@ -92,7 +92,7 @@ public class When_a_JAStudio_announces_itself : IDisposable
 
       public class and_then_another_JAStudio_announces_itself : and_a_newer_build_announces_itself_with_what_this_build_does_not_know
       {
-         public and_then_another_JAStudio_announces_itself() => _runningJAStudios.Announce(AJAStudioInThisProcess(JAStudioHost.Anki, "another_corpus", mcpServerPort: 5004));
+         public and_then_another_JAStudio_announces_itself() => _runningJAStudios.Announce(AJAStudioInThisProcess(JAStudioHost.Standalone, "another_corpus", mcpServerPort: 5004));
 
          [XF] public void what_the_newer_build_announced_too_is_kept() =>
             _runningJAStudios.All.Single(it => it.IsTheSameRunAs(_ofTheNewerBuild)).WhatANewerBuildAnnouncedToo?["sourceCommit"].GetString().Must().Be("5bdf24eb2");

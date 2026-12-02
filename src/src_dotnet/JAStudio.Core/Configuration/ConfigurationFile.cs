@@ -11,7 +11,7 @@ namespace JAStudio.Core.Configuration;
 /// </summary>
 /// <remarks>
 /// Anki kept the configuration until 2026-11-13, as the add-on's config in the add-on folder's <c>meta.json</c>, and JAStudio got it and saved it<br/>
-/// through Python. JAStudio runs without Anki too now, so it keeps the configuration itself. The first time, it starts from what Anki kept<br/>
+/// through Python. JAStudio is a program of its own now, so it keeps the configuration itself. The first time, it starts from what Anki kept<br/>
 /// (<see cref="TheConfigurationAnkiKept"/>).
 /// </remarks>
 public class ConfigurationFile : IConfigDictSource

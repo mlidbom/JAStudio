@@ -1,6 +1,5 @@
 <Solution>
    <Project Path="src/src_dotnet/JAStudio.Anki/JAStudio.Anki.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Anki.PythonInterop/JAStudio.Anki.PythonInterop.csproj" />
    <Project Path="src/src_dotnet/JAStudio.Audio.Specifications/JAStudio.Audio.Specifications.csproj" />
    <Project Path="src/src_dotnet/JAStudio.Audio/JAStudio.Audio.csproj" />
    <Project Path="src/src_dotnet/JAStudio.Core.Specifications/JAStudio.Core.Specifications.csproj" />
@@ -11,7 +10,6 @@
    <Project Path="src/src_dotnet/JAStudio.Mcp.Discovery/JAStudio.Mcp.Discovery.csproj" />
    <Project Path="src/src_dotnet/JAStudio.Mcp.Gateway/JAStudio.Mcp.Gateway.csproj" />
    <Project Path="src/src_dotnet/JAStudio.Mcp.Specifications/JAStudio.Mcp.Specifications.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.PythonInterop/JAStudio.PythonInterop.csproj" />
    <Project Path="src/src_dotnet/JAStudio.TextToSpeech.Specifications/JAStudio.TextToSpeech.Specifications.csproj" />
    <Project Path="src/src_dotnet/JAStudio.TextToSpeech/JAStudio.TextToSpeech.csproj" />
    <Project Path="src/src_dotnet/JAStudio.UI.Specifications/JAStudio.UI.Specifications.csproj" />
