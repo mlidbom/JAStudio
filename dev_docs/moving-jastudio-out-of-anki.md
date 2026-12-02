@@ -1,17 +1,12 @@
 # Moving JAStudio out of Anki
 
-> **Status: direction agreed with Magnus on 2026-11-14 and 2026-11-15; increment 1, the names, is built, and so is
-> increment 2, the Sync: since 2026-11-15 Anki no longer tells JAStudio of what changes, and the workspace has a Sync
-> button. Of increment 4, the HTTP path, what goes from JAStudio to Anki is built: the Anki add-on serves JAStudio
-> over HTTP whenever an Anki profile is open, and the standalone JAStudio calls the Anki that runs, which it finds
-> through the access file. JAStudio inside Anki still calls Anki through pythonnet, and still draws Anki's cards.
-> Of what goes from Anki to JAStudio, JAStudio's side and the add-on's client are built: the requests on the card
-> server, and the primary JAStudio's access file. The add-on's hooks don't use them yet. Increment 3, the menus, is built: the Qt menus that C# described are
-> gone, and Ctrl+O opens the note Anki shows in the workspace. On JAStudio's side, the Anki integration calls
-> Anki through interfaces, which pythonnet implements inside Anki, and JAStudio no longer refreshes Anki's windows
-> after it changes a note: a card's page in Anki reloads itself.** The order of work is
-> preliminary. Details are settled as each increment needs them. The names are Claude's, and wait for
-> Magnus's pass: see [Increment 1 as built](#increment-1-as-built-the-names-2026-11-15).
+> **Status: the changeover is built (2026-12-02), and waits for Magnus's trial: the Anki add-on no longer loads .NET.
+> Anki and JAStudio are programs of their own, which talk HTTP both ways, and the standalone JAStudio is the JAStudio.
+> See [The changeover, as built](#the-changeover-as-built-2026-12-02). Increments 1 to 4 are built: the names, the
+> Sync in place of Anki's notifications, the menus, and the HTTP path both ways. Left: deleting pythonnet and what only
+> it used, once Magnus has studied without it for a while, and starting, installing and publishing JAStudio.** The
+> names are Claude's, and wait for Magnus's pass: see
+> [Increment 1 as built](#increment-1-as-built-the-names-2026-11-15).
 
 ## The goal
 
@@ -269,8 +264,8 @@ and leaves JAStudio usable inside Anki as today, until the fifth.
    `JAStudio.Anki`'s HTTP side, and the standalone JAStudio's wiring. Anki keeps working on pythonnet meanwhile, and
    Magnus sees each piece in Rider. The first piece is built: see
    [Increment 4, its first piece as built](#increment-4-its-first-piece-as-built-the-anki-add-ons-http-server).
-5. **One commit changes over:** the Anki add-on stops loading .NET. Magnus tries it on the `Anki-Development` profile
-   first.
+5. **One commit changes over** (built 2026-12-02, see [The changeover, as built](#the-changeover-as-built-2026-12-02))**:**
+   the Anki add-on stops loading .NET. Magnus tries it on the `Anki-Development` profile first.
    - *No switch between the two paths.* Reverting that commit is the way back, which costs a revert, a rebuild and a
      restart, where a switch would cost a setting and a restart. A switch could never run both at once anyway: JAStudio
      inside Anki and the standalone JAStudio can't both hold the main corpus checkout (`CorpusCheckoutLock`).
@@ -950,9 +945,57 @@ the code, as below. The add-on's hooks don't use it yet: they still ask JAStudio
   as those of JAStudio's calls to Anki drive the add-on's server.
 - *Becoming the primary JAStudio* (`When_a_JAStudio_would_become_Ankis_primary_JAStudio`, 8).
 
-**Not built yet:** the add-on's hooks over the client: the card's iframe, the shortcuts and the JA Studio menu, and
-the scheduling hooks. Then what the add-on asks of .NET is startup, shutdown and Anki's lifecycle, which go at the
-changeover, and a few constants, such as the note types' names.
+**The add-on's hooks use it since the changeover:** see [The changeover, as built](#the-changeover-as-built-2026-12-02).
+
+## The changeover, as built (2026-12-02)
+
+**Built on Magnus's go for doing the hooks and the changeover in one go (2026-12-02), on `main`, and tried in an Anki of
+its own before Magnus tries it. The add-on no longer loads .NET: nothing imports `jastudio.dotnet` any more.**
+
+**What the add-on still needed of JAStudio, and now asks over HTTP:**
+
+- *The settings that change Anki's reviewer:* `GET /anki/reviewer-settings`, which the client asks as
+  `the_reviewers_settings()`: the again interval of a card that failed earlier today, the guards against accidental
+  double clicks, and copying the answer to the clipboard for Yomitan. A null is a behavior turned off. The contract is
+  version 5 since.
+- *The names of JAStudio's own note types, card types and the `jas_note_id` field* are constants in the add-on
+  (`jastudio.note.jastudios_own_note_types`), which a specification compares with C#'s.
+
+**The hooks, over the client:**
+
+- **`jastudio.ui.asking_jastudio`** is how the hooks ask the primary JAStudio, and what each does when it gives no
+  answer (`NoAnswerFromJAStudio`, with `NoJAStudioRuns` among its kinds):
+  - *A key or a menu item* (`for_a_key`): a tooltip says why.
+  - *Scheduling and the reviewer* (`the_answer_or_none`): Anki's own behavior holds, logged unless no JAStudio runs.
+- **The card** (`jastudio.ui.web.cards_as_jastudio_draws_them`): a card of a study-note that holds a JAStudio note's id
+  gets the iframe of `/anki/card/{side}`, its question alone, its answer over Anki's own HTML, as before. While no
+  JAStudio runs, the card says so. The back side is no longer built ahead of time: what was built was a string.
+- **Ctrl+S, Ctrl+Shift+O, Ctrl+O and the JA Studio menu** (`global_shortcuts`), **the note view shortcuts**, asked for
+  as the reviewer and the previewer set up their keys, **auto-advance**, **the timebox**, **the again interval**,
+  **the double-click guards** and **copying to the clipboard** ask the primary JAStudio.
+  - *The timebox hook never matched before:* it looked the card template's name up as the note type's, so Anki's
+    timebox was never set. It's set as the settings say since.
+- **Startup, shutdown and Anki's lifecycle events** went with .NET: the standalone JAStudio loads its own collection,
+  and learns of Anki's syncs from the add-on's server.
+- **`jastudio.dotnet`, `runtime_binaries`, the C# that only Python called** (`JAStudioAnkiAppRoot`,
+  `AnkiHTMLRenderers`, `AppendingPrerenderer`, `AnkiThroughPythonnet`) and `typings/` stay, unused, until step 6:
+  reverting the changeover is the way back meanwhile.
+
+**The standalone JAStudio as the JAStudio:** Ctrl+Shift+O minimizes its workspace where JAStudio inside Anki hid it
+(Claude's call, 2026-12-02): hidden, a standalone JAStudio would have no window left to bring it back from while Anki
+doesn't run, and would hold its corpus checkout unseen.
+
+**Tried, in an Anki of its own** (`dev_scripts/start-an-anki-of-its-own.ps1`, driven by
+`run-in-the-anki-of-its-own.ps1`, with a copy of `Anki-Development`'s collection), with the standalone JAStudio on the
+main checkout: the cards of the three note types through the hooks, and the reviewer showing a vocab card's page;
+auto-advance with JAStudio's seconds; the reviewer's keys and a note view shortcut; Ctrl+Shift+O and Ctrl+O; the
+timebox; and the cards and the hooks once JAStudio had ended. **Not tried:** a person's keys, so not whether Windows
+lets JAStudio's window take the foreground from Anki's.
+
+**What it costs when JAStudio ends without stopping,** as when it crashes or is killed: its access file stays, naming a
+port nothing listens on, until the next JAStudio to start replaces it. Each request then fails after a second, and
+Anki's scheduling and reviewer hooks make several for each card. The card's iframe shows the browser's own error,
+where the card says why while no JAStudio runs.
 
 ## Increment 3 as built: the menus (2026-11-15)
 
@@ -1063,8 +1106,9 @@ For Magnus to see, and to change if he doesn't share them. Nothing is tried.
     Files, so installing JAStudio would then take elevation: "If not installed in program files uiAccess would not
     work."
   - macOS and Linux: not looked into.
-- **What Anki's reviewer shows when JAStudio isn't running.** Most likely Anki's own card templates, which a phone
-  needs anyway (`web-rendering-architecture.md`, "Card Templates Installed in Anki").
+- **What Anki's reviewer shows when JAStudio isn't running.** Since the changeover, the card says so. Most likely Anki's
+  own card templates later, which a phone needs anyway (`web-rendering-architecture.md`, "Card Templates Installed in
+  Anki").
 - **The card server is open to any process on this computer,** its pages and its requests alike, where the add-on's
   server demands a token (see [What goes from Anki to JAStudio](#what-goes-from-anki-to-jastudio-jastudios-side-and-the-add-ons-client-as-built-2026-11-15)).
 - **A JAStudio that runs doesn't become the primary one when the primary one stops:** only one that starts after does.

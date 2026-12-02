@@ -5,8 +5,9 @@ runs from Rider, on the checkout Rider has open, so two checkouts' JAStudios, su
 run side by side and be compared: Anki allows one instance at a time.
 
 **Since 2026-11-15 it calls the Anki that runs beside it, over HTTP,** where it had no Anki at all: see
-[What is Anki's](#what-is-ankis-it-calls-the-anki-that-runs-for) below. It's the JAStudio that JAStudio inside
-Anki is to become (`moving-jastudio-out-of-anki.md`).
+[What is Anki's](#what-is-ankis-it-calls-the-anki-that-runs-for) below. **Since 2026-12-02 it's the JAStudio**: the Anki
+add-on no longer loads JAStudio into Anki, and asks the standalone JAStudio for what Anki shows of JAStudio
+(`moving-jastudio-out-of-anki.md`, "The changeover, as built").
 
 The project is `JAStudio.StandaloneHost`, beside `JAStudio.HeadlessHost`, the headless JAStudio, which has no screen
 and serves JAStudio's MCP server.
@@ -54,8 +55,9 @@ under "The standalone JAStudio calls the Anki that runs, as built".
 - **Whichever checkout it runs on, it calls the one Anki that runs.** A sync from a branch's standalone JAStudio
   writes the study-notes that differ from that checkout's corpus into Anki, and runs the import profiles that run
   automatically, which take their raw notes out of Anki and into that checkout's corpus.
-- **What Anki shows comes from JAStudio inside Anki still:** the cards' pages, the note view shortcuts and the
-  menus. The standalone JAStudio serves Anki nothing yet.
+- **What Anki shows of JAStudio comes from the primary JAStudio,** the first started of the JAStudios that run: the
+  cards' pages, the note view shortcuts, Ctrl+S, Ctrl+Shift+O and Ctrl+O, the JA Studio menu, and the settings of
+  Anki's scheduling and reviewer. While none runs, Anki's cards of JAStudio's note types say so.
 
 The seams: `SRSAvailability` (`AnkisAvailabilityOverHttp`), `ISRSStudyNotes`, `ISRSTagOperations`, `ISRSWindows`,
 `ISRSMedia` and `IAnkiRawNotes`, each implemented by the Anki integration, `JAStudio.Anki`.
@@ -64,8 +66,7 @@ The seams: `SRSAvailability` (`AnkisAvailabilityOverHttp`), `ISRSStudyNotes`, `I
 
 Two JAStudios saving notes to one corpus checkout would each overwrite the other's edits. So every JAStudio, inside
 Anki, standalone or headless, holds the corpus checkout it works on for as long as it runs (`CorpusCheckoutLock`, in
-`CoreApp`), and one started on a checkout another holds refuses to start, saying so. On the main checkout, that means
-the standalone JAStudio runs only while Anki is closed, and Anki's JAStudio won't start while the standalone one runs.
+`CoreApp`), and one started on a checkout another holds refuses to start, saying so.
 
 The hold is a file beside the corpus checkout, `src/jas_database.lock`, held open and shared with no one. The system
 deletes it when the process ends, however it ends, so a crash leaves no lock behind.
@@ -78,6 +79,7 @@ to several JAStudios at once, such as to compare how two branches parse (Magnus,
 
 ## Closing it
 
-Closing the workspace ends the standalone JAStudio, after saving the workspace's state and the window's place. Inside
-Anki it only hides the workspace (`WorkspaceWindow.ClosingItEndsJAStudio`, from Avalonia's shutdown mode), and
-Ctrl+Shift+O, which hides it inside Anki, does nothing here: nothing could show it again.
+Closing the workspace ends the standalone JAStudio, after saving the workspace's state and the window's place
+(`WorkspaceWindow.ClosingItEndsJAStudio`, from Avalonia's shutdown mode). Ctrl+Shift+O, in the workspace or in Anki,
+minimizes it, where JAStudio inside Anki hid it: hidden, the standalone JAStudio would have no window left to bring it
+back from while Anki doesn't run, and would hold its corpus checkout unseen.

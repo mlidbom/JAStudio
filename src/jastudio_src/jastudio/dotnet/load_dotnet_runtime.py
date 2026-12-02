@@ -1,3 +1,9 @@
+"""Loads .NET and JAStudio's assemblies into Anki's Python, for JAStudio inside Anki.
+
+wip: nothing loads this since the add-on stopped loading .NET (2026-12-02). It goes with pythonnet, the sixth step of the order of work in
+dev_docs/moving-jastudio-out-of-anki.md, once Magnus has studied without .NET in Anki for a while: until then, reverting the changeover brings
+JAStudio back inside Anki.
+"""
 from __future__ import annotations
 
 import atexit

@@ -1,16 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, override
-
-from autoslot import Slots
-from typed_linq_collections.q_iterable import query
-
-from jastudio.ui import dotnet_ui_root
-
-if TYPE_CHECKING:
-
-    from anki.cards import Card
-    from JAStudio.Core.Note import JPNote
+from typing import override
 
 import aqt
 from aqt import AnkiQt  # type: ignore[attr-defined]  # pyright: ignore[reportPrivateImportUsage]
@@ -18,7 +8,9 @@ from aqt.browser import Browser  # type: ignore[attr-defined]  # pyright: ignore
 from aqt.browser.previewer import Previewer
 from aqt.editcurrent import EditCurrent
 from aqt.reviewer import RefreshNeeded
+from autoslot import Slots
 from jaspythonutils.sysutils.typed import non_optional
+from typed_linq_collections.q_iterable import query
 
 from jastudio.ankiutils.audio_suppressor import audio_suppressor
 from jastudio.ankiutils.ui_utils_interface import IUIUtils
@@ -43,9 +35,6 @@ class UIUtils(IUIUtils, Slots):
 
     @override
     def refresh(self, refresh_browser: bool = True) -> None:
-        if not dotnet_ui_root().IsInitialized:
-            return
-
         def force_previewer_rerender() -> None:
             previewers: list[Previewer] = [window for window in self._mw.app.topLevelWidgets() if isinstance(window, Previewer)]
             if len(previewers) > 0:
@@ -87,13 +76,3 @@ class UIUtils(IUIUtils, Slots):
 
     def _try_find_browser_window(self) -> Browser | None:
         return query(self._mw.app.topLevelWidgets()).of_type(Browser).single_or_none()
-
-# noinspection PyTypeHints
-def try_get_review_note() -> JPNote | None:
-    return try_get_note_of(main_window().reviewer.card)
-
-# noinspection PyTypeHints
-def try_get_note_of(card: Card | None) -> JPNote | None:
-    """The note whose study-note holds the card, or None with no card, and when no note has that study-note."""
-    if not card: return None
-    return dotnet_ui_root().Services.CoreApp.Collection.NoteOfTheStudyNote(card.nid or card.note().id)

@@ -1,7 +1,7 @@
 """The functions JAStudio calls in Anki over HTTP that work on Anki's collection, by the names JAStudio calls them by.
 
-Each takes its arguments by the names they have in the request's JSON, and returns what goes back as JSON. They are the collection's part of
-jastudio.dotnet.anki_facade_backend, which .NET calls through pythonnet until JAStudio is a program of its own: see
+Each takes its arguments by the names they have in the request's JSON, and returns what goes back as JSON. They were the collection's part of
+jastudio.dotnet.anki_facade_backend, which .NET called through pythonnet while JAStudio ran inside Anki: see
 dev_docs/moving-jastudio-out-of-anki.md. They need neither Anki's window nor .NET, so their specifications run on a collection file opened with
 Anki's own library.
 

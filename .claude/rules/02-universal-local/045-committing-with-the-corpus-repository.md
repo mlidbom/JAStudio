@@ -25,7 +25,7 @@ rebuild makes to the corpus. The skill has the process. Load it before any chang
 ## Who changes the corpus repository: the session in the main checkout (Magnus, 2026-11-12)
 
 Every source checkout has its own clone of the corpus repository: git keeps one for each linked worktree's submodule.
-Only the main checkout's, `C:\Dev\JAStudio\src\jas_database`, is Magnus's: the one JAStudio inside Anki works on, on
+Only the main checkout's, `C:\Dev\JAStudio\src\jas_database`, is Magnus's: the one his JAStudio works on, on
 `main`. Corpus commits made in two clones, or on two branches, diverge, and merging rebuilt data is a mess: thousands of
 generated note files changed two ways. So the corpus gets one line of history, made in Magnus's repository.
 

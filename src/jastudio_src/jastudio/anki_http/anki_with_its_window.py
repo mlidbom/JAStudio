@@ -1,7 +1,5 @@
-"""Anki as it runs, with its main window: what the HTTP server for JAStudio serves inside Anki (AnkiForJAStudio).
-
-wip: what drives the windows is the add-on's code of today, which the functions .NET calls through pythonnet use too (anki_facade_backend), and
-which still loads .NET. It's imported only when a window is driven. See dev_docs/moving-jastudio-out-of-anki.md.
+"""Anki as it runs, with its main window: what the HTTP server for JAStudio serves inside Anki (AnkiForJAStudio). See
+dev_docs/moving-jastudio-out-of-anki.md.
 """
 from __future__ import annotations
 

@@ -80,7 +80,7 @@ public partial class WorkspaceWindow : Window
       _windowShortcuts = new Dictionary<string, Action>
                          {
                             ["Ctrl+s"] = ToggleNoteSearch,
-                            ["Ctrl+Shift+o"] = HideUnlessClosingItEndsJAStudio,
+                            ["Ctrl+Shift+o"] = PutAway,
                             ["Ctrl+e"] = ToggleEditorSection,
                             ["Ctrl+w"] = _viewModel.CloseSelectedTab,
                             ["Ctrl+t"] = AddATagToTheShownNote,
@@ -142,10 +142,11 @@ public partial class WorkspaceWindow : Window
       return Instance;
    }
 
+   /// <summary>Ctrl+Shift+O in Anki: puts the workspace away while it shows, and brings it to the front while it doesn't.</summary>
    public static void ToggleVisibility()
    {
-      if(Instance.IsVisible)
-         Instance.Hide();
+      if(Instance.IsVisible && Instance.WindowState != WindowState.Minimized)
+         Instance.PutAway();
       else
          Instance.BringToFront();
    }
@@ -313,12 +314,14 @@ public partial class WorkspaceWindow : Window
    }
 
    /// <summary>
-   /// Hides the workspace, as Ctrl+Shift+O does inside Anki, whose own Ctrl+Shift+O shows it again. The standalone JAStudio has nothing to show it<br/>
-   /// again from, so there it stays.
+   /// Puts the workspace away, as Ctrl+Shift+O does, here and in Anki, whose Ctrl+Shift+O brings it back. Inside Anki that hides it. The standalone<br/>
+   /// JAStudio minimizes it instead: hidden, it would have no window left to bring it back from while Anki doesn't run, and would hold its corpus<br/>
+   /// checkout unseen.
    /// </summary>
-   void HideUnlessClosingItEndsJAStudio()
+   void PutAway()
    {
-      if(!ClosingItEndsJAStudio) Hide();
+      if(ClosingItEndsJAStudio) WindowState = WindowState.Minimized;
+      else Hide();
    }
 
    /// <summary>

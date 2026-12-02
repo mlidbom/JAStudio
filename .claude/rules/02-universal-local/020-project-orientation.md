@@ -11,8 +11,9 @@ Hybrid **Python + .NET** addon for **Anki** (Japanese-language study).
   would really slow progress: it's a goal, not non-negotiable. Don't add Windows-only code where a multiplatform way
   exists, and put a platform API that can't be avoided behind a seam with an implementation per platform. What still
   ties JAStudio to Windows is tracked in `dev_docs/multiplatform.md`.
-- **Bridge:** `pythonnet` calls .NET from Python. Generated type stubs live in `typings/` so Python sees
-  .NET types.
+- **The Anki add-on and JAStudio talk HTTP,** each a program of its own, since the add-on stopped loading .NET
+  (2026-12-02): see `dev_docs/moving-jastudio-out-of-anki.md`. `pythonnet`, which loaded JAStudio into Anki, and the
+  type stubs in `typings/` it needed, stay until Magnus has studied without it for a while.
 - **Compze** — a library JAStudio depends on heavily, consumed as **published NuGet packages** (from
   nuget.org; like every package's, their versions are in `src/src_dotnet/Directory.Packages.props`, central package
   management with transitive pinning).

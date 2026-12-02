@@ -16,16 +16,13 @@ stays for the cards in Anki's reviewer. See `jastudio-workspace.md`, "Technology
 
 ### Infrastructure (Done)
 - **CardServer** (`JAStudio.Web/CardServer.cs`): In-process Kestrel/Blazor Server on OS-assigned port
-- **AppendingPrerenderer** (`JAStudio.Core/UI/Web/AppendingPrerenderer.cs`): Generic iframe renderer
-  - Takes `Func<TNote, string cardTemplateName, string side, string>` — builds iframe URL
-  - On question: returns front iframe, schedules background prerender of back iframe
-  - On answer: appends prerendered back iframe to mustache HTML
-  - Knows nothing about card types — fully generic
-- **Python shim** (`dotnet_rendering_content_renderer_anki_shim.py`): Passes `card.template()["name"]` as `cardTemplateName` to .NET `Render()` method
-- **The requests the Anki add-on makes of JAStudio** (`EndpointsForTheAnkiAddOn`, since 2026-11-15), on the card server
-  under `/anki/`, for when the add-on no longer loads .NET: among them `/anki/card/{side}`, the address of a card's
-  iframe, which sends it on to the card's page. The add-on's hooks don't use them yet. See
-  `moving-jastudio-out-of-anki.md`, "What goes from Anki to JAStudio".
+- **The card's iframe, written by the Anki add-on** (`jastudio.ui.web.cards_as_jastudio_draws_them`, since
+  2026-12-02): on Anki's `card_will_show`, a card of one of JAStudio's own note types gets an iframe of
+  `/anki/card/{side}` on the primary JAStudio's card server, which sends it on to the card's page
+  (`EndpointsForTheAnkiAddOn`). The question's HTML is the iframe alone; the answer's is Anki's own HTML with the iframe
+  over it. See `moving-jastudio-out-of-anki.md`, "The changeover, as built".
+  - Until then JAStudio inside Anki wrote it, through pythonnet: `AppendingPrerenderer`, which also built the back
+    side's iframe ahead of time, a string. It is unused since, and goes with pythonnet.
 
 ### Vocab Cards (Done)
 - `VocabCard.razor` — page at `/card/vocab/{Side}?NoteId=X&CardType=Y`

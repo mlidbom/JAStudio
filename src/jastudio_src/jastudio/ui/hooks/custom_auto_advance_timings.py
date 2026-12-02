@@ -5,12 +5,11 @@ from typing import TYPE_CHECKING
 from aqt import gui_hooks, mw
 from aqt.reviewer import Reviewer
 from jaspythonutils.sysutils.typed import non_optional
-from JAStudio.Core.Note import CardTypes, DifficultyCalculator, KanjiNote
-from JAStudio.Core.Note.Sentences import SentenceNote
-from JAStudio.Core.Note.Vocabulary import VocabNote
 
 from jastudio.anki_extentions.card_ex import CardEx
 from jastudio.ankiutils import app, ui_utils
+from jastudio.note.jastudios_own_note_types import CardTypes
+from jastudio.ui import asking_jastudio
 
 if TYPE_CHECKING:
     from anki.cards import Card
@@ -18,53 +17,28 @@ if TYPE_CHECKING:
 _real_auto_advance_to_answer_if_enabled = Reviewer._auto_advance_to_answer_if_enabled  # noqa  # pyright: ignore[reportPrivateUsage]
 
 def is_handled_card(card: CardEx) -> bool:
-    if card.type().name != CardTypes.Reading:
-        return False
+    """A reading card of a JAStudio note's study-note: JAStudio says how long its question shows."""
+    return card.type().name == CardTypes.Reading and card.id_of_the_jastudio_note() is not None
 
-    import jastudio.note.ankijpnote
-    note = jastudio.note.ankijpnote.AnkiJPNote.note_from_card(non_optional(mw.reviewer.card))
-    return isinstance(note, SentenceNote | VocabNote | KanjiNote)
-
-def seconds_to_show_question(card: CardEx) -> float:
-    note = card.note()
-
-    def default_time_allowed() -> float:
-        if isinstance(note, SentenceNote):
-            return DifficultyCalculator(startingSeconds=app.config().AutoadvanceSentenceStartingSeconds.Value,
-                                        hiraganaSeconds=app.config().AutoadvanceSentenceHiraganaSeconds.Value,
-                                        katakataSeconds=app.config().AutoadvanceSentenceKatakanaSeconds.Value,
-                                        kanjiSeconds=app.config().AutoadvanceSentenceKanjiSeconds.Value).AllowedSeconds(note.Question.WithoutInvisibleSpace())
-        if isinstance(note, VocabNote):
-            return DifficultyCalculator(startingSeconds=app.config().AutoadvanceVocabStartingSeconds.Value,
-                                        hiraganaSeconds=app.config().AutoadvanceVocabHiraganaSeconds.Value,
-                                        katakataSeconds=app.config().AutoadvanceVocabKatakanaSeconds.Value,
-                                        kanjiSeconds=app.config().AutoadvanceVocabKanjiSeconds.Value).AllowedSeconds(note.GetQuestion())
-        if isinstance(note, KanjiNote):
-            return card.get_deck().get_config().get_seconds_to_show_question()
-        raise Exception("We should never get here")
-
-    time_allowed = default_time_allowed()
-    if app.config().BoostFailedCardAllowedTime.Value:
-        sequential_failures = card.sequential_again_answers_today()
-        if sequential_failures > 0:
-            config_bostfactor = app.config().BoostFailedCardAllowedTimeByFactor.Value
-            multiplier = config_bostfactor ** sequential_failures
-
-            time_allowed *= multiplier
-
-    return time_allowed
+def seconds_to_show_question(card: CardEx) -> float | None:
+    """How long JAStudio shows the question of the card, or None when JAStudio gives no answer."""
+    note_id = non_optional(card.id_of_the_jastudio_note())
+    seconds_the_deck_gives = card.get_deck().get_config().get_seconds_to_show_question()
+    again_answers_in_a_row_today = card.sequential_again_answers_today()
+    return asking_jastudio.the_answer_or_none(lambda jastudio: jastudio.seconds_to_show_the_question(note_id, seconds_the_deck_gives, again_answers_in_a_row_today))
 
 def _auto_advance_to_answer_if_enabled(reviewer: Reviewer) -> None:
     if not app.is_initialized():
         return
 
     card = CardEx(non_optional(mw.reviewer.card))
-    if not is_handled_card(card):
+    seconds = seconds_to_show_question(card) if is_handled_card(card) else None
+    if seconds is None:
         _real_auto_advance_to_answer_if_enabled(reviewer)
         return
 
     mw.reviewer._clear_auto_advance_timers()  # noqa  # pyright: ignore[reportPrivateUsage]
-    allowed_milliseconds = int(seconds_to_show_question(card) * 1000)
+    allowed_milliseconds = int(seconds * 1000)
 
     mw.reviewer._show_answer_timer = mw.reviewer.mw.progress.timer(  # pyright: ignore[reportUnknownMemberType, reportPrivateUsage]
         allowed_milliseconds,

@@ -4,6 +4,10 @@ these functions, and so does what is left of JAStudio.Anki.AnkiFacade.
 
 The functions that drive Anki's windows, such as its browser, run their work on the Qt main thread themselves, so they're safe to call from any .NET
 thread, the Avalonia UI thread included. The others call Anki's collection on the calling thread, which Anki's backend allows from any thread.
+
+wip: nothing loads this since the add-on stopped loading .NET (2026-12-02). It goes with pythonnet, the sixth step of the order of work in
+dev_docs/moving-jastudio-out-of-anki.md, once Magnus has studied without .NET in Anki for a while: until then, reverting the changeover brings
+JAStudio back inside Anki.
 """
 from __future__ import annotations
 

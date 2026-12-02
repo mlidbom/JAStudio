@@ -38,11 +38,21 @@ class ReviewerSettings:
     """Whether the reviewer copies the card's sort field to the clipboard as it shows the answer, for Yomitan to look up."""
 
 
-class JAStudioDoesNotAnswer(Exception):
+class NoAnswerFromJAStudio(Exception):
+    """A request of the primary JAStudio got no answer: why is the exception's class, and its message says so in words a person understands."""
+
+
+class NoJAStudioRuns(NoAnswerFromJAStudio):
+    """There is no primary JAStudio to ask: the access file isn't there, as no JAStudio runs."""
+    def __init__(self) -> None:
+        super().__init__("JAStudio isn't running: start it.")
+
+
+class JAStudioDoesNotAnswer(NoAnswerFromJAStudio):
     """Nothing listens on the port the access file names: the JAStudio ended without stopping, as one stopped in the debugger does."""
 
 
-class JAStudioRefused(Exception):
+class JAStudioRefused(NoAnswerFromJAStudio):
     """JAStudio answered the request with an error, such as for a note it hasn't: with several JAStudios connected to one Anki, a JAStudio may
     lack a note another has."""
     def __init__(self, status: int, why: str) -> None:
@@ -51,7 +61,7 @@ class JAStudioRefused(Exception):
         self.why: str = why
 
 
-class JAStudioSpeaksAnotherContract(Exception):
+class JAStudioSpeaksAnotherContract(NoAnswerFromJAStudio):
     """The JAStudio speaks another version of the contract than this add-on (jastudio.contract_with_jastudio)."""
     def __init__(self, its_version: int, this_add_ons_version: int) -> None:
         super().__init__(f"JAStudio speaks version {its_version} of the contract between JAStudio and its Anki add-on, and this add-on version {this_add_ons_version}: they were built from different checkouts. Use a JAStudio and an add-on of the same checkout.")

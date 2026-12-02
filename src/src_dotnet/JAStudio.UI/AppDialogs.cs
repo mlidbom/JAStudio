@@ -24,7 +24,7 @@ public class AnkiDialogs : IWorkspaceToggles
    /// <summary>Ctrl+S in Anki, as in the workspace: opens the workspace on its search, or closes the search.</summary>
    public void ToggleNoteSearch() => WorkspaceWindow.ToggleNoteSearch();
 
-   /// <summary>Ctrl+Shift+O in Anki: shows the workspace, or hides it.</summary>
+   /// <summary>Ctrl+Shift+O in Anki: brings the workspace to the front, or puts it away (<see cref="WorkspaceWindow.ToggleVisibility"/>).</summary>
    public void ToggleWorkspaceWindow() => Dispatcher.UIThread.Invoke(WorkspaceWindow.ToggleVisibility);
 
    /// <summary>

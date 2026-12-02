@@ -9,12 +9,12 @@ from jaspythonutils.sysutils.typed import non_optional
 from typed_linq_collections.collections.q_list import QList
 
 from jastudio.anki_extentions.deck_ex import DeckEx
+from jastudio.note.jastudios_own_note_types import THE_FIELD_THAT_HOLDS_THE_JASTUDIO_NOTES_ID, NoteTypes
 
 if TYPE_CHECKING:
     from anki.dbproxy import Row
     from anki.decks import DeckManager
     from anki.scheduler.v3 import Scheduler  # pyright: ignore[reportMissingTypeStubs]
-    from JAStudio.Core.Note import JPNote
 
     from jastudio.anki_extentions.notetype_ex.note_type_ex import NoteTypeEx
     from jastudio.anki_extentions.notetype_ex.note_type_template import NoteTemplateEx
@@ -68,9 +68,11 @@ class CardEx(Slots):
         answers = _get_answers_since_last_day_cutoff_for_card(self.card.id)
         return answers.take_while(lambda x: AnswerAction(x) == AnswerAction.ANSWER_AGAIN).qcount()  # len(list(ex_iterable.take_while(lambda x: AnswerAction(x) == AnswerAction.ANSWER_AGAIN, answers)))
 
-    def note(self) -> JPNote:
-        from jastudio.note.ankijpnote import AnkiJPNote
-        return AnkiJPNote.note_from_card(self.card)
+    def id_of_the_jastudio_note(self) -> str | None:
+        """The id of the JAStudio note whose study-note holds this card, or None for a card of another note type, or of a study-note that holds no
+        id."""
+        if self.note_type().name not in NoteTypes.All: return None
+        return typed.str_(self.card.note()[THE_FIELD_THAT_HOLDS_THE_JASTUDIO_NOTES_ID]) or None
 
     @classmethod
     def _deck_manager(cls) -> DeckManager:
