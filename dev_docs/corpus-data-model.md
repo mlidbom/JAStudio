@@ -253,8 +253,9 @@ Checked against the collections in the `Magnus` and `Anki-Development` profiles,
 
 - `JAStudio.Web/Styles/notes/` has the stubs (`{{Q}}` and audio only). Both profiles still have the old full
   templates, and their back templates reference about 10 to 15 fields each, plus `{{Tags}}`.
-- The old full templates look like the ones in `src/web/notes/`.
-- Nothing in the code reads either folder.
+- The old full templates look like the ones `src/web/notes/` held until 2026-12-03, which are in git history:
+  `git show 2c62f00f5:src/web/notes/`.
+- Nothing in the code reads the stubs.
 
 **Consequences:**
 

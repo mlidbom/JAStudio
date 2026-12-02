@@ -170,8 +170,8 @@ search, editors) is in `jastudio-workspace.md`.
 - Both profiles still have the old full templates. Their back templates reference 10 to 15 fields each, plus
   `{{Tags}}`.
 - The invisible body therefore still loads images such as `{{Screenshot}}` and runs its `<script>`.
-- `src/web/notes/` holds an older copy of the full templates. Nothing in the code or the build reads it; only
-  `.gitignore` mentions `src/web/`.
+- An older copy of the full templates was in `src/web/notes/`, which nothing read, until 2026-12-03: it's in git
+  history, `git show 2c62f00f5:src/web/notes/`.
 
 **Next step (changed 2026-11-06):** basic review must work on mobile, where the add-on doesn't run and the card
 is exactly what the template renders. So the stubs are not the target any more: they would show a mobile card

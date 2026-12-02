@@ -4,10 +4,6 @@ __pycache__/
 /src/jastudio_src/_lib/
 !/src/jastudio_src/_lib/__init__.py
 /src/jastudio_src/user_files/logs/MagnusAddon.log
-/src/jastudio_src/card_history.json
-/src/web/obj/
-/src/web/collection.media/*.css
-/src/web/collection.media/*.css.map
 /src/jastudio_src/user_files/card_history.json
 /src/jastudio_src/meta.json
 /src/jastudio_src/user_files/logs/MagnusAddon.log*
