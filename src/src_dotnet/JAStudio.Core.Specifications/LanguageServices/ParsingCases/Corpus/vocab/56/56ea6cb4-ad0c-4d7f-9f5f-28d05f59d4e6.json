@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "想う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} think/reckon/believe/consider <tag>(heartfelt)</tag>  | consider-doing | feel ...",
+  "Explanation": "more literary and poetic than <ja>思う</ja>, often used to express deeper or more emotional thoughts, dreams, or imaginations. \ncan carry a more romantic or idealized connotation.",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おもう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "惟う",
+      "IsOwned": false
+    },
+    {
+      "Text": "念う",
+      "IsOwned": false
+    },
+    {
+      "Text": "懐う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} think/consider/believe/reckon | think-(of-doing)/plan-(to-do) | judge/assess/regard | imagine/suppose/dream | expect/look-forward-to | feel/be-(in-a-state-of-mind)/desire/want | recall/remember",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_おもう_想う_2023-05-23-06-45-38.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "56ea6cb4-ad0c-4d7f-9f5f-28d05f59d4e6",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

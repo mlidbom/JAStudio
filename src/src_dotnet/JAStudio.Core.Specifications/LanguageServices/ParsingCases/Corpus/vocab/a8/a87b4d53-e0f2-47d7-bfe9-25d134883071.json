@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "言う通り",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "as-{you}-say/{you're}-right",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "言う",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "通り",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "いうとおり"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-dd6d6c50e6ab663d1e6e05f2cbfd6beca655a183ea84988fe180c212.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "言うとおり",
+      "IsOwned": false
+    },
+    {
+      "Text": "いう通り",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "as-(somebody)-says",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "a87b4d53-e0f2-47d7-bfe9-25d134883071",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "Question": {
+    "Text": "だって",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "because/after-all | but | even/too/as-well/also\r\n\"is/are\" | I-hear/they-say | {you}-{say/mean} | <tag>s.end:</tag>_-said",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "って",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "だって"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 349,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=kO89HzRQygQ&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Cure Dolly: Lesson 23: だって、から、それから</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "followingToken": {
+              "baseForm": {
+                "startsWithOneOf": [
+                  "いう",
+                  "思い込む",
+                  "思う",
+                  "思える",
+                  "聞く",
+                  "言う",
+                  "言える"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "だと",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "after-all/because | but | even | too/as-well/also | they-say/I-hear/you-mean",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_だって_だって_2023-08-18-11-43-05.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5cc160fc-9a00-42d0-9931-786832956d0e",
+  "Tags": [
+    "-::TODO::studio::vocab::matching::auto-split-so-proper-matching-for-compounds-can-work",
+    "source::yomitan"
+  ]
+}

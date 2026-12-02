@@ -1,0 +1,58 @@
+{
+  "Question": {
+    "Text": "書",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "document/book | calligraphy-(esp.-Chinese)/penmanship | handwriting | letter/note",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "しょ"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 63,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "book/document | calligraphy-(esp.-Chinese)/penmanship | handwriting | letter/note",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-08-15-04-33-02-340.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6961c1d9-53c4-46da-b862-86916f2492d5",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

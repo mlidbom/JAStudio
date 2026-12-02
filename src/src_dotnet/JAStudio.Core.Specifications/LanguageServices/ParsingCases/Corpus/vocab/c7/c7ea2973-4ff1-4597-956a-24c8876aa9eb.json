@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "未だ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "still/as-yet | !yet | <read>まだ:</read> more/(more)-still | at-least/comparatively | unfinished/incomplete",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いまだ",
+    "まだ"
+  ],
+  "PartsOfSpeech": [
+    "adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "まだ",
+      "IsOwned": false
+    },
+    {
+      "Text": "いまだ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "still/as-yet/only | (not)-yet | more/(more)-still | at-least/comparatively/relatively | unfinished/incomplete/not-yet-done",
+    "Mnemonic": "This is the adverb version of <kanji>未</kanji>, so it means the same thing: <vocabulary>not yet</vocabulary>, or <vocabulary>still</vocabulary>, depending on the context.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn it with this kanji, so here a mnemonic to help you:\n\nSomeone's telling you \"<vocabulary>not yet</vocabulary>... not yet.... not yet...\". You have some food on your nose, but you're not allowed to eat it <reading>今</reading> (いま).\n\nNote that this word can also be read まだ. However, いまだ is often written in kanji, while まだ is almost always written in kana. So when you see 未だ, it's a safe bet to read it as いまだ!",
+    "Audio": [
+      {
+        "FileName": "Wani_2945_いまだ_male.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "Wani_2945_いまだ_female.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c7ea2973-4ff1-4597-956a-24c8876aa9eb",
+  "Tags": [
+    "source::wani::level::28"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "Question": {
+    "Text": "逢う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: meet/encounter/see <tag>(close-friend | romance | pathos/drama)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "遭う",
+      "IsOwned": false
+    },
+    {
+      "Text": "遇う",
+      "IsOwned": false
+    },
+    {
+      "Text": "あう",
+      "IsOwned": false
+    },
+    {
+      "Text": "会う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "合う",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: meet/encounter/see | have-an-accident/have-a-bad-experience",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "da015d97df14f1bdfa73816296e91166.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "b4a722258e1f5b886a1ccc342b5b15a4.jpg"
+      }
+    ]
+  },
+  "Id": "fe1178bc-0d66-4798-baf3-b534cc942ae7",
+  "Tags": [
+    "source::core2000::step05"
+  ]
+}

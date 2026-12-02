@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "いただける",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: be-able-to-{receive/take/accept | eat/drink}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "頂く",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "いただける"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "戴ける",
+      "IsOwned": true
+    },
+    {
+      "Text": "頂ける",
+      "IsOwned": true
+    }
+  ],
+  "SentenceCount": 40,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isCompositionallyTransparentCompound"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to-be: able-to-receive/able-to-take/able-to-accept | able-to-eat/able-to-drink | acceptable/satisfactory",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-07-27-17-54-04-846.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "2858642f-cd0e-4a3d-8f0f-d7a47fec495a",
+  "Tags": [
+    "-::vocab::is-ichidan-hiding-godan-potential",
+    "source::yomitan",
+    "tmp::godan-potential"
+  ]
+}

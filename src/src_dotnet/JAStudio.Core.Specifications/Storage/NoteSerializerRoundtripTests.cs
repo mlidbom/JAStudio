@@ -83,18 +83,21 @@ public class NoteSerializerRoundtripTests : SpecificationUsingACollection
    [Fact]
    public void KanjiNote_WithRichData_RoundtripsCorrectly()
    {
-      var kanji = CreateKanji("試", "test/try", "<primary>ため</primary>", "<primary>し</primary>");
-      kanji.CorpusAnswer.Set("custom answer");
-      kanji.Mnemonic.Set("my mnemonic");
-      kanji.Radicals.Set(["言", "弋", "工"]);
-      kanji.SimilarMeaning.Add("験");
+      var kanjiReference = CreateKanji("試", "test/try", "<primary>ため</primary>", "<primary>し</primary>").Reference();
+      kanjiReference.Current.Edit(it =>
+      {
+         it.SetCorpusAnswer("custom answer");
+         it.SetMnemonic("my mnemonic");
+         it.Radicals.Set(["言", "弋", "工"]);
+         it.SimilarMeaning.Add("験");
+      });
 
-      var json = _serializer.Serialize(kanji);
+      var json = _serializer.Serialize(kanjiReference.Current);
       var roundtripped = _serializer.DeserializeKanji(json);
 
-      Assert.Equal(kanji.GetQuestion(), roundtripped.GetQuestion());
-      Assert.Equal("custom answer", roundtripped.CorpusAnswer.Value);
-      Assert.Equal("my mnemonic", roundtripped.Mnemonic.Value);
+      Assert.Equal(kanjiReference.Current.GetQuestion(), roundtripped.GetQuestion());
+      Assert.Equal("custom answer", roundtripped.CorpusAnswer);
+      Assert.Equal("my mnemonic", roundtripped.Mnemonic);
       Assert.Contains("言", roundtripped.Radicals.All);
       Assert.Contains("験", roundtripped.SimilarMeaning.Kanji);
 
@@ -128,36 +131,5 @@ public class NoteSerializerRoundtripTests : SpecificationUsingACollection
 
    static string Truncate(string value, int maxLength) =>
       value.Length <= maxLength ? value : value.Substring(0, maxLength);
-
-   [Fact]
-   public void AllNotesData_RoundtripsToIdenticalJson()
-   {
-      var allData = new AllNotesData(
-         NoteServices.Collection.Kanji.All(),
-         NoteServices.Collection.Vocab.All(),
-         NoteServices.Collection.Sentences.All());
-
-      var json = _serializer.Serialize(allData);
-      var roundtripped = _serializer.DeserializeAll(json);
-      var reJson = _serializer.Serialize(roundtripped);
-
-      Assert.Equal(json, reJson);
-   }
-
-   [Fact]
-   public void AllNotesData_PreservesNoteCountsAfterRoundtrip()
-   {
-      var kanji = NoteServices.Collection.Kanji.All();
-      var vocab = NoteServices.Collection.Vocab.All();
-      var sentences = NoteServices.Collection.Sentences.All();
-
-      var allData = new AllNotesData(kanji, vocab, sentences);
-      var json = _serializer.Serialize(allData);
-      var roundtripped = _serializer.DeserializeAll(json);
-
-      Assert.Equal(kanji.Count, roundtripped.Kanji.Count);
-      Assert.Equal(vocab.Count, roundtripped.Vocab.Count);
-      Assert.Equal(sentences.Count, roundtripped.Sentences.Count);
-   }
 
 }

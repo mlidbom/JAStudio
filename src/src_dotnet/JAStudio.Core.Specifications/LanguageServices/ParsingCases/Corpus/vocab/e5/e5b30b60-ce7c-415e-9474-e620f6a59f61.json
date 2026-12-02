@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "ハート形",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "heart-shaped",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ハート",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "形",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "はーとがた",
+    "ハートがた"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "heart-shape",
+    "Mnemonic": "<ja>ハート</ja> is of course \"heart\" and you know that <ja>形</ja> means <kanji>shape</kanji>. You've probably already figured this one out. It's <vocabulary>heart shaped</vocabulary>. \n\nYou can add this kanji to all sorts of other things too to say \"____ shaped.\" Give it a try!",
+    "ReadingMnemonic": "The reading for the kanji portion uses the kun'yomi reading. This is kind of like the reading you already learned for <ja>形</ja> just without the <ja>ち</ja> part. And rendaku happens too, so it becomes <ja>がた</ja>. If you can remember that, you should be able to remember this reading too!",
+    "Audio": [
+      {
+        "FileName": "Wani_2823_はーとがた_male.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "Wani_2823_はーとがた_female.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e5b30b60-ce7c-415e-9474-e620f6a59f61",
+  "Tags": [
+    "source::wani::level::09"
+  ]
+}

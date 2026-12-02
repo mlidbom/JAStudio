@@ -1,0 +1,95 @@
+{
+  "Question": {
+    "Text": "よく",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "well/properly | frequently | a-lot | I'm-glad-that | _-have-quite-the-nerve",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "よく"
+  ],
+  "PartsOfSpeech": [
+    "adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "yomichan_audio_よく_良く_2023-04-24-20-05-45.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "良く",
+      "IsOwned": false
+    },
+    {
+      "Text": "能く",
+      "IsOwned": false
+    },
+    {
+      "Text": "克く",
+      "IsOwned": false
+    },
+    {
+      "Text": "善く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 394,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "1000_F_167649923_mkcth5DzMwGguyu56vPdp7hga39WzAjc.jpg",
+      "AltText": "Young Female Chef Cooking In Kitchen Stock Photo Adobe, 51% OFF"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "followingToken": {
+              "surface": {
+                "startsWithOneOf": [
+                  "て"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "nicely/properly/well/skillfully/skilfully | frequently/often | I'm-glad-that-you-.../thank-you-for-... | (you-have)-quite-the-nerve-to/I-don't-know-how-you-can-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "ddfee03d-a535-452e-98d6-e9d7fa8e2954",
+  "Tags": [
+    "-::vocab::matching::uses::suffix-is-not",
+    "source::jastudio"
+  ]
+}

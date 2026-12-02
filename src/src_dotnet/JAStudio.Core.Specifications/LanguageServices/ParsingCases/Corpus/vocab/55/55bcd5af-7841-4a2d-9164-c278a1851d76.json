@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "ろう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "right?/isn't-it? | <tag>abbr:</tag>six",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ろう"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ろー",
+      "IsOwned": false
+    },
+    {
+      "Text": "ろ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "teFormStem"
+            }
+          }
+        },
+        {
+          "not": {
+            "sharedCondition": "StartsInAnIchidanImperative"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>蝋</ja></tag>:: wax\n<read>ろ</read>|<read>ろ゜</read>|<read>ろう</read>:: six | right?/isn't-it?",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-07-08-11-13-52-914.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "55bcd5af-7841-4a2d-9164-c278a1851d76",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

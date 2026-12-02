@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "いない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "isn't/doesn't-reside <tag>(for animate beings)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "いる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "いない"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-4a95815235655ecb7ff2d2af601dfbb5a07f124b1bb223b66ab276af.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "いねぇ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 294,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "dc9dc716-6d7f-481d-b5fc-f0ce4571644c",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

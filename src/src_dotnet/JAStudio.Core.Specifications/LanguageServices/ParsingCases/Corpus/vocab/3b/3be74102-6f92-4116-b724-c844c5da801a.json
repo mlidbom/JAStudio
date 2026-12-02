@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "沈む",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: sink/submerge | set/descend(sun) | be:depressed/subdued",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "しずむ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 17,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "20170810-OYT8I50035-1.jpg",
+      "AltText": "一瞬で沈む水難事故…救助は「浮いて待て」 : 読売新聞"
+    },
+    {
+      "FileName": "10674593.jpg",
+      "AltText": "沈む太陽のほうが昼間の太陽より大きく見えるのはどうして？／人類なら知っておくべき地球の雑学（114） - レタスクラブ"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "沈める",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: sink/go-under/submerge | go-down-(e.g.-sun)/set/descend | feel-depressed/become-subdued/become-somber",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>sink</kanji> so the verb vocab version is <vocabulary>to sink</vocabulary>. \n\nThis is an intransitive verb, so it refers to something sinking on its own. You didn't do anything to make it sink. You know this is when something is just sinking on its own (you didn't sink it), because of the <ja>む</ja>, which shows it's a cow sinking. The cow stepped into some quicksand and now it's sinking, not because of you.",
+    "ReadingMnemonic": "You look at the cow. Poor cow. <reading>She's</reading> (<ja>しず</ja>) sinking.",
+    "Audio": [
+      {
+        "FileName": "沈む_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "沈む_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "3be74102-6f92-4116-b724-c844c5da801a",
+  "Tags": [
+    "source::wani::level::43"
+  ]
+}

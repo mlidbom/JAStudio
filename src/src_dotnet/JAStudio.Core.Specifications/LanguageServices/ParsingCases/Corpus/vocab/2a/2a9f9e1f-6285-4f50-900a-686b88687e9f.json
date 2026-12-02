@@ -1,0 +1,74 @@
+{
+  "Question": {
+    "Text": "ねぇ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "right? | hey! | you-know | will-you?| nonexistent | not ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ねぇ"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "expression",
+    "i-adjective",
+    "interjection",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ねえ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねー",
+      "IsOwned": false
+    },
+    {
+      "Text": "ね",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 145,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "right?/don't-you-think | hey/come-on/listen\nnonexistent/not-being-(there)/not-having | not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_ねぇ_ねぇ_2023-08-24-16-24-00.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "2a9f9e1f-6285-4f50-900a-686b88687e9f",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

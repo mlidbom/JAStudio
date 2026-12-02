@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "なぜ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "why/how-come/for-what-reason/how",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "なぜ"
+  ],
+  "PartsOfSpeech": [
+    "adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "何故_b.mp3",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "何故_g.mp3",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "何故",
+      "IsOwned": false
+    },
+    {
+      "Text": "何ゆえ",
+      "IsOwned": false
+    },
+    {
+      "Text": "なにゆえ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 104,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "why/how",
+    "Mnemonic": "When you want to know <kanji>what</kanji> the <kanji>circumstances</kanji> are around you, you have to ask <vocabulary>why</vocabulary>. Why do things happen around you? Asking why is very important if you want to understand the world.",
+    "ReadingMnemonic": "The reading for this is an exception. The reading for <ja>何</ja> is just the first <ja>な</ja> from <ja>なに</ja>. You can remember the second part this way:\n\nNo one knows quite <vocabulary>how</vocabulary> or <vocabulary>why</vocabulary> that big <reading>ze</reading>ppelin (<ja>ぜ</ja>) crashed in the 1930s. People are still asking today and no one has any answers. We have to keep asking until we get some.",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "61c5b032-0483-4ecc-a7a0-69203ae09d04",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

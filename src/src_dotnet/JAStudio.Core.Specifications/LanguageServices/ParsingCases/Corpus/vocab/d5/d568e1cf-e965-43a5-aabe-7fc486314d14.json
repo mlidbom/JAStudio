@@ -1,0 +1,64 @@
+{
+  "Question": {
+    "Text": "なう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ナウ",
+    "なう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "na-adjective",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-dd8d56a1180d82455eece46a7e49b3d64ddbbb34db75eaee6d453cf7.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "trendy/in/now | currently-at-.../now-doing-.../in-the-middle-of-...\nto{?}do-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "d568e1cf-e965-43a5-aabe-7fc486314d14",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

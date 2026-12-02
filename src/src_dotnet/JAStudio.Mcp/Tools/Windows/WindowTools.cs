@@ -4,9 +4,11 @@ using System.ComponentModel;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.SysUtils;
 using JAStudio.Mcp.UI;
 using JAStudio.UI.Menus;
 using JAStudio.UI.Views.Workspace;
@@ -82,7 +84,7 @@ public class WindowTools
          else WorkspaceWindow.OpenNote(noteToShow);
       }
 
-      JPNote NoteWithTheId(string id) => _collection.NoteFromNoteId(NoteId.Parse(id)) ?? throw new ArgumentException($"No note has the id {id}.", nameof(noteId));
+      JPNote NoteWithTheId(string id) => _collection.NoteFromNoteId(EntityId.Parse(id)) ?? throw new ArgumentException($"No note has the id {id}.", nameof(noteId));
    }
 
    /// <summary>Selects the tab of the <paramref name="workspace"/>'s editor whose header is <paramref name="header"/>, or, when the editor has none, fails with those it has.</summary>

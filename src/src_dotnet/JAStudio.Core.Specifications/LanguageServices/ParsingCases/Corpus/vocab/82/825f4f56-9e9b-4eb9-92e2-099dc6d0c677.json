@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "は",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "as-for/<tag>{topic}</tag>/<tag>{contrast}</tag>/<tag>{emphasis}</tag> | <tag>s.end:</tag>what-about?/how-about?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "わ"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "katakana_44_wa.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 15374,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "って",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "825f4f56-9e9b-4eb9-92e2-099dc6d0c677",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

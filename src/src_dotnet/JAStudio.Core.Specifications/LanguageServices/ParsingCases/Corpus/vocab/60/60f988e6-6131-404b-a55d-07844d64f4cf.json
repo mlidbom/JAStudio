@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "先",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag><ja>さき</ja>:</tag>ahead/earlier/first | tip/head/end | future | <tag>先の</tag>: prior/former ...\n<tag><ja>せん</ja>:</tag>previous/former/old",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "さき",
+    "せん"
+  ],
+  "PartsOfSpeech": [
+    "no-adjective",
+    "noun",
+    "prefix",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "先き",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 158,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "元",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>さき</read>:: point/tip/end/nozzle | head-(of-a-line)/front | first/before/ahead-(of) | (the-way)-ahead/beyond | future | previous/prior/former/recent/last | destination | rest-(e.g.-of-a-story)/continuation/remaining-part | the-other-party\n<read>せん</read>:: former/previous/old | first-move-(in-go,-shogi,-etc.)/opening-move",
+    "Mnemonic": "Everything that happened to you <kanji>previous</kanji>ly is just the <vocabulary>tip</vocabulary> of the iceberg, and the important stuff is <vocabulary>ahead</vocabulary> of you, in your <vocabulary>future</vocabulary>. So make sure you put that stuff <vocabulary>first</vocabulary>!\n\nThe original meaning of this word is the tip of something, like a pen or a finger. From that meaning, it's expanded into all sorts of meanings, like ahead, first, and future, depending on the context and where it is in the sentence. It can also mean \"previous\" in formal contexts (and we'll accept that meaning too, but we're not teaching it here because it's more advanced).",
+    "ReadingMnemonic": "Since this word is made up of a single kanji, it uses the kun'yomi reading. You didn't learn that reading with the kanji, so here's a mnemonic to help you:\n\nJust <vocabulary>ahead</vocabulary> of you are the <vocabulary>tip</vocabulary>s of a <reading>saw</reading> and a <reading>key</reading>(<ja>さき</ja>). You have no idea what they're doing there, but both saws and keys have very sharp tips, so watch out you don't hurt yourself. Imagine yourself edging carefully past those saw and key tips.\n\nYou can differentiate this from <ja>先ず</ja> (<ja>まず</ja>) because it doesn't have any hiragana on the end.",
+    "Audio": [
+      {
+        "FileName": "先_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "先_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "60f988e6-6131-404b-a55d-07844d64f4cf",
+  "Tags": [
+    "source::wani::level::04"
+  ]
+}

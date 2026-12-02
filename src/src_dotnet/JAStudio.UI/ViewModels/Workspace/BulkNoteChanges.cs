@@ -20,12 +20,24 @@ class BulkNoteChanges(TemporaryServiceCollection services)
    readonly TaskRunner _taskRunner = services.TaskRunner;
    readonly AnkiTagChanges _ankiTagChanges = services.Resolve<AnkiTagChanges>();
 
-   /// <summary>Does <paramref name="changeANote"/> to each of <paramref name="notes"/> in the background, showing its progress as <paramref name="whatIsDone"/>.</summary>
+   /// <summary>
+   /// Does <paramref name="changeANote"/> to each of <paramref name="notes"/>, in an edit of it (<see cref="EditingANote"/>), in the background, showing its<br/>
+   /// progress as <paramref name="whatIsDone"/>.
+   /// </summary>
    public Task ChangeEachOf(List<JPNote> notes, string whatIsDone, Action<JPNote> changeANote) =>
-      TaskCE.Run(() =>
+      ForEachOf(notes, whatIsDone, note => note.Edit(changeANote));
+
+   /// <summary>
+   /// Does <paramref name="changeTheCards"/> to the cards of each of <paramref name="notes"/> in Anki, such as suspending them, in the background, showing its<br/>
+   /// progress as <paramref name="whatIsDone"/>. Not in an edit of the note: its cards are its study-note's, in Anki, and changing them changes no note.
+   /// </summary>
+   public Task ChangeTheCardsOfEachOf(List<JPNote> notes, string whatIsDone, Action<JPNote> changeTheCards) => ForEachOf(notes, whatIsDone, changeTheCards);
+
+   Task ForEachOf(List<JPNote> notes, string whatIsDone, Action<JPNote> doIt) =>
+      TaskCE.RunAsync(() =>
       {
          using var scope = _taskRunner.Current(whatIsDone);
-         scope.RunBatch(notes, changeANote, whatIsDone);
+         scope.RunBatch(notes, doIt, whatIsDone);
       });
 
    /// <summary>Adds <paramref name="tag"/> to each of <paramref name="notes"/> that lacks it: to the note itself, or, for an Anki tag, to its study-note in Anki.</summary>
@@ -60,7 +72,7 @@ class BulkNoteChanges(TemporaryServiceCollection services)
 
    /// <summary>Makes <paramref name="change"/>, a change in Anki, in the background, showing its progress as <paramref name="whatIsDone"/>. Anki's windows show it as they show any Anki operation.</summary>
    Task InAnki(string whatIsDone, Action change) =>
-      TaskCE.Run(() =>
+      TaskCE.RunAsync(() =>
       {
          using var scope = _taskRunner.Current(whatIsDone);
          scope.RunIndeterminate(whatIsDone, change);

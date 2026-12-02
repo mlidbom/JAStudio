@@ -1,0 +1,116 @@
+{
+  "Question": {
+    "Text": "あれた",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{got/was}-_-{ed}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "あれる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "あれた"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-480a75378bd7c907a282b51097436f337c9e3ef3c4e53c2eb1953002.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "れた",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 392,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "irrealis"
+          }
+        },
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "ichidanVerb"
+            }
+          }
+        },
+        {
+          "not": {
+            "sharedCondition": "StartsInAGodanPotentialForm"
+          }
+        },
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "られた",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "れた",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "えれた",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "98a34393-6425-4516-bb76-6a8b228988ca",
+  "Tags": [
+    "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
+    "source::jastudio"
+  ]
+}

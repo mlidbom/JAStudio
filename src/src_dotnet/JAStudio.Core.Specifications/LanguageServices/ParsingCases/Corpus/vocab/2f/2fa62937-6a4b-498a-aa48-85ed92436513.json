@@ -1,0 +1,57 @@
+{
+  "Question": {
+    "Text": "げ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>suff:</tag>seeming/giving-the-appearance-of/giving-one-the-feeling-of",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "げ"
+  ],
+  "PartsOfSpeech": [
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 24,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>気</ja></tag>:: seeming/giving-the-appearance-of/giving-one-the-feeling-of\n<read>げっ</read>|<read>げ</read>:: exclamation-of-surprised-disappointment,-disgust,-or-worry-(yuck,-ick,-ack,-eeew,-crap!,-blech,-gross)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-08-02-04-49-44-551.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "2fa62937-6a4b-498a-aa48-85ed92436513",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

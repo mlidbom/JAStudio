@@ -1,0 +1,126 @@
+{
+  "Question": {
+    "Text": "えそう",
+    "Disambiguation": "imperative"
+  },
+  "CorpusAnswer": "seems-able-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "そう",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "えそう"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [
+    "roughMasculine"
+  ],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-c5c9686daf0285348021bb560eee03834fa67508c433855e0b07eb3c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "せそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "けそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "べそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぜそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "れそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "めそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぺそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "へそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "げそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "でそう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1,
+  "TechnicalNotes": "This works around a glitch in janome where it detects けそう etc as an imperative form when it is actually a potential",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "StartsInAGodanImperative"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "e55bed39-da69-45fe-8763-bfc7e1d2b8fa",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

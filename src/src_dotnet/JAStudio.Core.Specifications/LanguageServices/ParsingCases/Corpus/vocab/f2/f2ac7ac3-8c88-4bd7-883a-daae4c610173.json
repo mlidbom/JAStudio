@@ -1,0 +1,89 @@
+{
+  "Question": {
+    "Text": "一人",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "alone | one-person",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ひとり"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "いちにん",
+      "IsOwned": false
+    },
+    {
+      "Text": "１人",
+      "IsOwned": false
+    },
+    {
+      "Text": "独り",
+      "IsOwned": false
+    },
+    {
+      "Text": "ひとり",
+      "IsOwned": false
+    },
+    {
+      "Text": "1人",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 275,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "独り",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "one-person | being-alone/being-by-oneself | being-single/being-unmarried | by-oneself/alone | just/only/simply",
+    "Mnemonic": "When there's <kanji>one</kanji> <kanji>person</kanji>, what are they? Well, they're either just going to be simply <vocabulary>one person</vocabulary> or <vocabulary>alone</vocabulary>.",
+    "ReadingMnemonic": "The reading for this vocab doesn't follow any rules you learned previously. It's an exception, which means you have to learn the reading separately too. Spend a few moments trying to remember this word, look away for 10 seconds, and then try to recall its reading. Could you do it? Try again, this time in thirty seconds. Did you do it again? Okay, go ahead and move on. You may know it now, though you'll need to recall it again in the next 5-10 minutes if you want to remember it for good.\n\nAlternatively, if you know the reading for the vocab word <ja>一つ</ja> (in the same level as this word), you can know that it uses the same reading!",
+    "Audio": [
+      {
+        "FileName": "一人_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "一人_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "f2ac7ac3-8c88-4bd7-883a-daae4c610173",
+  "Tags": [
+    "-::counting",
+    "source::wani::level::01"
+  ]
+}

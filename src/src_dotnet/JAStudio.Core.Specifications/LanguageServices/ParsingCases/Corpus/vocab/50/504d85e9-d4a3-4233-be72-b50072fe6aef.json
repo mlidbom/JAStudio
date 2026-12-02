@@ -1,0 +1,64 @@
+{
+  "Question": {
+    "Text": "止め",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "stop/discontinuance/cessation | end/finish/conclusion",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "やめ",
+    "とめ"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-059d327ec5183eba50d4697645d58c4e8a7adb3947334f3c741eb06c.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "やめ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 22,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "(a)-stop-(e.g.-in-a-timber-joint,-or-at-the-end-of-a-kanji-stroke) | remaining-(e.g.-poste-restante) | forty-five-degree-angle",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "504d85e9-d4a3-4233-be72-b50072fe6aef",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

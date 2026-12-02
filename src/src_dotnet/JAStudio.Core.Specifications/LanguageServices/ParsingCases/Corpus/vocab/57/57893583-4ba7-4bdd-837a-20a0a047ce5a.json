@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "極",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "very/extremely/exceedingly | 10^48/quindecillion",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ごく"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "numeric"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "yomitan_audio_2025-04-22-21-27-49-870.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ごく",
+      "IsOwned": false
+    },
+    {
+      "Text": "極く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "quite/very | 10^48/quindecillion",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "57893583-4ba7-4bdd-837a-20a0a047ce5a",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

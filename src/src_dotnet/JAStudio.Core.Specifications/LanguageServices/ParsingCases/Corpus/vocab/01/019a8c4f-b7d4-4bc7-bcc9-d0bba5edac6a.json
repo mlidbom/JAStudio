@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "引き出し",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "drawer | withdrawal",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ひきだし"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "抽匣",
+      "IsOwned": false
+    },
+    {
+      "Text": "抽斗",
+      "IsOwned": false
+    },
+    {
+      "Text": "引出し",
+      "IsOwned": false
+    },
+    {
+      "Text": "抽き出し",
+      "IsOwned": false
+    },
+    {
+      "Text": "抽出し",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "drawer | withdrawal-(of-money-from-an-account) | variety-of-knowledge-and-experience-useful-for-handling-things-impromptu",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "4669d708df69b52424d71068b7d8dac9.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "20f7a8fa330c8819e79b039dda990e20.jpg"
+      }
+    ]
+  },
+  "Id": "019a8c4f-b7d4-4bc7-bcc9-d0bba5edac6a",
+  "Tags": [
+    "source::core2000::step08"
+  ]
+}

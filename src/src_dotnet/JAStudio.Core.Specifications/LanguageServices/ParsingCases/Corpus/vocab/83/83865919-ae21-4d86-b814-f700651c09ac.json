@@ -1,0 +1,115 @@
+{
+  "Question": {
+    "Text": "んだ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "is-the-thing/you-know",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "んだ"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-4c60d55cfeb46f85d1acf202cf2dc583d6469322ff6f8f7fe6024a05.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "のだ",
+      "IsOwned": false
+    },
+    {
+      "Text": "のです",
+      "IsOwned": false
+    },
+    {
+      "Text": "んです",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2605,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=lYvIOi8Q3I8\">Cure Dolly:complex endings made easy!　んです、のです、なのです、なんです</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "FollowsAPastTenseStem"
+          }
+        },
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "だもん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "る",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "the-expectation-is-that-.../the-reason-is-that-.../the-fact-is-that-.../the-explanation-is-that-.../it-is-that-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "83865919-ae21-4d86-b814-f700651c09ac",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

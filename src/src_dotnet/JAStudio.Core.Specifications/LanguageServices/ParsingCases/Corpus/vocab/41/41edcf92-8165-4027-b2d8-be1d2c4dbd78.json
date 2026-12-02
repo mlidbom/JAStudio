@@ -1,0 +1,215 @@
+{
+  "Question": {
+    "Text": "てます",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>activity-verb:</tag>{is}-_-ing | _-s-{habitually/recurringly}\n<tag>state-change-verb:</tag> {is/has}-_-{ed} | _-s-{habitually/recurringly}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "います",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "てます"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-43ee1614f861783e9ea5472d0afff0090348ba9065e2d702739441db.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 152,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "firstToken": {
+            "fact": "teFormStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "いでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いでる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いどる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ています",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていらっしゃいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ている",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ております",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ておる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "とる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んどる",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "いでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いでる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いどる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ています",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていらっしゃいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ている",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ております",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ておる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "とる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んどる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "41edcf92-8165-4027-b2d8-be1d2c4dbd78",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

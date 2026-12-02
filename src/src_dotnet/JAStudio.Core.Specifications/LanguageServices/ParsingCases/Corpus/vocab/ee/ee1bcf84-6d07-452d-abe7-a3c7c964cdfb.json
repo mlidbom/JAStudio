@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "けれど",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "but/however/although/though | <tag>s.end:</tag>though/you-know/FYI/you-figure-out-what-I'm-implying",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "けれど"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "けど",
+      "IsOwned": false
+    },
+    {
+      "Text": "けんど",
+      "IsOwned": false
+    },
+    {
+      "Text": "けれども",
+      "IsOwned": false
+    },
+    {
+      "Text": "けども",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 61,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "が",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "but/however/although",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_けれど_けれど_2023-05-03-21-43-20.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ee1bcf84-6d07-452d-abe7-a3c7c964cdfb",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

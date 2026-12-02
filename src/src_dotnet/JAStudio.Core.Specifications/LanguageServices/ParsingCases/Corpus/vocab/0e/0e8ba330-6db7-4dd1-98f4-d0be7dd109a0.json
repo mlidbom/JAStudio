@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "にする",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: {turn/make}-into/be | {judge/view/treat/use}-as | decide-on/choose",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "に",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "にする"
+  ],
+  "PartsOfSpeech": [
+    "expression",
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "ATTS にする (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 622,
+  "TechnicalNotes": "Tentative: Steals the meaning of the に in adverbs forcing this meaning, thus it should take precedence over any preceding adverb compounds, being shown instead of them.",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "0e8ba330-6db7-4dd1-98f4-d0be7dd109a0",
+  "Tags": [
+    "-::TODO::studio::vocab::matching::on-overlap::first-char-steals-focus-from-same-char-in-previous-word",
+    "source::yomitan"
+  ]
+}

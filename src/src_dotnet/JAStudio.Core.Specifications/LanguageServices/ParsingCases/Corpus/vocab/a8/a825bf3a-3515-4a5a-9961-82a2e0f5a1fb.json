@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "ど",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>:pre:</tag> totally/precisely | damn/stupid | <tag>arch:</tag>but/however | even-{though/if}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ど"
+  ],
+  "PartsOfSpeech": [
+    "particle",
+    "prefix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "どう",
+      "IsOwned": false
+    },
+    {
+      "Text": "ド",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 33,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "precisely/exactly/plumb/totally/very-much | damn/stupid/cursed\nbut/however | even-though/even-if",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-04-30-11-20-53-691.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "a825bf3a-3515-4a5a-9961-82a2e0f5a1fb",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

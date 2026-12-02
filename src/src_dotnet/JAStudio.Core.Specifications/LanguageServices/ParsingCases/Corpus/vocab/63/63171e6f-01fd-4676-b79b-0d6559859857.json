@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "あっ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>surprise/recollection/realization:</tag> ah/oh/dang/right! | hey!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あっ"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "アっ",
+      "IsOwned": false
+    },
+    {
+      "Text": "あ",
+      "IsOwned": false
+    },
+    {
+      "Text": "アッ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ア",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 525,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "ah/oh | hey!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_あっ_あっ_2023-09-20-10-36-51.mp3"
+      },
+      {
+        "FileName": "yomitan_audio_2024-06-23-08-24-07-994.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "63171e6f-01fd-4676-b79b-0d6559859857",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

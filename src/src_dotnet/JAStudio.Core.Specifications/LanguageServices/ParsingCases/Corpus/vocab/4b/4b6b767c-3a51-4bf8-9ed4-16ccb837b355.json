@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "じゃ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>s.start:</tag> well-then/then/well/so | bye-then | <tag>s.end:</tag>what-about/how-about\nat/in/by | by-means-of/using/with | as-for | given/considering",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "じゃ"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "copula"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "じゃあ",
+      "IsOwned": false
+    },
+    {
+      "Text": "じゃぁ",
+      "IsOwned": false
+    },
+    {
+      "Text": "じゃー",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1247,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "では",
+      "Disambiguation": ""
+    },
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "では",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "then/well/so/well-then | be/is",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_じゃ_じゃ_2023-08-20-04-11-10.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "4b6b767c-3a51-4bf8-9ed4-16ccb837b355",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

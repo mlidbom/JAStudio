@@ -79,10 +79,28 @@ always runs the latest source: `start_headless_jastudio` builds the source check
    response with the restart notice (`046-telling-magnus-to-restart-jastudio.md`). When the corpus's format changed,
    the old code can't read the new notes, so the fast-forward is made while Anki is closed.
 
+## A change to how the note files are written
+
+Such as a move to another serializer, or to another case of property names: every note file changes, and no value may.
+The move to Compze's System.Text.Json serializer (2026-12-01, source `fb758cdf8`) went this way, within the process above:
+
+1. **Rehearse it first in a haigent's worktree,** on the worktree's own corpus, with the checks below.
+2. **Rewrite every file in the headless JAStudio's corpus worktree,** with the code that reads the old format, such as
+   the store's one-time migration build. That start takes minutes. `dev_scripts\compare-load-times.ps1 -CorpusFolder
+   <the corpus worktree> -ColdRounds 1 -WarmRounds 0 -TimeoutSeconds 1200` runs one start of a source checkout and waits
+   for it.
+3. **Check every file with `diff_the_note_files_as_json`:** each the same as JSON, the change of format aside.
+4. **Show that the new code writes what the rewrite wrote:** stage the rewritten files (`git add -A`), start the headless
+   JAStudio on the new code, run `save_every_note` and `full_rebuild`, and see `git diff` stay empty.
+5. **Commit, and add the commit to the corpus repository's `.git-blame-ignore-revs`,** so that `git blame` skips it.
+6. **Fast-forward Magnus's checkout with Anki closed,** and delete its `.state-store\*.load-cache` files, which the old
+   code wrote. A headless start on his checkout then checks that it loads, and writes the caches anew.
+
 ## In a linked worktree, on a branch
 
 The session goes through the same cycles in its worktree's `src/jas_database`, to check and analyze, and commits
-nothing there without Magnus's permission.
+nothing there without Magnus's permission. A new worktree has no corpus checkout: `dev_scripts/check-out-the-corpus.ps1`
+checks it out at the commit the branch records, from Magnus's clone, in about a minute.
 
 - **What it hands over instead:** what its rebuild changed, analyzed as above, and the edits to the notes the work
   needs, listed in its report and in its commit message. A large migration is code.

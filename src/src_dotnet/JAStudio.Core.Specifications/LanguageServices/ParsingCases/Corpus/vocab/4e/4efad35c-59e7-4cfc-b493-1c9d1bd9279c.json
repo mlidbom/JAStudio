@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "うと",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{if/when}-_-s | \"{will/is}-_/_-s\"",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "う",
+        "Disambiguation": "non-past"
+      },
+      {
+        "Text": "と",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "うと"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-5c2791308eb02fd48661e41b3a009d89627e5b59181d8d092ae61942.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 898,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "required",
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [
+      "questionOverridesForm"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "4efad35c-59e7-4cfc-b493-1c9d1bd9279c",
+  "Tags": [
+    "-::TODO::studio::vocab::matching::require-forbid-quotable-word-suffix",
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "Question": {
+    "Text": "なくなる",
+    "Disambiguation": "irrealis"
+  },
+  "CorpusAnswer": "<tag>{activity/state-change}-verb: </tag> to: stop-_-ing\n<tag>state-verb: </tag> to: stop-being-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ない",
+        "Disambiguation": "irrealis"
+      },
+      {
+        "Text": "くなる",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "なくなる"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-5ab83ddceb4d87de0711924b766f2591bf53cc0612f7c69efdc43860.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 136,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "irrealis"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "無くす",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: be-{lost-(e.g.-luggage)/missing} | {be-used-up/be-run-out/be-exhausted/be-consumed/be-reduced-to-zero/not-occur-any-more} | {disappear-(e.g.-pain)/be-lost-(e.g.-a-dream,-confidence)}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "50a74d8f-cfa8-4311-a586-238e3c6a717d",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

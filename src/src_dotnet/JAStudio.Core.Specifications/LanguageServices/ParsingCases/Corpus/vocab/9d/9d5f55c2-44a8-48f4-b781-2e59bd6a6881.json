@@ -1,0 +1,64 @@
+{
+  "Question": {
+    "Text": "ぞ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "!!!/<tag>{assertion}</tag>/<tag>{emphasis}</tag> | <tag>arch:suff:</tag>か/some",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ぞ"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [
+    "roughMasculine"
+  ],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ゾ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 847,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "adds-force-or-indicates-command",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_ぞ_ぞ_2023-07-25-15-01-03.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "9d5f55c2-44a8-48f4-b781-2e59bd6a6881",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

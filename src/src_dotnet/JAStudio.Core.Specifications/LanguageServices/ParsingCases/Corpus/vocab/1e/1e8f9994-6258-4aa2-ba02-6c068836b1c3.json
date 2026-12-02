@@ -1,0 +1,57 @@
+{
+  "Question": {
+    "Text": "教科",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "subject/course-of-study/curriculum",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "きょうか"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "subject/curriculum",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-03-09-08-21-40-092.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "1e8f9994-6258-4aa2-ba02-6c068836b1c3",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

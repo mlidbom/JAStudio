@@ -1,0 +1,99 @@
+{
+  "Question": {
+    "Text": "れない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "cannot-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "れる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "れない"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-00348a613829a9bb25d741e05e48fd06cce781418808daff31debe14.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "えれない",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "irrealis"
+          }
+        },
+        {
+          "precedingToken": {
+            "fact": "ichidanVerb"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "あれない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "えれない",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "97b56105-44a3-44e4-a891-564defae3e41",
+  "Tags": [
+    "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
+    "source::jastudio"
+  ]
+}

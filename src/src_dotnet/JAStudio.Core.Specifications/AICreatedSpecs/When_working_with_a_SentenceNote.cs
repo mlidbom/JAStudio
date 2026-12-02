@@ -16,7 +16,7 @@ public class When_working_with_a_SentenceNote : SpecificationStartingWithAnEmpty
 
       [XF] public void the_question_is_set() => _sentence.GetQuestion().Must().Be("これは本です。");
       [XF] public void the_answer_is_set() => _sentence.GetAnswer().Must().Be("This is a book.");
-      [XF] public void it_has_an_id() => _sentence.GetId().Must().NotBeNull();
+      [XF] public void it_has_an_id() => _sentence.Id.Must().NotBeNull();
    }
 
    public class given_an_answer_with_html : When_working_with_a_SentenceNote
@@ -25,8 +25,8 @@ public class When_working_with_a_SentenceNote : SpecificationStartingWithAnEmpty
 
       public given_an_answer_with_html()
       {
-         _sentence = new SentenceNote(NoteServices);
-         _sentence.SourceData.Answer.Set("<b>This</b> is a <i>book</i>.");
+         _sentence = new SentenceNote(NoteServices, "これは本です。");
+         _sentence.SourceData.SetAnswer("<b>This</b> is a <i>book</i>.");
       }
 
       [XF] public void GetAnswer_strips_bold_tags() => _sentence.GetAnswer().Must().NotContain("<b>");
@@ -38,7 +38,7 @@ public class When_working_with_a_SentenceNote : SpecificationStartingWithAnEmpty
    {
       readonly SentenceNote _sentence;
 
-      public given_a_new_sentence_with_default_configuration() => _sentence = new SentenceNote(NoteServices);
+      public given_a_new_sentence_with_default_configuration() => _sentence = new SentenceNote(NoteServices, "これは本です。");
 
       [XF] public void HighlightedWords_is_empty() => _sentence.Configuration.HighlightedWords.Must().BeEmpty();
       [XF] public void IncorrectMatches_is_empty() => _sentence.Configuration.IncorrectMatches.Get().Must().BeEmpty();

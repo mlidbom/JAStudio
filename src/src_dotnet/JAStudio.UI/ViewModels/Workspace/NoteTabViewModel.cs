@@ -4,16 +4,20 @@ using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.Abstractions;
 using JAStudio.Core;
+using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
+using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.Studying.StudyNotes;
 using JAStudio.Core.TaskRunners;
+using JAStudio.Core.UI.Shortcuts;
 using JAStudio.Core.UI.Web;
 using JAStudio.UI.Menus;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
-using JAStudio.Core.UI.Shortcuts;
 using JAStudio.UI.ViewModels.Workspace.Editors;
 using JAStudio.UI.ViewModels.Workspace.NotePages;
 using JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
@@ -43,7 +47,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    readonly IUIThreadDispatcher _uiThread;
    readonly NoteViewShortcuts _noteViewShortcuts;
    readonly NoteTabHistory _history;
-   readonly List<IDisposable> _subscriptions;
+   readonly TeventsObservedOnTheUIThread _observedTevents;
 
    /// <summary>Whether the tab has been shown, and so has loaded its page. Until then there is no page to become outdated.</summary>
    bool _hasBeenShown;
@@ -73,7 +77,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    /// <summary>Whether the shown note's page is its card's page, in the view's web view, rather than a page in Avalonia (<see cref="NotePage"/>).</summary>
    public bool ShowsTheCardPage => NotePage is null;
 
-   public NoteTabViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services, NoteId firstNote)
+   public NoteTabViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services, EntityId firstNote)
    {
       _workspace = workspace;
       _services = services;
@@ -85,31 +89,34 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
       var collection = services.CoreApp.Collection;
       //refactor: ChangesThatOutdateNotePages, in Core, names these same changes for the card pages that Anki shows (CardLayout). The tab lists
       //   them itself because it does more on each than reload its page, such as refreshing its editors: one place should say what outdates a page.
-      _subscriptions =
-      [
-         collection.NoteUpdated.Subscribe(ShowTheChangeIfItsTheShownNote),
-         collection.StudyNoteChanged.Subscribe(ShowTheChangeIfItsTheShownNote),
-         collection.NoteDeleted.Subscribe(note => _uiThread.PostToUIThread(() => LeaveTheNotesThatLeftTheCollection(it => it.Equals(note.GetId())))),
-         collection.ReloadedFromBackend.Subscribe(_ => _uiThread.PostToUIThread(() =>
-         {
-            LeaveTheNotesThatLeftTheCollection(it => collection.NoteFromNoteId(it) is null);
-            PageBecameOutdated();
-            CreateTheEditorSectionForTheShownNote();
-         })),
-         services.CoreApp.Config.Changed.Subscribe(_ =>
-         {
-            PageBecameOutdated();
-            _uiThread.PostToUIThread(() => EditorSection?.Refresh());
-         })
-      ];
+      _observedTevents = new TeventsObservedOnTheUIThread(services, observe => observe
+                                                                      .ForTeventsOfEachUnitOfWork<INoteTevent>(ShowTheChangesOfAUnitOfWork)
+                                                                      .ForTevent<IStudyNoteChanged>(it => ShowTheChangeIfItsTheShownNote([it.NoteId]))
+                                                                      .ForTevent<ICollectionReloaded>(_ =>
+                                                                       {
+                                                                          LeaveTheNotesThatLeftTheCollection(it => collection.NoteFromNoteId(it) is null);
+                                                                          PageBecameOutdated();
+                                                                          CreateTheEditorSectionForTheShownNote();
+                                                                       })
+                                                                      .ForTevent<IConfigurationChanged>(_ => ShowTheChange()));
       return;
 
-      void ShowTheChangeIfItsTheShownNote(JPNote note)
+      void ShowTheChangesOfAUnitOfWork(IReadOnlyList<INoteTevent> changes)
       {
-         if(!IsShowing(note)) return;
+         var deletedNotes = changes.OfType<INoteTevent.Deleted>().Select(it => it.NoteId).ToHashSet();
+         if(deletedNotes.Count > 0) LeaveTheNotesThatLeftTheCollection(deletedNotes.Contains);
+         ShowTheChangeIfItsTheShownNote(changes.Select(it => it.NoteId).Except(deletedNotes));
+      }
 
+      void ShowTheChangeIfItsTheShownNote(IEnumerable<EntityId> changedNotes)
+      {
+         if(changedNotes.Contains(ShownNoteId)) ShowTheChange();
+      }
+
+      void ShowTheChange()
+      {
          PageBecameOutdated();
-         _uiThread.PostToUIThread(() => EditorSection?.Refresh());
+         EditorSection?.Refresh();
       }
    }
 
@@ -121,9 +128,9 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
 
    /// <summary>
    /// Raised when the page no longer shows the current state, so it must be reloaded:<br/>
-   /// the note on it was updated, its study-note in Anki changed, such as its tags, the collection was loaded again,<br/>
+   /// a unit of work changed the note on it, its study-note in Anki changed, such as its tags, the collection was loaded again,<br/>
    /// or a setting changed, such as how sentence breakdowns are shown.<br/>
-   /// It's raised on the thread that made the change, or, for a tab that was hidden, when the tab is shown.
+   /// It's raised on the UI thread once the change has committed, or, for a tab that was hidden, when the tab is shown.
    /// </summary>
    public event Action? PageOutdated;
 
@@ -134,7 +141,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    /// Shows <paramref name="note"/> after the one shown, as following a link on the page does: going back shows the note shown now. Showing the note<br/>
    /// already shown changes nothing.
    /// </summary>
-   public void ShowNote(NoteId note)
+   public void ShowNote(EntityId note)
    {
       if(note.Equals(ShownNoteId)) return;
 
@@ -228,18 +235,18 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
       OpenNoteInBackgroundTab(CardServerUrl.NoteIdOfPage(pageUrl) ?? throw new ArgumentException($"{pageUrl} is no note's page.", nameof(pageUrl)));
 
    /// <summary>Opens <paramref name="note"/> in a new tab without showing it, as middle-clicking a link to it on the page does.</summary>
-   public void OpenNoteInBackgroundTab(NoteId note) => _workspace.OpenNoteInBackgroundTab(note);
+   public void OpenNoteInBackgroundTab(EntityId note) => _workspace.OpenNoteInBackgroundTab(note);
 
    [RelayCommand]
    public void Close() => _workspace.CloseTab(this);
 
    /// <summary>Unsubscribes from the notifications that tell the tab its page is outdated. Called when the tab is closed.</summary>
-   public void Dispose() => _subscriptions.ForEach(it => it.Dispose());
+   public void Dispose() => _observedTevents.Dispose();
 
-   internal bool IsShowing(JPNote note) => note.GetId().Equals(ShownNoteId);
+   internal bool IsShowing(JPNote note) => note.Id.Equals(ShownNoteId);
 
    /// <summary>The id of the note the tab shows.</summary>
-   internal NoteId ShownNoteId => _history.Shown;
+   internal EntityId ShownNoteId => _history.Shown;
 
    /// <summary>Called by the workspace when this tab became, or stopped being, its <see cref="WorkspaceViewModel.SelectedTab"/>.</summary>
    internal void SelectionChanged()
@@ -256,7 +263,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    /// After notes left the collection, deleted or gone after a reload, the tab closes if it shows one of them, and otherwise forgets them, so that going<br/>
    /// back or forward never reaches one.
    /// </summary>
-   void LeaveTheNotesThatLeftTheCollection(Func<NoteId, bool> leftTheCollection)
+   void LeaveTheNotesThatLeftTheCollection(Func<EntityId, bool> leftTheCollection)
    {
       if(leftTheCollection(ShownNoteId))
       {
@@ -348,9 +355,9 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    void CreateTheEditorSectionForTheShownNote() =>
       EditorSection = TheShownNote() switch
       {
-         VocabNote vocab => new VocabEditorSectionViewModel(_services, vocab.GetId(), PageBecameOutdated, _workspace.EditNote),
-         KanjiNote kanji => new KanjiEditorSectionViewModel(_services, kanji.GetId()),
-         SentenceNote sentence => new SentenceEditorSectionViewModel(_services, sentence.GetId(), this),
+         VocabNote vocab => new VocabEditorSectionViewModel(_services, vocab.Id, PageBecameOutdated, _workspace.EditNote),
+         KanjiNote kanji => new KanjiEditorSectionViewModel(_services, kanji.Id),
+         SentenceNote sentence => new SentenceEditorSectionViewModel(_services, sentence.Id, this),
          var note => throw new InvalidOperationException($"No editors exist for notes of type {note.GetType().Name}.")
       };
 

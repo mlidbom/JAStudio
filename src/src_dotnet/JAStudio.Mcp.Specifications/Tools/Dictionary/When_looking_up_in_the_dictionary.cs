@@ -36,7 +36,7 @@ public class When_looking_up_in_the_dictionary : McpServerSpecification
       public the_vocab_要する_by_its_id()
       {
          var vocab = CreateVocab("要する", "to require", "ようする");
-         _lookup = ResultOf<DictionaryLookup>(LookUp(new Dictionary<string, object?> { ["vocabNoteId"] = vocab.GetId().ToString() }));
+         _lookup = ResultOf<DictionaryLookup>(LookUp(new Dictionary<string, object?> { ["vocabNoteId"] = vocab.Id.ToString() }));
       }
 
       [XF] public void the_one_entry_found_has_the_kanji_form_要する() => _lookup.Entries.Single().KanjiForms.Must().SequenceEqual(["要する"]);
@@ -49,7 +49,7 @@ public class When_looking_up_in_the_dictionary : McpServerSpecification
       public giving_both_a_word_and_a_vocabs_id()
       {
          var vocab = CreateVocab("要する", "to require", "ようする");
-         _result = LookUp(new Dictionary<string, object?> { ["word"] = "要する", ["vocabNoteId"] = vocab.GetId().ToString() });
+         _result = LookUp(new Dictionary<string, object?> { ["word"] = "要する", ["vocabNoteId"] = vocab.Id.ToString() });
       }
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);

@@ -71,7 +71,7 @@ public sealed partial class ParsingCaseFile
       var configuration = ((SentenceDto)sentence.ToDto()).Configuration;
       var content = new Content
                     {
-                       SentenceId = sentence.GetId().Value,
+                       SentenceId = sentence.Id.Value,
                        Sentence = sentence.Question.WithInvisibleSpace().Replace(StringExtensions.InvisibleSpace.ToString(), SentenceQuestionField.WordBreakTag),
                        Why = parsingCaseOfTheCorpus.Why,
                        Configuration = configuration.HighlightedWords.Count + configuration.IncorrectMatches.Count + configuration.HiddenMatches.Count > 0 ? configuration : null,

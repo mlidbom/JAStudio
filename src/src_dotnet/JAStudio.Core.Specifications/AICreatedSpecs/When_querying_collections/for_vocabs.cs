@@ -1,6 +1,7 @@
-using System.Linq;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
 
@@ -12,13 +13,15 @@ public class for_vocabs : SpecificationStartingWithAnEmptyCollection, IAIGenerat
 {
    public class given_three_vocabs : for_vocabs
    {
-      readonly VocabNote _vocab1;
-      readonly VocabNote _vocab2;
+      readonly ITaggregateReference<VocabNote> _vocab1Reference;
+      VocabNote _vocab1 => _vocab1Reference.Current;
+      readonly ITaggregateReference<VocabNote> _vocab2Reference;
+      VocabNote _vocab2 => _vocab2Reference.Current;
 
       public given_three_vocabs()
       {
-         _vocab1 = CreateVocab("食べる", "to eat", "たべる");
-         _vocab2 = CreateVocab("本", "book", "ほん");
+         _vocab1Reference = CreateVocab("食べる", "to eat", "たべる").Reference();
+         _vocab2Reference = CreateVocab("本", "book", "ほん").Reference();
          CreateVocab("走る", "to run", "はしる");
       }
 
@@ -32,7 +35,7 @@ public class for_vocabs : SpecificationStartingWithAnEmptyCollection, IAIGenerat
          GetService<VocabCollection>().WithQuestion("存在しない").Must().BeEmpty();
 
       [XF] public void WithIdOrNone_returns_the_correct_note() =>
-         GetService<VocabCollection>().WithIdOrNone(_vocab1.GetId()).Must().Be(_vocab1);
+         GetService<VocabCollection>().WithIdOrNone(_vocab1.Id).Must().Be(_vocab1);
    }
 
    public class given_a_vocab_with_a_form_added : for_vocabs
@@ -40,7 +43,7 @@ public class for_vocabs : SpecificationStartingWithAnEmptyCollection, IAIGenerat
       public given_a_vocab_with_a_form_added()
       {
          var vocab = CreateVocab("食べる", "to eat", "たべる");
-         vocab.Forms.Add("食う");
+         vocab.Edit(it => it.Forms.Add("食う"));
       }
 
       [XF] public void WithQuestion_does_not_find_by_form_value() =>

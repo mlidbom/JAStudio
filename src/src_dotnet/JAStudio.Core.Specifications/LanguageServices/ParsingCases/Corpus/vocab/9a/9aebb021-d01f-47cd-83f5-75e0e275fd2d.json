@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "天気",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "weather",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "てんき"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 39,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "weather/the-elements | fair-weather/fine-weather",
+    "Mnemonic": "What is the <kanji>heaven</kanji> <kanji>energy</kanji>? If you think about it, that's all the stuff that falls on us from the sky. Lightning, rain, snow, hail... What is all of that? It's the <vocabulary>weather</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
+      {
+        "FileName": "天気_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "天気_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "9aebb021-d01f-47cd-83f5-75e0e275fd2d",
+  "Tags": [
+    "source::wani::level::04"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "かもしれない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "may/might/perhaps/may-be/possibly",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "かも",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "知れない",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "かもしれない"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "かも知れない",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 196,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "かもしれません",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "かもしれません",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "かも知れません",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "may/might/perhaps/may-be/possibly",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_かもしれない_かも知れない_2023-07-20-15-39-07.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "337638ce-6f3b-4e9b-8df8-1f1c9fb356fa",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

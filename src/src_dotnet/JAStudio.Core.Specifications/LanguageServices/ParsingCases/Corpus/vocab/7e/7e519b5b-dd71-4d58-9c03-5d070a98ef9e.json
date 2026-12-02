@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "何だ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "what-is? | what-the!? | oh!/well-now!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "何",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": [
+      {
+        "Text": "なの",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "Readings": [
+    "なんだ"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "なんだ",
+      "IsOwned": false
+    },
+    {
+      "Text": "なあんだ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 272,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "what!/oh | what-the-heck/what-the/damn",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_なんだ_何だ_2023-08-19-15-22-54.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "7e519b5b-dd71-4d58-9c03-5d070a98ef9e",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

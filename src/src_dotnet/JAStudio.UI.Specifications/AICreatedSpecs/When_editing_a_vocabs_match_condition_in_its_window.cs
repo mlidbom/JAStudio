@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core;
 using JAStudio.Core.LanguageServices.Parsing;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
@@ -28,22 +29,26 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_editing_a_vocabs_match_condition_in_its_window : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly VocabNote _vocab;
+   readonly ITaggregateReference<VocabNote> _vocabReference;
+   VocabNote _vocab => _vocabReference.Current;
    readonly VocabEditorSectionViewModel _editor;
+
+   /// <summary>The vocab's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
+   VocabEditorSectionViewModel TheEditor => OnceCaughtUp(_editor);
    readonly MatchConditionWindowViewModel _window;
    readonly List<string> _vocabWhoseSentencesWereReparsed = [];
    ConditionTextsEditorViewModel? _editorOpenedByTheMenu;
 
    protected When_editing_a_vocabs_match_condition_in_its_window()
    {
-      _vocab = CreateVocab("てよろしい", "may", "てよろしい");
+      _vocabReference = CreateVocab("てよろしい", "may", "てよろしい").Reference();
       _editor = Edit<VocabEditorSectionViewModel>(_vocab);
       _window = new MatchConditionWindowViewModel(GetService<TemporaryServiceCollection>(), _vocab, _ => {}, vocab => _vocabWhoseSentencesWereReparsed.AddRange(vocab.Select(it => it.GetQuestion())));
    }
 
    ConditionTreeEditorViewModel Tree => _window.MatchConditionEditor;
 
-   List<string> TheMatchingTabsCode() => [.. _editor.MatchingConfig.MatchCondition.Lines.Select(it => it.Text)];
+   List<string> TheMatchingTabsCode() => [.. TheEditor.MatchingConfig.MatchCondition.Lines.Select(it => it.Text)];
 
    List<string> Lines() => [..Tree.Lines[0].ThisAndAllBelow().Select(it => it.Text)];
 
@@ -77,7 +82,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
 
    /// <summary>Waits for the reparse after a change, the window's after a change in the tree, or the Matching tab's after one on the tab.</summary>
    void WaitForTheReparseToFinish() =>
-      SpinWait.SpinUntil(() => !_window.SentencesReparser.IsReparsingSentences && !_editor.SentencesReparser.IsReparsingSentences, TimeSpan.FromMinutes(1)).Must().BeTrue();
+      KeepRunningTheUIThreadUntil(() => !_window.SentencesReparser.IsReparsingSentences && !TheEditor.SentencesReparser.IsReparsingSentences, TimeSpan.FromMinutes(1)).Must().BeTrue();
 
    public class for_a_vocab_with_no_match_condition : When_editing_a_vocabs_match_condition_in_its_window
    {
@@ -234,7 +239,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
    public class after_the_match_condition_is_changed_elsewhere : When_editing_a_vocabs_match_condition_in_its_window
    {
       public after_the_match_condition_is_changed_elsewhere() =>
-         _vocab.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb)));
+         _vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb))));
 
       [XF] public void the_tree_shows_it_only_once_the_window_is_activated() => Lines().Must().SequenceEqual(["// A word matches the vocab when each of these holds:"]);
 

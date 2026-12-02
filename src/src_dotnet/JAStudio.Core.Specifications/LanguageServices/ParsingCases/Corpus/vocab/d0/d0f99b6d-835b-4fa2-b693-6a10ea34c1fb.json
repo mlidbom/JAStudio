@@ -1,0 +1,181 @@
+{
+  "Question": {
+    "Text": "えてる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "is-{continuously/over-time}-able-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てる",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "えてる"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-2dc803262f865d859225e1a6784c572f197f0017b01e96b0a754a8f6.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "べてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "けてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "せてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "ててる",
+      "IsOwned": true
+    },
+    {
+      "Text": "ねてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "へてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "めてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "れてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "げてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "ぜてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "でてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "ぺてる",
+      "IsOwned": true
+    },
+    {
+      "Text": "べている",
+      "IsOwned": false
+    },
+    {
+      "Text": "えている",
+      "IsOwned": false
+    },
+    {
+      "Text": "けている",
+      "IsOwned": false
+    },
+    {
+      "Text": "せている",
+      "IsOwned": false
+    },
+    {
+      "Text": "てている",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねている",
+      "IsOwned": false
+    },
+    {
+      "Text": "へている",
+      "IsOwned": false
+    },
+    {
+      "Text": "めている",
+      "IsOwned": false
+    },
+    {
+      "Text": "れている",
+      "IsOwned": false
+    },
+    {
+      "Text": "げている",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぜている",
+      "IsOwned": false
+    },
+    {
+      "Text": "でている",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぺている",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 100,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "StartsInAGodanPotentialForm"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "d0f99b6d-835b-4fa2-b693-6a10ea34c1fb",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

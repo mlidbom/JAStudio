@@ -1,0 +1,95 @@
+{
+  "Question": {
+    "Text": "之",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "this/this-one",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "これ"
+  ],
+  "PartsOfSpeech": [
+    "pronoun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "惟",
+      "IsOwned": false
+    },
+    {
+      "Text": "是れ",
+      "IsOwned": false
+    },
+    {
+      "Text": "此れ",
+      "IsOwned": false
+    },
+    {
+      "Text": "之れ",
+      "IsOwned": false
+    },
+    {
+      "Text": "維",
+      "IsOwned": false
+    },
+    {
+      "Text": "是",
+      "IsOwned": false
+    },
+    {
+      "Text": "これ",
+      "IsOwned": false
+    },
+    {
+      "Text": "此",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "this/this-one | this-person | now/this-point-(in-time) | here | used-to-stress-the-subject-of-a-sentence | I/me",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.\n\nNote that this is almost always written in kana in modern Japanese.",
+    "ReadingMnemonic": "This has the same reading as the kanji you learned, meaning you know the reading!",
+    "Audio": [
+      {
+        "FileName": "Wani_8177_これ_male.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "Wani_8177_これ_female.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e9a767e6-3b41-4037-aee4-23acf8108394",
+  "Tags": [
+    "source::wani::level::55"
+  ]
+}

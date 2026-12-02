@@ -1,0 +1,104 @@
+{
+  "Question": {
+    "Text": "ちゃった",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "ended-up-_ing/unfortunately-_-{ed}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ちゃう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ちゃった"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 227,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "ちまった",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てしまいました",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てしまった",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "ちまった",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てしまいました",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てしまった",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "じゃった",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": [
+      {
+        "Text": "ちゃってた",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "finished-doing/did-completely",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-02-21-19-07-27-977.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "84d5f17c-57a4-448f-901f-a5083da82fec",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

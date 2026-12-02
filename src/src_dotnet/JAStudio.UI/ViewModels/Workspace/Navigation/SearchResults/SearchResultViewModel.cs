@@ -3,7 +3,6 @@ using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Compze.Contracts;
 using JAStudio.Core.Note;
-using JAStudio.Core.Note.Tagging;
 using JAStudio.Core.SysUtils;
 using JAStudio.UI.Utils;
 
@@ -42,7 +41,7 @@ abstract class SearchResultViewModel(JPNote note) : ObservableObject
    /// </summary>
    public void ShowTheCurrentDataOf(JPNote note)
    {
-      Contract.Argument.Assert(note.GetId() == Note.GetId(), () => $"A row shows one note, {Note.GetId()}, and can't be made to show the note {note.GetId()}.");
+      Contract.Argument.Assert(note.Id == Note.Id, () => $"A row shows one note, {Note.Id}, and can't be made to show the note {note.Id}.");
       Note = note;
       TellTheGridThatEveryValueChanged();
    }

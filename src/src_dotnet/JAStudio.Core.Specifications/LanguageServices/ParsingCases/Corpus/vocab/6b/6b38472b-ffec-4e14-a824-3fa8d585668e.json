@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "込む",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag title=\"after masu stem\">suff:</tag>{go-into | become-completely | do-thoroughly}\nto-be: {complex/intricate | crowded/packed<tag>(usu:<ja>混む</ja>)</tag>} ",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "こむ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "籠む",
+      "IsOwned": false
+    },
+    {
+      "Text": "混む",
+      "IsOwned": false
+    },
+    {
+      "Text": "篭む",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "込める",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to-be:{crowded/packed} | to-be:complex | to-go-into/to-put-into/to-remain-(seated)/to-be-plunged-into-(silence)/to-do-thoroughly | to-do-intently | to-continue-in-the-same-state",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>crowded</kanji> and the verb vocab version is <vocabulary>to be crowded</vocabulary>.",
+    "ReadingMnemonic": "Lucky for you, the reading you learned with the kanji is the one you use here.",
+    "Audio": [
+      {
+        "FileName": "込む_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "込む_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6b38472b-ffec-4e14-a824-3fa8d585668e",
+  "Tags": [
+    "source::wani::level::32"
+  ]
+}

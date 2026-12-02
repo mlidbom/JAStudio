@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "替える",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} replace-with-sth-new | substitute-sth-for-sth-else | exchange/convert-into",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かえる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "換える",
+      "IsOwned": false
+    },
+    {
+      "Text": "代える",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "代える",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "変える",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "換える",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} replace | exchange/interchange | substitute",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>replace</kanji> so the verb vocab version is <vocabulary>to replace</vocabulary>. You know that you're doing the replacing because of the <reading>air</reading> (<ja>える</ja>). You're replacing the air as quickly as you can because if you don't you wouldn't be able to breathe in this small room.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
+      {
+        "FileName": "替える_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "替える_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "8dd853e9-783d-4006-92b6-d460b0e0e53b",
+  "Tags": [
+    "source::wani::level::25"
+  ]
+}

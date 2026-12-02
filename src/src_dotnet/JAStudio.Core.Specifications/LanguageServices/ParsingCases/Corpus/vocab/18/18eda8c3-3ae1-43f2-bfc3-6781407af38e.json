@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "振り",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "appearance/behaviour | pretence/show | swinging/waving | <tag>ctr:</tag>swings/waves",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ふり"
+  ],
+  "PartsOfSpeech": [
+    "counter"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "風",
+      "IsOwned": false
+    },
+    {
+      "Text": "ふり",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 25,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "触り",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "swing/shake/wave/swinging | appearance/behaviour | pretence-(pretense)/show/pretending-(to) | going-to-restaurant,-hotel-etc.-without-a-reservation-or-introduction | move-(dance)/postures | lead-in-(e.g.-to-a-running-joke,-asking-a-question)/lead-up | unsewn-part-of-a-hanging-sleeve-on-a-traditional-Japanese-woman's-garment | counter-for-swords,-blades,-etc. | not-wearing-underwear-or-pants",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_ふり_振り_2023-08-29-15-26-36.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "18eda8c3-3ae1-43f2-bfc3-6781407af38e",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

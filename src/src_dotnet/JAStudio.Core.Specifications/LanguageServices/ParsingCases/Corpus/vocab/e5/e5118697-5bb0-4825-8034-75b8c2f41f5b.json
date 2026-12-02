@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "さっき",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "earlier/a-little-while-ago/just-now",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "さっき"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "先",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 121,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "a-short-while-ago/a-moment-ago/just-now/some-time-ago",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "9be146c0cf68304fdc9816be243fa7ad.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e5118697-5bb0-4825-8034-75b8c2f41f5b",
+  "Tags": [
+    "source::core2000::step07"
+  ]
+}

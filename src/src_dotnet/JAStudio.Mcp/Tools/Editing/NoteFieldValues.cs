@@ -13,7 +13,7 @@ namespace JAStudio.Mcp.Tools.Editing;
 /// the difference between its values before and after (<see cref="ChangesTo"/>).
 /// </summary>
 /// <remarks>
-/// A sentence has one value more, <c>parsingCase</c>, which no editable field holds: null when the sentence isn't a parsing case, or else how it<br/>
+/// A sentence has one value more, <c>ParsingCase</c>, which no editable field holds: null when the sentence isn't a parsing case, or else how it<br/>
 /// compares with what its case expects (<see cref="ParsingCaseStateReported"/>). So a command that makes it a parsing case, accepts what it parses<br/>
 /// to or makes it an ordinary sentence again reports a change, and so does an edit that changes how a parsing case's sentence parses.
 /// </remarks>
@@ -27,10 +27,10 @@ sealed class NoteFieldValues
    public static NoteFieldValues Of(EditableNote note) =>
       new([.. note.Fields.Select(it => new FieldValue(it.Name, FieldValueJson.JsonOf(it.Read()))), .. WhatNoEditableFieldHoldsOf(note.Note)]);
 
-   /// <summary>The values of <paramref name="note"/> that an edit or a command can change and no editable field holds: a sentence's <c>parsingCase</c>.</summary>
+   /// <summary>The values of <paramref name="note"/> that an edit or a command can change and no editable field holds: a sentence's <c>ParsingCase</c>.</summary>
    static IEnumerable<FieldValue> WhatNoEditableFieldHoldsOf(JPNote note) =>
       note is SentenceNote sentence
-         ? [new FieldValue("parsingCase", sentence.ParsingCase != null ? FieldValueJson.JsonOf(ParsingCaseStateReported.Of(sentence)) : null)]
+         ? [new FieldValue("ParsingCase", sentence.ParsingCase != null ? FieldValueJson.JsonOf(ParsingCaseStateReported.Of(sentence)) : null)]
          : [];
 
    /// <summary>Each field whose value in <paramref name="later"/>, the values of the same note at a later moment, differs from its value here, in the order of the note's fields.</summary>

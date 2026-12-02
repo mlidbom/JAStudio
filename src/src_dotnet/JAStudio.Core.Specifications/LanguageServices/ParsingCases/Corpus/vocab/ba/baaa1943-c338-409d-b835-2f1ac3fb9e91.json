@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "だめ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "no-good/useless/broken | hopelesss/wasted/in-wain | must-not/cannot/not-allowed | no!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "だめ"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "駄目_b.mp3",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "駄目_g.mp3",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ダメ",
+      "IsOwned": false
+    },
+    {
+      "Text": "駄目",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 47,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "no-good/not-serving-its-purpose/useless/broken | hopeless/wasted/in-vain/purposeless | cannot/must-not/not-allowed | neutral-point-(in-go)/intersection-owned-by-neither-player-at-the-end-of-a-game",
+    "Mnemonic": "If something is <kanji>burdensome</kanji> to the <kanji>eye</kanji> (when you look at it), you know that that thing is <vocabulary>not good</vocabulary> or <vocabulary>hopeless</vocabulary>. Just look at that burdensome thing with your eye. This can also mean <vocabulary>not allowed</vocabulary>. Parents say this to their kids all the time.",
+    "ReadingMnemonic": "The readings are the readings you learned with the kanji.",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "baaa1943-c338-409d-b835-2f1ac3fb9e91",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

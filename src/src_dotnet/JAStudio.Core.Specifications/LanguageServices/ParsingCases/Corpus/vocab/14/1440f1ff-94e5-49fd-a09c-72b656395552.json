@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "驚く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to-be: surprised/astonished/taken-aback/startled",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おどろく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "愕く",
+      "IsOwned": false
+    },
+    {
+      "Text": "駭く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 35,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "驚かす",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to-be: surprised/astonished",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>surprised</kanji>, so the verb vocab version is <vocabulary>to be surprised</vocabulary>.",
+    "ReadingMnemonic": "What are you so surprised by? Your friend's <reading>odor</reading> (<ja>おどろ</ja>). Think of a friend that you wouldn't expect to be so smelly. Then, be surprised by the odor. Eww, bro, you have to take a shower.",
+    "Audio": [
+      {
+        "FileName": "驚く_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "驚く_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "1440f1ff-94e5-49fd-a09c-72b656395552",
+  "Tags": [
+    "source::wani::level::31"
+  ]
+}

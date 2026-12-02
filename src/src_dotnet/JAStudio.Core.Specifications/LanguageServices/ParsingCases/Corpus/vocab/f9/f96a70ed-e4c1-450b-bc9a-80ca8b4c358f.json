@@ -1,0 +1,84 @@
+{
+  "Question": {
+    "Text": "遅い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "late-in-the-{day/night}  | late/behind/overdue | too-late | slow/sluggish",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おそい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "遲い",
+      "IsOwned": false
+    },
+    {
+      "Text": "晩い",
+      "IsOwned": false
+    },
+    {
+      "Text": "鈍い",
+      "IsOwned": false
+    },
+    {
+      "Text": "おっせぇ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 68,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "く",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "slow/time-consuming/sluggish | late-(in-the-day)/towards-the-end-(of-the-day-or-night)/until-a-time-far-into-the-day-or-night | later-(than-expected-or-usual)/late/behind-schedule/behind-time/tardy/overdue/unpunctual | too-late/having-missed-the-boat | dull/stupid",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>slow</kanji>? It's <vocabulary>slow</vocabulary> (or, if you're slow, you're probably <vocabulary>late</vocabulary>, too).",
+    "ReadingMnemonic": "How <vocabulary>slow</vocabulary> are you? You are <reading>oh so</reading> slow (<ja>おそ</ja>).",
+    "Audio": [
+      {
+        "FileName": "遅い_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "遅い_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "f96a70ed-e4c1-450b-bc9a-80ca8b4c358f",
+  "Tags": [
+    "source::wani::level::37"
+  ]
+}

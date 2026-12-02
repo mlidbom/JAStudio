@@ -1,0 +1,91 @@
+{
+  "Question": {
+    "Text": "知らん",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "_-don't-know | unknown/strange | I-don't-care/whatever",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "知る",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "しらない"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-a2cf0ad9b051825083a7b9b34265134a6a9a886d9f084f6e0a7c819a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "知らない",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 22,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "followingToken": {
+              "surface": {
+                "startsWithOneOf": [
+                  "た"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "fc8e304a-6a77-4286-b8b5-e2de0db56c1a",
+  "Tags": [
+    "-::vocab::matching::uses::suffix-is-not",
+    "source::jastudio"
+  ]
+}

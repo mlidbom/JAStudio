@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
 using MemoryPack;
@@ -36,5 +36,5 @@ public partial class ParsingCaseResultDto
       };
 
    static ParsedMatch ToParsedMatch(ParsedMatchDto match) =>
-      new(match.Variant, match.StartIndex, match.IsDisplayed, match.ParsedForm, match.VocabId.HasValue ? VocabId.Shared(match.VocabId.Value) : null);
+      new(match.Variant, match.StartIndex, match.IsDisplayed, match.ParsedForm, match.VocabId.HasValue ? new EntityId(match.VocabId.Value) : null);
 }

@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "ました",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>pol:</tag> <tag>{past-tense}</tag>/_-ed",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ました"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-ed1fe64e405c00384d0bb235ad4668096e5873378d51d93e26db6840.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 2383,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "used to indicate respect for the listener (or reader)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "2fc554c4-3ab8-4755-91a9-5ec2a38a5dde",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

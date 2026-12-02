@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "嫌",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "disliking/not-wanting/unwilling | unpleasant/nasty/disgusting | no!/stop!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いや"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "厭や",
+      "IsOwned": false
+    },
+    {
+      "Text": "厭",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 81,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "disagreeable/detestable/unpleasant/reluctant",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well. The vocab has the added meanings of <vocabulary>eww</vocabulary>, <vocabulary>gross</vocabulary>, and even <vocabulary>reluctant</vocabulary>.",
+    "ReadingMnemonic": "The reading for this word is pretty weird. It's different than the <ja>嫌い</ja> word you will see in this level too. It is <ja><reading>いや</reading></ja>, so when you think of something you dislike, just think \"<reading>iyah</reading>, I dislike it.\" Also, think about that <vocabulary>eww</vocabulary> feeling it gives you when you think of the thing you dislike most.",
+    "Audio": [
+      {
+        "FileName": "嫌_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "嫌_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "94c49b11-742a-4d6d-ba1d-f20b96ff0b50",
+  "Tags": [
+    "source::wani::level::20"
+  ]
+}

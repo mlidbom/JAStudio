@@ -1,0 +1,66 @@
+{
+  "Question": {
+    "Text": "ラジオ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "radio",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ラジオ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ラヂオ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 15,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "radio",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "d65b207191845762694b4f89f4645e9b.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "9f89497411c77ad08e877e5394ed878a.jpg"
+      }
+    ]
+  },
+  "Id": "6987fccb-3ce4-44d1-8b63-ff3a111848e8",
+  "Tags": [
+    "source::core2000::step05"
+  ]
+}

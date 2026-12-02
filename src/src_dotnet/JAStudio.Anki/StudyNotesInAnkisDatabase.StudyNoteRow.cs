@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Anki;
-using JAStudio.Core.Note;
 using JAStudio.Core.Studying.StudyNotes;
 
 namespace JAStudio.Anki;
@@ -22,17 +22,17 @@ public static partial class StudyNotesInAnkisDatabase
       {
          var fields = noteType.FieldsByNameIn(new NoteFieldsAsAnkiStoresThem(Fields));
          return new StudyNoteInTheSRS(AnkiNoteId,
-                                      CorpusNoteIdIn(fields, noteType),
+                                      CorpusNoteIdIn(fields),
                                       fields,
                                       new NoteTagsAsAnkiStoresThem(Tags).Names,
                                       [.. itsCards.Select(it => it.StudyingStatusAsACardOf(noteType))]);
       }
 
       /// <summary>
-      /// The id of the corpus note the study-note is, a note of <paramref name="noteType"/>, which its <c>jas_note_id</c> field holds, as each of<br/>
-      /// JAStudio's own note types has one: null when the field holds no corpus note's id, and the study-note so is no corpus note's.
+      /// The id of the corpus note the study-note is, which its <c>jas_note_id</c> field holds, as each of JAStudio's own note types has one:<br/>
+      /// null when the field holds no corpus note's id, and the study-note so is no corpus note's.
       /// </summary>
-      static NoteId? CorpusNoteIdIn(IReadOnlyDictionary<string, string> fields, NoteTypeInAnki noteType) =>
-         Guid.TryParse(fields[AnkiFieldNames.JasNoteId], out var corpusNoteId) ? NoteTypes.IdFactoryFromName(noteType.Name)(corpusNoteId) : null;
+      static EntityId? CorpusNoteIdIn(IReadOnlyDictionary<string, string> fields) =>
+         Guid.TryParse(fields[AnkiFieldNames.JasNoteId], out var corpusNoteId) ? new EntityId(corpusNoteId) : null;
    }
 }

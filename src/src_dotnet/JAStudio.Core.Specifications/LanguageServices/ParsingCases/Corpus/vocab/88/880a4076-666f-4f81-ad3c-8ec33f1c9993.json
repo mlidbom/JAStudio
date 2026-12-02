@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "んだろう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "right?/isn't-that-so? | I-wonder",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "だろう",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "んだろう"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-6b016961bd933ea25f7ec7237cf7c806d1158025c4d813abf2239f70.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isPoisonWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "880a4076-666f-4f81-ad3c-8ec33f1c9993",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

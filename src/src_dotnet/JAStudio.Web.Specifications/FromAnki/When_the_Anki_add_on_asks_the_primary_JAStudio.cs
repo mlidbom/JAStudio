@@ -8,6 +8,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Anki.ThePrimaryJAStudio;
 using JAStudio.Core.Configuration;
@@ -40,8 +41,10 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
    readonly PrimaryJAStudioAccessFile _accessFile;
    readonly CardServer _server;
    readonly BeingThePrimaryJAStudio _beingThePrimaryJAStudio;
-   readonly VocabNote _vocab;
-   readonly KanjiNote _kanji;
+   readonly ITaggregateReference<VocabNote> _vocabReference;
+   VocabNote _vocab => _vocabReference.Current;
+   readonly ITaggregateReference<KanjiNote> _kanjiReference;
+   KanjiNote _kanji => _kanjiReference.Current;
 
    public When_the_Anki_add_on_asks_the_primary_JAStudio()
    {
@@ -49,8 +52,8 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
       _server.Start();
       _accessFile = new PrimaryJAStudioAccessFile(_folder);
       _beingThePrimaryJAStudio = _accessFile.TakeUnlessAnotherJAStudioIsIt(_server.Port) ?? throw new InvalidOperationException("No other JAStudio uses the specification's own folder.");
-      _vocab = _appScope.CoreApp.Collection.Vocab.WithQuestion("入れる")[0];
-      _kanji = _appScope.CoreApp.Collection.Kanji.WithKanji("病")!;
+      _vocabReference = _appScope.CoreApp.Collection.Vocab.WithQuestion("入れる")[0].Reference();
+      _kanjiReference = (_appScope.CoreApp.Collection.Kanji.WithKanji("病")!).Reference();
    }
 
    JapaneseConfig Config => _appScope.CoreApp.Config;
@@ -89,7 +92,7 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
 
       public for_the_address_of_a_cards_page()
       {
-         var address = TheAddOnsAnswerTo("the_address_of_a_cards_page", new { note_id = _vocab.GetId().ToString(), card_type = CardTypes.Reading, side = "back", display_context = "preview" })
+         var address = TheAddOnsAnswerTo("the_address_of_a_cards_page", new { note_id = _vocab.Id.ToString(), card_type = CardTypes.Reading, side = "back", display_context = "preview" })
                       .GetProperty("answer").GetString()!;
          using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
          _theAddressAnswered = http.Send(new HttpRequestMessage(HttpMethod.Get, address));
@@ -131,9 +134,9 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
    {
       public class which_JAStudio_has : to_show_a_note_in_the_workspace
       {
-         public which_JAStudio_has() => TheAddOnsAnswerTo("show_the_note_in_the_workspace", new { note_id = _vocab.GetId().ToString() });
+         public which_JAStudio_has() => TheAddOnsAnswerTo("show_the_note_in_the_workspace", new { note_id = _vocab.Id.ToString() });
 
-         [XF] public void that_note_is_opened_in_the_workspace() => _noteLinkOpener.NotesOpenedInWorkspace.Must().SequenceEqual([_vocab.GetId()]);
+         [XF] public void that_note_is_opened_in_the_workspace() => _noteLinkOpener.NotesOpenedInWorkspace.Must().SequenceEqual([_vocab.Id]);
       }
 
       public class which_JAStudio_has_not : to_show_a_note_in_the_workspace
@@ -160,11 +163,11 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
       {
          public that_acts_on_the_note_Anki_shows()
          {
-            _vocab.Mnemonic.Set("a mnemonic to remove");
-            TheAddOnsAnswerTo("run_the_note_view_shortcut", new { key = "0", note_id = _vocab.GetId().ToString() });
+            _vocab.Edit(it => it.SetMnemonic("a mnemonic to remove"));
+            TheAddOnsAnswerTo("run_the_note_view_shortcut", new { key = "0", note_id = _vocab.Id.ToString() });
          }
 
-         [XF] public void it_acts_on_that_note() => _vocab.Mnemonic.Value.Must().Be("");
+         [XF] public void it_acts_on_that_note() => _vocab.Mnemonic.Must().Be("");
       }
 
       public class whose_key_has_modifiers_while_Anki_shows_no_note : to_run_a_note_view_shortcut
@@ -184,7 +187,7 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
    public class for_how_long_to_show_the_question : When_the_Anki_add_on_asks_the_primary_JAStudio
    {
       double SecondsAnswered(JPNote note, double secondsTheDeckGives, int againAnswersInARowToday) =>
-         TheAddOnsAnswerTo("seconds_to_show_the_question", new { note_id = note.GetId().ToString(), seconds_the_deck_gives = secondsTheDeckGives, again_answers_in_a_row_today = againAnswersInARowToday })
+         TheAddOnsAnswerTo("seconds_to_show_the_question", new { note_id = note.Id.ToString(), seconds_the_deck_gives = secondsTheDeckGives, again_answers_in_a_row_today = againAnswersInARowToday })
            .GetProperty("answer").GetDouble();
 
       [XF] public void of_a_vocab_it_answers_with_the_time_JAStudio_gives_its_question() =>

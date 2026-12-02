@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "大事",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "important/serious/crucial | valuable/precious",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "だいじ"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 125,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "important/serious/crucial | valuable/precious | serious-matter/major-incident/matter-of-grave-concern/crisis | great-undertaking/great-enterprise/great-thing | safe/OK",
+    "Mnemonic": "A <kanji>big</kanji> <kanji>action</kanji> means something big is going down. This is no ordinary action. It is an action that is <vocabulary>important</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. Since <ja>大</ja> has two on'yomi readings, here's a mnemonic to help you remember which one to use:\n\nNothing in your life is as <vocabulary>important</vocabulary> or <vocabulary>valuable</vocabulary> to you as <reading>dye</reading>s (<ja>だい</ja>). You really just love dyes more than anything else. Dyes, dyes, dyes!",
+    "Audio": [
+      {
+        "FileName": "大事_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "大事_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "33555a47-0781-4763-83cf-6e7a9521eb29",
+  "Tags": [
+    "source::wani::level::09"
+  ]
+}

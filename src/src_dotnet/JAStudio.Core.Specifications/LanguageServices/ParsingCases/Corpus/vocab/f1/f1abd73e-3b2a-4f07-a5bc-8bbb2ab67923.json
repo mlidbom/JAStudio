@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "をする",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: do | {serve/work}-as/be | wear",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "を",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "をする"
+  ],
+  "PartsOfSpeech": [
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "ATTS をする (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "〜をする",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 927,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "f1abd73e-3b2a-4f07-a5bc-8bbb2ab67923",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

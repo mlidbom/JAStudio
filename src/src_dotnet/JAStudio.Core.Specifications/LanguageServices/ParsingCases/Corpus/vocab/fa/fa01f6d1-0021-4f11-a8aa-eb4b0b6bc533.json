@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "か",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>s.end:</tag> huh/I-guess | \"_?\"/<tag>{question}</tag>\n<tag>suff:</tag> <tag>{option-marker}</tag>/or/if/maybe | some-_ | <ja>ヶ</ja> | <tag>{adverb}</tag> | <tag>{adjective}</tag>/_-{al/ic/ical} | <tag>pre:</tag> <tag>{emphatic}</tag>/very",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "か"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 5788,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=TOv3voBcEv8&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=41\">Cure Dolly: Lesson 39: The か Ka-particle's Secret Life!</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "ですか",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "yes?/no?/isn't-it?/is-it? | or/whether-or-not | some--(e.g.-something,-someone) | hmm/huh | very | -al/-ial/-ic/-ical/-ish/-y | in-that-way",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_か_か_2023-07-16-00-12-26.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "fa01f6d1-0021-4f11-a8aa-eb4b0b6bc533",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

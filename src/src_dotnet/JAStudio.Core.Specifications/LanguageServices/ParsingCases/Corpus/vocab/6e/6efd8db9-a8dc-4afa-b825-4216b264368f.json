@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "傷",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "wound/injury/cut/gash/bruise/scratch/scar | chip/crack | flaw | disgrace | hurt-feelings",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "きず"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "創",
+      "IsOwned": false
+    },
+    {
+      "Text": "疵",
+      "IsOwned": false
+    },
+    {
+      "Text": "瑕",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 42,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "wound/injury/cut/gash/bruise/scratch/scrape/scar | chip/crack/scratch/nick | flaw/defect/weakness/weak-point | stain-(on-one's-reputation)/disgrace/dishonor/dishonour | (emotional)-hurt/hurt-feelings",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "To remember this reading, just think about what your mommy did for you when you were little and you got yourself a <vocabulary>wound</vocabulary>... she would <reading>kiss</reading> (<ja>きず</ja>) the wounds better. Of course, that never worked and was a total farce, but try to forgive mommy this one time, okay?",
+    "Audio": [
+      {
+        "FileName": "傷_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "傷_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6efd8db9-a8dc-4afa-b825-4216b264368f",
+  "Tags": [
+    "source::wani::level::32"
+  ]
+}

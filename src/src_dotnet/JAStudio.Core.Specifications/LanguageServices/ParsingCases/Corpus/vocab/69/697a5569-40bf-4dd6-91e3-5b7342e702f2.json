@@ -1,0 +1,69 @@
+{
+  "Question": {
+    "Text": "とんだ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "what-a/such-a | terrible/awful/serious | unthinkable/unimaginable/inconceivable | very",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "とんだ"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "pre-noun-adjectival"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "firstToken": {
+              "fact": "teFormStem"
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "unthinkable/unimaginable/inconceivable/unexpected | terrible/awful/serious | very",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-05-14-22-07-00-758.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "697a5569-40bf-4dd6-91e3-5b7342e702f2",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

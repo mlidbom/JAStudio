@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "いく",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: go/leave/head-towards | turn-out/go",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "行く_b.mp3",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "行く_g.mp3",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "行く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 565,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "てく",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to:{go/move-(in-a-direction-or-towards-a-specific-location)/head-(towards)/be-transported-(towards)/reach} | to:{proceed/take-place} | to:{pass-through/come-and-go} | to:walk | to:{die/pass-away} | to:do-(in-a-specific-way) | to:{stream/flow} | to{?}continue | to:{have-an-orgasm/come/cum} | to:{trip/get-high/have-a-drug-induced-hallucination}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>go</kanji> so the verb form of this is <vocabulary>to go</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou have to remember the <ja>い</ja> portion. To remember <ja>い</ja> we use the word \"eagle.\" \n\nYou want <vocabulary>to go</vocabulary> somewhere (anywhere!) but you can't. An <reading>ea</reading>gle (<ja>い</ja>) blocks your path. You try to go forward and it opens its wings and bites at you. You try to go back and it jumps at you. There's nowhere for you to go with this eagle standing there.",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "f074ddfd-e9a5-4913-8b15-a93d8e19cdcd",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

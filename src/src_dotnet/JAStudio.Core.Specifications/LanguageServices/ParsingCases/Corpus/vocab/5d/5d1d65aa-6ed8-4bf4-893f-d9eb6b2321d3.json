@@ -1,0 +1,113 @@
+{
+  "Question": {
+    "Text": "ない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "isn't/aren't/doesn't-exist | impossible/won't-happen\n<tag>s.end:</tag> how-about?/why-not? | {isn't}-{it/there}?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ない"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "yomichan_audio_ない_ない_2023-07-20-04-41-08.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "無い",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2580,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "irrealis"
+            }
+          }
+        },
+        {
+          "not": {
+            "surface": {
+              "isOneOf": [
+                "なきゃ",
+                "なし",
+                "ねえ"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "あらず",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ざる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ず",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "せん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ぬ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>無い</ja></tag>:: nonexistent/not-being-(there) | unowned/not-had/unpossessed | unique | not/impossible/won't-happen | not | to-not-be/to-have-not\nnot | emphatic-suffix",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "5d1d65aa-6ed8-4bf4-893f-d9eb6b2321d3",
+  "Tags": [
+    "-::vocab::matching::uses::surface-is-not",
+    "source::jastudio"
+  ]
+}

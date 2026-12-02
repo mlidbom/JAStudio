@@ -1,15 +1,16 @@
 using System;
 using System.Linq;
 using System.Net;
+using Compze.Abstractions;
 using JAStudio.Core.Anki;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Studying;
+using JAStudio.Core.SysUtils;
 using JAStudio.Core.UI.Shortcuts;
 using JAStudio.Core.UI.Web;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Routing;
 
 namespace JAStudio.Web;
 
@@ -37,7 +38,7 @@ static class EndpointsForTheAnkiAddOn
       anki.MapGet("/card/{side}", (string side, string noteId, string cardType, string displayContext, JPCollection collection) =>
       {
          if(!collection.IsInitialized) return ThePageThatSaysJAStudioIsStillLoading();
-         return collection.NoteFromNoteId(NoteId.Parse(noteId)) is {} note
+         return collection.NoteFromNoteId(EntityId.Parse(noteId)) is {} note
                    ? Results.Redirect(CardServerUrl.CardPagePath(note, cardType, side, displayContext))
                    : Results.Text(ThereIsNoNoteWithTheId(noteId), "text/plain; charset=utf-8", statusCode: StatusCodes.Status404NotFound);
       });
@@ -57,7 +58,7 @@ static class EndpointsForTheAnkiAddOn
       anki.MapPost("/workspace/show-note", (string noteId, JPCollection collection) =>
          WithTheNote(collection, noteId, note =>
          {
-            noteLinkOpener.OpenInWorkspace(note.GetId());
+            noteLinkOpener.OpenInWorkspace(note.Id);
             return Results.NoContent();
          }));
 
@@ -88,7 +89,7 @@ static class EndpointsForTheAnkiAddOn
    }
 
    static IResult WithTheNote(JPCollection collection, string noteId, Func<JPNote, IResult> answer) =>
-      collection.NoteFromNoteId(NoteId.Parse(noteId)) is {} note ? answer(note) : TheError(StatusCodes.Status404NotFound, ThereIsNoNoteWithTheId(noteId));
+      collection.NoteFromNoteId(EntityId.Parse(noteId)) is {} note ? answer(note) : TheError(StatusCodes.Status404NotFound, ThereIsNoNoteWithTheId(noteId));
 
    static string ThereIsNoNoteWithTheId(string noteId) => $"This JAStudio has no note with the id {noteId}.";
 

@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "そんな",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>(near-listener)</tag> that-kind-of/like-that/such | <tag>int:</tag>no-way!/never!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "そんな"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 361,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "あんな",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "こんな",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "どんな",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "んな",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "such/that-sort-of/that-kind-of/like-that | no-way!/never!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_そんな_そんな_2023-07-25-02-18-08.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "564e63b3-d90c-4975-8f9b-8aab76e27416",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

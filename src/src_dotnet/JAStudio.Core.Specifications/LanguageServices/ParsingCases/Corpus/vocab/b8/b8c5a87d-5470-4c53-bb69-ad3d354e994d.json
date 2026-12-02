@@ -1,0 +1,64 @@
+{
+  "Question": {
+    "Text": "やり",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "yay/hooray/awesome",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "やり",
+    "やりー",
+    "やりぃ"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "やりー",
+      "IsOwned": false
+    },
+    {
+      "Text": "やりぃ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "yay/hooray/awesome",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "b8c5a87d-5470-4c53-bb69-ad3d354e994d",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

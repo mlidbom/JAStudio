@@ -1,0 +1,88 @@
+{
+  "Question": {
+    "Text": "てません",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>activity-verb:</tag>{is}-not-_-ing\n<tag>state-change-verb:</tag>{is/has}-not-_ | <tag>stative-verb:</tag>is-not-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "てます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "てません"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-241025bb42b9589d79f5fcfb56e87b6203e578e9b3a7942d2cbcda87.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "ていない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てない",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "ていない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てない",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag>activity-verb:</tag>{is}-_-ing | _-s-{habitually/recurringly}\n<tag>state-change-verb:</tag> {has/has-been/is}-_-{ed} | _-s-{habitually/recurringly}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "bcd96c70-9387-4103-8e1c-6abe7f53d43e",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

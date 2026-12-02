@@ -1,5 +1,7 @@
 using System;
+using Compze.Abstractions;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.SysUtils;
 
 namespace JAStudio.Core.Note.Sentences;
 
@@ -46,7 +48,7 @@ public record ParsedWordReported(string Form, int StartIndex, string Variant, bo
           StartIndex,
           IsDisplayed,
           Form,
-          VocabId != null ? new VocabId(Guid.Parse(VocabId)) : null);
+          VocabId != null ? EntityId.Parse(VocabId) : null);
 
    /// <summary>The word on one line, such as <c>いただけない at 7, surface, displayed, vocab いただけない (460bb083-0019-4dc6-8591-0bdfcaec4ce8)</c>.</summary>
    public override string ToString() => $"{Form} at {StartIndex}, {Variant}, {(IsDisplayed ? "displayed" : "not displayed")}, {VocabMatched}";

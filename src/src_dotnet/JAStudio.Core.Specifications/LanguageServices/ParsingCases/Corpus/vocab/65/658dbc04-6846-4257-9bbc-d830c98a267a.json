@@ -1,0 +1,86 @@
+{
+  "Question": {
+    "Text": "ろ",
+    "Disambiguation": "imperative"
+  },
+  "CorpusAnswer": "_!/do-_!/<tag>{ichidan-imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ろ"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [
+    "roughMasculine"
+  ],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-b5ae3cf2d2e6c97c99bc36cca8aaf433d0c8a8be8259ed4b90079d4a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 368,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "StartsInAnIchidanImperative"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "え",
+        "Disambiguation": "imperative"
+      },
+      {
+        "Text": "よ",
+        "Disambiguation": "imperative"
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "いろ",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "six | right?/isn't-it?",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "658dbc04-6846-4257-9bbc-d830c98a267a",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "どうやって",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "how/in-what-way | by-what-means",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "どう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "やる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "どうやって"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 64,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "どうやったら",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "how/in-what-way/by-what-means",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_どうやって_どうやって_2023-07-20-06-20-26.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e0e49108-b129-469c-bcc5-a3bbe4c9035a",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

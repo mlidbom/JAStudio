@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "たい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "want-to | very ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "たい"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 1083,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [
+      {
+        "Text": "たくない",
+        "Disambiguation": ""
+      }
+    ],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "ったい",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>鯛</ja></tag>:: sea-bream-(Sparidae)/porgy | tai-(species-of-reddish-brown-Pacific-sea-bream,-Pagrus-major)\nwant-to-...-do-something/would-like-to-... | indicates-emphasis | very-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_たい_たい_2023-07-16-02-40-45.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "68df7fd2-dd44-428b-903f-6c3d1f594eb9",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

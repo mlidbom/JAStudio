@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "と言うと",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "if-{one}-{were/had}-to-{say | hear} | when-_-{say/said}-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "というと"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-4c1c865d2adfb7510b60b2f464d3ad19dcf2bb103aa60ac26ce188e2.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "というと",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "when-it-comes-to-.../if-one-were-to-speak-of-.../when-one-hears-... | by-...-you-mean-.../when-you-say-...-you-mean-that-.../so-that-means | whenever-.../if-it's-...-then-(without-fail)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "9c7c76f8-38b1-4a41-a2ac-0d3b2cb91e0d",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

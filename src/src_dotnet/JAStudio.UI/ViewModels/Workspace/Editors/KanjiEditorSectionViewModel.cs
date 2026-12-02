@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.EditableFields;
@@ -25,11 +26,11 @@ class KanjiEditorSectionViewModel : INoteEditorSectionViewModel
 {
    readonly TemporaryServiceCollection _services;
    readonly IFatalErrorHandler _fatalErrorHandler;
-   readonly NoteId _kanjiId;
+   readonly EntityId _kanjiId;
 
    /// <param name="services">The application's services.</param>
    /// <param name="kanjiId">The kanji to edit.</param>
-   public KanjiEditorSectionViewModel(TemporaryServiceCollection services, NoteId kanjiId)
+   public KanjiEditorSectionViewModel(TemporaryServiceCollection services, EntityId kanjiId)
    {
       _services = services;
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
@@ -37,7 +38,6 @@ class KanjiEditorSectionViewModel : INoteEditorSectionViewModel
 
       CoreFields =
       [
-         Field(KanjiEditableFields.Question),
          Field(KanjiEditableFields.Answer),
          Field(KanjiEditableFields.Mnemonic)
       ];
@@ -60,7 +60,7 @@ class KanjiEditorSectionViewModel : INoteEditorSectionViewModel
          Field(KanjiEditableFields.SourceAnswer),
          Field(KanjiEditableFields.SourceMeaningMnemonic)
       ];
-      Images = new ImageListEditorViewModel("Images", () => CurrentKanji().Images, services.Resolve<MediaFileIndex>());
+      Images = new ImageListEditorViewModel("Images", EditedNotePart.Of(CurrentKanji, it => it.Images), services.Resolve<MediaFileIndex>());
       Tags = new NoteTagsEditorViewModel(services, CurrentKanji);
    }
 
@@ -109,16 +109,15 @@ class KanjiEditorSectionViewModel : INoteEditorSectionViewModel
           () => string.Join(", ", field.Read(CurrentKanji())),
           WritingToTheCurrentKanji((it, text) => field.Write(it, StringExtensions.ExtractCommaSeparatedValues(text))));
 
-   KanjiReadingListEditorViewModel ReadingList(EditableKanjiReadingsField field) => new(_fatalErrorHandler, () => field.ReadingsOn(CurrentKanji()));
+   KanjiReadingListEditorViewModel ReadingList(EditableKanjiReadingsField field) => new(_fatalErrorHandler, EditedNotePart.Of(CurrentKanji, field.ReadingsOn));
 
    /// <summary>Writes a field's text with <paramref name="write"/> to the kanji as the collection holds it now, and updates the kanji's generated data.</summary>
    Action<string> WritingToTheCurrentKanji(Action<KanjiNote, string> write) =>
-      text =>
+      text => CurrentKanji().Edit(it =>
       {
-         var kanji = CurrentKanji();
-         write(kanji, text);
-         kanji.UpdateGeneratedData();
-      };
+         write(it, text);
+         it.UpdateGeneratedData();
+      });
 
    /// <summary>The kanji being edited, as the collection holds it now.</summary>
    KanjiNote CurrentKanji() => _services.CoreApp.Collection.Kanji.WithIdOrNone(_kanjiId)

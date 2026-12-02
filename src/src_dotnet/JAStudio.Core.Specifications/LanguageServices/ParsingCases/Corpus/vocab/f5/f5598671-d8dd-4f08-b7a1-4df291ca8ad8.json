@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "ちゃ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>{emphatic}:</tag> if-_/as-for-doing-_ | one-after-another",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ちゃ"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ちゃあ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ては",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 139,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "if-(an-action,-etc.) | since-.../if-you-are-going-to-... | one-after-another/indicates-repeated-action | adds-emphasis",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-05-23-23-56-25-741.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "f5598671-d8dd-4f08-b7a1-4df291ca8ad8",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "Question": {
+    "Text": "俺の",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "my/mine",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "俺",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "の",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "おれの"
+  ],
+  "PartsOfSpeech": [
+    "expression",
+    "no-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-e8ac59bf9e712eddc6b174dfcab74858904ad18be365ecaf58268a14.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "オレの",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 217,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "ddd52137-e0df-4ef5-94fa-7cf7733e1617",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "って聞く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: {hear/be-told/find-out}-that",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "って",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "聞く",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-3f24b4fdd27325125edafaeb66a3086031d94087d717f0f6e621b894.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "って聞",
+      "IsOwned": false
+    },
+    {
+      "Text": "と聞く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 86,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "e8ea4e7b-e83c-41fe-a228-ce6648ca7067",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

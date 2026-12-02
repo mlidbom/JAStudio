@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "下",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "below | bottom | underneath",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "した"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 76,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "below/down/under/younger-(e.g.-daughter) | bottom | beneath/underneath | just-after/right-after | inferiority/one's-inferior-(i.e.-one's-junior) | trade-in | preliminary/preparatory",
+    "Mnemonic": "When a vocab is a single kanji with no okurigana (that's hiragana attached to the kanji) it tends to steal the meaning of the kanji it comes from. So, this one is <vocabulary>below</vocabulary> or <vocabulary>under</vocabulary>.",
+    "ReadingMnemonic": "When a vocab is a single kanji and is alone it tends to use the kun'yomi reading. You learned the on'yomi reading for this kanji, so now it's time to learn the kun'yomi reading to learn this vocabulary word.\n\nWhat's <vocabulary>below</vocabulary> you? What's below your foot? Oh no. The worst thing possible: It's <ja><reading>した</reading></ja>.",
+    "Audio": [
+      {
+        "FileName": "下_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "下_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "4502654c-05e8-4784-9904-a8cd16d47251",
+  "Tags": [
+    "source::wani::level::01"
+  ]
+}

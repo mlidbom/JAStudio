@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "その",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>near-listener:</tag>that/the | um/er/uh | <ja>それの</ja>/its/your/their | part-{one|two..}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "その"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "そん",
+      "IsOwned": false
+    },
+    {
+      "Text": "其の",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1248,
+  "TechnicalNotes": "",
+  "References": "\nCure Dolly: <a href=\"https://youtu.be/UCmnwgCc54A?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=475\">その for possesion etc</a> |&nbsp;<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "そこ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "それ",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "that/the | part-(as-in-\"part-two\") | um-.../er-.../uh-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_その_その_2023-07-19-03-58-06.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6ac914bd-15bc-475c-8038-59146a91e948",
+  "Tags": [
+    "-::directional",
+    "source::yomitan"
+  ]
+}

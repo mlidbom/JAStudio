@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "造る",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} make/produce/manufacture | brew/prepare | raise/grow | till | draw-up | create ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つくる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "創る",
+      "IsOwned": false
+    },
+    {
+      "Text": "作る",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} make/produce/manufacture/build/construct | prepare-(food)/brew-(alcohol) | raise/grow/cultivate/train | till | draw-up-(a-document)/make-out/prepare/write | create-(an-artistic-work,-etc.)/compose | coin-(a-phrase)/organize/organise/establish/found | have-(a-child) | make-up-(one's-face,-etc.) | fabricate-(an-excuse,-etc.) | give-a-(false)-appearance/feign-(a-smile,-etc.)/put-on-a-show-of-emotion | form-(a-line,-etc.) | set-(a-record) | commit-(a-sin,-etc.)",
+    "Mnemonic": "When you <kanji>create</kanji> something you make something. This type of creation is usually for large things (perhaps ships) that you'd want <vocabulary>to manufacture</vocabulary> so you can <vocabulary>make</vocabulary> a lot of them.",
+    "ReadingMnemonic": "The reading is like <ja>作る</ja>, which means \"to make.\" They have very similar meanings, but different kanji. Use <ja>作る</ja> to help you to remember the reading of this word.",
+    "Audio": [
+      {
+        "FileName": "造る_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "造る_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5484f3df-893c-49e5-a450-722a10350157",
+  "Tags": [
+    "source::wani::level::26"
+  ]
+}

@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
 using JAStudio.Core.UI.Web;
 
 namespace JAStudio.Web.Specifications;
@@ -10,9 +10,9 @@ namespace JAStudio.Web.Specifications;
 /// </summary>
 class NoteLinkOpenerThatRecordsRequests : INoteLinkOpener
 {
-   public List<NoteId> NotesOpenedInWorkspace { get; } = [];
-   public List<NoteId> NotesOpenedInAnkiPreviewer { get; } = [];
+   public List<EntityId> NotesOpenedInWorkspace { get; } = [];
+   public List<EntityId> NotesOpenedInAnkiPreviewer { get; } = [];
 
-   public void OpenInWorkspace(NoteId noteId) => NotesOpenedInWorkspace.Add(noteId);
-   public void OpenInAnkiPreviewer(NoteId noteId) => NotesOpenedInAnkiPreviewer.Add(noteId);
+   public void OpenInWorkspace(EntityId noteId) => NotesOpenedInWorkspace.Add(noteId);
+   public void OpenInAnkiPreviewer(EntityId noteId) => NotesOpenedInAnkiPreviewer.Add(noteId);
 }

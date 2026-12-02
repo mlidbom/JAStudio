@@ -1,0 +1,86 @@
+{
+  "Question": {
+    "Text": "ください",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "please",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "くださる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "い",
+        "Disambiguation": "imperative"
+      }
+    ],
+    "Alternative": [
+      {
+        "Text": "下さい",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "Readings": [
+    "ください"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "下さい",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 601,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "くださる",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "please-(give-me) | please-(do-for-me)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "下さい_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "下さい_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "20a90303-9b42-4d4e-81a8-278b61da9d11",
+  "Tags": [
+    "source::wani::level::01"
+  ]
+}

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -18,12 +19,13 @@ namespace JAStudio.Mcp.Specifications.Tools.Editing;
 /// <summary>The vocab 勉強, with the reading べんきょう and the answer "study".</summary>
 public class When_running_a_command_on_a_note : McpServerSpecification
 {
-   protected readonly VocabNote Vocab;
+   protected readonly ITaggregateReference<VocabNote> VocabReference;
+   protected VocabNote Vocab => VocabReference.Current;
 
-   public When_running_a_command_on_a_note() => Vocab = CreateVocab("勉強", "study", "べんきょう");
+   public When_running_a_command_on_a_note() => VocabReference = CreateVocab("勉強", "study", "べんきょう").Reference();
 
    protected CallToolResult Run(JPNote note, string command, string? text = null) =>
-      CallTool("run_a_command_on_a_note", new Dictionary<string, object?> { ["noteId"] = note.GetId().ToString(), ["command"] = command, ["text"] = text });
+      CallTool("run_a_command_on_a_note", new Dictionary<string, object?> { ["noteId"] = note.Id.ToString(), ["command"] = command, ["text"] = text });
 
    /// <summary>Each change <paramref name="run"/> reports, as <c>field: before -> after</c>, the values in JSON.</summary>
    protected static string[] ChangesReportedBy(NoteCommandRun run) =>
@@ -38,13 +40,16 @@ public class When_running_a_command_on_a_note : McpServerSpecification
 
       public accepting_the_meaning_of_a_vocab()
       {
-         Vocab.CorpusAnswer.Set("");
-         Vocab.SourceData.Answer.Set("To study, Learning");
+         Vocab.Edit(it =>
+         {
+            it.SetCorpusAnswer("");
+            it.SourceData.SetAnswer("To study, Learning");
+         });
          _run = ResultOf<NoteCommandRun>(Run(Vocab, "acceptMeaning"));
       }
 
-      [XF] public void the_vocab_has_the_sources_answer_as_its_own_written_as_the_corpus_writes_answers() => Vocab.CorpusAnswer.Value.Must().Be("to-study/learning");
-      [XF] public void the_run_reports_the_answer_changed() => _run.Changes.Single().Field.Must().Be("corpusAnswer");
+      [XF] public void the_vocab_has_the_sources_answer_as_its_own_written_as_the_corpus_writes_answers() => Vocab.CorpusAnswer.Must().Be("to-study/learning");
+      [XF] public void the_run_reports_the_answer_changed() => _run.Changes.Single().Field.Must().Be("CorpusAnswer");
       [XF] public void the_run_reports_no_vocab_created() => _run.VocabCreated.Must().BeEmpty();
    }
 
@@ -56,7 +61,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
       [XF] public void the_error_says_the_vocab_has_an_answer_of_its_own() => TextOf(_result).Must().Contain("has an answer of its own already");
-      [XF] public void the_answer_is_unchanged() => Vocab.CorpusAnswer.Value.Must().Be("study");
+      [XF] public void the_answer_is_unchanged() => Vocab.CorpusAnswer.Must().Be("study");
    }
 
    public class creating_the_suru_verb_of_a_vocab : When_running_a_command_on_a_note
@@ -112,18 +117,19 @@ public class When_running_a_command_on_a_note : McpServerSpecification
    /// <summary>The sentence 会いに行った.</summary>
    public class marking_a_sentence_as_a_parsing_case : When_running_a_command_on_a_note
    {
-      readonly SentenceNote _sentence;
+      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      SentenceNote _sentence => _sentenceReference.Current;
       readonly NoteCommandRun _run;
 
       public marking_a_sentence_as_a_parsing_case()
       {
-         _sentence = CreateSentence("会いに行った");
+         _sentenceReference = CreateSentence("会いに行った").Reference();
          _run = ResultOf<NoteCommandRun>(Run(_sentence, "markAsAParsingCase"));
       }
 
       [XF] public void the_sentence_is_a_parsing_case() => _sentence.ParsingCase.Must().NotBeNull();
       [XF] public void the_run_reports_that_its_parsing_case_went_from_none_to_one_that_parses_as_expected() =>
-         ChangesReportedBy(_run).Must().SequenceEqual(["""parsingCase: null -> {"outcome":"parsesAsExpected","differences":0}"""]);
+         ChangesReportedBy(_run).Must().SequenceEqual(["""ParsingCase: null -> {"outcome":"parsesAsExpected","differences":0}"""]);
 
       public class and_then_making_it_an_ordinary_sentence_again : marking_a_sentence_as_a_parsing_case
       {
@@ -132,7 +138,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
 
          [XF] public void the_sentence_is_no_parsing_case() => _sentence.ParsingCase.Must().BeNull();
          [XF] public void the_run_reports_that_its_parsing_case_went_to_none() =>
-            ChangesReportedBy(_runMakingItOrdinary).Must().SequenceEqual(["""parsingCase: {"outcome":"parsesAsExpected","differences":0} -> null"""]);
+            ChangesReportedBy(_runMakingItOrdinary).Must().SequenceEqual(["""ParsingCase: {"outcome":"parsesAsExpected","differences":0} -> null"""]);
       }
    }
 }

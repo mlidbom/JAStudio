@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "言える",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: be-{able/possible}-to-say\n<tag>arch:</tag>said/have-said",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "言う",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "いえる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb"
+  ],
+  "Register": [
+    "archaic"
+  ],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "云える",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 64,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to-be:{possible-to-say/able-to-say} | said/have-said",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-02-28-17-05-31-922.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5a9b1749-a89f-4db2-bf52-b3a32751e906",
+  "Tags": [
+    "-::vocab::is-ichidan-hiding-godan-potential",
+    "source::yomitan",
+    "tmp::godan-potential"
+  ]
+}

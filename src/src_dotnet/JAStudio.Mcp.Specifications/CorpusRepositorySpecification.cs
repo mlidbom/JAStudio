@@ -1,32 +1,39 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using Compze.Abstractions;
+using Compze.Teventive.MemoryImageStateStore;
 using JAStudio.Core;
+using JAStudio.Core.TestUtils;
 using JAStudio.Core.Note;
-using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
 
 namespace JAStudio.Mcp.Specifications;
 
 /// <summary>
-/// An <see cref="McpServerSpecification"/> whose corpus folder is a git repository, as the corpus checkout a real JAStudio works on is.<br/>
-/// The test environment keeps notes in memory, not in files, so specifications write and commit the note files git is to see themselves.
+/// An <see cref="McpServerSpecification"/> whose corpus folder is a git repository, as the corpus checkout a real JAStudio works on is, and where the<br/>
+/// state store keeps the notes in their files, as a real JAStudio does.
 /// </summary>
 public abstract class CorpusRepositorySpecification : McpServerSpecification
 {
-   protected CorpusRepositorySpecification() => Git("init", "--quiet");
+   /// <summary>
+   /// A git repository of the corpus folder, which ignores the store's own files in <c>.state-store</c>, as the corpus repository does: such as the lock<br/>
+   /// file the store holds while it runs, which a commit of everything would otherwise take along.
+   /// </summary>
+   protected CorpusRepositorySpecification() : base(NotesKept.InTheirFiles)
+   {
+      Git("init", "--quiet");
+      Write(new FileInfo(Path.Combine(CorpusFolder.FullName, ".gitignore")), "/.state-store/" + Environment.NewLine);
+   }
 
    DirectoryInfo CorpusFolder => new(GetService<IEnvironmentPaths>().DatabaseDir);
 
    /// <summary>The file of <paramref name="note"/>, where the corpus keeps it: <c>vocab/81/81020a41-d636-4ee9-a158-2443d8750482.json</c> for a vocab.</summary>
-   protected FileInfo FileOf(JPNote note) => FileOfTheNoteWithTheId(note.GetId().Value, NoteFolderOf(note));
+   protected FileInfo FileOf(JPNote note) => new(GetService<ITaggregateJsonFiles>().PathOf(note));
 
-   protected FileInfo FileOfTheNoteWithTheId(Guid id, string noteFolder)
-   {
-      var idText = id.ToString();
-      return new FileInfo(Path.Combine(CorpusFolder.FullName, noteFolder, idText[..2], $"{idText}.json"));
-   }
+   /// <summary>The file a vocab with the id <paramref name="id"/> would have, whether the collection has such a vocab or not.</summary>
+   protected FileInfo FileOfTheVocabWithTheId(Guid id) => new(GetService<ITaggregateJsonFiles>().PathOf<VocabNote>(new EntityId(id)));
 
    /// <summary>Writes the files of <paramref name="notes"/>, each as the corpus stores the note as it is now.</summary>
    protected void WriteTheFilesOf(params JPNote[] notes)
@@ -49,14 +56,6 @@ public abstract class CorpusRepositorySpecification : McpServerSpecification
    }
 
    protected string HeadCommit() => Git("rev-parse", "HEAD").Trim();
-
-   static string NoteFolderOf(JPNote note) => note switch
-   {
-      VocabNote => "vocab",
-      KanjiNote => "kanji",
-      SentenceNote => "sentences",
-      _ => throw new ArgumentOutOfRangeException(nameof(note), note.GetType(), "A kind of note the corpus doesn't store.")
-   };
 
    /// <summary>Runs git with <paramref name="arguments"/> in the corpus folder, and gives what it wrote to standard output.</summary>
    protected string Git(params string[] arguments)

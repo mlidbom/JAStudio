@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "おっ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "oh/oops",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おっ"
+  ],
+  "PartsOfSpeech": [
+    "interjection",
+    "prefix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "ATTS おっ (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "押っ",
+      "IsOwned": false
+    },
+    {
+      "Text": "追っ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 28,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "oh/oops\n<tag><ja>押っ</ja></tag>:: vigorously-.../suddenly-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "5e13242f-7005-43d6-b739-85d431cde16d",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

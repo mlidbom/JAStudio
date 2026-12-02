@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
@@ -29,7 +30,8 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
 {
    readonly SharedCondition<AnalysisToken> _isAVerb;
    readonly SharedCondition<CandidateWordVariant> _followsAVerb;
-   readonly VocabNote _ます;
+   readonly ITaggregateReference<VocabNote> _ますReference;
+   VocabNote _ます => _ますReference.Current;
    readonly List<string> _definitionsOpened = [];
    readonly List<string> _vocabWhoseSentencesWereReparsed = [];
 
@@ -38,8 +40,8 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
       var sharedConditions = GetService<SharedConditions>();
       _isAVerb = sharedConditions.Define(TokenConditions.Level, "IsAVerb", ConditionGroup.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb));
       _followsAVerb = sharedConditions.Define(Level, "FollowsAVerb", PrecedingToken.Meets(_isAVerb));
-      _ます = CreateVocab("ます", "polite ending", "ます");
-      _ます.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerb));
+      _ますReference = CreateVocab("ます", "polite ending", "ます").Reference();
+      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerb)));
    }
 
    private protected SharedConditionWindowViewModel WindowOf(ISharedCondition sharedCondition) =>
@@ -56,8 +58,8 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
 
    private protected static void SelectTheFirstLineUnderTheRoot(SharedConditionWindowViewModel window) => window.DefinitionEditor.SelectedLine = window.DefinitionEditor.Lines[0].Children[0];
 
-   private protected static void WaitForTheReparseToFinish(SharedConditionWindowViewModel window) =>
-      SpinWait.SpinUntil(() => !window.SentencesReparser.IsReparsingSentences, TimeSpan.FromMinutes(1)).Must().BeTrue();
+   private protected void WaitForTheReparseToFinish(SharedConditionWindowViewModel window) =>
+      KeepRunningTheUIThreadUntil(() => !window.SentencesReparser.IsReparsingSentences, TimeSpan.FromMinutes(1)).Must().BeTrue();
 
    public class the_window_of_FollowsAVerb : When_editing_a_shared_conditions_definition_in_its_window
    {
@@ -121,6 +123,9 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
       readonly SharedConditionWindowViewModel _window;
       readonly VocabEditorSectionViewModel _ますsEditor;
 
+      /// <summary>ます's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
+      VocabEditorSectionViewModel TheEditorOfます => OnceCaughtUp(_ますsEditor);
+
       public the_window_of_FollowsAVerb_with_ます_open_on_its_Matching_tab()
       {
          _ますsEditor = Edit<VocabEditorSectionViewModel>(_ます);
@@ -145,7 +150,7 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
          [XF] public void it_is_gone_so_that_the_window_closes_when_activated() => _window.IsGone.Must().BeTrue();
 
          [XF] public void the_vocabs_Matching_tab_shows_its_definition_written_out() =>
-            _ますsEditor.MatchingConfig.MatchCondition.Lines.Select(it => it.Text)
+            TheEditorOfます.MatchingConfig.MatchCondition.Lines.Select(it => it.Text)
                        .Must().SequenceEqual(["// A word matches the vocab when each of these holds:", "PrecedingToken.IsAVerb"]);
       }
 
@@ -159,7 +164,7 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
             LinesOf(_window)[0].Must().Be("// A word meets Word.FollowsAVerbOfEitherKind when each of these holds:");
 
          [XF] public void the_vocabs_Matching_tab_shows_it_by_the_new_name() =>
-            _ますsEditor.MatchingConfig.MatchCondition.Lines.Select(it => it.Text)
+            TheEditorOfます.MatchingConfig.MatchCondition.Lines.Select(it => it.Text)
                        .Must().SequenceEqual(["// A word matches the vocab when each of these holds:", "FollowsAVerbOfEitherKind"]);
       }
    }

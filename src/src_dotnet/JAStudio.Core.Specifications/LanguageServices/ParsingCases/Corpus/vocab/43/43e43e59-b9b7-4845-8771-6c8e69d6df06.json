@@ -1,0 +1,69 @@
+{
+  "Question": {
+    "Text": "眼",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag><read>め</read>:</tag> eye(sight) | look/stare\n<tag><read>まなこ</read>:</tag> eye | eyeball ...\n<tag><read>がん</read>:</tag> eye | insight/vision/power-of-observation | gist | hole",
+  "Explanation": "less everyday than <ja>目</ja>. More fancy-pants:formal/literary/poetic/technical",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "め",
+    "まなこ",
+    "がん"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": false,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "目",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>め</read>:<tag><ja>目</ja></tag>:: eye/eyeball | eyesight/sight/vision | look/stare/gaze/glance | notice/attention/observation/eyes-(of-the-world,-public,-etc.) | an-experience | viewpoint | discrimination/discernment/judgement/eye-(e.g.-for-quality) | appearance | chance-to-succeed/possibility | spacing-(between-crossed-strands-of-a-net,-mesh,-etc.)/opening/stitch/texture/weave | grain-(of-wood) | eye-(of-a-storm,-needle,-etc.) | intersection-(on-a-go-board)/square-(on-a-chess-board) | dot-(on-a-dice)/pip/rolled-number | graduation/division-(of-a-scale) | tooth-(of-a-saw,-comb,-etc.) | ordinal-number-suffix | somewhat/-ish | point-(e.g.-of-change)\n<read>まなこ</read>:: eye/eyeball | pupil-and-(dark)-iris-of-the-eye | insight/perceptivity/power-of-observation | look/field-of-vision | core/center/centre/essence\n<read>がん</read>:: eye | insight/vision/power-of-observation | gist/main-point | hole",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well. This is just a little more technical than <ja>目</ja>.",
+    "ReadingMnemonic": "The reading is the same as the word \"eye\" (<ja>目</ja>), so use that to remember this!",
+    "Audio": [
+      {
+        "FileName": "Wani_5538_め_male.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "Wani_5538_め_female.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "43e43e59-b9b7-4845-8771-6c8e69d6df06",
+  "Tags": [
+    "source::wani::level::32"
+  ]
+}

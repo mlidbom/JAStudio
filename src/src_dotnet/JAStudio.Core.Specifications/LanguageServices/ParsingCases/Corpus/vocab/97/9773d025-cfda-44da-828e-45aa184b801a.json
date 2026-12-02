@@ -1,0 +1,90 @@
+{
+  "Question": {
+    "Text": "うことで",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{by/by-means-of/through | because-of/as-a-result-of}-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "う",
+        "Disambiguation": "non-past"
+      },
+      {
+        "Text": "ことで",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "うことで"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-7425637b2d04b67a4a47dec6d27e9f5551ce12f58bc2ae1d45bdf185.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 30,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "required"
+    },
+    "Flags": [
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "followingToken": {
+              "surface": {
+                "startsWithOneOf": [
+                  "は"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "9773d025-cfda-44da-828e-45aa184b801a",
+  "Tags": [
+    "-::vocab::matching::uses::suffix-is-not",
+    "source::jastudio"
+  ]
+}

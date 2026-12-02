@@ -1,6 +1,6 @@
 @using JAStudio.Core.Note
 
-<a class="note-link" href="@CardServerUrl.NotePagePath(Note)" data-note-type="@CardServerUrl.CardPageNoteType(Note)" data-note-id="@Note.GetId()" draggable="false">@ChildContent</a>
+<a class="note-link" href="@CardServerUrl.NotePagePath(Note)" data-note-type="@CardServerUrl.CardPageNoteType(Note)" data-note-id="@Note.Id" draggable="false">@ChildContent</a>
 
 @code {
     [Parameter, EditorRequired] public JPNote Note { get; set; } = null!;

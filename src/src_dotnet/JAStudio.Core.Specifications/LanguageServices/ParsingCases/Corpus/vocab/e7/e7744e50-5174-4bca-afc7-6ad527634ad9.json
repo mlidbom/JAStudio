@@ -1,0 +1,78 @@
+{
+  "Question": {
+    "Text": "って",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "\"_\"/<tag>{quote}</tag> | <ja>は</ja>/<tag>{topic}</tag>/as-for | <tag>{emphasis}</tag>/<tag>{frustration}</tag>/jeez!/seriously?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "って"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-4e126b2c87da114106ab672aa967845951a077e95051b238cc4a8769.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 1752,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "っていう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "と",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "と言う",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "は",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "you-said/he-said/she-said/they-said | if-...-then | do-you-seriously-think-that | I-already-told-you/you-should-know-by-now-that/of-course | the-said-.../said-... | says-that-... | I-hear-that-... | as-for-the-term-... | as-for-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "e7744e50-5174-4bca-afc7-6ad527634ad9",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "え",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "eh?/what?/huh? | yes | <tag>arch:</tag>{ strengthens-{question|assertion} | hey}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "え"
+  ],
+  "PartsOfSpeech": [
+    "interjection",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 272,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "StartsInAGodanImperative"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "よ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ろ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "eh?/what?/oh? | yes/that's-correct | strengthens-a-question,-assertion,-etc. | hey",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-04-22-12-00-33-915.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "7a58356a-0ec3-4fd5-9c4d-e44e69f0167e",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

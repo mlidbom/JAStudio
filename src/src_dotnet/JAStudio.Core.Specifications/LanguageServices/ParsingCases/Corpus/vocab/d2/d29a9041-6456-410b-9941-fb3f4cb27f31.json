@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "未練",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "lingering-{attachment/affection}/regret/reluctance/ruefulness",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "みれん"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-c2097d0f9041c46224627bdeb0e9b26522050eaae309d39e498f5152.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "lingering-attachment/lingering-affection/regret/reluctance/ruefulness",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "d29a9041-6456-410b-9941-fb3f4cb27f31",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

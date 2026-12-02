@@ -1,0 +1,134 @@
+{
+  "Question": {
+    "Text": "っていうか",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "how-should-I-put-it | I-mean/like/or-something | <tag title=\"sentence start\">s.st:</tag>rather/more-like/actually",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "っていう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "か",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "っていうか"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-67b23d4d5848f4446271a71bf50e8699ead24f5122e400770952a89e.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "と言うか",
+      "IsOwned": false
+    },
+    {
+      "Text": "というか",
+      "IsOwned": false
+    },
+    {
+      "Text": "って言うか",
+      "IsOwned": false
+    },
+    {
+      "Text": "ってゆーか",
+      "IsOwned": false
+    },
+    {
+      "Text": "ってゆうか",
+      "IsOwned": false
+    },
+    {
+      "Text": "ていうか",
+      "IsOwned": false
+    },
+    {
+      "Text": "てゆーか",
+      "IsOwned": false
+    },
+    {
+      "Text": "てゆうか",
+      "IsOwned": false
+    },
+    {
+      "Text": "て言うか",
+      "IsOwned": false
+    },
+    {
+      "Text": "つうか",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 26,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "ていうか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "というか",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "つうか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていうか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "というか",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "or-rather-(say)/or-better-(say)/or-perhaps-I-should-say/or,-how-should-I-put-it/I-mean",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "fc04df6d-7771-4c1e-9075-c5be63ffc30c",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

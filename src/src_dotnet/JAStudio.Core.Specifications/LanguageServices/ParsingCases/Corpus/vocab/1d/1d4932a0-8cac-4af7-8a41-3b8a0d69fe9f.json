@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "ない",
+    "Disambiguation": "irrealis"
+  },
+  "CorpusAnswer": "<tag>{activity/state-change}-verb:</tag>{don't/doesn't | won't}-_ | <tag>s.end:</tag> how-about?/why-not?\n<tag>state-verb:</tag>{isn-t/aren't}-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ない"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "i-adjective",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "yomichan_audio_ない_ない_2023-07-20-04-41-08.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 4169,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "irrealis"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>無い</ja></tag>:: nonexistent/not-being-(there) | unowned/not-had/unpossessed | unique | not/impossible/won't-happen | not | to-not-be/to-have-not\nnot | emphatic-suffix",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "1d4932a0-8cac-4af7-8a41-3b8a0d69fe9f",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

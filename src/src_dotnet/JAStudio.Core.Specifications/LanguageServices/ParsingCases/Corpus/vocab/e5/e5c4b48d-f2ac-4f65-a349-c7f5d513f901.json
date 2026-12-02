@@ -1,0 +1,78 @@
+{
+  "Question": {
+    "Text": "貸す",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} lend/loan | rent-out",
+  "Explanation": "subject lends to another. \nThe other way around is 借りる.",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かす"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "藉す",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 64,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "49f2f2e43964d6604f7e6a32b0242958_t.jpeg",
+      "AltText": "貸し借りイラスト｜無料イラスト・フリー素材なら「イラストAC」"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "借りる",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} lend/loan | rent-out/hire-out",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>lend</kanji> so the verb vocab version is <vocabulary>to lend</vocabulary>.",
+    "ReadingMnemonic": "Allow me <vocabulary>to lend</vocabulary> you some advice. The reading you learned from the kanji can be used here.",
+    "Audio": [
+      {
+        "FileName": "貸す_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "貸す_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e5c4b48d-f2ac-4f65-a349-c7f5d513f901",
+  "Tags": [
+    "source::wani::level::27"
+  ]
+}

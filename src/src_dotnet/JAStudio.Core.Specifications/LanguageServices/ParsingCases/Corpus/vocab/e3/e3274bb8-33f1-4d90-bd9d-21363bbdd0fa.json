@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "どう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "how/in-what-way | how-is-it/how-about",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "どう"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "interjection",
+    "prefix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ド",
+      "IsOwned": false
+    },
+    {
+      "Text": "ど",
+      "IsOwned": false
+    },
+    {
+      "Text": "如何",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 865,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>&nbsp;#&nbsp;<a href=\"https://www.youtube.com/watch?v=uSJukXcyccw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Like/Hearsay :Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>如何</ja></tag>:: how/in-what-way/how-about\n<read>ど</read>|<read>どう</read>:: precisely/exactly/plumb/totally/very-much | damn/stupid/cursed\nwhoa-(command-used-to-stop-a-horse,-etc.)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_どう_どう_2023-07-20-06-20-29.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e3274bb8-33f1-4d90-bd9d-21363bbdd0fa",
+  "Tags": [
+    "-::directional",
+    "source::yomitan"
+  ]
+}

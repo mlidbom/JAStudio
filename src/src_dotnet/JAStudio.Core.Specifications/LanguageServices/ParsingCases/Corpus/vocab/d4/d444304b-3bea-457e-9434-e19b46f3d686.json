@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "割る",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} crack/break | divide(number) | split/cut",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "わる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 35,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "割れる",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} divide | cut/halve/separate/split/rip | break/crack/smash | dilute | fall-below | discount | step-over-(a-line,-etc.)",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>divide</kanji> so the verb vocab version is <vocabulary>to divide</vocabulary> or <vocabulary>to split something</vocabulary>.\n\nIt can also mean <vocabulary>to break something</vocabulary>, as in <ja>ワイングラスを割る</ja> (to break a wine glass). After all, you’re technically dividing the object into parts if you break it, right?",
+    "ReadingMnemonic": "The reading you learned with the kanji is the one you'll use here. It's the <ja>わ</ja> one, though, making it <ja>わる</ja>.",
+    "Audio": [
+      {
+        "FileName": "割る_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "割る_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "d444304b-3bea-457e-9434-e19b46f3d686",
+  "Tags": [
+    "source::wani::level::23"
+  ]
+}

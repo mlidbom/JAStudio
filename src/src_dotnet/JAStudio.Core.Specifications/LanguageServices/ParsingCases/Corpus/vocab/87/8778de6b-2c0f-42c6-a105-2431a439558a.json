@@ -1,0 +1,84 @@
+{
+  "Question": {
+    "Text": "上手く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "skillfully/well | successfully/smoothly",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "上手い",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "く",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "うまく"
+  ],
+  "PartsOfSpeech": [
+    "adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "巧く",
+      "IsOwned": false
+    },
+    {
+      "Text": "甘く",
+      "IsOwned": false
+    },
+    {
+      "Text": "旨く",
+      "IsOwned": false
+    },
+    {
+      "Text": "うまく",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "skilfully/skillfully/well/aptly/cleverly | successfully/smoothly | deliciously",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_うまく_旨く_2023-04-26-19-03-21.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "8778de6b-2c0f-42c6-a105-2431a439558a",
+  "Tags": [
+    "source::lyrics::未来のひとへ",
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "お前",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>fam:masc:</tag>you",
+  "Explanation": "has lost its sense of politeness\na good way to show anger\nsome use it in very casual situations to show affection",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "お",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "前",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "おまえ"
+  ],
+  "PartsOfSpeech": [
+    "pronoun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "御前",
+      "IsOwned": false
+    },
+    {
+      "Text": "おまえ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1031,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "you | presence-(of-a-god,-nobleman,-etc.)",
+    "Mnemonic": "The <ja>お</ja> is added to elevate someone in <kanji>front</kanji> of you. What do you call someone in front of you? That's right, <vocabulary>you</vocabulary>. Over time, this word has lost its sense of politeness, and nowadays it sounds very rough and often rude. This \"you\" is a good way to show anger, and some people also use it in very casual situations to show affection.",
+    "ReadingMnemonic": "The reading for <ja>前</ja> is the kun'yomi, like the reading for the vocabulary word <ja>前</ja>. So long as you know that word, you'll be able to read this one too. ",
+    "Audio": [
+      {
+        "FileName": "お前_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "お前_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "67939635-6104-4e54-bd01-fc15842730f8",
+  "Tags": [
+    "source::wani::level::08"
+  ]
+}

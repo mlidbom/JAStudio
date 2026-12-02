@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "立つ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: stand/rise | appear/develop .....",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "たつ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "発つ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 86,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "立てる",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: stand/rise/stand-up | find-oneself-(e.g.-in-a-difficult-position) | depart-(on-a-plane,-train,-etc.)",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means \"stand\" so what is the verb version of that? It's <vocabulary>to stand</vocabulary>.",
+    "ReadingMnemonic": "You have to remember the <ja>た</ja> portion of this word to learn the reading of it. Think of it this way: \n\nYou have <vocabulary>to stand up</vocabulary> in order to wave goodbye to someone. When you stand up, you also say <reading>ta</reading> ta (<ja>た</ja>)!",
+    "Audio": [
+      {
+        "FileName": "立つ_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "立つ_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6ab826bf-f136-4139-8c52-5a41350d1b78",
+  "Tags": [
+    "source::wani::level::02"
+  ]
+}

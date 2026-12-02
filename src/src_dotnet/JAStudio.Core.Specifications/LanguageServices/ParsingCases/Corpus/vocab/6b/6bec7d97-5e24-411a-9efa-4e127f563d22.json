@@ -1,0 +1,66 @@
+{
+  "Question": {
+    "Text": "ずに",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "without-_-ing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ず",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "に",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ずに"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 91,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "without-doing",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-06-04-10-58-45-374.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6bec7d97-5e24-411a-9efa-4e127f563d22",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "平日",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "weekday/non-holiday",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "へいじつ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 17,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "weekday/ordinary-days-(i.e.-non-holiday) | kanji-radical-73",
+    "Mnemonic": "The <kanji>flat</kanji> <kanji>day</kanji>s are boring. They're the same. One day after another. That's definitely not your exciting weekends... that's your boring, flat <vocabulary>weekdays</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. Since <ja>日</ja> has two on'yomi readings, here's a mnemonic to help you remember which one to use:\n\n<vocabulary>Weekdays</vocabulary> are flat, but you do at least earn two entire bales of <reading>hay</reading>. <reading>Gee, two</reading> (<ja>へいじつ</ja>) of them! What a hard worker you are.",
+    "Audio": [
+      {
+        "FileName": "平日_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "平日_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "879056e1-5283-4ead-a059-7d394b3d3d9d",
+  "Tags": [
+    "source::wani::level::04"
+  ]
+}

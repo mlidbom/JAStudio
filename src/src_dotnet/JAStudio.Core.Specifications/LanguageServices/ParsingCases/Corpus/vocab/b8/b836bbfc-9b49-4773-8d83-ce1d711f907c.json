@@ -1,0 +1,84 @@
+{
+  "Question": {
+    "Text": "やめる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} stop-ongoing-action-or-state/quit(job|smoking) | cancel(exam)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "とめる",
+    "やめる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-a625352e278e4e82922a1c33e44ccf981dc11147246f3e70aeafaee4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "止める",
+      "IsOwned": false
+    },
+    {
+      "Text": "停める",
+      "IsOwned": false
+    },
+    {
+      "Text": "留める",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 149,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": [
+      "やめろ"
+    ]
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "止まる",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} stop-(an-activity)/cease/discontinue/end/quit | cancel/abandon/give-up/abolish/abstain/refrain",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>stop</kanji> and the verb vocab version of that is <vocabulary>to stop something</vocabulary>.\n\nThis particular word is when you're stopping something (i.e. doing the action of stopping it).",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou need <vocabulary>to stop something</vocabulary> from moving. Maybe a car... or a door... or a person... whatever you want. To stop this thing, you throw out your <reading>toe</reading> (<ja>と</ja>), getting it smashed in the process. Imagine it bleeding and swelling up. How much it hurts! You put your toe out to stop this big thing, what a mistake!",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "b836bbfc-9b49-4773-8d83-ce1d711f907c",
+  "Tags": [
+    "-::vocab::is-ichidan-hiding-godan-potential",
+    "source::wani::level::03"
+  ]
+}

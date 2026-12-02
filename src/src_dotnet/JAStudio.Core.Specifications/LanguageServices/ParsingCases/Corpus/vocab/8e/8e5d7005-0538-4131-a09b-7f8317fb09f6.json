@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "うわ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "yikes/oops/eep/wow",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "うわ"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "うわあ",
+      "IsOwned": false
+    },
+    {
+      "Text": "うわっ",
+      "IsOwned": false
+    },
+    {
+      "Text": "うわー",
+      "IsOwned": false
+    },
+    {
+      "Text": "わぁ",
+      "IsOwned": false
+    },
+    {
+      "Text": "うぁ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 65,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "forbidden"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "yikes/oops/eep/wow",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_うわ_うわ_2023-09-16-02-52-56.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "8e5d7005-0538-4131-a09b-7f8317fb09f6",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

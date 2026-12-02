@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Compze.Teventive.MemoryImageStateStore.Testing;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
 using JAStudio.Core.SysUtils.IO;
@@ -11,7 +12,7 @@ namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 
 /// <summary>
 /// A folder holding notes as the corpus repository stores them, one JSON file per note, and the shared-conditions their match-conditions use by name:<br/>
-/// the corpus checkout (<see cref="SourceCheckout.CorpusCheckout"/>), or the parsing cases' stripped-down corpus (<see cref="ParsingCasesFolder.StrippedDownCorpus"/>).<br/>
+/// the corpus checkout (<see cref="SourceCheckout.CorpusCheckout"/>), or the parsing cases' corpus (<see cref="ParsingCasesFolder.Corpus"/>).<br/>
 /// Its vocab are what the parsing cases are parsed against, and the corpus checkout's sentences that are parsing cases are what the case files are<br/>
 /// generated from.
 /// </summary>
@@ -26,15 +27,17 @@ public sealed class CorpusFolder(DirectoryInfo folder)
    DirectoryInfo SharedConditionsFolder => new(Path.Combine(_folder.FullName, "shared-conditions"));
 
    /// <summary>
-   /// Adds the vocab of this folder to <paramref name="app"/>'s collection, read as JAStudio reads the corpus's notes. This folder's shared-conditions come<br/>
-   /// first, since the vocab's match-conditions use them by name: copied to <paramref name="app"/>'s own corpus folder, and loaded from there as JAStudio<br/>
-   /// loads them, by reloading the collection.
+   /// Loads the vocab of this folder into <paramref name="app"/>'s collection, as JAStudio loads the corpus when it starts: its files, and the<br/>
+   /// shared-conditions' files, which the vocab's match-conditions use by name, are written into <paramref name="app"/>'s own corpus checkout, the vocab's<br/>
+   /// into the memory image state store's files, kept in memory, and the collection is loaded again.
    /// </summary>
    public void AddTheVocabTo(CoreApp app)
    {
-      CopyTheSharedConditionsTo(new CorpusFolder(new DirectoryInfo(app.Services.Resolve<IEnvironmentPaths>().DatabaseDir)));
+      var corpusCheckoutOfTheApp = new DirectoryInfo(app.Services.Resolve<IEnvironmentPaths>().DatabaseDir);
+      CopyTheSharedConditionsTo(new CorpusFolder(corpusCheckoutOfTheApp));
+      var storesFiles = app.Services.Resolve<IFileSystemInMemory>();
+      foreach(var file in VocabFiles()) storesFiles.WriteAllText(Path.Combine(corpusCheckoutOfTheApp.FullName, Path.GetRelativePath(_folder.FullName, file.FullName)), File.ReadAllText(file.FullName));
       app.Collection.ReloadFromBackend();
-      foreach(var vocab in ReadTheVocab(app.Services.Resolve<NoteSerializer>())) app.Collection.Vocab.Add(vocab);
    }
 
    /// <summary>
@@ -51,22 +54,25 @@ public sealed class CorpusFolder(DirectoryInfo folder)
    [
       .. SentencesFolder.TheFilesInPathOrder("*.json")
                         .Select(file => File.ReadAllText(file.FullName))
-                        .Where(json => json.Contains("\"parsingCase\"", StringComparison.Ordinal))
+                        .Where(json => json.Contains("\"ParsingCase\"", StringComparison.Ordinal))
                         .Select(serializer.DeserializeSentence)
                         .Where(it => it.ParsingCase != null)
    ];
 
    /// <summary>
-   /// Replaces the vocab of this folder with <paramref name="vocab"/>, written as JAStudio writes the corpus's notes, and its shared-conditions with those of<br/>
-   /// <paramref name="theCorpusOfTheVocab"/>, which the vocab's match-conditions use.
+   /// Replaces the vocab of this folder with <paramref name="vocab"/>, each in its file where <paramref name="theJAStudioOfTheVocab"/>'s memory<br/>
+   /// image state store keeps it in its corpus checkout (<see cref="JAStudioWithTheVocabOf.PathInACorpusCheckoutOf"/>), written as JAStudio writes<br/>
+   /// the corpus's notes, and its shared-conditions with those of <paramref name="theCorpusOfTheVocab"/>, which the vocab's match-conditions use.
    /// </summary>
-   public void ReplaceTheVocabWith(IEnumerable<VocabNote> vocab, NoteSerializer serializer, CorpusFolder theCorpusOfTheVocab)
+   public void ReplaceTheVocabWith(IEnumerable<VocabNote> vocab, JAStudioWithTheVocabOf theJAStudioOfTheVocab, CorpusFolder theCorpusOfTheVocab)
    {
       DeleteTheFilesIn(VocabFolder);
-
-      var repository = new FileSystemNoteRepository(serializer, _folder.FullName);
-      foreach(var note in vocab) repository.Save(note);
-
+      foreach(var it in vocab)
+      {
+         var file = new FileInfo(Path.Combine(_folder.FullName, theJAStudioOfTheVocab.PathInACorpusCheckoutOf(it)));
+         file.Directory?.Create();
+         File.WriteAllText(file.FullName, theJAStudioOfTheVocab.Serializer.Serialize(it));
+      }
       theCorpusOfTheVocab.CopyTheSharedConditionsTo(this);
    }
 
@@ -95,7 +101,7 @@ public sealed class CorpusFolder(DirectoryInfo folder)
 
    /// <summary>
    /// The file of each vocab of this folder. A folder without vocab fails loudly, such as a corpus checkout whose submodule isn't initialized:<br/>
-   /// read as no vocab, it would refresh the stripped-down corpus to nothing.
+   /// read as no vocab, it would refresh the parsing cases' corpus to nothing.
    /// </summary>
    IReadOnlyList<FileInfo> VocabFiles() => VocabFolder.TheFilesInPathOrder("*.json");
 }

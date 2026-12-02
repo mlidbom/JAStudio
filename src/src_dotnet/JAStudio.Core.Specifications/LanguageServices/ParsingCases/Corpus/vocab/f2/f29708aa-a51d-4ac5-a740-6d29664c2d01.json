@@ -1,0 +1,127 @@
+{
+  "Question": {
+    "Text": "んでいく",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>activity-verb:</tag> will-{_-and-go | {go-on/keep}-_-ing | go-_-ing }\n<tag>state-change-verb:</tag> {is}-_-ing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "で",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いく",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "んでいく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-cabc077bd64f86d8e0dbee7cfffb2f18a3749f96b3bed34703dd928c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "でく",
+      "IsOwned": false
+    },
+    {
+      "Text": "てく",
+      "IsOwned": false
+    },
+    {
+      "Text": "ていく",
+      "IsOwned": false
+    },
+    {
+      "Text": "でいく",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 17,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "surface": {
+              "endsWithOneOf": [
+                "ん"
+              ]
+            }
+          }
+        },
+        {
+          "firstToken": {
+            "fact": "teFormStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "ていく",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てく",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "ていく",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てく",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to continue",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "f29708aa-a51d-4ac5-a740-6d29664c2d01",
+  "Tags": [
+    "-::vocab::matching::uses::required-prefix",
+    "source::jastudio"
+  ]
+}

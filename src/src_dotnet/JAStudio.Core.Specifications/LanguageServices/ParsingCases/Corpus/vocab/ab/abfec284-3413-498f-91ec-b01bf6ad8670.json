@@ -1,0 +1,74 @@
+{
+  "Question": {
+    "Text": "いらっしゃいませ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "welcome/come-on-in",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "いらっしゃる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ませ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "いらっしゃいませ"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "1600442010000.mp3"
+    },
+    {
+      "FileName": "ny3-nodup_09_0.17.10.600-0.17.12.790.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "いらしゃいませ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "welcome",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "abfec284-3413-498f-91ec-b01bf6ad8670",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

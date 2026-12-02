@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "外出",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "going-out/outing/leaving-one's-{home/office}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "がいしゅつ",
+    "そとで"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-8efc63f41141f8a6d26c01653c36d0496504d1b4e01e5377da858958.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "going-out/outing/leaving-(one's-home,-office,-etc.)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "96839c04-be2b-4781-9303-8067fadb146c",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

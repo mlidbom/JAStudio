@@ -1,0 +1,89 @@
+{
+  "Question": {
+    "Text": "付く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: be:{attached/connected | imprinted | aquired | lit/turned-on | settled} | bear-fruit | take-root | accompany | side-with | possess...",
+  "Explanation": "to be(come) attached/connected/adhering/sticking\ninterpreted very broadly and abstractly",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "つく",
+      "IsOwned": false
+    },
+    {
+      "Text": "着く",
+      "IsOwned": false
+    },
+    {
+      "Text": "点く",
+      "IsOwned": false
+    },
+    {
+      "Text": "就く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 81,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "つける",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "付ける",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to:{be-attached/be-connected-with/adhere/stick/cling} | to:{remain-imprinted/scar/stain/dye} | to:bear-(fruit,-interest,-etc.) | to:{be-acquired-(of-a-habit,-ability,-etc.)/increase-(of-strength,-etc.)} | to:take-root | to:{accompany/attend/follow/study-with} | to:{side-with/belong-to} | to:{possess/haunt} | to-be:{lit/lighted} | to-be:{settled/resolved/decided} | to-be:given-(of-a-name,-price,-etc.) | to-be:{sensed/perceived} | to-be:lucky | to{?}become-(a-state,-condition,-etc.)",
+    "Mnemonic": "You know that the word <ja>付ける</ja> means \"to attach\" and you know that the kanji <ja>付</ja> means <kanji>attach</kanji>. So, this word probably has something to do with attaching. This is the intransitive version, though, where something is attached (and you're not doing the attaching). You can use the <ja>く</ja> as a hint. You see something attached on the wall. You say \"Coo'\"",
+    "ReadingMnemonic": "The reading can be derived from <ja>付ける</ja>, a word you should have seen a few levels ago. If you know that word's reading you should be able to figure out this word's reading as well (and vice versa).",
+    "Audio": [
+      {
+        "FileName": "付く_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "付く_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "3ee55b8b-f908-4935-ae46-f2082c1bb1ff",
+  "Tags": [
+    "source::wani::level::09"
+  ]
+}

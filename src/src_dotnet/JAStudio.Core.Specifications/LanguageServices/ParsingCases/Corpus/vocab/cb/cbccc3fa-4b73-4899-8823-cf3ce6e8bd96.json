@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "無理する",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: {force/push/overwork}-oneself/try-to-hard/be-reckless/overdo-it",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "無理",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "むりする"
+  ],
+  "PartsOfSpeech": [
+    "intransitive",
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-a958dcd604bf7dfe53465f78b6e37a022a486c67b0a97393c49c420c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "無理をする",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 17,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "無茶する",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "If you can do <kanji>nothing</kanji> within <kanji>reason</kanji>, then what you're trying to do is <vocabulary>unreasonable</vocabulary> and probably downright <vocabulary>impossible</vocabulary>. If you still try, you're probably just <vocabulary>overdoing</vocabulary> it.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. As long as you know the readings for these kanji, you should be able to read this word just fine.",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "cbccc3fa-4b73-4899-8823-cf3ce6e8bd96",
+  "Tags": [
+    "source::wani::level::17"
+  ]
+}

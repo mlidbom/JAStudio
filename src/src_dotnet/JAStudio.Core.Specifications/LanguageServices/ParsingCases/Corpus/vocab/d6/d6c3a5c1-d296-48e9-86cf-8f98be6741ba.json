@@ -1,0 +1,57 @@
+{
+  "Question": {
+    "Text": "大声出す",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: raise-one's-voice/shout",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おおごえだす"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{?}{raise-one's-voice/shout}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_おおごえだす_大声出す_2024-04-09-21-58-45.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "d6c3a5c1-d296-48e9-86cf-8f98be6741ba",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

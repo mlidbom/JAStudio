@@ -1,0 +1,86 @@
+{
+  "Question": {
+    "Text": "じゃーん",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "ta-dah!/voilà! | <ja>じゃないか</ja> isn't-it?/right?/don't-you-think?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "じゃーん"
+  ],
+  "PartsOfSpeech": [
+    "interjection",
+    "particle",
+    "to-adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "yomitan_audio_2025-08-05-12-03-08-579.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ジャーン",
+      "IsOwned": true
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "のでは",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "のではないか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んじゃ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んじゃないか",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "じゃん",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "ta-dah!/ta-da!/voilà! | clash/crash/bang",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "10dc7a5c-9100-4372-9b90-21d0b34a56f6",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

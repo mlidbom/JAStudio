@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "だったら",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "if-so/in-that-case/if-that-was-the-case/if-thats-the-case/then",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "たら",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "だったら"
+  ],
+  "PartsOfSpeech": [
+    "conjunction"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 117,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "でしたら",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "if-it's-the-case",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_だったら_だったら_2023-08-29-15-30-26.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "496d5af2-5468-403a-855f-363bb79b8d81",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

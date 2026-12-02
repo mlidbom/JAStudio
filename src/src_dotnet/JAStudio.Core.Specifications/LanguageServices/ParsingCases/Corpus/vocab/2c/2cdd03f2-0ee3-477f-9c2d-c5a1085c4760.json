@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "落ち",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "fall/decline | loss | slip/omission | upshot/outcome | punchline",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おち"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "落",
+      "IsOwned": false
+    },
+    {
+      "Text": "オチ",
+      "IsOwned": false
+    },
+    {
+      "Text": "おち",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "slip/omission | outcome/final-result/the-end | punch-line-(of-a-joke)",
+    "Mnemonic": "When you're talking or writing a paper, the part that <kanji>falls</kanji> at the end is the <vocabulary>conclusion</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You learned this reading already so you should be able to read it!",
+    "Audio": [
+      {
+        "FileName": "落ち_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "落ち_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "2cdd03f2-0ee3-477f-9c2d-c5a1085c4760",
+  "Tags": [
+    "source::wani::level::12"
+  ]
+}

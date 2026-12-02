@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "教え",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "teaching/teachings/an-instruction/a-lesson/the-moral",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おしえ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "訓",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 13,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "teaching/instruction/teachings/precept/lesson/doctrine",
+    "Mnemonic": "This is the noun version of the kanji <kanji>teach</kanji>. So it means <vocabulary>teaching</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You already learned this reading when you learned <ja>教える</ja>, so you should be able to read this word as well.",
+    "Audio": [
+      {
+        "FileName": "教え_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "教え_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ae6fa8c4-deb7-4e5c-86df-0e4bb0ae351b",
+  "Tags": [
+    "source::wani::level::09"
+  ]
+}

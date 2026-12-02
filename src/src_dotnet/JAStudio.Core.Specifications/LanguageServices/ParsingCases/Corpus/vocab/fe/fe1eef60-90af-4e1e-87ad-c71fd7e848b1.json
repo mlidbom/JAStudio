@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "結構です",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "けっこうです"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "No Thank You, No Thanks",
+    "Mnemonic": "<ja>結構</ja> is something like \"fine\" or \"alright.\" This is just a little more polite. You can use this to say <vocabulary>no thank you</vocabulary> to someone trying to offer you something.",
+    "ReadingMnemonic": "The reading comes from <ja>結構</ja>.",
+    "Audio": [
+      {
+        "FileName": "結構です_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "結構です_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "fe1eef60-90af-4e1e-87ad-c71fd7e848b1",
+  "Tags": [
+    "source::wani::level::27"
+  ]
+}

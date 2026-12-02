@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "だの",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "and-{the-like/what-not}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "の",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "だの"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "surface": {
+                "endsWithOneOf": [
+                  "ん"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "and/or/and-the-like/and-so-forth/and-what-not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-03-13-13-59-11-645.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "52f38313-49cc-4399-ab08-8a7242b40b53",
+  "Tags": [
+    "-::vocab::matching::uses::prefix-is-not",
+    "source::yomitan"
+  ]
+}

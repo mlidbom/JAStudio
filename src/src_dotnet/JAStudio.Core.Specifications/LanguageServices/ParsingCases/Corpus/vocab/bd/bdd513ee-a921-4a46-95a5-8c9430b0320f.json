@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "ウナギ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "うなぎ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-a2da3f4fa79c16ebce092342e7ef5854138d10d86814e8651c8326ab.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "うなぎ",
+      "IsOwned": false
+    },
+    {
+      "Text": "うな",
+      "IsOwned": true
+    },
+    {
+      "Text": "鰻",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "singleToken"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "eel-(esp.-the-Japanese-eel,-Anguilla-japonica)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "bdd513ee-a921-4a46-95a5-8c9430b0320f",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

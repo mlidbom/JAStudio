@@ -1,0 +1,103 @@
+{
+  "Question": {
+    "Text": "良い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "good/excellent/fine | sufficient/enough | profitable/beneficial | OK/all-right",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "よい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "好い",
+      "IsOwned": false
+    },
+    {
+      "Text": "宜い",
+      "IsOwned": false
+    },
+    {
+      "Text": "吉い",
+      "IsOwned": false
+    },
+    {
+      "Text": "佳い",
+      "IsOwned": false
+    },
+    {
+      "Text": "善い",
+      "IsOwned": false
+    },
+    {
+      "Text": "よい",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 197,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "surface": {
+              "isOneOf": [
+                "よし"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": [
+      "よく"
+    ]
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "いい",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "good/excellent/fine/nice/pleasant/agreeable | sufficient/enough/ready/prepared | profitable-(deal,-business-offer,-etc.)/beneficial | OK/all-right/fine/no-problem",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-02-27-20-41-01-407.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5171b830-aa1e-43f9-bea1-34ff0f02eb20",
+  "Tags": [
+    "-::vocab::matching::uses::surface-is-not",
+    "source::yomitan"
+  ]
+}

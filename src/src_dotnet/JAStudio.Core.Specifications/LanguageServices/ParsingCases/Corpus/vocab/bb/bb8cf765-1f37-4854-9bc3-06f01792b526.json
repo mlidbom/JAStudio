@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "いいえ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "no | you're-welcome/not-at-all/don't-mention-it",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いいえ"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "Wani_5624_いいえ_male.mp3",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "Wani_5624_いえ_male.mp3",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "Wani_5624_いいえ_female.mp3",
+      "VoiceGender": "female"
+    },
+    {
+      "FileName": "Wani_5624_いえ_female.mp3",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "いえ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 161,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "no/nay | well/er/why | you're-welcome/not-at-all/don't-mention-it",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "bb8cf765-1f37-4854-9bc3-06f01792b526",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

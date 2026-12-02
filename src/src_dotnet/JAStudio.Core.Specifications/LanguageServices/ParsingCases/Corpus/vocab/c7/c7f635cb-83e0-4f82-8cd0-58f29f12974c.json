@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "あいつら",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>derog/fam:</tag> those-{guys/fellows}/that-guy-and-company",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "あいつ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ら",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "あいつら"
+  ],
+  "PartsOfSpeech": [
+    "pronoun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "あいつ等",
+      "IsOwned": false
+    },
+    {
+      "Text": "彼奴ら",
+      "IsOwned": false
+    },
+    {
+      "Text": "彼奴等",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 34,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "they",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-08-07-01-56-13-753.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c7f635cb-83e0-4f82-8cd0-58f29f12974c",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

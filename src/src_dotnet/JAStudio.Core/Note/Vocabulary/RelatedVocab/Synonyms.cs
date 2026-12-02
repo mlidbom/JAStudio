@@ -1,12 +1,20 @@
 using System.Collections.Generic;
 using System.Linq;
+using JAStudio.Core.Note.Vocabulary.Tevents;
 
 namespace JAStudio.Core.Note.Vocabulary.RelatedVocab;
 
 /// <summary>A vocab's synonyms: words with about the same meaning, linked both ways (<see cref="MutualWordRelationship"/>).</summary>
 public class Synonyms : MutualWordRelationship
 {
-   public Synonyms(VocabNote vocab, IEnumerable<WordReference> words, NoteGuard guard) : base(vocab, words, guard, it => it.Synonyms) {}
+   static readonly MutualWordRelationshipTevents Tevents = new(
+      static words => new VocabTevent.RelatedVocab.SynonymsUpdated(words),
+      static (word, words) => new VocabTevent.RelatedVocab.SynonymAdded(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.SynonymRemoved(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.SynonymAddedAsTheMirrorOf(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.SynonymRemovedAsTheMirrorOf(word, words));
+
+   public Synonyms(VocabNote vocab, IEnumerable<WordReference> words) : base(vocab, words, Tevents, it => it.Synonyms) {}
 
    /// <summary>
    /// Adds <paramref name="synonym"/>, and links the two vocab's synonyms one level deep: the vocab <paramref name="synonym"/> refers to get this vocab's<br/>
@@ -21,10 +29,14 @@ public class Synonyms : MutualWordRelationship
 
       void GiveEachThisVocabsSynonyms()
       {
+         var mySynonyms = Words.ToList();
          foreach(var synonymVocab in theSynonymsVocab)
          {
-            foreach(var mySynonym in Words.ToList())
-               synonymVocab.RelatedNotes.Synonyms.Add(mySynonym);
+            synonymVocab.Edit(it =>
+            {
+               foreach(var mySynonym in mySynonyms)
+                  it.RelatedNotes.Synonyms.Add(mySynonym);
+            });
          }
       }
 

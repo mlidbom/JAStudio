@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
-using System.Threading;
 using Compze.Must;
 using Compze.xUnitBDD;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Search;
 using JAStudio.Core.Note.Sentences;
@@ -35,7 +35,7 @@ public class When_a_note_shown_in_the_workspace_is_deleted : SpecificationUsingA
 
       _search = Workspace.Navigation.Search;
       _search.AddCondition(NoteProperties.Tags.Include("source::anime"));
-      SpinWait.SpinUntil(() => !_search.IsSearching && _search.Results.Sentences.Count == 2, TimeToWaitForTheSearch).Must().BeTrue();
+      KeepRunningTheUIThreadUntil(() => !_search.IsSearching && _search.Results.Sentences.Count == 2, TimeToWaitForTheSearch).Must().BeTrue();
 
       GetService<JPCollection>().Delete(deleted, ItsStudyNote.IsDeleted);
    }
@@ -43,12 +43,12 @@ public class When_a_note_shown_in_the_workspace_is_deleted : SpecificationUsingA
    SentenceNote CreateTaggedSentence(string question)
    {
       var sentence = CreateTestSentence(question, "an answer");
-      sentence.Tags.Set(Tag.FromName("source::anime"));
-      return sentence;
+      sentence.Edit(it => it.Tags.Set(Tag.FromName("source::anime")));
+      return sentence.Reference().Current;
    }
 
    [XF] public void its_tab_closes() => Workspace.Tabs.Select(it => it.Header).Must().SequenceEqual([KeptSentence]);
-   [XF] public void the_search_results_no_longer_show_it() => _search.Results.Sentences.Results.Select(it => it.Question).Must().SequenceEqual([KeptSentence]);
+   [XF] public void the_search_results_no_longer_show_it() => Workspace.Navigation.Search.Results.Sentences.Results.Select(it => it.Question).Must().SequenceEqual([KeptSentence]);
    [XF] public void the_List_tab_no_longer_lists_it() =>
       Workspace.Navigation.NoteList.Notes.OfEachType.SelectMany(it => it.Notes).Select(it => it.Question).Must().SequenceEqual([KeptSentence]);
    [XF] public void the_List_tabs_title_counts_only_the_note_that_is_left() => Workspace.Navigation.NoteList.Title.Must().Be("Sentences about going (1)");

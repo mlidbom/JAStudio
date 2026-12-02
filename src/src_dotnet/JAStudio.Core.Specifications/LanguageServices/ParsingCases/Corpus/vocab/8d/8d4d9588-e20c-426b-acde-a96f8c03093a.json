@@ -1,0 +1,89 @@
+{
+  "Question": {
+    "Text": "こい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "come!/come-on!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "来る",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "い",
+        "Disambiguation": "imperative"
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "こい"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-bd6067708e45c193ba7e1fed7277bf050f6f9362401d099811024d97.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "来い",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 20,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "lastToken": {
+            "fact": "endOfStatement"
+          }
+        },
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "rich-in-.../high-in-.../full-of-.../very-.../quite-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "8d4d9588-e20c-426b-acde-a96f8c03093a",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "風",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>かぜ:</tag> wind/breeze | draft | <ja>風邪</ja>\n<tag>ふう:</tag> manner/way/style | appearance/air",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かぜ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "yomichan_audio_ふう_風_2023-07-30-10-48-17.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 72,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "10339110.jpg",
+      "AltText": "風」はいったいどこから来るの？／誰かに話したくなる地球の雑学 - レタスクラブ"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "wind/breeze/draught/draft | manner/behaviour/behavior | cold/influenza",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "Do you know the word \"kamikaze\" from WWII history? Well, it means \"divine wind.\" The \"kaze\" part is the wind part, and this word uses the same reading, making it <ja><reading>かぜ</reading></ja> as well.",
+    "Audio": [
+      {
+        "FileName": "風_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "風_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5ebf5020-567f-468c-bfd1-498fabe95963",
+  "Tags": [
+    "source::wani::level::07"
+  ]
+}

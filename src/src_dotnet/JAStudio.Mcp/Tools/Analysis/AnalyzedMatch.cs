@@ -27,7 +27,7 @@ public record AnalyzedMatch(
    public static AnalyzedMatch Of(Match match) =>
       new(MatchedToOf(match),
           match.ParsedForm,
-          (match as VocabMatch)?.Vocab.GetId().ToString(),
+          (match as VocabMatch)?.Vocab.Id.ToString(),
           (match as VocabMatch)?.Vocab.GetQuestion(),
           match.Answer,
           match.IsValid,

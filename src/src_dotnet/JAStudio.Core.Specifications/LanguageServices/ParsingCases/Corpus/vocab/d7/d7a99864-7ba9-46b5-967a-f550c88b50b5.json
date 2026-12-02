@@ -1,0 +1,74 @@
+{
+  "Question": {
+    "Text": "けっこう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "rather/quite | sufficient/no-thank-you",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "けっこう"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "na-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "結構",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "kekko-desu-nhung-cau-noi-vua-co-nghia-tu-choi-vua-co-nghia-dong-y-trong-tieng-nhat.png",
+      "AltText": "Câu nói vừa đồng ý vừa từ chối - Lý do người Nhật thích dùng - Nhật Ngữ  Hướng Minh"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "Fine, Fairly, Alright, Quite, Pretty",
+    "Mnemonic": "<kanji>Bind</kanji> and <kanji>set up</kanji> everything so it is <vocabulary>fairly</vocabulary> <vocabulary>fine</vocabulary> and <vocabulary>alright</vocabulary>. This word is used like this:\n\n\"That's fine, no more\" <ja>結構です</ja>\n\"It's fairly big\" <ja>結構大きい</ja>\n\"It's alright\" <ja>結構です</ja>\n\netc.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well. The <ja>けつ</ja> shortens to <ja>けっ</ja>.",
+    "Audio": [
+      {
+        "FileName": "結構_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "結構_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "d7a99864-7ba9-46b5-967a-f550c88b50b5",
+  "Tags": [
+    "source::wani::level::25"
+  ]
+}

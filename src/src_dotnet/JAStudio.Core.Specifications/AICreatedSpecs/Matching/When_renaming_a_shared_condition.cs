@@ -3,7 +3,9 @@ using System.IO;
 using System.Linq;
 using Compze.Contracts.Exceptions;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
@@ -20,12 +22,13 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Matching;
 /// </summary>
 public class When_renaming_a_shared_condition : When_sharing_a_condition
 {
-   readonly VocabNote _ます;
+   readonly ITaggregateReference<VocabNote> _ますReference;
+   VocabNote _ます => _ますReference.Current;
 
    public When_renaming_a_shared_condition()
    {
-      _ます = CreateVocab("ます", "polite ending", "ます");
-      _ます.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerb, PrecedingToken.Meets(_isAVerb)));
+      _ますReference = CreateVocab("ます", "polite ending", "ます").Reference();
+      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerb, PrecedingToken.Meets(_isAVerb))));
    }
 
    void RenameIsAVerb(string newName) => _sharedConditions.Rename(_isAVerb, newName);
@@ -56,6 +59,9 @@ public class When_renaming_a_shared_condition : When_sharing_a_condition
          [XF] public void the_shared_conditions_are_read_back_from_their_files_by_their_names() =>
             _sharedConditions.All.Select(it => $"{it.FullName} = {it.Definition}")
                              .Must().SequenceEqual(["Word.FollowsAVerb = PrecedingToken.IsAVerbOfEitherKind", "Token.IsAVerbOfEitherKind = AnyOf(IsAGodanVerb, IsAnIchidanVerb)"]);
+
+         [XF] public void the_vocab_using_it_is_read_back_from_its_file_using_it_by_the_new_name() =>
+            _ます.MatchingConfiguration.MatchCondition.ToString().Must().Be("AllOf(FollowsAVerb, PrecedingToken.IsAVerbOfEitherKind)");
       }
    }
 }

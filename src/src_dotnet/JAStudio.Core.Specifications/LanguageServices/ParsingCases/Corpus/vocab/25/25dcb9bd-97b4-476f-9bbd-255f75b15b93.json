@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "楽しむ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{}  enjoy/take-pleasure-in/have-fun",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "たのしむ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "楽む",
+      "IsOwned": false
+    },
+    {
+      "Text": "愉しむ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 49,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{?}enjoy-(oneself)",
+    "Mnemonic": "You've hopefully seen the word <ja>楽しい</ja>, which means \"fun.\" Now you're going to figure out the verb version (ends in an <ja>う</ja> sound, right?) of it. That would be <vocabulary>to enjoy</vocabulary>. Speaking of which, I hope you're enjoying WaniKani so far!",
+    "ReadingMnemonic": "The reading is the same as the word <ja>楽しい</ja>, so be sure to know that word and you'll be able to apply it over here.",
+    "Audio": [
+      {
+        "FileName": "楽しむ_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "楽しむ_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "25dcb9bd-97b4-476f-9bbd-255f75b15b93",
+  "Tags": [
+    "source::wani::level::10"
+  ]
+}

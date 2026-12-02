@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "強い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "strong/powerful/potent",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つよい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 158,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "強え",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "凄い",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "strong/potent/competent/domineering/tough | strong/brawny/powerful/healthy/rugged | good-(at)/skilled/knowledgeable | being-able-to-handle/know-how-to-deal-(with)/durable-(against)/resistant-(to)/resilient | firm/rigid/solid | intense/strong/fierce/high | dependable/trustworthy",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>strong</kanji>? It's also <vocabulary>strong</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nSo you wanna be <vocabulary>strong</vocabulary> huh? Well, all you have to do is eat these <reading>two yo</reading>gurts (<ja>つよ</ja>). One is filled with horse steroids, the other is full of bull steroids. They will make you so strong.",
+    "Audio": [
+      {
+        "FileName": "強い_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "強い_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "d2eff495-9cbe-41f4-9fb6-a0e56d4e0d4b",
+  "Tags": [
+    "source::lyrics::未来のひとへ",
+    "source::wani::level::07"
+  ]
+}

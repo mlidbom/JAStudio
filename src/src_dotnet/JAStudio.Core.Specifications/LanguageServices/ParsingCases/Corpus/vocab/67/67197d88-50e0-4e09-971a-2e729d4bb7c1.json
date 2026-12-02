@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "遊ぶ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: play/hang-out | mess-about/be-idle",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あそぶ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 59,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: play-(games,-sports)/enjoy-oneself/have-a-good-time | mess-about-(with-alcohol,-gambling,-philandery,-etc.) | be-idle/do-nothing/be-unused | meet-up-(with-friends)/hang-out | give-oneself-up-(to-gambling,-drinking,-etc.) | go-to-(for-pleasure-or-for-study) | tease-(somebody)/play-(with) | intentionally-throw-a-ball-to-lower-the-batter's-concentration",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>play</kanji> and the verb vocab version is <vocabulary>to play</vocabulary>.",
+    "ReadingMnemonic": "You want <vocabulary>to play</vocabulary> with everyone, but every once in a while someone doesn't want to play with you. You know what? That's okay. If someone doesn't want to play with you, they're the <reading>a**hole</reading> (<ja>あそ</ja>), not you.",
+    "Audio": [
+      {
+        "FileName": "遊ぶ_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "遊ぶ_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "67197d88-50e0-4e09-971a-2e729d4bb7c1",
+  "Tags": [
+    "source::wani::level::30"
+  ]
+}

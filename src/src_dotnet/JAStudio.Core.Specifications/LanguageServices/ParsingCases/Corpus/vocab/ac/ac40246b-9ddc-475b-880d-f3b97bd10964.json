@@ -1,0 +1,103 @@
+{
+  "Question": {
+    "Text": "よい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "good/excellent/fine | sufficient/enough | profitable/beneficial | OK/all-right",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "よい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "yomitan_audio_2025-02-27-20-41-01-407.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "好い",
+      "IsOwned": false
+    },
+    {
+      "Text": "宜い",
+      "IsOwned": false
+    },
+    {
+      "Text": "良い",
+      "IsOwned": false
+    },
+    {
+      "Text": "吉い",
+      "IsOwned": false
+    },
+    {
+      "Text": "佳い",
+      "IsOwned": false
+    },
+    {
+      "Text": "善い",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 338,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "surface": {
+              "isOneOf": [
+                "よし"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": [
+      "よく"
+    ]
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "いい",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "ac40246b-9ddc-475b-880d-f3b97bd10964",
+  "Tags": [
+    "-::vocab::matching::uses::surface-is-not",
+    "source::jastudio"
+  ]
+}

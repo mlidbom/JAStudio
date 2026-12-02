@@ -1,0 +1,57 @@
+{
+  "Question": {
+    "Text": "逝く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: die/pass-away",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to:{go/move-(in-a-direction-or-towards-a-specific-location)/head-(towards)/be-transported-(towards)/reach} | to:{proceed/take-place} | to:{pass-through/come-and-go} | to:walk | to:{die/pass-away} | to:do-(in-a-specific-way) | to:{stream/flow} | to{?}continue | to:{have-an-orgasm/come/cum} | to:{trip/get-high/have-a-drug-induced-hallucination}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-07-22-21-32-05-443.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b2c12136-de3d-4aba-b4a8-53e1d40f2888",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

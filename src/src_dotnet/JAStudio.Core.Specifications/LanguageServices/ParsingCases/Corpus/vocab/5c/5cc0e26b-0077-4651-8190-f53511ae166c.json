@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "腹",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "abdomen/belly | womb | one's-real-intentions | courage | generosity | feelings",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "はら"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "肚",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 34,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "abdomen/belly/stomach | womb | one's-mind/one's-real-intentions/one's-true-motive | courage/nerve/willpower | generosity/magnanimity | feelings/emotions | wide-middle-part/bulging-part | inside/interior/inner-part | anti-node | counter-for-hard-roe | counter-for-containers-with-bulging-middles-(pots,-vases,-etc.)",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "If anyone ever tries to touch your <kanji>belly</kanji> make sure you yell \"Seku<reading>hara</reading> (<ja>はら</ja>)! Sekuhara!” Sekuhara is short for sexual harassment in Japan. And if you don't want someone to touch your belly, but they're trying to, then that's sekuhara!",
+    "Audio": [
+      {
+        "FileName": "腹_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "腹_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5cc0e26b-0077-4651-8190-f53511ae166c",
+  "Tags": [
+    "source::wani::level::27"
+  ]
+}

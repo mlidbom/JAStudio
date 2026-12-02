@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "易しい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "easy/simple (task/question/problem)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "やさしい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "やさしい",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "960x0.jpg",
+      "AltText": "5 Ways To Find A Low-Stress, Easy Job In 2023"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "easy/plain/simple",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>easy</kanji>? It's also <vocabulary>easy</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: Everything is so <vocabulary>easy</vocabulary> for you to do. Why? Because you don't do anything yourself. You ask others. You say things like \"Hey, can you get me some water?\" They say \"<reading>yassah!</reading>\" (<ja>やさ</ja>) very enthusiastically.",
+    "Audio": [
+      {
+        "FileName": "易しい_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "易しい_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5f6c6e0f-be7c-4ec4-a9eb-af2ad8dc0ae1",
+  "Tags": [
+    "source::wani::level::19"
+  ]
+}

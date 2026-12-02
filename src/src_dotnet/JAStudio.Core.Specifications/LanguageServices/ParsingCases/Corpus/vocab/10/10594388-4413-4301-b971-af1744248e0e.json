@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "死ぬ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: die",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "しぬ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 118,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: die/pass-away | lose-spirit/lose-vigor/look-dead | cease/stop",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>death</kanji>, so the verb version is <vocabulary>to die</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
+      {
+        "FileName": "死ぬ_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "死ぬ_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "10594388-4413-4301-b971-af1744248e0e",
+  "Tags": [
+    "source::wani::level::06"
+  ]
+}

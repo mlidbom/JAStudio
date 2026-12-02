@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "居る",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: be/exist/live | reside/stay",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "いる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "おる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to:{be-(of-animate-objects)/exist} | to:stay | to{?}{be-...-ing/have-been-...-ing}",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>alive</kanji> and the verb version means <vocabulary>to exist</vocabulary> or <vocabulary>to be</vocabulary>, for anything that is alive and moving, like people and animals. \n\nThe kanji isn't used too often for this word, so when you're writing just use the kana. But you'll see the kanji used sometimes so it's important to be able to recognize it!",
+    "ReadingMnemonic": "Do you know the word <ja>いる</ja>? This is the kanji version! If you've been studying Japanese up to this point you probably already know that word. You can associate these two things together into one and remember the reading at the same time!",
+    "Audio": [
+      {
+        "FileName": "居る_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "居る_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "67ee2209-c9f8-4d2c-b094-87b5514b8016",
+  "Tags": [
+    "source::wani::level::25"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "下り",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "くだり"
+  ],
+  "PartsOfSpeech": [
+    "no-adjective",
+    "noun",
+    "prefix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "down-train/train-heading-toward-the-ending-point-of-its-route | down-slope/downward-going | downbound-(esp.-away-from-Tokyo) | downstream/downhill",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "ca3b06260eaa54b89075645a3fdafa45.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "b952177c36833f009afe93ced0749d22.jpg"
+      }
+    ]
+  },
+  "Id": "0d9bb3e7-98de-44fb-8520-71a26501f456",
+  "Tags": [
+    "source::core2000::step08"
+  ]
+}

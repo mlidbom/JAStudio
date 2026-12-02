@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "う",
+    "Disambiguation": "non-past"
+  },
+  "CorpusAnswer": "<tag>{activity/state-change}-verb:</tag> will-_ | {generally/habitually/recurringly}-_-s　| to-_ | <tag>{non-past-verb-tense}</tag>\n<tag>stative-verb:</tag> is-_/is-in-state-_ | is-the-case/is-a-general-truth | <tag>{non-past-verb-tense}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "う"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-4f9e0988324835102c15a6f8c4dfe123bc0226ca394ab3ec36764997.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 11999,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "required"
+    },
+    "Flags": [
+      "questionOverridesForm"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "る",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "る",
+        "Disambiguation": "non-past"
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "ます",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "<read>うさぎ</read>|<read>う</read>:<tag><ja>兎</ja></tag>:: rabbit/hare/coney/cony/lagomorph-(esp.-leporids)\nindicates-speculation | indicates-will | indicates-invitation\n<read>うな</read>|<read>う</read>:<tag><ja>鰻</ja></tag>:: eel-(esp.-the-Japanese-eel,-Anguilla-japonica)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "dcca0586-d8a4-4281-9f5f-a50f58a75fb2",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

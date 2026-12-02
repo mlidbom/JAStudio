@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "隠れる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: hide/conceal-oneself/take-cover | be-hidden/go-out-of-sight",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かくれる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "匿れる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 37,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "1KjU8faHITH19vgpaLO2C0Q.jpeg",
+      "AltText": "Are you Hiding or Hidden?. …and how to tell the difference | by Comfort  Kehinde Egbanubi | Medium"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "隠す",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: hide/be-hidden/conceal-oneself/disappear",
+    "Mnemonic": "<ja>隠す</ja> is \"to hide.\" <ja>隠れる</ja> is <vocabulary>to be hidden</vocabulary>. You know that this is the version where something is hidden (and you're not doing the hiding) because it is <reading>rare</reading> (<ja>れる</ja>) that you ever find something that has been hidden (not by you).",
+    "ReadingMnemonic": "The reading is the same as <ja>隠す</ja>. So as long as you know that you know this as well.",
+    "Audio": [
+      {
+        "FileName": "隠れる_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "隠れる_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "1feeb8d8-8411-4a0a-acdd-ad7af38c73d5",
+  "Tags": [
+    "-::vocab::is-ichidan-hiding-godan-potential",
+    "source::wani::level::27"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "Question": {
+    "Text": "逃がす",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} let-get-away | set-free",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "にがす"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "迯がす",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "d14296-3-986710-19.jpg",
+      "AltText": "気をつけてね♡』ひとり暮らし女性のいまどき「虫対応」は “殺さない、逃がす”の「スイープウーマン」 | ダイオ化成株式会社のプレスリリース"
+    },
+    {
+      "FileName": "fe20048adc9dad6b00a48a1633110c54_t.jpeg",
+      "AltText": "逃がすイラスト｜無料イラスト・フリー素材なら「イラストAC」"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "逃す",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "逃す",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} set-free/let-go/release | miss-(e.g.-a-chance)/lose/let-get-away/fail-to-catch",
+    "Mnemonic": "Remember how <ja>逃げる</ja> means \"to escape\"? Well this verbs means <vocabulary>to let go</vocabulary>, <vocabulary>to set free</vocabulary>, or <vocabulary>to let escape</vocabulary>.",
+    "ReadingMnemonic": "You learned the <ja>に</ja> reading for this kanji when you learned <ja>逃げる</ja>.\n\nIf you have trouble telling the two words apart, remember that if you're going <vocabulary>to let go</vocabulary> of someone, make sure they have their <reading>knee gua</reading>rds (<ja>にが</ja>). It's a dangerous world, you can't have them running free without some extra protection, you know.",
+    "Audio": [
+      {
+        "FileName": "逃がす_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "逃がす_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "0c17f57c-d989-4030-bab4-9d7893ecd6e9",
+  "Tags": [
+    "source::wani::level::42"
+  ]
+}

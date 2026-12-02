@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -28,16 +29,18 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
    readonly WorkspaceTogglesThatRecordRequests _workspaceToggles = new();
    readonly HttpClient _http = new(new HttpClientHandler { AllowAutoRedirect = false });
    readonly CardServer _server;
-   readonly VocabNote _vocab;
-   readonly KanjiNote _kanji;
+   readonly ITaggregateReference<VocabNote> _vocabReference;
+   VocabNote _vocab => _vocabReference.Current;
+   readonly ITaggregateReference<KanjiNote> _kanjiReference;
+   KanjiNote _kanji => _kanjiReference.Current;
    static readonly string ANoteIdJAStudioHasNot = Guid.NewGuid().ToString();
 
    public When_the_Anki_add_on_asks_JAStudio()
    {
       _server = new CardServer(_appScope.CoreApp.Services.Resolve<IRootResolver>(), _noteLinkOpener, _workspaceToggles);
       _server.Start();
-      _vocab = _appScope.CoreApp.Collection.Vocab.WithQuestion("入れる")[0];
-      _kanji = _appScope.CoreApp.Collection.Kanji.WithKanji("病")!;
+      _vocabReference = _appScope.CoreApp.Collection.Vocab.WithQuestion("入れる")[0].Reference();
+      _kanjiReference = (_appScope.CoreApp.Collection.Kanji.WithKanji("病")!).Reference();
    }
 
    JapaneseConfig Config => _appScope.CoreApp.Config;
@@ -67,7 +70,7 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
       public class of_a_note_JAStudio_has : for_a_cards_page
       {
          readonly HttpResponseMessage _answer;
-         public of_a_note_JAStudio_has() => _answer = Get($"/anki/card/front?noteId={_vocab.GetId()}&cardType={CardTypes.Listening}&displayContext=review");
+         public of_a_note_JAStudio_has() => _answer = Get($"/anki/card/front?noteId={_vocab.Id}&cardType={CardTypes.Listening}&displayContext=review");
 
          [XF] public void it_sends_the_iframe_on_to_the_cards_page() => _answer.StatusCode.Must().Be(HttpStatusCode.Redirect);
          [XF] public void which_is_the_page_of_that_side_of_that_card_as_Anki_shows_it() =>
@@ -106,9 +109,9 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
    {
       public class which_JAStudio_has : to_show_a_note_in_the_workspace
       {
-         public which_JAStudio_has() => Post($"/anki/workspace/show-note?noteId={_vocab.GetId()}").EnsureSuccessStatusCode();
+         public which_JAStudio_has() => Post($"/anki/workspace/show-note?noteId={_vocab.Id}").EnsureSuccessStatusCode();
 
-         [XF] public void that_note_is_opened_in_the_workspace() => _noteLinkOpener.NotesOpenedInWorkspace.Must().SequenceEqual([_vocab.GetId()]);
+         [XF] public void that_note_is_opened_in_the_workspace() => _noteLinkOpener.NotesOpenedInWorkspace.Must().SequenceEqual([_vocab.Id]);
       }
 
       public class which_JAStudio_has_not : to_show_a_note_in_the_workspace
@@ -136,11 +139,11 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
       {
          public that_acts_on_the_note_Anki_shows()
          {
-            _vocab.Mnemonic.Set("a mnemonic to remove");
-            Post($"/anki/note-view-shortcuts/run?key=0&noteId={_vocab.GetId()}").EnsureSuccessStatusCode();
+            _vocab.Edit(it => it.SetMnemonic("a mnemonic to remove"));
+            Post($"/anki/note-view-shortcuts/run?key=0&noteId={_vocab.Id}").EnsureSuccessStatusCode();
          }
 
-         [XF] public void it_acts_on_that_note() => _vocab.Mnemonic.Value.Must().Be("");
+         [XF] public void it_acts_on_that_note() => _vocab.Mnemonic.Must().Be("");
       }
 
       public class that_toggles_a_setting_while_Anki_shows_no_note : to_run_a_note_view_shortcut
@@ -169,7 +172,7 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
    public class for_how_long_to_show_the_question : When_the_Anki_add_on_asks_JAStudio
    {
       double SecondsAnswered(JPNote note, double secondsTheDeckGives, int againAnswersInARowToday) =>
-         TheJsonOf(Get($"/anki/seconds-to-show-the-question?noteId={note.GetId()}&secondsTheDeckGives={secondsTheDeckGives.ToString(CultureInfo.InvariantCulture)}&againAnswersInARowToday={againAnswersInARowToday}"))
+         TheJsonOf(Get($"/anki/seconds-to-show-the-question?noteId={note.Id}&secondsTheDeckGives={secondsTheDeckGives.ToString(CultureInfo.InvariantCulture)}&againAnswersInARowToday={againAnswersInARowToday}"))
            .GetProperty("seconds").GetDouble();
 
       [XF] public void of_a_vocab_it_answers_with_the_time_JAStudio_gives_its_question() =>

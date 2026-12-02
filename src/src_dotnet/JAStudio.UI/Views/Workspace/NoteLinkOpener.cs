@@ -1,6 +1,6 @@
 using System;
+using Compze.Abstractions;
 using JAStudio.Core;
-using JAStudio.Core.Note;
 using JAStudio.Core.Studying;
 using JAStudio.Core.UI.Web;
 
@@ -16,11 +16,11 @@ public class NoteLinkOpener : INoteLinkOpener
 
    public NoteLinkOpener(TemporaryServiceCollection services) => _services = services;
 
-   public void OpenInWorkspace(NoteId noteId) =>
+   public void OpenInWorkspace(EntityId noteId) =>
       WorkspaceWindow.OpenNote(_services.CoreApp.Collection.NoteFromNoteId(noteId)
                             ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId)));
 
-   public void OpenInAnkiPreviewer(NoteId noteId)
+   public void OpenInAnkiPreviewer(EntityId noteId)
    {
       var studyNoteId = _services.StudyNoteIds.StudyNoteIdOf(noteId);
       if(studyNoteId.HasValue)

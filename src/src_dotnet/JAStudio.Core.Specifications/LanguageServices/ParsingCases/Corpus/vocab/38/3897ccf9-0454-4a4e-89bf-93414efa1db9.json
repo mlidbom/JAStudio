@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "される",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: {be/get}-_ | <tag>hon:</tag>do",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "あれる",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "される"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "為れる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 422,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to-be:done-(to-someone) | to{?}{do/be-doing}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_される_為れる_2024-04-10-17-39-14.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "3897ccf9-0454-4a4e-89bf-93414efa1db9",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

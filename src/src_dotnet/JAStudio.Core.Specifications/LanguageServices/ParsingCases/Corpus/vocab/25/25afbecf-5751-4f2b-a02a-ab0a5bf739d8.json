@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "お",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>pre:</tag> <tag>{honorific}</tag>/<tag>{humble}</tag>/honorable/honored\n<tag>interjection:</tag>oh!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "お"
+  ],
+  "PartsOfSpeech": [
+    "prefix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "katakana_5_o.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "御",
+      "IsOwned": false
+    },
+    {
+      "Text": "ご",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1156,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "StartsInAnIchidanImperative"
+          }
+        },
+        {
+          "not": {
+            "lastToken": {
+              "fact": "endOfStatement"
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "oh!-(expression-of-slight-surprise)\n<tag><ja>御</ja></tag>:: honorific/polite/humble-prefix",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "25afbecf-5751-4f2b-a02a-ab0a5bf739d8",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

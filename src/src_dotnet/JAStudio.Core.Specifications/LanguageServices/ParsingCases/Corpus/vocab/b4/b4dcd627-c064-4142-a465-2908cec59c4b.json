@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "差し込む",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{:}  :shine-in-through/pierce/flow-in | {}insert/put-in/thrust-in/plug-in | :have-a-griping-pain",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "差す",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "込む",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "さしこむ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "差しこむ",
+      "IsOwned": false
+    },
+    {
+      "Text": "差込む",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{}{insert/put-in/thrust-in/plug-in} | to:have-a-griping-pain | to:{flow-in/shine-in}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-07-26-00-46-35-022.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b4dcd627-c064-4142-a465-2908cec59c4b",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

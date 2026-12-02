@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "コーヒー",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "coffee",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "コーヒー"
+  ],
+  "PartsOfSpeech": [
+    "no-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "珈琲",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 55,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "coffee",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "daa504b0d7f45e76983fd8b2bd311a1c.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "d36de9d4312b1ec9e375e52749a572e8.jpg"
+      }
+    ]
+  },
+  "Id": "de164f3a-a34e-478f-9e9f-f7401464e1ee",
+  "Tags": [
+    "source::core2000::step06"
+  ]
+}

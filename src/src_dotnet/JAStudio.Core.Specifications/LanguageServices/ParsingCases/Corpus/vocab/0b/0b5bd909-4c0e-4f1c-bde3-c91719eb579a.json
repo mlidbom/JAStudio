@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "を",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>{direct-object}</tag>/that/which | <tag>{domain-of-{physical/time}-movement}</tag>/on/through/from/while/during",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "を"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "katakana_45_wo.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 10527,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.japanesewithanime.com/2019/05/wo-particle.html\">を Particle | Japanese with Anime</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "に",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "indicates-direct-object-of-action | indicates-subject-of-causative-expression | indicates-an-area-traversed | indicates-time-(period)-over-which-action-takes-place | indicates-point-of-departure-or-separation-of-action | indicates-object-of-desire,-like,-hate,-etc.",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "0b5bd909-4c0e-4f1c-bde3-c91719eb579a",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "陰",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "shadow/shade | behind{something | someone's-back} | gloom/darkness",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かげ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "翳",
+      "IsOwned": false
+    },
+    {
+      "Text": "蔭",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "shade/shadow | behind-(something)/other-side/back | background/behind-the-scenes/behind-someone's-back | gloom-(in-someone's-expression,-nature,-etc.)/darkness",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well. Also means <vocabulary>shadow</vocabulary>.",
+    "ReadingMnemonic": "Look at a <vocabulary>shadow</vocabulary>. It's long, surprisingly long. It's in the shape of a <reading>cage</reading> (<ja>かげ</ja>), because that's what is producing the long shadow. Check out each bar of the cage. Maybe you're inside the cage? Whatever is going on, a long shadow is being created by the cage and shade.",
+    "Audio": [
+      {
+        "FileName": "陰_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "陰_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "691284fe-52b5-4b68-ae79-b9c7459a0f88",
+  "Tags": [
+    "source::wani::level::45"
+  ]
+}

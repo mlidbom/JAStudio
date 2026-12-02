@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "かな",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "I-wonder |/ I-guess/I-suppose | should-I?/is-it? | !{I-wish/I-hope}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "か",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "な",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "かな"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "かなー",
+      "IsOwned": false
+    },
+    {
+      "Text": "かなぁ",
+      "IsOwned": false
+    },
+    {
+      "Text": "かなあ",
+      "IsOwned": false
+    },
+    {
+      "Text": "哉",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 542,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=IWEok4Ivfyc\">CD:Sentence ender particles: ne, yo. na, kana, yone</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "I-wonder | should-I?/is-it? | I-wish-that/I-hope-that\n<tag><ja>哉</ja></tag>:: how!/what!/alas!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_かな_かな_2023-08-21-14-12-20.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "d7fbb2d2-b1fe-4483-89d7-8f4f2bca852d",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "幼い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "very-young/little/juvenile | childish/immature/inexperienced",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おさない"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "稚い",
+      "IsOwned": false
+    },
+    {
+      "Text": "稚けない",
+      "IsOwned": false
+    },
+    {
+      "Text": "幼けない",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "く",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "very-young/little | childish/immature",
+    "Mnemonic": "The kanji means <kanji>infancy</kanji>. The adjective version refers more to your entire child-times, including baby times. But, if you're described as being like a child from child times, what are you called? <vocabulary>Childish</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you:\n\nWhen you were <vocabulary>childish</vocabulary> and <vocabulary>immature</vocabulary> you were sent off to do prayers to ask for forgiveness. One of the things you had to do was sing \"<reading>hosanna</reading> (<ja>おさな</ja>) in the highest.\"",
+    "Audio": [
+      {
+        "FileName": "幼い_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "幼い_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "05600be9-b0cb-43eb-abdb-80f3707ded49",
+  "Tags": [
+    "source::wani::level::28"
+  ]
+}

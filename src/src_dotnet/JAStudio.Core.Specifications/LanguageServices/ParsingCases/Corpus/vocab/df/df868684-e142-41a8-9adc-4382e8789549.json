@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "泳ぐ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: swim | struggle-through(crowd) | make-ones-way(in-life)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "およぐ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "游ぐ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 50,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: swim",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>swim</kanji> so the verb vocab version is <vocabulary>to swim</vocabulary>.",
+    "ReadingMnemonic": "The reading is kun'yomi (see that hiragana sticking out?) but that's the reading you learned with the kanji.",
+    "Audio": [
+      {
+        "FileName": "泳ぐ_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "泳ぐ_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "df868684-e142-41a8-9adc-4382e8789549",
+  "Tags": [
+    "source::wani::level::09"
+  ]
+}

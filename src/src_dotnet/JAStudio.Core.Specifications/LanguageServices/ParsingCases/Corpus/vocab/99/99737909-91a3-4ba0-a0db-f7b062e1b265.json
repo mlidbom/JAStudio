@@ -1,0 +1,102 @@
+{
+  "Question": {
+    "Text": "くする",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: {make/turn/cause-to-become}-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "く",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "くする"
+  ],
+  "PartsOfSpeech": [
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-35a35e93f525adfaa9f8492e15fa5d001cf26598302db2e32dacabcd.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "する",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 61,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "surface": {
+              "endsWithOneOf": [
+                "く"
+              ]
+            }
+          }
+        },
+        {
+          "precedingToken": {
+            "fact": "adverb"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "99737909-91a3-4ba0-a0db-f7b062e1b265",
+  "Tags": [
+    "-::vocab::matching::uses::required-prefix",
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "Question": {
+    "Text": "たん",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>{diminutive-adjective-ending}</tag> | <ja>ちゃん</ja> | <tag><ja>痰</ja>:</tag>phlegm/sputum | {was/did}-{you-know/is-the-thing} <b title=\"When entountered, split using word break tag function since this adds no value and confuses tenses such as てたん\">split</b>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "たん"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-2b9721a8ad50ee6a3b1036cc0662f72e2ed9f95a82ec5710ce31d5ac.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "たの",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1,
+  "TechnicalNotes": "When encountering the was/did meaning, split using word break tag function since this adds no value and confuses tenses such as てたん",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "singleToken"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "たの",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ちゃん",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>痰</ja></tag>:: phlegm/sputum\n(cute)-suffix-for-familiar-person | cute-adjective-form",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "5bce7cdc-da7a-438a-9cde-159d2520d995",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

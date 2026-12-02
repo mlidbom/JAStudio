@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "私たち",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "we/us",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "私",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "たち",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "わたしたち"
+  ],
+  "PartsOfSpeech": [
+    "pronoun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "わたし達",
+      "IsOwned": false
+    },
+    {
+      "Text": "私達",
+      "IsOwned": false
+    },
+    {
+      "Text": "わたくし達",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 216,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "we/us",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "628dff75d2c6e5073a715fd94e18967b.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "1d045b89-a0d4-4d17-aa53-270111f82813",
+  "Tags": [
+    "source::core2000::step05"
+  ]
+}

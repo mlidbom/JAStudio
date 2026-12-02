@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "無理をする",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: work-too-hard/try-too-hard/overdo-it",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "無理を",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "むりをする"
+  ],
+  "PartsOfSpeech": [
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-7a670ce58b7f688de926f934841de326bd683cb982838c19f725626e.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "無理する",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{?}{work-too-hard/try-too-hard/force-oneself}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "bcfb4746-d8fb-4902-8cd2-fc1899b7b02d",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

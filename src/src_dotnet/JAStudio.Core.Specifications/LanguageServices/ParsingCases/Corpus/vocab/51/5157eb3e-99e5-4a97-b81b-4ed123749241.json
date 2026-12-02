@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "捕まえる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} catch/capture/arrest | grab/grasp/clutch | catch-hold-of/stop/hail",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つかまえる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "掴まえる",
+      "IsOwned": false
+    },
+    {
+      "Text": "捉まえる",
+      "IsOwned": false
+    },
+    {
+      "Text": "つかまえる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 41,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "8u9Ewfly_400x400.jpeg",
+      "AltText": "好きな人を捕まえる方法とは。 (@rio_319_) / X"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "捕まる",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} catch/capture/arrest/seize/restrain | grab/clutch/grasp/seize/hold-on-to | catch-hold-of-(someone)/stop-(e.g.-a-stranger-in-the-street)/hail-(a-taxi,-waiter,-etc.)/hold-(someone)-back/detain | towards-(someone)/at-(someone)/in-(someone's)-face",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_つかまえる_捕まえる_2023-09-19-15-41-00.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5157eb3e-99e5-4a97-b81b-4ed123749241",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

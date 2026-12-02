@@ -1,0 +1,66 @@
+{
+  "Question": {
+    "Text": "聞き",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "hearing/audible-sound | rumour/rumor/hearsay/reputation | tasting-(alcohol,-tea,-etc.)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "きき"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "ATTS 聞き (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "聴き",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "hearing/audible-sound | rumour/rumor/hearsay/reputation | tasting-(alcohol,-tea,-etc.)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "98bd142a-6e03-42dd-aaba-6547db904b99",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

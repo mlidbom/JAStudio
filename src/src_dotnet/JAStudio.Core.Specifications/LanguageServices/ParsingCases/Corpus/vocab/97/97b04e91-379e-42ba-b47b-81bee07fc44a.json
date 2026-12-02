@@ -1,0 +1,112 @@
+{
+  "Question": {
+    "Text": "んでくる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: _-and-come | _-come/come-_-ing | come-to-be-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "くる",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "んでくる"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-dbd709745fb22ba4b866b211fe6e46bad58acda454d1f826263f1485.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "でくる",
+      "IsOwned": false
+    },
+    {
+      "Text": "てくる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 47,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "surface": {
+              "endsWithOneOf": [
+                "ん"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "てきます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てくる",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "てきます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てくる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "97b04e91-379e-42ba-b47b-81bee07fc44a",
+  "Tags": [
+    "-::vocab::matching::uses::required-prefix",
+    "source::jastudio"
+  ]
+}

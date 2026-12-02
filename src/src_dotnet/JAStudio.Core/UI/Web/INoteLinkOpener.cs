@@ -1,4 +1,4 @@
-using JAStudio.Core.Note;
+using Compze.Abstractions;
 
 namespace JAStudio.Core.UI.Web;
 
@@ -12,8 +12,8 @@ namespace JAStudio.Core.UI.Web;
 public interface INoteLinkOpener
 {
    /// <summary>Shows the note in JAStudio's workspace window and brings that window to the front.</summary>
-   void OpenInWorkspace(NoteId noteId);
+   void OpenInWorkspace(EntityId noteId);
 
    /// <summary>Shows the note in Anki's previewer, if the note has an Anki note.</summary>
-   void OpenInAnkiPreviewer(NoteId noteId);
+   void OpenInAnkiPreviewer(EntityId noteId);
 }

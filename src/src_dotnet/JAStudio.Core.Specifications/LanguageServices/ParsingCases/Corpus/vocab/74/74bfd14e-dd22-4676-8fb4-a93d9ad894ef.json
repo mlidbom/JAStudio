@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "死んでも",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "even-if-it-kills-{me/him/them...} | at-all-costs/no-matter-what/as-long-as-I-live",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "死ぬ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "でも",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "しんでも"
+  ],
+  "PartsOfSpeech": [
+    "adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-b41d8e7ad117e647133fe1d26b234a66a7368857477e159618f0b61a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "at-the-risk-of-one's-life/even-if-(I)-die/even-if-it-kills-one-(me,-him,-etc.) | at-all-costs/no-matter-what/as-long-as-I-live/definitely",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "74bfd14e-dd22-4676-8fb4-a93d9ad894ef",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

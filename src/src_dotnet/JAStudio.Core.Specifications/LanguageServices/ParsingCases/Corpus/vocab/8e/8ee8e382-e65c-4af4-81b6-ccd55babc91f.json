@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "た",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>past-tense:</tag> _-{ed} | was-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "た"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 13620,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "んだ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "でした",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "る",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んだ",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "did/(have)-done | (please)-do",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_た_た_2023-07-20-12-04-32.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "8ee8e382-e65c-4af4-81b6-ccd55babc91f",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "Question": {
+    "Text": "に会う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: meet-with/encounter",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "に",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "会う",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "にあう"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-de7aeae9726ad302b1e56a9356bca4017d3708e62c156eac2d56d15d.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "に遇う",
+      "IsOwned": false
+    },
+    {
+      "Text": "に逢う",
+      "IsOwned": false
+    },
+    {
+      "Text": "に遭う",
+      "IsOwned": false
+    },
+    {
+      "Text": "にあう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 106,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "と会う",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "762f0846-d783-4982-83fa-2e0b0c411dd9",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

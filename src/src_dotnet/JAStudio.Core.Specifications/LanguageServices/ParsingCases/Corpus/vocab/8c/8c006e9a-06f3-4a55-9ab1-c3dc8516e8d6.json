@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "本当",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "truth/reality | proper/right |  genuine/authentic",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ほんとう"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "本當",
+      "IsOwned": false
+    },
+    {
+      "Text": "ホントー",
+      "IsOwned": false
+    },
+    {
+      "Text": "ホント",
+      "IsOwned": false
+    },
+    {
+      "Text": "ほんと",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 254,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "truth/reality/actuality/fact | proper/right/correct/official | genuine/authentic/real/natural/veritable",
+    "Mnemonic": "What is <kanji>real</kanji> is <kanji>right</kanji>. It is the <vocabulary>reality</vocabulary>. It is also the <vocabulary>truth</vocabulary>. Don't believe anything that isn't <vocabulary>real</vocabulary> and <vocabulary>true</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
+      {
+        "FileName": "本当_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "本当_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "8c006e9a-06f3-4a55-9ab1-c3dc8516e8d6",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

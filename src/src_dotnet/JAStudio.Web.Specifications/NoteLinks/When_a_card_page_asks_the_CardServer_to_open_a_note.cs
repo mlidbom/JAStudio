@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
+using Compze.Abstractions;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
-using JAStudio.Core.Note;
 using JAStudio.Core.Specifications.Fixtures;
 
 // ReSharper disable InconsistentNaming
@@ -18,13 +18,13 @@ public class When_a_card_page_asks_the_CardServer_to_open_a_note : IAsyncDisposa
    readonly NoteLinkOpenerThatRecordsRequests _noteLinkOpener = new();
    readonly HttpClient _http = new();
    readonly CardServer _server;
-   readonly NoteId _noteId;
+   readonly EntityId _noteId;
 
    public When_a_card_page_asks_the_CardServer_to_open_a_note()
    {
       _server = new CardServer(_appScope.CoreApp.Services.Resolve<IRootResolver>(), _noteLinkOpener, new WorkspaceTogglesThatRecordRequests());
       _server.Start();
-      _noteId = _appScope.CoreApp.Collection.Vocab.WithQuestion("入れる")[0].GetId();
+      _noteId = _appScope.CoreApp.Collection.Vocab.WithQuestion("入れる")[0].Id;
    }
 
    void RequestAsACardPage(string path) =>
@@ -41,7 +41,7 @@ public class When_a_card_page_asks_the_CardServer_to_open_a_note : IAsyncDisposa
    {
       public in_the_workspace() => RequestAsACardPage($"/api/open-in-workspace/{_noteId}");
 
-      [XF] public void the_note_link_opener_opens_that_note_in_the_workspace() => _noteLinkOpener.NotesOpenedInWorkspace.Must().SequenceEqual(new List<NoteId> { _noteId });
+      [XF] public void the_note_link_opener_opens_that_note_in_the_workspace() => _noteLinkOpener.NotesOpenedInWorkspace.Must().SequenceEqual(new List<EntityId> { _noteId });
       [XF] public void the_note_link_opener_opens_nothing_in_the_Anki_previewer() => _noteLinkOpener.NotesOpenedInAnkiPreviewer.Must().BeEmpty();
    }
 
@@ -49,7 +49,7 @@ public class When_a_card_page_asks_the_CardServer_to_open_a_note : IAsyncDisposa
    {
       public in_the_Anki_previewer() => RequestAsACardPage($"/api/open-in-previewer/{_noteId}");
 
-      [XF] public void the_note_link_opener_opens_that_note_in_the_Anki_previewer() => _noteLinkOpener.NotesOpenedInAnkiPreviewer.Must().SequenceEqual(new List<NoteId> { _noteId });
+      [XF] public void the_note_link_opener_opens_that_note_in_the_Anki_previewer() => _noteLinkOpener.NotesOpenedInAnkiPreviewer.Must().SequenceEqual(new List<EntityId> { _noteId });
       [XF] public void the_note_link_opener_opens_nothing_in_the_workspace() => _noteLinkOpener.NotesOpenedInWorkspace.Must().BeEmpty();
    }
 }

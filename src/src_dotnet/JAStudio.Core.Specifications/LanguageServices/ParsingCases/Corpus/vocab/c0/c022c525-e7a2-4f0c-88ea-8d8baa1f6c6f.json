@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "落とす",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} drop/lose | lower | clean-off | loose(match)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おとす"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "落す",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 58,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} drop/lose/let-fall/shed-(light)/cast-(one's-gaze)/pour-in-(liquid)/leave-behind | clean-off-(dirt,-makeup,-paint,-etc.)/remove-(e.g.-stains-or-facial-hair)/lose/spend-money-at-a-certain-place/omit/leave-out/secretly-let-escape | lose-(a-match)/reject-(an-applicant)/fail-(a-course)/defeat-(in-an-election) | lower-(e.g.-shoulders-or-voice)/lessen-(e.g.-production-or-body-weight)/worsen-(quality)/reduce-(e.g.-rank-or-popularity)/speak-badly-of/make-light-of/fall-into-straitened-circumstances | fall-into-(e.g.-a-dilemma-or-sin)/make-one's-own/have-one's-bid-accepted/force-surrender/take-(e.g.-an-enemy-camp-or-castle)/forcefully-convince/press-for-a-confession/deal-with | download/copy-from-a-computer-to-another-medium | make-someone-swoon-(judo) | finish-a-story-(e.g.-with-the-punch-line) | finish-(a-period,-e.g.-of-fasting)",
+    "Mnemonic": "You've seen how <ja>落ちる</ja> means \"to fall down.\" Now you're doing the action of \"falling something down,\" aka you're dropping it. You can remember this because you kind of <reading>toss</reading> (<ja>とす</ja>) something and it drops to the ground, making this word mean <vocabulary>to drop something</vocabulary>.",
+    "ReadingMnemonic": "The reading comes from <ja>落ちる</ja>. So long as you know that word you can apply that reading over here, too.",
+    "Audio": [
+      {
+        "FileName": "落とす_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "落とす_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c022c525-e7a2-4f0c-88ea-8d8baa1f6c6f",
+  "Tags": [
+    "source::wani::level::12"
+  ]
+}

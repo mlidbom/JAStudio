@@ -1,8 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.Tessaging.TessageBus;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.Note.Tevents;
+using JAStudio.Core.Note.Vocabulary.Tevents;
 
 namespace JAStudio.Core.Note.Vocabulary.RelatedVocab;
 
@@ -17,24 +20,39 @@ namespace JAStudio.Core.Note.Vocabulary.RelatedVocab;
 /// <remarks>A perfect synonym is the vocab its word names exactly (<see cref="VocabCollection.NamedExactlyBy"/>), never one it would only match by a form.</remarks>
 public class PerfectSynonyms
 {
+   /// <summary>
+   /// Declares, through <paramref name="handle"/>, the participation handlers by which perfect synonyms share one answer: a change to a vocab's<br/>
+   /// <see cref="VocabNote.CorpusAnswer"/>, or to its source's (<see cref="VocabSourceData.Answer"/>), gives each of its perfect synonyms the answer the<br/>
+   /// vocab then shows, in the unit of work that changed it (<see cref="PushAnswerToOtherSynonyms"/>).
+   /// </summary>
+   internal static void ShareTheAnswerThrough(TessageBusHandlerRegistrar handle) => handle
+     .ForTevent(static (IVocabTevent.PropertyUpdated.CorpusAnswer it, JPCollection collection) => PushTheAnswerOfTheVocabThatPublished(it, collection))
+     .ForTevent(static (IVocabTevent.SourceData.PropertyUpdated.Answer it, JPCollection collection) => PushTheAnswerOfTheVocabThatPublished(it, collection));
+
+   static void PushTheAnswerOfTheVocabThatPublished(INoteTevent tevent, JPCollection collection) =>
+      PerfectSynonymsOfTheVocabThatPublished(tevent, collection).PushAnswerToOtherSynonyms();
+
+   /// <summary>
+   /// Declares, through <paramref name="handle"/>, the participation handlers by which the perfect synonyms stay one web, in the unit of work that changed<br/>
+   /// a vocab's: a perfect synonym added joins its web and the vocab's into one, and gives every vocab in it the vocab's answer (<see cref="JoinTheWebs"/>),<br/>
+   /// one removed leaves the web, staying a synonym of each vocab in it (<see cref="TakeOutOfTheWeb"/>), and a vocab deleted leaves its web the same<br/>
+   /// way (<see cref="TakeTheDeletedVocabOutOfItsWeb"/>).
+   /// </summary>
+   internal static void KeepTheWebWholeThrough(TessageBusHandlerRegistrar handle) => handle
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.PerfectSynonyms.Added it, JPCollection collection) => PerfectSynonymsOfTheVocabThatPublished(it, collection).JoinTheWebs())
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.PerfectSynonyms.Removed it, JPCollection collection) => PerfectSynonymsOfTheVocabThatPublished(it, collection).TakeOutOfTheWeb(it.Word))
+     .ForTevent(static (IVocabTevent.Deleted it, JPCollection collection) => TakeTheDeletedVocabOutOfItsWeb(it.Word, collection.Vocab));
+
+   static PerfectSynonyms PerfectSynonymsOfTheVocabThatPublished(INoteTevent tevent, JPCollection collection) =>
+      collection.TheRunningUnitOfWork.NoteThatPublished<VocabNote>(tevent).RelatedNotes.PerfectSynonyms;
+
    readonly VocabNote _vocab;
    readonly WordSet _words;
 
-   public PerfectSynonyms(VocabNote vocab, IEnumerable<WordReference> words, NoteGuard guard)
+   public PerfectSynonyms(VocabNote vocab, IEnumerable<WordReference> words)
    {
       _vocab = vocab;
-      _words = new WordSet(words, guard);
-      PushTheAnswerToTheOtherSynonymsWheneverItChanges();
-   }
-
-   /// <summary>
-   /// The answer shown is the vocab's <see cref="VocabNote.CorpusAnswer"/>, or its source's while it has none (<see cref="VocabNote.GetAnswer"/>), so a<br/>
-   /// change to either may change it.
-   /// </summary>
-   void PushTheAnswerToTheOtherSynonymsWheneverItChanges()
-   {
-      _vocab.CorpusAnswer.Subscribe(_ => PushAnswerToOtherSynonyms());
-      _vocab.SourceData.Answer.Subscribe(_ => PushAnswerToOtherSynonyms());
+      _words = new WordSet(vocab, words, static it => new VocabTevent.RelatedVocab.PerfectSynonymsUpdated(it));
    }
 
    VocabCollection Collection => _vocab.Services.Collection.Vocab;
@@ -50,50 +68,80 @@ public class PerfectSynonyms
    /// <summary>The vocab notes the <see cref="Words"/> name exactly: the vocab's perfect synonyms.</summary>
    public List<VocabNote> Notes() => Collection.NamedExactlyByAny(Words);
 
-   /// <summary>Gives every perfect synonym this vocab's answer.</summary>
+   /// <summary>
+   /// Gives every perfect synonym this vocab's answer, each in an edit that joins the unit of work running. The answer shown is the vocab's<br/>
+   /// <see cref="VocabNote.CorpusAnswer"/>, or its source's while it has none (<see cref="VocabNote.GetAnswer"/>), so a change to either pushes it<br/>
+   /// (<see cref="ShareTheAnswerThrough"/>).
+   /// </summary>
    void PushAnswerToOtherSynonyms()
    {
       foreach(var synonym in Notes())
-         synonym.CorpusAnswer.Set(_vocab.GetAnswer());
+         synonym.Edit(it => it.SetCorpusAnswer(_vocab.GetAnswer()));
    }
 
    /// <summary>
-   /// Adds <paramref name="added"/>, which must name a vocab, joining the two webs of perfect synonyms into one, and gives every vocab in it this<br/>
-   /// vocab's answer.
+   /// Adds <paramref name="added"/>, which must name a vocab, as a perfect synonym and a synonym, and so joins the two webs of perfect synonyms into one,<br/>
+   /// and gives every vocab in it this vocab's answer (<see cref="KeepTheWebWholeThrough"/>).
    /// </summary>
    public void AddOverwritingTheAnswerOfTheAddedSynonym(WordReference added)
    {
       Contract.Argument.Assert(Accepts(added),
                                () => $"No vocab is named {added.DisambiguationName}, and a perfect synonym must be a vocab: perfect synonyms share one answer.");
       if(_vocab.Question.IsNamedBy(added)) return;
-      AddKeepingItAsASynonymToo(added);
+      _words.Add(added, words => new VocabTevent.RelatedVocab.PerfectSynonymAdded(added, words));
+      _vocab.RelatedNotes.Synonyms.Add(added);
+   }
+
+   /// <summary>
+   /// Removes <paramref name="removed"/>, keeping it as a synonym, and so takes it out of the web: it's no perfect synonym of any of the others any more,<br/>
+   /// but stays a synonym of each (<see cref="KeepTheWebWholeThrough"/>).
+   /// </summary>
+   public void Remove(WordReference removed)
+   {
+      _words.Remove(removed, words => new VocabTevent.RelatedVocab.PerfectSynonymRemoved(removed, words));
+      _vocab.RelatedNotes.Synonyms.Add(removed);
+   }
+
+   /// <summary>What a participation handler of a perfect synonym added does: connects the whole web, and gives every vocab in it this vocab's answer.</summary>
+   void JoinTheWebs()
+   {
       ConnectTheWholeWeb();
       PushAnswerToOtherSynonyms();
    }
 
-   /// <summary>Removes <paramref name="removed"/> from the web: it's no perfect synonym of any of the others any more, but stays a synonym of each.</summary>
-   public void Remove(WordReference removed)
+   /// <summary>
+   /// What a participation handler of the removing of <paramref name="removed"/> does: the vocab it names leaves the web, and every vocab in the web<br/>
+   /// keeps it only as a synonym.
+   /// </summary>
+   void TakeOutOfTheWeb(WordReference removed)
    {
       foreach(var removedVocab in Collection.NamedExactlyBy(removed))
-         removedVocab.RelatedNotes.PerfectSynonyms.LeaveTheWeb();
+         EditThePerfectSynonymsOf(removedVocab, it => it.LeaveTheWeb());
 
       foreach(var synonym in TheWholeWeb())
-         synonym.RelatedNotes.PerfectSynonyms.RemoveKeepingItAsASynonym(removed);
+         EditThePerfectSynonymsOf(synonym, it => it.RemoveKeepingItAsASynonym(removed));
    }
 
    /// <summary>Replaces <paramref name="oldName"/>, the old name of a vocab that was renamed, with its new name, <paramref name="newName"/>, if it's a perfect synonym.</summary>
    internal void Rename(WordReference oldName, WordReference newName) => _words.Rename(oldName, newName);
 
+   /// <summary>Makes <paramref name="words"/> the words of the vocab's perfect synonyms: what their tevent's applier does.</summary>
+   internal void Apply(IReadOnlySet<WordReference> words) => _words.Apply(words);
+
    void LeaveTheWeb() => _words.Clear();
 
    /// <summary>
-   /// Takes this vocab out of its web, as it's deleted: none of the others has it as a perfect synonym any more, but each keeps it as a synonym,<br/>
-   /// which may name a word no vocab has.
+   /// What a participation handler of a vocab's deletion does: takes the vocab named <paramref name="deleted"/> out of its web, so that none of the<br/>
+   /// others has it as a perfect synonym any more, but each keeps it as a synonym, which may name a word no vocab has.
    /// </summary>
-   internal void LeaveTheWebAsTheVocabIsDeleted()
+   /// <remarks>
+   /// The deleted vocab is gone from the unit of work by then, so its web is found as the vocab that have it as a perfect synonym: by reading every<br/>
+   /// vocab, as renaming the word-references does (<see cref="VocabCollection.RenameTheReferences"/>), and getting for update only those.
+   /// </remarks>
+   static void TakeTheDeletedVocabOutOfItsWeb(WordReference deleted, VocabCollection vocab)
    {
-      foreach(var synonym in Notes())
-         synonym.RelatedNotes.PerfectSynonyms.RemoveKeepingItAsASynonym(_vocab.Question.Reference);
+      foreach(var synonym in vocab.All().Where(it => it.RelatedNotes.PerfectSynonyms.Contains(deleted)))
+         EditThePerfectSynonymsOf(synonym, it => it.RemoveKeepingItAsASynonym(deleted));
    }
 
    void RemoveKeepingItAsASynonym(WordReference synonym)
@@ -132,10 +180,16 @@ public class PerfectSynonyms
 
       foreach(var synonym in wholeWeb)
       {
-         foreach(var name in everyName)
-            synonym.RelatedNotes.PerfectSynonyms.AddKeepingItAsASynonymToo(name);
+         EditThePerfectSynonymsOf(synonym, it =>
+         {
+            foreach(var name in everyName)
+               it.AddKeepingItAsASynonymToo(name);
+         });
       }
    }
+
+   /// <summary>Changes <paramref name="vocab"/>'s perfect synonyms with <paramref name="change"/>, in an edit of <paramref name="vocab"/> (<see cref="EditingANote"/>).</summary>
+   static void EditThePerfectSynonymsOf(VocabNote vocab, Action<PerfectSynonyms> change) => vocab.Edit(it => change(it.RelatedNotes.PerfectSynonyms));
 
    public override string ToString() => _words.ToString();
 }

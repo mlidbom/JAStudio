@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "なんて",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{something/someone}-like/such-a-thing | to-think-that/can-you-believe",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "なんて"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "interjection",
+    "particle",
+    "prenominal"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "何て",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 428,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly: <a href=\"https://youtu.be/OlUG9ym-b4Y?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=520\">なんて、なんか、など</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "なんか",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>何て</ja></tag>:: how-...!/what-...! | what?/what's-that?\nthings-like/something-like/someone-like/such-a-thing-as/(the-fact)-that/to-think-that",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-04-22-06-39-59-213.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c3cfee1f-9ead-42f1-8532-a8740261f008",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

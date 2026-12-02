@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "付き合う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: associate-with/keep-company-with | go-out-with/date | go-along-with/follow-sb's-lead",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "付き",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "合う",
+        "Disambiguation": "masu"
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "つきあう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "付合う",
+      "IsOwned": false
+    },
+    {
+      "Text": "つき合う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 62,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: associate-with/keep-company-with/go-out-with/go-steady-with/get-on-with | go-along-with/follow-someone's-lead/accompany-someone/compromise",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_つきあう_付き合う_2023-08-21-12-22-46.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "7a2446dd-71cf-414d-9f50-4741b83049d2",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

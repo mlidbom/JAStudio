@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "出し",
+    "Disambiguation": "masu"
+  },
+  "CorpusAnswer": "<tag>masu-stem:</tag>{taking/getting}-out | starting/beginning",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "だし"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ダシ",
+      "IsOwned": false
+    },
+    {
+      "Text": "出汁",
+      "IsOwned": false
+    },
+    {
+      "Text": "だし",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "masuStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "dashi-(Japanese-soup-stock-made-from-fish-and-kelp) | pretext/excuse/pretense-(pretence)/dupe/front-man",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-03-14-20-53-40-245.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "8d61cda2-9c34-423d-962a-288eef5caf1d",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

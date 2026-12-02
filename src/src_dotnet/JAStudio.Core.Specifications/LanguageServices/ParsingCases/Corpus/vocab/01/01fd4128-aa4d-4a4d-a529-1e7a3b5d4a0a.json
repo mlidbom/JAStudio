@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "です",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>formal:<ja>だ:</ja></tag> <tag>{copula}</tag>/_-{is/are}-_ | <tag>adjective-:{formality-marker}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "です"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 6051,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "surface": {
+              "isOneOf": [
+                "でしょう"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "be/is",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_です_です_2023-08-19-13-19-16.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "01fd4128-aa4d-4a4d-a529-1e7a3b5d4a0a",
+  "Tags": [
+    "-::vocab::matching::uses::surface-is-not",
+    "source::yomitan"
+  ]
+}

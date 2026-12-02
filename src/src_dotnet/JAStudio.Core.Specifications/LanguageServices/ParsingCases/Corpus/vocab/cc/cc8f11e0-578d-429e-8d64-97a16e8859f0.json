@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "よかった",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "was-good/thank-goodness",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "いい",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "よかった"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-60dbd82bf813a4e977e6420f361c67f5bd138e36e1c32cea7693ed5d.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 244,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "いい",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "Good",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>good</kanji>? It's also <vocabulary>good</vocabulary>.",
+    "ReadingMnemonic": "Since this word is made up of a single kanji, it probably uses the kun'yomi reading. You did not learn this reading, so here's a mnemonic to help you to remember: \n\nA <vocabulary>good</vocabulary> way to pass the time is with a <reading>yo</reading>-yo (<ja>よ</ja>). But it better be a good yo-yo. A bad one will just fall apart.",
+    "Audio": [
+      {
+        "FileName": "Wani_3311_よい_female.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "cc8f11e0-578d-429e-8d64-97a16e8859f0",
+  "Tags": [
+    "source::wani::level::11"
+  ]
+}

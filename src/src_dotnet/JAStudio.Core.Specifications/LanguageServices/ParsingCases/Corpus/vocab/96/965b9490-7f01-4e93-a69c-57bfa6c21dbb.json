@@ -1,0 +1,105 @@
+{
+  "Question": {
+    "Text": "ても知らない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "don't-{blame/come-crying-to}-me-if/I-don't-care-if",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ても",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "知らない",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "てもしらない"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-a410400afa45c857862a5aa6862a528d073b7624c6f64aaa2eaba23d.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ても知らん",
+      "IsOwned": false
+    },
+    {
+      "Text": "でも知らん",
+      "IsOwned": false
+    },
+    {
+      "Text": "でても知らない",
+      "IsOwned": false
+    },
+    {
+      "Text": "ても知らねぇ",
+      "IsOwned": false
+    },
+    {
+      "Text": "でも知らねぇ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "firstToken": {
+            "fact": "teFormStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "と知らない",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "965b9490-7f01-4e93-a69c-57bfa6c21dbb",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

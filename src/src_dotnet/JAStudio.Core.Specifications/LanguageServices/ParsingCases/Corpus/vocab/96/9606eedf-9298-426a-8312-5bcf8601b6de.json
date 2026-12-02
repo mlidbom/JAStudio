@@ -1,0 +1,258 @@
+{
+  "Question": {
+    "Text": "ておる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>activity-verb:</tag>{is}-_-ing | _-s-{habitually/recurringly}\n<tag>state-change-verb:</tag> {is/has}-_-{ed} | _-s-{habitually/recurringly}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "おる",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ておる"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-134ebbe07e0a95537bef7d2dbd19df844280bf89e77da49f13b98a3d.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "でおる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 129,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "いでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いでる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いどる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ています",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていらっしゃいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ている",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ております",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "とる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んどる",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "いでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いでおる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いでる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いどる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていました",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ています",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていらっしゃいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ている",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ております",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てました",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "でおります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "でおる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "でる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "とる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "どる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んどる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "とる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "とん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "る",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "9606eedf-9298-426a-8312-5bcf8601b6de",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

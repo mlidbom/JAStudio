@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "うまい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "good-{taste | skill-level | deal | idea | luck}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "うまい",
+    "うま"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "旨い_b.mp3",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "旨い_g.mp3",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "旨い",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 155,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "forbidden",
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "singleToken"
+        }
+      ]
+    },
+    "YieldToSurface": [
+      "うまく"
+    ]
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "skillful/skilful/clever/expert/wise/successful | delicious/appetizing/appetising/tasty | fortunate/splendid/promising",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>delicious</kanji>? It's <vocabulary>delicious</vocabulary>. It also means \"<vocabulary>skillful</vocabulary>\" and \"<vocabulary>clever</vocabulary>\" as well, because delicious things are skillfully delicious, right?",
+    "ReadingMnemonic": "What's especially delicious? <reading>Horse</reading> (<ja>うま</ja>) is delicious. Mmm, that delicious horse.",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "569d292f-ec4a-42ea-a697-76ee3b5f1da3",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

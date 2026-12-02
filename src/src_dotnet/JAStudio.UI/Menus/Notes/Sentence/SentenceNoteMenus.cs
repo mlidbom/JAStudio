@@ -1,16 +1,17 @@
-using Avalonia.Threading;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Avalonia.Threading;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
 using JAStudio.Core.Note.Vocabulary;
-using JAStudio.UI.Views.TextToSpeech;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 using JAStudio.UI.Utils;
 using JAStudio.UI.ViewModels.Workspace.ParsingCases;
+using JAStudio.UI.Views.TextToSpeech;
 using JAStudio.UI.Views.Workspace;
 
 namespace JAStudio.UI.Menus.Notes.Sentence;
@@ -40,17 +41,17 @@ class SentenceNoteMenus
                                      SpecMenuItem.Submenu(ShortcutFinger.Home3("Remove"),
                                                           new List<SpecMenuItem>
                                                           {
-                                                             SpecMenuItem.Command(ShortcutFinger.Home1("All highlighted"), () => sentence.Configuration.ResetHighlightedWords(), enabled: sentence.Configuration.HighlightedWords.Any()),
-                                                             SpecMenuItem.Command(ShortcutFinger.Home2("All incorrect matches"), () => sentence.Configuration.IncorrectMatches.Reset(), enabled: sentence.Configuration.IncorrectMatches.Get().Any()),
-                                                             SpecMenuItem.Command(ShortcutFinger.Home3("All hidden matches"), () => sentence.Configuration.HiddenMatches.Reset(), enabled: sentence.Configuration.HiddenMatches.Get().Any()),
-                                                             SpecMenuItem.Command(ShortcutFinger.Home4("Source comments"), () => sentence.SourceData.Comments.Empty(), enabled: sentence.SourceData.Comments.HasValue())
+                                                             SpecMenuItem.Command(ShortcutFinger.Home1("All highlighted"), () => sentence.Edit(it => it.Configuration.ResetHighlightedWords()), enabled: sentence.Configuration.HighlightedWords.Any()),
+                                                             SpecMenuItem.Command(ShortcutFinger.Home2("All incorrect matches"), () => sentence.Edit(it => it.Configuration.IncorrectMatches.Reset()), enabled: sentence.Configuration.IncorrectMatches.Get().Any()),
+                                                             SpecMenuItem.Command(ShortcutFinger.Home3("All hidden matches"), () => sentence.Edit(it => it.Configuration.HiddenMatches.Reset()), enabled: sentence.Configuration.HiddenMatches.Get().Any()),
+                                                             SpecMenuItem.Command(ShortcutFinger.Home4("Source comments"), () => sentence.Edit(it => it.SourceData.SetComments(string.Empty)), enabled: sentence.SourceData.Comments is not "")
                                                           }),
                                      SpecMenuItem.Submenu(ShortcutFinger.Home4("Remove corpus"),
                                                           new List<SpecMenuItem>
                                                           {
-                                                             SpecMenuItem.Command(ShortcutFinger.Home1("comments"), () => sentence.Comments.Empty(), enabled: sentence.Comments.HasValue()),
-                                                             SpecMenuItem.Command(ShortcutFinger.Home2("answer"), () => sentence.CorpusAnswer.Empty(), enabled: sentence.CorpusAnswer.HasValue()),
-                                                             SpecMenuItem.Command(ShortcutFinger.Home3("question"), () => sentence.CorpusQuestion.Empty(), enabled: sentence.CorpusQuestion.HasValue())
+                                                             SpecMenuItem.Command(ShortcutFinger.Home1("comments"), () => sentence.Edit(it => it.SetComments(string.Empty)), enabled: sentence.Comments is not ""),
+                                                             SpecMenuItem.Command(ShortcutFinger.Home2("answer"), () => sentence.Edit(it => it.SetCorpusAnswer(string.Empty)), enabled: sentence.CorpusAnswer is not ""),
+                                                             SpecMenuItem.Command(ShortcutFinger.Home3("question"), () => sentence.Edit(it => it.SetCorpusQuestion(string.Empty)), enabled: sentence.CorpusQuestion is not "")
                                                           }),
                                      ParsingCaseMenuSpec(sentence)
                                   }
@@ -110,7 +111,7 @@ class SentenceNoteMenus
    IEnumerable<VocabNote> ParsedWordsNotes(SentenceNote sentence) =>
       sentence.GetParsingResult().ParsedWords
               .Select(it => it.VocabId)
-              .OfType<NoteId>()
+              .OfType<EntityId>()
               .Distinct()
               .Select(Collection.Vocab.WithIdOrNone)
               .OfType<VocabNote>();

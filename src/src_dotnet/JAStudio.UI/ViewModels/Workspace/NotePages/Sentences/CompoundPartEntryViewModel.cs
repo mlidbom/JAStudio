@@ -16,7 +16,7 @@ sealed class CompoundPartEntryViewModel : INotePageElement
    public CompoundPartEntryViewModel(CompoundPartViewModel part)
    {
       Audio = AudioButtonViewModel.For(part.VocabNote.PreferredAudio);
-      Question = new NoteLinkViewModel(part.Question, part.VocabNote.GetId());
+      Question = new NoteLinkViewModel(part.Question, part.VocabNote.Id);
       Readings = part.DisplayReadings ? part.Readings : null;
       MetaTags = MetaTagViewModel.RowOf(part.MetaTags);
       Answer = part.Answer;

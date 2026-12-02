@@ -1,0 +1,123 @@
+{
+  "Question": {
+    "Text": "いで",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "and | then\n<tag>s.end</tag>: did-and-.../<tag>{you-figure-out-the-rest}</tag> | please-_/_!/<tag>{imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あいで"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-3a50662256b39c44337a5f0572553a3c51cb9a3f839f76fc6f19c24c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "で",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 80,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "surface": {
+                "endsWithOneOf": [
+                  "ない"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "precedingToken": {
+            "surface": {
+              "endsWithOneOf": [
+                "い"
+              ]
+            }
+          }
+        },
+        {
+          "firstToken": {
+            "fact": "teFormStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んで",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んで",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "で",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "226dfb05-89b0-42a2-a469-bc1558ff8d57",
+  "Tags": [
+    "-::vocab::matching::uses::prefix-is-not",
+    "-::vocab::matching::uses::required-prefix",
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "Question": {
+    "Text": "てください",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "please-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ください",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "てください"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-c8096a5a8be633d7df8c304c88e156ffe0b92be81e430e60d36bb8a1.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "て下さい",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 445,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "て下さい",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでください",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "てちょうだい",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "て下さい",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでください",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでちょうだい",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "da2f8c3c-ce71-41e6-a0f2-22e49557239a",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

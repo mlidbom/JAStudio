@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "遭う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: unfortunately-{meet-with/encounter}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "遇う",
+      "IsOwned": false
+    },
+    {
+      "Text": "逢う",
+      "IsOwned": false
+    },
+    {
+      "Text": "あう",
+      "IsOwned": false
+    },
+    {
+      "Text": "会う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 13,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: meet/encounter/see | have-an-accident/have-a-bad-experience",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>encounter</kanji>, so the verb version is <vocabulary>to encounter</vocabulary> or <vocabulary>to meet</vocabulary>.",
+    "ReadingMnemonic": "Remember how <ja>会う</ja> also means <vocabulary>to meet</vocabulary>? Well they're both read <ja>あう</ja> too! So if you know that one, you know this one too!",
+    "Audio": [
+      {
+        "FileName": "遭う_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "遭う_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "0e31db44-b4e8-4176-9171-b481fe9387c1",
+  "Tags": [
+    "source::wani::level::52"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "Question": {
+    "Text": "横取り",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "snatching/stealing/seizure/usurpation",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "よこどり"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "snatching/stealing/seizure/usurpation",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-05-26-18-47-33-292.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "07f87c54-c393-4566-9492-4a3cefc3188a",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

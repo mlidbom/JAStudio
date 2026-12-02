@@ -1,0 +1,137 @@
+{
+  "Question": {
+    "Text": "えそう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "seems-able-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "そう",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "えそう"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-c5c9686daf0285348021bb560eee03834fa67508c433855e0b07eb3c.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "げそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "れそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "でそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "えそう:",
+      "IsOwned": false
+    },
+    {
+      "Text": "へそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "めそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "せそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "べそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "えそう=",
+      "IsOwned": false
+    },
+    {
+      "Text": "てそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぺそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "けそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねそう",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぜそう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 32,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "StartsInAGodanPotentialForm"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "3a0a7c64-cf41-44d2-a17e-2f1b5abf3ba9",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

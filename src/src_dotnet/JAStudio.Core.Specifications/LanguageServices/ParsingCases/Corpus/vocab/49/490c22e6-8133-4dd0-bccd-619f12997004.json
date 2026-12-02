@@ -1,0 +1,106 @@
+{
+  "Question": {
+    "Text": "んじゃう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: end-up-_-ing/unfortunately-_ | <tag>ksb:</tag> no/that's-wrong/it's-not-like-that | isn't-it?/wasn't-it?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ちゃう"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-4cd482143804587e9ac2d3d5c532dce99a516d185a8b3a5dac77adca.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "じゃう",
+      "IsOwned": false
+    },
+    {
+      "Text": "ちゃう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "surface": {
+              "endsWithOneOf": [
+                "ん"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "ちゃう",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "ちゃう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てしまいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てしまう",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to do: completely | accidentally",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "490c22e6-8133-4dd0-bccd-619f12997004",
+  "Tags": [
+    "-::vocab::matching::uses::required-prefix",
+    "source::jastudio"
+  ]
+}

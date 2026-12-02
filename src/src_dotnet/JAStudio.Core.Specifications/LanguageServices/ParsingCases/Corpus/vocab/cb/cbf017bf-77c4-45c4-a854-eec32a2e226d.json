@@ -1,0 +1,66 @@
+{
+  "Question": {
+    "Text": "こ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>pre:</tag> this/this-here\n<tag>suff</tag>: <tag>{familiarizing}</tag>/small | doing-{together/to-each-other} | doing/in-such-a-state",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "っこ"
+  ],
+  "PartsOfSpeech": [
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-2149b82eaad944718fc16421050feefc430f0aa5a85d3f6c1f7183d1.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "っこ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 63,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "doing/in-such-a-state | doing-together/doing-to-each-other/contest/match | familiarizing-suffix-(sometimes-meaning-\"small\")",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "cbf017bf-77c4-45c4-a854-eec32a2e226d",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

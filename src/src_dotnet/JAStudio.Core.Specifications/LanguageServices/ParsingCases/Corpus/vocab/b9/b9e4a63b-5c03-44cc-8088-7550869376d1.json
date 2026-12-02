@@ -1,0 +1,84 @@
+{
+  "Question": {
+    "Text": "いけ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "go! | <tag>pre:</tag> <tag>{strengthen-derogatory-adjective}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "いく",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "え",
+        "Disambiguation": "imperative"
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "いけ"
+  ],
+  "PartsOfSpeech": [
+    "prefix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "いっけ",
+      "IsOwned": false
+    },
+    {
+      "Text": "いけ〜",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "StartsInAGodanPotentialForm"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "prefix-used-to-strengthen-a-derogatory-adjective",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-03-16-18-19-50-694.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b9e4a63b-5c03-44cc-8088-7550869376d1",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

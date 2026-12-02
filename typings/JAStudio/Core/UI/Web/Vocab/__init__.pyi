@@ -2,7 +2,7 @@ from JAStudio.Core.UI.Web import AppendingPrerenderer_1
 from JAStudio.Core.Note.Vocabulary import VocabNote
 from JAStudio.Core.Note.Sentences import ParsedMatch, SentenceNote, ParsingResult
 from System.Collections.Generic import List_1, HashSet_1
-from JAStudio.Core.Note import NoteId
+from Compze.Abstractions import EntityId
 
 class VocabNoteRenderer:
     def __init__(self) -> None: ...
@@ -36,7 +36,7 @@ class VocabSentenceViewModel:
     @property
     def HighlightedSentences(self) -> HashSet_1[SentenceNote]: ...
     @property
-    def MatchedVocabIds(self) -> HashSet_1[NoteId]: ...
+    def MatchedVocabIds(self) -> HashSet_1[EntityId]: ...
     @property
     def Matches(self) -> List_1[VocabSentenceMatchViewModel]: ...
     @property

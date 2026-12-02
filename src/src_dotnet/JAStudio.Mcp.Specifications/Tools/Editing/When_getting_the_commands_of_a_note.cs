@@ -15,7 +15,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Editing;
 public class When_getting_the_commands_of_a_note : McpServerSpecification
 {
    protected CallToolResult GetTheCommandsOf(JPNote note) =>
-      CallTool("get_the_commands_of_a_note", new Dictionary<string, object?> { ["noteId"] = note.GetId().ToString() });
+      CallTool("get_the_commands_of_a_note", new Dictionary<string, object?> { ["noteId"] = note.Id.ToString() });
 
    /// <summary>The vocab 行く.</summary>
    public class of_a_vocab : When_getting_the_commands_of_a_note

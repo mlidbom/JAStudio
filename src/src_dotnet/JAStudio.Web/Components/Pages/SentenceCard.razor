@@ -1,8 +1,10 @@
 @page "/card/sentence/{Side}"
 @layout CardLayout
+@using Compze.Abstractions
 @using JAStudio.Core.Configuration
 @using JAStudio.Core.Note
 @using JAStudio.Core.Note.Collection
+@using JAStudio.Core.SysUtils
 @using JAStudio.Core.Note.Sentences
 @using JAStudio.Core.UI.Web.Sentence
 @using JAStudio.Core.ViewModels.KanjiList
@@ -78,7 +80,7 @@
     {
         if(NoteId is {} id)
         {
-            _note = Collection.NoteFromNoteId(JAStudio.Core.Note.NoteId.Parse(id)) as SentenceNote;
+            _note = Collection.NoteFromNoteId(EntityId.Parse(id)) as SentenceNote;
         }
     }
 }

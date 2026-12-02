@@ -1,7 +1,10 @@
 using System;
+using System.Threading;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Configuration;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.TestUtils;
@@ -13,25 +16,37 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.UI.Web;
 
 /// <summary>
 /// A page showing a note is outdated by the changes <see cref="ChangesThatOutdateNotePages"/> names, and by no others. The sentences 家に帰る and<br/>
-/// 駅に行く, each with a study-note in Anki, in a collection loaded as at startup, and a page that shows 家に帰る and follows the changes that outdate it.
+/// 駅に行く, each with a study-note in Anki, in a collection loaded as at startup, and a page that shows 家に帰る and observes the changes that outdate it.
 /// </summary>
 public class When_a_page_shows_a_sentence_with_a_study_note : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    protected readonly JPCollection Collection;
-   protected readonly SentenceNote TheShownSentence;
-   protected readonly SentenceNote TheOtherSentence;
-   protected readonly IDisposable ThePagesFollowingOfTheChanges;
-   protected int TimesThePageWasOutdated;
+   protected readonly ITaggregateReference<SentenceNote> TheShownSentenceReference;
+   protected SentenceNote TheShownSentence => TheShownSentenceReference.Current;
+   protected readonly ITaggregateReference<SentenceNote> TheOtherSentenceReference;
+   protected SentenceNote TheOtherSentence => TheOtherSentenceReference.Current;
+   protected readonly IDisposable ThePagesObservationOfTheChanges;
+   int _timesThePageWasOutdated;
+
+   /// <summary>How many times the page was outdated, once every tevent published so far has been observed.</summary>
+   protected int TimesThePageWasOutdated
+   {
+      get
+      {
+         WaitUntilEveryTeventPublishedHasBeenObserved();
+         return Volatile.Read(ref _timesThePageWasOutdated);
+      }
+   }
 
    public When_a_page_shows_a_sentence_with_a_study_note()
    {
-      var shownSentenceId = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).GetId();
-      var otherSentenceId = WithAStudyNote(CreateTestSentence("駅に行く", "Go to the station")).GetId();
+      var shownSentenceId = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Id;
+      var otherSentenceId = WithAStudyNote(CreateTestSentence("駅に行く", "Go to the station")).Id;
       Collection = GetService<JPCollection>();
       Collection.ReloadFromBackend();
-      TheShownSentence = Collection.Sentences.WithIdOrNone(shownSentenceId) ?? throw new InvalidOperationException("The shown sentence is gone.");
-      TheOtherSentence = Collection.Sentences.WithIdOrNone(otherSentenceId) ?? throw new InvalidOperationException("The other sentence is gone.");
-      ThePagesFollowingOfTheChanges = GetService<ChangesThatOutdateNotePages>().Subscribe(TheShownSentence.GetId(), () => TimesThePageWasOutdated++);
+      TheShownSentenceReference = (Collection.Sentences.WithIdOrNone(shownSentenceId) ?? throw new InvalidOperationException("The shown sentence is gone.")).Reference();
+      TheOtherSentenceReference = (Collection.Sentences.WithIdOrNone(otherSentenceId) ?? throw new InvalidOperationException("The other sentence is gone.")).Reference();
+      ThePagesObservationOfTheChanges = GetService<ChangesThatOutdateNotePages>().Observe(TheShownSentence.Id, () => Interlocked.Increment(ref _timesThePageWasOutdated));
    }
 
    public class and_nothing_changes : When_a_page_shows_a_sentence_with_a_study_note
@@ -41,14 +56,14 @@ public class When_a_page_shows_a_sentence_with_a_study_note : SpecificationStart
 
    public class and_the_shown_sentences_answer_is_changed : When_a_page_shows_a_sentence_with_a_study_note
    {
-      public and_the_shown_sentences_answer_is_changed() => TheShownSentence.CorpusAnswer.Set("Return home");
+      public and_the_shown_sentences_answer_is_changed() => TheShownSentence.Edit(it => it.SetCorpusAnswer("Return home"));
 
       [XF] public void the_page_is_outdated_once() => TimesThePageWasOutdated.Must().Be(1);
    }
 
    public class and_the_other_sentences_answer_is_changed : When_a_page_shows_a_sentence_with_a_study_note
    {
-      public and_the_other_sentences_answer_is_changed() => TheOtherSentence.CorpusAnswer.Set("Head for the station");
+      public and_the_other_sentences_answer_is_changed() => TheOtherSentence.Edit(it => it.SetCorpusAnswer("Head for the station"));
 
       [XF] public void the_page_is_not_outdated() => TimesThePageWasOutdated.Must().Be(0);
    }
@@ -89,13 +104,13 @@ public class When_a_page_shows_a_sentence_with_a_study_note : SpecificationStart
       [XF] public void the_page_is_outdated_once() => TimesThePageWasOutdated.Must().Be(1);
    }
 
-   public class and_the_page_stops_following_the_changes : When_a_page_shows_a_sentence_with_a_study_note
+   public class and_the_page_stops_observing_the_changes : When_a_page_shows_a_sentence_with_a_study_note
    {
-      public and_the_page_stops_following_the_changes() => ThePagesFollowingOfTheChanges.Dispose();
+      public and_the_page_stops_observing_the_changes() => ThePagesObservationOfTheChanges.Dispose();
 
-      public class and_then_the_shown_sentences_answer_is_changed : and_the_page_stops_following_the_changes
+      public class and_then_the_shown_sentences_answer_is_changed : and_the_page_stops_observing_the_changes
       {
-         public and_then_the_shown_sentences_answer_is_changed() => TheShownSentence.CorpusAnswer.Set("Return home");
+         public and_then_the_shown_sentences_answer_is_changed() => TheShownSentence.Edit(it => it.SetCorpusAnswer("Return home"));
 
          [XF] public void the_page_is_not_outdated() => TimesThePageWasOutdated.Must().Be(0);
       }

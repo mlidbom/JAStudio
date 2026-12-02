@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "逆",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag><read>ぎゃく</read>:</tag> (the)-{reverse/opposite/other-way-around | converse | <tag>pre:</tag> inverse\n<tag><read>さか</read>:</tag> <tag>pre:</tag>inverse/reverse",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ぎゃく"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 19,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "rhinoceros-782278_1280-1200x675.jpg",
+      "AltText": "逆」は英語で何て言う？反対、逆さま、逆に等、意味ごとに詳しく解説| Kimini英会話"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "reverse/opposite | converse-(of-a-hypothesis,-etc.) | inverse-(function)",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as what you learned with the kanji as well. Lucky! <kanji>Reverse</kanji> face time!",
+    "Audio": [
+      {
+        "FileName": "逆_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "逆_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5c4e35d4-953f-4e9f-833e-078aa8358d80",
+  "Tags": [
+    "source::wani::level::28"
+  ]
+}

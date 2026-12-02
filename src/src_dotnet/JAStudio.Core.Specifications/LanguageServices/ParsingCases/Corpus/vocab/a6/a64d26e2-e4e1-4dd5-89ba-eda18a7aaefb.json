@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "くらい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "approximate-{amount/degree} | at-least/small-amount | (almost)-enough-that",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "くらい"
+  ],
+  "PartsOfSpeech": [
+    "particle",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-9dc3acf84c1548b4dc55ebbf5cec930657fb03a1cd1784b867f686f4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ぐらい",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 259,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=6PEQTcDnbBk&amp;list=PLg9uYxuZf8x-W5kcce4zVNwK_JHjxHK5x&amp;index=25\">Cure Dolly: くらい (kurai) VS ほど (hodo) What they mean and why they mean it. - YouTube</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "approximately/about/around/or-so | to-(about)-the-extent-that/(almost)-enough-that/so-...-that-.../at-least | as-...-as-.../like",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "a64d26e2-e4e1-4dd5-89ba-eda18a7aaefb",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

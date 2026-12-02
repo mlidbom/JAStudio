@@ -1,8 +1,9 @@
 using System;
 using System.Linq;
-using System.Threading;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.UI.Controls.NoteFields;
@@ -14,28 +15,32 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 
 public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly VocabNote _vocab;
+   readonly ITaggregateReference<VocabNote> _vocabReference;
+   VocabNote _vocab => _vocabReference.Current;
    readonly VocabEditorSectionViewModel _editor;
+
+   /// <summary>The vocab's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
+   VocabEditorSectionViewModel TheEditor => OnceCaughtUp(_editor);
 
    protected When_editing_a_vocabs_text_in_the_workspace()
    {
-      _vocab = CreateVocab("走る", "to run", "はしる");
+      _vocabReference = CreateVocab("走る", "to run", "はしる").Reference();
       _editor = Edit<VocabEditorSectionViewModel>(_vocab);
    }
 
-   VocabTextEditorViewModel Text => _editor.Text;
+   VocabTextEditorViewModel Text => TheEditor.Text;
    TextFieldEditorViewModel CorpusAnswer => Text.CorpusFields.Single(it => it.Label == "Answer");
 
    /// <summary>A change to the vocab made elsewhere, as by Anki or a note menu, which makes the editor refresh.</summary>
-   void ChangeTheMnemonicElsewhere() => _vocab.Mnemonic.Set("changed elsewhere");
+   void ChangeTheMnemonicElsewhere() => _vocab.Edit(it => it.SetMnemonic("changed elsewhere"));
 
-   void WaitForTheReparseToFinish() => SpinWait.SpinUntil(() => !_editor.SentencesReparser.IsReparsingSentences, TimeSpan.FromMinutes(1)).Must().BeTrue();
+   void WaitForTheReparseToFinish() => KeepRunningTheUIThreadUntil(() => !TheEditor.SentencesReparser.IsReparsingSentences, TimeSpan.FromMinutes(1)).Must().BeTrue();
 
    public class after_typing_an_answer : When_editing_a_vocabs_text_in_the_workspace
    {
       public after_typing_an_answer() => CorpusAnswer.Text = "to dash";
 
-      [XF] public void the_answer_is_written_to_the_vocabs_corpus_answer() => _vocab.CorpusAnswer.Value.Must().Be("to dash");
+      [XF] public void the_answer_is_written_to_the_vocabs_corpus_answer() => _vocab.CorpusAnswer.Must().Be("to dash");
       [XF] public void the_answer_shown_is_it() => _vocab.GetAnswer().Must().Be("to dash");
    }
 
@@ -47,7 +52,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
          CorpusAnswer.Text = "to dash ";
       }
 
-      [XF] public void the_vocab_stores_the_answer_trimmed() => _vocab.CorpusAnswer.Value.Must().Be("to dash");
+      [XF] public void the_vocab_stores_the_answer_trimmed() => _vocab.CorpusAnswer.Must().Be("to dash");
 
       public class and_a_change_made_elsewhere : after_typing_an_answer_followed_by_a_space
       {
@@ -105,11 +110,12 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
 
    public class with_a_sentence_containing_another_form_of_it : When_editing_a_vocabs_text_in_the_workspace
    {
-      readonly SentenceNote _sentence;
+      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      SentenceNote _sentence => _sentenceReference.Current;
 
-      public with_a_sentence_containing_another_form_of_it() => _sentence = CreateSentence("毎日駆ける。");
+      public with_a_sentence_containing_another_form_of_it() => _sentenceReference = CreateSentence("毎日駆ける。").Reference();
 
-      [XF] public void the_sentence_does_not_match_the_vocab() => _vocab.Sentences.All().Select(it => it.GetId()).Must().Satisfy(it => !it.Contains(_sentence.GetId()));
+      [XF] public void the_sentence_does_not_match_the_vocab() => _vocab.Sentences.All().Select(it => it.Id).Must().Satisfy(it => !it.Contains(_sentence.Id));
 
       public class after_adding_that_form : with_a_sentence_containing_another_form_of_it
       {

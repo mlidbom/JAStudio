@@ -1,0 +1,94 @@
+{
+  "Question": {
+    "Text": "行った",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "went/left | turned-out/went",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "行く",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "いった"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-83f8a8df565c70e18b8da1ae53fabe0bc04dcf8174a2ddd7ff044a17.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "いった",
+      "IsOwned": false
+    },
+    {
+      "Text": "往った",
+      "IsOwned": false
+    },
+    {
+      "Text": "逝った",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 138,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [
+      "isCompositionallyTransparentCompound"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "568cefff-422a-43c5-9732-3bcd9a4b5b91",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

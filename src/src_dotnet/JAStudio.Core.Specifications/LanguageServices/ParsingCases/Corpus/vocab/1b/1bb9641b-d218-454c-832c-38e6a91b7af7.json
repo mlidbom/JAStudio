@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "甘い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "sweet/sugary(food/smell/music) | not-spicy | naive/soft-on | half-hearted | insufficient | mild | tempting",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あまい"
+  ],
+  "PartsOfSpeech": [
+    "expression",
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 58,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "sweet-tasting/sweet/sugary/sugared | fragrant-(smelling)/sweet-(music) | lightly-salted/light-in-salt/not-spicy | naive/overly-optimistic/soft-on/generous/indulgent/easy-going/lenient | half-hearted/not-finished-properly | insufficient/not-satisfactory/inadequate/loose | mild | tempting/enticing/luring",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>sweet</kanji>? It's <vocabulary>sweet</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
+      {
+        "FileName": "甘い_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "甘い_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "1bb9641b-d218-454c-832c-38e6a91b7af7",
+  "Tags": [
+    "source::wani::level::36"
+  ]
+}

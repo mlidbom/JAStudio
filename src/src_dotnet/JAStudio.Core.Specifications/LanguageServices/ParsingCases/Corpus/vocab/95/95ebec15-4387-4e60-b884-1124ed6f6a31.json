@@ -1,0 +1,114 @@
+{
+  "Question": {
+    "Text": "嘘をつく",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: tell-a-lie/fib",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "うそをつく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "ATTS 嘘をつく (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "うそを付く",
+      "IsOwned": true
+    },
+    {
+      "Text": "うそを吐く",
+      "IsOwned": true
+    },
+    {
+      "Text": "ウソを吐く",
+      "IsOwned": true
+    },
+    {
+      "Text": "ウソを付く",
+      "IsOwned": true
+    },
+    {
+      "Text": "嘘を吐く",
+      "IsOwned": true
+    },
+    {
+      "Text": "嘘を付く",
+      "IsOwned": true
+    },
+    {
+      "Text": "うそ付く",
+      "IsOwned": false
+    },
+    {
+      "Text": "うそ吐く",
+      "IsOwned": false
+    },
+    {
+      "Text": "嘘つく",
+      "IsOwned": false
+    },
+    {
+      "Text": "ウソ吐く",
+      "IsOwned": false
+    },
+    {
+      "Text": "ウソ付く",
+      "IsOwned": false
+    },
+    {
+      "Text": "嘘吐く",
+      "IsOwned": false
+    },
+    {
+      "Text": "嘘付く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 14,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{?}{tell-a-lie/fib}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "95ebec15-4387-4e60-b884-1124ed6f6a31",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

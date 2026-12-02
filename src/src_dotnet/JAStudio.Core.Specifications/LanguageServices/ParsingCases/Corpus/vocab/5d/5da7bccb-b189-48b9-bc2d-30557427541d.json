@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "書く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} write/compose/pen | draw/paint",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 291,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} write/compose/pen | draw/paint",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>write</kanji> so the verb version means <vocabulary>to write</vocabulary>.",
+    "ReadingMnemonic": "The reading you learned with the kanji is the on'yomi one, but this word is read with the kun'yomi, <ja>か</ja>. So just be sure to remember the kun'yomi reading to read this word in the <reading>ca</reading>r (<ja>か</ja>) ... or <vocabulary>to write</vocabulary> it, or whatever.",
+    "Audio": [
+      {
+        "FileName": "書く_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "書く_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5da7bccb-b189-48b9-bc2d-30557427541d",
+  "Tags": [
+    "source::wani::level::16"
+  ]
+}

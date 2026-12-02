@@ -1,0 +1,105 @@
+{
+  "Question": {
+    "Text": "えば",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "if/when/as | <tag>past-tense:</tag>would-have-been | <tag>literary/archaic:</tag><tag>{emphasis}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "えば"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-80d3ce3010fd0a86c185c608e360e720f79363eb639a1074abf434a4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ば",
+      "IsOwned": false
+    },
+    {
+      "Text": "けば",
+      "IsOwned": false
+    },
+    {
+      "Text": "げば",
+      "IsOwned": false
+    },
+    {
+      "Text": "せば",
+      "IsOwned": false
+    },
+    {
+      "Text": "てば",
+      "IsOwned": false
+    },
+    {
+      "Text": "めば",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねば",
+      "IsOwned": false
+    },
+    {
+      "Text": "れば",
+      "IsOwned": false
+    },
+    {
+      "Text": "りゃ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 958,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "良ければ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "Eba",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "0e6daa5b-6dea-44e4-b4d1-af1d6c360220",
+  "Tags": [
+    "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
+    "source::yomitan"
+  ]
+}

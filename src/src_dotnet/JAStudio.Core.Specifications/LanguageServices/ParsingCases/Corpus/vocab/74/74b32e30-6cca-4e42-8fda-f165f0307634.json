@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "ですか",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{is/are}-_-_?/?/<tag>{question}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "です",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "か",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ですか"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-8a887b5a7bf9193fb3dd6b15da04a8153cecdd8477716b5724d2620b.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 873,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "か",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "indicates-question",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "74b32e30-6cca-4e42-8fda-f165f0307634",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

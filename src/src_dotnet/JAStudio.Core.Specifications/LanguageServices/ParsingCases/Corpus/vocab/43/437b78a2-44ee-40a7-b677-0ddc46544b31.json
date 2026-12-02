@@ -1,0 +1,89 @@
+{
+  "Question": {
+    "Text": "に行く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: go-{to | in-order-to/for-the-purpose-of}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "に",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "行く",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "にいく"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-7b995aff33715fa0638ffc6cb9baae918db9e7b9998e6ed88974fd44.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "にゆく",
+      "IsOwned": false
+    },
+    {
+      "Text": "に逝く",
+      "IsOwned": false
+    },
+    {
+      "Text": "に往く",
+      "IsOwned": false
+    },
+    {
+      "Text": "にいく",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 612,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "437b78a2-44ee-40a7-b677-0ddc46544b31",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

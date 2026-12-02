@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "停める",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} park/land/stop-vehicle | turn-off ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "とめる",
+    "とどめる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-1df93bc45724b5a0d1fcf518ed18c612fcf02c9637075c034b6aecac.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>とめる</read>:<tag><ja>止める</ja></tag>:: to{} stop/turn-off | park | prevent/suppress-(a-cough)/hold-back-(tears)/hold-(one's-breath)/relieve-(pain) | stop-(someone-from-doing-something)/dissuade/forbid/prohibit | notice/be-aware-of/concentrate-on/pay-attention-to/remember/bear-in-mind | fix-(in-place)/fasten/tack/pin/nail/button/staple | detain/keep-in-custody\n<read>とどめる</read>:<tag><ja>留める</ja></tag>:: to{} stop/stay-(e.g.-the-night)/cease/put-an-end-to | contain/keep-(in-position,-in-place)/limit | record-(e.g.-a-fact)/retain",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "9ccda26b-6a66-4a11-a7d6-c49af5a05803",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

@@ -1,7 +1,9 @@
 using System.Linq;
 using System.Text.Json;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
@@ -34,20 +36,24 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       static readonly ImageReference WebImage = new("web-文句.jpg") { AltText = "Complaints & \"grumbling\"" };
       static readonly ImageReference AIImage = new("OIG3.jpg") { IsOurs = true };
       readonly string _json;
-      readonly VocabNote _readBack;
+      readonly ITaggregateReference<VocabNote> _readBackReference;
+      VocabNote _readBack => _readBackReference.Current;
 
       public a_vocab_with_audio_and_images_from_its_source_and_of_the_corpuss_own()
       {
-         var vocab = CreateVocab("文句", "complaint", "もんく");
-         vocab.SourceData.Audio.Add(MaleRecording);
-         vocab.SourceData.Audio.Add(FemaleRecording);
-         vocab.SourceData.Images.Add(SourceImage);
-         vocab.Audio.Add(ForvoRecording);
-         vocab.Audio.Add(TextToSpeech);
-         vocab.Images.Add(WebImage);
-         vocab.Images.Add(AIImage);
-         _json = Serializer.Serialize(vocab);
-         _readBack = Serializer.DeserializeVocab(_json);
+         var vocabReference = CreateVocab("文句", "complaint", "もんく").Reference();
+         vocabReference.Current.Edit(it =>
+         {
+            it.SourceData.Audio.Add(MaleRecording);
+            it.SourceData.Audio.Add(FemaleRecording);
+            it.SourceData.Images.Add(SourceImage);
+            it.Audio.Add(ForvoRecording);
+            it.Audio.Add(TextToSpeech);
+            it.Images.Add(WebImage);
+            it.Images.Add(AIImage);
+         });
+         _json = Serializer.Serialize(vocabReference.Current);
+         _readBackReference = Serializer.DeserializeVocab(_json).Reference();
       }
 
       JsonElement TheWrittenVocab => JsonDocument.Parse(_json).RootElement;
@@ -61,21 +67,21 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       [XF] public void the_corpuss_own_images_are_read_back_as_its_own_with_their_alt_texts_and_whether_they_are_ours() => _readBack.Images.All.Must().SequenceEqual([WebImage, AIImage]);
 
       [XF] public void a_file_of_which_nothing_is_known_is_written_as_its_name_alone() =>
-         PropertiesOf(TheWrittenVocab.GetProperty("audio")[0]).Select(it => it.Name).Must().SequenceEqual(["fileName"]);
+         PropertiesOf(TheWrittenVocab.GetProperty("Audio")[0]).Select(it => it.Name).Must().SequenceEqual(["FileName"]);
 
       [XF] public void the_facts_known_are_written_with_the_voices_gender_in_lower_case() =>
-         PropertiesOf(TheWrittenVocab.GetProperty("audio")[1]).Must().SequenceEqual([
-            ("fileName", "\"jastudio-tts-1.mp3\""), ("isOurs", "true"), ("isTextToSpeech", "true"), ("textToSpeechVoice", "\"Azure ja-JP-NanamiNeural\""), ("voiceGender", "\"female\"")]);
+         PropertiesOf(TheWrittenVocab.GetProperty("Audio")[1]).Must().SequenceEqual([
+            ("FileName", "\"jastudio-tts-1.mp3\""), ("IsOurs", "true"), ("IsTextToSpeech", "true"), ("TextToSpeechVoice", "\"Azure ja-JP-NanamiNeural\""), ("VoiceGender", "\"female\"")]);
 
       [XF] public void its_sources_media_is_written_in_its_source_data() =>
-         PropertiesOf(TheWrittenVocab.GetProperty("sourceData").GetProperty("audio")[0]).Must().SequenceEqual([("fileName", "\"文句_b.mp3\""), ("voiceGender", "\"male\"")]);
+         PropertiesOf(TheWrittenVocab.GetProperty("SourceData").GetProperty("Audio")[0]).Must().SequenceEqual([("FileName", "\"文句_b.mp3\""), ("VoiceGender", "\"male\"")]);
 
       [XF] public void the_vocab_is_written_the_same_again_after_being_read_back() => Serializer.Serialize(_readBack).Must().Be(_json);
 
       public class read_from_a_file_with_a_property_the_vocab_does_not_have : a_vocab_with_audio_and_images_from_its_source_and_of_the_corpuss_own
       {
          [XF] public void such_as_an_older_formats_audio_field_reading_it_fails_rather_than_reading_a_vocab_without_what_it_held() =>
-            Invoking(() => Serializer.DeserializeVocab(_json.Replace("\"audio\": [", "\"audioB\": \"[sound:文句_b.mp3]\",\n  \"audio\": ["))).Must().Throw<JsonException>();
+            Invoking(() => Serializer.DeserializeVocab(_json.Replace("\"Audio\": [", "\"AudioB\": \"[sound:文句_b.mp3]\",\n  \"Audio\": ["))).Must().Throw<JsonException>();
       }
    }
 
@@ -86,16 +92,20 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       static readonly AudioReference TextToSpeech = new("hypertts-家に帰る.mp3") { IsOurs = true, IsTextToSpeech = true, TextToSpeechVoice = "Azure ja-JP-DaichiNeural", VoiceGender = VoiceGender.Male };
       static readonly ImageReference Frame = new("natsume_ep01.jpg");
       static readonly ImageReference PastedScreenshot = new("paste-1.jpg");
-      readonly SentenceNote _readBack;
+      readonly ITaggregateReference<SentenceNote> _readBackReference;
+      SentenceNote _readBack => _readBackReference.Current;
 
       public a_sentence_with_audio_and_screenshots_from_its_source_and_of_the_corpuss_own()
       {
-         var sentence = CreateTestSentence("家に帰る", "Go home");
-         sentence.SourceData.Audio.Add(Recording);
-         sentence.SourceData.Screenshots.Add(Frame);
-         sentence.Audio.Add(TextToSpeech);
-         sentence.Screenshots.Add(PastedScreenshot);
-         _readBack = Serializer.DeserializeSentence(Serializer.Serialize(sentence));
+         var sentenceReference = CreateTestSentence("家に帰る", "Go home").Reference();
+         sentenceReference.Current.Edit(it =>
+         {
+            it.SourceData.Audio.Add(Recording);
+            it.SourceData.Screenshots.Add(Frame);
+            it.Audio.Add(TextToSpeech);
+            it.Screenshots.Add(PastedScreenshot);
+         });
+         _readBackReference = Serializer.DeserializeSentence(Serializer.Serialize(sentenceReference.Current)).Reference();
       }
 
       [XF] public void its_sources_recording_is_read_back_as_its_sources() => _readBack.SourceData.Audio.All.Must().SequenceEqual([Recording]);

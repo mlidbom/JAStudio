@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
+using JAStudio.Core.SysUtils;
 using JAStudio.Core.UI.Web;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -54,18 +55,25 @@ public partial class RightClickMenu : IDisposable
       StateHasChanged();
    }
 
+   /// <summary>
+   /// Closes the menu as a press of Escape on the page does, which <c>card.js</c> reports. A call from the page's script, unlike a click, isn't followed<br/>
+   /// by Blazor rendering the menu again by itself, so this has it render.
+   /// </summary>
    [JSInvokable]
-   public void Close()
+   public void CloseOnEscape()
    {
-      _shownAt = null;
+      Close();
       StateHasChanged();
    }
+
+   /// <summary>Closes the menu: as a click beside it does, or picking one of its items, after which Blazor renders it again by itself.</summary>
+   void Close() => _shownAt = null;
 
    List<Item> TheItemsFor(string? noteIdOfTheLinkClicked, string? textOfTheLinkClicked)
    {
       List<Item> items = [];
       if(noteIdOfTheLinkClicked != null)
-         items.Add(new Item($"Open {textOfTheLinkClicked} in JAStudio's workspace", () => NoteLinkOpener.OpenInWorkspace(NoteId.Parse(noteIdOfTheLinkClicked))));
+         items.Add(new Item($"Open {textOfTheLinkClicked} in JAStudio's workspace", () => NoteLinkOpener.OpenInWorkspace(EntityId.Parse(noteIdOfTheLinkClicked))));
       if(CardServerUrl.NoteIdOfPage(new Uri(Navigation.Uri)) is {} theNoteOfThePage)
          items.Add(new Item("Open this note in JAStudio's workspace", () => NoteLinkOpener.OpenInWorkspace(theNoteOfThePage)));
       return items;

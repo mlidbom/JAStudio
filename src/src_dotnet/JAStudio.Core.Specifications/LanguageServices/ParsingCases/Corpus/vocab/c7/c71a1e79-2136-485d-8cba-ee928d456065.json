@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "存在する",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: exist",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "存在",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "そんざいする"
+  ],
+  "PartsOfSpeech": [
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 18,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "To Exist",
+    "Mnemonic": "Know how <ja>存在</ja> is existence? Well, make it a verb and then you have <vocabulary>to exist</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
+      {
+        "FileName": "存在する_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "存在する_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c71a1e79-2136-485d-8cba-ee928d456065",
+  "Tags": [
+    "source::wani::level::22"
+  ]
+}

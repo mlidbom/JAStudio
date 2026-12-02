@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "それ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "that(near-listener) | then/that-time | int{there!/look! | go-on!/here-goes!}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "それ"
+  ],
+  "PartsOfSpeech": [
+    "interjection",
+    "pronoun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "其",
+      "IsOwned": false
+    },
+    {
+      "Text": "それっ",
+      "IsOwned": false
+    },
+    {
+      "Text": "其れ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 951,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "そこ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "その",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>其れ</ja></tag>:: that/it | then/that-point-(in-time)/that-time | there | you\nthere!/look! | go-on!/right!/here-goes!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "88de14505716052e8fc8b61d809d2843-893385d135a36d1c9aee72894a69627d2856470e.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "649623f9-ee80-4187-b7b3-955e4738b82d",
+  "Tags": [
+    "source::core2000::step01"
+  ]
+}

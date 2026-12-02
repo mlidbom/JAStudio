@@ -3,6 +3,13 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Compze.Contracts;
 using Compze.Internals.SystemCE;
+using Compze.Threading;
+using Compze.Tessaging.TessageBus;
+using Compze.Teventive;
+using Compze.Teventive.Taggregates.BaseClasses;
+using JAStudio.Core.Note.Collection;
+using JAStudio.Core.Note.Tevents;
+using JAStudio.Core.Note.Vocabulary.Tevents;
 using JAStudio.Core.Storage.Dto;
 
 namespace JAStudio.Core.Note.Vocabulary;
@@ -21,29 +28,38 @@ namespace JAStudio.Core.Note.Vocabulary;
 /// where a form starting with the <see cref="DictionaryFormEndingPlaceholder"/> expands to one matched form per dictionary form ending.<br/>
 /// Showing, editing, storing and copying forms uses the entered forms; looking forms up in text uses the matched forms.
 /// </remarks>
-public class VocabNoteForms
+/// <remarks>
+/// A component of its vocab: every change to the entered forms publishes the whole new list, <see cref="IVocabTevent.Forms.PropertyUpdated.EnteredForms"/>,<br/>
+/// which its applier applies. Adding a form and removing one also say which form (<see cref="IVocabTevent.Forms.PropertyUpdated.EnteredForms.Added"/>,<br/>
+/// <see cref="IVocabTevent.Forms.PropertyUpdated.EnteredForms.Removed"/>), which mirrors the change in other vocab (<see cref="MirrorTheFormsThrough"/>).
+/// </remarks>
+public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTevent, VocabNoteForms, IVocabTevent.Forms, VocabTevent.Forms>
 {
+   static readonly TeventRouting<VocabNoteForms, IVocabTevent.Forms> Appliers = DeclareAppliers(it => it
+     .For<IVocabTevent.Forms.PropertyUpdated.EnteredForms>(static (forms, tevent) => forms.Apply(tevent.EnteredForms)));
+
+   protected override TeventRouting TeventAppliers => Appliers;
+
    readonly VocabNote _vocab;
-   readonly NoteGuard _guard;
-   List<EnteredForm> _enteredForms;
+   IReadOnlyList<EnteredForm> _enteredForms;
    LazyCE<List<string>> _enteredFormsList;
    LazyCE<HashSet<string>> _enteredFormsSet;
    LazyCE<List<string>> _questionAndEnteredFormsList;
    LazyCE<List<string>> _matchedFormsList;
    LazyCE<HashSet<string>> _matchedFormsSet;
    LazyCE<HashSet<string>> _ownedForms;
-   LazyCE<HashSet<string>> _notOwnedByOtherVocab;
 
-   public VocabNoteForms(VocabNote vocab, VocabDto? data, NoteGuard guard)
+   /// <param name="vocab">The vocab they're the forms of, whose question is always one of them.</param>
+   /// <param name="data">The vocab as the corpus stores it, or null for a new vocab.</param>
+   internal VocabNoteForms(VocabNote vocab, VocabDto? data) : base(vocab)
    {
       _vocab = vocab;
-      _guard = guard;
       _enteredForms = WithoutTheQuestion(data?.Forms.Select(it => new EnteredForm(it.Text, it.IsOwned)) ?? []);
       InvalidateCaches();
    }
 
    /// <summary>Replaces every cached value derived from the forms with one computed afresh on first use.</summary>
-   [MemberNotNull(nameof(_enteredFormsList), nameof(_enteredFormsSet), nameof(_questionAndEnteredFormsList), nameof(_matchedFormsList), nameof(_matchedFormsSet), nameof(_ownedForms), nameof(_notOwnedByOtherVocab))]
+   [MemberNotNull(nameof(_enteredFormsList), nameof(_enteredFormsSet), nameof(_questionAndEnteredFormsList), nameof(_matchedFormsList), nameof(_matchedFormsSet), nameof(_ownedForms))]
    void InvalidateCaches()
    {
       _enteredFormsList = new LazyCE<List<string>>(() => [.. _enteredForms.Select(it => it.Text)]);
@@ -52,7 +68,6 @@ public class VocabNoteForms
       _matchedFormsList = new LazyCE<List<string>>(ComputeMatchedForms);
       _matchedFormsSet = new LazyCE<HashSet<string>>(() => [.. _matchedFormsList.Value]);
       _ownedForms = new LazyCE<HashSet<string>>(ComputeOwnedForms);
-      _notOwnedByOtherVocab = new LazyCE<HashSet<string>>(ComputeNotOwnedByOtherVocab);
    }
 
    List<string> ComputeMatchedForms()
@@ -84,23 +99,6 @@ public class VocabNoteForms
       return ExpandsDictionaryFormEndingPlaceholders
                 ? [..questionAndOwnedEnteredForms.SelectMany(DictionaryFormEndingPlaceholder.FormAndItsExpansions)]
                 : [..questionAndOwnedEnteredForms];
-   }
-
-   HashSet<string> ComputeNotOwnedByOtherVocab()
-   {
-      return
-      [
-         .. MatchedFormsSet()
-           .Where(IsNotOwnedByOtherFormNote)
-      ];
-
-      bool IsNotOwnedByOtherFormNote(string form)
-      {
-         return !_vocab.Services.Collection.Vocab.Cache.WithQuestion(form)
-                       .Any(formOwningVocab =>
-                               !Equals(formOwningVocab, _vocab) &&
-                               formOwningVocab.Forms.MatchedFormsSet().Contains(_vocab.GetQuestion()));
-      }
    }
 
    /// <summary>Whether <paramref name="form"/> is one of the <see cref="OwnedForms"/>.</summary>
@@ -147,7 +145,7 @@ public class VocabNoteForms
       return
       [
          .. _questionAndEnteredFormsList.Value
-                                        .SelectMany(form => _vocab.Services.Collection.Vocab.Cache.WithQuestion(form))
+                                        .SelectMany(form => _vocab.Services.Collection.Vocab.WithQuestion(form))
       ];
    }
 
@@ -165,7 +163,26 @@ public class VocabNoteForms
    /// The <see cref="MatchedFormsSet"/> except those that are the question of another vocab<br/>
    /// which in turn has this vocab's question among its own matched forms.
    /// </summary>
-   public HashSet<string> NotOwnedByOtherVocab() => _notOwnedByOtherVocab.Value;
+   /// <remarks>
+   /// Computed at each call, from the other vocab as they are then. Kept, it would go stale when another vocab's forms change, and a vocab<br/>
+   /// can't keep what it computes from other notes once the notes are kept in Compze's memory image state store, where a committed vocab is never changed.
+   /// </remarks>
+   internal HashSet<string> NotOwnedByOtherVocab()
+   {
+      return
+      [
+         .. MatchedFormsSet()
+           .Where(IsNotOwnedByOtherFormNote)
+      ];
+
+      bool IsNotOwnedByOtherFormNote(string form)
+      {
+         return !_vocab.Services.Collection.Vocab.WithQuestion(form)
+                       .Any(formOwningVocab =>
+                               !Equals(formOwningVocab, _vocab) &&
+                               formOwningVocab.Forms.MatchedFormsSet().Contains(_vocab.GetQuestion()));
+      }
+   }
 
    static string StripNoiseCharacters(string input) => input.Replace(Mine.VocabPrefixSuffixMarker, "");
 
@@ -173,11 +190,7 @@ public class VocabNoteForms
    /// Replaces the entered forms with <paramref name="forms"/>, dropping the question, which is a form anyway,<br/>
    /// and every form whose text an earlier one already has.
    /// </summary>
-   public void SetEnteredForms(IEnumerable<EnteredForm> forms) => _guard.Update(() =>
-   {
-      _enteredForms = WithoutTheQuestion(forms.DistinctBy(it => it.Text));
-      InvalidateCaches();
-   });
+   public void SetEnteredForms(IEnumerable<EnteredForm> forms) => SetTheEnteredForms(WithoutTheQuestion(forms.DistinctBy(it => it.Text)));
 
    /// <summary>Makes the vocab own its entered form <paramref name="form"/>: see <see cref="OwnedForms"/>.</summary>
    public void Own(string form) => SetOwnership(EnteredForm.Owned(form));
@@ -185,72 +198,66 @@ public class VocabNoteForms
    /// <summary>Makes the vocab stop owning its entered form <paramref name="form"/>, which it then only matches: see <see cref="OwnedForms"/>.</summary>
    public void StopOwning(string form) => SetOwnership(EnteredForm.NotOwned(form));
 
-   void SetOwnership(EnteredForm form) => _guard.Update(() =>
+   void SetOwnership(EnteredForm form)
    {
-      var index = _enteredForms.FindIndex(it => it.Text == form.Text);
+      List<EnteredForm> enteredForms = [.. _enteredForms];
+      var index = enteredForms.FindIndex(it => it.Text == form.Text);
       Contract.Argument.Assert(index >= 0, () => $"{form.Text} isn't one of the entered forms of {_vocab.GetQuestion()}.");
-      _enteredForms[index] = form;
-      InvalidateCaches();
-   });
-
-   /// <summary>
-   /// Called by <see cref="VocabNoteQuestion.SetText"/>: drops the new question from the entered forms, where it would now be a copy,<br/>
-   /// and discards everything derived from the old question.
-   /// </summary>
-   internal void OnQuestionChanged()
-   {
-      _enteredForms = WithoutTheQuestion(_enteredForms);
-      InvalidateCaches();
+      enteredForms[index] = form;
+      SetTheEnteredForms(enteredForms);
    }
 
    /// <summary>
-   /// Removes <paramref name="remove"/> from the entered forms, and removes this vocab's question from the entered forms<br/>
-   /// of every vocab whose question is <paramref name="remove"/>.
+   /// Called by <see cref="VocabNoteQuestion.SetText"/>, once the vocab is renamed: drops the new question from the entered forms, where it would now be<br/>
+   /// a copy.
    /// </summary>
-   public void Remove(string remove)
-   {
-      _guard.Update(() =>
-      {
-         _enteredForms = [.. _enteredForms.Where(it => it.Text != remove)];
-         InvalidateCaches();
-      });
+   internal void DropTheQuestionFromTheEnteredForms() => SetTheEnteredForms(WithoutTheQuestion(_enteredForms));
 
-      var removeNotes = _vocab.Services.Collection.Vocab.Cache.WithQuestion(remove)
-                              .Where(voc => voc.Forms.EnteredFormsSet().Contains(_vocab.GetQuestion()))
-                              .ToList();
-
-      foreach(var removeNote in removeNotes)
-      {
-         removeNote.Forms.Remove(_vocab.GetQuestion());
-      }
-   }
+   /// <summary>Discards everything derived from the vocab's question, which is always one of the forms: what a change to it, applied, does.</summary>
+   internal void OnQuestionChanged() => InvalidateCaches();
 
    /// <summary>
-   /// Adds <paramref name="add"/> to the entered forms, not owned, and adds this vocab's question to the entered forms<br/>
-   /// of every vocab whose question is <paramref name="add"/>. Adding the question, which is always a form, or a form the vocab has, changes nothing.
+   /// Removes <paramref name="remove"/> from the entered forms, and so this vocab's question from the entered forms of every vocab whose question is<br/>
+   /// <paramref name="remove"/> (<see cref="MirrorTheFormsThrough"/>). Removing a form the vocab doesn't have changes nothing.
+   /// </summary>
+   public void Remove(string remove) =>
+      _vocab.PublishIfTheListChanged(_enteredForms, [.. _enteredForms.Where(it => it.Text != remove)], enteredForms => new VocabTevent.Forms.EnteredFormRemoved(remove, enteredForms));
+
+   /// <summary>
+   /// Adds <paramref name="add"/> to the entered forms, not owned, and so this vocab's question to the entered forms of every vocab whose question is<br/>
+   /// <paramref name="add"/> (<see cref="MirrorTheFormsThrough"/>). Adding the question, which is always a form, or a form the vocab has, changes nothing.
    /// </summary>
    public void Add(string add)
    {
-      if(IsTheQuestion(add)) return;
+      if(IsTheQuestion(add) || EnteredFormsSet().Contains(add)) return;
 
-      _guard.Update(() =>
-      {
-         if(!EnteredFormsSet().Contains(add))
-         {
-            _enteredForms.Add(EnteredForm.NotOwned(add));
-         }
+      _vocab.PublishIfTheListChanged(_enteredForms, [.. _enteredForms, EnteredForm.NotOwned(add)], enteredForms => new VocabTevent.Forms.EnteredFormAdded(add, enteredForms));
+   }
 
-         InvalidateCaches();
-      });
+   /// <summary>
+   /// Declares, through <paramref name="handle"/>, the participation handlers by which a vocab's forms are mirrored, in the unit of work that changed them:<br/>
+   /// a form added to a vocab adds the vocab's question to the entered forms of every vocab whose question that form is, and a form removed removes it.
+   /// </summary>
+   /// <remarks>
+   /// The other vocab's change is an <see cref="Add"/> or a <see cref="Remove"/> too, so it is mirrored in turn, which ends at the vocab that has the<br/>
+   /// question already, or lacks it. A form is a text, so the vocab whose question it is are every vocab with that text, whatever its disambiguation.
+   /// </remarks>
+   internal static void MirrorTheFormsThrough(TessageBusHandlerRegistrar handle) => handle
+     .ForTevent(static (IVocabTevent.Forms.PropertyUpdated.EnteredForms.Added it, JPCollection collection) =>
+         collection.TheRunningUnitOfWork.NoteThatPublished<VocabNote>(it).Forms.AddTheQuestionToTheFormsOfEachVocabWhoseQuestionIs(it.Form))
+     .ForTevent(static (IVocabTevent.Forms.PropertyUpdated.EnteredForms.Removed it, JPCollection collection) =>
+         collection.TheRunningUnitOfWork.NoteThatPublished<VocabNote>(it).Forms.RemoveTheQuestionFromTheFormsOfEachVocabWhoseQuestionIs(it.Form));
 
-      var addNotes = _vocab.Services.Collection.Vocab.Cache.WithQuestion(add)
-                           .Where(voc => !voc.Forms.EnteredFormsSet().Contains(_vocab.GetQuestion()))
-                           .ToList();
+   void AddTheQuestionToTheFormsOfEachVocabWhoseQuestionIs(string form)
+   {
+      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => !it.Forms.EnteredFormsSet().Contains(_vocab.GetQuestion())))
+         vocab.Edit(it => it.Forms.Add(_vocab.GetQuestion()));
+   }
 
-      foreach(var addNote in addNotes)
-      {
-         addNote.Forms.Add(_vocab.GetQuestion());
-      }
+   void RemoveTheQuestionFromTheFormsOfEachVocabWhoseQuestionIs(string form)
+   {
+      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => it.Forms.EnteredFormsSet().Contains(_vocab.GetQuestion())))
+         vocab.Edit(it => it.Forms.Remove(_vocab.GetQuestion()));
    }
 
    /// <summary>
@@ -258,6 +265,16 @@ public class VocabNoteForms
    /// The <see cref="MatchedFormsList"/> and the <see cref="OwnedForms"/> depend on whether the vocab requires the dictionary form start.
    /// </summary>
    internal void OnMatchingConfigurationChanged() => InvalidateCaches();
+
+   /// <summary>Makes <paramref name="enteredForms"/> the entered forms: what their tevent's applier does.</summary>
+   void Apply(IReadOnlyList<EnteredForm> enteredForms)
+   {
+      _enteredForms = enteredForms;
+      InvalidateCaches();
+   }
+
+   void SetTheEnteredForms(IReadOnlyList<EnteredForm> enteredForms) =>
+      _vocab.PublishIfTheListChanged(_enteredForms, enteredForms, static it => new VocabTevent.Forms.EnteredFormsUpdated(it));
 
    public override string ToString() => string.Join(", ", EnteredFormsList());
 }

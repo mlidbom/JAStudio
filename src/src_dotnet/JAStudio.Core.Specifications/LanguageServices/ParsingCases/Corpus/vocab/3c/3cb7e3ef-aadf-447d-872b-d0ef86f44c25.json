@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "来る",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: come/approach/arrive | come-from/be-caused-by",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "くる"
+  ],
+  "PartsOfSpeech": [
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "くる",
+      "IsOwned": false
+    },
+    {
+      "Text": "來る",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 802,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": [
+      "こい"
+    ]
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: come-(spatially-or-temporally)/approach/arrive | come-back/do-...-and-come-back | come-to-be/become/get/grow/continue | come-from/be-caused-by/derive-from | come-to-(i.e.-\"when-it-comes-to-spinach-...\")",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>come</kanji> so you know this word means <vocabulary>to come</vocabulary>.",
+    "ReadingMnemonic": "The reading for this word is pretty strange. It changes depending on the type of verb form you use (it's a pesky exception verb). To remember the reading of this word, here's a mnemonic: \n\n\"I want you <vocabulary>to come</vocabulary> to the <reading>coo</reading>l (<ja>く</ja>) side, Luke,\" says Darth Vader.\n\"What?\" replies Luke.\n\nJust replace this line into the famous line from Star Wars. Say it out loud. Do the Vader voice. It'll help you to remember.",
+    "Audio": [
+      {
+        "FileName": "来る_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "来る_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "3cb7e3ef-aadf-447d-872b-d0ef86f44c25",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

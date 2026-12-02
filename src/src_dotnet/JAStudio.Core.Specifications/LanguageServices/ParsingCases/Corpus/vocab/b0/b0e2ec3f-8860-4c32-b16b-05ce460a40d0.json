@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "何言っとん",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "what-{in-the-world/the-heck}-{is}-_-saying",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "何",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "言っとん",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "何いっとん"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-aa825fbe8fd2f1c77112b4265d362e1c4eafbed05b602452b7f0cd63.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "何謂っとん",
+      "IsOwned": false
+    },
+    {
+      "Text": "何云っとん",
+      "IsOwned": false
+    },
+    {
+      "Text": "何いっとん",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "b0e2ec3f-8860-4c32-b16b-05ce460a40d0",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

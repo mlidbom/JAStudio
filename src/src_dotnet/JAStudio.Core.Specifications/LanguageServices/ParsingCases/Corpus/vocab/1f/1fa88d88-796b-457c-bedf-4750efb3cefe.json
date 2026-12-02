@@ -1,0 +1,74 @@
+{
+  "Question": {
+    "Text": "しまい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "end/close/finish/termination | noh-dance-in-plain-clothes",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "しまい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "仕舞い",
+      "IsOwned": false
+    },
+    {
+      "Text": "終い",
+      "IsOwned": false
+    },
+    {
+      "Text": "仕舞",
+      "IsOwned": false
+    },
+    {
+      "Text": "了い",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 24,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-05-17-11-02-26-192.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "1fa88d88-796b-457c-bedf-4750efb3cefe",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

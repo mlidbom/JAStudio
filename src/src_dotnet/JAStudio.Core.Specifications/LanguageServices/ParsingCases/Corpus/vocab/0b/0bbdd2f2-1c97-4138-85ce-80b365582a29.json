@@ -1,0 +1,95 @@
+{
+  "Question": {
+    "Text": "様に",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag><read>さまに</read>:</tag>{to/for}-{lord/lady}-_ | <tag><read>ように</read>:</tag> like/as ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "様",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "に",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": [
+      {
+        "Text": "よう",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "Readings": [
+    "さまに",
+    "ように"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-2aa55e2235f8d6147f81cf852588528f0f824332daa85426cf485cc5.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "hypertts-4af8bca40fcd47ea64e09549bafa98e255b64f2c52c4330855275607.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ように",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 39,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=IE7WgIOOGbM&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=31\">Cure Dolly Lesson 28: You ni- one key to all the main uses!</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "みたいに",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "in-order-to-(e.g.-meet-goal)/so-that/take-care-(so-as) | hoping-or-wishing-for-something",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "0bbdd2f2-1c97-4138-85ce-80b365582a29",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

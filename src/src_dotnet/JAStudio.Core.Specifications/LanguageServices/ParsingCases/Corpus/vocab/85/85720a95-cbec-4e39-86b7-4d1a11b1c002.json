@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "買う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} buy",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "かう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 333,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} buy/purchase | value/have-a-high-opinion | stir/provoke/draw-upon-oneself",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>buy</kanji> so the verb form is <vocabulary>to buy</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. If you remember your kanji readings, you'll be just fine.",
+    "Audio": [
+      {
+        "FileName": "買う_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "買う_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "85720a95-cbec-4e39-86b7-4d1a11b1c002",
+  "Tags": [
+    "source::wani::level::08"
+  ]
+}

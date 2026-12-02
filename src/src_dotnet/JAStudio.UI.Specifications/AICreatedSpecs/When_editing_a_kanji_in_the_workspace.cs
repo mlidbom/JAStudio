@@ -1,5 +1,6 @@
 using System.Linq;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.UI.Controls.NoteFields;
@@ -12,16 +13,20 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 
 public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly KanjiNote _kanji;
+   readonly ITaggregateReference<KanjiNote> _kanjiReference;
+   KanjiNote _kanji => _kanjiReference.Current;
    readonly KanjiEditorSectionViewModel _editor;
+
+   /// <summary>The kanji's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
+   KanjiEditorSectionViewModel TheEditor => OnceCaughtUp(_editor);
 
    protected When_editing_a_kanji_in_the_workspace()
    {
-      _kanji = CreateKanji("走", "run", "", "はし");
+      _kanjiReference = CreateKanji("走", "run", "", "はし").Reference();
       _editor = Edit<KanjiEditorSectionViewModel>(_kanji);
    }
 
-   KanjiReadingListEditorViewModel ReadingsEditor(string label) => _editor.Readings.Single(it => it.Label == label);
+   KanjiReadingListEditorViewModel ReadingsEditor(string label) => TheEditor.Readings.Single(it => it.Label == label);
 
    public class after_adding_an_on_reading_typed_in_katakana : When_editing_a_kanji_in_the_workspace
    {
@@ -52,7 +57,7 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
       [XF] public void the_editor_shows_no_kun_readings() => ReadingsEditor("Kun").Items.Must().BeEmpty();
    }
 
-   KanjiListEditorViewModel ListEditor(string title) => _editor.RelatedKanji.Single(it => it.Title == title);
+   KanjiListEditorViewModel ListEditor(string title) => TheEditor.RelatedKanji.Single(it => it.Title == title);
 
    public class after_typing_土_in_the_radicals_box : When_editing_a_kanji_in_the_workspace
    {
@@ -101,11 +106,12 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
 
    public class after_adding_歩_in_the_similar_meaning_box : When_editing_a_kanji_in_the_workspace
    {
-      readonly KanjiNote _walk;
+      readonly ITaggregateReference<KanjiNote> _walkReference;
+      KanjiNote _walk => _walkReference.Current;
 
       public after_adding_歩_in_the_similar_meaning_box()
       {
-         _walk = CreateKanji("歩", "walk", "ホ", "ある");
+         _walkReference = CreateKanji("歩", "walk", "ホ", "ある").Reference();
          ListEditor("Similar meaning").NewKanji = "歩";
          ListEditor("Similar meaning").AddCommand.Execute(null);
       }

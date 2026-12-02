@@ -1,0 +1,57 @@
+{
+  "Question": {
+    "Text": "空かす",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: {feel/get}-hungry",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "すかす"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{?}{feel-hungry/get-hungry}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-05-21-16-49-08-141.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "bd0aaef2-fcd7-4b3d-a4f7-63116a7782e6",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Anki;
@@ -25,13 +26,13 @@ public class When_syncing_with_the_spaced_repetition_system : SpecificationStart
    protected readonly JPCollection Collection;
    protected readonly PretendAnki Anki;
    protected readonly SRSSync Sync;
-   readonly NoteId _idOfTheSentenceAboutHome;
-   readonly NoteId _idOfTheSentenceAboutTheStation;
+   readonly EntityId _idOfTheSentenceAboutHome;
+   readonly EntityId _idOfTheSentenceAboutTheStation;
 
    public When_syncing_with_the_spaced_repetition_system()
    {
-      _idOfTheSentenceAboutHome = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).GetId();
-      _idOfTheSentenceAboutTheStation = WithAStudyNote(CreateTestSentence("駅に行く", "Go to the station")).GetId();
+      _idOfTheSentenceAboutHome = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Id;
+      _idOfTheSentenceAboutTheStation = WithAStudyNote(CreateTestSentence("駅に行く", "Go to the station")).Id;
       Collection = GetService<JPCollection>();
       Anki = GetService<PretendAnki>();
       Sync = GetService<SRSSync>();
@@ -40,7 +41,7 @@ public class When_syncing_with_the_spaced_repetition_system : SpecificationStart
    protected SentenceNote TheSentenceAboutHome => TheSentenceWith(_idOfTheSentenceAboutHome);
    protected SentenceNote TheSentenceAboutTheStation => TheSentenceWith(_idOfTheSentenceAboutTheStation);
 
-   SentenceNote TheSentenceWith(NoteId id) => Collection.Sentences.WithIdOrNone(id) ?? throw new InvalidOperationException("The sentence is gone.");
+   SentenceNote TheSentenceWith(EntityId id) => Collection.Sentences.WithIdOrNone(id) ?? throw new InvalidOperationException("The sentence is gone.");
 
    protected static IEnumerable<string> QuestionsOf(IEnumerable<JPNote> notes) => notes.Select(it => it.GetQuestion()).Order(StringComparer.Ordinal);
 

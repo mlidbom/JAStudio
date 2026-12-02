@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "信じる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} believe/credit | trust/have-faith-in",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "しんじる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 87,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} believe/believe-in/place-trust-in/confide-in/have-faith-in",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>believe</kanji> so the verb vocab version is <vocabulary>to believe</vocabulary>.",
+    "ReadingMnemonic": "The reading for <ja>信</ja> is <ja>しん</ja> no matter what! See, if you believe, good things will happen. You should be able to read this.",
+    "Audio": [
+      {
+        "FileName": "信じる_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "信じる_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e2648167-654c-43ff-ae84-f3b747bc88fd",
+  "Tags": [
+    "source::wani::level::15"
+  ]
+}

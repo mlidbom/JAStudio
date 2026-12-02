@@ -9,12 +9,14 @@ using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Extensions.Hosting;
 using JAStudio.Core;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.SysUtils.Json;
 using JAStudio.Mcp.Corpus;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Tools.Analysis;
 using JAStudio.Mcp.Tools.Cards;
 using JAStudio.Mcp.Tools.Collection;
+using JAStudio.Mcp.Tools.Copies;
 using JAStudio.Mcp.Tools.Corpus;
 using JAStudio.Mcp.Tools.Dictionary;
 using JAStudio.Mcp.Tools.Editing;
@@ -122,13 +124,15 @@ public sealed partial class JAStudioMcpServer
 
       var mcpServer = builder.Services.AddMcpServer(options => options.ServerInfo = new Implementation { Name = "JAStudio", Version = "1" })
              .WithHttpTransport(options => options.SessionMode = HttpServerSessionMode.Stateless)
-             .WithRequestFilters(filters => filters.AddCallToolFilter(ToolExceptionReporting.ReportsTheWholeException))
+             .WithRequestFilters(filters => filters.AddCallToolFilter(ToolExceptionReporting.ReportsTheWholeException)
+                                                   .AddCallToolFilter(ToolsThatReadTheNotes.AnswerOnceThereAreNotesToUseIn(jastudio.Resolve<JPCollection>())))
              .WithTools<NoteTools>(ToolResultJsonOptions)
              .WithTools<CollectionTools>(ToolResultJsonOptions)
              .WithTools<TagTools>(ToolResultJsonOptions)
              .WithTools<CorpusTools>(ToolResultJsonOptions)
              .WithTools<RebuildTools>(ToolResultJsonOptions)
              .WithTools<SaveTools>(ToolResultJsonOptions)
+             .WithTools<CopyTools>(ToolResultJsonOptions)
              .WithTools<ReloadTools>(ToolResultJsonOptions)
              .WithTools<AnalysisTools>(ToolResultJsonOptions)
              .WithTools<DictionaryTools>(ToolResultJsonOptions)

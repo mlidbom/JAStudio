@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.Note;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Search;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.SysUtils;
 using JAStudio.Core.TaskRunners;
 using JAStudio.UI.ViewModels.Studying;
 using JAStudio.UI.ViewModels.Workspace.Navigation;
@@ -94,10 +96,10 @@ partial class WorkspaceViewModel : ObservableObject
    /// Opens a new tab for <paramref name="note"/> without showing it, as a browser does with a middle-clicked link.<br/>
    /// Its page loads when the tab is first shown, so it doesn't play its note's audio unseen.
    /// </summary>
-   public void OpenNoteInBackgroundTab(JPNote note) => OpenNoteInBackgroundTab(note.GetId());
+   public void OpenNoteInBackgroundTab(JPNote note) => OpenNoteInBackgroundTab(note.Id);
 
    /// <summary>Opens a new tab for the note with the id <paramref name="note"/> without showing it. See <see cref="OpenNoteInBackgroundTab(JPNote)"/>.</summary>
-   internal void OpenNoteInBackgroundTab(NoteId note) => AddTab(note);
+   internal void OpenNoteInBackgroundTab(EntityId note) => AddTab(note);
 
    /// <summary>Alt+Left: the shown tab shows the note it showed before, if there is one, as a browser's Alt+Left does.</summary>
    public void GoBackInTheShownTab()
@@ -172,7 +174,7 @@ partial class WorkspaceViewModel : ObservableObject
 
    /// <summary>
    /// Shows the state the workspace was last left in, if it was saved, as soon as the notes are loaded: at once if they are, or else when<br/>
-   /// the collection is first loaded, which notifies <see cref="Core.Note.Collection.JPCollection.ReloadedFromBackend"/>.
+   /// the collection is first loaded, which publishes <see cref="ICollectionReloaded"/>.
    /// </summary>
    void ShowTheSavedStateOnceTheNotesAreLoaded()
    {
@@ -184,7 +186,7 @@ partial class WorkspaceViewModel : ObservableObject
 
       var collection = _services.CoreApp.Collection;
       var uiThread = _services.Resolve<IUIThreadDispatcher>();
-      collection.ReloadedFromBackend.Subscribe(_ => uiThread.PostToUIThread(ShowItIfNotShownYet));
+      _ = new TeventsObservedOnTheUIThread(_services, observe => observe.ForTevent<ICollectionReloaded>(_ => ShowItIfNotShownYet()));
       if(collection.IsInitialized) uiThread.PostToUIThread(ShowItIfNotShownYet);
       return;
 
@@ -207,7 +209,7 @@ partial class WorkspaceViewModel : ObservableObject
           EditorSectionWidth: EditorSectionWidth,
           Search: NoteConditionJson.Of(Navigation.Search.CurrentSearch),
           NoteListTitle: Navigation.NoteList.ShownList is { Notes.Count: > 0 } list ? list.Title : null,
-          NoteListNoteIds: [.. Navigation.NoteList.ShownList.Notes.Select(it => it.GetId().ToString())]);
+          NoteListNoteIds: [.. Navigation.NoteList.ShownList.Notes.Select(it => it.Id.ToString())]);
 
    /// <summary>Shows <paramref name="saved"/>. Notes deleted since it was saved are left out.</summary>
    void Show(WorkspaceState saved)
@@ -228,17 +230,17 @@ partial class WorkspaceViewModel : ObservableObject
       return;
 
       List<JPNote> NotesWithTheIds(IEnumerable<string> noteIds) =>
-         [.. noteIds.Select(NoteId.Parse).Select(_services.CoreApp.Collection.NoteFromNoteId).OfType<JPNote>()];
+         [.. noteIds.Select(EntityId.Parse).Select(_services.CoreApp.Collection.NoteFromNoteId).OfType<JPNote>()];
    }
 
    NoteTabViewModel ShowTabFor(JPNote note)
    {
-      var tab = Tabs.FirstOrDefault(it => it.IsShowing(note)) ?? AddTab(note.GetId());
+      var tab = Tabs.FirstOrDefault(it => it.IsShowing(note)) ?? AddTab(note.Id);
       SelectedTab = tab;
       return tab;
    }
 
-   NoteTabViewModel AddTab(NoteId note)
+   NoteTabViewModel AddTab(EntityId note)
    {
       var tab = new NoteTabViewModel(this, _services, note);
       Tabs.Add(tab);

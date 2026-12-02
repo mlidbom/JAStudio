@@ -14,12 +14,12 @@ namespace JAStudio.Core.Note.Vocabulary.EditableFields;
 /// </remarks>
 public sealed class EditableFormsField : EditableField<VocabNote, IReadOnlyList<EnteredForm>>
 {
-   public EditableFormsField() : base("forms", "Forms", changesHowSentencesParse: true) {}
+   public EditableFormsField() : base("Forms", "Forms", changesHowSentencesParse: true) {}
 
    public override IReadOnlyList<EnteredForm> Read(VocabNote note) => [.. note.Forms.EnteredForms().OrderBy(it => it.Text)];
 
    /// <summary>Makes <paramref name="value"/> the vocab's entered forms, but for its question, which is always a form, and so never an entered one.</summary>
-   public override void Write(VocabNote note, IReadOnlyList<EnteredForm> value)
+   protected override void WriteToTheEditedNote(VocabNote note, IReadOnlyList<EnteredForm> value)
    {
       var forms = note.Forms;
       var entered = value.Where(it => it.Text != note.GetQuestion()).ToList();

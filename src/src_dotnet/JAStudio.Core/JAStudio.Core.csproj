@@ -27,7 +27,6 @@
       <PackageReference Include="MemoryPack" />
       <PackageReference Include="Newtonsoft.Json" />
       <PackageReference Include="Microsoft.Data.Sqlite" />
-      <PackageReference Include="System.IO.Hashing" />
       <PackageReference Include="ZstdSharp.Port" />
       <PackageReference Include="Microsoft.Extensions.Hosting" />
    </ItemGroup>
@@ -40,6 +39,11 @@
       <PackageReference Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" />
       <PackageReference Include="Compze.Internals.Logging" />
       <PackageReference Include="Compze.Internals.SystemCE" />
+      <PackageReference Include="Compze.Serialization.SystemTextJson" />
+      <PackageReference Include="Compze.Tessaging" />
+      <PackageReference Include="Compze.Teventive" />
+      <PackageReference Include="Compze.Teventive.MemoryImageStateStore" />
+      <PackageReference Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" />
       <PackageReference Include="Compze.Threading" />
       <PackageReference Include="Compze.Underscore" />
    </ItemGroup>

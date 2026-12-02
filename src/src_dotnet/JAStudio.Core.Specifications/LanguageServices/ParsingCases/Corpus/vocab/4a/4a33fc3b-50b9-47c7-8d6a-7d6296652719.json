@@ -1,0 +1,119 @@
+{
+  "Question": {
+    "Text": "んで",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "and | then\n<tag>s.end</tag>: did-and-.../<tag>{you-figure-out-the-rest}</tag> | please-_/_!/<tag>{imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "んで"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "yomitan_audio_2024-06-21-19-48-23-086.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "で",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 633,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "surface": {
+                "endsWithOneOf": [
+                  "なん"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "precedingToken": {
+            "surface": {
+              "endsWithOneOf": [
+                "ん"
+              ]
+            }
+          }
+        },
+        {
+          "firstToken": {
+            "fact": "teFormStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "いで",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "いで",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "で",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "<read>ので</read>|<read>んで</read>:: that-being-the-case/because-of-.../the-reason-is-.../given-that-...\nand-then/and-so/and/so-then",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "4a33fc3b-50b9-47c7-8d6a-7d6296652719",
+  "Tags": [
+    "-::vocab::matching::uses::prefix-is-not",
+    "-::vocab::matching::uses::required-prefix",
+    "source::jastudio"
+  ]
+}

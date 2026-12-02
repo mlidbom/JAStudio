@@ -1,0 +1,152 @@
+{
+  "Question": {
+    "Text": "えぬ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "can't/cannot/unable-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ぬ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "えぬ"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-bab1f22858f959e5a535d16ba5216d97724bec1e299b350127a5071d.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "べぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "けぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "せぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "てぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "へぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "めぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "れぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "げぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぜぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "でぬ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぺぬ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 56,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "IsAtTheSentencesStart"
+          }
+        },
+        {
+          "sharedCondition": "StartsInAGodanPotentialForm"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "えない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "えん",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "えない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "えん",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "ec98eeb0-3695-4fe6-8e87-b8a805ebebb9",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

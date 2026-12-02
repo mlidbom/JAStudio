@@ -1,0 +1,78 @@
+{
+  "Question": {
+    "Text": "憑く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: possess/haunt",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "つく",
+      "IsOwned": false
+    },
+    {
+      "Text": "付く",
+      "IsOwned": false
+    },
+    {
+      "Text": "着く",
+      "IsOwned": false
+    },
+    {
+      "Text": "点く",
+      "IsOwned": false
+    },
+    {
+      "Text": "就く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: possess/haunt",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-05-10-21-17-44-105.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5cb2f34d-12f1-4f54-af73-3bbfd5ad4bed",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

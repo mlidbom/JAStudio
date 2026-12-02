@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "量",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "quantity/amount | generosity ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "りょう"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 20,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "quantity/amount/volume/capacity/portion-(of-food) | generosity/magnanimity/tolerance | pramana/(in-Indian-philosophy)-means-by-which-one-gains-accurate-and-valid-knowledge",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji.",
+    "Audio": [
+      {
+        "FileName": "量_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "量_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "9e33b6e2-5594-481a-b1fd-90ca609f6e65",
+  "Tags": [
+    "source::wani::level::24"
+  ]
+}

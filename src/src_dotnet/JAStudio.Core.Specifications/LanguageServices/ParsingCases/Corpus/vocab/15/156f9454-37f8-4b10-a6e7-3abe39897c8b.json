@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "も",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "also/too/and | even/as-{much-/long}-as/no-less-than",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "も"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 3620,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "もう",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "too/also/in-addition/as-well/(not)-either-(in-a-negative-sentence) | both-A-and-B/A-as-well-as-B/neither-A-nor-B-(in-a-negative-sentence) | even/as-much-as/as-many-as/as-far-as/as-long-as/no-less-than/no-fewer-than | even-if/even-though/although/in-spite-of | further/more/again/another/the-other",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_も_も_2023-07-18-19-14-09.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "156f9454-37f8-4b10-a6e7-3abe39897c8b",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

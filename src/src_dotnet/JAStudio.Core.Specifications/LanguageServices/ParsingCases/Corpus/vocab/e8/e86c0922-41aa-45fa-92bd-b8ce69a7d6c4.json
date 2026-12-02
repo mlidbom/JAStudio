@@ -1,0 +1,58 @@
+{
+  "Question": {
+    "Text": "出",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{coming/going}-out | attending/appearing | start/beginning | origins",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "で"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "coming-out/going-out/outflow/efflux/rising-(of-the-Sun-or-the-Moon) | attending-(work)/appearing-(on-stage)/one's-turn-to-go-on | start/beginning | origins/background/person-(or-item)-originating-from-.../graduate-of-.../native-of-.../member-of-...-(lineage) | architectural-member-that-projects-outward | highest-point-of-the-stern-of-a-ship | amount-(comprising-something)/amount-of-time-or-effort-required-to-do-something",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-05-13-21-35-14-154.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e86c0922-41aa-45fa-92bd-b8ce69a7d6c4",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

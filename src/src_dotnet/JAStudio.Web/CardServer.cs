@@ -5,12 +5,13 @@ using System.Linq;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Abstractions;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Extensions.Hosting;
 using JAStudio.Core;
-using JAStudio.Core.Note;
 using JAStudio.Core.Storage.Media;
+using JAStudio.Core.SysUtils;
 using JAStudio.Core.UI.Web;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -215,7 +216,7 @@ public class CardServer
       // Called by card.js on a plain click on a NoteLink inside Anki's reviewer.
       app.MapGet("/api/open-in-workspace/{noteId}", (string noteId) =>
       {
-         _noteLinkOpener.OpenInWorkspace(NoteId.Parse(noteId));
+         _noteLinkOpener.OpenInWorkspace(EntityId.Parse(noteId));
          return Results.Ok();
       });
    }
@@ -226,7 +227,7 @@ public class CardServer
       // Called by card.js on Ctrl+Click on a NoteLink.
       app.MapGet("/api/open-in-previewer/{noteId}", (string noteId) =>
       {
-         _noteLinkOpener.OpenInAnkiPreviewer(NoteId.Parse(noteId));
+         _noteLinkOpener.OpenInAnkiPreviewer(EntityId.Parse(noteId));
          return Results.Ok();
       });
    }

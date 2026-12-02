@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "こもる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: seclude-oneself/hide-away | be-{filled-with | heavy-with} ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "こもる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-594766d578ddc98e8f5af3dbbf118040c17d0b5e3817f792703536d1.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "籠る",
+      "IsOwned": false
+    },
+    {
+      "Text": "篭もる",
+      "IsOwned": false
+    },
+    {
+      "Text": "隠る",
+      "IsOwned": false
+    },
+    {
+      "Text": "篭る",
+      "IsOwned": false
+    },
+    {
+      "Text": "籠もる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 45,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: {shut-oneself-in-(e.g.-one's-room)/be-confined-in/seclude-oneself/hide-away/stay-inside-(one's-shell)} | be-filled-with-(emotion,-enthusiasm,-etc.) | {fill-the-room-(of-a-gas,-smell,-etc.)/be-heavy-with-(e.g.-smoke)/be-stuffy/be-dense} | be-muffled-(e.g.-voice) | hold-(a-castle,-fortress,-etc.) | confine-oneself-in-a-temple-to-pray",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "452a142e-7896-4089-8846-3feebd0b9912",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

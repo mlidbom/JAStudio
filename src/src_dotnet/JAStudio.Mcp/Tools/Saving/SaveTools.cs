@@ -1,7 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using JAStudio.Core.Note.Collection;
-using JAStudio.Core.Storage;
 using JAStudio.Mcp.Corpus;
 using JAStudio.Mcp.Tools.Corpus;
 using ModelContextProtocol.Server;
@@ -13,13 +12,11 @@ namespace JAStudio.Mcp.Tools.Saving;
 public class SaveTools
 {
    readonly JPCollection _collection;
-   readonly INoteRepository _noteRepository;
    readonly CorpusCheckout _corpusCheckout;
 
-   public SaveTools(JPCollection collection, INoteRepository noteRepository, CorpusCheckout corpusCheckout)
+   public SaveTools(JPCollection collection, CorpusCheckout corpusCheckout)
    {
       _collection = collection;
-      _noteRepository = noteRepository;
       _corpusCheckout = corpusCheckout;
    }
 
@@ -36,13 +33,10 @@ public class SaveTools
       [Description("The most changed notes of each type to list. Every changed note is counted either way.")] int maxNotesListedPerType = CorpusTools.NotesListedPerTypeByDefault)
    {
       var stopwatch = Stopwatch.StartNew();
-      var (vocab, kanji, sentences) = (_collection.Vocab.All(), _collection.Kanji.All(), _collection.Sentences.All());
-      vocab.ForEach(_noteRepository.Save);
-      kanji.ForEach(_noteRepository.Save);
-      sentences.ForEach(_noteRepository.Save);
+      _collection.WriteEveryNoteAnew();
       var secondsTaken = stopwatch.Elapsed.TotalSeconds;
 
-      return new EveryNoteSaved(vocab.Count + kanji.Count + sentences.Count,
+      return new EveryNoteSaved(_collection.Vocab.All().Count + _collection.Kanji.All().Count + _collection.Sentences.All().Count,
                                 secondsTaken,
                                 ChangedNotes.In(_collection, _corpusCheckout.IdsOfTheNotesWhoseFilesDifferFromHead(), maxNotesListedPerType));
    }

@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "思い出す",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} remember/recall | be-reminded-of",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "思い",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "出す",
+        "Disambiguation": "masu"
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "おもいだす"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "おもい出す",
+      "IsOwned": false
+    },
+    {
+      "Text": "思いだす",
+      "IsOwned": false
+    },
+    {
+      "Text": "思出す",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 98,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} recall/remember/recollect",
+    "Mnemonic": "You know that <ja>思う</ja> means to think (so <ja>思い</ja> is <kanji>a thought</kanji>). You also know that <ja>出す</ja> means <kanji>to remove</kanji>. So, when you remove a thought, you are remembering something. This is a verb, so the verb form of remembering something is <vocabulary>to remember</vocabulary>.",
+    "ReadingMnemonic": "The reading for this word is the kun'yomi readings. You should know the words <ja>思う</ja> and <ja>出す</ja> and their readings, so you should be able to read this word if you know those words.",
+    "Audio": [
+      {
+        "FileName": "思い出す_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "思い出す_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e3ca5ec2-1a33-4a05-9cb6-2d589690271f",
+  "Tags": [
+    "source::wani::level::08"
+  ]
+}

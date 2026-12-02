@@ -1,0 +1,61 @@
+{
+  "Question": {
+    "Text": "む",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>arch, aux:</tag> probably/must-be/will | I'll/let's/shall | should/ought-to/why-not",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "む"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-27e02240c7059c49f5a26fc2809f1261845195e7ea5377438ee7c4c7.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "unh/oof | wow/whoa | yes/yeah/uh-huh\n<read>ん</read>|<read>む</read>:: probably | will/intend-to | would-like-to-have-done-(for-me)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "912b58a9-7824-4742-9970-6912ca49b451",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

@@ -18,7 +18,7 @@ namespace JAStudio.Core.Note.EditableFields;
 public interface IEditableField<in TNote> where TNote : JPNote
 {
    /// <summary>
-   /// The field's path in the note as the corpus stores it, such as <c>corpusAnswer</c> or <c>matching.flags.isPoisonWord</c>.
+   /// The field's path in the note as the corpus stores it, such as <c>CorpusAnswer</c> or <c>Matching.Flags.isPoisonWord</c>.
    /// </summary>
    string Name { get; }
 

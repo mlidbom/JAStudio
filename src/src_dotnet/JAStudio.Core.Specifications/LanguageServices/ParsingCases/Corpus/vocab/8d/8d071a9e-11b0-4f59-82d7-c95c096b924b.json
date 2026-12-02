@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "よ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "prt: <tag>s.end</tag>:<tag>{emphasis}</tag>/! | you-know | hey(!)/hold-on(!)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "よ"
+  ],
+  "PartsOfSpeech": [
+    "interjection",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4648,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=IWEok4Ivfyc\">CD:Sentence ender particles: ne, yo. na, kana, yone</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "え",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ろ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "hey/you | hey | hey/hold-on | yo/hey",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_よ_よ_2023-07-16-04-16-17.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "8d071a9e-11b0-4f59-82d7-c95c096b924b",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

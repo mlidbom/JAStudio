@@ -3,13 +3,14 @@ using System.IO;
 using System.Linq;
 using Compze.Contracts.Exceptions;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Words;
 using static Compze.Must.MustActions;
 using static JAStudio.Core.Note.Vocabulary.Matching.Conditions.Words.WordConditions;
 
@@ -25,16 +26,18 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Matching;
 public class When_deleting_a_shared_condition : When_sharing_a_condition
 {
    readonly SharedCondition<CandidateWordVariant> _followsAVerbAsASingleToken;
-   readonly VocabNote _ます;
-   readonly VocabNote _を;
+   readonly ITaggregateReference<VocabNote> _ますReference;
+   VocabNote _ます => _ますReference.Current;
+   readonly ITaggregateReference<VocabNote> _をReference;
+   VocabNote _を => _をReference.Current;
 
    public When_deleting_a_shared_condition()
    {
       _followsAVerbAsASingleToken = _sharedConditions.Define(Level, "FollowsAVerbAsASingleToken", ConditionGroup.AllOf(_followsAVerb, IsASingleToken));
-      _ます = CreateVocab("ます", "polite ending", "ます");
-      _ます.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerbAsASingleToken, IsMatchedByItsSurface));
-      _を = CreateVocab("を", "object marker", "を");
-      _を.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(_isAVerb)));
+      _ますReference = CreateVocab("ます", "polite ending", "ます").Reference();
+      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerbAsASingleToken, IsMatchedByItsSurface)));
+      _をReference = CreateVocab("を", "object marker", "を").Reference();
+      _を.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(_isAVerb))));
    }
 
    void Delete(ISharedCondition sharedCondition) => _sharedConditions.Delete(sharedCondition);

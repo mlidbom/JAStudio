@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "他人",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "another-person/other-people | outsider/stranger",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "たにん"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 51,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "担任",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "another-person/other-people/others | unrelated-person-(i.e.-not-related-by-blood) | outsider/stranger",
+    "Mnemonic": "When you have an <kanji>other</kanji> <kanji>person</kanji>, you really have <vocabulary>another person</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. Since <ja>人</ja> has two on'yomi readings, here's a mnemonic to help you remember which one to use:\n\n<vocabulary>Another person</vocabulary> just stole your <reading>ta</reading>co and your <reading>Nin</reading>tendo (<ja>たにん</ja>). This complete <vocabulary>stranger</vocabulary> just walked up and took your taco and your Nintendo console straight out of your hands. Yoink.",
+    "Audio": [
+      {
+        "FileName": "他人_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "他人_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5e7bd0db-9a17-45d9-b31c-d93296b3bc44",
+  "Tags": [
+    "source::wani::level::04"
+  ]
+}

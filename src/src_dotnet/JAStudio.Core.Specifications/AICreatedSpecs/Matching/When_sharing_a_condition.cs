@@ -4,12 +4,13 @@ using System.IO;
 using System.Linq;
 using Compze.Contracts.Exceptions;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
@@ -85,12 +86,13 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
    /// <summary>The vocab ます's match-condition is <c>FollowsAVerb</c>.</summary>
    public class used_in_a_vocabs_match_condition : When_sharing_a_condition
    {
-      protected readonly VocabNote _vocab;
+      protected readonly ITaggregateReference<VocabNote> _vocabReference;
+      protected VocabNote _vocab => _vocabReference.Current;
 
       public used_in_a_vocabs_match_condition()
       {
-         _vocab = CreateVocab("ます", "polite ending", "ます");
-         _vocab.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf<CandidateWordVariant>(_followsAVerb));
+         _vocabReference = CreateVocab("ます", "polite ending", "ます").Reference();
+         _vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf<CandidateWordVariant>(_followsAVerb)));
       }
 
       [XF] public void the_match_condition_is_written_as_code_with_the_shared_conditions_name() =>
@@ -108,12 +110,13 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
 
       public class after_reloading_the_collection : used_in_a_vocabs_match_condition
       {
-         readonly VocabNote _vocabAsStored;
+         readonly ITaggregateReference<VocabNote> _vocabAsStoredReference;
+         VocabNote _vocabAsStored => _vocabAsStoredReference.Current;
 
          public after_reloading_the_collection()
          {
             GetService<JPCollection>().ReloadFromBackend();
-            _vocabAsStored = TheVocabAsStoredReadBack();
+            _vocabAsStoredReference = TheVocabAsStoredReadBack().Reference();
          }
 
          [XF] public void the_vocab_as_stored_uses_the_shared_condition_by_its_name() =>
@@ -125,14 +128,18 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
 
       public class after_its_file_was_deleted_and_the_collection_reloaded : used_in_a_vocabs_match_condition
       {
+         readonly InvalidOperationException _theReloadsFailure;
+
          public after_its_file_was_deleted_and_the_collection_reloaded()
          {
             File.Delete(Path.Combine(TheFolderOfTheSharedConditions, "Word.FollowsAVerb.json"));
-            GetService<JPCollection>().ReloadFromBackend();
+            _theReloadsFailure = Invoking(() => GetService<JPCollection>().ReloadFromBackend()).Must().Throw<InvalidOperationException>().Which;
          }
 
-         [XF] public void reading_the_vocab_as_stored_throws_since_it_uses_a_shared_condition_there_is_none_of() =>
-            Invoking(TheVocabAsStoredReadBack).Must().Throw<FormatException>();
+         [XF] public void the_reload_fails_since_the_vocab_as_stored_uses_a_shared_condition_there_is_none_of() =>
+            _theReloadsFailure.Message.Must().Contain("There's no shared-condition Word.FollowsAVerb");
+
+         [XF] public void the_failure_names_the_vocabs_file() => _theReloadsFailure.Message.Must().Contain($"{_vocab.Id.Value}.json");
       }
    }
 

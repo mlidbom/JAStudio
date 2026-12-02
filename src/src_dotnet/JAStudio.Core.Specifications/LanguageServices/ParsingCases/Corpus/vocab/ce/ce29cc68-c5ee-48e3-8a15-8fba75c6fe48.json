@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "一人で",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "alone/by-oneself/on-one's-own",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "一人",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "で",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ひとりで"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "独りで",
+      "IsOwned": false
+    },
+    {
+      "Text": "１人で",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 116,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "alone/by-oneself/on-one's-own",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "ef06f6c5f5a6d947dde0767f4bc8e0fa.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "2b40ae17acbfc70c862c8427cc84aa4c.jpg"
+      }
+    ]
+  },
+  "Id": "ce29cc68-c5ee-48e3-8a15-8fba75c6fe48",
+  "Tags": [
+    "source::core2000::step10"
+  ]
+}

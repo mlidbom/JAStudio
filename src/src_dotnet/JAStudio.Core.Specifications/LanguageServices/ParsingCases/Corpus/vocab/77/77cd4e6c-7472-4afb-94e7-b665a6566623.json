@@ -1,0 +1,111 @@
+{
+  "Question": {
+    "Text": "じゃん",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<ja>じゃないか</ja> isn't-it?/right?/don't-you-think? | <tag><ja>じゃーん</ja>:</tag>ta-dah!/voilà!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "じゃ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "じゃん"
+  ],
+  "PartsOfSpeech": [
+    "interjection",
+    "particle",
+    "to-adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ジャン",
+      "IsOwned": false
+    },
+    {
+      "Text": "ジャーン",
+      "IsOwned": false
+    },
+    {
+      "Text": "じゃーん",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 96,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "のでは",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "のではないか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んじゃ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んじゃないか",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "じゃない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "じゃないか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "じゃーん",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "<read>じゃ゜ん</read>|<read>じゃん</read>:: ta-dah!/ta-da!/voilà! | clash/crash/bang\nisn't-it?/don't-you-think?/right?/surely/come-on",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_じゃん_じゃん_2023-08-24-04-02-18.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "77cd4e6c-7472-4afb-94e7-b665a6566623",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

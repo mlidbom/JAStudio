@@ -1,10 +1,12 @@
 using System.IO;
 using System.Linq;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.Checking;
 using JAStudio.Core.Importing.RawNotes;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Sentences;
@@ -19,7 +21,8 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
    {
       protected readonly RawNote SentenceCard;
       protected readonly ImportRun FirstRun;
-      protected readonly SentenceNote Sentence;
+      protected readonly ITaggregateReference<SentenceNote> SentenceReference;
+      protected SentenceNote Sentence => SentenceReference.Current;
 
       protected string StoredAudioPath => Path.Combine(MediaLayerFolder, AudioFolder, "garden_of_words_346.mp3");
       protected string StoredScreenshotPath => Path.Combine(MediaLayerFolder, ScreenshotFolder, "garden_of_words_346.jpg");
@@ -30,13 +33,13 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
                                                     english: "You've been living your whole life alone!!", reading: "ずっと 1 人[にん]で 生[い]きていくんだ");
          FirstRun = Importer.Prepare(ImmersionKitProfile);
          FirstRun.ExecuteUnlessOutOfDate();
-         Sentence = Sentences.All().Single();
+         SentenceReference = Sentences.All().Single().Reference();
       }
 
-      [XF] public void the_sentence_takes_its_source_question_from_the_Expression_field() => Sentence.SourceData.Question.Value.Must().Be("ずっと1人で生きていくんだ");
-      [XF] public void the_sentence_takes_its_source_answer_from_the_English_field() => Sentence.SourceData.Answer.Value.Must().Be("You've been living your whole life alone!!");
-      [XF] public void the_sentence_takes_its_reading_from_the_Reading_field_with_its_furigana_as_it_is() => Sentence.Reading.Value.Must().Be("ずっと 1 人[にん]で 生[い]きていくんだ");
-      [XF] public void the_sentence_takes_its_external_id_from_the_ID_field() => Sentence.SourceData.ExternalId.Value.Must().Be("anime_the_garden_of_words_000000346");
+      [XF] public void the_sentence_takes_its_source_question_from_the_Expression_field() => Sentence.SourceData.Question.Must().Be("ずっと1人で生きていくんだ");
+      [XF] public void the_sentence_takes_its_source_answer_from_the_English_field() => Sentence.SourceData.Answer.Must().Be("You've been living your whole life alone!!");
+      [XF] public void the_sentence_takes_its_reading_from_the_Reading_field_with_its_furigana_as_it_is() => Sentence.Reading.Must().Be("ずっと 1 人[にん]で 生[い]きていくんだ");
+      [XF] public void the_sentence_takes_its_external_id_from_the_ID_field() => Sentence.SourceData.ExternalId.Must().Be("anime_the_garden_of_words_000000346");
       [XF] public void the_sentences_source_audio_is_the_sentence_cards_audio_file() => Sentence.SourceData.Audio.All.Must().SequenceEqual([new AudioReference("garden_of_words_346.mp3")]);
       [XF] public void the_sentences_source_screenshots_are_the_sentence_cards_screenshot_file() => Sentence.SourceData.Screenshots.All.Must().SequenceEqual([new ImageReference("garden_of_words_346.jpg")]);
       [XF] public void the_sentence_has_no_media_of_the_corpuss_own() => (Sentence.Audio.All.Count, Sentence.Screenshots.All.Count).Must().Be((0, 0));
@@ -104,7 +107,7 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
             {
                public and_run() => _run.ExecuteUnlessOutOfDate();
 
-               [XF] public void the_sentence_is_back() => Sentences.All().Single().SourceData.ExternalId.Value.Must().Be("anime_the_garden_of_words_000000346");
+               [XF] public void the_sentence_is_back() => Sentences.All().Single().SourceData.ExternalId.Must().Be("anime_the_garden_of_words_000000346");
                [XF] public void it_finds_its_audio_in_the_media_layer() => Sentences.All().Single().PreferredAudio.Must().NotBeNull();
             }
          }
@@ -115,8 +118,11 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
       {
          public and_then_the_sentence_stops_using_its_media_files()
          {
-            Sentence.SourceData.Audio.Remove(Sentence.SourceData.Audio.All.Single());
-            Sentence.SourceData.Screenshots.Remove(Sentence.SourceData.Screenshots.All.Single());
+            Sentence.Edit(it =>
+            {
+               it.SourceData.Audio.Remove(Sentence.SourceData.Audio.All.Single());
+               it.SourceData.Screenshots.Remove(Sentence.SourceData.Screenshots.All.Single());
+            });
          }
 
          public class and_another_sentence_card_has_the_same_audio_file : and_then_the_sentence_stops_using_its_media_files
@@ -201,7 +207,7 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
          Importer.Prepare(ImmersionKitProfile).ExecuteUnlessOutOfDate();
       }
 
-      [XF] public void the_sentence_is_imported() => Sentences.All().Single().SourceData.Question.Value.Must().Be("文です");
+      [XF] public void the_sentence_is_imported() => Sentences.All().Single().SourceData.Question.Must().Be("文です");
       [XF] public void the_sentence_card_is_deleted_from_Anki() => AnkiRawNotes.Must().Satisfy(it => !it.Contains(_sentenceCard));
    }
 

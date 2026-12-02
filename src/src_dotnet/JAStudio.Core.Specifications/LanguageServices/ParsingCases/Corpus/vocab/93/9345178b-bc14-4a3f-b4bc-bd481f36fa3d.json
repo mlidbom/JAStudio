@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "決まる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to-be: decided | unchanging | a-fixed-rule/convention",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "きまる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "極る",
+      "IsOwned": false
+    },
+    {
+      "Text": "決る",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 42,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "article_20200420_02_03.jpg",
+      "AltText": "東京オリンピック・パラリンピック 招致からこれまで【経緯】｜オリンピック・パラリンピック【ＮＨＫ】五輪・パラ特集｜ＮＨＫニュース"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "決める",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: be-{decided/settled/fixed/arranged} | be-{unchanging/the-same-(as-always)/fixed/set} | be-{a-fixed-rule/destined/a-convention/a-custom/common-knowledge} | {be-well-executed-(of-a-manoeuvre-in-a-sport,-game,-etc.)/go-well/succeed/connect-(of-a-punch)} | {look-good-(of-clothing)/look-sharp/be-stylish/suit-one/be-held-in-place-(of-a-hairdo)} | be-struck-and-held-(of-a-pose-in-kabuki)",
+    "Mnemonic": "You've seen the word <ja>決める</ja> before, hopefully. This is similar, except for instead of doing the action of deciding, something has just been decided (by something or someone else). You are not the decision maker, here. That's why this word is <vocabulary>to be decided</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as <ja>決める</ja>, so make sure you know that word so you can apply that knowledge over here.",
+    "Audio": [
+      {
+        "FileName": "決まる_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "決まる_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "9345178b-bc14-4a3f-b4bc-bd481f36fa3d",
+  "Tags": [
+    "source::wani::level::10"
+  ]
+}

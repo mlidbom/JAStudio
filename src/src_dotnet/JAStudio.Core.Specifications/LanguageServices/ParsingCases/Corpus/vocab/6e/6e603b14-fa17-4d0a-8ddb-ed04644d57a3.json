@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "のに",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "even-though/and-yet | whereas/while | in-order-to | you-see",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "の",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "に",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "のに"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 528,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly <a href=\"https://www.youtube.com/watch?v=Au5JOtcwE7A&amp;t=53s\">のに、なのに</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "although/despite/even-though/and-yet | whereas/while | if-only/I-wish | in-order-to",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_のに_のに_2023-07-16-04-08-52.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6e603b14-fa17-4d0a-8ddb-ed04644d57a3",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

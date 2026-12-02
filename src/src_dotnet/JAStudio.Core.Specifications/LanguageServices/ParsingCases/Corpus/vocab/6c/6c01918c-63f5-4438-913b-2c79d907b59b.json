@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "帰る",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: return | leave",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かえる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "歸る",
+      "IsOwned": false
+    },
+    {
+      "Text": "還る",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 395,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "返る",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "寝る",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: return/come-home/go-home/go-back | leave | get-home/get-to-home-plate",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>return home</kanji> so the verb vocab version is <vocabulary>to return home</vocabulary>, <vocabulary>to return</vocabulary>, or <vocabulary>to go home</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji. You can return home happily, knowing how to read this word! \n\nThis word has a pair verb though, so you'll want to remember the <ja>る</ja> ending. Just imagine how <reading>ru</reading>de (<ja>る</ja>) it is when someone goes home without saying goodbye. The nerve!",
+    "Audio": [
+      {
+        "FileName": "帰る_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "帰る_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6c01918c-63f5-4438-913b-2c79d907b59b",
+  "Tags": [
+    "source::wani::level::15"
+  ]
+}

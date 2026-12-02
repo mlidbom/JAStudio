@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "くえ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "longtooth-grouper-(Epinephelus-bruneus)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "くえ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-a3e72fcdf9cbb8410ad6c75da58631e63e9bce60ecb433ebbd7c86a4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "九絵",
+      "IsOwned": false
+    },
+    {
+      "Text": "クエ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "StartsInAGodanImperative"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "longtooth-grouper-(Epinephelus-bruneus)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "5f08dc20-0c68-43bd-8bbb-224b1318202a",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

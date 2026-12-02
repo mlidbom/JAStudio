@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.UI.Menus.Notes.Sentence;
@@ -23,13 +25,15 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly SentenceNote _sentence;
-   readonly VocabNote _toEat;
+   readonly ITaggregateReference<SentenceNote> _sentenceReference;
+   SentenceNote _sentence => _sentenceReference.Current;
+   readonly ITaggregateReference<VocabNote> _toEatReference;
+   VocabNote _toEat => _toEatReference.Current;
 
    public When_a_breakdown_entry_is_right_clicked()
    {
-      _toEat = CreateVocab("食べる", "to eat", "たべる");
-      _sentence = CreateTestSentence("パンを食べる。", "I eat bread.");
+      _toEatReference = CreateVocab("食べる", "to eat", "たべる").Reference();
+      _sentenceReference = CreateTestSentence("パンを食べる。", "I eat bread.").Reference();
       GetService<JapaneseConfig>().ShowSentenceBreakdownInEditMode.Value = true;
       Workspace.OpenNote(_sentence);
    }
@@ -40,7 +44,7 @@ public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorksp
 
    /// <summary>The menu of the entry of 食べる's match, on the page as it is now, with <paramref name="selection"/> selected on it.</summary>
    List<SpecMenuItem> TheMenuOf食べる(string selection = "") =>
-      Page.MenuOf(Page.Entries.First(it => it.Match is VocabMatch match && match.Vocab.GetId().Equals(_toEat.GetId())), selection);
+      Page.MenuOf(Page.Entries.First(it => it.Match is VocabMatch match && match.Vocab.Id.Equals(_toEat.Id)), selection);
 
    List<string> TheItemsOf食べる() => [.. TheMenuOf食べる().Select(it => it.Name)];
 
@@ -93,7 +97,7 @@ public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorksp
 
    public class after_the_sentence_marks_食べる_incorrect_everywhere_in_it : When_a_breakdown_entry_is_right_clicked
    {
-      public after_the_sentence_marks_食べる_incorrect_everywhere_in_it() => _sentence.Configuration.IncorrectMatches.AddGlobal("食べる");
+      public after_the_sentence_marks_食べる_incorrect_everywhere_in_it() => _sentence.Edit(it => it.Configuration.IncorrectMatches.AddGlobal("食べる"));
 
       [XF] public void its_menu_says_unmarking_it_unmarks_it_everywhere_in_the_sentence() =>
          TheItemsOf食べる().Must().Contain("_e Unmark incorrect, everywhere in the sentence");

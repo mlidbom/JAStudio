@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "しな",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag><ja>しなさい</ja>:</tag>!/do! | <tag>suff:masu-stem:</tag>having-just-started",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "な",
+        "Disambiguation": "masu"
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "しな"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "しなさい",
+      "Disambiguation": ""
+    },
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "しなさい",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>品</ja></tag>:: article/item/thing/goods/stock | quality | flirtatiousness/coquetry\n<tag><ja>支那</ja></tag>:: China\nhaving-just-started...\n<tag><ja>科</ja></tag>:: Japanese-linden-(Tilia-japonica)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-03-18-21-12-13-998.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "9ddbc34e-9d6e-42ea-b738-0cbf92ff7237",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

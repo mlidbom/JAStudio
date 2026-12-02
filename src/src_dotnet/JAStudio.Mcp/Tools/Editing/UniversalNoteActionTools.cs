@@ -1,7 +1,9 @@
 using System;
 using System.ComponentModel;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.SysUtils;
 using JAStudio.Mcp.Tools.Notes;
 using ModelContextProtocol.Server;
 
@@ -64,7 +66,7 @@ public class UniversalNoteActionTools
       return deleted;
    }
 
-   JPNote NoteWithTheId(string noteId) => _collection.NoteFromNoteId(NoteId.Parse(noteId)) ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId));
+   JPNote NoteWithTheId(string noteId) => _collection.NoteFromNoteId(EntityId.Parse(noteId)) ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId));
 
    /// <summary>
    /// What <c>delete_a_note</c>'s <paramref name="ankiNote"/> says to do with the Anki note of <paramref name="note"/>, or, when the note has an Anki note<br/>

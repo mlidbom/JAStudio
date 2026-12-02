@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.UI.Utils;
@@ -20,7 +21,7 @@ sealed class SearchResultsOfOneTypeViewModel<TNote, TSearchResult> : SearchResul
    where TSearchResult : SearchResultViewModel
 {
    readonly Func<TNote, TSearchResult> _rowFor;
-   readonly Dictionary<NoteId, TSearchResult> _rowsByNoteId = [];
+   readonly Dictionary<EntityId, TSearchResult> _rowsByNoteId = [];
 
    /// <param name="workspace">The workspace the notes open in.</param>
    /// <param name="noteType">The type's name, as its tab shows it, such as "Vocab".</param>
@@ -37,37 +38,38 @@ sealed class SearchResultsOfOneTypeViewModel<TNote, TSearchResult> : SearchResul
       Results.ReplaceAllWith(found.OfType<TNote>().Select(_rowFor));
       _rowsByNoteId.Clear();
       foreach(var row in Results)
-         _rowsByNoteId.Add(row.Note.GetId(), row);
+         _rowsByNoteId.Add(row.Note.Id, row);
       OnTheNumberOfRowsChanged();
    }
 
    /// <remarks>The rows that stay read their values again, so a refresh shows every note as it is now, even a change no notification reported.</remarks>
    public override void ShowWhatTheRefreshedSearchFound(IReadOnlyList<JPNote> found)
    {
-      var foundNow = found.OfType<TNote>().ToDictionary(it => it.GetId());
+      var foundNow = found.OfType<TNote>().ToDictionary(it => it.Id);
       foreach(var row in _rowsByNoteId.Values.ToList())
       {
-         if(foundNow.TryGetValue(row.Note.GetId(), out var stillFound))
+         if(foundNow.TryGetValue(row.Note.Id, out var stillFound))
             row.ShowTheCurrentDataOf(stillFound);
          else
             Remove(row);
       }
-      foreach(var newlyFound in foundNow.Values.Where(it => !_rowsByNoteId.ContainsKey(it.GetId())).ToList())
+      foreach(var newlyFound in foundNow.Values.Where(it => !_rowsByNoteId.ContainsKey(it.Id)).ToList())
          AddARowFor(newlyFound);
       OnTheNumberOfRowsChanged();
    }
 
    public override void ShowTheChangeTo(JPNote updated)
    {
-      if(_rowsByNoteId.TryGetValue(updated.GetId(), out var row))
+      if(_rowsByNoteId.TryGetValue(updated.Id, out var row))
          row.ShowTheCurrentDataOf(updated);
    }
 
-   public override void ShowThatItWasDeleted(JPNote deleted)
+   public override void ShowThatTheyWereDeleted(IReadOnlySet<EntityId> deleted)
    {
-      if(!_rowsByNoteId.TryGetValue(deleted.GetId(), out var row)) return;
+      List<TSearchResult> rowsOfTheDeleted = [.. deleted.Select(it => _rowsByNoteId.GetValueOrDefault(it)).OfType<TSearchResult>()];
+      if(rowsOfTheDeleted.Count == 0) return;
 
-      Remove(row);
+      rowsOfTheDeleted.ForEach(Remove);
       OnTheNumberOfRowsChanged();
    }
 
@@ -75,7 +77,7 @@ sealed class SearchResultsOfOneTypeViewModel<TNote, TSearchResult> : SearchResul
    {
       foreach(var row in _rowsByNoteId.Values.ToList())
       {
-         if(collection.NoteFromNoteId(row.Note.GetId()) is {} reloaded)
+         if(collection.NoteFromNoteId(row.Note.Id) is {} reloaded)
             row.ShowTheCurrentDataOf(reloaded);
          else
             Remove(row);
@@ -87,12 +89,12 @@ sealed class SearchResultsOfOneTypeViewModel<TNote, TSearchResult> : SearchResul
    {
       var row = _rowFor(note);
       Results.Add(row);
-      _rowsByNoteId.Add(note.GetId(), row);
+      _rowsByNoteId.Add(note.Id, row);
    }
 
    void Remove(TSearchResult row)
    {
       Results.Remove(row);
-      _rowsByNoteId.Remove(row.Note.GetId());
+      _rowsByNoteId.Remove(row.Note.Id);
    }
 }

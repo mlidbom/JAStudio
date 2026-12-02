@@ -1,0 +1,89 @@
+{
+  "Question": {
+    "Text": "してる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{is}-doing | <tag>activity-verb:</tag> |　{is}-_-ing | _-s-{habitually/recurringly}\n<tag>state-change-verb:</tag> is-in-the-state-of-having-_{ed} | _-s-{habitually/recurringly}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てる",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "してる"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-a4bb7b25aa835526c27fd7ece4a75458e8cb71b87b2a30356630a7dc.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "している",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1133,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "しとる",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "しとる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "しとん",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "095f2b7b-b8ec-47f5-96b2-308b7b34d41b",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

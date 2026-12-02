@@ -1,0 +1,95 @@
+{
+  "Question": {
+    "Text": "点ける",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} turn-on/switch-on/ignite/light | <tag><ja>付ける</ja>{}attach/connect</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つける"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "つける",
+      "IsOwned": false
+    },
+    {
+      "Text": "付ける",
+      "IsOwned": false
+    },
+    {
+      "Text": "附ける",
+      "IsOwned": false
+    },
+    {
+      "Text": "着ける",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 9,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "d7012e4093a69cfbfa74d78c58b42c47_t.jpeg",
+      "AltText": "スイッチを押して電気を点けるイラスト - No: 22914048｜無料イラスト・フリー素材なら「イラストAC」"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "つく",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "点く",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} turn-on/switch-on/light-up",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. \n\nThe kanji itself means <kanji>point</kanji> so the verb version is something you need to point your finger to do. Picture pointing your finger and pushing a lightswitch <vocabulary>to turn something on</vocabulary>, in this case the light. You won't be able <vocabulary>to switch something on</vocabulary> if you can't point your finger.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou aren't able <vocabulary>to turn</vocabulary> the light on with just one finger though, you need to use <reading>two</reading> (<ja>つ</ja>). Either you have really weak fingers, or that's a really strong lightswitch. Either way, you need two fingers to switch on the light.",
+    "Audio": [
+      {
+        "FileName": "点ける_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "点ける_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "895d73e0-83f8-4e33-bb71-a1ce3e43a7e4",
+  "Tags": [
+    "-::vocab::is-ichidan-hiding-godan-potential",
+    "source::wani::level::06"
+  ]
+}

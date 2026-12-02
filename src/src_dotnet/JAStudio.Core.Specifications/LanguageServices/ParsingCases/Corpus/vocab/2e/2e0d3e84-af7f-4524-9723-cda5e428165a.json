@@ -1,0 +1,92 @@
+{
+  "Question": {
+    "Text": "んだら",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "if/when/should-there-be | when-it-comes-to | why-not/how-about  | I-tell-you! | _-{would/could}-{be/have}?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "んだら"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-cb0da90327dfbcf9d6cc9a7a64da3f03031051c6b2d86bda3703d3f4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-MayuNeural",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "たら",
+      "IsOwned": false
+    },
+    {
+      "Text": "ったら",
+      "IsOwned": false
+    },
+    {
+      "Text": "だら",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 16,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "surface": {
+              "endsWithOneOf": [
+                "ん"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "2e0d3e84-af7f-4524-9723-cda5e428165a",
+  "Tags": [
+    "-::vocab::matching::uses::required-prefix",
+    "source::jastudio"
+  ]
+}

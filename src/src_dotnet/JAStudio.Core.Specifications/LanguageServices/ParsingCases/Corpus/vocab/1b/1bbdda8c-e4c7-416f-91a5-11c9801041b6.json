@@ -1,0 +1,93 @@
+{
+  "Question": {
+    "Text": "果",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "phala-(attained-state,-result) | enlightenment-(as-the-fruits-of-one's-Buddhist-practice) | fruit | counter-for-pieces-of-fruit",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "はか",
+    "か",
+    "はたて"
+  ],
+  "PartsOfSpeech": [
+    "counter",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "か",
+      "IsOwned": false
+    },
+    {
+      "Text": "はたて",
+      "IsOwned": false
+    },
+    {
+      "Text": "尽",
+      "IsOwned": false
+    },
+    {
+      "Text": "捗",
+      "IsOwned": false
+    },
+    {
+      "Text": "果たて",
+      "IsOwned": false
+    },
+    {
+      "Text": "計",
+      "IsOwned": false
+    },
+    {
+      "Text": "極",
+      "IsOwned": false
+    },
+    {
+      "Text": "はか",
+      "IsOwned": false
+    },
+    {
+      "Text": "量",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>か</read>:: phala-(attained-state,-result) | enlightenment-(as-the-fruits-of-one's-Buddhist-practice) | fruit | counter-for-pieces-of-fruit\n<read>はたて</read>:<tag><ja>果たて</ja></tag>:: end/limit/extremity\n<read>はか</read>:<tag><ja>捗</ja></tag>:: progress",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "1bbdda8c-e4c7-416f-91a5-11c9801041b6",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

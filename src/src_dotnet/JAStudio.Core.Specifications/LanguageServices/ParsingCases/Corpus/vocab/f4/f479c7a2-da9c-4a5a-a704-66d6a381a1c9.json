@@ -1,0 +1,64 @@
+{
+  "Question": {
+    "Text": "入",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いり",
+    "しお"
+  ],
+  "PartsOfSpeech": [
+    "counter",
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-b8ef71490237d859453781c5e44449e70a5d889d1246d3d93a16bbb2.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>いり</read>:<tag><ja>入り</ja></tag>:: entering | setting-(of-the-Sun) | containing/content/audience | income | beginning\n<read>しお</read>:: counter-for-soakings-(of-fabric-in-a-dye)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "f479c7a2-da9c-4a5a-a704-66d6a381a1c9",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

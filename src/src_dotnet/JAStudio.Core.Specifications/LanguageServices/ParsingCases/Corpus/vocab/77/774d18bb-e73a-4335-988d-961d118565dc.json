@@ -1,0 +1,87 @@
+{
+  "Question": {
+    "Text": "ちょいと",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>=<ja>ちょっと</ja>:</tag> a-little/slightly | for-a-{minute/moment} | somewhat/rather | not-{easily/readily} | hey!/hold-on!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ちょっと"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-218b8503dc2d14ad16f93999ca34382baf20a720b18747caa4ad0cdc.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "チョッと",
+      "IsOwned": false
+    },
+    {
+      "Text": "鳥渡",
+      "IsOwned": false
+    },
+    {
+      "Text": "チョット",
+      "IsOwned": false
+    },
+    {
+      "Text": "ちょっと",
+      "IsOwned": false
+    },
+    {
+      "Text": "一寸",
+      "IsOwned": false
+    },
+    {
+      "Text": "ちょと",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "a-little/a-bit/slightly | just-a-minute/for-a-moment/briefly | somewhat/rather/fairly/pretty/quite | (not)-easily/(not)-readily | hey!/come-on/excuse-me",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "774d18bb-e73a-4335-988d-961d118565dc",
+  "Tags": [
+    "source::core2000::step10"
+  ]
+}

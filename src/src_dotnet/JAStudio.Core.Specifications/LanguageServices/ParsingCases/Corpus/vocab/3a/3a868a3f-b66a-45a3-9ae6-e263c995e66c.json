@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "まし",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>{polite-imperative}</tag>/please | <tag>{increased-politeness-marker}</tag>\n<tag><ja>マシ</ja>:</tag> better/preferable | <tag>suff:</tag>more/extra | <tag>arch:</tag>increase/growth",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "まし"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-66fdb03c410fadf0f8e230f0b8be97c3e915b42e03dc892480300fdc.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ませ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "followingToken": {
+              "surface": {
+                "startsWithOneOf": [
+                  "ん"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>増し</ja></tag>:: better/preferable/less-objectionable/least-worst | more/increase/extra | increase/growth\n<read>ませ</read>|<read>まし</read>:: please | used-to-increase-the-politeness-of-a-greeting",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "3a868a3f-b66a-45a3-9ae6-e263c995e66c",
+  "Tags": [
+    "-::vocab::matching::uses::suffix-is-not",
+    "source::jastudio"
+  ]
+}

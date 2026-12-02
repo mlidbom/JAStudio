@@ -1,0 +1,64 @@
+{
+  "Question": {
+    "Text": "すぐ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "right-away/immediately | soon/shortly | easily/readily | /nearby/just- | frank",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "すぐ"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "na-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "直ぐ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 197,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "immediately/at-once/right-away/directly | soon/before-long/shortly | easily/readily/without-difficulty | right-(near)/nearby/just-(handy) | honest/upright/frank/straightforward",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "4cf9ed1073a1b50e7da433256510d28c-951e29df42fde2a9e2e168d12f0b2661f54d1c69.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ab6e2efc-283b-4d85-9310-411d5062fa9f",
+  "Tags": [
+    "source::core2000::step01"
+  ]
+}

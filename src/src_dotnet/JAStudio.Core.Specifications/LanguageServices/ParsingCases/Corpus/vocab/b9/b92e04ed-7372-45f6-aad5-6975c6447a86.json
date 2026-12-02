@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "たら",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "if/when/should-there-be | when-it-comes-to | _-{would/could}-{be/have}?\n<tag>s.end:</tag>why-not/how-about | <tag>ったら:</tag>I-tell-you!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "たら"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "だら",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1033,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "ったら",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "indicates-supposition/if-...-then/when/after | (typically-after-someone's-name)-indicates-exasperation",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_たら_たら_2023-07-20-12-02-12.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b92e04ed-7372-45f6-aad5-6975c6447a86",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

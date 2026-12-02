@@ -1,0 +1,91 @@
+{
+  "Question": {
+    "Text": "つうか",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag title=\"sentence start\">s.start:</tag>rather/more-like/actually",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つーか"
+  ],
+  "PartsOfSpeech": [
+    "conjunction"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "2024-09-28-17-44-10.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "つか",
+      "IsOwned": false
+    },
+    {
+      "Text": "つーか",
+      "IsOwned": false
+    },
+    {
+      "Text": "っつーか",
+      "IsOwned": false
+    },
+    {
+      "Text": "っつうか",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "っていうか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていうか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "というか",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "or-rather-(say)/or-better-(say)/or-perhaps-I-should-say/or,-how-should-I-put-it,.../I-mean",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "8029311e-e7a2-4d1b-a13f-c2ba05e30f6e",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

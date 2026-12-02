@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "やり過ぎ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "overdoing/going-too-far/overkill",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "やる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "過ぎ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "やりすぎ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-ba0fe28caf68c5f6a204b4fa2a9ece88b36045137dd5622e573d6dd5.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "遣り過ぎ",
+      "IsOwned": false
+    },
+    {
+      "Text": "やりすぎ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "overdoing-(something)/doing-too-much/going-too-far/overkill",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "1734fc10-15a9-447c-a8b8-2e3e9b2d2b34",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

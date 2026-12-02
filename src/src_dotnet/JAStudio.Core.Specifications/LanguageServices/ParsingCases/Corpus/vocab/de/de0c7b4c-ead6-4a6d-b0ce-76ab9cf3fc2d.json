@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "何",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "what | what's-with/why | | <tag>col:</tag>dick\n<tag>int:</tag>not-at-all | its-fine | what? | what!?/hey!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "なに",
+    "なん"
+  ],
+  "PartsOfSpeech": [
+    "interjection",
+    "no-adjective",
+    "pronoun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "なん",
+      "IsOwned": false
+    },
+    {
+      "Text": "なに",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2800,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>なに</read>:: what | you-know-what/that-thing | whatsit/whachamacallit/what's-his-name/what's-her-name | (not)-at-all/(not)-in-the-slightest | what?/huh? | hey! | oh,-no-(it's-fine)/why-(it's-nothing)/oh-(certainly-not)\n<read>なん</read>:: what | how-many | many/a-lot-of | several/a-few/some",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading for this word is the same as the reading you learned with the kanji. What? Yeah, that's what.",
+    "Audio": [
+      {
+        "FileName": "Wani_2781_なに_male.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "Wani_2781_なん_male.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "Wani_2781_なに_female.mp3",
+        "VoiceGender": "female"
+      },
+      {
+        "FileName": "Wani_2781_なん_female.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "de0c7b4c-ead6-4a6d-b0ce-76ab9cf3fc2d",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

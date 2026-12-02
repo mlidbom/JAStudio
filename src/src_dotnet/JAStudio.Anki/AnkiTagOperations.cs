@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Anki.AnkisFunctions;
-using JAStudio.Core.Note;
 using JAStudio.Core.Studying;
 
 namespace JAStudio.Anki;
@@ -20,9 +20,9 @@ public class AnkiTagOperations : ISRSTagOperations
       _ankisTags = ankisTags;
    }
 
-   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<NoteId> notes, string tagInAnki) => _ankisTags.AddToNotes(StudyNotesOf(notes), tagInAnki);
+   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInAnki) => _ankisTags.AddToNotes(StudyNotesOf(notes), tagInAnki);
 
-   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<NoteId> notes, string tagInAnki) => _ankisTags.RemoveFromNotes(StudyNotesOf(notes), tagInAnki);
+   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInAnki) => _ankisTags.RemoveFromNotes(StudyNotesOf(notes), tagInAnki);
 
    public void RenameTheBranchOnEveryNoteInTheSRS(string pathInAnki, string renamedPathInAnki) => _ankisTags.Rename(pathInAnki, renamedPathInAnki);
 
@@ -30,5 +30,5 @@ public class AnkiTagOperations : ISRSTagOperations
 
    public int NumberOfNotesInTheSRSWithATagIn(string pathInAnki) => _ankisTags.NumberOfNotesWithATagIn(pathInAnki);
 
-   List<long> StudyNotesOf(IEnumerable<NoteId> notes) => [..notes.Select(_ankiNoteIds.RequiredStudyNoteIdOf)];
+   List<long> StudyNotesOf(IEnumerable<EntityId> notes) => [..notes.Select(_ankiNoteIds.RequiredStudyNoteIdOf)];
 }

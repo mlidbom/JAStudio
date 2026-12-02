@@ -13,13 +13,13 @@ static class VocabNoteConverter
 
       return new VocabDto
              {
-                Id = note.GetId().Value,
+                Id = note.Id.Value,
                 Question = note.Question.ToDto(),
-                CorpusAnswer = note.CorpusAnswer.Value,
-                Explanation = note.Explanation.Value,
-                ExplanationLong = note.ExplanationLong.Value,
-                Mnemonic = note.Mnemonic.Value,
-                CompoundParts = new VocabCompoundPartsDto { Primary = ToDtos(note.CompoundParts.Primary()), Alternative = ToDtos(note.CompoundParts.Alternative()) },
+                CorpusAnswer = note.CorpusAnswer,
+                Explanation = note.Explanation,
+                ExplanationLong = note.ExplanationLong,
+                Mnemonic = note.Mnemonic,
+                CompoundParts = new VocabCompoundPartsDto { Primary = ToDtos(note.CompoundParts.Primary()), Alternative = ToDtos(note.CompoundParts.EnteredAlternatives()) },
                 Readings = note.GetReadings(),
                 PartsOfSpeech = note.PartsOfSpeech.ToDto(),
                 Register = note.Register.ToDto(),
@@ -28,8 +28,8 @@ static class VocabNoteConverter
                 Images = [..note.Images.All.Select(ImageReferenceDto.From)],
                 Forms = [.. note.Forms.EnteredForms().Select(it => new EnteredFormDto { Text = it.Text, IsOwned = it.IsOwned })],
                 SentenceCount = note.MetaData.SentenceCount,
-                TechnicalNotes = note.TechnicalNotes.Value,
-                References = note.References.Value,
+                TechnicalNotes = note.TechnicalNotes,
+                References = note.References,
                 Matching = note.MatchingConfiguration.ToDto(),
                 RelatedVocab = new VocabRelatedDto
                                {
@@ -48,12 +48,6 @@ static class VocabNoteConverter
 
    static List<WordReferenceDto> ToDtos(IEnumerable<WordReference> references) => [.. references.Select(it => it.ToDto())];
 
-   /// <summary>A set of references in a fixed order, by their names, so that the same set always writes the same file.</summary>
-   static List<WordReferenceDto> InAFixedOrder(IEnumerable<WordReference> references)
-   {
-      //review: This orders by the current culture's comparison, as the related vocab's strings were before they were word-references, while
-      //   WordReference.InAFixedOrder, which the alternative compound parts are stored in, orders ordinally. Should the corpus store both ordinally? Since the
-      //   current culture is the machine's, the stored order could differ between machines. Switching reorders the sets whose orders differ, once.
-      return ToDtos(references.OrderBy(it => it.DisambiguationName));
-   }
+   /// <summary>A set of references in a fixed order (<see cref="WordReference.InAFixedOrder"/>), so that the same set always writes the same file.</summary>
+   static List<WordReferenceDto> InAFixedOrder(IEnumerable<WordReference> references) => ToDtos(WordReference.InAFixedOrder(references));
 }

@@ -1,0 +1,86 @@
+{
+  "Question": {
+    "Text": "考えすぎ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "overthinking/thinking-too-much",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "考え",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "すぎ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "かんがえすぎ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-0b8b6cbf5a15a317a3b9cb67e60e020071b9e49bc1bcecdda913a285.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "考え過ぎ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2,
+  "TechnicalNotes": "We forbid preceding adverbs because when preceded by an adverb it has a different meaning.  {verb}-too-{adverb} is an important pattern to learn that we do not want to obscure.",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "adverb"
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "overthinking",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "c86c1cbe-946a-4f65-a4de-9f013a7040a2",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

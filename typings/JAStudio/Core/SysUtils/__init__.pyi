@@ -1,5 +1,6 @@
 import typing, abc
 from System import Func_2, Action_1, Func_1, Action
+from Compze.Abstractions import EntityId
 
 class ActionFuncHarmonization(abc.ABC):
     # Skipped AsFunc due to it being static, abstract and generic.
@@ -15,6 +16,11 @@ class ActionFuncHarmonization(abc.ABC):
 
         def __call__(self, this: Action) -> Func_1[int]:...
 
+
+
+class EntityIdExtensions(abc.ABC):
+    @staticmethod
+    def Parse(text: str) -> EntityId: ...
 
 
 class ExStr(abc.ABC):

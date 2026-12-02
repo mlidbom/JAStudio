@@ -1,0 +1,131 @@
+{
+  "Question": {
+    "Text": "いただけない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "is-{unacceptable/unsatisfactory}/{I}-cannot-accept\nunable-to-{receive/accept} | <tag>s.end:</tag>might-{I}-{have/receive}?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "いただける",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "いただけない"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-003b1539fabd3ff5f37bb54f8268fa1dfbd63c0e2a3d1d711dbcc546.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "戴けない",
+      "IsOwned": false
+    },
+    {
+      "Text": "頂けない",
+      "IsOwned": false
+    },
+    {
+      "Text": "いただけません",
+      "IsOwned": false
+    },
+    {
+      "Text": "戴けません",
+      "IsOwned": false
+    },
+    {
+      "Text": "頂けません",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "surface": {
+                "endsWithOneOf": [
+                  "を"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "teFormStem"
+            }
+          }
+        },
+        {
+          "not": {
+            "followingToken": {
+              "surface": {
+                "startsWithOneOf": [
+                  "か"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "頂けない",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "460bb083-0019-4dc6-8591-0bdfcaec4ce8",
+  "Tags": [
+    "-::vocab::matching::uses::prefix-is-not",
+    "-::vocab::matching::uses::suffix-is-not",
+    "source::jastudio"
+  ]
+}

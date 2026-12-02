@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "うるせえ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "shut-up!/be-quiet!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "うるせえ"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "ATTS うるせえ (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "うるせー",
+      "IsOwned": false
+    },
+    {
+      "Text": "うるせぇ",
+      "IsOwned": false
+    },
+    {
+      "Text": "うっせえ",
+      "IsOwned": false
+    },
+    {
+      "Text": "うっせー",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "forbidden"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "煩い",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "shut-up!/be-quiet!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "a3481554-0703-4b2d-a24c-49f462bd8746",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

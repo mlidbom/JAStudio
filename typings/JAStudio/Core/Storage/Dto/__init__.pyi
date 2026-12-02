@@ -3,11 +3,11 @@ from MemoryPack import IMemoryPackable_1, IMemoryPackFormatterRegister, MemoryPa
 from JAStudio.Core.Note.Media import AudioReference, ImageReference
 from System.Collections.Generic import List_1, Dictionary_2
 from JAStudio.Core.Note.Sentences.ParsingCases.Breakdowns import BreakdownUnderOptions, BreakdownWord
-from System import Guid, Action
-from JAStudio.Core.Storage import IIdentifiableByGuid
+from System import Guid
 from System.Text.Json.Nodes import JsonObject
 from JAStudio.Core.Note.Sentences.ParsingCases import ParsingCase, ParsingCaseResult
-from JAStudio.Core.Note.Sentences import SentenceConfiguration, ParsingResult
+from JAStudio.Core.Note.Sentences import ParsingResult
+from JAStudio.Core.LanguageServices.Parsing.WordExtraction import WordExclusion
 
 class AudioReferenceDto(IMemoryPackable_1[AudioReferenceDto]):
     def __init__(self) -> None: ...
@@ -82,7 +82,7 @@ class BreakdownWordDto(IMemoryPackable_1[BreakdownWordDto]):
     def ToBreakdownWord(self) -> BreakdownWord: ...
 
 
-class CorpusNoteDto(IMemoryPackFormatterRegister, IIdentifiableByGuid, abc.ABC):
+class CorpusNoteDto(IMemoryPackFormatterRegister, abc.ABC):
     @property
     def Id(self) -> Guid: ...
     @Id.setter
@@ -401,8 +401,6 @@ class SentenceDto(CorpusNoteDto, IMemoryPackable_1[SentenceDto]):
     @Tags.setter
     def Tags(self, value: List_1[str]) -> List_1[str]: ...
     @staticmethod
-    def CreateConfiguration(data: SentenceConfigDto, saveCallback: Action) -> SentenceConfiguration: ...
-    @staticmethod
     def CreateParsingResult(data: SentenceParsingResultDto) -> ParsingResult: ...
 
 
@@ -648,6 +646,7 @@ class WordExclusionDto(IMemoryPackable_1[WordExclusionDto]):
     def Word(self) -> str: ...
     @Word.setter
     def Word(self, value: str) -> str: ...
+    def ToExclusion(self) -> WordExclusion: ...
 
 
 class WordReferenceDto(IMemoryPackable_1[WordReferenceDto]):

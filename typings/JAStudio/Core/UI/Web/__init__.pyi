@@ -1,8 +1,8 @@
 import typing, clr, abc
 from System import Func_5, Uri, IDisposable, Action, IEquatable_1
-from JAStudio.Core.Note import JPNote, NoteId
-from JAStudio.Core.Note.Collection import JPCollection
-from JAStudio.Core.Configuration import JapaneseConfig
+from JAStudio.Core.Note import JPNote
+from Compze.Abstractions import EntityId
+from Compze.Tessaging.TessageBus import IDynamicTeventObservers
 from JAStudio.Core.UI import PngImage
 
 class AppendingPrerenderer_GenericClasses(abc.ABCMeta):
@@ -35,7 +35,7 @@ class CardServerUrl(abc.ABC):
     @staticmethod
     def MediaUrl(fileName: str) -> str: ...
     @staticmethod
-    def NoteIdOfPage(cardServerPageUrl: Uri) -> NoteId: ...
+    def NoteIdOfPage(cardServerPageUrl: Uri) -> EntityId: ...
     @staticmethod
     def NotePagePath(note: JPNote) -> str: ...
     @staticmethod
@@ -43,15 +43,15 @@ class CardServerUrl(abc.ABC):
 
 
 class ChangesThatOutdateNotePages:
-    def __init__(self, collection: JPCollection, config: JapaneseConfig) -> None: ...
-    def Subscribe(self, shownNote: NoteId, thePageIsOutdated: Action) -> IDisposable: ...
+    def __init__(self, dynamicObservers: IDynamicTeventObservers) -> None: ...
+    def Observe(self, shownNote: EntityId, thePageIsOutdated: Action) -> IDisposable: ...
 
 
 class INoteLinkOpener(typing.Protocol):
     @abc.abstractmethod
-    def OpenInAnkiPreviewer(self, noteId: NoteId) -> None: ...
+    def OpenInAnkiPreviewer(self, noteId: EntityId) -> None: ...
     @abc.abstractmethod
-    def OpenInWorkspace(self, noteId: NoteId) -> None: ...
+    def OpenInWorkspace(self, noteId: EntityId) -> None: ...
 
 
 class IWebPageImages(typing.Protocol):

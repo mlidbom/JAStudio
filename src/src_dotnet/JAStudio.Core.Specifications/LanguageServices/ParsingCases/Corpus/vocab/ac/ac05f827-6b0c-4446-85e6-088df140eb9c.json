@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "ましょう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>pol:</tag> let's/shall-we | I-{will/shall} | probably ",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "おう",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ましょう"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "まひょ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ましょ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 239,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "よう",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "I'll | let's | probably",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_ましょう_ましょう_2023-08-24-08-17-45.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ac05f827-6b0c-4446-85e6-088df140eb9c",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,8 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
+using Compze.Tessaging.TessageBus;
+using Compze.Teventive;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.LanguageServices;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.Note.Tevents;
+using JAStudio.Core.Note.Vocabulary.Tevents;
 using JAStudio.Core.Storage.Dto;
 
 namespace JAStudio.Core.Note.Vocabulary.RelatedVocab;
@@ -11,24 +17,81 @@ namespace JAStudio.Core.Note.Vocabulary.RelatedVocab;
 /// A vocab's relationships to other words, each word named by a <see cref="WordReference"/>, and the vocab related to it in other ways that are<br/>
 /// looked up rather than stored, such as the compounds it's part of.
 /// </summary>
-public class RelatedVocab
+/// <remarks>A component of its vocab: each relationship publishes a tevent of its own, <see cref="IVocabTevent.RelatedVocab"/>, which its appliers apply.</remarks>
+public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTevent, RelatedVocab, IVocabTevent.RelatedVocab, VocabTevent.RelatedVocab>
 {
-   readonly VocabNote _vocab;
-   readonly Lazy<HashSet<NoteId>> _inCompoundIds;
+   static readonly TeventRouting<RelatedVocab, IVocabTevent.RelatedVocab> Appliers = DeclareAppliers(it => it
+     .For<IVocabTevent.RelatedVocab.PropertyUpdated.ErgativeTwins>(static (related, tevent) => related.ErgativeTwins.Apply(tevent.ErgativeTwins))
+     .For<IVocabTevent.RelatedVocab.PropertyUpdated.Synonyms>(static (related, tevent) => related.Synonyms.Apply(tevent.Synonyms))
+     .For<IVocabTevent.RelatedVocab.PropertyUpdated.PerfectSynonyms>(static (related, tevent) => related.PerfectSynonyms.Apply(tevent.PerfectSynonyms))
+     .For<IVocabTevent.RelatedVocab.PropertyUpdated.Antonyms>(static (related, tevent) => related.Antonyms.Apply(tevent.Antonyms))
+     .For<IVocabTevent.RelatedVocab.PropertyUpdated.SeeAlso>(static (related, tevent) => related.SeeAlso.Apply(tevent.SeeAlso))
+     .For<IVocabTevent.RelatedVocab.PropertyUpdated.DerivedFrom>(static (related, tevent) => related.DerivedFrom.Apply(tevent.DerivedFrom))
+     .For<IVocabTevent.RelatedVocab.PropertyUpdated.ConfusedWith>(static (related, tevent) => related.ConfusedWith.Apply(tevent.ConfusedWith)));
 
-   public RelatedVocab(VocabNote vocab, VocabRelatedDto? data, NoteGuard guard)
+   protected override TeventRouting TeventAppliers => Appliers;
+
+   static readonly MutualWordRelationshipTevents ErgativeTwinsTevents = new(
+      static words => new VocabTevent.RelatedVocab.ErgativeTwinsUpdated(words),
+      static (word, words) => new VocabTevent.RelatedVocab.ErgativeTwinAdded(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.ErgativeTwinRemoved(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.ErgativeTwinAddedAsTheMirrorOf(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.ErgativeTwinRemovedAsTheMirrorOf(word, words));
+
+   static readonly MutualWordRelationshipTevents AntonymsTevents = new(
+      static words => new VocabTevent.RelatedVocab.AntonymsUpdated(words),
+      static (word, words) => new VocabTevent.RelatedVocab.AntonymAdded(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.AntonymRemoved(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.AntonymAddedAsTheMirrorOf(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.AntonymRemovedAsTheMirrorOf(word, words));
+
+   static readonly MutualWordRelationshipTevents SeeAlsoTevents = new(
+      static words => new VocabTevent.RelatedVocab.SeeAlsoUpdated(words),
+      static (word, words) => new VocabTevent.RelatedVocab.SeeAlsoAdded(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.SeeAlsoRemoved(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.SeeAlsoAddedAsTheMirrorOf(word, words),
+      static (word, words) => new VocabTevent.RelatedVocab.SeeAlsoRemovedAsTheMirrorOf(word, words));
+
+   /// <summary>
+   /// Declares, through <paramref name="handle"/>, the participation handlers by which each relationship that goes both ways is mirrored, in the unit of<br/>
+   /// work that changed it: a word added to a vocab's relationship adds the vocab to the same relationship of each vocab the word refers to, and a<br/>
+   /// word removed removes it (<see cref="MutualWordRelationship.MirrorTheAdding"/>, <see cref="MutualWordRelationship.MirrorTheRemoving"/>).
+   /// </summary>
+   internal static void MirrorTheMutualRelationshipsThrough(TessageBusHandlerRegistrar handle) => handle
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.ErgativeTwins.Added it, JPCollection collection) =>
+         TheRelationshipThatPublished(it, collection, static related => related.ErgativeTwins).MirrorTheAdding(it.Word))
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.ErgativeTwins.Removed it, JPCollection collection) =>
+         TheRelationshipThatPublished(it, collection, static related => related.ErgativeTwins).MirrorTheRemoving(it.Word))
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.Synonyms.Added it, JPCollection collection) =>
+         TheRelationshipThatPublished(it, collection, static related => related.Synonyms).MirrorTheAdding(it.Word))
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.Synonyms.Removed it, JPCollection collection) =>
+         TheRelationshipThatPublished(it, collection, static related => related.Synonyms).MirrorTheRemoving(it.Word))
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.Antonyms.Added it, JPCollection collection) =>
+         TheRelationshipThatPublished(it, collection, static related => related.Antonyms).MirrorTheAdding(it.Word))
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.Antonyms.Removed it, JPCollection collection) =>
+         TheRelationshipThatPublished(it, collection, static related => related.Antonyms).MirrorTheRemoving(it.Word))
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.SeeAlso.Added it, JPCollection collection) =>
+         TheRelationshipThatPublished(it, collection, static related => related.SeeAlso).MirrorTheAdding(it.Word))
+     .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.SeeAlso.Removed it, JPCollection collection) =>
+         TheRelationshipThatPublished(it, collection, static related => related.SeeAlso).MirrorTheRemoving(it.Word));
+
+   /// <summary>The relationship <paramref name="relationshipIn"/> picks of the vocab that published <paramref name="tevent"/>, as the unit of work running holds it.</summary>
+   static MutualWordRelationship TheRelationshipThatPublished(INoteTevent tevent, JPCollection collection, Func<RelatedVocab, MutualWordRelationship> relationshipIn) =>
+      relationshipIn(collection.TheRunningUnitOfWork.NoteThatPublished<VocabNote>(tevent).RelatedNotes);
+
+   readonly VocabNote _vocab;
+
+   public RelatedVocab(VocabNote vocab, VocabRelatedDto? data) : base(vocab)
    {
       _vocab = vocab;
 
-      ErgativeTwins = new MutualWordRelationship(vocab, WordsIn(data?.ErgativeTwins), guard, it => it.ErgativeTwins);
-      Synonyms = new Synonyms(vocab, WordsIn(data?.Synonyms), guard);
-      PerfectSynonyms = new PerfectSynonyms(vocab, WordsIn(data?.PerfectSynonyms), guard);
-      Antonyms = new MutualWordRelationship(vocab, WordsIn(data?.Antonyms), guard, it => it.Antonyms);
-      SeeAlso = new MutualWordRelationship(vocab, WordsIn(data?.SeeAlso), guard, it => it.SeeAlso);
-      DerivedFrom = new DerivedFrom(vocab, data?.DerivedFrom is {} derivedFrom ? WordReference.FromDto(derivedFrom) : null, guard);
-      ConfusedWith = new WordRelationship(vocab, WordsIn(data?.ConfusedWith), guard);
-
-      _inCompoundIds = new Lazy<HashSet<NoteId>>(() => [.. InCompounds().Select(it => it.GetId())]);
+      ErgativeTwins = new MutualWordRelationship(vocab, WordsIn(data?.ErgativeTwins), ErgativeTwinsTevents, it => it.ErgativeTwins);
+      Synonyms = new Synonyms(vocab, WordsIn(data?.Synonyms));
+      PerfectSynonyms = new PerfectSynonyms(vocab, WordsIn(data?.PerfectSynonyms));
+      Antonyms = new MutualWordRelationship(vocab, WordsIn(data?.Antonyms), AntonymsTevents, it => it.Antonyms);
+      SeeAlso = new MutualWordRelationship(vocab, WordsIn(data?.SeeAlso), SeeAlsoTevents, it => it.SeeAlso);
+      DerivedFrom = new DerivedFrom(vocab, data?.DerivedFrom is {} derivedFrom ? WordReference.FromDto(derivedFrom) : null);
+      ConfusedWith = new WordRelationship(vocab, WordsIn(data?.ConfusedWith), static it => new VocabTevent.RelatedVocab.ConfusedWithUpdated(it));
       return;
 
       static IEnumerable<WordReference> WordsIn(List<WordReferenceDto>? stored) => stored?.Select(WordReference.FromDto) ?? [];
@@ -55,9 +118,17 @@ public class RelatedVocab
    /// <summary>Words the vocab is easily confused with, such as 礼 for 札. Only this vocab knows of it.</summary>
    public WordRelationship ConfusedWith { get; }
 
-   public HashSet<NoteId> InCompoundIds => _inCompoundIds.Value;
+   /// <summary>The ids of the <see cref="InCompounds"/>.</summary>
+   /// <remarks>
+   /// Computed at each call, from the other vocab as they are then. Kept, it went stale whenever a compound was added, and a vocab can't keep what<br/>
+   /// it computes from other notes once the notes are kept in Compze's memory image state store, where a committed vocab is never changed.
+   /// </remarks>
+   internal HashSet<EntityId> InCompoundIds() => [.. InCompounds().Select(it => it.Id)];
 
-   /// <summary>Replaces <paramref name="oldName"/>, the old name of a vocab that was renamed, with its new name, <paramref name="newName"/>, in every relationship.</summary>
+   /// <summary>
+   /// Replaces <paramref name="oldName"/>, the old name of a vocab that was renamed, with its new name, <paramref name="newName"/>, in every relationship:<br/>
+   /// those <see cref="HoldsTheWord"/> looks in.
+   /// </summary>
    internal void Rename(WordReference oldName, WordReference newName)
    {
       ErgativeTwins.Rename(oldName, newName);
@@ -68,6 +139,16 @@ public class RelatedVocab
       DerivedFrom.Rename(oldName, newName);
       ConfusedWith.Rename(oldName, newName);
    }
+
+   /// <summary>Whether any relationship has <paramref name="word"/>: those <see cref="Rename"/> renames in.</summary>
+   internal bool HoldsTheWord(WordReference word) =>
+      ErgativeTwins.Contains(word)
+   || Synonyms.Contains(word)
+   || PerfectSynonyms.Contains(word)
+   || Antonyms.Contains(word)
+   || SeeAlso.Contains(word)
+   || DerivedFrom.Word == word
+   || ConfusedWith.Contains(word);
 
    /// <summary>
    /// The vocab notes this vocab is part of, directly or through compounds of compounds, most relevant first:<br/>
@@ -84,7 +165,7 @@ public class RelatedVocab
          .. _vocab.Services.Collection.Vocab.CompoundsContaining(_vocab)
                   .OrderByDescending(HasAPartThatNamesThisVocab)
                   .ThenByDescending(StartsWithThisVocab)
-                  .ThenBy(it => it.GetQuestion())
+                  .ThenBy(it => it.GetQuestion(), StringComparer.Ordinal)
       ];
 
       bool HasAPartThatNamesThisVocab(VocabNote compound) => compound.CompoundParts.AnyPartNamesExactly(_vocab);

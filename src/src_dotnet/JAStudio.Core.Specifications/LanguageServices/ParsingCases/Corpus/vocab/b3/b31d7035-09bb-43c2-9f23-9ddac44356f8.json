@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "だろう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>s.end:</tag> {I}-wonder | seems/I-{think} | right?/don't-you-agree? | <tag>s.start:</tag>right!/I-thought you'd-say-that!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ろう",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "だろう"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "だろ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1027,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "seems/I-think/I-guess/I-wonder/I-hope | don't-you-agree?/I-thought-you'd-say-that!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_だろう_だろう_2023-05-15-08-01-13.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b31d7035-09bb-43c2-9f23-9ddac44356f8",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "Question": {
+    "Text": "落書きする",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{:} doodle/draw/write-grafitti/scrawl/scribble/sketch",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "落書き",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "らくがきする"
+  ],
+  "PartsOfSpeech": [
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-b5f9bdf12ecbf688448bb348c5b4879ad5f2aae79493517685bd8ff8.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "楽書きする",
+      "IsOwned": false
+    },
+    {
+      "Text": "楽書する",
+      "IsOwned": false
+    },
+    {
+      "Text": "落書する",
+      "IsOwned": false
+    },
+    {
+      "Text": "楽書きをする",
+      "IsOwned": false
+    },
+    {
+      "Text": "楽書をする",
+      "IsOwned": false
+    },
+    {
+      "Text": "落書をする",
+      "IsOwned": false
+    },
+    {
+      "Text": "落書きをする",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "b3d0201b-7597-4e91-b0cd-08c05b10dfe5",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

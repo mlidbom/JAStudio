@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "ません",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "doesn't/don't/isn't",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ません"
+  ],
+  "PartsOfSpeech": [
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 988,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "ませぬ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_ません_ません_2023-08-21-22-19-05.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "87a1d61e-2ec6-4d98-9b75-1ff2ca9a7bd0",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

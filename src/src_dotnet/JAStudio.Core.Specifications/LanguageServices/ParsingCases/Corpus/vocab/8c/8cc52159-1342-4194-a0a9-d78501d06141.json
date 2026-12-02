@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "テスト",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "test/exam | trial/performance-test",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "テスト"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 64,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "examination/quiz/test | test/tryout/trial | rehearsal-(in-filming)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "09f9839d87c4f93b3ac04d08efb1f414.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "039b3b5b58761e2a6d981249e9a3860b.jpg"
+      }
+    ]
+  },
+  "Id": "8cc52159-1342-4194-a0a9-d78501d06141",
+  "Tags": [
+    "source::core2000::step05"
+  ]
+}

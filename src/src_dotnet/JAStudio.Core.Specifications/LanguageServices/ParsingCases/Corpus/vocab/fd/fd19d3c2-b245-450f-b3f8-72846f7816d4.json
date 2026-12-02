@@ -1,0 +1,92 @@
+{
+  "Question": {
+    "Text": "上手い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "good-at/skillful/skilled",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "うまい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "うまい",
+      "IsOwned": false
+    },
+    {
+      "Text": "旨い",
+      "IsOwned": false
+    },
+    {
+      "Text": "美味い",
+      "IsOwned": false
+    },
+    {
+      "Text": "美い",
+      "IsOwned": false
+    },
+    {
+      "Text": "甘い",
+      "IsOwned": false
+    },
+    {
+      "Text": "巧い",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 46,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": [
+      "うまく",
+      "上手く"
+    ]
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "skillful/skilful/clever/expert/wise/successful | delicious/appetizing/appetising/tasty | fortunate/splendid/promising",
+    "Mnemonic": "Remember how 上手 means that you're <vocabulary>good at</vocabulary> something? Well, this word uses the exact same kanji, and means the exact same thing!",
+    "ReadingMnemonic": "That い on the end is your clue that the reading is different, and you can forget about the readings you learned for each kanji. This is a native Japanese word, and the kanji were assigned to it based on the meaning alone. That means you just have to memorize the reading, so here's a mnemonic to help you:\n\nWhen you see that someone's <vocabulary>good at</vocabulary> something, you say, \"<reading>Ooh</reading>, <reading>my</reading> (うまい)!\" at the top of your lungs. Try it! Think of something that impresses you and say \"ooh my!\" out loud.",
+    "Audio": [
+      {
+        "FileName": "Wani_9238_うまい_male.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "Wani_9238_うまい_female.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "fd19d3c2-b245-450f-b3f8-72846f7816d4",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

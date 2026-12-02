@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "嘘",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "lie/fib/falsehood/untruth | <tag>col:</tag>no-way!/unbelievable! | mistake/error | unwise-move/bad-decision",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "うそ"
+  ],
+  "PartsOfSpeech": [
+    "no-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "噓",
+      "IsOwned": false
+    },
+    {
+      "Text": "うそ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ウソ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 105,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "lie/fib/falsehood/untruth | mistake/error | unwise-move/bad-decision | no-way!/unbelievable!/really?!",
+    "Mnemonic": "The kanji and the word are exactly the same. A <kanji>lie</kanji> is a <vocabulary>lie</vocabulary>!",
+    "ReadingMnemonic": "Since this word is made up of a single kanji, it probably uses the kun'yomi reading. You learned with reading with the kanji, so you should be able to read it already!",
+    "Audio": [
+      {
+        "FileName": "嘘_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "嘘_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "03dbe87e-58b1-42cd-9242-8ca666feb8eb",
+  "Tags": [
+    "source::wani::level::41"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "Question": {
+    "Text": "つける",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} attach/connect | add | wear | arrive | mark | make-an-entry",
+  "Explanation": "to to attach/affix/add/apply/connect\ninterpreted very broadly and abstractly",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つける"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "付ける",
+      "IsOwned": false
+    },
+    {
+      "Text": "点ける",
+      "IsOwned": false
+    },
+    {
+      "Text": "附ける",
+      "IsOwned": false
+    },
+    {
+      "Text": "着ける",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 164,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "付く",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>付ける</ja></tag>:: to{} attach/join/add/append/affix/stick/glue/fasten/sew-on/apply-(ointment) | furnish-(a-house-with) | wear/put-on | keep-a-diary/make-an-entry | appraise/set-(a-price) | allot/budget/assign | bring-alongside | place-(under-guard-or-doctor) | follow/shadow | load/give-(courage-to) | keep-(an-eye-on) | establish-(relations-or-understanding) | turn-on-(light) | produce-flowers/produce-fruit\n<tag><ja>点ける</ja></tag>:: to{} turn-on/switch-on/light-up",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>attach</kanji> so the verb version is <vocabulary>to attach something</vocabulary>.",
+    "ReadingMnemonic": "The reading is actually the same as the one you learned with the kanji, meaning you should be able to read this one just fine.",
+    "Audio": [
+      {
+        "FileName": "付ける_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "付ける_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ff809416-6fe0-45b7-b88f-a87f382de36c",
+  "Tags": [
+    "-::vocab::is-ichidan-hiding-godan-potential",
+    "source::wani::level::07"
+  ]
+}

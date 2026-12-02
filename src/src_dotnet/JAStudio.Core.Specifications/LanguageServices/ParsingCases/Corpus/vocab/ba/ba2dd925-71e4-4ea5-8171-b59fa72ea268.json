@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "無い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "is-not/doesn't-exist | unowned | impossible/won't-happen",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ない"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ない",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 106,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "irrealis"
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "nonexistent/not-being-(there) | unowned/not-had/unpossessed | unique | not/impossible/won't-happen | not | to-not-be/to-have-not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_ない_ない_2023-07-20-04-41-08.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ba2dd925-71e4-4ea5-8171-b59fa72ea268",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

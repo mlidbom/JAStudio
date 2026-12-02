@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "おうと思う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: think-{\"I-will\"/\"I'm-going-to\"}/{intend/decide}-to/think-about-doing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "おう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "と思う",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "おうとおもう"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-f636786b312de9fe97648b57fae6a0e30b20461e946483b1eba14282.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ようと思う",
+      "IsOwned": false
+    },
+    {
+      "Text": "うと思う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 83,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "forbidden",
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "7584aec6-a266-4af7-aa48-b8035c47f426",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

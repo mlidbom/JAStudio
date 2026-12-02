@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
@@ -18,7 +19,7 @@ public record ChangedNotes(NotesOfOneType Vocab, NotesOfOneType Kanji, NotesOfOn
    /// <summary>The notes of <paramref name="collection"/> among <paramref name="idsOfTheChangedNotes"/>, listing at most <paramref name="maxNotesListedPerType"/> of each type.</summary>
    public static ChangedNotes In(JPCollection collection, IReadOnlyList<Guid> idsOfTheChangedNotes, int maxNotesListedPerType)
    {
-      var notesById = idsOfTheChangedNotes.ToDictionary(it => it, it => collection.NoteFromNoteId(new NoteId(it)));
+      var notesById = idsOfTheChangedNotes.ToDictionary(it => it, it => collection.NoteFromNoteId(new EntityId(it)));
       var changedNotes = notesById.Values.OfType<JPNote>().ToList();
 
       return new ChangedNotes(NotesOfOneType.Of(changedNotes.OfType<VocabNote>(), maxNotesListedPerType),

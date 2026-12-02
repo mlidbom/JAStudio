@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "播く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} sow/plant | sow-seeds-of-X | scatter/sprinkle",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "まく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "b6a0b3133ad8260d8b09077168bc23ac.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "蒔く",
+      "IsOwned": false
+    },
+    {
+      "Text": "撒く",
+      "IsOwned": false
+    },
+    {
+      "Text": "まく",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "68700e50c8dda3f70104ce50fc295284.jpg"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} sow/plant/seed | sow-(the-seeds-of;-e.g.-conflict) | sprinkle-(gold-or-silver-powder-on-lacquerware)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "c41f67b9-19b6-4b76-8099-1f2b8307d4ea",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

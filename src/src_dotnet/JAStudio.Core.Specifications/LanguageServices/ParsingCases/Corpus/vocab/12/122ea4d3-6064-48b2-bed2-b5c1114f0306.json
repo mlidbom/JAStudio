@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "止む",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: cease/stop/be-over / subside/die-down",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "やむ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "已む",
+      "IsOwned": false
+    },
+    {
+      "Text": "罷む",
+      "IsOwned": false
+    },
+    {
+      "Text": "やむ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 126,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "止める",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: cease/stop/be-over",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "02a1c1d02bbb109a57a7e246f4006ce3.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "04ef8847586f68ba6c16a19e45de75d9.jpg"
+      }
+    ]
+  },
+  "Id": "122ea4d3-6064-48b2-bed2-b5c1114f0306",
+  "Tags": [
+    "source::core2000::step09"
+  ]
+}

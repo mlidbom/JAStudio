@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "しまう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} finish/stop/end | close-down | put:away/back | <tag>て:</tag>do-{unfortunately | accidentally}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "しまう"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "了う",
+      "IsOwned": false
+    },
+    {
+      "Text": "蔵う",
+      "IsOwned": false
+    },
+    {
+      "Text": "仕舞う",
+      "IsOwned": false
+    },
+    {
+      "Text": "終う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 703,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{}{finish/stop/end/put-an-end-to/bring-to-a-close} | to{}{close-(a-business,-etc.)/close-down/shut-down/shut-up} | to{}{put-away/put-back/keep/store} | to{?}{do-completely/finish} | to{?}{do-accidentally/do-without-meaning-to/happen-to-do}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "d3c1ab899ca7d8d206f2817aa1396c51.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "49a757e5-352c-4526-a118-c665361fea66",
+  "Tags": [
+    "source::core2000::step10"
+  ]
+}

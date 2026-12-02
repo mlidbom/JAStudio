@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
 using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;
 
@@ -12,7 +12,7 @@ public partial class PretendAnki
    {
       readonly List<CardStudyingStatus> _suspendedCards = [];
 
-      public StudyNote(long ankiNoteId, NoteId? corpusNoteId, IReadOnlyDictionary<string, string> fields)
+      public StudyNote(long ankiNoteId, EntityId? corpusNoteId, IReadOnlyDictionary<string, string> fields)
       {
          AnkiNoteId = ankiNoteId;
          CorpusNoteId = corpusNoteId;
@@ -22,7 +22,7 @@ public partial class PretendAnki
       public long AnkiNoteId { get; }
 
       /// <summary>The id of the corpus note it is, or null when it holds no corpus note's id.</summary>
-      public NoteId? CorpusNoteId { get; }
+      public EntityId? CorpusNoteId { get; }
 
       /// <summary>Its fields, by their names in Anki.</summary>
       public IReadOnlyDictionary<string, string> Fields { get; set; }

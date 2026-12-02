@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "でかい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "huge/big/gargantuan",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "でかい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "デッカい",
+      "IsOwned": false
+    },
+    {
+      "Text": "デカい",
+      "IsOwned": false
+    },
+    {
+      "Text": "でっかい",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 46,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "huge/big/gargantuan",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_でかい_でかい_2023-09-07-07-58-41.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "0de5ca3b-aadf-4d6c-b65b-de72e6747450",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

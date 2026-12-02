@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "感じる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} feel/sense/experience",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かんじる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 119,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{?}{feel/sense/experience}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>feeling</kanji> so the verb vocab version is <vocabulary>to feel</vocabulary>.",
+    "ReadingMnemonic": "Guess what? Even though this would use the vocab kun'yomi reading, usually, the readings for both on'yomi and kun'yomi on this kanji are the same, meaning you can read this word no matter what. Feeling better now?",
+    "Audio": [
+      {
+        "FileName": "感じる_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "感じる_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "7726ca8e-62d8-4c50-a29e-a42b75d03171",
+  "Tags": [
+    "source::wani::level::13"
+  ]
+}

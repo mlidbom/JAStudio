@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "撒く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} scatter/sprinkle/strew | distribute/spread | give-the-slip/lose",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "まく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "b6a0b3133ad8260d8b09077168bc23ac.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "蒔く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "68700e50c8dda3f70104ce50fc295284.jpg"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "まく",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} scatter/sprinkle/strew | distribute-(handbills,-etc.)/spread-(rumours,-etc.) | give-the-slip/throw-off/shake-off/lose",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "81020a41-d636-4ee9-a158-2443d8750482",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

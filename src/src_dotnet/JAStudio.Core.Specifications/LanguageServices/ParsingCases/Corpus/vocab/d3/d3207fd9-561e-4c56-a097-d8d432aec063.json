@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "感じ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "feeling/sensation | impression/sentiment/feeling",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かんじ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 102,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "feeling/sense/impression",
+    "Mnemonic": "This is a noun version of the kanji <kanji>feeling</kanji>. What is that? It's a <vocabulary>feeling</vocabulary> as well.",
+    "ReadingMnemonic": "The reading for both on'yomi and kun'yomi of this kanji are the same, actually. So long as you learned the reading that was with the kanji, you can't go wrong. Feel good?",
+    "Audio": [
+      {
+        "FileName": "感じ_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "感じ_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "d3207fd9-561e-4c56-a097-d8d432aec063",
+  "Tags": [
+    "source::wani::level::13"
+  ]
+}

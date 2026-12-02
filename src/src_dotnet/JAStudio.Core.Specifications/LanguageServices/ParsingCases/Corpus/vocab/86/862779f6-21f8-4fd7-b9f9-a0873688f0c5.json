@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "作る",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} make/produce/build | grow/raise/cultivate | fabricate/feign ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つくる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "造る",
+      "IsOwned": false
+    },
+    {
+      "Text": "創る",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 268,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} make/produce/manufacture/build/construct | prepare-(food)/brew-(alcohol) | raise/grow/cultivate/train | till | draw-up-(a-document)/make-out/prepare/write | create-(an-artistic-work,-etc.)/compose | coin-(a-phrase)/organize/organise/establish/found | have-(a-child) | make-up-(one's-face,-etc.) | fabricate-(an-excuse,-etc.) | give-a-(false)-appearance/feign-(a-smile,-etc.)/put-on-a-show-of-emotion | form-(a-line,-etc.) | set-(a-record) | commit-(a-sin,-etc.)",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>make</kanji>. The verb form of that is <vocabulary>to make</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou have to remember the <ja>つく</ja> portion. In order to do that let's think about something that you're going to make. Imagine something really awesome. You complete it and look at your masterpiece. It's amazing. You realize right then and there that it's <reading>too coo</reading>l (<ja>つく</ja>) for the general public to see. You proceed to smash it. It's way too cool.",
+    "Audio": [
+      {
+        "FileName": "作る_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "作る_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "862779f6-21f8-4fd7-b9f9-a0873688f0c5",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "まく",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag><ja>播く</ja>:</tag>to{} sow/plant | sow-seeds-of-X | scatter/sprinkle\n<tag><ja>撒く</ja>:</tag>to{} scatter/sprinkle/strew | distribute/spread | give-the-slip/lose\n<tag><ja>巻く</ja>:</tag>to: wind/coil/wrap | envelop/shroud ...\n",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "まく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "蒔く",
+      "IsOwned": false
+    },
+    {
+      "Text": "播く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "撒く",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>撒く</ja></tag>:: to{} scatter/sprinkle/strew | distribute-(handbills,-etc.)/spread-(rumours,-etc.) | give-the-slip/throw-off/shake-off/lose\n<tag><ja>蒔く</ja></tag>:: to{} sow/plant/seed | sow-(the-seeds-of;-e.g.-conflict) | sprinkle-(gold-or-silver-powder-on-lacquerware)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "b6a0b3133ad8260d8b09077168bc23ac.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "68700e50c8dda3f70104ce50fc295284.jpg"
+      }
+    ]
+  },
+  "Id": "a7f2a1fb-d633-4a81-b440-515b4068b85a",
+  "Tags": [
+    "source::core2000::step10"
+  ]
+}

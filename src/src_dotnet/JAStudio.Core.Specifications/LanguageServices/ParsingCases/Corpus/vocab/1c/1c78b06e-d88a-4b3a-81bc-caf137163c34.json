@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "以外",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "other-than/except-for",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いがい"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 38,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "しか",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "with-the-exception-of/excepting",
+    "Mnemonic": "<kanji>Compared with</kanji> this, it's <kanji>outside</kanji> what you wanted. You'll have anything <vocabulary>other than</vocabulary> that.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
+      {
+        "FileName": "以外_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "以外_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "1c78b06e-d88a-4b3a-81bc-caf137163c34",
+  "Tags": [
+    "source::wani::level::07"
+  ]
+}

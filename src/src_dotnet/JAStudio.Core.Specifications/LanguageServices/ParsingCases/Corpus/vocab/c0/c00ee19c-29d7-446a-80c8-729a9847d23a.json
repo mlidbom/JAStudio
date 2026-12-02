@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "思う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} think/reckon | judge/assess | imagine/suppose | plan-to  | expect ..",
+  "Explanation": "the everyday variation of the word, not fancy or poetic etc",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おもう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "惟う",
+      "IsOwned": false
+    },
+    {
+      "Text": "念う",
+      "IsOwned": false
+    },
+    {
+      "Text": "懐う",
+      "IsOwned": false
+    },
+    {
+      "Text": "想う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1128,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} think/consider/believe/reckon | think-(of-doing)/plan-(to-do) | judge/assess/regard | imagine/suppose/dream | expect/look-forward-to | feel/be-(in-a-state-of-mind)/desire/want | recall/remember",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>think</kanji> so the verb version is <vocabulary>to think</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You learned that reading with this kanji, but here's a reminder of the mnemonic just in case: \n\nYou have to remember the <ja>おも</ja> part to read this word. To do this, though, you'll have <vocabulary>to think</vocabulary> about that guy... hmm... what was his name? He's on The Simpsons... he's the bartender? I think? <reading>Oh! Moe</reading> (<ja>おも</ja>) is his name! Thank you. Now I remember.\n\nIf you don't know Moe from the Simpsons use a different Moe, perhaps the one from the Three Stooges? You should be able to come up with one.",
+    "Audio": [
+      {
+        "FileName": "思う_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "思う_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c00ee19c-29d7-446a-80c8-729a9847d23a",
+  "Tags": [
+    "source::lyrics::未来のひとへ",
+    "source::wani::level::06"
+  ]
+}

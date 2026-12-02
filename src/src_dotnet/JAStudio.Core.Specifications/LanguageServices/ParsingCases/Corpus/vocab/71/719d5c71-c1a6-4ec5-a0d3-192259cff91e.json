@@ -1,0 +1,74 @@
+{
+  "Question": {
+    "Text": "たとえ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "even-if/no-matter-(what)/if/though/although/supposing/supposing-that/-ever",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "たとえ"
+  ],
+  "PartsOfSpeech": [
+    "adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "縦令",
+      "IsOwned": false
+    },
+    {
+      "Text": "縦え",
+      "IsOwned": false
+    },
+    {
+      "Text": "たとい",
+      "IsOwned": false
+    },
+    {
+      "Text": "仮令",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "even-if/no-matter-(what)/if/though/although/supposing/supposing-that/-ever",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-03-14-21-31-32-782.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "719d5c71-c1a6-4ec5-a0d3-192259cff91e",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

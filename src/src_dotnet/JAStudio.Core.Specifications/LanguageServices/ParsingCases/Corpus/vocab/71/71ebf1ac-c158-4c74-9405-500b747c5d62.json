@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "られる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: be-{able/possible}-to-_ | {get/be}-_ | <tag>{{honorific/formality}-marker}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "られる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "ATTS られる (azure microsoft server speech text to speech voice (ja-jp daichineural)).mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "えられる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 630,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=cvV6d-RETs8&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=16\">Receiving, NOT Passive: Cure dolly</a> # <a href=\"https://www.youtube.com/watch?v=LCvGHWbhDKw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=22\">Causative and Receiving(Passive): Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "あれる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "えれる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "れる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "indicates-passive-voice-(incl.-the-\"suffering-passive\") | indicates-the-potential-form | indicates-spontaneous-occurrence | used-as-an-honorific-for-others'-actions",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "71ebf1ac-c158-4c74-9405-500b747c5d62",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

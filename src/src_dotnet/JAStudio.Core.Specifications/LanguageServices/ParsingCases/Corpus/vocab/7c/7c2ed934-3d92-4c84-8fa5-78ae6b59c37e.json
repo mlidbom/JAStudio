@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "構う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: mind/be-concerned | be-{an-issue/a-problem} | interfere/meddle",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かまう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "かまう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 62,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{?}{mind/care-about/be-concerned-about/have-a-regard-for} | to:{be-an-issue/matter/create-inconvenience} | to{?}{keep-company/care-for/look-after/entertain/pay-attention-to/spend-time-with} | to:{interfere-with/meddle-in} | to{}tease | to{}{banish/prohibit}",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>care</kanji> so the verb vocab version is <vocabulary>to care about</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: Do you care a lot about grammar? I don't care, unless it has to do with <reading>comma</reading>s (<ja>かま</ja>). Then I do flip out.",
+    "Audio": [
+      {
+        "FileName": "構う_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "構う_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "7c2ed934-3d92-4c84-8fa5-78ae6b59c37e",
+  "Tags": [
+    "source::wani::level::25"
+  ]
+}

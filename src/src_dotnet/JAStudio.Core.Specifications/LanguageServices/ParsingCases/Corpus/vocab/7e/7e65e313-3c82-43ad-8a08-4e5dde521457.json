@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "見付ける",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{}  find/locate | discover/come-across/find",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "見",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "付ける",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "みつける"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "見附ける",
+      "IsOwned": false
+    },
+    {
+      "Text": "見つける",
+      "IsOwned": false
+    },
+    {
+      "Text": "見附る",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} discover/find-(e.g.-an-error-in-a-book)/come-across/detect/spot | locate/find-(e.g.-something-missing)/find-fault | to-be:used-to-seeing/familiar-with",
+    "Mnemonic": "You know that <ja>付ける</ja> means \"to attach\" and that <ja>見</ja> means \"see.\" So, when you attach your seeing to something, it's like you're looking around trying <vocabulary>to find</vocabulary> something. When you find what you're looking for, imagine your eyeballs flying out and attaching to that item, then yelling \"I FOUND IT!\"\n\nYou'll usually see this word with the <ja>付</ja> in kana, so <ja>見つける</ja>.",
+    "ReadingMnemonic": "The readings come from <ja>見る</ja> and <ja>付ける</ja>. If you use those readings, you'll be able to read this word too.",
+    "Audio": [
+      {
+        "FileName": "見付ける_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "見付ける_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "7e65e313-3c82-43ad-8a08-4e5dde521457",
+  "Tags": [
+    "source::wani::level::09"
+  ]
+}

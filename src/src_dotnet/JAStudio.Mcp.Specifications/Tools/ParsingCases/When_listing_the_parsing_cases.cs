@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
 using JAStudio.Mcp.Tools.ParsingCases;
@@ -16,17 +18,21 @@ namespace JAStudio.Mcp.Specifications.Tools.ParsingCases;
 /// </summary>
 public class When_listing_the_parsing_cases : McpServerSpecification
 {
-   protected readonly SentenceNote Sentence;
+   protected readonly ITaggregateReference<SentenceNote> SentenceReference;
+   protected SentenceNote Sentence => SentenceReference.Current;
 
    public When_listing_the_parsing_cases()
    {
       CreateVocab("走る", "to-run", "はしる");
       CreateVocab("ている", "is-doing", "ている");
       CreateSentence("毎日走る");
-      Sentence = CreateSentence("毎日走っている");
-      Sentence.MarkAsAParsingCase();
-      Sentence.NameTheParsingCase("the progressive");
-      Sentence.SayWhyItIsAParsingCase("ている was matched as て and いる");
+      SentenceReference = CreateSentence("毎日走っている").Reference();
+      Sentence.Edit(it =>
+      {
+         it.MarkAsAParsingCase();
+         it.NameTheParsingCase("the progressive");
+         it.SayWhyItIsAParsingCase("ている was matched as て and いる");
+      });
    }
 
    protected ParsingCasesListed List(bool includingThoseThatParseAsExpected = false, int maxDifferencesListedForEachCase = ParsingCaseTools.DifferencesListedForEachCaseByDefault) =>
@@ -48,7 +54,7 @@ public class When_listing_the_parsing_cases : McpServerSpecification
          readonly ParsingCaseListed _case;
          public including_those_that_parse_as_expected() => _case = List(includingThoseThatParseAsExpected: true).Cases.Single();
 
-         [XF] public void the_case_is_listed_with_the_id_of_its_sentence() => _case.SentenceId.Must().Be(Sentence.GetId().ToString());
+         [XF] public void the_case_is_listed_with_the_id_of_its_sentence() => _case.SentenceId.Must().Be(Sentence.Id.ToString());
          [XF] public void the_case_is_listed_with_its_sentence() => _case.Sentence.Must().Be("毎日走っている");
          [XF] public void the_case_is_listed_with_its_name() => _case.Name.Must().Be("the progressive");
          [XF] public void the_case_is_listed_with_its_why() => _case.Why.Must().Be("ている was matched as て and いる");
@@ -74,7 +80,7 @@ public class When_listing_the_parsing_cases : McpServerSpecification
    {
       public after_its_displayed_vocab_are_verified_and_then_a_vocab_is_added_that_the_breakdown_displays()
       {
-         Sentence.SetTheVerdictOnTheDisplayedVocab(Verdict.Verified);
+         Sentence.Edit(it => it.SetTheVerdictOnTheDisplayedVocab(Verdict.Verified));
          CreateVocab("毎日", "every-day", "まいにち");
       }
 

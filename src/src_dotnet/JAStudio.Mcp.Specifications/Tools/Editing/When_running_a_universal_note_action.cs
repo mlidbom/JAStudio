@@ -1,7 +1,7 @@
 using System.Collections.Generic;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Mcp.Tools.Editing;
@@ -19,12 +19,12 @@ public class When_running_a_universal_note_action : McpServerSpecification
 
    public When_running_a_universal_note_action() => Vocab = WithAStudyNote(CreateVocab("勉強", "study", "べんきょう"));
 
-   protected CallToolResult Run(string tool) => CallTool(tool, new Dictionary<string, object?> { ["noteId"] = Vocab.GetId().ToString() });
+   protected CallToolResult Run(string tool) => CallTool(tool, new Dictionary<string, object?> { ["noteId"] = Vocab.Id.ToString() });
 
-   protected CallToolResult Delete(string? ankiNote) => CallTool("delete_a_note", new Dictionary<string, object?> { ["noteId"] = Vocab.GetId().ToString(), ["ankiNote"] = ankiNote });
+   protected CallToolResult Delete(string? ankiNote) => CallTool("delete_a_note", new Dictionary<string, object?> { ["noteId"] = Vocab.Id.ToString(), ["ankiNote"] = ankiNote });
 
    /// <summary>The id of the vocab the collection holds by <see cref="Vocab"/>'s id, or null when it holds none: data a failure message shows.</summary>
-   protected NoteId? TheIdOfTheVocabTheCollectionHolds() => GetService<JPCollection>().Vocab.WithIdOrNone(Vocab.GetId())?.GetId();
+   protected EntityId? TheIdOfTheVocabTheCollectionHolds() => GetService<JPCollection>().Vocab.WithIdOrNone(Vocab.Id)?.Id;
 
    public class deleting_the_vocab_which_has_an_Anki_note
    {

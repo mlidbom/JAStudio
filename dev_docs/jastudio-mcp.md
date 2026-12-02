@@ -115,8 +115,14 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     with, the gateway, exits.
 - **The live JAStudio, the one Magnus works in,** runs the same server (`LiveJAStudioMcpServer`), inside Anki (started
   from `JAStudioAnkiAppRoot`) and in the standalone JAStudio (`StandaloneJAStudio`):
-  - **It starts once the collection has loaded for the first time,** on a port the system picks, so its tools never see
-    a collection still loading at startup, and stops as the JAStudio stops.
+  - **It starts as the JAStudio starts, before the collection has loaded,** on a port the system picks, so that the
+    tools that diagnose a load that fails are there when one does (Magnus, 2026-11-17). It stops as the JAStudio stops.
+  - **Until a load of the collection has succeeded, the tools that read the notes answer with why there are none to use
+    yet** (`ToolsThatReadTheNotes`, `JPCollection.WhyItHasNoNotesToUseYet`): JAStudio hasn't loaded the collection yet,
+    or its load failed, with the exception. They'd otherwise answer from a collection still loading, or from none. The
+    tools marked `WorksWithoutTheNotes` run anyway: `reload_the_collection`, `fast_forward_the_corpus_checkout`,
+    `list_changed_notes`, `diff_the_changed_notes`, `describe_collection`, which says why too, `describe_memory` and
+    `describe_what_the_heap_holds`.
   - **Anki takes in the server's assemblies** because `JAStudio.Anki.PythonInterop` copies its NuGet assemblies to its
     output (`CopyLocalLockFileAssemblies`), which `copy_runtime_binaries.py` copies Anki's runtime from. That added
     exactly the MCP SDK's assemblies and `JAStudio.Mcp.dll`, and changed none Anki already had (checked 2026-11-09).
@@ -193,8 +199,9 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     Before, every source checkout got such a worktree, made from its own corpus clone: a linked worktree's clone isn't
     Magnus's, so its commits never reached his checkout without a fetch. The Anki profile is by default the one whose
     collection file was written last.
-  - **Restarting takes about 7 seconds** when the build is up to date. The first load on a corpus checkout takes about
-    20, since it builds the checkout's `snapshot.bin` caches.
+  - **Restarting takes about 11 seconds** when the build is up to date. The first load on a corpus checkout takes longer,
+    up to about 45 seconds when the system hasn't read the notes' files yet, since it reads every file and writes the
+    memory image state store's cache of them (`.state-store` in the corpus checkout).
 
 ### Connecting waits for the server's first answer (2026-11-15)
 
@@ -366,16 +373,16 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
   - **Built:** `get_the_editable_fields_of_a_note` lists a note's editable fields, with their values, and `edit_a_note`
     writes any of them, then does what the editor does after a change: reparses the sentences that may contain a vocab
     when a field written changes how sentences parse, then updates the note's generated data. A field is named by its
-    path in the note as the corpus stores it, as `get_note` and the note diff show it: `corpusAnswer`,
-    `matching.requiredOrForbidden.surface`, or, for a flag in a list of flags, `matching.flags.isPoisonWord`. They
+    path in the note as the corpus stores it, as `get_note` and the note diff show it: `CorpusAnswer`,
+    `Matching.RequiredOrForbidden.surface`, or, for a flag in a list of flags, `Matching.Flags.isPoisonWord`. They
     replaced the single-edit tools for a vocab's readings, parts of speech and matching flags.
   - **The plan, in increments:**
     1. The vocab's fields, and its editor's tabs built from them. **Done.**
     2. The kanji's and the sentence's fields the same way, replacing the kanji's readings tools. **Done.**
     3. What the notes' menus do:
        - **Done:** the fields the menus edit, as editable fields like any other, after those of the editor: a vocab's
-         related vocab (`relatedVocab.synonyms` and the rest) and a sentence's configuration
-         (`configuration.highlightedWords`, `configuration.incorrectMatches`, `configuration.hiddenMatches`). A set of
+         related vocab (`RelatedVocab.Synonyms` and the rest) and a sentence's configuration
+         (`Configuration.HighlightedWords`, `Configuration.IncorrectMatches`, `Configuration.HiddenMatches`). A set of
          them (`EditableSetField`) is written as the menus change it, one item at a time through the note's own
          operations, so what those do besides happens too: a synonym added links back, a perfect synonym gets the
          vocab's answer, an incorrect match reparses the sentence. Since a write can change other fields of the note,
@@ -434,6 +441,11 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
     on a clean checkout, the notes whose files then change are those JAStudio would write differently from their files.
     Built 2026-11-10 for slice 9, to see what a change to how notes are stored does to the files, and to check a
     migration: after it, saving every note must change nothing. Meant for the headless JAStudio's own worktree.
+  - `find_what_copies_of_the_notes_lose` copies every note through its snapshot, as Compze's memory image state store makes the copy a
+    unit of work changes, and compares the note with its copy field by field, with Compze's `SnapshotRoundTrip`: what a
+    copy loses is lost at the note's next edit. Reports each field that differs, with how many notes it differs in.
+    Built 2026-11-16 for the migration of the notes to the state store (`dev_docs/taggregates/shared/the-migration.md`),
+    to run after each change to what the notes hold: the whole corpus takes about a second.
   - `list_changed_notes` gives the notes whose files in the corpus checkout differ from its git `HEAD`, by note type, from
     `git status`. How each changed is what `diff_the_changed_notes` shows.
   - `reload_the_collection` loads the collection again from the corpus checkout, and reports the notes it found changed

@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "ね",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>s.end:</tag>right?/see?/please?/<primary>no?</primary> | <tag>int:</tag>hey!/say! | no",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ね"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "expression",
+    "i-adjective",
+    "interjection",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ねえ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねー",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねぇ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2673,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=IWEok4Ivfyc\">CD:Sentence ender particles: ne, yo. na, kana, yone</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "StartsInAGodanImperative"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "right?/don't-you-think | hey/come-on/listen\nnonexistent/not-being-(there)/not-having | not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_ね_ね_2023-08-19-03-33-49.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b85b71b0-b473-4af5-bfa2-f0d824577845",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "すんな",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "don't",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "すん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "な",
+        "Disambiguation": "dict"
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "すんな"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-b143d0e8bfbffa488584012ef698104628d64f32fb8100761572cd53.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "すな",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "don't",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "4f185175-9295-474e-b1ff-e6a072f0799c",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

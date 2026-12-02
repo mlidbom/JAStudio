@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "色々",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "various/all-sorts-of/variety-of | <tag>と:</tag>in-various-ways/variously <tag>arch:</tag>various-colors",
+  "Explanation": "-",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いろいろ"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "na-adjective",
+    "no-adjective",
+    "noun",
+    "to-adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "いろいろ",
+      "IsOwned": false
+    },
+    {
+      "Text": "色色",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 132,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "various/all-sorts-of/variety-of | various-colors-(colours)",
+    "Mnemonic": "This is the kanji <kanji>color</kanji> repeated twice (the <ja>々</ja> character just repeats the kanji before it). When you have colors and colors and colors, you have a lot of variety. That's why this word means <vocabulary>various</vocabulary>.",
+    "ReadingMnemonic": "The reading for this kanji is just the kun'yomi reading twice. Since you've learned the kun'yomi reading already, you should be able to read this word as well. Nothing tricky about it.",
+    "Audio": [
+      {
+        "FileName": "色々_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "色々_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "383187db-2cfd-4c9d-bf61-d50195e6d325",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

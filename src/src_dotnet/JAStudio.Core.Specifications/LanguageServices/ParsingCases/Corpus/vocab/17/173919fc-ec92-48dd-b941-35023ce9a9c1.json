@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "入る",
+    "Disambiguation": "masu"
+  },
+  "CorpusAnswer": "<read>いる:</read><tag>masu:</tag> to: do-{fully/intently/sincerely} | {reach/enter}-state-_-completely",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-df6cd45316c37abfd8279473e39c4318bf7bb3a61eaa50b8521504fa.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "這入る",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "masuStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: get-in/go-in/come-in/flow-into/set/set-in",
+    "Mnemonic": "This vocab word has okurigana, which is the hiragana part that comes after the kanji. When a vocab's okurigana makes an \"<ja>う</ja>/oo\" sound (in this case, we have a <ja>る</ja>), it's often going to be a verb. So in this case, the kanji <ja>入</ja> is <kanji>enter</kanji>. The vocab <ja>入る</ja> is <vocabulary>to enter</vocabulary>. We're just taking the kanji and using it in a verb! ",
+    "ReadingMnemonic": "When a vocab is a single kanji with okurigana, chances are it's going to be the kun'yomi reading, which you don't usually learn in the kanji (you usually learn the on'yomi reading). So, let's learn the kun'yomi reading for this word using its meaning.\n\nWhen you <vocabulary>enter</vocabulary> the room, what do you do? You say \"<reading>Hi</reading>\" (<ja>はい</ja>) to everyone to the point of absurdity. \"Hi there. Oh hi Frank. Oh hi there Susan. Oh hi there lamp.\"",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "173919fc-ec92-48dd-b941-35023ce9a9c1",
+  "Tags": [
+    "source::wani::level::01"
+  ]
+}

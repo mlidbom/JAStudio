@@ -1,0 +1,66 @@
+{
+  "Question": {
+    "Text": "ら",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>suff:</tag> _-and-company | <tag>{nominalizing}</tag> | or-so/about",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ら"
+  ],
+  "PartsOfSpeech": [
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "yomichan_audio_ら_等_2023-09-09-08-04-18.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "等",
+      "IsOwned": false
+    },
+    {
+      "Text": "〜等",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 161,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>等</ja></tag>:: pluralizing-suffix | or-so/rough-indicator-of-direction,-location,-amount,-etc. | nominalizing-suffix\n<read>にし</read>|<read>ら</read>:<tag><ja>螺</ja></tag>:: small-spiral-shelled-snail/spiral-shellfish",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "81c03bc3-becb-4608-b45a-6524e94e19d5",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

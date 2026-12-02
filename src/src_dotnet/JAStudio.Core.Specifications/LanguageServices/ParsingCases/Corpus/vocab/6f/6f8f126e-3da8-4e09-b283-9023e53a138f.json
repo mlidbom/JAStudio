@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "にして",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{turn-into/decide-on/be}-and | as-_ | (even)-{as/turned-into/at-_-stage}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "にする",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "にして"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 232,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "only/just-because | although/even | at-(place,-time)/in-(time-span) | and-then/moreover/furthermore",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-07-04-01-29-11-935.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6f8f126e-3da8-4e09-b283-9023e53a138f",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

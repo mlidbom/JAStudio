@@ -1,0 +1,108 @@
+{
+  "Question": {
+    "Text": "て",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "and | then\n<tag>s.end</tag>: did-and-.../<tag>{you-figure-out-the-rest}</tag> | please-_/_!/<tag>{imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "て"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 11649,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=uoj5l8-Ppws&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=83\">Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "surface": {
+                "endsWithOneOf": [
+                  "く"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "firstToken": {
+            "fact": "teFormStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "いで",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んで",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "いで",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んで",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "って",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "で",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "<read>って</read>|<read>て</read>:: you-said/he-said/she-said/they-said | if-...-then | do-you-seriously-think-that | I-already-told-you/you-should-know-by-now-that/of-course | the-said-.../said-... | says-that-... | I-hear-that-... | as-for-the-term-... | as-for-...\nindicates-continuing-action",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_て_て_2023-07-16-00-53-44.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "0ecc9765-a0fe-4d19-9237-ef65054420fb",
+  "Tags": [
+    "-::vocab::matching::uses::prefix-is-not",
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "Question": {
+    "Text": "と",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "if/when | and/with | compared-to | <tag>{quote}</tag>/\"_\" | as | <tag>{adverb}</tag>/ly/ish",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "と"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "noun",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 4869,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.japanesewithanime.com/2019/09/to-particle.html?m=1\">と Particle | Japanese with Anime</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "って",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "if/when | and | with | used-for-quoting-(thoughts,-speech,-etc.) | promoted-pawn | indicates-a-question",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_と_と_2023-07-19-04-13-48.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "56979285-581f-4cba-b839-889bc5ce98aa",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

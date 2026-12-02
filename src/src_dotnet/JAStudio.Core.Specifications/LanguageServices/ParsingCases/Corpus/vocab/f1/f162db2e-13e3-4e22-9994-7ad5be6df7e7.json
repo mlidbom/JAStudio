@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "黙れ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "shut-up!/be-quiet! | <tag>stem:</tag>to-be-able-to-be-quiet",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "黙る",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "え",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "A_Girls'_Last_Tour_S01_05_0.03.23.828-0.03.24.662.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "StartsInAGodanImperative"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "f162db2e-13e3-4e22-9994-7ad5be6df7e7",
+  "Tags": [
+    "source::jastudio",
+    "tmp::godan_imperative"
+  ]
+}

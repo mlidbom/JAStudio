@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "ばら撒く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} hand-out/pass-around | spread/scatter/disseminate/broadcast | spend-recklessly",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "散",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "撒く",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ばらまく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-5ebf257917b142c99acbd9ee7e24aad25daac8fa4a26156de3f81dc9.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "散播く",
+      "IsOwned": false
+    },
+    {
+      "Text": "散蒔く",
+      "IsOwned": false
+    },
+    {
+      "Text": "ばらまく",
+      "IsOwned": false
+    },
+    {
+      "Text": "ばら蒔く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} scatter/disseminate-(e.g.-a-rumor)/spread-(e.g.-germs)/broadcast | distribute-widely-(e.g.-leaflets)/hand-out-freely/spend-recklessly",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "91775749-6d87-437a-87a9-cd72bb447864",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

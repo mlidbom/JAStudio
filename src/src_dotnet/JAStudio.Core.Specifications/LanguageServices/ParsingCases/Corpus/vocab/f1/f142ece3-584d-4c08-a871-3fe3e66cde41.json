@@ -1,0 +1,90 @@
+{
+  "Question": {
+    "Text": "着く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "arrive-at | sit-on/sit-at | to: <tag>(<ja>付く</ja>: to-be:attached/connected)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "つく",
+      "IsOwned": false
+    },
+    {
+      "Text": "付く",
+      "IsOwned": false
+    },
+    {
+      "Text": "点く",
+      "IsOwned": false
+    },
+    {
+      "Text": "就く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 44,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "ogp.webp",
+      "AltText": "海外旅行で国際線は何時間前に空港に着くべき？空港での過ごし方や注意点も紹介｜みんなでつくる！暮らしのマネーメディア みんなのマネ活"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "書く",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: arrive-at/reach | sit-on/sit-at-(e.g.-the-table)",
+    "Mnemonic": "This word is tough, because there's another word in this level (<ja>着る</ja>) that means \"to wear\" that is so similar. This word, however, means <vocabulary>to arrive</vocabulary>. You should have seen that meaning with the kanji <ja>着</ja> as well, so I hope that helps. To differentiate between this and <ja>着る</ja>, though, zoom in on the <ja>く</ja>. You want to be <reading>coo</reading>l (<ja>く</ja>) so you arrive to the party late.",
+    "ReadingMnemonic": "This uses a different kun'yomi reading than the one you just learned (sorry). To help you, think about this:\n\nYou wanted <vocabulary>to arrive</vocabulary> on time but you showed up late. How late were you? <reading>Two</reading> (<ja>つ</ja>) hours and two minutes late, to be exact.",
+    "Audio": [
+      {
+        "FileName": "着く_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "着く_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "f142ece3-584d-4c08-a871-3fe3e66cde41",
+  "Tags": [
+    "source::wani::level::13"
+  ]
+}

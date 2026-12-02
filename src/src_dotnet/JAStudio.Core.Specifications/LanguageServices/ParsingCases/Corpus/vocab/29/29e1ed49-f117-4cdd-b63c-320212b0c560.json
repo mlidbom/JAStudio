@@ -1,0 +1,108 @@
+{
+  "Question": {
+    "Text": "れる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "can-_/possible-to-_",
+  "Explanation": "attaches to the masu stem of ichidan verbs to form the short potential form",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "れる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-03592742e9a3435928d003df87eb0d4be893b8a4f1b2af881b54f657.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Google ja-JP-Neural2-D",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 24,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "irrealis"
+          }
+        },
+        {
+          "precedingToken": {
+            "fact": "ichidanVerb"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "〜られる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "えれる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "られる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "得る",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "あれる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "による",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "indicates-passive-voice-(incl.-the-\"suffering-passive\") | indicates-the-potential-form | indicates-spontaneous-occurrence | used-as-an-honorific-for-others'-actions",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "29e1ed49-f117-4cdd-b63c-320212b0c560",
+  "Tags": [
+    "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
+    "source::yomitan"
+  ]
+}

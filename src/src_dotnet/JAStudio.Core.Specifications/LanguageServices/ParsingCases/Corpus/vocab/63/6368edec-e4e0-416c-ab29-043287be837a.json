@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "得る",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} acquire/gain/obtain | <tag>aux:</tag>be-possible",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "える",
+    "うる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "獲る",
+      "IsOwned": false
+    },
+    {
+      "Text": "える",
+      "IsOwned": false
+    },
+    {
+      "Text": "うる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 60,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>うる</read>:: to-be-able-to-.../can-... | to-get/to-acquire/to-obtain/to-procure/to-earn/to-win/to-gain/to-secure/to-attain\n<read>える</read>:: to{} get/earn/acquire/procure/gain/secure/attain/obtain/win | understand/comprehend | receive-something-undesirable-(e.g.-a-punishment)/get-(ill) | to-be:able-to-...,-can-...",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>acquire</kanji> so the verb vocab version is <vocabulary>to acquire</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: You need <vocabulary>to acquire</vocabulary> an <reading>e</reading>lephant (<ja>え</ja>) for your elephant collection. If you don't acquire an elephant, you'll look like an idiot in front of your elephant collecting friends.",
+    "Audio": [
+      {
+        "FileName": "得る_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "得る_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6368edec-e4e0-416c-ab29-043287be837a",
+  "Tags": [
+    "source::wani::level::19"
+  ]
+}

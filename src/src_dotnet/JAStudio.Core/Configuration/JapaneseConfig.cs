@@ -1,19 +1,14 @@
 using System;
 using System.Collections.Generic;
 using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.Tessaging.TessageBus;
 
 namespace JAStudio.Core.Configuration;
 
 public class JapaneseConfig
 {
    readonly ConfigurationStore _store;
-   readonly SimpleObservable<JapaneseConfig> _changed = new();
-
-   /// <summary>
-   /// Notifies this config every time one of its values or its readings mappings change, after the change is written to its file.<br/>
-   /// It's notified on the thread that made the change.
-   /// </summary>
-   public IObservable<JapaneseConfig> Changed => _changed;
+   readonly IIndependentTeventPublisher _tevents;
 
    // Configuration value properties
    public ConfigurationValue<double> BoostFailedCardAllowedTimeByFactor { get; }
@@ -85,9 +80,10 @@ public class JapaneseConfig
       public static readonly Func<object, bool> Bool = it => (bool)it;
    }
 
-   public JapaneseConfig(ConfigurationStore store)
+   internal JapaneseConfig(ConfigurationStore store, IIndependentTeventPublisher tevents)
    {
       _store = store;
+      _tevents = tevents;
       var configDict = _store.GetConfigDict();
 
       BoostFailedCardAllowedTimeByFactor = Add(New("boost_failed_card_allowed_time_by_factor", "Boost Failed Card Allowed Time Factor", 1.5f, To.Double));
@@ -167,7 +163,7 @@ public class JapaneseConfig
          value.Changed.Subscribe(_ =>
          {
             _store.WriteConfigDict();
-            _changed.OnNext(this);
+            AnnounceTheChange();
          });
          return value;
       }
@@ -182,15 +178,18 @@ public class JapaneseConfig
    }
 
    /// <summary>
-   /// Saves the readings mappings, which the default kanji mnemonics are made with, and announces the change (<see cref="Changed"/>),<br/>
+   /// Saves the readings mappings, which the default kanji mnemonics are made with, and announces the change (<see cref="IConfigurationChanged"/>),<br/>
    /// so that pages showing default mnemonics are reloaded with the new mappings.
    /// </summary>
    public void SaveMappings(string mappings)
    {
       _store.SaveMappings(mappings);
       ReadingsMappingsDict = _store.GetReadingsMappings();
-      _changed.OnNext(this);
+      AnnounceTheChange();
    }
+
+   /// <summary>Publishes that a value or the readings mappings changed, once the change is written to its file (<see cref="IConfigurationChanged"/>).</summary>
+   void AnnounceTheChange() => _tevents.Publish(new ConfigurationChanged());
 
    public string ReadReadingsMappingsFile() => _store.ReadReadingsMappingsFile();
 }

@@ -1,5 +1,6 @@
 using System;
 using Avalonia.Controls;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches;
 using JAStudio.Core.Note;
@@ -21,7 +22,7 @@ namespace JAStudio.UI.Views.Workspace.Editors.Matching;
 partial class MatchConditionWindow : Window
 {
    /// <summary>The open windows, by the id of the vocab each is of.</summary>
-   static readonly EditorWindows<NoteId, MatchConditionWindow> OpenWindows = new();
+   static readonly EditorWindows<EntityId, MatchConditionWindow> OpenWindows = new();
 
    readonly MatchConditionWindowViewModel _viewModel;
 
@@ -43,7 +44,7 @@ partial class MatchConditionWindow : Window
 
    /// <summary>Opens <paramref name="vocab"/>'s match-condition window where it was last, or brings it to the front when it's open already, and returns it.</summary>
    internal static MatchConditionWindow Open(VocabNote vocab, TemporaryServiceCollection services) =>
-      OpenWindows.Open(vocab.GetId(), () => new MatchConditionWindow(vocab, services), services);
+      OpenWindows.Open(vocab.Id, () => new MatchConditionWindow(vocab, services), services);
 
    /// <summary>
    /// Opens the match-condition window of <paramref name="match"/>'s vocab, as <see cref="Open"/> does, checking the tree against the word matched, in its<br/>

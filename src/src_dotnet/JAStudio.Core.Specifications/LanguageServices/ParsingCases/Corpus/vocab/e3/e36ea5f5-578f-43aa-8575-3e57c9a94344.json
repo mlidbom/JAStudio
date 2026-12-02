@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "知れない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "unknowable/impossible-to-tell",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "知れる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-4b1e48877b3caaa3c4f167f56a11324f5d6240c0374c86a9afde0166.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "しれない",
+      "IsOwned": false
+    },
+    {
+      "Text": "知れません",
+      "IsOwned": false
+    },
+    {
+      "Text": "しれません",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 51,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "e36ea5f5-578f-43aa-8575-3e57c9a94344",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

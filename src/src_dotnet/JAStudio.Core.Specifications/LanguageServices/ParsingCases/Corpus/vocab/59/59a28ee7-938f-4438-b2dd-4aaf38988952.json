@@ -1,0 +1,58 @@
+{
+  "Question": {
+    "Text": "つ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>ctr:</tag>general-purpose-counter <tag>(usu.only-1-10, 10=とお)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "JLAB: <div style=\"padding-left: 40px;\">-tsu/つ: This is a generic counter that can be used to count general \"things\". However, it applies only to the first ten items and can't be used beyond that. Moreover, all number readings are irregular (omg), therefore some textbooks refer to this as a separate counting system.&nbsp;</div><div style=\"padding-left: 40px;\">&nbsp;</div><div style=\"padding-left: 40px;\">This counter is used most often when you are describing medium sized things that don’t really have a distinct shape, like toys, ice cream, drinks or meals at a restaurant, and because of this they use it a lot in shops and when you eat out.</div><div style=\"padding-left: 40px;\">&nbsp;</div><div>GPT-o:</div><div style=\"padding-left: 40px;\">Below ten, use if no other counter you know suits. Above ten, use <ja>個</ja> instead in those situations.</div>",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つ"
+  ],
+  "PartsOfSpeech": [
+    "counter"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 65,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>箇</ja></tag>:: counter-for-the-hito-futa-mi-counting-system-(forming-hitotsu,-futatsu,-mitsu,-and-misoji,-yasoji,-etc.)\nindicates-two-contrasting-actions | indicates-possessive-(often-found-in-place-names-and-compound-words)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-06-15-09-45-37-448.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "59a28ee7-938f-4438-b2dd-4aaf38988952",
+  "Tags": [
+    "-::counting",
+    "source::yomitan"
+  ]
+}

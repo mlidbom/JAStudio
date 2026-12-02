@@ -1,0 +1,58 @@
+{
+  "Question": {
+    "Text": "入れ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "container/receptacle/case/bag/pouch/box/holder | inserting/putting-in",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いれ"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "container/receptacle/case/bag/pouch/box/holder | inserting/putting-in",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-06-28-17-36-45-593.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "a1ad9a9d-986a-4818-96f0-14ba1e3f3558",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

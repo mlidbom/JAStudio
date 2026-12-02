@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "中",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<ja>suff:ちゅう:</ja> during/while | currently-doing/in-the-middle-of | in/within/among\n<ja>なか:</ja>inside | among | center/middle",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "なか",
+    "ちゅう"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "yomitan_audio_2025-04-05-07-01-35-417.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 507,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>なか</read>:: inside/interior/in | among/within | middle/center/centre | during/while/middle/midst/amid | interval/gap | mean/average | second-(of-three,-e.g.-sons,-volumes)/middle | medium-grade/medium-quality | red-light-district\n<read>ちゅう</read>:: medium/average/middle | moderation | middle-school | China | volume-two-(of-three) | during-(a-certain-time-when-one-did-or-is-doing-something)/under-(construction,-etc.)/while | in/out-of/of-the",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "Since this word is made up of a single kanji, it uses the kun'yomi reading. When learning the kanji, you didn't learn that reading, so here's a mnemonic to help you with this word:\n\nThere's a sound coming from <kanji>inside</kanji> the wall. It sounds like a knock, knock, knock noise. You break down the wall, and there's some creepy dude standing inside. He is the <reading>knocker</reading> (<ja>なか</ja>).",
+    "Audio": [
+      {
+        "FileName": "中_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "中_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ee161b46-dab9-4220-96d2-6350c661aed7",
+  "Tags": [
+    "source::wani::level::02"
+  ]
+}

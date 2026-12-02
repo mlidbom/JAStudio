@@ -11,7 +11,7 @@
    </PropertyGroup>
 
    <ItemGroup>
-      <PackageReference Include="Compze.InterprocessObject" />
+      <PackageReference Include="Compze.Threading.Interprocess" />
       <PackageReference Include="Compze.Internals.SystemCE" />
    </ItemGroup>
 

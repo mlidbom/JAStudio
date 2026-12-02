@@ -1,0 +1,96 @@
+{
+  "Question": {
+    "Text": "きれい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>綺麗:</tag> pretty/beautiful | clean/clear/tidy | completely/entirely",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "きれい"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "奇麗",
+      "IsOwned": false
+    },
+    {
+      "Text": "暉麗",
+      "IsOwned": false
+    },
+    {
+      "Text": "キレイ",
+      "IsOwned": false
+    },
+    {
+      "Text": "綺麗",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 106,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "fa07112b877e0a94beb9373ecc98ad44.jpg"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "きれいな",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "奇麗",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "綺麗",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "pretty/lovely/beautiful/fair | clean/clear/pure/tidy/neat | completely/entirely",
+    "Mnemonic": "Things that are <kanji>beautiful</kanji> and <kanji>lovely</kanji> are very <vocabulary>beautiful</vocabulary>, <vocabulary>pretty</vocabulary>, and often <vocabulary>clean</vocabulary>, too. You can call someone <ja>綺麗</ja>. You can also mention how clean something is with <ja>綺麗</ja>. Gives you some insight as to what \"beauty\" is in Japan, I suppose. Take your baths, folks.\n\nWondering what the difference is between <ja>綺麗</ja> and <ja>美しい</ja>? <ja>美しい</ja> is more dramatic, so it implies you’re really blown away by something’s (or someone’s) beauty. <ja>綺麗</ja>, on the other hand, is a more everyday word that covers anything that’s beautiful, pretty, or even just clean. In other words, the bar is a bit lower for <ja>綺麗</ja>!",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
+      {
+        "FileName": "綺麗_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "綺麗_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "9e7d0cad-276f-4959-af5b-b085f6fcbc4b",
+  "Tags": [
+    "source::wani::level::29"
+  ]
+}

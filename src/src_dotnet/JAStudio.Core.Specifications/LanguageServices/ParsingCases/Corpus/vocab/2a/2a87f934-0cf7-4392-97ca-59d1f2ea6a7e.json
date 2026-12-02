@@ -1,0 +1,88 @@
+{
+  "Question": {
+    "Text": "お構いなく",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "don't-worry-about-{me/us}/don't-go-to-any-trouble | without-worrying-about/regardless-of",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "お",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "構う",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "なく",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "おかまいなく"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "お構い無く",
+      "IsOwned": false
+    },
+    {
+      "Text": "御構いなく",
+      "IsOwned": false
+    },
+    {
+      "Text": "御構い無く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 8,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "please-don't-fuss-over-me/don't-go-to-any-trouble/don't-bother",
+    "Mnemonic": "Remember how <ja>構う</ja> is \"to care about\"? This is when you tell someone to not care about something, aka <vocabulary>don't worry about it</vocabulary>.",
+    "ReadingMnemonic": "The reading comes from <ja>構う</ja>, so if you know that you know this!",
+    "Audio": [
+      {
+        "FileName": "お構いなく_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "お構いなく_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "2a87f934-0cf7-4392-97ca-59d1f2ea6a7e",
+  "Tags": [
+    "source::wani::level::27"
+  ]
+}

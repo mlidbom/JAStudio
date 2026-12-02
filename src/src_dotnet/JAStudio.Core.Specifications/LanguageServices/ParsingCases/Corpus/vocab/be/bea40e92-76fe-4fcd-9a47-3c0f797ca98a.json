@@ -1,0 +1,92 @@
+{
+  "Question": {
+    "Text": "落ち着ける",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} quiet/calm-down/compose-oneself/settle-down",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "落ち着く",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "おちつける"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "落付ける",
+      "IsOwned": false
+    },
+    {
+      "Text": "落ちつける",
+      "IsOwned": false
+    },
+    {
+      "Text": "落ち付ける",
+      "IsOwned": false
+    },
+    {
+      "Text": "落着ける",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "singleToken"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} quiet/calm-down/compose-oneself/settle-down",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-03-11-09-13-45-333.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "bea40e92-76fe-4fcd-9a47-3c0f797ca98a",
+  "Tags": [
+    "-::vocab::is-ichidan-hiding-godan-potential",
+    "source::yomitan"
+  ]
+}

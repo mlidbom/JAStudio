@@ -1,0 +1,58 @@
+{
+  "Question": {
+    "Text": "落し",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "dropping/losing | missing-item | trap ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おとし"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "落とし",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "dropping/losing | missing-item/something-one-forgot-to-write-down | trap | wooden-protrusion-from-a-Japanese-door-frame-that-fits-a-hole-in-the-threshold,-acting-as-a-lock-when-closed | conclusion-(of-a-speech,-etc.) | metallic-bowl-used-to-hold-the-charcoal-in-a-wooden-hibachi",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "ca3e5b8f-a2e9-4ea6-896a-27ee2e2c010c",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

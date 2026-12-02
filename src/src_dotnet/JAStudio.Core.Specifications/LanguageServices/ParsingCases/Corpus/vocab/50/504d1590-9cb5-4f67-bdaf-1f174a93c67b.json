@@ -1,0 +1,69 @@
+{
+  "Question": {
+    "Text": "い",
+    "Disambiguation": "imperative"
+  },
+  "CorpusAnswer": "_!/do-_!/<tag>{godan-special-imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "い"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-2646fe1d49f154b25af789456cc0da94fffd81d0e804d97aacd50cd4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 1014,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "StartsInAGodanImperative"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>藺</ja></tag>:: soft-rush-(Juncus-effusus-var.-decipiens)/common-rush\nstrengthens-a-question,-assertion,-etc.",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "504d1590-9cb5-4f67-bdaf-1f174a93c67b",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

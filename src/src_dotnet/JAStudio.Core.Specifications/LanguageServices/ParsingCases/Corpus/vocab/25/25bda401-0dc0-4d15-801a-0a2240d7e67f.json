@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "すぎる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>suff:</tag> to: be-{too-much/excessive} | overdo-_/take-_-to-far | <tag>adverb-verb-[]:</tag> {verb}-too-{adverb}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "すぎる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "過ぎる_b.mp3",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "過ぎる_g.mp3",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "過ぎる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 237,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: {pass-through/pass-by/go-beyond} | {pass-(of-time)/elapse} | {have-expired/have-ended/be-over} | {exceed/surpass/be-above} | be-no-more-than-... | be-{excessive/too-much/too-...}",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>surpass</kanji>, but this verb is intransitive, meaning we’re not focussing on who did the action, but on the action itself. So this means <vocabulary>to pass</vocabulary>, as in “the storm passed”, <vocabulary>to be over</vocabulary> as in “winter’s over”, or <vocabulary>to be too much</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you:\n\nIn order for the storm <vocabulary>to pass</vocabulary> you’re going to have to <reading>sue</reading> (<ja>す</ja>) it. Sadly storms won’t pass unless you take legal action these days.",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "25bda401-0dc0-4d15-801a-0a2240d7e67f",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

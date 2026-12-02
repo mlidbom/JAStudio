@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "ざま",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "mess/sorry-state/plight/sad-sight | <tag>suff:</tag> -ways/-wards | in-the-act-of-.../just-as-one-is-... | manner-of-.../way-of-...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "う",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ざま"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-ea35e4389b825fb29afa4a595b61062ec83882b7553b8bcfb81d54b3.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "態",
+      "IsOwned": false
+    },
+    {
+      "Text": "様",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "ぶざまに",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "mess/sorry-state/plight/sad-sight | -ways/-wards | in-the-act-of-.../just-as-one-is-... | manner-of-.../way-of-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "797d6bf4-5363-43c5-8bdc-aa28f2f732c5",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

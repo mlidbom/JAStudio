@@ -1,0 +1,54 @@
+{
+  "Question": {
+    "Text": "離れ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "detached-building/solitary-house/room-detached-from-main-house | separation-from/loss-of-interest-in/independence-of/distancing-(of-oneself)-from/disillusionment-with/alienation-from-(something)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "はなれ"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "detached-building/solitary-house/room-detached-from-main-house | separation-from/loss-of-interest-in/independence-of/distancing-(of-oneself)-from/disillusionment-with/alienation-from-(something)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "7a423ea1-4cb0-45a0-ba68-73b5324a76eb",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

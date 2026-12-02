@@ -53,8 +53,8 @@ files don't know their notes.
 | Kanji | images, the corpus's own |
 
 The corpus JSON stores the lists as they are (`AudioReferenceDto`, `ImageReferenceDto`), a fact left out when it isn't
-known: a vocab's `audio`, `images`, `sourceData.audio` and `sourceData.images`, a sentence's `audio`, `screenshots`,
-`sourceData.audio` and `sourceData.screenshots`, a kanji's `images`. *(Until slice 9's step 3 it stored them as Anki's
+known: a vocab's `Audio`, `Images`, `SourceData.Audio` and `SourceData.Images`, a sentence's `Audio`, `Screenshots`,
+`SourceData.Audio` and `SourceData.Screenshots`, a kanji's `Images`. *(Until slice 9's step 3 it stored them as Anki's
 markup in fixed fields, such as a vocab's `audioB`, `audioG` and `audioTTS`: the migration is in `corpus-data-model.md`.)*
 
 **`MediaFileIndex` maps file names to files.** On first use it scans the whole media tree, leaving out `.json` and

@@ -29,23 +29,19 @@ public class VocabNoteFactory
       var lookupResult = _dictLookup.LookupWord(question);
       if(!lookupResult.FoundWords())
       {
-         var ourOwn = Create(question, "", []);
-         ourOwn.Tags.Set(Tags.Source.Jastudio);
-         return ourOwn;
+         return Create(question, "", [], it => it.Tags.Set(Tags.Source.Jastudio));
       }
 
-      var created = Create(question, lookupResult.FormatAnswer(), lookupResult.Readings());
-      created.Tags.Set(Tags.Source.Jamdict);
-      created.UpdateGeneratedData();
-      return created;
+      var created = Create(question, lookupResult.FormatAnswer(), lookupResult.Readings(), it => it.Tags.Set(Tags.Source.Jamdict));
+      created.Edit(it => it.UpdateGeneratedData());
+      return created.Reference().Current;
    }
 
    /// <summary>Creates a vocab whose answer, <paramref name="sourceAnswer"/>, is its source's, such as the dictionary's.</summary>
    public VocabNote Create(string question, string sourceAnswer, List<string> readings, Action<VocabNote>? initializer = null)
    {
-      var note = new VocabNote(_noteServices);
-      note.Question.SetText(question);
-      note.SourceData.Answer.Set(sourceAnswer);
+      var note = new VocabNote(_noteServices, question);
+      note.SourceData.SetAnswer(sourceAnswer);
       note.SetReadings(readings);
 
       if(initializer != null)
@@ -77,8 +73,11 @@ public class VocabNoteFactory
    public VocabNote CreateWithCorpusAnswer(string question, string corpusAnswer, List<string> readings, Action<VocabNote>? initializer = null)
    {
       var note = Create(question, "", readings, initializer);
-      note.CorpusAnswer.Set(corpusAnswer);
-      note.Tags.Set(Tags.Source.Jastudio);
-      return note;
+      note.Edit(it =>
+      {
+         it.SetCorpusAnswer(corpusAnswer);
+         it.Tags.Set(Tags.Source.Jastudio);
+      });
+      return note.Reference().Current;
    }
 }

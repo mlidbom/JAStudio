@@ -1,0 +1,58 @@
+{
+  "Question": {
+    "Text": "代筆",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "writing-on-someone's-behalf",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "だいひつ"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 38,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "writing-on-someone's-behalf",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-10-12-09-26-20-380.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "56da8bd4-6f2b-459a-8b47-c8c95758c54c",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

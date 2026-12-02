@@ -1,5 +1,10 @@
-using System;
 using Compze.Contracts;
+using Compze.Tessaging.TessageBus;
+using Compze.Teventive;
+using Compze.Teventive.Taggregates.BaseClasses;
+using JAStudio.Core.Note.Collection;
+using JAStudio.Core.Note.Tevents;
+using JAStudio.Core.Note.Vocabulary.Tevents;
 using JAStudio.Core.Storage.Dto;
 
 namespace JAStudio.Core.Note.Vocabulary;
@@ -11,29 +16,52 @@ namespace JAStudio.Core.Note.Vocabulary;
 /// <remarks>
 /// Other notes refer to a vocab by a <see cref="WordReference"/> that names it (<see cref="Reference"/>), such as a synonym or a compound part.
 /// </remarks>
-public class VocabNoteQuestion
+/// <remarks>
+/// A component of its vocab: a new vocab's created tevent gives it its <see cref="Text"/>, and renaming the vocab publishes<br/>
+/// <see cref="IVocabTevent.Question.Renamed"/>, with both, which its appliers apply.
+/// </remarks>
+public class VocabNoteQuestion : TeventiveComponent<VocabNote, INoteTevent, NoteTevent, VocabNoteQuestion, IVocabTevent.Question, VocabTevent.Question>
 {
+   /// <remarks>A new <see cref="Text"/>, applied, also discards what the vocab's forms derived from it (<see cref="VocabNoteForms.OnQuestionChanged"/>).</remarks>
+   static readonly TeventRouting<VocabNoteQuestion, IVocabTevent.Question> Appliers = DeclareAppliers(it => it
+     .For<IVocabTevent.Question.PropertyUpdated.Text>(static (question, tevent) => question.Text = tevent.Text)
+     .For<IVocabTevent.Question.PropertyUpdated.Disambiguation>(static (question, tevent) => question.Disambiguation = tevent.Disambiguation)
+     .For<IVocabTevent.Question.PropertyUpdated.Text>(static (question, _) => question._vocab.Forms.OnQuestionChanged()));
+
+   protected override TeventRouting TeventAppliers => Appliers;
+
+   /// <summary>
+   /// Declares, through <paramref name="handle"/>, the participation handler by which a vocab renamed keeps the names other notes refer to it by:<br/>
+   /// every word-reference that named it by its old name is renamed to its new one, in the unit of work that renamed it<br/>
+   /// (<see cref="JPCollection.RenameTheWordReferences"/>). A vocab without a question had no name to be referred to by.
+   /// </summary>
+   internal static void RenameTheWordReferencesThrough(TessageBusHandlerRegistrar handle) => handle
+     .ForTevent(static (IVocabTevent.Question.Renamed it, JPCollection collection) =>
+      {
+         if(it.From.Text != string.Empty) collection.RenameTheWordReferences(it.From, new WordReference(it.Text, it.Disambiguation));
+      });
+
    /// <summary>Separates the <see cref="Text"/> from the <see cref="Disambiguation"/> in a <see cref="DisambiguationName"/>, so neither may contain it.</summary>
    public const string DisambiguationMarker = ":";
 
    readonly VocabNote _vocab;
-   readonly NoteGuard _guard;
 
-   public VocabNoteQuestion(VocabNote vocab, VocabDto? data, NoteGuard guard)
+   /// <param name="vocab">The vocab it's the question of.</param>
+   /// <param name="data">The vocab as the corpus stores it, or null for a new vocab.</param>
+   internal VocabNoteQuestion(VocabNote vocab, VocabDto? data) : base(vocab)
    {
       _vocab = vocab;
-      _guard = guard;
       Text = data?.Question.Text ?? string.Empty;
       Disambiguation = data?.Question.Disambiguation ?? string.Empty;
    }
 
-   /// <summary>The question itself: the vocab's main form, as <c>入る</c>. Empty only on a vocab that's being created and hasn't been given its question yet.</summary>
+   /// <summary>The question itself: the vocab's main form, as <c>入る</c>. Empty only on an empty vocab, which is no vocab yet (<see cref="VocabNote(NoteServices)"/>).</summary>
    public string Text { get; private set; }
 
    /// <summary>What tells this vocab apart from others with the same <see cref="Text"/>, as <c>masu</c> in <c>入る:masu</c>. Empty for most vocab.</summary>
    public string Disambiguation { get; private set; }
 
-   /// <summary>Whether the vocab has been given its question: false only while it's being created.</summary>
+   /// <summary>Whether the vocab has its question: false only on an empty vocab, which is no vocab yet (<see cref="VocabNote(NoteServices)"/>).</summary>
    public bool HasText => Text != string.Empty;
 
    /// <summary>Whether the vocab has a <see cref="Disambiguation"/>.</summary>
@@ -56,30 +84,29 @@ public class VocabNoteQuestion
    public VocabStems Stems() => new(_vocab);
 
    /// <summary>
-   /// Sets the <see cref="Text"/>, keeping the <see cref="Disambiguation"/>. The question is always one of the vocab's forms, so the old one stops being one.<br/>
-   /// The references that named the vocab by its old name are renamed with it (<see cref="RenamingTheReferencesToIt"/>).
+   /// Sets the <see cref="Text"/>, keeping the <see cref="Disambiguation"/>: renames the vocab (<see cref="RenameTo"/>). The question is always one of the<br/>
+   /// vocab's forms, so the old one stops being one, and the new one is dropped from the entered forms, where it would be a copy.
    /// </summary>
    public void SetText(string text)
    {
-      Contract.Argument.Assert(text != string.Empty, () => "A vocab's question can't be empty.");
-      AssertHasNoDisambiguationMarker(text);
-      AssertNoOtherVocabHas(new WordReference(text, Disambiguation));
-      RenamingTheReferencesToIt(() => _guard.Update(() =>
-      {
-         Text = text;
-         _vocab.Forms.OnQuestionChanged();
-      }));
+      AssertCanBeTheText(text);
+      RenameTo(new WordReference(text, Disambiguation));
    }
 
-   /// <summary>
-   /// Sets the <see cref="Disambiguation"/>: empty for none. The references that named the vocab by its old name are renamed with it<br/>
-   /// (<see cref="RenamingTheReferencesToIt"/>).
-   /// </summary>
+   /// <summary>Sets the <see cref="Disambiguation"/>, empty for none: renames the vocab (<see cref="RenameTo"/>).</summary>
    public void SetDisambiguation(string disambiguation)
    {
       AssertHasNoDisambiguationMarker(disambiguation);
       AssertNoOtherVocabHas(new WordReference(Text, disambiguation));
-      RenamingTheReferencesToIt(() => _guard.Update(() => Disambiguation = disambiguation));
+      RenameTo(new WordReference(Text, disambiguation));
+   }
+
+   /// <summary>Fails, saying why, when <paramref name="text"/> can't be the vocab's <see cref="Text"/>, with its <see cref="Disambiguation"/>.</summary>
+   internal void AssertCanBeTheText(string text)
+   {
+      Contract.Argument.Assert(text != string.Empty, () => "A vocab's question can't be empty.");
+      AssertHasNoDisambiguationMarker(text);
+      AssertNoOtherVocabHas(new WordReference(text, Disambiguation));
    }
 
    /// <summary>Fails, saying why, when a vocab other than this one has <paramref name="question"/> as its question: no two vocab may share one.</summary>
@@ -88,15 +115,15 @@ public class VocabNoteQuestion
                                () => $"Another vocab is named {question.DisambiguationName}, and no two vocab may share a question. A disambiguation tells two vocab with the same text apart.");
 
    /// <summary>
-   /// Renames the vocab with <paramref name="rename"/>, then renames the word-references that named it by its old name, so they keep naming it<br/>
-   /// (<see cref="Collection.JPCollection.RenameTheWordReferences"/>). A vocab given its first question, as it's created, had no name to be referred to by.
+   /// Renames the vocab <paramref name="newName"/>, unless that is its name, publishing <see cref="IVocabTevent.Question.Renamed"/>, so that the<br/>
+   /// word-references that named it by its old name are renamed too (<see cref="RenameTheWordReferencesThrough"/>). Its entered forms then drop its<br/>
+   /// new question (<see cref="VocabNoteForms.DropTheQuestionFromTheEnteredForms"/>).
    /// </summary>
-   void RenamingTheReferencesToIt(Action rename)
+   void RenameTo(WordReference newName)
    {
-      var oldName = HasText ? Reference : null;
-      rename();
-      if(oldName is not null && !IsNamedBy(oldName))
-         _vocab.Services.Collection.RenameTheWordReferences(oldName, Reference);
+      var oldName = Reference;
+      if(_vocab.PublishIfChanged(oldName, newName, it => new VocabTevent.Question.Renamed(oldName, it.Text, it.Disambiguation)))
+         _vocab.Forms.DropTheQuestionFromTheEnteredForms();
    }
 
    internal VocabQuestionDto ToDto() => new() { Text = Text, Disambiguation = Disambiguation };

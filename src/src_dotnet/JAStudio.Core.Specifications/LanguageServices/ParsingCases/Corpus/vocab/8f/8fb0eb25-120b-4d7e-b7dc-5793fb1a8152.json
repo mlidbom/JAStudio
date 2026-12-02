@@ -1,0 +1,64 @@
+{
+  "Question": {
+    "Text": "い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<a href=\"https://www.japanesewithanime.com/2022/04/i-copula.html\">い-copula</a>/to-be-_\n<a href=\"https://www.japanesewithanime.com/2023/07/i-particle.html\">い-particle</a>/strengthens-{question/assertion}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "い",
+    "イ"
+  ],
+  "PartsOfSpeech": [
+    "copula",
+    "noun",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-2646fe1d49f154b25af789456cc0da94fffd81d0e804d97aacd50cd4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 127,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.japanesewithanime.com/2022/04/i-copula.html\">～い Copula</a>&nbsp;|&nbsp;<a href=\"https://www.japanesewithanime.com/2023/07/i-particle.html\">い Particle</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>藺</ja></tag>:: soft-rush-(Juncus-effusus-var.-decipiens)/common-rush\nstrengthens-a-question,-assertion,-etc.",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "8fb0eb25-120b-4d7e-b7dc-5793fb1a8152",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

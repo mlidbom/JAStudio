@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "一寸",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "one-sun/3.03-cm | little-bit-of-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "一",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "寸",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "いっすん"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "1寸",
+      "IsOwned": false
+    },
+    {
+      "Text": "１寸",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "one-sun-(approx.-3.03-cm) | little-bit-(of-time,-distance,-etc.)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2026-00-28-05-27-33-295.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "a99c6890-2a51-4975-9439-6224b9675ce2",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "Question": {
+    "Text": "ダメだ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "it's-{no-good/useless} | no!/you-mustn't!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ダメ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "だめだ"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-f657ae96b141208b7ac5ac5b00547fac9567428c13d194cd8ff70af6.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "だめだ",
+      "IsOwned": false
+    },
+    {
+      "Text": "駄目だ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 83,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "fe475b68-9b7b-432b-9362-273a0acab374",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

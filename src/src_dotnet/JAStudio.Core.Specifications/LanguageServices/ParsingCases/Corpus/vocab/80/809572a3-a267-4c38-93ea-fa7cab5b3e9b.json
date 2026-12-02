@@ -1,0 +1,96 @@
+{
+  "Question": {
+    "Text": "ここ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "here/this-place | now/this-point | these-past/these-last | the-next/these-next",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ここ"
+  ],
+  "PartsOfSpeech": [
+    "pronoun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "此所",
+      "IsOwned": false
+    },
+    {
+      "Text": "此処",
+      "IsOwned": false
+    },
+    {
+      "Text": "是",
+      "IsOwned": false
+    },
+    {
+      "Text": "茲",
+      "IsOwned": false
+    },
+    {
+      "Text": "爰",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 644,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "あそこ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "この",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "これ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "そこ",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "here/this-place | this-point/here/now | these-past-...-(e.g.-three-years)/these-last-... | the-next-...-(e.g.-few-days)/these-next-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "cfb892a6d4515154c264d0d5c77b5f63-99718a4fc7b34626cb594fdcd424b62ca7a0d0a8.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "809572a3-a267-4c38-93ea-fa7cab5b3e9b",
+  "Tags": [
+    "-::directional",
+    "source::core2000::step01"
+  ]
+}

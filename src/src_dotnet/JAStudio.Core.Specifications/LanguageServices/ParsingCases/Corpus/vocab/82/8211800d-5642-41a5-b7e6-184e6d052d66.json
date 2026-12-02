@@ -1,0 +1,89 @@
+{
+  "Question": {
+    "Text": "いる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<ja>居る</ja> to: be/exist/live | reside/stay\n<ja>要る</ja> to-be: needed/necessary/wanted",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いる"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "intransitive",
+    "verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "要る",
+      "IsOwned": false
+    },
+    {
+      "Text": "居る",
+      "IsOwned": false
+    },
+    {
+      "Text": "癒る",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 4878,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "あります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "います",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "おります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "おる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>要る</ja></tag>:: to-be: needed/wanted\n<tag><ja>居る</ja></tag>:: to:{be-(of-animate-objects)/exist} | to:stay | to{?}{be-...-ing/have-been-...-ing}\n<tag><ja>癒る</ja></tag>:: to: calm-down",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-02-21-17-46-52-720.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "8211800d-5642-41a5-b7e6-184e6d052d66",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

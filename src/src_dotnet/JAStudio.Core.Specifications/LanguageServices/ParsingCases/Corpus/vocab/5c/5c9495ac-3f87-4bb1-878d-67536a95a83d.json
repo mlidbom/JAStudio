@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "また",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "again/once-more | another | {another/some-other}-time | also/as-well | on-the-other-hand/while",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "また"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "prefix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "亦",
+      "IsOwned": false
+    },
+    {
+      "Text": "復",
+      "IsOwned": false
+    },
+    {
+      "Text": "又",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 400,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "again/once-more/once-again/another-time/some-other-time | also/too/as-well/likewise | on-the-other-hand/while | and/in-addition/besides/moreover/furthermore | or/otherwise | really/how/(what,-why)-on-earth | indirect",
+    "Mnemonic": "The meaning of this word and the meaning of the kanji are the same: <vocabulary>Again</vocabulary>!\n\nThis is a very common word, but it's almost always written in kana in casual situations. However, it's often written in kanji in formal contexts, such as official paperwork and legal documents. You'll also see it in some literature, particularly stuff that was written around the time of Miyazawa Kenji and Natsume Soseki.",
+    "ReadingMnemonic": "The reading you learned for the kanji is the same as the reading for this word. You hopefully won't have to learn it... again.",
+    "Audio": [
+      {
+        "FileName": "又_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "又_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "5c9495ac-3f87-4bb1-878d-67536a95a83d",
+  "Tags": [
+    "source::wani::level::51"
+  ]
+}

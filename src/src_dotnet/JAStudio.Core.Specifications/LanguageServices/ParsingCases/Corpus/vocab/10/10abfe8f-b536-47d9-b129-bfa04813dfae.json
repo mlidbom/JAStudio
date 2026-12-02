@@ -1,0 +1,66 @@
+{
+  "Question": {
+    "Text": "さ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>int:</tag>come-{on/now}! | <tag>s.end:</tag><tag>{assertion}</tag>/you-know | <tag>{nominalizer}</tag>/-ness",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "さ"
+  ],
+  "PartsOfSpeech": [
+    "interjection",
+    "particle",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 587,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "さあ",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "-ness | indicates-assertion | come/come-now",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_さ_さ_2023-07-24-01-14-43.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "10abfe8f-b536-47d9-b129-bfa04813dfae",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

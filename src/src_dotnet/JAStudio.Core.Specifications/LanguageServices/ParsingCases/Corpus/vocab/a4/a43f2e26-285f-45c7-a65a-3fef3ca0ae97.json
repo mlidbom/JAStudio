@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "いい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "good/excellent | sufficient/no-thanks | beneficial | OK/no-problem | <tag>s.start:</tag>look-here/listen-up",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "Wani_3311_いい_male.mp3",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "Wani_3311_いい_female.mp3",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 1502,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "よかった",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "良い",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>謂</ja></tag>:: what-was-said/what-it-means/origin-of-a-story-(or-tradition,-etc.)\ngood/excellent/fine/nice/pleasant/agreeable | sufficient/enough/ready/prepared | profitable-(deal,-business-offer,-etc.)/beneficial | OK/all-right/fine/no-problem",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "a43f2e26-285f-45c7-a65a-3fef3ca0ae97",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

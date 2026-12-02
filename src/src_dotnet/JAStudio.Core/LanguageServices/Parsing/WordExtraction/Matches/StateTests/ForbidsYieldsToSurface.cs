@@ -1,5 +1,6 @@
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches.Requirements;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches.StateTests.Head;
+using System.Linq;
 
 namespace JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches.StateTests;
 

@@ -2,10 +2,11 @@ using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Text.Json.Nodes;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Search;
 using JAStudio.Core.Storage;
+using JAStudio.Core.SysUtils;
 using ModelContextProtocol.Server;
 
 namespace JAStudio.Mcp.Tools.Notes;
@@ -55,6 +56,6 @@ public class NoteTools
    [McpServerTool(Name = "get_note", ReadOnly = true, Idempotent = true)]
    [Description("Gets a note as the corpus stores it: the JSON in its file in the corpus repository, as it is right now in JAStudio's memory.")]
    public string GetNote([Description("The note's id, a GUID, as search_notes lists it.")] string noteId) =>
-      _noteSerializer.Serialize(_collection.NoteFromNoteId(NoteId.Parse(noteId))
+      _noteSerializer.Serialize(_collection.NoteFromNoteId(EntityId.Parse(noteId))
                              ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId)));
 }

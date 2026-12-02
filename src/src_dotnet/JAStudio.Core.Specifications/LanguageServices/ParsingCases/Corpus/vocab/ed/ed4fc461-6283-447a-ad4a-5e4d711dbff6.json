@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "気遣う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} {worry/care/be-concerned}-about | be-{considerate/caring}-towards",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "気",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "遣う",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "きづかう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "気づかう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "気を遣う",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} worry-about-(someone's-welfare-or-comfort)/feel-anxious-about/have-apprehensions-of",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-03-09-04-36-56-683.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ed4fc461-6283-447a-ad4a-5e4d711dbff6",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "破る",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} tear/rip | break-through",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "やぶる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 26,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "paste-dd6d265b296ad28967fd507a88a40380d3abaa46.jpg"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "破れる",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "被る",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} tear/rip/break/destroy | break-through-(cordon,-opponent's-defense,-etc.)/breach | defeat/beat | break-(e.g.-silence)/disturb-(e.g.-peace)/shatter-(e.g.-dream)/disrupt/spoil | violate-(e.g.-rule)/break-(e.g.-promise)/infringe | break-(a-record)",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>tear</kanji> so the verb version is <vocabulary>to tear</vocabulary>.",
+    "ReadingMnemonic": "You start <vocabulary>to tear</vocabulary> the cloth. You don't know if you're supposed to or not. The crowd isn't sure either. You hear kind of a <reading>yah boo</reading> (<ja>やぶ</ja>) reaction going on, making you unsure if you should continue or stop. Yah! Boo. Yah! Boo!",
+    "Audio": [
+      {
+        "FileName": "破る_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "破る_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c6034e67-6029-4c7e-8000-09d81bc7647e",
+  "Tags": [
+    "source::wani::level::35"
+  ]
+}

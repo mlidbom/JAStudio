@@ -1,0 +1,89 @@
+{
+  "Question": {
+    "Text": "出会う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: encounter/come-across | happen-upon-sth | merge/flow-together | engage-an-enemy",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "出",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "会う",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "であえる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "出合う",
+      "IsOwned": false
+    },
+    {
+      "Text": "出あう",
+      "IsOwned": false
+    },
+    {
+      "Text": "出遭う",
+      "IsOwned": false
+    },
+    {
+      "Text": "出逢う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 57,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "To Meet By Chance, To Meet Unexpectedly, To Come Across, To Encounter, To Run Into",
+    "Mnemonic": "You <kanji>exit</kanji> your house and you <kanji>meet</kanji> someone. You didn’t mean to meet them, but it happened anyway. That’s why this word means <vocabulary>to meet by chance</vocabulary>.",
+    "ReadingMnemonic": "The reading is that of the word <ja>出る</ja> and the word <ja>会う</ja>, both of which you've hopefully seen. The <ja>出</ja> portion may be confusing, but you can usually assume that if one part of the word is kun'yomi / vocab reading, the other part is too, which is why <ja>出</ja> uses the vocab reading.\n\nOh by the way, this word can be written like this too: <ja>出合う</ja>. It’s not as common, but you may come across it every now and then, so it’s good to know! ",
+    "Audio": [
+      {
+        "FileName": "出会う_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "出会う_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "3ce3a6c5-7778-40ad-afa5-3c8890f97c82",
+  "Tags": [
+    "source::wani::level::10"
+  ]
+}

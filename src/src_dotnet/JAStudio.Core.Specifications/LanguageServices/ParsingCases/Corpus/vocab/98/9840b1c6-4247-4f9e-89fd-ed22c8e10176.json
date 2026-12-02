@@ -1,0 +1,66 @@
+{
+  "Question": {
+    "Text": "寝",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ね",
+    "しん",
+    "い",
+    "ぬ"
+  ],
+  "PartsOfSpeech": [
+    "intransitive",
+    "nidan verb",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-9c235231d7cd390d3e039142d937fa2b1ea586094ad59ca069dc0c8a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 6,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>ね</read>|<read>しん</read>|<read>い</read>:: sleep\n<read>ぬ</read>:: to: to-lie-down/to-go-to-bed/to-go-to-sleep",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "9840b1c6-4247-4f9e-89fd-ed22c8e10176",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

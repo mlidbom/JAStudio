@@ -1,0 +1,78 @@
+{
+  "Question": {
+    "Text": "壱",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>legal/documents:</tag>one",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いち"
+  ],
+  "PartsOfSpeech": [
+    "no-adjective",
+    "noun",
+    "numeric",
+    "prefix",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "一",
+      "IsOwned": false
+    },
+    {
+      "Text": "１",
+      "IsOwned": false
+    },
+    {
+      "Text": "壹",
+      "IsOwned": false
+    },
+    {
+      "Text": "弌",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "one | best | first/foremost | beginning/start | a-(single)/one-(of-many) | ace-(playing-card) | bottom-string-(on-a-shamisen,-etc.)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-07-13-15-45-34-745.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "4981bf13-bf86-46f5-8393-4180cbad41d5",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

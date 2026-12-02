@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "くれる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: give-one/let-one-have | do-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "くれる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "呉れる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1035,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "くださる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{}{give/let-(one)-have} | to{}give | to{?}{do-for-one/take-the-trouble-to-do} | to{?}do-to-someone's-disadvantage",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_くれる_くれる_2023-07-22-11-18-54.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "10773e41-fea7-4ac4-a318-d72b6f3043f7",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

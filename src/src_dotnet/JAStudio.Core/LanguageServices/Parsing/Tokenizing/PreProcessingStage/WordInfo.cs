@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using System.Linq;
 using JAStudio.Core.LanguageServices.JamdictEx;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.Note.Vocabulary;
 
 namespace JAStudio.Core.LanguageServices.Parsing.Tokenizing.PreProcessingStage;
 
@@ -8,19 +10,11 @@ static class WordInfo
 {
    public static WordInfoEntry? Lookup(VocabCollection vocab, DictLookup dictLookup, string word)
    {
-      var vocabEntries = vocab.WithForm(word);
-      if(vocabEntries.Any())
+      var withTheForm = vocab.WithForm(word);
+      if(withTheForm.Count > 0)
       {
-         // Try to find exact question match first
-         foreach(var v in vocabEntries)
-         {
-            if(v.GetQuestion() == word)
-            {
-               return new VocabWordInfoEntry(word, v);
-            }
-         }
-
-         return new VocabWordInfoEntry(word, vocabEntries.First());
+         List<VocabNote> withItAsTheirQuestion = [.. withTheForm.Where(it => it.GetQuestion() == word)];
+         return new VocabWordInfoEntry(word, withItAsTheirQuestion.Count > 0 ? withItAsTheirQuestion : withTheForm);
       }
 
       var dictLookupResult = dictLookup.LookupWord(word);

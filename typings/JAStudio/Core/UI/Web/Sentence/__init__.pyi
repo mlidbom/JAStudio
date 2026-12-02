@@ -5,7 +5,7 @@ from JAStudio.Core.Note.Collection import VocabCollection
 from System.Collections.Generic import List_1, IReadOnlyList_1, HashSet_1
 from JAStudio.Core.Note.Vocabulary import VocabNote, VocabMetaTag
 from JAStudio.Core.Note.Sentences import SentenceConfiguration, SentenceNote
-from JAStudio.Core.Note import NoteId
+from Compze.Abstractions import EntityId
 from JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches import Match, VocabMatch
 from JAStudio.Core.UI.Web import AppendingPrerenderer_1
 from System import IEquatable_1
@@ -51,7 +51,7 @@ class CompoundPartViewModel:
     @property
     def VocabNote(self) -> VocabNote: ...
     @staticmethod
-    def GetCompoundPartsRecursive(matchViewModel: MatchViewModel, vocabNote: VocabNote, config: SentenceConfiguration, settings: Settings, vocab: VocabCollection, depth: int = ..., visited: HashSet_1[NoteId] = ...) -> List_1[CompoundPartViewModel]: ...
+    def GetCompoundPartsRecursive(matchViewModel: MatchViewModel, vocabNote: VocabNote, config: SentenceConfiguration, settings: Settings, vocab: VocabCollection, depth: int = ..., visited: HashSet_1[EntityId] = ...) -> List_1[CompoundPartViewModel]: ...
 
 
 class MatchViewModel:

@@ -1,0 +1,109 @@
+{
+  "Question": {
+    "Text": "これ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "this/this-one | this-situation/now",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "こ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "これ"
+  ],
+  "PartsOfSpeech": [
+    "pronoun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "之",
+      "IsOwned": false
+    },
+    {
+      "Text": "惟",
+      "IsOwned": false
+    },
+    {
+      "Text": "是",
+      "IsOwned": false
+    },
+    {
+      "Text": "是れ",
+      "IsOwned": false
+    },
+    {
+      "Text": "維",
+      "IsOwned": false
+    },
+    {
+      "Text": "此れ",
+      "IsOwned": false
+    },
+    {
+      "Text": "此",
+      "IsOwned": false
+    },
+    {
+      "Text": "之れ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 896,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=xLkY6whr7T4&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=23\">Directional Words: Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "ここ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "この",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>此れ</ja></tag>:: this/this-one | this-person | now/this-point-(in-time) | here | used-to-stress-the-subject-of-a-sentence | I/me\nhey/oi/come-on/look/listen",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "This has the same reading as the kanji you learned, meaning you know the reading!",
+    "Audio": [
+      {
+        "FileName": "之_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "之_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e9f9b41a-6a88-489e-8528-a119fe90f003",
+  "Tags": [
+    "source::wani::level::55"
+  ]
+}

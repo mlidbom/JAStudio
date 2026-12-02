@@ -1,0 +1,65 @@
+{
+  "Question": {
+    "Text": "いらっしゃる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>hon:</tag> to: be/reside | come/go | <tag>aux:て-:</tag>be-(doing)",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いらっしゃる"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "godan verb",
+    "intransitive",
+    "special-class-aru"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 36,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "いらした",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "to:{come/go/be-(somewhere)} | to-be:(doing)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-03-16-08-05-56-276.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "a1ad7b91-622e-43f3-a0d9-44eb080b1694",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "落書き",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "scrawl/scribble/graffiti/doodle/sketch",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "楽",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "書き",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "らくがき"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "楽書",
+      "IsOwned": false
+    },
+    {
+      "Text": "落書",
+      "IsOwned": false
+    },
+    {
+      "Text": "楽書き",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 23,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "scrawl/scribble/graffiti/doodle",
+    "Mnemonic": "When <kanji>writing</kanji> just happens to \"<kanji>fall</kanji>\" on the wall (whoops, wasn't me who did that, how strannnnge) it's writing that's not supposed to be where it is. This kind of writing is <vocabulary>graffiti</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. <ja>書</ja>, however, is kun'yomi in this case and also has rendaku. So just remember that it's read as <ja>が</ja> for this vocab and you'll be fine.",
+    "Audio": [
+      {
+        "FileName": "落書き_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "落書き_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b8707342-7341-4e5b-af3a-6f2fd3eecb3d",
+  "Tags": [
+    "source::wani::level::18"
+  ]
+}

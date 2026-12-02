@@ -1,0 +1,84 @@
+{
+  "Question": {
+    "Text": "なのだ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "is-the-{thing/case}/is-so-for-sure | <tag>ksb:</tag>did-not\n<tag>int:</tag> what-the-hell!/what-the! | oh!/well-now! ",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "なの",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "なのだ"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-3349e4a96cfec22c3245c7d379f8b2e4d55d86577a3f4a76c4edd26e.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "なんだ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 70,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly: {&nbsp;<a href=\"https://youtu.be/lYvIOi8Q3I8?t=258\">んです、のです、なのです、なんです</a>}",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "なのです",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "なんです",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "it-is-assuredly-that-.../can-say-with-confidence-that-... | did-not-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "3c0bbb98-4820-4456-a272-158b4dcfded5",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

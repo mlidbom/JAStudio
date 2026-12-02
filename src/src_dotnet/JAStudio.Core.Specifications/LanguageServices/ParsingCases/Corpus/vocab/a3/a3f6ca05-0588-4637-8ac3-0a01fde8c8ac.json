@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "程",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "extent/degree | limit/bounds | as-much-as | the-more-_-the-more-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ほど"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ほど",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 15,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=6PEQTcDnbBk&amp;list=PLg9uYxuZf8x-W5kcce4zVNwK_JHjxHK5x&amp;index=25\">Cure Dolly: くらい (kurai) VS ほど (hodo) What they mean and why they mean it. - YouTube</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "歩道",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "extent/degree/measure | limit/bounds | (span-of)-time | (a)-distance | the-state-of/the-status-of/the-condition-of | about/around/approximately/or-so | as-much-as-.../to-the-extent-of-.../like-... | the-more-...-the-more-...",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.\n\nNote that <ja>程</ja> is a word that works in conjunction with other words or phrases to express the extent, degree, amount, or time related to a particular action or event.",
+    "ReadingMnemonic": "You'll remember this kanji to the <vocabulary>extent</vocabulary> that you study it. If you study it like <reading>Hodo</reading>r (<ja>ほど</ja>) would study it, you won't learn it at all. You would only be able to say \"hodor, hodor,\" over and over again, which isn't helpful at all.",
+    "Audio": [
+      {
+        "FileName": "程_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "程_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "a3f6ca05-0588-4637-8ac3-0a01fde8c8ac",
+  "Tags": [
+    "source::wani::level::28"
+  ]
+}

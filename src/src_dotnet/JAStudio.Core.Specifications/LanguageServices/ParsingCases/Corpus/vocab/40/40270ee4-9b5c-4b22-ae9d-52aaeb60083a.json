@@ -1,0 +1,89 @@
+{
+  "Question": {
+    "Text": "そうだな",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>int:</tag> yeah/that's-right/indeed",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "そう",
+        "Disambiguation": "interjection"
+      },
+      {
+        "Text": "だな",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": [
+      {
+        "Text": "そうだ",
+        "Disambiguation": "interjection"
+      }
+    ]
+  },
+  "Readings": [
+    "そうだな"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-4c04bafd43207a837291697c35dc6b00ef652e9af8407b84b0988fff.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 51,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "IsAtTheSentencesStart"
+        },
+        {
+          "lastToken": {
+            "fact": "endOfStatement"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "40270ee4-9b5c-4b22-ae9d-52aaeb60083a",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

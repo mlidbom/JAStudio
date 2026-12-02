@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "な",
+    "Disambiguation": "dict"
+  },
+  "CorpusAnswer": " <tag>dictionary-form-verb-[]:</tag>don't-_!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "な"
+  ],
+  "PartsOfSpeech": [
+    "interjection",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "yomichan_audio_な_な_2023-07-22-11-23-07.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 358,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "dictionaryVerbInflection"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "なあ",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "don't | do | hey/listen/you | now,-.../well,-.../I-tell-you!/you-know | wow/ooh",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "a47ececb-300f-4763-a687-6a99463a8d8d",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

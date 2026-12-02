@@ -1,0 +1,87 @@
+{
+  "Question": {
+    "Text": "知らない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "unknown/strange | {I}-don't-know | I-don't-care/whatever | don't-{come-crying-to/blame}-me",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "知る",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "しらない"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "知らん",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 123,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "followingToken": {
+              "surface": {
+                "startsWithOneOf": [
+                  "た"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "unknown/strange | I-don't-care/that's-irrelevant/whatever",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_しらない_知らない_2023-07-22-12-54-40.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "2584ac22-9ddc-40f0-9ae4-ab7e26943089",
+  "Tags": [
+    "-::vocab::matching::uses::suffix-is-not",
+    "source::yomitan"
+  ]
+}

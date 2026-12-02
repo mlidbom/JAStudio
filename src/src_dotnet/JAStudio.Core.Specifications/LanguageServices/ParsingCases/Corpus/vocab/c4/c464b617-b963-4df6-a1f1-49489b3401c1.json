@@ -1,0 +1,131 @@
+{
+  "Question": {
+    "Text": "すげー",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "incredible/unbelievable/terrific/impressive",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "すげー"
+  ],
+  "PartsOfSpeech": [
+    "expression",
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "Angel_Beats!_7_0.09.35.060-0.09.36.800.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "すっげー",
+      "IsOwned": false
+    },
+    {
+      "Text": "すげぇ",
+      "IsOwned": false
+    },
+    {
+      "Text": "すげえ",
+      "IsOwned": false
+    },
+    {
+      "Text": "スッゲェ",
+      "IsOwned": false
+    },
+    {
+      "Text": "スンゲー",
+      "IsOwned": false
+    },
+    {
+      "Text": "すんげぇ",
+      "IsOwned": false
+    },
+    {
+      "Text": "スッゲー",
+      "IsOwned": false
+    },
+    {
+      "Text": "すんげー",
+      "IsOwned": false
+    },
+    {
+      "Text": "スゲイ",
+      "IsOwned": false
+    },
+    {
+      "Text": "すっげぇ",
+      "IsOwned": false
+    },
+    {
+      "Text": "スゲエ",
+      "IsOwned": false
+    },
+    {
+      "Text": "すんげえ",
+      "IsOwned": false
+    },
+    {
+      "Text": "すげい",
+      "IsOwned": false
+    },
+    {
+      "Text": "スゲー",
+      "IsOwned": false
+    },
+    {
+      "Text": "すっげえ",
+      "IsOwned": false
+    },
+    {
+      "Text": "スッゲエ",
+      "IsOwned": false
+    },
+    {
+      "Text": "スンゲェ",
+      "IsOwned": false
+    },
+    {
+      "Text": "スゲェ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 28,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "incredible/unbelievable/terrific/impressive",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "c464b617-b963-4df6-a1f1-49489b3401c1",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

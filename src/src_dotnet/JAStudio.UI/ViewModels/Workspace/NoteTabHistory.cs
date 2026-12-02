@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Compze.Abstractions;
 using Compze.Contracts;
-using JAStudio.Core.Note;
 
 namespace JAStudio.UI.ViewModels.Workspace;
 
@@ -19,13 +19,13 @@ namespace JAStudio.UI.ViewModels.Workspace;
 /// </remarks>
 sealed class NoteTabHistory
 {
-   readonly List<NoteId> _notes;
+   readonly List<EntityId> _notes;
    int _shownIndex;
 
-   public NoteTabHistory(NoteId firstNote) => _notes = [firstNote];
+   public NoteTabHistory(EntityId firstNote) => _notes = [firstNote];
 
    /// <summary>The note the tab shows now.</summary>
-   public NoteId Shown => _notes[_shownIndex];
+   public EntityId Shown => _notes[_shownIndex];
 
    public bool CanGoBack => _shownIndex > 0;
 
@@ -47,7 +47,7 @@ sealed class NoteTabHistory
    /// Shows <paramref name="note"/> after the one shown now, as following a link does: the notes ahead of the shown one are dropped. Showing the note<br/>
    /// already shown changes nothing.
    /// </summary>
-   public void Show(NoteId note)
+   public void Show(EntityId note)
    {
       if(note.Equals(Shown)) return;
 
@@ -61,11 +61,11 @@ sealed class NoteTabHistory
    /// leaves the same note twice in a row, it's kept once, as going back over a forgotten note would otherwise show the same note again.
    /// </summary>
    /// <param name="leftTheCollection">Whether a note is no longer in the collection. Never the note shown: the tab closes instead.</param>
-   public void Forget(Func<NoteId, bool> leftTheCollection)
+   public void Forget(Func<EntityId, bool> leftTheCollection)
    {
       Contract.State.Assert(!leftTheCollection(Shown), () => "The tab shows the note to forget: it closes instead.");
 
-      var kept = new List<NoteId>();
+      var kept = new List<EntityId>();
       var shownIndexInKept = 0;
       for(var index = 0; index < _notes.Count; index++)
       {

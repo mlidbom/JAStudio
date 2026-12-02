@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "話",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "conversation | topic/subject | account/report | circumstances/the-facts | matter/case | tale/story | consultation",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "はなし"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "話し",
+      "IsOwned": false
+    },
+    {
+      "Text": "咄",
+      "IsOwned": false
+    },
+    {
+      "Text": "噺",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 311,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "singleToken"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "話す",
+      "Disambiguation": ""
+    },
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "talk/speech/chat/conversation | topic/subject | discussions/negotiation/argument | rumor/talk/hearsay | tale/story/fable | circumstances/particulars",
+    "Mnemonic": "The kanji version of <ja>話</ja> means <kanji>talk</kanji>. This word also means <vocabulary>talk</vocabulary>, but it means a few other things as well. This can refer to a <vocabulary>speech</vocabulary> or <vocabulary>story</vocabulary> as well. Basically anything that involves a talking session. So, before you go, I hope you stay awhile and listen to my <ja>話</ja>.",
+    "ReadingMnemonic": "Who tells a great <vocabulary>story</vocabulary>? <reading>Hana, she</reading> (<ja>はなし</ja>) tells a great story! If you know someone named Hana or Hanna you can use that person to help you to remember this one better too. \n\nYou can also use <ja>話す</ja>'s reading to help you to remember this one, as well.",
+    "Audio": [
+      {
+        "FileName": "話_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "話_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "63a9511e-9292-41a4-8835-194647930d56",
+  "Tags": [
+    "source::wani::level::10"
+  ]
+}

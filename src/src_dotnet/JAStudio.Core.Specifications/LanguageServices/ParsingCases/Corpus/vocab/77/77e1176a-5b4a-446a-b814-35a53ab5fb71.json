@@ -1,0 +1,57 @@
+{
+  "Question": {
+    "Text": "から",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "from/since/after | from/by | because/since | from/out-of",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "から"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 2536,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=kO89HzRQygQ&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Cure Dolly: Lesson 23: だって、から、それから</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "from-(e.g.-time,-place,-numerical-quantity)/since | from-(originator)/by | because/since | out-of-(constituent,-part) | through-(e.g.-window,-vestibule) | after/since | expresses-sympathy-or-warning",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_から_から_2023-08-19-02-57-06.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "77e1176a-5b4a-446a-b814-35a53ab5fb71",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

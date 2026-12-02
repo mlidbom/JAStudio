@@ -1,77 +1,74 @@
-using Compze.Internals.SystemCE;
 using System;
 using System.Collections.Generic;
-using System.IO.Hashing;
 using System.Linq;
+using Compze.Abstractions;
+using Compze.Internals.SystemCE;
+using Compze.Teventive;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Anki;
 using JAStudio.Core.Note.Collection;
-using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Tagging;
+using JAStudio.Core.Note.Tevents;
+using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.Studying;
-using MemoryPack;
 
 namespace JAStudio.Core.Note;
 
-public abstract class JPNote
+/// <summary>
+/// A note of the corpus: a vocab, a kanji or a sentence. A Compze taggregate, whose changes are tevents, each an <see cref="INoteTevent"/>, kept by<br/>
+/// the memory image state store that <see cref="AppBootstrapper"/> composes.
+/// </summary>
+/// <remarks>
+/// Each part of a note publishes the whole new value of what it changed, through <see cref="PublishIfChanged{TValue}"/> and its kin, and an applier<br/>
+/// sets it: a unit of work writes a note that published a tevent when it commits.
+/// </remarks>
+public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INoteTevent<INoteTevent>, NoteTevent<INoteTevent>>
 {
-   public NoteFlushGuard RecursiveFlushGuard { get; }
-   public NoteGuard Guard { get; }
+   /// <summary>The tevent appliers of every note, which each note class's own extend.</summary>
+   protected static readonly TeventRouting<JPNote, INoteTevent> NoteAppliers = DeclareAppliers(it => it
+     .For<INoteTevent.PropertyUpdated.Tags>(static (note, tevent) => note.Tags.Apply(tevent.Tags))
+     .IgnoreUnhandled<INoteTevent.Deleted>());
+
+   protected override TeventRouting TeventAppliers => NoteAppliers;
+
    public NoteServices Services { get; }
-   bool _persisted;
-
-   /// <summary>
-   /// The 128-bit hash of the note's snapshot as it was last saved or loaded (<see cref="TakeSnapshot"/>), to tell whether the note changed since.<br/>
-   /// The hash, not the snapshot: the snapshots took 177 MB right after a start, 2.2 KB a note (2026-11-12). Two snapshots with the same<br/>
-   /// 128-bit hash, which would make a change go unsaved, won't happen.
-   /// </summary>
-   UInt128? _hashOfTheLastPersistedSnapshot;
-
-   // Dictionary tracks card suspend status: true = active/unsuspended, false = suspended
-   Dictionary<string, bool> _cardStatus = new();
 
    /// <summary>The note's own tags: the corpus's, stored with the note and edited in JAStudio.</summary>
-   public NoteTags Tags { get; }
+   public NoteTags Tags { get; private set; }
 
    /// <summary>The tags the note's study-note has in Anki, below <c>anki::</c>: the student's, read from Anki and never stored or changed in JAStudio.</summary>
-   public AnkiTags AnkiTags { get; } = new();
+   public AnkiTags AnkiTags => Services.WhatTheSRSHoldsOfTheStudyNotes.AnkiTagsOf(Id);
 
    /// <summary>Every tag the note shows: its own <see cref="Tags"/> and its <see cref="AnkiTags"/>. These are what a person browses and searches.</summary>
    public IEnumerable<Tag> AllTags => Tags.Concat(AnkiTags);
 
-   readonly NoteId _id;
-
-   protected JPNote(NoteServices services, NoteId id, List<string>? tags = null)
+   /// <summary>An empty note, which is no note yet: it gets its id, and so becomes a note, from its class's created tevent or by being restored.</summary>
+   protected JPNote(NoteServices services)
    {
       Services = services;
-      RecursiveFlushGuard = new NoteFlushGuard(this);
-      Guard = new NoteGuard(Flush);
-      Tags = new NoteTags(this, tags);
-      _id = id;
-   }
-
-   public void SetStudyingStatus(CardStudyingStatus status)
-   {
-      // Update card status: true = active/unsuspended, false = suspended
-      _cardStatus[status.CardType] = !status.IsSuspended;
+      Tags = new NoteTags(this);
    }
 
    /// <summary>
-   /// Gives the note what Anki holds of its study-note, in place of what it had: the studying statuses of its cards, <paramref name="cardStatuses"/>, and its<br/>
-   /// tags, <paramref name="tagsInAnki"/>, as its <see cref="AnkiTags"/>. Neither when it has no study-note. Whether either differs from before.
+   /// Gives this empty note, being restored from <paramref name="data"/>, what every note stores: its <see cref="Compze.Abstractions.Entity{TEntity}.Id"/><br/>
+   /// and its <see cref="Tags"/>. A note's restoring calls it first.
    /// </summary>
-   /// <remarks>The card statuses are swapped in whole, so that whoever reads them meanwhile, such as the UI, sees either those before or those after.</remarks>
-   internal bool ReadItsStudyNoteFrom(IEnumerable<CardStudyingStatus> cardStatuses, IEnumerable<string> tagsInAnki)
+   protected void RestoreTheNoteFrom(CorpusNoteDto data)
    {
-      var cardStatusesBefore = _cardStatus;
-      _cardStatus = cardStatuses.ToDictionary(it => it.CardType, it => !it.IsSuspended);
-      var theTagsDiffer = AnkiTags.ReadFrom(tagsInAnki);
-      return theTagsDiffer || !TheSameCardStatusesAs(cardStatusesBefore);
-
-      bool TheSameCardStatusesAs(Dictionary<string, bool> other) =>
-         other.Count == _cardStatus.Count && other.All(it => _cardStatus.TryGetValue(it.Key, out var isActive) && isActive == it.Value);
+      RestoreIdentity(new EntityId(data.Id));
+      TakeTheTagsOf(data);
    }
+
+   /// <summary>
+   /// Gives the note the tags <paramref name="data"/> holds as its own <see cref="Tags"/>: as it's restored, and as it's created holding a state, such<br/>
+   /// as an imported sentence (<see cref="Sentences.Tevents.ISentenceTevent.Imported"/>).
+   /// </summary>
+   protected void TakeTheTagsOf(CorpusNoteDto data) => Tags = new NoteTags(this, data.Tags);
+
+   /// <summary>Holds <paramref name="status"/> as the studying status of the card it is of, of the note's study-note (<see cref="WhatTheSRSHoldsOfTheStudyNotes"/>).</summary>
+   public void SetStudyingStatus(CardStudyingStatus status) => Services.WhatTheSRSHoldsOfTheStudyNotes.SetStudyingStatus(Id, status);
 
    /// <summary>
    /// The fields JAStudio writes into the note's Anki study-note, by their names in Anki: the <see cref="StudyNoteFieldsBesidesTheId"/>, and the id of<br/>
@@ -84,73 +81,58 @@ public abstract class JPNote
    public Dictionary<string, string> StudyNoteFields()
    {
       var fields = StudyNoteFieldsBesidesTheId();
-      fields[AnkiFieldNames.JasNoteId] = _id.Value.ToString();
+      fields[AnkiFieldNames.JasNoteId] = Id.Value.ToString();
       return fields;
    }
 
    /// <summary>The fields JAStudio writes into the note's Anki study-note besides <see cref="AnkiFieldNames.JasNoteId"/>: its question and its audio.</summary>
    protected abstract Dictionary<string, string> StudyNoteFieldsBesidesTheId();
 
-   public override bool Equals(object? obj) => obj is JPNote other && other.GetId() == _id;
+   public override bool Equals(object? obj) => obj is JPNote other && other.Id == Id;
 
-   public abstract void UpdateInCache();
-
-   public bool IsStudying(string? cardType = null)
-   {
-      if(cardType == null)
-      {
-         // Return true if ANY card is active/unsuspended
-         return _cardStatus.Any(kvp => kvp.Value);
-      }
-
-      // Return true if specific card type is active/unsuspended
-      return _cardStatus.TryGetValue(cardType, out var isActive) && isActive;
-   }
+   /// <summary>
+   /// Whether the note is studied: through the card of <paramref name="cardType"/>, such as <see cref="CardTypes.Reading"/>, or through any of its<br/>
+   /// cards when it's null. A card that isn't suspended is studied.
+   /// </summary>
+   public bool IsStudying(string? cardType = null) => Services.WhatTheSRSHoldsOfTheStudyNotes.IsStudying(Id, cardType);
 
    /// <summary>
    /// Whether the note has a study-note in the SRS, the spaced repetition system, which holds its cards and their review history: in Anki, an Anki<br/>
    /// note in the Anki profile JAStudio works with.
    /// </summary>
    /// <remarks>review-naming:studying: HasAStudyNote was HasAnAnkiNote (Claude, 2026-11-15).</remarks>
-   public bool HasAStudyNote() => Services.StudyNoteIds.StudyNoteIdOf(_id).HasValue;
+   public bool HasAStudyNote() => Services.StudyNoteIds.StudyNoteIdOf(Id).HasValue;
 
    public bool IsStudyingRead() => IsStudying(CardTypes.Reading);
    public bool IsStudyingListening() => IsStudying(CardTypes.Listening);
 
    public void SuspendAllCards()
    {
-      Services.SRSStudyNotes.SuspendAllCardsForNote(_id);
+      Services.SRSStudyNotes.SuspendAllCardsForNote(Id);
       SetTheStatusOfEveryKnownCard(isActive: false);
-      Flush();
    }
 
    public void UnsuspendAllCards()
    {
-      Services.SRSStudyNotes.UnsuspendAllCardsForNote(_id);
+      Services.SRSStudyNotes.UnsuspendAllCardsForNote(Id);
       SetTheStatusOfEveryKnownCard(isActive: true);
-      Flush();
    }
 
    /// <summary>
    /// Marks every card type the note has a status for as active, that is unsuspended, or as suspended, after the spaced repetition system was told to do the same,<br/>
-   /// and notifies the change through <see cref="JPCollection.StudyNoteChanged"/>, since the status isn't stored with the note and no flush reports it.
+   /// and publishes the change (<see cref="JPCollection.PublishThatTheStudyNoteChangedFor"/>), since the status isn't stored with the note and no tevent of the note's tells of it.
    /// </summary>
    void SetTheStatusOfEveryKnownCard(bool isActive)
    {
-      foreach(var cardType in _cardStatus.Keys.ToList())
-         _cardStatus[cardType] = isActive;
-      Services.Collection.NotifyThatTheStudyNoteChangedFor(this);
+      Services.WhatTheSRSHoldsOfTheStudyNotes.SetTheStatusOfEveryKnownCard(Id, isActive);
+      Services.Collection.PublishThatTheStudyNoteChangedFor(this);
    }
 
-   public bool HasSuspendedCards()
-   {
-      // Return true if ANY card is suspended (value == false)
-      return _cardStatus.Any(kvp => !kvp.Value);
-   }
+   public bool HasSuspendedCards() => Services.WhatTheSRSHoldsOfTheStudyNotes.HasSuspendedCards(Id);
 
    public bool HasActiveCards() => IsStudying();
 
-   public override int GetHashCode() => _id.GetHashCode();
+   public override int GetHashCode() => Id.GetHashCode();
 
    public override string ToString() => $"{GetQuestion()}: {GetAnswer()}";
 
@@ -165,8 +147,6 @@ public abstract class JPNote
    /// and for vocab and kanji also their readings, in kana and in romaji, so that typing <c>taberu</c> finds 食べる.
    /// </summary>
    public virtual IEnumerable<string> SearchableTexts() => [GetQuestion(), GetAnswer()];
-
-   public NoteId GetId() => _id;
 
    /// <summary>
    /// Recomputes the note's generated data: what JAStudio derives from the note and the rest of the corpus, such as a vocab's sentence count or a<br/>
@@ -184,33 +164,47 @@ public abstract class JPNote
 
    public abstract CorpusNoteDto ToDto();
 
-   byte[] TakeSnapshot() => MemoryPackSerializer.Serialize(ToDto());
+   /// <summary>
+   /// Deletes the note: publishes its class's <see cref="INoteTevent.Deleted"/>, and the unit of work then holds it no more, and removes it from<br/>
+   /// the collection when it commits. The participation handlers of the tevent change what the note leaves in other notes. Only<br/>
+   /// <see cref="JPCollection.Delete"/> calls it, on the unit of work's copy of the note, and deletes the note's media and study-note too.
+   /// </summary>
+   internal abstract void Delete();
 
-   UInt128 HashOfASnapshotTakenNow() => XxHash128.HashToUInt128(TakeSnapshot());
-
-   internal void MarkAsPersisted()
+   /// <summary>
+   /// Publishes the tevent <paramref name="teventOf"/> makes of <paramref name="updated"/>, the new value of a property of the note or of one of<br/>
+   /// its parts, unless the property holds it already, as <paramref name="current"/>: a tevent says that something changed.
+   /// </summary>
+   /// <returns>Whether it published the tevent.</returns>
+   internal bool PublishIfChanged<TValue>(TValue current, TValue updated, Func<TValue, NoteTevent> teventOf)
    {
-      _persisted = true;
-      _hashOfTheLastPersistedSnapshot = HashOfASnapshotTakenNow();
+      if(EqualityComparer<TValue>.Default.Equals(updated, current)) return false;
+      Publish(teventOf(updated));
+      return true;
    }
 
    /// <summary>
-   /// Whether this note's data, as last saved or loaded, is the same as <paramref name="theNoteAsHeldBefore"/>'s, the same note as the collection held<br/>
-   /// it before reloading: not the same when the note's file changed on disk in between (<see cref="Collection.JPCollection.ReloadFromBackendAfter"/>).
+   /// Publishes the tevent <paramref name="teventOf"/> makes of a copy of <paramref name="updated"/>, the new value of a list property of the note or<br/>
+   /// of one of its parts, unless the property holds the same elements in the same order already, as <paramref name="current"/>.
    /// </summary>
-   internal bool HasTheSameStoredDataAs(JPNote theNoteAsHeldBefore) =>
-      _hashOfTheLastPersistedSnapshot == theNoteAsHeldBefore._hashOfTheLastPersistedSnapshot;
-
-   public void Flush()
+   /// <returns>Whether it published the tevent.</returns>
+   internal bool PublishIfTheListChanged<TElement>(IReadOnlyList<TElement> current, IReadOnlyList<TElement> updated, Func<IReadOnlyList<TElement>, NoteTevent> teventOf)
    {
-      if(!_persisted) return;
+      if(updated.SequenceEqual(current)) return false;
+      Publish(teventOf([.. updated]));
+      return true;
+   }
 
-      var hashOfTheSnapshotNow = HashOfASnapshotTakenNow();
-      if(hashOfTheSnapshotNow == _hashOfTheLastPersistedSnapshot)
-         return;
-
-      _hashOfTheLastPersistedSnapshot = hashOfTheSnapshotNow;
-      RecursiveFlushGuard.Flush();
+   /// <summary>
+   /// Publishes the tevent <paramref name="teventOf"/> makes of a copy of <paramref name="updated"/>, the new value of a set property of the note or<br/>
+   /// of one of its parts, unless the property holds the same elements already, as <paramref name="current"/>.
+   /// </summary>
+   /// <returns>Whether it published the tevent.</returns>
+   internal bool PublishIfTheSetChanged<TElement>(IReadOnlySet<TElement> current, IReadOnlySet<TElement> updated, Func<IReadOnlySet<TElement>, NoteTevent> teventOf)
+   {
+      if(updated.SetEquals(current)) return false;
+      Publish(teventOf(updated.ToHashSet()));
+      return true;
    }
 
    /// <summary>The number in the note's priority tag (<see cref="Tagging.Tags.PriorityFolder"/>), an Anki tag, or 0 when it has none: the lower, the sooner a vocab lists the sentence.</summary>

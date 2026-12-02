@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Threading;
+using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -31,13 +32,13 @@ public class NoteContextMenu(TemporaryServiceCollection services)
    public List<SpecMenuItem> BuildContextMenuSpec(JPNote? note, string selection, string clipboard) =>
       note switch
       {
-         VocabNote vocab => BuildVocabContextMenuSpec(vocab.GetId(), selection, clipboard),
-         KanjiNote kanji => BuildKanjiContextMenuSpec(kanji.GetId(), selection, clipboard),
-         SentenceNote sentence => BuildSentenceContextMenuSpec(sentence.GetId(), selection, clipboard),
+         VocabNote vocab => BuildVocabContextMenuSpec(vocab.Id, selection, clipboard),
+         KanjiNote kanji => BuildKanjiContextMenuSpec(kanji.Id, selection, clipboard),
+         SentenceNote sentence => BuildSentenceContextMenuSpec(sentence.Id, selection, clipboard),
          _ => BuildGenericContextMenuSpec(selection, clipboard)
       };
 
-   public List<SpecMenuItem> BuildVocabContextMenuSpec(NoteId vocabId, string selection, string clipboard)
+   public List<SpecMenuItem> BuildVocabContextMenuSpec(EntityId vocabId, string selection, string clipboard)
    {
       var vocab = _services.CoreApp.Collection.Vocab.WithIdOrNone(vocabId);
       if(vocab == null)
@@ -58,7 +59,7 @@ public class NoteContextMenu(TemporaryServiceCollection services)
       return menuItems;
    }
 
-   public List<SpecMenuItem> BuildKanjiContextMenuSpec(NoteId kanjiId, string selection, string clipboard)
+   public List<SpecMenuItem> BuildKanjiContextMenuSpec(EntityId kanjiId, string selection, string clipboard)
    {
       var kanji = _services.CoreApp.Collection.Kanji.WithIdOrNone(kanjiId);
       if(kanji == null)
@@ -79,7 +80,7 @@ public class NoteContextMenu(TemporaryServiceCollection services)
       return menuItems;
    }
 
-   public List<SpecMenuItem> BuildSentenceContextMenuSpec(NoteId sentenceId, string selection, string clipboard)
+   public List<SpecMenuItem> BuildSentenceContextMenuSpec(EntityId sentenceId, string selection, string clipboard)
    {
       var sentence = _services.CoreApp.Collection.Sentences.WithIdOrNone(sentenceId);
       if(sentence == null)
@@ -221,7 +222,7 @@ public class NoteContextMenu(TemporaryServiceCollection services)
    // Action handlers
    void OnOpenInPreviewer(JPNote note)
    {
-      _services.SRSWindows.OpenThePreviewerOn(_services.StudyNoteIds.RequiredStudyNoteIdOf(note.GetId()));
+      _services.SRSWindows.OpenThePreviewerOn(_services.StudyNoteIds.RequiredStudyNoteIdOf(note.Id));
    }
 
    void OnDeleteNote(JPNote note)

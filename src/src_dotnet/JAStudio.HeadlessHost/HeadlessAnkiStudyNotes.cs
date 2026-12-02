@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Compze.Abstractions;
 using JAStudio.Anki;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Note;
@@ -21,9 +22,9 @@ class HeadlessAnkiStudyNotes : ISRSStudyNotes
    public IReadOnlyList<StudyNoteInTheSRS> ReadAll() => StudyNotesInAnkisDatabase.ReadAll(_database);
 
    public void Write(JPNote note) => throw new NotSupportedException("The headless JAStudio has no Anki to write a study-note in.");
-   public void SuspendAllCardsForNote(NoteId noteId) => throw NoAnkiToChangeCardsIn();
-   public void UnsuspendAllCardsForNote(NoteId noteId) => throw NoAnkiToChangeCardsIn();
-   public void DeleteTheStudyNoteOf(NoteId noteId) => throw new NotSupportedException("The headless JAStudio has no Anki to delete a study-note in.");
+   public void SuspendAllCardsForNote(EntityId noteId) => throw NoAnkiToChangeCardsIn();
+   public void UnsuspendAllCardsForNote(EntityId noteId) => throw NoAnkiToChangeCardsIn();
+   public void DeleteTheStudyNoteOf(EntityId noteId) => throw new NotSupportedException("The headless JAStudio has no Anki to delete a study-note in.");
 
    static NotSupportedException NoAnkiToChangeCardsIn() => new("The headless JAStudio has no Anki to change a note's cards in.");
 }

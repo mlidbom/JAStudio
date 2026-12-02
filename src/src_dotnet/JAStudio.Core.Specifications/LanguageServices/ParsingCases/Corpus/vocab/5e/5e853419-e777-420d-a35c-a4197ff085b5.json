@@ -1,0 +1,69 @@
+{
+  "Question": {
+    "Text": "てこ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "lever | agent-(causing-something-to-happen)/instrument/force | assistant/helper",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "テコ",
+    "てこ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "テコ",
+      "IsOwned": false
+    },
+    {
+      "Text": "梃子",
+      "IsOwned": false
+    },
+    {
+      "Text": "梃",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isPoisonWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "lever | agent-(causing-something-to-happen)/instrument/force | assistant/helper",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "5e853419-e777-420d-a35c-a4197ff085b5",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

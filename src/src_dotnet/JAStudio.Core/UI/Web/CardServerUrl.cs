@@ -1,8 +1,10 @@
 using System;
 using System.Web;
+using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.SysUtils;
 
 namespace JAStudio.Core.UI.Web;
 
@@ -25,7 +27,7 @@ public static class CardServerUrl
    /// The server-relative path of the page that shows the whole of <paramref name="note"/>: its card's answer side,
    /// with links to the notes it relates to.
    /// </summary>
-   public static string NotePagePath(JPNote note) => $"/card/{CardPageNoteType(note)}/back?{NoteIdQueryParameter}={note.GetId()}";
+   public static string NotePagePath(JPNote note) => $"/card/{CardPageNoteType(note)}/back?{NoteIdQueryParameter}={note.Id}";
 
    /// <summary>The absolute URL of <see cref="NotePagePath"/> on the running CardServer.</summary>
    public static Uri NotePageUrl(JPNote note) => new($"{RunningServersBaseUrl}{NotePagePath(note)}");
@@ -38,7 +40,7 @@ public static class CardServerUrl
    /// <param name="side"><c>front</c> or <c>back</c>.</param>
    /// <param name="displayContext"><c>review</c> when Anki's reviewer shows the card, <c>preview</c> when its previewer does.</param>
    public static string CardPagePath(JPNote note, string cardType, string side, string displayContext) =>
-      $"/card/{CardPageNoteType(note)}/{side}?{NoteIdQueryParameter}={note.GetId()}&CardType={cardType}&{DisplayContextQueryParameter}={displayContext}";
+      $"/card/{CardPageNoteType(note)}/{side}?{NoteIdQueryParameter}={note.Id}&CardType={cardType}&{DisplayContextQueryParameter}={displayContext}";
 
    /// <summary>The absolute URL of <see cref="CardPagePath"/> on the running CardServer.</summary>
    public static Uri CardPageUrl(JPNote note, string cardType, string side, string displayContext) =>
@@ -50,8 +52,8 @@ public static class CardServerUrl
    /// The id of the note a card page shows, read from the page's URL.<br/>
    /// Null for a page that shows no particular note.
    /// </summary>
-   public static NoteId? NoteIdOfPage(Uri cardServerPageUrl) =>
-      HttpUtility.ParseQueryString(cardServerPageUrl.Query)[NoteIdQueryParameter] is {} noteId ? NoteId.Parse(noteId) : null;
+   public static EntityId? NoteIdOfPage(Uri cardServerPageUrl) =>
+      HttpUtility.ParseQueryString(cardServerPageUrl.Query)[NoteIdQueryParameter] is {} noteId ? EntityId.Parse(noteId) : null;
 
    /// <summary>
    /// Whether <paramref name="cardServerPageUrl"/> is the page of a card as Anki shows it (<see cref="CardPagePath"/>), rather than a note's own<br/>

@@ -1,0 +1,100 @@
+{
+  "Question": {
+    "Text": "ないし",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>X-ないし-Y:</tag> to/or/from-X-to-Y/between-X-and-Y/X-or-Y",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "し",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ないし"
+  ],
+  "PartsOfSpeech": [
+    "conjunction"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-d72588f7df045ea2639d12d23dfa8db2a97928bb21d1cc894d8b6c12.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "乃至",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "irrealis"
+            }
+          }
+        },
+        {
+          "not": {
+            "lastToken": {
+              "fact": "endOfStatement"
+            }
+          }
+        },
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "adverb"
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "from-...-to/between-...-and | or",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "2e24bc32-48eb-4d4d-b7f2-7ce2e1679162",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

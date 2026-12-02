@@ -1,0 +1,69 @@
+{
+  "Question": {
+    "Text": "待つ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{:} wait | await/anticipate",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "まつ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "俟つ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 361,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} to:wait | to:await/look-forward-to/anticipate | to:depend-on/need",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>wait</kanji> so the verb version is <vocabulary>to wait</vocabulary>.",
+    "ReadingMnemonic": "You need <vocabulary>to wait</vocabulary> for your <reading>ma</reading>ma (<ja>ま</ja>) all the time. You want to go out? You have to wait for mama to drive you. Want to eat dinner? You have to wait for mama to make you food. Hmm. Maybe all this waiting is really a you problem.",
+    "Audio": [
+      {
+        "FileName": "待つ_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "待つ_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "1e034403-a528-4d70-9f8b-c0d9bf08f691",
+  "Tags": [
+    "source::wani::level::12"
+  ]
+}

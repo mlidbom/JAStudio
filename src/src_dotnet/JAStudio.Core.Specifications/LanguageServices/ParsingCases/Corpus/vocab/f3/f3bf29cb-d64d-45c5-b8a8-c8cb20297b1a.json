@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "き",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "Welsh-onion-(Allium-fistulosum)/green-onion/spring-onion",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "き",
+    "ねぎ",
+    "ネギ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ねぎ",
+      "IsOwned": false
+    },
+    {
+      "Text": "葱",
+      "IsOwned": false
+    },
+    {
+      "Text": "ネギ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 50,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "Welsh-onion-(Allium-fistulosum)/green-onion/spring-onion",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "f3bf29cb-d64d-45c5-b8a8-c8cb20297b1a",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "っていう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<ja>の</ja> | saying/to-say | called/named/the-fact | {they/you}-say",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "って",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いう",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "っていう"
+  ],
+  "PartsOfSpeech": [
+    "conjunction"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "って言う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 129,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "という",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "って",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "meaning/called/said",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-06-04-14-49-00-993.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "41f04a91-ad57-4613-91c9-8f5a64452486",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

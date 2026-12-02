@@ -1,0 +1,97 @@
+{
+  "Question": {
+    "Text": "のだ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag><ja>の</ja>+<ja>だ</ja></tag>　| is-the-{thing/case}/you-{see/know} | why?/why-is-it-that?/how-come?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "の",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "のだ"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-e6872291120343f979dd9f0e9b78aff3d87f66bbd9754673bb82fe26.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "んだ",
+      "IsOwned": false
+    },
+    {
+      "Text": "のです",
+      "IsOwned": false
+    },
+    {
+      "Text": "んです",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 363,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=lYvIOi8Q3I8\">Cure Dolly:complex endings made easy!　んです、のです、なのです、なんです</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "ので",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "the-expectation-is-that-.../the-reason-is-that-.../the-fact-is-that-.../the-explanation-is-that-.../it-is-that-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "68cf589e-f706-44dc-92b9-d531b392ba52",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

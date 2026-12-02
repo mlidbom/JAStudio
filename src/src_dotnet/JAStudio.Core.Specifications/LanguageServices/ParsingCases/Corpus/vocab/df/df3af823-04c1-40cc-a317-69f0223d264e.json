@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "でしょう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "it-seems/I-think/I-guess/I-wonder | right?/don't-you-agree?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "です",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "おう",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "でしょう"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "でしょ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 423,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "it-seems/I-think/I-guess/I-wonder | right?/don't-you-agree?",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_でしょう_でしょう_2023-08-19-17-22-49.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "df3af823-04c1-40cc-a317-69f0223d264e",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

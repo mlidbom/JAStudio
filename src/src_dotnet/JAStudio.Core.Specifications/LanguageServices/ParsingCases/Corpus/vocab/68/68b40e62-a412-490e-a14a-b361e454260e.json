@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "子供",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "child/kid",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "こども"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "小供",
+      "IsOwned": false
+    },
+    {
+      "Text": "子ども",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 188,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "child",
+    "Mnemonic": "A <kanji>child</kanji> <kanji>servant</kanji> is a <vocabulary>child</vocabulary>. Children are basically like little servants anyways, what else are they good for?",
+    "ReadingMnemonic": "The readings for this one are the kun'yomi readings of each kanji. <ja>子</ja> is just <ja>こ</ja>, like the individual vocab word. <ja>供</ja> is <ja><reading>ども</reading></ja>, however. Remember this by thinking how much <vocabulary>children</vocabulary> love <reading>domo</reading>-kun.\n\nAlso, <ja>子ども</ja> is kind of more \"politically correct\" with the kana hanging off there. <ja>子供</ja> is still used in a lot of situations, usually stiff ones. The second kanji means servant, and some people don't like that. The second version pops up a decent amount, so it's good to be familiar with that as well.",
+    "Audio": [
+      {
+        "FileName": "子供_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "子供_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "68b40e62-a412-490e-a14a-b361e454260e",
+  "Tags": [
+    "source::wani::level::24"
+  ]
+}

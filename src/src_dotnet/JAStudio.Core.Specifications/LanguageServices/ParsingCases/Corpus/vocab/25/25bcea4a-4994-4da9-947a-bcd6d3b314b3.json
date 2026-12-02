@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "周り",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "circumference/perimeter/girth | surrounding:area|people|circumstances",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "まわり"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "まわり",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 56,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "around.jpg",
+      "AltText": "周り」の意味とは？「回り」とはどう違う？使い分け方や例文、類義語を解説 | Domani"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": {
+      "Text": "回る",
+      "Disambiguation": ""
+    },
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "circumference/girth | surroundings/neighbourhood/neighborhood/vicinity | people-surrounding-oneself/surrounding-circumstances",
+    "Mnemonic": "This is the noun version of the kanji <kanji>circumference</kanji>, so it means <vocabulary>circumference</vocabulary> too.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou really want to measure the <vocabulary>circumference</vocabulary> of something but there doesn't seem to be anything round around. That's when you remember, \"<reading>Mah Wa</reading>lnuts! (<ja>まわ</ja>).\" The walnuts in your pocket have an easy <vocabulary>edge</vocabulary> to measure.",
+    "Audio": [
+      {
+        "FileName": "周り_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "周り_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "25bcea4a-4994-4da9-947a-bcd6d3b314b3",
+  "Tags": [
+    "source::wani::level::14"
+  ]
+}

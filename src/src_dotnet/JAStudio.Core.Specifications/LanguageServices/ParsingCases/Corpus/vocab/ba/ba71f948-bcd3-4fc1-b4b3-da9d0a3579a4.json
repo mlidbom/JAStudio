@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "座る",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: sit",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "すわる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "据わる",
+      "IsOwned": false
+    },
+    {
+      "Text": "坐る",
+      "IsOwned": false
+    },
+    {
+      "Text": "据る",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 45,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: sit/squat | assume-(a-position) | hold-steady/hold-still",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>sit</kanji> so the verb vocab version is <vocabulary>to sit</vocabulary>.",
+    "ReadingMnemonic": "The reading is unlike the kanji reading, so let's use a separate mnemonic to remember this. Just imagine yourself going <vocabulary>to sit</vocabulary> down. You sit down, and the ground collapses below you and you fall. When you land, you find yourself in a nasty, stinking <reading>sewer</reading> (<ja>すわ</ja>). It is so gross. Taste the sewage in your mouth. Smell it. Feel gross. You shouldn't have sat down on that spot, it was looking awfully dangerous, now that you think about it.",
+    "Audio": [
+      {
+        "FileName": "座る_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "座る_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ba71f948-bcd3-4fc1-b4b3-da9d0a3579a4",
+  "Tags": [
+    "source::wani::level::18"
+  ]
+}

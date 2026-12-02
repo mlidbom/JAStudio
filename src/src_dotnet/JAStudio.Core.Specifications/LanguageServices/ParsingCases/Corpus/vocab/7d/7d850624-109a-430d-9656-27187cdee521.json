@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "ものを",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>s.end:{predicate}-ものを</tag>: <tag>dismay/regret/criticism</tag>: even-though/in-spite-of",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "もの",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "を",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ものを"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-41bc4dbcfb51e16ea0d97f8fc5837f7f2b28760be04be0344a3ed93f.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 13,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "lastToken": {
+            "fact": "endOfStatement"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "although/but/even-though/I-wish-that",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "7d850624-109a-430d-9656-27187cdee521",
+  "Tags": [
+    "-::TODO::studio::vocab::matching::requires-forbids::predicate-adjective-verb-copula-prefix",
+    "source::jastudio"
+  ]
+}

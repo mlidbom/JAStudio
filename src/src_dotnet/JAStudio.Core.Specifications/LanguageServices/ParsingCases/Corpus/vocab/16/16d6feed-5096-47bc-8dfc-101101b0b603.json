@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "会う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: meet/encounter",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "遭う",
+      "IsOwned": false
+    },
+    {
+      "Text": "遇う",
+      "IsOwned": false
+    },
+    {
+      "Text": "あう",
+      "IsOwned": false
+    },
+    {
+      "Text": "逢う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 319,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: meet/encounter/see | have-an-accident/have-a-bad-experience",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>meet</kanji> so the verb form of that is <vocabulary>to meet</vocabulary> or <vocabulary>to encounter</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou have to remember the <ja>あ</ja> part but let's include the <ja>う</ja> as well for this one. Who do you want <vocabulary>to meet</vocabulary> more than anyone? Think about it. Then, imagine meeting them. The first thing they do is grab your arm and pinch it. You yell out \"<reading>OW</reading>!\" (<ja>あう</ja>) and they laugh and run away.",
+    "Audio": [
+      {
+        "FileName": "会う_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "会う_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "16d6feed-5096-47bc-8dfc-101101b0b603",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

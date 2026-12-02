@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "遣う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<ja>使う</ja> to{} use {thing|person|resource} <tag>(may imply being considerate | careful)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つかう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "使う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 3,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} use-(a-thing,-method,-etc.)/make-use-of/put-to-use | use-(a-person,-animal,-puppet,-etc.)/employ/handle/manage/manipulate | use-(time,-money,-etc.)/spend/consume | use-(language)/speak",
+    "Mnemonic": "The kanji means <kanji>dispatch</kanji> but this word is <vocabulary>to consider</vocabulary> or <vocabulary>to make use of</vocabulary>. Just think about how if you have people that are on dispatch for you, you can send them information <vocabulary>to consider</vocabulary> and <vocabulary>to make use of</vocabulary>.",
+    "ReadingMnemonic": "This has a similar meaning to <ja>使う</ja>, and has the same reading too. If you remember that, you can remember this word's reading.",
+    "Audio": [
+      {
+        "FileName": "遣う_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "遣う_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "9d965ffa-100b-45be-875e-320f7a13e500",
+  "Tags": [
+    "source::wani::level::37"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "Question": {
+    "Text": "割れる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: split/crack/shatter | be-divided",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "われる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 15,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "5d41e1d5f351babd587cdb9f8f392bb9.jpg",
+      "AltText": "割れた皿 - その他"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "割る",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "分かれる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "分ける",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "別れる",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: {break/be-smashed} | {split/crack/fissure/be-torn} | {be-divided-(opinion,-vote,-etc.)/split-(e.g.-of-a-party)} | {come-to-light/become-clear/be-identified/be-revealed} | be-distorted-(of-a-sound) | be-divisible-(without-a-remainder) | go-below-a-minimum",
+    "Mnemonic": "Remember how <ja>割る</ja> is \"to divide\"? Now you're learning the intransitive version. Instead of you doing the dividing, something just gets divided or split up. So this is <vocabulary>to be divided</vocabulary> or <vocabulary>to be split</vocabulary>.\n\nIt can also mean <vocabulary>to break</vocabulary>, as in <ja>ワイングラスが割れる</ja> (the wine glass breaks). After all, when an object breaks, it’s divided into parts, right?",
+    "ReadingMnemonic": "The reading is shared with <ja>割る</ja>.",
+    "Audio": [
+      {
+        "FileName": "割れる_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "割れる_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "7b48e09c-8670-47ce-a697-3df0480a0cd5",
+  "Tags": [
+    "-::vocab::is-ichidan-hiding-godan-potential",
+    "source::wani::level::25"
+  ]
+}

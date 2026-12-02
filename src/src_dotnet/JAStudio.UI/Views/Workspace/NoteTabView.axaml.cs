@@ -7,7 +7,8 @@ using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using Avalonia.Platform;
 using Avalonia.Threading;
-using JAStudio.Core.Note;
+using Compze.Abstractions;
+using JAStudio.Core.SysUtils;
 using JAStudio.Core.TaskRunners;
 using JAStudio.Core.UI.Web;
 using JAStudio.UI.Menus;
@@ -42,7 +43,7 @@ public partial class NoteTabView : UserControl, INoteTabView
    bool _pageLoadStarted;
 
    /// <summary>The note whose page the web view shows, as it was last told to load or reported showing, so that it isn't loaded again for nothing.</summary>
-   NoteId? _noteThePageShows;
+   EntityId? _noteThePageShows;
 
    [Obsolete("For XAML designer/previewer only")]
 #pragma warning disable CS8618 // The XAML designer needs a parameterless constructor, and only the real constructor has the tab's view model.
@@ -165,7 +166,7 @@ public partial class NoteTabView : UserControl, INoteTabView
             OnPageShown(new Uri(StringProperty("url")));
             break;
          case "showNote":
-            _viewModel.ShowNote(NoteId.Parse(StringProperty("noteId")));
+            _viewModel.ShowNote(EntityId.Parse(StringProperty("noteId")));
             break;
          case "goBack":
             WorkspaceWindow.TryRunWindowShortcut(WorkspaceWindow.GoBackKeyGesture);

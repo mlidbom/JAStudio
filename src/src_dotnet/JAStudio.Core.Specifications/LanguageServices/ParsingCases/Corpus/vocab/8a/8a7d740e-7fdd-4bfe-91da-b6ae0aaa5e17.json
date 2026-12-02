@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "いかが",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "how/how-is/in-what-way/how-about | questionable",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いかが"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "na-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "如何",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 17,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "how/in-what-way/how-about | questionable",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "9413fc7459e50669c9b0745e38c41e32.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "e41587844aaa37256e33e3dc420eedda.jpg"
+      }
+    ]
+  },
+  "Id": "8a7d740e-7fdd-4bfe-91da-b6ae0aaa5e17",
+  "Tags": [
+    "source::core2000::step08"
+  ]
+}

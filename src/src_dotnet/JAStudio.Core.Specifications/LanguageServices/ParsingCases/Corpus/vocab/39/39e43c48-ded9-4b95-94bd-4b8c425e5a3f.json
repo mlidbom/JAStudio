@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "っぱなし",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "leave-smt-{open|on|unfinished} | <tag>masu:</tag>{continuously/constantly}-do",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "っぱなし"
+  ],
+  "PartsOfSpeech": [
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "rec1717853012.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "っ放し",
+      "IsOwned": false
+    },
+    {
+      "Text": "っはなし",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "keep-...-ing/have-been-...-ing/leaving-(something)-on/leaving-(something)-still-in-use",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "39e43c48-ded9-4b95-94bd-4b8c425e5a3f",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

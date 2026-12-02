@@ -1,0 +1,144 @@
+{
+  "Question": {
+    "Text": "えてない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "is-{continuously/over-time}-unable-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "えてる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": [
+      {
+        "Text": "てない",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "Readings": [
+    "えてない"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-564f73c538940aba228de55f964f627350a5aad4669bd4d29b599749.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "べてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "けてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "せてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "ててない",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "へてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "めてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "れてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "げてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぜてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "でてない",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぺてない",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 18,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "StartsInAGodanPotentialForm"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "えていない",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "えていない",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "4d2f4d39-90a5-4cc4-98e4-b26b27980643",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "来い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "come!/come-on!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "来る",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "い",
+        "Disambiguation": "imperative"
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "こい"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-bd6067708e45c193ba7e1fed7277bf050f6f9362401d099811024d97.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "こい",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 47,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "come!/come-on!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "99f2e6f2-050a-4aac-925f-cd61826524e7",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

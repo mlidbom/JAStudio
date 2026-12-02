@@ -1,0 +1,124 @@
+{
+  "Question": {
+    "Text": "おう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>{volitional}</tag>/I'll/let's | might-it-be/maybe | right?/isn't-it",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おう"
+  ],
+  "PartsOfSpeech": [
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-aa1c0e0e2761b388270e07646fb73814ff9e644e35a090ecf6e7afe9.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "よう",
+      "IsOwned": false
+    },
+    {
+      "Text": "う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1770,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://youtu.be/IE7WgIOOGbM?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=129\">Cure dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "forbidden"
+    },
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "surface": {
+              "endsWithOneOf": [
+                "お",
+                "こ",
+                "ご",
+                "しよ",
+                "そ",
+                "ぞ",
+                "と",
+                "ど",
+                "の",
+                "ほ",
+                "ぼ",
+                "ぽ",
+                "も",
+                "よ",
+                "ろ"
+              ]
+            }
+          }
+        },
+        {
+          "not": {
+            "sharedCondition": "IsAtTheSentencesStart"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "ましょう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "よう",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "おお",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "oh!/good-heavens! | ugh!/oh-no! | ah!/the-penny-drops! | yes!/okay!",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "42cbfd74-ecd1-40b4-a265-0495417db3f0",
+  "Tags": [
+    "-::TODO::studio::vocab::matching::requires-and-includes::preceding-vowel",
+    "-::vocab::matching::uses::required-prefix",
+    "source::jastudio"
+  ]
+}

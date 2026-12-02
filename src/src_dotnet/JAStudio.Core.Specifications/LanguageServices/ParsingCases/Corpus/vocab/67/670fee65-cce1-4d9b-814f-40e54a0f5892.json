@@ -1,0 +1,92 @@
+{
+  "Question": {
+    "Text": "んです",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "you-{know/see}/is-the-{thing/reason/case}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "です",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "んです"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-454c3be6f2b89d8accdddb5ba3eb706bb68a735f70d40ad1086d5b5a.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Google ja-JP-Neural2-B",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "んだ",
+      "IsOwned": false
+    },
+    {
+      "Text": "のだ",
+      "IsOwned": false
+    },
+    {
+      "Text": "のです",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1263,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=lYvIOi8Q3I8\">Cure Dolly:complex endings made easy!　んです、のです、なのです、なんです</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "the-expectation-is-that-.../the-reason-is-that-.../the-fact-is-that-.../the-explanation-is-that-.../it-is-that-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "670fee65-cce1-4d9b-814f-40e54a0f5892",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

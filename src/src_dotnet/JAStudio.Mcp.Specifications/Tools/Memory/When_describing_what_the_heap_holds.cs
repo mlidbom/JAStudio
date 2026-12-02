@@ -10,6 +10,13 @@ using Xunit;
 
 namespace JAStudio.Mcp.Specifications.Tools.Memory;
 
+/// <remarks>
+/// bug: flaky. It failed three times in full runs of the specifications, on 2026-11-17 and twice on 2026-11-18, each time in another of its cases,<br/>
+///    and passed when run again. The third time the message was kept: it counted 95 copies of the repeated string where the heap holds 101, all<br/>
+///    of them held by a static field, so none was collected. Likely cause, not verified: <c>HeapCensus</c> snapshots the live process while<br/>
+///    other specifications run in it, and a garbage collection that one of them set off may be moving objects as the snapshot is taken. Holding<br/>
+///    off collections while it's taken, such as with <c>GC.TryStartNoGCRegion</c>, would test that.
+/// </remarks>
 [Collection<SpecificationsTakingACensusOfTheHeap>]
 public class When_describing_what_the_heap_holds : McpServerSpecification
 {
@@ -35,6 +42,12 @@ public class When_describing_what_the_heap_holds : McpServerSpecification
       _description = ResultOf<WhatTheHeapHolds>(CallTool("describe_what_the_heap_holds", new Dictionary<string, object?> { ["typesNamed"] = nameof(ObjectCountedOnTheHeap), ["maxRepeatedStringsListed"] = 1000 }));
 
    [XF] public void it_lists_only_the_types_whose_name_contains_the_text_given() => _description.TypesTakingTheMost.Select(it => it.Type).Must().Satisfy(types => types.All(type => type.Contains(nameof(ObjectCountedOnTheHeap))));
+   //bug: failed in one of three runs of the whole suite on 2026-11-16, and passed alone and in the next run of the whole suite. The quiet test
+   //   output didn't say what it counted.
+   /// <remarks>
+   /// bug: flaky: it failed once in a full run of JAStudio.Mcp.Specifications (2026-11-17), and passed alone and in the next full run. It counts<br/>
+   ///    objects on the heap the whole test process shares, so specifications running at the same time are the likely cause. The message wasn't kept.
+   /// </remarks>
    [XF] public void it_counts_every_object_of_the_type() => _description.TypesTakingTheMost.Single(it => it.Type.EndsWith("+" + nameof(ObjectCountedOnTheHeap), StringComparison.Ordinal)).Objects.Must().Be((long)TheObjectsCounted.Count); //todo:compze: Must().Be compares a long with an int as boxed objects, so 1001L and 1001 differ: "Expected 1001 but got 1001". Compare numerically, or refuse to compile; then drop the cast here
    [XF] public void it_counts_the_whole_heap_whatever_types_it_lists() => _description.Objects.Must().BeGreaterThan(ObjectsCounted + CopiesOfTheString);
    [XF] public void it_counts_every_string_of_a_repeated_value_the_copies_and_the_original() => TheRepeatedStringAsDescribed().Copies.Must().Be(TheCopiesOfTheString.Count + 1L); //todo:compze: Must().Be compares a long with an int as boxed objects, so 1001L and 1001 differ: "Expected 1001 but got 1001". Compare numerically, or refuse to compile; then drop the cast here

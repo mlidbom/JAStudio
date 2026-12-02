@@ -1,7 +1,9 @@
 using System.Linq;
 using System.Text.Json;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
 
@@ -13,17 +15,21 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_vocab_with_an_owned_form_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly string _json;
-   readonly VocabNote _readBack;
+   readonly ITaggregateReference<VocabNote> _readBackReference;
+   VocabNote _readBack => _readBackReference.Current;
 
    public When_a_vocab_with_an_owned_form_is_saved_to_the_corpus()
    {
-      var vocab = CreateVocab("走る", "to run", "はしる");
-      vocab.Forms.Add("駆ける");
-      vocab.Forms.Own("駆ける");
-      vocab.Forms.Add("奔る");
+      var vocabReference = CreateVocab("走る", "to run", "はしる").Reference();
+      vocabReference.Current.Edit(it =>
+      {
+         it.Forms.Add("駆ける");
+         it.Forms.Own("駆ける");
+         it.Forms.Add("奔る");
+      });
       var serializer = GetService<NoteSerializer>();
-      _json = serializer.Serialize(vocab);
-      _readBack = serializer.DeserializeVocab(_json);
+      _json = serializer.Serialize(vocabReference.Current);
+      _readBackReference = serializer.DeserializeVocab(_json).Reference();
    }
 
    [XF] public void it_is_read_back_with_both_entered_forms_owned_as_they_were() =>
@@ -34,7 +40,7 @@ public class When_a_vocab_with_an_owned_form_is_saved_to_the_corpus : Specificat
 
    string[] FormsInTheJson() =>
    [
-      .. JsonDocument.Parse(_json).RootElement.GetProperty("forms").EnumerateArray()
-                     .Select(it => $"{it.GetProperty("text").GetString()}:{it.GetProperty("isOwned").GetBoolean()}")
+      .. JsonDocument.Parse(_json).RootElement.GetProperty("Forms").EnumerateArray()
+                     .Select(it => $"{it.GetProperty("Text").GetString()}:{it.GetProperty("IsOwned").GetBoolean()}")
    ];
 }

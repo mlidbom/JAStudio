@@ -1,0 +1,78 @@
+{
+  "Question": {
+    "Text": "せん",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>archaic:literary:ksb:</tag> <ja>せぬ</ja>/<ja>しない</ja>/{does/will}-not-do",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "せん"
+  ],
+  "PartsOfSpeech": [
+    "expression",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 18,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "ず",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ぬ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>はなむけ</read>|<read>せん</read>:<tag><ja>餞</ja></tag>:: farewell-gift/parting-gift/viaticum\nwill-not-do/do-not/does-not",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-06-21-21-27-01-144.mp3"
+      },
+      {
+        "FileName": "yomitan_audio_2024-06-21-21-27-12-324.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "0db7ea85-3e12-4904-b39e-e04ad38739f0",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

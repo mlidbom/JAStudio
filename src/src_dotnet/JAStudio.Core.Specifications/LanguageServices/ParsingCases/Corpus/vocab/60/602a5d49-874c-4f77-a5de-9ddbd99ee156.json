@@ -1,0 +1,124 @@
+{
+  "Question": {
+    "Text": "え",
+    "Disambiguation": "imperative"
+  },
+  "CorpusAnswer": "_!/do!/<tag>{godan imperative}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "え"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary"
+  ],
+  "Register": [
+    "roughMasculine"
+  ],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-5bf20240643dbc1d6c5cab3b9e986189f78d174a0bdd72b78c83194d.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "で",
+      "IsOwned": false
+    },
+    {
+      "Text": "せ",
+      "IsOwned": false
+    },
+    {
+      "Text": "へ",
+      "IsOwned": false
+    },
+    {
+      "Text": "け",
+      "IsOwned": false
+    },
+    {
+      "Text": "べ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぺ",
+      "IsOwned": false
+    },
+    {
+      "Text": "げ",
+      "IsOwned": false
+    },
+    {
+      "Text": "れ",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぜ",
+      "IsOwned": false
+    },
+    {
+      "Text": "め",
+      "IsOwned": false
+    },
+    {
+      "Text": "ね",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 634,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "StartsInAGodanImperative"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "よ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ろ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "eh?/what?/oh? | yes/that's-correct | strengthens-a-question,-assertion,-etc. | hey",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "602a5d49-874c-4f77-a5de-9ddbd99ee156",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

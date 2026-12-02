@@ -14,16 +14,16 @@ static class SentenceNoteConverter
 
       return new SentenceDto
              {
-                Id = note.GetId().Value,
-                CorpusQuestion = note.CorpusQuestion.Value,
-                CorpusAnswer = note.CorpusAnswer.Value,
-                Comments = note.Comments.Value,
-                Reading = note.Reading.Value,
+                Id = note.Id.Value,
+                CorpusQuestion = note.CorpusQuestion,
+                CorpusAnswer = note.CorpusAnswer,
+                Comments = note.Comments,
+                Reading = note.Reading,
                 Audio = [..note.Audio.All.Select(AudioReferenceDto.From)],
                 Screenshots = [..note.Screenshots.All.Select(ImageReferenceDto.From)],
                 Configuration = ToConfigurationDto(config),
                 ParsingResult = ToParsingResultDto(parsingResult),
-                SourceName = note.SourceName.Value,
+                SourceName = note.SourceName,
                 SourceData = note.SourceData.ToDto(),
                 ParsingCase = note.ParsingCase is {} parsingCase ? ParsingCaseDto.From(parsingCase) : null,
                 Tags = note.Tags.ToStringList(),
@@ -34,8 +34,8 @@ static class SentenceNoteConverter
       new()
       {
          HighlightedWords = config.HighlightedWords.ToList(),
-         IncorrectMatches = config.IncorrectMatches.Get().Select(ToWordExclusionDto).ToList(),
-         HiddenMatches = config.HiddenMatches.Get().Select(ToWordExclusionDto).ToList(),
+         IncorrectMatches = [.. WordExclusion.InAFixedOrder(config.IncorrectMatches.Get()).Select(ToWordExclusionDto)],
+         HiddenMatches = [.. WordExclusion.InAFixedOrder(config.HiddenMatches.Get()).Select(ToWordExclusionDto)],
       };
 
    static WordExclusionDto ToWordExclusionDto(WordExclusion exclusion) =>

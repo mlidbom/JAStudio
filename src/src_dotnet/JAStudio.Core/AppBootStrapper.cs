@@ -1,9 +1,14 @@
 using System;
+using System.IO;
 using Compze.Contracts;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Microsoft;
 using Compze.DependencyInjection.Microsoft.Extensions.Hosting;
+using Compze.Serialization.SystemTextJson.Wiring;
+using Compze.Tessaging.Engine.Wiring;
+using Compze.Tessaging.TessageBus;
+using Compze.Teventive.MemoryImageStateStore;
 using JAStudio.Core.Batches;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Importing;
@@ -12,14 +17,18 @@ using JAStudio.Core.LanguageServices.JamdictEx;
 using JAStudio.Core.LanguageServices.Parsing;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.Note.KanjiRelationships;
+using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Tagging;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
+using JAStudio.Core.Note.Vocabulary.RelatedVocab;
 using JAStudio.Core.Storage;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;
 using JAStudio.Core.TaskRunners;
+using JAStudio.Core.TestUtils;
 using JAStudio.Core.UI.Shortcuts;
 using JAStudio.Core.UI.Web;
 using JAStudio.Core.UI.Web.Kanji;
@@ -38,10 +47,11 @@ public static class AppBootstrapper
 
    public static BootstrapPlan PrepareProduction(IEnvironmentSpecificDependenciesRegistrar deps) => Prepare(deps);
 
-   public static BootstrapPlan PrepareForTests()
+   /// <summary>Prepares the application as the specifications run it, with its notes kept as <paramref name="notesKept"/> says.</summary>
+   public static BootstrapPlan PrepareForTests(NotesKept notesKept = NotesKept.InMemory)
    {
       Contract.State.Assert(CoreApp.IsTesting);
-      return Prepare(new TestEnvironmentSpecificDependenciesRegistrar());
+      return Prepare(new TestEnvironmentSpecificDependenciesRegistrar(notesKept));
    }
 
    static BootstrapPlan Prepare(IEnvironmentSpecificDependenciesRegistrar environmentSpecificDependenciesRegistrar)
@@ -53,12 +63,13 @@ public static class AppBootstrapper
 
       registrar.Register(
          Singleton.For<AnkiHTMLRenderers>().CreatedBy((IRootResolver resolver) => new AnkiHTMLRenderers(resolver)),
-         Singleton.For<CoreApp>().CreatedBy((TemporaryServiceCollection services, IEnvironmentPaths paths) => new CoreApp(services, paths)),
-         Singleton.For<ConfigurationStore>().CreatedBy((IReadingsMappingsSource readingsMappingsSource, IConfigDictSource configDictSource) => new ConfigurationStore(readingsMappingsSource, configDictSource)),
+         Singleton.For<CoreApp>().CreatedBy((TemporaryServiceCollection services, IEnvironmentPaths paths, BackgroundTaskManager backgroundTasks) => new CoreApp(services, paths, backgroundTasks)),
+         Singleton.For<ConfigurationStore>().CreatedBy((IReadingsMappingsSource readingsMappingsSource, IConfigDictSource configDictSource, IIndependentTeventPublisher tevents) =>
+                                                          new ConfigurationStore(readingsMappingsSource, configDictSource, tevents)),
          Singleton.For<TemporaryServiceCollection>().CreatedBy((IRootResolver resolver) => new TemporaryServiceCollection(resolver)),
          Singleton.For<JapaneseConfig>().CreatedBy((ConfigurationStore store) => store.Config()),
-         Singleton.For<JPCollection>().CreatedBy((NoteServices noteServices, INoteRepository noteRepository, MediaFileIndex mediaFileIndex, MediaStorageService mediaStorage, ISRSStudyNotes studyNotesInTheSRS) =>
-                                                    new JPCollection(noteServices, noteRepository, mediaFileIndex, mediaStorage, studyNotesInTheSRS)),
+         Singleton.For<JPCollection>().CreatedBy((NoteServices noteServices, IRootResolver resolver, MediaFileIndex mediaFileIndex, MediaStorageService mediaStorage, ISRSStudyNotes studyNotesInTheSRS) =>
+                                                    new JPCollection(noteServices, resolver, mediaFileIndex, mediaStorage, studyNotesInTheSRS)),
          Singleton.For<AnkiTagChanges>().CreatedBy((JPCollection collection, ISRSTagOperations anki) => new AnkiTagChanges(collection, anki)),
          Singleton.For<SRSSync>().CreatedBy((JPCollection collection, ISRSStudyNotes studyNotes, SRSAvailability srsAvailability, AutomaticImportRuns automaticImportRuns, TaskRunner taskRunner) =>
                                                new SRSSync(collection, studyNotes, srsAvailability, automaticImportRuns, taskRunner)),
@@ -84,8 +95,9 @@ public static class AppBootstrapper
          Singleton.For<Settings>().CreatedBy((JapaneseConfig config) => new Settings(config)),
          Singleton.For<AnalysisServices>().CreatedBy((VocabCollection vocab, DictLookup dictLookup, Settings settings) => new AnalysisServices(vocab, dictLookup, settings)),
          Singleton.For<StudyNoteIds>().CreatedBy(() => new StudyNoteIds()),
-         Singleton.For<LocalNoteUpdater>().CreatedBy((TaskRunner taskRunner, VocabCollection vocab, KanjiCollection kanji, SentenceCollection sentences, JapaneseConfig config, DictLookup dictLookup, VocabNoteFactory vocabNoteFactory, FileSystemNoteRepository fileSystemNoteRepository) =>
-                                                        new LocalNoteUpdater(taskRunner, vocab, kanji, sentences, config, dictLookup, vocabNoteFactory, fileSystemNoteRepository)),
+         Singleton.For<WhatTheSRSHoldsOfTheStudyNotes>().CreatedBy(() => new WhatTheSRSHoldsOfTheStudyNotes()),
+         Singleton.For<LocalNoteUpdater>().CreatedBy((TaskRunner taskRunner, JPCollection collection, JapaneseConfig config, DictLookup dictLookup, VocabNoteFactory vocabNoteFactory) =>
+                                                        new LocalNoteUpdater(taskRunner, collection, config, dictLookup, vocabNoteFactory)),
          Singleton.For<TaskRunner>().CreatedBy((DialogProgressPresenter dialogPresenter) => new TaskRunner(dialogPresenter)),
          Singleton.For<DialogProgressPresenter>().CreatedBy((IUIThreadDispatcher dispatcher) => new DialogProgressPresenter(dispatcher)),
          Singleton.For<BackgroundTaskManager>().CreatedBy((IFatalErrorHandler fatalErrorHandler) => new BackgroundTaskManager(fatalErrorHandler)),
@@ -95,9 +107,7 @@ public static class AppBootstrapper
          Singleton.For<DictLookup>().CreatedBy((JPCollection col) => col.DictLookup),
          Singleton.For<VocabNoteFactory>().CreatedBy((JPCollection col) => col.VocabNoteFactory),
          Singleton.For<VocabNoteGeneratedData>().CreatedBy((JPCollection col) => col.VocabNoteGeneratedData),
-         Singleton.For<NoteSerializer>().CreatedBy((NoteServices noteServices) => new NoteSerializer(noteServices)),
-         Singleton.For<FileSystemNoteRepository>().CreatedBy((NoteSerializer serializer, IEnvironmentPaths paths) =>
-                                                                new FileSystemNoteRepository(serializer, paths)),
+         Singleton.For<NoteSerializer>().CreatedBy((ITaggregateJsonFiles noteFiles) => new NoteSerializer(noteFiles)),
          Singleton.For<KanjiNoteMnemonicMaker>().CreatedBy((JapaneseConfig config) => new KanjiNoteMnemonicMaker(config)),
 
          // What the spaced repetition system asks of JAStudio
@@ -109,16 +119,66 @@ public static class AppBootstrapper
          Singleton.For<SentenceKanjiListViewModel>().CreatedBy((KanjiCollection kanji) => new SentenceKanjiListViewModel(kanji)),
 
          // Note renderers
-         Singleton.For<ChangesThatOutdateNotePages>().CreatedBy((JPCollection collection, JapaneseConfig config) => new ChangesThatOutdateNotePages(collection, config)),
+         Singleton.For<ChangesThatOutdateNotePages>().CreatedBy((IDynamicTeventObservers dynamicObservers) => new ChangesThatOutdateNotePages(dynamicObservers)),
          Singleton.For<VocabNoteRenderer>().CreatedBy(() => new VocabNoteRenderer()),
          Singleton.For<SentenceNoteRenderer>().CreatedBy(() => new SentenceNoteRenderer()),
          Singleton.For<KanjiNoteRenderer>().CreatedBy(() => new KanjiNoteRenderer())
       );
+
+      ComposeTheMemoryImageStateStoreOfTheNotes(registrar, environmentSpecificDependenciesRegistrar);
+      ComposeTheTessagingEngine(registrar, environmentSpecificDependenciesRegistrar);
 
       // Allow ASP.NET Core / Blazor hosts inside this process (CardServer) to spin up a
       // child container whose singletons delegate back to the parent.
       MicrosoftChildContainerHostIntegration.RegisterWith(registrar);
 
       return new BootstrapPlan(builder);
+   }
+
+   /// <summary>
+   /// Composes the memory image state store that keeps the notes: the three classes of note, which it builds empty with <see cref="NoteServices"/> to restore
+   /// from their snapshots, their DTOs; the indexes the collections look notes up by; and its storage, which <paramref name="environment"/> declares:
+   /// the notes' files in the corpus checkout (<see cref="CorpusNoteFiles"/>), in <see cref="IEnvironmentPaths.DatabaseDir"/>, unless it says otherwise.
+   /// </summary>
+   static void ComposeTheMemoryImageStateStoreOfTheNotes(IComponentRegistrar registrar, IEnvironmentSpecificDependenciesRegistrar environment)
+   {
+      registrar.Register(Singleton.For<CorpusNoteFiles>().CreatedBy((IEnvironmentPaths paths) => new CorpusNoteFiles(new DirectoryInfo(paths.DatabaseDir))));
+      registrar.SystemTextJsonTaggregateSnapshotSerializer();
+      registrar.MemoryImageStateStore(store =>
+      {
+         environment.DeclareWhereTheNotesAreKept(store);
+         store.Taggregate(TrackedTransient.For<VocabNote>().CreatedBy((NoteServices services) => new VocabNote(services)))
+              .Taggregate(TrackedTransient.For<KanjiNote>().CreatedBy((NoteServices services) => new KanjiNote(services)))
+              .Taggregate(TrackedTransient.For<SentenceNote>().CreatedBy((NoteServices services) => new SentenceNote(services)));
+         VocabIndexes.DeclareIn(store);
+         KanjiIndexes.DeclareIn(store);
+         SentenceIndexes.DeclareIn(store);
+      });
+   }
+
+   /// <summary>
+   /// Composes the engine that dispatches the tevents: to the participation handlers through which a change to one note reaches others<br/>
+   /// (<see cref="DeclareWhatReachesOtherNotes"/>); to its composed observers, declared here: the log of the notes saved (<see cref="SavedNotesLog"/>)<br/>
+   /// and those <paramref name="environment"/> declares; and to its dynamic observers, which code creates through <see cref="IDynamicTeventObservers"/> as it<br/>
+   /// runs, such as the workspace's view models and the card pages, and which need no declaring.
+   /// </summary>
+   static void ComposeTheTessagingEngine(IComponentRegistrar registrar, IEnvironmentSpecificDependenciesRegistrar environment) =>
+      registrar.LocalTessagingEngine(engine => engine.RegisterTessageBusHandlers(DeclareWhatReachesOtherNotes)
+                                                     .ObserveTevents(SavedNotesLog.LogTheNotesEachUnitOfWorkSaved)
+                                                     .ObserveTevents(environment.ObserveTevents));
+
+   /// <summary>
+   /// Declares the participation handlers through which a change to one note reaches other notes. Compze runs each inside the unit of work that<br/>
+   /// made the change, synchronously, as the note that changed ends publishing the tevent the handler handles: what a handler changes is committed,<br/>
+   /// or rolled back, with the change. A handler gets the notes it changes through the unit of work running (<see cref="NoteUnitOfWork"/>).
+   /// </summary>
+   static void DeclareWhatReachesOtherNotes(TessageBusHandlerRegistrar handle)
+   {
+      PerfectSynonyms.ShareTheAnswerThrough(handle);
+      PerfectSynonyms.KeepTheWebWholeThrough(handle);
+      VocabNoteQuestion.RenameTheWordReferencesThrough(handle);
+      VocabNoteForms.MirrorTheFormsThrough(handle);
+      RelatedVocab.MirrorTheMutualRelationshipsThrough(handle);
+      MutualKanjiRelationship.MirrorTheRelationshipsThrough(handle);
    }
 }

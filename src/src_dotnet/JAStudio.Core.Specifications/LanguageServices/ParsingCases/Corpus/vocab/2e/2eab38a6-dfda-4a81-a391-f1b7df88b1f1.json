@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "うとは",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>usu:incredulity/questioning</tag> {to-think-that}-_-{did/would-do}-_ | {about/regarding}-{when/if}-_-s",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "うと",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "は",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "う",
+        "Disambiguation": "non-past"
+      },
+      {
+        "Text": "とは",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "うとは"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-7fdb647b4c1f38ccc09c6be42254e619f4111ec3efc9c2b46f66b65e.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 89,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "required",
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [
+      "questionOverridesForm"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "2eab38a6-dfda-4a81-a391-f1b7df88b1f1",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

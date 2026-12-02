@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "日本語",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "japanese-language",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "にほんご"
+  ],
+  "PartsOfSpeech": [
+    "no-adjective",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 131,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "Japanese-(language)",
+    "Mnemonic": "You know <ja>日本</ja> is \"Japan.\" So, when you add <kanji>language</kanji> onto the end of that you have <vocabulary>Japanese language</vocabulary>.",
+    "ReadingMnemonic": "The reading is just the vocab word <ja>日本</ja> (<ja>にほん</ja>) plus the reading that you learned for <ja>語</ja>. Combine them together to get the reading for this word.",
+    "Audio": [
+      {
+        "FileName": "日本語_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "日本語_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "9d96db17-33fa-4f2e-b0eb-d91789687f31",
+  "Tags": [
+    "source::wani::level::10"
+  ]
+}

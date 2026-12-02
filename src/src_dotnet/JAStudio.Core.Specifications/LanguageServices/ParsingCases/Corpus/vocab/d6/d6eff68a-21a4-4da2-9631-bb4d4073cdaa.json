@@ -1,0 +1,78 @@
+{
+  "Question": {
+    "Text": "あいつ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>derog:</tag>he/she/that-guy | that/that-one/that-thing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あいつ"
+  ],
+  "PartsOfSpeech": [
+    "pronoun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "KoenoKatachi_1_0.22.28.163-0.22.29.539.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "彼奴",
+      "IsOwned": false
+    },
+    {
+      "Text": "きゃつ",
+      "IsOwned": false
+    },
+    {
+      "Text": "あやつ",
+      "IsOwned": true
+    },
+    {
+      "Text": "かやつ",
+      "IsOwned": false
+    },
+    {
+      "Text": "アイツ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 227,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "he/she/that-guy",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "d6eff68a-21a4-4da2-9631-bb4d4073cdaa",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "きれない",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>masu-stem-suff:</tag>unable-to-{complete/do-completely}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "きれない"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "切れ無い",
+      "IsOwned": true
+    },
+    {
+      "Text": "切れない",
+      "IsOwned": true
+    }
+  ],
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "masuStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "きれず",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "cannot-completely-...-(because-it-is-excessive)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-06-23-22-37-05-802.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "eef8a2a5-50b4-4589-8107-a0170b738b40",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

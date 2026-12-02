@@ -1,0 +1,95 @@
+{
+  "Question": {
+    "Text": "だ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>copula:</tag> _-{is/are}-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "だ"
+  ],
+  "PartsOfSpeech": [
+    "copula"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 8985,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly: {\n<a href=\"https://www.youtube.com/watch?v=hS02cADsjfI&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=86\">Understanding copulas: である, であります、でござる、でございます</a>\n}\n<a href=\"https://www.japanesewithanime.com/2019/10/da-copula.html?m=1\">だ Copula | Japanese with Anime</a><br><a href=\"https://www.tofugu.com/japanese-grammar/da/\">だ: Japanese Word for Present/Positiveness with a \"Punch\" (tofugu.com)</a><br><a href=\"https://www.tofugu.com/japanese/da-vs-desu-in-real-life/\">Da (だ) vs Desu (です)—How People Use them in Real Life (tofugu.com)</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "FollowsAPastTenseStem"
+          }
+        },
+        {
+          "not": {
+            "surface": {
+              "isOneOf": [
+                "で",
+                "な",
+                "なら"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "であります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "である",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "でございます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "でござる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "be/is | did/(have)-done | please/do",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_だ_だ_2023-07-18-19-14-16.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "32d275aa-5811-482d-b2f3-7e6d2080ac53",
+  "Tags": [
+    "-::vocab::matching::uses::surface-is-not",
+    "source::yomitan"
+  ]
+}

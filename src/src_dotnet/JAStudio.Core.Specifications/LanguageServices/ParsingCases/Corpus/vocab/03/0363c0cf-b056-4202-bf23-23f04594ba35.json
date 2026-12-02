@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "の中に",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "inside/in/among",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "の中",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "に",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": [
+      {
+        "Text": "の",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "中に",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "Readings": [],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-84b310be8385b32547fe05fa9379e799d398fc1837da1e81a6f30643.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 104,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "0363c0cf-b056-4202-bf23-23f04594ba35",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

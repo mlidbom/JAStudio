@@ -1,0 +1,174 @@
+{
+  "Question": {
+    "Text": "てん",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>questioning:activity-verb:</tag>{is}-_-ing | _-s-{habitually/recurringly}\n<tag>questioning:state-change-verb:</tag> is-in-the-state-of-having-_{ed} | _-s-{habitually/recurringly} ",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ている",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "てん"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-cd4e0aeb6b3a1c9105f2037816809b4d01d396f7dd88c1b7ba232fa0.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "でん",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 124,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "firstToken": {
+            "fact": "teFormStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "いでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いでおる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いでる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いでん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ています",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていらっしゃいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ている",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ております",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ておる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "でおります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "でおる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "でる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "とる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "とん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "どる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでいる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおります",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでおる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "る",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "Japanese-marten-(Martes-melampus) | marten-(any-arboreal-weasel-like-mammal-of-genus-Martes)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "c062cce3-d0ca-4270-8571-05ae25579060",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

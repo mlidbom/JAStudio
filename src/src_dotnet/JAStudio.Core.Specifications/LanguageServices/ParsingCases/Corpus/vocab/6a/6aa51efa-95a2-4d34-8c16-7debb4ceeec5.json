@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "返す",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} return | turn-over | pay-back | respond | [masu-stem]:{do-repeatedly}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かえす"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "反す",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 164,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{}{return-(something)/restore/put-back} | to{}{turn-over/turn-upside-down/overturn} | to{}{pay-back/retaliate/reciprocate} | to{}{respond-(with)/retort/reply/say-back} | to{?}do-...-back-(e.g.-speak-back,-throw-back) | to{?}{do-again/do-repeatedly}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>return</kanji> so the verb version means <vocabulary>to return something</vocabulary>. \n\nThis is more like \"to return a thing\" rather than returning home, which would be <ja>帰る</ja>, a word you haven't seen yet (but will soon, I'm sure!).",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nYou have <vocabulary>to return</vocabulary> the <reading>Ca</reading>r <reading>e</reading>gg (<ja>かえ</ja>) you found on the side of the road. It will birth a little car, but it needs its mother. So, you try to figure out how to return it. Go ahead and think through that process in your mind. Also think about how weird a car egg would be.",
+    "Audio": [
+      {
+        "FileName": "返す_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "返す_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "6aa51efa-95a2-4d34-8c16-7debb4ceeec5",
+  "Tags": [
+    "source::wani::level::09"
+  ]
+}

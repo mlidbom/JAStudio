@@ -1,11 +1,10 @@
 using System;
 using System.Linq;
 using System.Threading;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Anki;
-using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.TaskRunners;
@@ -32,26 +31,25 @@ public class When_following_Ankis_lifecycle : SpecificationStartingWithAnEmptyCo
    protected readonly PretendAnki Anki;
    protected readonly AnkisAvailability Availability = new();
    readonly FollowingAnkisLifecycle _followingAnkisLifecycle;
-   readonly NoteId _idOfTheSentence;
-   int _timesTheCollectionLoaded;
+   readonly EntityId _idOfTheSentence;
 
    public When_following_Ankis_lifecycle()
    {
-      _idOfTheSentence = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).GetId();
+      _idOfTheSentence = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Id;
       Collection = GetService<JPCollection>();
       Anki = GetService<PretendAnki>();
-      Collection.ReloadedFromBackend.Subscribe(_ => Interlocked.Increment(ref _timesTheCollectionLoaded));
       _followingAnkisLifecycle = new FollowingAnkisLifecycle(Collection, Availability, GetService<BackgroundTaskManager>());
    }
 
-   protected int TimesTheCollectionLoaded => Volatile.Read(ref _timesTheCollectionLoaded);
+   /// <summary>How many times the collection has loaded, as the <see cref="ICollectionReloaded"/>s observed tell.</summary>
+   protected int TimesTheCollectionLoaded => TeventsObservedSoFar().OfType<ICollectionReloaded>().Count();
    protected SentenceNote TheSentence => Collection.Sentences.WithIdOrNone(_idOfTheSentence) ?? throw new InvalidOperationException("The sentence is gone.");
 
    protected void AnkiTellsJAStudioOf(AnkiLifecycleEvent lifecycleEvent) => _followingAnkisLifecycle.Handle(lifecycleEvent);
    protected void WaitUntilTheCollectionHasLoaded() => WaitUntil(() => Collection.IsInitialized);
    protected static void WaitLongerThanAProfileThatOpenedWaitsToBeRead() => Thread.Sleep(LongerThanAProfileThatOpenedWaitsToBeRead);
 
-   protected static void WaitUntil(Func<bool> condition) => SpinWait.SpinUntil(condition, TimeToWaitForTheRead).Must().BeTrue();
+   protected void WaitUntil(Func<bool> condition) => KeepRunningTheUIThreadUntil(condition, TimeToWaitForTheRead).Must().BeTrue();
 
    [XF] public void before_a_profile_has_opened_JAStudio_may_not_use_Ankis_collection() => Availability.WhyItCannotBeUsedNow.Must().Be("No Anki profile is open.");
    [XF] public void before_a_profile_has_opened_the_collection_is_not_loaded() => Collection.IsInitialized.Must().BeFalse();

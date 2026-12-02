@@ -1,0 +1,86 @@
+{
+  "Question": {
+    "Text": "なのか",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{is/are/do}-{it/you}?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "なの",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "か",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": [
+      {
+        "Text": "な",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "のか",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "Readings": [
+    "なのか"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-824c098db3e7e8301ced8edfc350cb14fc39191481db95df4ff600ee.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 86,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "lastToken": {
+            "fact": "endOfStatement"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "Nanoka",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "f1a297cd-288a-42b1-98fa-2c9dae819cad",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

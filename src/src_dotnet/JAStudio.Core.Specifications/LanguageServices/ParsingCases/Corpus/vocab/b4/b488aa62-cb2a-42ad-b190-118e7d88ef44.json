@@ -1,0 +1,66 @@
+{
+  "Question": {
+    "Text": "ぜ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>male:sent.end:</tag> I-can-tell-you<tag> (light-force/emphasis)</tag> |  heh <tag>(ironic|threatening)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ぜ"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 127,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "StartsInAGodanImperative"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "I-can-tell-you | heh",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_ぜ_ぜ_2023-09-17-14-22-09.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b488aa62-cb2a-42ad-b190-118e7d88ef44",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

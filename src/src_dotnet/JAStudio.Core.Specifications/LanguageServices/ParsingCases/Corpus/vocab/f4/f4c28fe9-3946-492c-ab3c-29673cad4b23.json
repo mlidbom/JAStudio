@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "だと",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "\"{it}-{is}\" | if-{it}-{is} |  <tag>s.end:</tag>{you}-say!?",
+  "Explanation": "excluded from auto matches because there are hundreds of false positives and very few correct ones.",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "と",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "だと"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "だとu",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 474,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "だって",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ですって",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-08-12-11-19-15-740.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "f4c28fe9-3946-492c-ab3c-29673cad4b23",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

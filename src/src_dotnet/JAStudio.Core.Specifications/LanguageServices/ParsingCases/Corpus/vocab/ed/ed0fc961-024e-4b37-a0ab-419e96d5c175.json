@@ -1,0 +1,68 @@
+{
+  "Question": {
+    "Text": "声",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<read>こえ:</read> voice | (animal)singing/chirping/hooting | opinion-expressed-in-words/view/attitude\n<read>せい:</read> voice/sound/tone | musical-sound/scale/tune | vocalization",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "こえ",
+    "せい"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "聲",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 172,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "voice | singing-(of-a-bird)/chirping-(of-an-insect)/hoot | voice/opinion-(as-expressed-in-words)/view/wish/attitude/will | sound | sense-(of-something's-arrival)/feeling | voice/voiced-sound",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "The reading for this word is the same as the one you learned with the kanji making it easy to remember!",
+    "Audio": [
+      {
+        "FileName": "声_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "声_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ed0fc961-024e-4b37-a0ab-419e96d5c175",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

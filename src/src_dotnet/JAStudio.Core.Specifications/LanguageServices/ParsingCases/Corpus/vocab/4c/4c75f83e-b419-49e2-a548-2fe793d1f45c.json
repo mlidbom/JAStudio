@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "ず",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>suff:</tag> without-doing | pluralizing | possessive",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ず"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ズ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 219,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "せん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ないで",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ぬ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ん",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "s-(pluralizing-suffix)/es | 's-(possessive-suffix)/s'/es'\nnot-doing",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-06-09-10-59-34-075.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "4c75f83e-b419-49e2-a548-2fe793d1f45c",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

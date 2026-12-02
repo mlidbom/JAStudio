@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "たち",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>suff:</tag>{plural} | <tag><ja>質</ja>:</tag>nature/disposition/temperament",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "たち"
+  ],
+  "PartsOfSpeech": [
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "〜達_b.mp3",
+      "VoiceGender": "male"
+    },
+    {
+      "FileName": "〜達_g.mp3",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "達",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 570,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "IsAtTheSentencesStart"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "タチ",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "pluralizing-suffix-(esp.-for-people-and-animals;-formerly-honorific)",
+    "Mnemonic": "You'll see this attached to other words to make them <kanji>plural</kanji>. That's why it's called a <vocabulary>pluralizing suffix</vocabulary>. ",
+    "ReadingMnemonic": "This is almost the same reading you learned with the kanji. Remember <ja>たつ</ja>? Well this is read <ja>たち</ja>. Here's a mnemonic to help you remember it:\n\nIf you want to pluralize something, <reading>touch</reading> (<ja>たち</ja>) it to something else. One egg touches another egg, well now they're eggs. Plural eggs! One friend? No. Touch them! Touch them right on the face. Now there are two friends. Plural friends! Thanks to the good ol' pluralizing suffix touch!\n\nOh, and don't type the <ja>〜</ja> out when writing the answer. It's just there to let you know that there's usually something attached to this word.",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "da73c6b8-6273-4c3a-ab2c-edb4ea8063b9",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

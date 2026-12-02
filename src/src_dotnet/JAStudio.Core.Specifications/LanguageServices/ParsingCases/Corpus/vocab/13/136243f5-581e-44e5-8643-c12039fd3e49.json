@@ -1,0 +1,94 @@
+{
+  "Question": {
+    "Text": "のか",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>s.end:</tag><ta?><tag>{yes-no-question}</tag>/{is/are/do}-{it/there/you}?</ta?> | _-? | _-'s?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "の",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "か",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "のか"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 669,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "lastToken": {
+            "fact": "endOfStatement"
+          }
+        },
+        {
+          "not": {
+            "followingToken": {
+              "surface": {
+                "startsWithOneOf": [
+                  "な"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "かい",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "endorsing-and-questioning-the-preceding-statement | lamenting-reflections-on-the-preceding-statement",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-06-02-09-01-18-863.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "136243f5-581e-44e5-8643-c12039fd3e49",
+  "Tags": [
+    "-::vocab::matching::uses::suffix-is-not",
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "Question": {
+    "Text": "んで",
+    "Disambiguation": "ので"
+  },
+  "CorpusAnswer": "<tag><ja>ので</ja>:</tag>given-that/that-being-the-case/therefore/so/because",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "んで"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 54,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=lYvIOi8Q3I8\">N-desu no-desu na no desu - complex endings made easy!　んです、のです、なのです、なんです (youtube.com)</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>ので</read>|<read>んで</read>:: that-being-the-case/because-of-.../the-reason-is-.../given-that-...\nand-then/and-so/and/so-then",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-06-21-19-48-23-086.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "1f5c4663-752f-4115-8543-16b025f0a383",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

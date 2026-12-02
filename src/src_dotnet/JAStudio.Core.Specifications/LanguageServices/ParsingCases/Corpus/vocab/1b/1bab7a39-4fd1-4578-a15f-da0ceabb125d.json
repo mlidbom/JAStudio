@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "聞え",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag><tag>rare:</tag>　being-able-to-hear-something-(clearly)/clearness-of-{a-sound/reception}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "きこえ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-ac8620aeb23f11177924527c2c044056146a766e3a1ead0ae604de3f.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 0,
+  "TechnicalNotes": "We need to keep this because without it the rare word is shown directly from the dictionary instead...",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "StartsInAGodanPotentialForm"
+          }
+        },
+        {
+          "not": {
+            "surface": {
+              "isOneOf": [
+                "聞け"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "being-able-to-hear-something-(clearly)/clearness-of-a-sound/reception-(e.g.-of-a-radio-station) | reputation/renown/fame/hearsay | impression-(that-something-gives-off)/respectability | sonority",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "1bab7a39-4fd1-4578-a15f-da0ceabb125d",
+  "Tags": [
+    "-::vocab::matching::uses::surface-is-not",
+    "source::jamdict"
+  ]
+}

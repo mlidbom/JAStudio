@@ -1,0 +1,89 @@
+{
+  "Question": {
+    "Text": "合う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: suit/go-well-with/fit | get-along | come-together/merge/meet  | be-correct/be-right | <tag>masu:</tag>_-{mutually/together/to-each-other}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "あう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 57,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "masuStem"
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "逢う",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "会う",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to:{come-together/merge/unite/meet} | to:{fit/match/suit/agree-with/be-correct} | to-be:{profitable/equitable} | to{?}{do-...-to-each-other/do-...-together}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>suit</kanji> so the verb version is <vocabulary>to suit</vocabulary>. \n\nThis word also means <vocabulary>to come together</vocabulary> as well. Presumably when something suits something else, it comes together with it flawlessly. That's why this word also has this other meaning (and it will be important for future vocab as well).",
+    "ReadingMnemonic": "You want to find a pet <vocabulary>to suit</vocabulary> your personal style, so you get matched with an <reading>a</reading>ardvark (<ja>あ</ja>). An aardvark will match the ant mounds you use for chairs and couches, it's the perfect match.",
+    "Audio": [
+      {
+        "FileName": "合う_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "合う_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "afdd90be-9712-470e-b555-2d8a2eea61ad",
+  "Tags": [
+    "source::wani::level::12"
+  ]
+}

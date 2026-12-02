@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "澄む",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: become-{clear/transparent | serene/tranquil}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "すむ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "清む",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "澄ます",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: become-clear-(water,-air,-etc.)/become-transparent | resonate-clearly-(e.g.-voice) | become-serene/become-tranquil/be-free-of-worries | pronounce-as-an-unvoiced-sound",
+    "Mnemonic": "Something with <kanji>lucidity</kanji> is clear. That's why this word is <vocabulary>to become clear</vocabulary> or <vocabulary>to become transparent</vocabulary>.",
+    "ReadingMnemonic": "You learned this reading when you learned the kanji.",
+    "Audio": [
+      {
+        "FileName": "澄む_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "澄む_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "421a3022-9063-4299-a0ec-6f0c0641b3ea",
+  "Tags": [
+    "source::wani::level::45"
+  ]
+}

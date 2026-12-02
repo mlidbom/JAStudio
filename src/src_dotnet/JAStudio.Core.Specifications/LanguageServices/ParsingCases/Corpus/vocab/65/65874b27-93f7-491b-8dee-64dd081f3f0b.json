@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "勝つ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: win",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かつ"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "贏つ",
+      "IsOwned": false
+    },
+    {
+      "Text": "克つ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 66,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "paste-5923e848ec5be2388fe8e7508c85aec186cbd349.jpg"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: win/gain-victory",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>win</kanji> so the verb version is <vocabulary>to win</vocabulary>.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nWhat did you just <vocabulary>win</vocabulary>? You won a new <reading>ca</reading>r (<ja>か</ja>)!",
+    "Audio": [
+      {
+        "FileName": "勝つ_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "勝つ_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "65874b27-93f7-491b-8dee-64dd081f3f0b",
+  "Tags": [
+    "source::wani::level::09"
+  ]
+}

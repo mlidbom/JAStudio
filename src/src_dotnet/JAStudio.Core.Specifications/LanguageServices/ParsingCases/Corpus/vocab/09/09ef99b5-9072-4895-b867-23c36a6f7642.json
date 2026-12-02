@@ -1,0 +1,75 @@
+{
+  "Question": {
+    "Text": "なぜかというと",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "because/the-reason-why-is/If-you-ask-why",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "なぜか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "というと",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "なぜかというと"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "何故かと言うと",
+      "IsOwned": false
+    },
+    {
+      "Text": "なぜかと言うと",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 1,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "because/the-reason-why-is",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-05-18-09-32-36-561.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "09ef99b5-9072-4895-b867-23c36a6f7642",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "ゲ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "ugh!/eeew!/yuck! | crap!/shoot!/damn!/oh-no!/geez!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ゲ"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ゲッ",
+      "IsOwned": false
+    },
+    {
+      "Text": "げ",
+      "IsOwned": false
+    },
+    {
+      "Text": "げっ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 5,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "IsAtTheSentencesStart"
+        },
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "exclamation-of-surprised-disappointment,-disgust,-or-worry-(yuck,-ick,-ack,-eeew,-crap!,-blech,-gross)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-11-02-13-05-37-350.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "be429924-50b5-4aa0-9a28-9714de666611",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

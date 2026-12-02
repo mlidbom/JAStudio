@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "お金",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "money",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おかね"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "御金",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 116,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "money",
+    "Mnemonic": "The <ja>お</ja> is an honorific that makes this word a bit more fancy. When you're talking about money you gotta be fancy, after all. So, you're basically saying \"gold\" in a nicer way. What was gold back in the day? It was <vocabulary>money</vocabulary>.",
+    "ReadingMnemonic": "The reading for <ja>金</ja> is different from the one you learned with the kanji. Makes sense since this is a single kanji with hiragana attached. Here's a mnemonic to help you: \n\nYou've saved up a ton of money. With it you're going to buy something awesome. Then, suddenly someone hits you in the knees with a bat. Now you have to spend all your <vocabulary>money</vocabulary> buying a <reading>cane</reading> (<ja>かね</ja>). Sucks for you :(",
+    "Audio": [
+      {
+        "FileName": "お金_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "お金_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "a49d59c1-de62-45f0-be13-68e6f41ba355",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

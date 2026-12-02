@@ -1,0 +1,134 @@
+{
+  "Question": {
+    "Text": "えなかった",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "couldn't/was-unable-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "なかった",
+        "Disambiguation": "irrealis"
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "えなかった"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-87e48127ade9b879dff00ddae2a31f92e60f5cb68b83071ac0ada0bf.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "べなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "けなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "せなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "てなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "へなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "めなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "れなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "げなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぜなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "でなかった",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぺなかった",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 64,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "IsAtTheSentencesStart"
+          }
+        },
+        {
+          "sharedCondition": "StartsInAGodanPotentialForm"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "be857380-04a1-49de-8ec5-e5999e471394",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "くださる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} {give/bestow-on}-one | kindly-do-for-one/oblige-one-with/do-one-a-favor",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "くださる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "special-class-aru"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "下さる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 825,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "くれる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "ください",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "to{?}{give/confer/bestow} | to{?}{kindly-do-for-one/oblige/favour/favor}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-06-16-22-32-45-213.mp3"
+      },
+      {
+        "FileName": "yomitan_audio_2024-06-16-22-33-07-944.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ba1ea3ad-3901-4877-9059-9744180d47fb",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

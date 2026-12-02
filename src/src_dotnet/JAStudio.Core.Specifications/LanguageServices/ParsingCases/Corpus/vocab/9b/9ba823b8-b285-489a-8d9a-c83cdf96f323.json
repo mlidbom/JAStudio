@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "なあ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>s.start:</tag>hey/say/look <tag>s.end:</tag>right!?/{isn't/aren-t}-_?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "なあ"
+  ],
+  "PartsOfSpeech": [
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "ny1-nodup_13_0.19.16.890-0.19.17.250.mp3"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "なー",
+      "IsOwned": false
+    },
+    {
+      "Text": "なぁ",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 416,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "な",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "hey/say/look",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "9ba823b8-b285-489a-8d9a-c83cdf96f323",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

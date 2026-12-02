@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "ちゃう",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: end-up-_-ing/unfortunately-_ | <tag>ksb:</tag> no/that's-wrong/it's-not-like-that | isn't-it?/wasn't-it?",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ちゃう"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "じゃう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 437,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "んじゃう",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "てしまいます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てしまう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んじゃう",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{?}do-completely | to{?}{do-accidentally/do-without-meaning-to/happen-to-do}\nno/that's-wrong/it's-not-like-that | isn't-it?/wasn't-it?",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_ちゃう_ちゃう_2023-07-16-18-50-15.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "9992954d-cb2d-4651-a838-a55edf1c0dc7",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

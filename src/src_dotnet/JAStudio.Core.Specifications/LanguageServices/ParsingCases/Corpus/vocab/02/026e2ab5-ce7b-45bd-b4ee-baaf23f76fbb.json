@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "金",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>かね:</tag>money\n<tag>きん:</tag>gold | money | of-value/golden",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かね",
+    "きん"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "yomitan_audio_2025-03-05-13-40-02-525.mp3"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 64,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>かね</read>|<read>かな</read>:: money | metal\n<read>きん</read>:: gold-(Au)/golden-(color)/gold-(medal,-cup) | valuable/of-highest-value | money/gold-coin | Friday | metal-(fourth-of-the-five-elements) | Jin-dynasty-(China,-1115-1234)/Chin-dynasty/Jurchen-dynasty | gold-general | testicles | karat/carat",
+    "Mnemonic": "The kanji and the word are exactly the same. That means they share meanings as well.",
+    "ReadingMnemonic": "Since this word is made up of a single kanji you would normally think it uses the kun'yomi reading. Not this word, though. It still uses the on'yomi reading, which you learned with the kanji. Don't confuse this one with <ja>お金</ja>, though. That one uses kun'yomi which you know because it has a hiragana attached.",
+    "Audio": [
+      {
+        "FileName": "金_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "金_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "026e2ab5-ce7b-45bd-b4ee-baaf23f76fbb",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

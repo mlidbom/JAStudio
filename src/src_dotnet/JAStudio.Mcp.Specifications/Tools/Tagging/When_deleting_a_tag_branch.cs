@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Tagging;
@@ -23,19 +25,24 @@ public class When_deleting_a_tag_branch : McpServerSpecification
    const string Episode07 = "source::anime::violet::07";
    const string Episode08 = "source::anime::violet::08";
 
-   readonly SentenceNote _sentenceTaggedWithBothEpisodes;
-   readonly SentenceNote _sentenceTaggedWithEpisode08Only;
+   readonly ITaggregateReference<SentenceNote> _sentenceTaggedWithBothEpisodesReference;
+   SentenceNote _sentenceTaggedWithBothEpisodes => _sentenceTaggedWithBothEpisodesReference.Current;
+   readonly ITaggregateReference<SentenceNote> _sentenceTaggedWithEpisode08OnlyReference;
+   SentenceNote _sentenceTaggedWithEpisode08Only => _sentenceTaggedWithEpisode08OnlyReference.Current;
    readonly PretendAnki _anki;
 
    public When_deleting_a_tag_branch()
    {
-      _sentenceTaggedWithBothEpisodes = WithAStudyNote(CreateTestSentence("明日学校に行く", "I'll go to school tomorrow"));
-      _sentenceTaggedWithBothEpisodes.Tags.Set(Tag.FromName(Episode07));
-      _sentenceTaggedWithBothEpisodes.Tags.Set(Tag.FromName(Episode08));
-      _sentenceTaggedWithBothEpisodes.Tags.Set(Tag.FromName("tmp"));
+      _sentenceTaggedWithBothEpisodesReference = WithAStudyNote(CreateTestSentence("明日学校に行く", "I'll go to school tomorrow")).Reference();
+      _sentenceTaggedWithBothEpisodes.Edit(it =>
+      {
+         it.Tags.Set(Tag.FromName(Episode07));
+         it.Tags.Set(Tag.FromName(Episode08));
+         it.Tags.Set(Tag.FromName("tmp"));
+      });
 
-      _sentenceTaggedWithEpisode08Only = WithAStudyNote(CreateTestSentence("家に帰る", "Go home"));
-      _sentenceTaggedWithEpisode08Only.Tags.Set(Tag.FromName(Episode08));
+      _sentenceTaggedWithEpisode08OnlyReference = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Reference();
+      _sentenceTaggedWithEpisode08Only.Edit(it => it.Tags.Set(Tag.FromName(Episode08)));
 
       _anki = GetService<PretendAnki>();
       _anki.Tag(_sentenceTaggedWithBothEpisodes, "tmp::a", "marked");

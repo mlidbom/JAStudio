@@ -1,0 +1,79 @@
+{
+  "Question": {
+    "Text": "就く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: take-a-{seat/position} | settle-in | <tag>(<ja>付く</ja>: to-be:attached/connected)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "つく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "つく",
+      "IsOwned": false
+    },
+    {
+      "Text": "付く",
+      "IsOwned": false
+    },
+    {
+      "Text": "着く",
+      "IsOwned": false
+    },
+    {
+      "Text": "点く",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 7,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: take-(seat,-position,-course,-office,-etc.)/assume/be-hired/be-employed | ascend-(the-throne)/accede | start-(on-a-journey)/commence/depart | study-(under-teacher)/be-an-apprentice",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>settle in</kanji>. The verb vocab version is <vocabulary>to settle in</vocabulary>.",
+    "ReadingMnemonic": "Try <vocabulary>to settle in</vocabulary> to this life. Wow, you are <reading>too</reading> (<ja>つ</ja>) settled in now, don't get too comfortable.",
+    "Audio": [
+      {
+        "FileName": "就く_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "就く_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "49eaedfb-fd68-4850-970f-30ab7f284f07",
+  "Tags": [
+    "source::wani::level::27"
+  ]
+}

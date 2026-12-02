@@ -1,0 +1,84 @@
+{
+  "Question": {
+    "Text": "たんだ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{did/was}-_-{is-the-thing/you-know}",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んだ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": [
+      {
+        "Text": "たん",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "Readings": [
+    "たんだ"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-35614a7fff390ddbc6cf819ad24a7841ae1cf6567d6c9e8526fb5c81.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 0,
+  "TechnicalNotes": "I see little to no use for this, setting as requires single token leaves no hits.",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "singleToken"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "56f0e270-2d9a-4ed7-957f-8d32ebebf2d7",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

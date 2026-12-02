@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "だから",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "so/therefore/that's-why | <tag>s.start:</tag>I-told-you-already/like-I-said",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "から",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "だから"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 662,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "so/therefore/accordingly/consequently/on-those-grounds/that-is-why/for-that-reason | like-I-said/I-told-you-already",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_だから_だから_2023-07-20-12-02-35.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "302719ae-fd32-4b10-9ca5-64b4589273c6",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

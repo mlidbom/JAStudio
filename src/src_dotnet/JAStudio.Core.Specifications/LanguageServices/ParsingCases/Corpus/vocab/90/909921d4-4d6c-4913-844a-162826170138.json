@@ -1,0 +1,78 @@
+{
+  "Question": {
+    "Text": "笑う",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{:} laugh | smile | sneer/ridicule",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "わらう"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "嗤う",
+      "IsOwned": false
+    },
+    {
+      "Text": "咲う",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 106,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "shutterstock_67651108.jpg",
+      "AltText": "営業パーソンは商談で笑顔をつくれ。笑う気分でなくても口角をあげよ"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: laugh | smile | {sneer/ridicule} | be-{dumbfounded/flabbergasted}",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>laugh</kanji> so the verb vocab version is <vocabulary>to laugh</vocabulary>.",
+    "ReadingMnemonic": "The reading is the same as the one you learned with the kanji. You can laugh freely, now!",
+    "Audio": [
+      {
+        "FileName": "笑う_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "笑う_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "909921d4-4d6c-4913-844a-162826170138",
+  "Tags": [
+    "source::lyrics::未来のひとへ",
+    "source::wani::level::16"
+  ]
+}

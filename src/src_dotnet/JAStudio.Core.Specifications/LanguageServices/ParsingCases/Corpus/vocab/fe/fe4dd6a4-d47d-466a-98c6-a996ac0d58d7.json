@@ -1,0 +1,86 @@
+{
+  "Question": {
+    "Text": "そうだ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "that's-right/that's-how-it-seems-to-me | <tag>suff:dict:</tag>people-say",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "そう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "だ",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "そうだ"
+  ],
+  "PartsOfSpeech": [
+    "expression",
+    "interjection",
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ソーダ",
+      "IsOwned": false
+    },
+    {
+      "Text": "曹達",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 159,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=uSJukXcyccw&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=26\">Cure Dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "fact": "matchedByItsSurface"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "that-is-so/that-is-right/it-looks-to-me/that's-my-impression | people-say-that/it-is-said-that/I-hear-that\n<tag><ja>曹達</ja></tag>:: soda",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-06-06-09-05-53-605.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "fe4dd6a4-d47d-466a-98c6-a996ac0d58d7",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

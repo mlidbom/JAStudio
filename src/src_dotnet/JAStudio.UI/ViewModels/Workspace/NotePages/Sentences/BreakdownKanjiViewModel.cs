@@ -10,7 +10,7 @@ sealed class BreakdownKanjiViewModel : INotePageElement
 {
    public BreakdownKanjiViewModel(KanjiViewModel kanji, bool showsItsMnemonic)
    {
-      Kanji = new NoteLinkViewModel(kanji.Question(), kanji.Kanji.GetId());
+      Kanji = new NoteLinkViewModel(kanji.Question(), kanji.Kanji.Id);
       Answer = kanji.Answer();
       Readings = kanji.Readings();
       Mnemonic = showsItsMnemonic && kanji.Mnemonic() is { Length: > 0 } mnemonic ? mnemonic : null;

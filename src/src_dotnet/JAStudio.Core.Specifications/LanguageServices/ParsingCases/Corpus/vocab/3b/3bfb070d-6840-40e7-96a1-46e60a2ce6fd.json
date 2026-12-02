@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "有名",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "famous/well-known",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ゆうめい"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 84,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "e61720abdf554ecb989d479a6416ecf2.jpeg",
+      "AltText": "蒙娜丽莎》为什么那么有名？_手机搜狐网"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "famous | fame",
+    "Mnemonic": "When you <kanji>have</kanji> a <kanji>name</kanji> (that is known to people) or you <kanji>have</kanji> <kanji>famous</kanji>ness, you are probably someone who is <vocabulary>famous</vocabulary>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
+      {
+        "FileName": "有名_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "有名_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "3bfb070d-6840-40e7-96a1-46e60a2ce6fd",
+  "Tags": [
+    "source::wani::level::06"
+  ]
+}

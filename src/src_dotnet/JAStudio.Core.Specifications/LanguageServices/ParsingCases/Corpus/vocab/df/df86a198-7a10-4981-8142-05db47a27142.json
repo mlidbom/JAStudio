@@ -1,0 +1,63 @@
+{
+  "Question": {
+    "Text": "聴く",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} listen-to | hear | enquire ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "きく"
+  ],
+  "PartsOfSpeech": [
+    "godan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 11,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} hear | listen-(e.g.-to-music) | ask/enquire/query | hear-about/hear-of/learn-of | follow-(advice,-order,-etc.)/obey/listen-to/comply-with | hear-(e.g.-a-plea)/grant-(a-request)/accept-(e.g.-an-argument)/give-consideration-to | smell-(esp.-incense)/sample-(a-fragrance) | taste-(alcohol)/try",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>listen</kanji> and the verb vocab version is <vocabulary>to listen to</vocabulary> or <vocabulary>to hear</vocabulary>.",
+    "ReadingMnemonic": "The meaning is really similar to <ja>聞く</ja>, right? The reading is the same.",
+    "Audio": [
+      {
+        "FileName": "聴く_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "聴く_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "df86a198-7a10-4981-8142-05db47a27142",
+  "Tags": [
+    "source::wani::level::37"
+  ]
+}

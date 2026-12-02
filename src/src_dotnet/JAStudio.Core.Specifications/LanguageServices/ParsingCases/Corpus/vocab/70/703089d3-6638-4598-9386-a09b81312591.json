@@ -1,0 +1,74 @@
+{
+  "Question": {
+    "Text": "見え",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "seeing | appearance/airs/pretensions/show/ostentation/display/vanity/charm",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "みえ"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "見栄",
+      "IsOwned": false
+    },
+    {
+      "Text": "見栄え",
+      "IsOwned": false
+    },
+    {
+      "Text": "見映",
+      "IsOwned": false
+    },
+    {
+      "Text": "見映え",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "airs/pretensions/show/ostentation/display/appearance/vanity/charm",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2025-05-15-07-28-21-924.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "703089d3-6638-4598-9386-a09b81312591",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

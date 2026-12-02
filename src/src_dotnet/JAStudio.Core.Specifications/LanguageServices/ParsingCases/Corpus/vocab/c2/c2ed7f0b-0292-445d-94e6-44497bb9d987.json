@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "慣れる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: get-used-to | become-skilled-in | become-tame",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "なれる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "馴れる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 27,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [
+    {
+      "FileName": "ee403518aa5f00d045d99bbf3084b2ba_t.jpeg",
+      "AltText": "慣れるイラスト｜無料イラスト・フリー素材なら「イラストAC」"
+    }
+  ],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to:{get-used-to/grow-accustomed-to/become-familiar-with} | to:{become-skilled-in/become-experienced-at} | to:{become-tame/become-domesticated} | to{?}get-used-to-doing",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>accustomed</kanji> so the verb vocab version is <vocabulary>to become accustomed</vocabulary>.",
+    "ReadingMnemonic": "What have you <vocabulary>become accustomed to</vocabulary>? All the <reading>Na</reading>rwhals (<ja>な</ja>) you hang out with. They take some getting used to.",
+    "Audio": [
+      {
+        "FileName": "慣れる_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "慣れる_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c2ed7f0b-0292-445d-94e6-44497bb9d987",
+  "Tags": [
+    "source::wani::level::25"
+  ]
+}

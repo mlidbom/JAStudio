@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "鞄",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "bag | satchel | briefcase | basket",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "かばん"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "かばん",
+      "IsOwned": false
+    },
+    {
+      "Text": "カバン",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 24,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "靴",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "bag/satchel/briefcase/basket",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_かばん_鞄_2023-05-08-23-55-45.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "2fd4a80b-1765-4a63-b247-b778578d92f4",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

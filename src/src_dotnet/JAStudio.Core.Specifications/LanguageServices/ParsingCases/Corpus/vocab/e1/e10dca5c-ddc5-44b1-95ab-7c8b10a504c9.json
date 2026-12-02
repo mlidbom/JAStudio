@@ -1,0 +1,161 @@
+{
+  "Question": {
+    "Text": "んでいた",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>activity-verb:</tag>{was}-_-ing | used-to-_\n<tag>state-change-verb:</tag> had-_/was-in-the-state-of-having-_ | used-to-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ている",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "んでいた"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-0efafbb078ab2143c940c5b401eabc809d013ebc761568863b72c6dc.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-MayuNeural",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "ていた",
+      "IsOwned": false
+    },
+    {
+      "Text": "てた",
+      "IsOwned": false
+    },
+    {
+      "Text": "でいた",
+      "IsOwned": false
+    },
+    {
+      "Text": "でた",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 4,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "surface": {
+              "endsWithOneOf": [
+                "ん"
+              ]
+            }
+          }
+        },
+        {
+          "not": {
+            "surface": {
+              "isOneOf": [
+                "ていたら"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "ていた",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていました",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ておった",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ておりました",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てた",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てました",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "ていた",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていました",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ておった",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ておりました",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てた",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "てました",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "e10dca5c-ddc5-44b1-95ab-7c8b10a504c9",
+  "Tags": [
+    "-::vocab::matching::uses::required-prefix",
+    "-::vocab::matching::uses::surface-is-not",
+    "source::jastudio"
+  ]
+}

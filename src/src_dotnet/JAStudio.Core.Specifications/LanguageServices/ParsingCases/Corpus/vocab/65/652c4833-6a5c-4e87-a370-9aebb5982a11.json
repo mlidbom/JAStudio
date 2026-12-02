@@ -1,0 +1,81 @@
+{
+  "Question": {
+    "Text": "本当に",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "really/truly",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "本当",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "当に",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ほんとうに"
+  ],
+  "PartsOfSpeech": [
+    "adverb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "ほんとうに",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 288,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "ホントに",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "really/truly",
+    "Mnemonic": "<ja>本当</ja> is <kanji>reality</kanji> or <kanji>truth</kanji> (level 5 vocab). If you add on <ja>に</ja>, this changes the word to an adverb, and we get <vocabulary>really</vocabulary> or <vocabulary>truly</vocabulary>. <ja>本当に</ja>!",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well. It shares the reading with the level 5 <ja>本当</ja> as well, but just has a particle on the end. Really!",
+    "Audio": [
+      {
+        "FileName": "本当に_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "本当に_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "652c4833-6a5c-4e87-a370-9aebb5982a11",
+  "Tags": [
+    "source::wani::level::07"
+  ]
+}

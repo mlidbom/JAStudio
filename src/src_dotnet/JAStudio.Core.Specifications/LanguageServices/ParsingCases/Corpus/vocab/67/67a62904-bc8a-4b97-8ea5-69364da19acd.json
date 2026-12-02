@@ -1,0 +1,85 @@
+{
+  "Question": {
+    "Text": "で",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "given/by-means-of | at/in/by/on | due-to/because-of | _-is-_-and/<tag>{<ja>だ</ja>-in-<ja>て</ja>-form}</tag>\n<tag>s.end:ksb:</tag>よ/let-me-tell-you/you-know",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "で"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "conjunction",
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 5500,
+  "TechnicalNotes": "",
+  "References": "Cure Dolly: {\n   <a href=\"https://youtu.be/OiKgudW9xB8?list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;t=505\">Secrets of the で particle. Why do we say みんなで行く? and 世界で一番? | Lesson 55</a> \n}\n<br><a href=\"https://www.japanesewithanime.com/2019/07/de-particle.html\">で Particle | Japanese with Anime</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "firstToken": {
+              "fact": "teFormStem"
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "いで",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んで",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>出</ja></tag>:: coming-out/going-out/outflow/efflux/rising-(of-the-Sun-or-the-Moon) | attending-(work)/appearing-(on-stage)/one's-turn-to-go-on | start/beginning | origins/background/person-(or-item)-originating-from-.../graduate-of-.../native-of-.../member-of-...-(lineage) | architectural-member-that-projects-outward | highest-point-of-the-stern-of-a-ship | amount-(comprising-something)/amount-of-time-or-effort-required-to-do-something\nat/in | at/when | by/with | and-then/so | and/then | let-me-tell-you/don't-you-know\nwithout-doing-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_で_で_2023-07-22-22-46-05.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "67a62904-bc8a-4b97-8ea5-69364da19acd",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

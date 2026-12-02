@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "時間",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "time | hour | period/class/lesson",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "じかん"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 260,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "time | hour | period/class/lesson",
+    "Mnemonic": "The <kanji>time</kanji> <kanji>interval of time</kanji> is just the <vocabulary>time</vocabulary>. As is often the case, if two similar meaning kanji are combined into one word, they tend to produce a word with a similar meaning. Excuse me, friend, what's the <ja>時間</ja>?",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
+      {
+        "FileName": "時間_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "時間_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "bbe361b5-9c6a-4fa7-bc49-82927fc5e0d3",
+  "Tags": [
+    "source::wani::level::08"
+  ]
+}

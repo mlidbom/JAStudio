@@ -1,0 +1,88 @@
+{
+  "Question": {
+    "Text": "ちょっと",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "a-little/slightly | for-a-{minute/moment} | somewhat/rather | not-{easily/readily} | hey!/hold-on!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ちょっと"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "チョッと",
+      "IsOwned": false
+    },
+    {
+      "Text": "鳥渡",
+      "IsOwned": false
+    },
+    {
+      "Text": "チョット",
+      "IsOwned": false
+    },
+    {
+      "Text": "ちょいと",
+      "IsOwned": false
+    },
+    {
+      "Text": "一寸",
+      "IsOwned": false
+    },
+    {
+      "Text": "ちょと",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 414,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "ちょっ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "a-little/a-bit/slightly | just-a-minute/for-a-moment/briefly | somewhat/rather/fairly/pretty/quite | (not)-easily/(not)-readily | hey!/come-on/excuse-me",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "1b2aa4c4ed3f3d9beaefcfafe230ba6b.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "3bbbe46f-a146-4786-827f-373f73e4b5d3",
+  "Tags": [
+    "source::core2000::step10"
+  ]
+}

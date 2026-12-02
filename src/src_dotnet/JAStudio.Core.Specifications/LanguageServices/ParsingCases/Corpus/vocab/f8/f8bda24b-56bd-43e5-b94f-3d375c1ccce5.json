@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "下りる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: {go/come}-down/descend | be-{granted/issued} | step-down/retire ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おりる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 22,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "下ろす",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: {descend-(e.g.-a-mountain)/go-down/come-down} | {alight-(e.g.-from-bus)/get-off/disembark/dismount} | {step-down/retire/give-up/quit/fold} | be-{granted/issued/given} | form-(of-frost,-dew,-mist,-etc.) | be-passed-(from-the-body;-e.g.-of-a-roundworm)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "0f6866384a7a51d7c90ea032770addd8.mp3"
+      }
+    ],
+    "Images": [
+      {
+        "FileName": "9c65e93c70e83aff0eed9ef622e28b67.jpg"
+      }
+    ]
+  },
+  "Id": "f8bda24b-56bd-43e5-b94f-3d375c1ccce5",
+  "Tags": [
+    "source::core2000::step07"
+  ]
+}

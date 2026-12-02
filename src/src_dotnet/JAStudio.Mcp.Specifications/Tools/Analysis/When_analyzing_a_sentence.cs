@@ -4,6 +4,7 @@ using System.Linq;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Mcp.Tools.Analysis;
 using ModelContextProtocol.Protocol;
@@ -39,7 +40,7 @@ public class When_analyzing_a_sentence : McpServerSpecification
          _analysis.Tokens.Where(it => it.MadeFrom != null).Select(it => $"{it.Surface} from {it.MadeFrom}").Must().SequenceEqual(["行 from 行く", "く from 行く"]);
 
       [XF] public void 行く_is_among_the_displayed_words() => _analysis.DisplayedWords.Must().Contain("行く");
-      [XF] public void the_candidate_word_行く_matches_the_vocab_行く() => IdOfTheVocabMatchedBy(TheMatchOf行くIn(_analysis)).Must().Be(_vocab行く.GetId().ToString());
+      [XF] public void the_candidate_word_行く_matches_the_vocab_行く() => IdOfTheVocabMatchedBy(TheMatchOf行くIn(_analysis)).Must().Be(_vocab行く.Id.ToString());
       [XF] public void the_match_of_行く_is_valid() => TheMatchOf行くIn(_analysis).IsValid.Must().BeTrue();
       [XF] public void the_match_of_行く_is_displayed() => TheMatchOf行くIn(_analysis).IsDisplayed.Must().BeTrue();
    }
@@ -51,8 +52,8 @@ public class When_analyzing_a_sentence : McpServerSpecification
       public given_as_a_sentence_note_whose_configuration_marks_the_match_of_行く_incorrect()
       {
          var sentence = CreateSentence(Sentence);
-         sentence.Configuration.IncorrectMatches.Add(WordExclusion.AtIndex("行く", Sentence.IndexOf("行く", StringComparison.Ordinal)));
-         _analysis = ResultOf<AnalyzedSentence>(AnalyzeSentence(new Dictionary<string, object?> { ["sentenceNoteId"] = sentence.GetId().ToString() }));
+         sentence.Edit(it => it.Configuration.IncorrectMatches.Add(WordExclusion.AtIndex("行く", Sentence.IndexOf("行く", StringComparison.Ordinal))));
+         _analysis = ResultOf<AnalyzedSentence>(AnalyzeSentence(new Dictionary<string, object?> { ["sentenceNoteId"] = sentence.Id.ToString() }));
       }
 
       [XF] public void the_match_of_行く_is_not_valid() => TheMatchOf行くIn(_analysis).IsValid.Must().BeFalse();
@@ -64,7 +65,7 @@ public class When_analyzing_a_sentence : McpServerSpecification
       readonly CallToolResult _result;
 
       public given_both_as_text_and_as_a_sentence_note() =>
-         _result = AnalyzeSentence(new Dictionary<string, object?> { ["text"] = Sentence, ["sentenceNoteId"] = CreateSentence(Sentence).GetId().ToString() });
+         _result = AnalyzeSentence(new Dictionary<string, object?> { ["text"] = Sentence, ["sentenceNoteId"] = CreateSentence(Sentence).Id.ToString() });
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
       [XF] public void the_error_says_to_give_one_of_them() => TextOf(_result).Must().Contain("Give either text or sentenceNoteId");

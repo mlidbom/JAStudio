@@ -1,0 +1,94 @@
+{
+  "Question": {
+    "Text": "ませ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>{polite-imperative}</tag>/please | <tag>{increased-politeness-marker}</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "え",
+        "Disambiguation": "imperative"
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ませ"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "na-adjective",
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-475448d420c68863e2758e3f3e951c5ebbdf54b5e42ea5a2f5a59825.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-MayuNeural",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "まし",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 21,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "followingToken": {
+              "surface": {
+                "startsWithOneOf": [
+                  "ん"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "please | used-to-increase-the-politeness-of-a-greeting",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "0893788e-26d8-404e-bcf3-d74c66fcd314",
+  "Tags": [
+    "-::vocab::matching::uses::suffix-is-not",
+    "source::yomitan"
+  ]
+}

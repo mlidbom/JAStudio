@@ -1,0 +1,67 @@
+{
+  "Question": {
+    "Text": "以上",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "no-less-than | beyond/more-than　| now-that/once/since | {above/afore}-mentioned | that's-all",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "いじょう"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "已上",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 94,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "not-less-than/...-and-over/...-and-above/...-and-upwards/...-or-more | beyond-(e.g.-one's-expectations)/above/more-than/further-than | above-mentioned/aforementioned/foregoing | since-.../seeing-that-.../now-that-.../once-... | that's-all/that-is-the-end/the-end",
+    "Mnemonic": "<kanji>Compared with</kanji> something else, this is <kanji>above</kanji>. That's another way to say that what you have is <vocabulary>more than</vocabulary> something else. <vocabulary>That's all</vocabulary>. ;)",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well.",
+    "Audio": [
+      {
+        "FileName": "以上_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "以上_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "046f27a6-1aaa-4372-b424-3540b7d2b975",
+  "Tags": [
+    "source::wani::level::07"
+  ]
+}

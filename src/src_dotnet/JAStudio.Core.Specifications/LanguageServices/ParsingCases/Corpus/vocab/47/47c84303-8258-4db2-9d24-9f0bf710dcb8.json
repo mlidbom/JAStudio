@@ -1,0 +1,134 @@
+{
+  "Question": {
+    "Text": "えました",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "{was}-able-to-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "えます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "えました"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-6ca0f53416066e7f17abf79499489aa7dacfd170d4d8fca6b6cd3581.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "べました",
+      "IsOwned": false
+    },
+    {
+      "Text": "けました",
+      "IsOwned": false
+    },
+    {
+      "Text": "せました",
+      "IsOwned": false
+    },
+    {
+      "Text": "てました",
+      "IsOwned": false
+    },
+    {
+      "Text": "ねました",
+      "IsOwned": false
+    },
+    {
+      "Text": "へました",
+      "IsOwned": false
+    },
+    {
+      "Text": "めました",
+      "IsOwned": false
+    },
+    {
+      "Text": "れました",
+      "IsOwned": false
+    },
+    {
+      "Text": "げました",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぜました",
+      "IsOwned": false
+    },
+    {
+      "Text": "でました",
+      "IsOwned": false
+    },
+    {
+      "Text": "ぺました",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 67,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "IsAtTheSentencesStart"
+          }
+        },
+        {
+          "sharedCondition": "StartsInAGodanPotentialForm"
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: {be-able/possible}-to-_",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "47c84303-8258-4db2-9d24-9f0bf710dcb8",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

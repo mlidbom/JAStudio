@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "買い替える",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} buy-a-replacement/replace-by-buying-something-new",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "買う",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "替える",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "かいかえる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-928afe61a45b171358067ca756a1545d3f7f5b2ca653c3fe7b509dd7.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "買いかえる",
+      "IsOwned": false
+    },
+    {
+      "Text": "買い換える",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 2,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isCompositionallyTransparentCompound"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} buy-a-replacement/replace-by-buying-something-new",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "9fdb8682-52eb-4bc6-a705-f557dcab16dc",
+  "Tags": [
+    "source::jamdict"
+  ]
+}

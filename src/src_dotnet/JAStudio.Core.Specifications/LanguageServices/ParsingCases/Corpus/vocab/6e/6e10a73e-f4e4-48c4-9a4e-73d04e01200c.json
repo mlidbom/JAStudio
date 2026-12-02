@@ -1,0 +1,108 @@
+{
+  "Question": {
+    "Text": "あせる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} {let/make/cause}-_-to",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あせる"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-c56c484e76dc96f2064af76ff8ac745eff1dbd0d080753b99bce924e.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "せる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 419,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord",
+      "questionOverridesForm"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "precedingToken": {
+            "fact": "irrealis"
+          }
+        },
+        {
+          "not": {
+            "precedingToken": {
+              "fact": "ichidanVerb"
+            }
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "〜させる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "あす",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "さす",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "させる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "せる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "6e10a73e-f4e4-48c4-9a4e-73d04e01200c",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

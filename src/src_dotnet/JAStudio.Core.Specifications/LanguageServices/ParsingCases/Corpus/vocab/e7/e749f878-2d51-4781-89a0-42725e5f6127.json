@@ -1,0 +1,100 @@
+{
+  "Question": {
+    "Text": "ちょっと",
+    "Disambiguation": "int"
+  },
+  "CorpusAnswer": "<tag>interjection:</tag> hey!/hold-on!/wait!",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ちょっと"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "interjection"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "チョッと",
+      "IsOwned": false
+    },
+    {
+      "Text": "鳥渡",
+      "IsOwned": false
+    },
+    {
+      "Text": "チョット",
+      "IsOwned": false
+    },
+    {
+      "Text": "ちょいと",
+      "IsOwned": false
+    },
+    {
+      "Text": "一寸",
+      "IsOwned": false
+    },
+    {
+      "Text": "ちょと",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 49,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "sharedCondition": "IsAtTheSentencesStart"
+        },
+        {
+          "lastToken": {
+            "fact": "endOfStatement"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "ちょっ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "a-little/a-bit/slightly | just-a-minute/for-a-moment/briefly | somewhat/rather/fairly/pretty/quite | (not)-easily/(not)-readily | hey!/come-on/excuse-me",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "1b2aa4c4ed3f3d9beaefcfafe230ba6b.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "e749f878-2d51-4781-89a0-42725e5f6127",
+  "Tags": [
+    "source::core2000::step10"
+  ]
+}

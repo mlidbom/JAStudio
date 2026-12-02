@@ -1,0 +1,87 @@
+{
+  "Question": {
+    "Text": "知っている",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "knows/is-aware-of | understands/appreciates | is-acquainted-with",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "知る",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ている",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "しっている"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-1ee0d429568aba4f4020a7ac71a71ad730d654f63bf0b9e383455d71.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "識っている",
+      "IsOwned": false
+    },
+    {
+      "Text": "知ってる",
+      "IsOwned": false
+    },
+    {
+      "Text": "識ってる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 169,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [
+      "isCompositionallyTransparentCompound"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "93cc7ef1-75fe-41e1-a1f1-df8aaf67cc07",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "Question": {
+    "Text": "そうな",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "seems-to-be/seems-like/appears-like",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "そう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "な",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "そうな"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-33e44fc740edd74a6913277bf6a862acef7602680917e5900c6dcaf6.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "然うな",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 144,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "90dcd3c6-c66d-4224-8b5f-ce8dcf69cd4c",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

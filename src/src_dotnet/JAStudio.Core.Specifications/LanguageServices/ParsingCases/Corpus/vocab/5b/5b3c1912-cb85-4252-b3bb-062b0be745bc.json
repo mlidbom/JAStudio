@@ -1,0 +1,124 @@
+{
+  "Question": {
+    "Text": "てくる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: _-and-come | _-come/come-_-ing | come-to-be-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "くる",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "てくる"
+  ],
+  "PartsOfSpeech": [],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-bf3f2d02185e4ac005f62f216dce3212e27b828c3534dcf29b2a81a1.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "でくる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 867,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "precedingToken": {
+              "surface": {
+                "endsWithOneOf": [
+                  "ん"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "firstToken": {
+            "fact": "teFormStem"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "てきます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでくる",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "てきます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "んでくる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "てく",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": [
+      {
+        "Text": "てくん",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "5b3c1912-cb85-4252-b3bb-062b0be745bc",
+  "Tags": [
+    "-::vocab::matching::uses::prefix-is-not",
+    "source::jastudio"
+  ]
+}

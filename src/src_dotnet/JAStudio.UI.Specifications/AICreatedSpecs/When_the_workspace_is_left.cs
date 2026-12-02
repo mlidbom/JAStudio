@@ -1,7 +1,9 @@
 using System.Linq;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Search;
 using JAStudio.Core.Note.Search.Grouping;
@@ -24,11 +26,12 @@ public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGener
    const string SentenceAboutHome = "家に帰る";
    const string SentenceAboutSchool = "学校に行く";
 
-   readonly SentenceNote _sentenceAboutHome;
+   readonly ITaggregateReference<SentenceNote> _sentenceAboutHomeReference;
+   SentenceNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
 
    public When_the_workspace_is_left()
    {
-      _sentenceAboutHome = CreateTaggedSentence(SentenceAboutHome);
+      _sentenceAboutHomeReference = CreateTaggedSentence(SentenceAboutHome).Reference();
       var sentenceAboutSchool = CreateTaggedSentence(SentenceAboutSchool);
       Workspace.OpenNote(_sentenceAboutHome);
       Workspace.OpenNote(sentenceAboutSchool);
@@ -43,15 +46,16 @@ public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGener
    SentenceNote CreateTaggedSentence(string question)
    {
       var sentence = CreateTestSentence(question, "an answer");
-      sentence.Tags.Set(Tag.FromName("source::anime"));
-      return sentence;
+      sentence.Edit(it => it.Tags.Set(Tag.FromName("source::anime")));
+      return sentence.Reference().Current;
    }
 
-   /// <summary>A new workspace, as after a restart, and then the notes loaded, as when Anki opens its profile.</summary>
+   /// <summary>A new workspace, as after a restart, and then the notes loaded, as when Anki opens its profile, once the workspace has observed the load.</summary>
    private protected WorkspaceViewModel OpenedAgainAfterARestart()
    {
       var openedAgain = new WorkspaceViewModel(GetService<TemporaryServiceCollection>());
       GetService<JPCollection>().ReloadFromBackend();
+      WaitUntilEveryTeventPublishedHasBeenObserved();
       return openedAgain;
    }
 

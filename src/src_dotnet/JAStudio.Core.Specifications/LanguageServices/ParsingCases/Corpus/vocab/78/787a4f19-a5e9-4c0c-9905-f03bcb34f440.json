@@ -1,0 +1,87 @@
+{
+  "Question": {
+    "Text": "しまいます",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} finish/stop/end | close-down | put:away/back",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "しまう",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ます",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "しまいます"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-1974a97e6dfc474dd764dbb1d64014cfc00c61d2836e6754469405f6.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "仕舞います",
+      "IsOwned": false
+    },
+    {
+      "Text": "蔵います",
+      "IsOwned": false
+    },
+    {
+      "Text": "了います",
+      "IsOwned": false
+    },
+    {
+      "Text": "終います",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 112,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=VyZWoJCSQ5Q&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=46\">Cure dolly</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "put away SOURCE",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "787a4f19-a5e9-4c0c-9905-f03bcb34f440",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

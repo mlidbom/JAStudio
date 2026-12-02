@@ -1,0 +1,72 @@
+{
+  "Question": {
+    "Text": "知れる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to-be: known/understood | revealed | evident/obvious",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "知る",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "える",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "しれる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "hypertts-1fc282452d001d8e35740428f316db99a4bae790b28ff8e7b6f7c1b4.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [],
+  "SentenceCount": 12,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: {become-known/come-to-light/be-discovered} | be-{known/understood} | {obviously-not-amount-to-much/seem-trivial} | {be-evident/be-obvious/go-without-saying} | be-{very-intense-(worry,-hope,-etc.)/extremely-severe}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "c0b8719b-ae3d-4964-8c46-0894a4f2b824",
+  "Tags": [
+    "-::vocab::is-ichidan-hiding-godan-potential",
+    "source::jastudio"
+  ]
+}

@@ -1,11 +1,12 @@
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
+using Compze.Tessaging.TessageBus;
 using JAStudio.Anki.AnkisFunctions.ThroughPythonnet;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Importing.RawNotes;
-using JAStudio.Core.Storage;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;
 using JAStudio.Core.TaskRunners;
@@ -21,7 +22,6 @@ class AnkiAddonEnvironmentDependenciesRegistrar : IEnvironmentSpecificDependenci
       var ankisAvailability = new AnkisAvailability();
       registrar.Register(
          Singleton.For<IEnvironmentPaths>().Instance(new AnkiEnvironmentPaths(anki)),
-         Singleton.For<INoteRepository>().CreatedBy(INoteRepository (NoteSerializer serializer, IEnvironmentPaths paths) => new FileSystemNoteRepository(serializer, paths)),
          Singleton.For<AnkiCollectionDatabase>().Instance(new AnkisOwnConnection(anki.Database)),
          Singleton.For<IAnkiRawNotes>().CreatedBy(IAnkiRawNotes (AnkiCollectionDatabase database) => new AnkiRawNotes(database, anki.Notes)),
          Singleton.For<IFatalErrorHandler>().Instance(new AvaloniaFatalErrorHandler()),
@@ -36,4 +36,11 @@ class AnkiAddonEnvironmentDependenciesRegistrar : IEnvironmentSpecificDependenci
          Singleton.For<ISRSStudyNotes>().CreatedBy(ISRSStudyNotes (AnkiCollectionDatabase database, StudyNoteIds studyNoteIds) => new AnkiStudyNotes(database, studyNoteIds, anki.Notes, anki.Windows))
       );
    }
+
+   /// <summary>
+   /// Has Anki's windows draw what they show again each time the collection has loaded (<see cref="ISRSWindows.Refresh"/>): a card that Anki drew<br/>
+   /// while the collection was loading says that JAStudio is still loading (<c>AppendingPrerenderer</c>).
+   /// </summary>
+   public void ObserveTevents(TeventObservationRegistrar observe) =>
+      observe.ForTevent<ICollectionReloaded, ISRSWindows>((_, ankisWindows) => ankisWindows.Refresh());
 }

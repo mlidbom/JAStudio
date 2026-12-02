@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "へ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>direction/goal</tag> to/towards/into/for",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "え",
+    "へ"
+  ],
+  "PartsOfSpeech": [
+    "particle"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "屁",
+      "IsOwned": false
+    },
+    {
+      "Text": "おなら",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 421,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "Condition": {
+      "allOf": [
+        {
+          "not": {
+            "sharedCondition": "StartsInAGodanImperative"
+          }
+        }
+      ]
+    },
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>おなら</read>|<read>へ</read>:<tag><ja>屁</ja></tag>:: wind/gas/fart | something-worthless/something-not-worth-considering\nto/towards/for",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-04-22-12-00-33-915.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "df8d62a6-1a24-40be-9a66-b0b5e3e2a38c",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -3,7 +3,9 @@ using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Mcp.Tools.Corpus.NoteDiffs;
 using JAStudio.Mcp.Tools.Corpus.NoteDiffs.ParsedWords;
@@ -22,29 +24,33 @@ namespace JAStudio.Mcp.Specifications.Tools.Corpus;
 public class When_diffing_the_changed_notes : CorpusRepositorySpecification
 {
    protected readonly string FirstCommit;
-   protected readonly VocabNote Vocab学校;
+   protected readonly ITaggregateReference<VocabNote> Vocab学校Reference;
+   protected VocabNote Vocab学校 => Vocab学校Reference.Current;
 
    public When_diffing_the_changed_notes()
    {
-      var vocab行く = CreateVocab("行く", "to go", "いく");
+      var vocab行くReference = CreateVocab("行く", "to go", "いく").Reference();
       var vocab来る = CreateVocab("来る", "to come", "くる");
       var kanji行 = CreateKanji("行", "go", "コウ", "い");
-      var sentence = CreateTestSentence("明日学校に行く", "I'll go to school tomorrow");
-      WriteTheFilesOf(vocab行く, vocab来る, kanji行, sentence);
+      var sentenceReference = CreateTestSentence("明日学校に行く", "I'll go to school tomorrow").Reference();
+      WriteTheFilesOf(vocab行くReference.Current, vocab来る, kanji行, sentenceReference.Current);
       FirstCommit = CommitEverything();
 
-      vocab行く.Forms.Add("逝く");
-      Vocab学校 = CreateVocab("学校", "school", "がっこう");
-      sentence.Configuration.HiddenMatches.AddGlobal("行く");
-      sentence.UpdateParsedWords(force: true);
-      WriteTheFilesOf(vocab行く, Vocab学校, sentence);
+      vocab行くReference.Current.Edit(it => it.Forms.Add("逝く"));
+      Vocab学校Reference = CreateVocab("学校", "school", "がっこう").Reference();
+      sentenceReference.Current.Edit(it =>
+      {
+         it.Configuration.HiddenMatches.AddGlobal("行く");
+         it.UpdateParsedWords(force: true);
+      });
+      WriteTheFilesOf(vocab行くReference.Current, Vocab学校, sentenceReference.Current);
       FileOf(kanji行).Delete();
       Write(FileOf(vocab来る), JsonNode.Parse(File.ReadAllText(FileOf(vocab来る).FullName))?.ToJsonString() ?? "");
    }
 
    protected NotesDiff Diff(Dictionary<string, object?> arguments) => ResultOf<NotesDiff>(CallTool("diff_the_changed_notes", arguments));
 
-   protected string IdOfTheVocab学校 => Vocab学校.GetId().ToString();
+   protected string IdOfTheVocab学校 => Vocab学校.Id.ToString();
 
    protected ParsedWordChangesBySentence TheSentencesWhereTheParsingChangedOf(Dictionary<string, object?> arguments) =>
       ResultOf<ParsedWordChangesBySentence>(CallTool("list_the_sentences_where_a_words_parsing_changed", arguments));
@@ -62,7 +68,7 @@ public class When_diffing_the_changed_notes : CorpusRepositorySpecification
       [XF] public void the_diff_is_to_the_working_tree() => _diff.To.Must().Be("the working tree");
 
       [XF] public void the_vocab_行く_is_changed() => TheVocab("行く").Change.Must().Be(NoteChangeKind.Changed);
-      [XF] public void the_only_list_of_行く_that_changed_is_its_forms() => TheVocab("行く").ListsChanged.Select(it => it.Property).Must().SequenceEqual(["forms"]);
+      [XF] public void the_only_list_of_行く_that_changed_is_its_forms() => TheVocab("行く").ListsChanged.Select(it => it.Property).Must().SequenceEqual(["Forms"]);
       [XF] public void the_form_逝く_is_added_to_the_forms_of_行く() => TheVocab("行く").ListsChanged.Single().Added.Single()?["text"]?.GetValue<string>().Must().Be("逝く");
       [XF] public void no_value_of_行く_changed() => TheVocab("行く").ValuesChanged.Must().BeEmpty();
       [XF] public void the_vocab_学校_is_added() => TheVocab("学校").Change.Must().Be(NoteChangeKind.Added);
@@ -73,7 +79,7 @@ public class When_diffing_the_changed_notes : CorpusRepositorySpecification
       [XF] public void the_vocab_来る_is_not_listed() => _diff.Vocab.Notes.Must().Satisfy(notes => !notes.Any(it => it.Question == "来る"));
 
       [XF] public void the_forms_are_the_one_property_of_vocab_counted_as_changed_in_one_vocab() =>
-         _diff.Vocab.PropertiesChanged.Select(it => (it.Property, it.Notes)).Must().SequenceEqual([("forms", 1)]);
+         _diff.Vocab.PropertiesChanged.Select(it => (it.Property, it.Notes)).Must().SequenceEqual([("Forms", 1)]);
 
       [XF] public void the_kanji_行_whose_file_was_deleted_is_listed_as_deleted_by_its_question() =>
          _diff.Kanji.Notes.Select(it => (it.Question, it.Change)).Must().SequenceEqual([("行", NoteChangeKind.Deleted)]);
@@ -90,7 +96,7 @@ public class When_diffing_the_changed_notes : CorpusRepositorySpecification
       [XF] public void no_parsed_word_is_now_displayed_in_the_sentence() => TheSentence.ParsedWords?.NowDisplayed.Must().BeEmpty();
 
       [XF] public void the_hidden_matches_and_the_parsed_words_are_the_properties_of_sentences_counted_as_changed() =>
-         _diff.Sentences.PropertiesChanged.Select(it => it.Property).Order().Must().SequenceEqual(["configuration.hiddenMatches", "parsingResult.parsedWords"]);
+         _diff.Sentences.PropertiesChanged.Select(it => it.Property).Order().Must().SequenceEqual(["Configuration.HiddenMatches", "ParsingResult.ParsedWords"]);
 
       [XF] public void the_parsed_words_changed_by_word_count_one_added_for_the_vocab_学校() =>
          _diff.ParsedWordsChangedByWord.Single(it => it.VocabId == IdOfTheVocab学校).Added.Must().Be(1);

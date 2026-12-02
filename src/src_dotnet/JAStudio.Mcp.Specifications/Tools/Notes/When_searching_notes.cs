@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
+using Compze.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.SysUtils;
 using JAStudio.Mcp.Tools.Notes;
 using ModelContextProtocol.Protocol;
 
@@ -52,7 +54,7 @@ public class When_searching_notes : McpServerSpecification
          _found.Notes.Select(it => it.Answer).Must().SequenceEqual([_kanji行.GetAnswer(), "I'll go to school tomorrow", _vocab行く.GetAnswer()]);
 
       [XF] public void each_is_listed_with_its_id_which_get_note_takes() =>
-         _found.Notes.Select(it => NoteId.Parse(it.Id)).Must().SequenceEqual([_kanji行.GetId(), _sentence明日学校に行く.GetId(), _vocab行く.GetId()]);
+         _found.Notes.Select(it => EntityId.Parse(it.Id)).Must().SequenceEqual([_kanji行.Id, _sentence明日学校に行く.Id, _vocab行く.Id]);
    }
 
    public class listing_at_most_one_note : When_searching_notes

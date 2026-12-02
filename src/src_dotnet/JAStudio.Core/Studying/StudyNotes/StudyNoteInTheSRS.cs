@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Compze.Abstractions;
 using JAStudio.Core.Anki;
 using JAStudio.Core.Note;
 
@@ -17,7 +18,7 @@ namespace JAStudio.Core.Studying.StudyNotes;
 public sealed class StudyNoteInTheSRS
 {
    public StudyNoteInTheSRS(long studyNoteId,
-                            NoteId? noteId,
+                            EntityId? noteId,
                             IReadOnlyDictionary<string, string> fields,
                             IReadOnlyList<string> tags,
                             IReadOnlyList<CardStudyingStatus> cardStudyingStatuses)
@@ -40,7 +41,7 @@ public sealed class StudyNoteInTheSRS
    /// holds no note's id, as no study-note JAStudio wrote does. The collection needn't have a note with the id: the note may have been deleted<br/>
    /// with its study-note kept.
    /// </summary>
-   public NoteId? NoteId { get; }
+   public EntityId? NoteId { get; }
 
    /// <summary>
    /// Every field of the study-note, those JAStudio doesn't write included, by the field's name in the spaced repetition system: in Anki, such as<br/>

@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "気がする",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: have-a-feeling-that | feel-like-doing",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "気",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "する",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "きがする"
+  ],
+  "PartsOfSpeech": [
+    "suru verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "気がすん",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 129,
+  "TechnicalNotes": "",
+  "References": "<a href=\"https://www.youtube.com/watch?v=ZHHd3nHkFb0&amp;list=PLg9uYxuZf8x_A-vcqqyOFZu06WlhnypWj&amp;index=76\">Cure Dolly Secrets of 気 Ki - ki ni naru, ki ni suru, ki ga suru, ki ni iru etc.</a>",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "気が",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{?}{feel-(as-if)/have-a-feeling-(that)/have-a-hunch-(that)/get-a-sense-(that)} | to{?}{feel-like-doing/want-to-do}",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_きがする_気がする_2023-08-25-09-43-42.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c37adeac-5acf-4e7b-b9ef-f491826d3aba",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

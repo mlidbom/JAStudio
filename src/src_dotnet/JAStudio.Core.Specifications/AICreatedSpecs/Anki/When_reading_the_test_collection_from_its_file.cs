@@ -42,7 +42,6 @@ public class When_reading_the_test_collection_from_its_file : SpecificationReadi
 
       [XF] public void every_study_note_is_read() => _studyNotes.Count.Must().Be(1217);
       [XF] public void every_study_note_holds_the_id_of_its_corpus_note() => _studyNotes.Count(it => it.NoteId != null).Must().Be(1217);
-      [XF] public void a_vocabs_study_note_holds_a_vocabs_id() => TheStudyNoteWith(AVocabsAnkiNoteId).NoteId.Must().Satisfy(it => it is VocabId);
       [XF] public void a_study_note_has_every_field_of_its_note_type() => TheStudyNoteWith(AVocabsAnkiNoteId).Fields.Count.Must().Be(24);
       [XF] public void a_fields_newlines_are_kept() => TheStudyNoteWith(ASentencesAnkiNoteId).Fields["__parsing_result"].Must().Contain("\n");
       [XF] public void a_study_notes_tags_are_each_tag_it_has_in_Anki() =>

@@ -1,0 +1,80 @@
+{
+  "Question": {
+    "Text": "まして",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "do-and",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ます",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "て",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "まして"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-ef38e0e1db5d5678d93fc6f11f2ee6b97a5bdf7bc209cb70f15c8709.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "況して",
+      "IsOwned": false
+    },
+    {
+      "Text": "増して",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 38,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "still-more/to-say-nothing-of/not-to-mention | still-less",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "4cc6ab1e-18e2-45ac-abe8-955dfdefee9c",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

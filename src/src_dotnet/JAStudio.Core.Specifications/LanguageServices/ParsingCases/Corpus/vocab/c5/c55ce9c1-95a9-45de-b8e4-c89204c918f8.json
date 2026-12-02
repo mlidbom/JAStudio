@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "やる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: do/undertake | give/let-have | harm/injure/kill | perform/broadcast/show ...",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "やる"
+  ],
+  "PartsOfSpeech": [
+    "godan verb"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "遣る",
+      "IsOwned": false
+    },
+    {
+      "Text": "行る",
+      "IsOwned": false
+    },
+    {
+      "Text": "犯る",
+      "IsOwned": false
+    },
+    {
+      "Text": "ヤる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 809,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": [
+      "やれ"
+    ]
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<tag><ja>遣る</ja></tag>:: to{}{do/undertake/perform/play-(a-game)/study} | to{}{send/dispatch/despatch} | to{}{put/move/turn-(one's-head,-glance,-etc.)} | to{}{give-(esp.-to-someone-of-equal-or-lower-status)/let-have/present/bestow/confer} | to{}make-(a-vehicle)-go-faster | to{}{run-(a-business)/keep/be-engaged-in/practice-(law,-medicine,-etc.)/practise} | to{}{have-(food,-drink,-etc.)/eat/drink/smoke} | to{}{hold-(a-performance)/perform/show} | to{}ease-(one's-mind) | to{}{harm/injure/kill} | to{}have-sex-with | to:{live/get-by/get-along} | to{?}do-...-completely | to{?}{do-...-broadly/do-...-to-a-great-distance} | to{?}{do-...-for-(someone-of-equal-or-lower-status)/do-...-to-(sometimes-with-negative-nuance)} | to{?}make-active-efforts-to-...\n<tag><ja>犯る</ja></tag>:: to{} have-sex-with",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_やる_遣る_2023-07-17-20-33-10.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "c55ce9c1-95a9-45de-b8e4-c89204c918f8",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

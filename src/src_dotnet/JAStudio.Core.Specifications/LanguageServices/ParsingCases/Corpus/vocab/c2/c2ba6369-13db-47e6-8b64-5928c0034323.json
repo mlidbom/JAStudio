@@ -1,0 +1,115 @@
+{
+  "Question": {
+    "Text": "ないと",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>s.end:</tag> have-to/must | is-{indispensable/absolutely-necessary}\nunless/if-not | \"isn't/aren't\" | \"doesn't/won't\"",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "と",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "ないと"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "hypertts-438cbf69be69e2ae9da667538e4fbb48fcc16e8c8a86ca8f31695e44.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Google ja-JP-Neural2-B",
+      "VoiceGender": "female"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "無いと",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 327,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "ねば",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": [
+      {
+        "Text": "いかないと",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "しなければ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "せねば",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "なきゃ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "なくちゃ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "なくては",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "なければ",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ねば",
+        "Disambiguation": ""
+      }
+    ]
+  },
+  "SourceData": {
+    "Answer": "have-to-(verb)/must-(verb) | is-indispensable/absolutely-necessary",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "c2ba6369-13db-47e6-8b64-5928c0034323",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

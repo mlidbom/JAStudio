@@ -1,0 +1,83 @@
+{
+  "Question": {
+    "Text": "ん",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<ja>の</ja>/_-{is-the-thing | 's/of} | <ja>ぬ</ja>/not | <ja>うん</ja>/yeah/yes | huh? | <ja>に</ja>/at/in",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ん"
+  ],
+  "PartsOfSpeech": [
+    "auxiliary",
+    "interjection",
+    "noun",
+    "particle",
+    "prefix",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 5984,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "dictionaryFormStart": "forbidden"
+    },
+    "Flags": [
+      "isInflectingWord"
+    ],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "ず",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "せん",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ない",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ぬ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "yes/yeah/uh-huh | huh?/what? | not | 's/of/belonging-to | at-(place,-time)/in/on/during\n<read>ん</read>|<read>うん</read>:: some-(at-the-start-of-a-number-in-place-of-a-digit)\nprobably | will/intend-to | would-like-to-have-done-(for-me)",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_2024-08-19-11-03-00-415.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "cc6433c2-80a1-498d-8f0d-9da2a46c2885",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "Question": {
+    "Text": "化け物",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "monster/goblin/apparition/ghost/phantom/spectre/specter",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ばけもの"
+  ],
+  "PartsOfSpeech": [
+    "noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "化物",
+      "IsOwned": false
+    },
+    {
+      "Text": "化けもの",
+      "IsOwned": false
+    },
+    {
+      "Text": "化けもん",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 10,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "goblin/apparition/monster/ghost/phantom/spectre/specter",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomitan_audio_ばけもの_化け物_2024-04-08-23-37-44.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "7e071f09-93a1-4169-aabb-5be351d92d2d",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

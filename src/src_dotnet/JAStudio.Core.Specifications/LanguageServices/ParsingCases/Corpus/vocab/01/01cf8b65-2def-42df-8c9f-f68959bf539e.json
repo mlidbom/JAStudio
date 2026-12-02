@@ -1,0 +1,76 @@
+{
+  "Question": {
+    "Text": "落ちる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to: fall/drop | drop-lower | fall-into-one's-hands | be-inferior-to | come-off | fail ",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おちる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "墜ちる",
+      "IsOwned": false
+    },
+    {
+      "Text": "落る",
+      "IsOwned": false
+    },
+    {
+      "Text": "堕ちる",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 104,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: {fall-down/drop/fall-(e.g.-rain)/sink-(e.g.-sun-or-moon)/fall-onto-(e.g.-light-or-one's-gaze)/be-used-in-a-certain-place-(e.g.-money)} | be-{omitted/missing} | {decrease/sink} | {fail-(e.g.-exam-or-class)/lose-(contest,-election,-etc.)} | {crash/degenerate/degrade/fall-behind} | become-indecent-(of-a-conversation) | {be-ruined/go-under} | {fade/come-out-(e.g.-a-stain)/come-off-(e.g.-makeup)/be-removed-(e.g.-illness,-possessing-spirit,-name-on-a-list)} | {fall-(into-someone's-hands)/become-someone's-possession} | {fall-(into-a-trap)/fall-(for-a-trick)} | {give-in/give-up/confess/flee} | {fall/be-defeated/surrender} | {come-to-(in-the-end)/end-in} | fall-(in-love,-asleep,-etc.) | swoon-(judo) | {consent/understand} | {go-down-(of-a-website,-server,-etc.)/crash} | {log-out-(of-an-online-game,-chat-room,-etc.)/drop-out/leave/go-offline} | die | move-to-the-depths | go-down-(of-a-website,-server,-etc.)",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>fall</kanji> and the vocab verb version means <vocabulary>to fall down</vocabulary>, <vocabulary>to fall</vocabulary>, and <vocabulary>to drop</vocabulary>. It can also mean <vocabulary>to fail</vocabulary>, in the sense of failing an exam.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nIf you start <vocabulary>to fall down</vocabulary>, what do you yell? \"OHHHH (<ja>お</ja>)!\"",
+    "Audio": [
+      {
+        "FileName": "落ちる_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "落ちる_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "01cf8b65-2def-42df-8c9f-f68959bf539e",
+  "Tags": [
+    "source::wani::level::10"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "離れる",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to:  be-separated | move-away-from/become-more-distant | leave/go-away | lose-contact-with",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "はなれる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "intransitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 61,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [
+      {
+        "Text": "離す",
+        "Disambiguation": ""
+      }
+    ],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "放れる",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to: be-{separated/apart/distant} | {leave/go-away} | {leave-(a-job,-etc.)/quit/give-up} | {lose-connection-with/drift-away-from}",
+    "Mnemonic": "Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>detach</kanji>, but what happens when something detaches? It causes it <vocabulary>to separate</vocabulary> and <vocabulary>to leave</vocabulary>. This refers to when something separates on its own. You aren't doing the separating. You know this because it's <reading>rare</reading> (<ja>れる</ja>) to see things separate, but sometimes you do see them. Also, whenever you see <ja>れる</ja> usually it's a safe bet that you're not the one doing the action, right? Think about it.",
+    "ReadingMnemonic": "For the reading, think about what is separating. It's quite sad, because all of the <ja><reading>花</reading></ja>s (<ja>はな</ja>) are separating from their stems and falling on the ground, and nobody knows why. Just falling off and being sad.",
+    "Audio": [
+      {
+        "FileName": "離れる_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "離れる_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "4fcb1777-1e38-421b-b039-2b350e44509b",
+  "Tags": [
+    "source::wani::level::31"
+  ]
+}

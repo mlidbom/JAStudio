@@ -1,0 +1,62 @@
+{
+  "Question": {
+    "Text": "同じ",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>な:</tag>the-same/identical/equal/equivalent/alike",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おなじ"
+  ],
+  "PartsOfSpeech": [
+    "na-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 194,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "same/identical/equal/uniform/equivalent/similar/common-(origin)/changeless/alike | anyway/anyhow/in-either-case",
+    "Mnemonic": "This word is the kanji <kanji>same</kanji> with hiragana attached, and it also means <vocabulary>same</vocabulary>.\n\nIt's a bit of an oddball among Japanese adjectives, because you don't need な or い to attach it to a noun. So it's usually considered to be a \"special\" な-adjective. Have a look at the context sentences to see it in action!",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nWhen you think of the word \"same\" think <vocabulary>same</vocabulary> <reading>owner</reading> (<ja>おな</ja>). You're looking at a restaurant that has a sign that says, \"New owners!\" However, when you walk in you see it's the same terrible owner you remember from before. What a liar.",
+    "Audio": [
+      {
+        "FileName": "同じ_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "同じ_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "18a7b3f2-dceb-4fa1-93f9-019b6c4d1516",
+  "Tags": [
+    "source::wani::level::05"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "という",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<ja>の</ja> | {saying/to-say | called/named | the-fact | they-say/it's-said}-_",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "と",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "いう",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "という"
+  ],
+  "PartsOfSpeech": [
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "と言う",
+      "IsOwned": false
+    },
+    {
+      "Text": "とゆう",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 856,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "っていう",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "called/named/that-says/that | as-many-as/as-much-as | all-.../every-single-...",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_という_と言う_2023-08-28-13-02-35.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b7d43154-7f1a-4996-be3d-41a7157a734a",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

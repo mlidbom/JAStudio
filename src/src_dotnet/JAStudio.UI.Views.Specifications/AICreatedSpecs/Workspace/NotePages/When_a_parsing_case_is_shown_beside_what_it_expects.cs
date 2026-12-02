@@ -4,8 +4,10 @@ using Avalonia.Controls;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Compze.Must;
+using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Batches;
+using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.UI.Web;
 using JAStudio.UI.ViewModels.Workspace;
@@ -32,16 +34,19 @@ public class When_a_parsing_case_is_shown_beside_what_it_expects : Specification
    {
       CardServerUrl.BaseUrl = AddressOfACardServerThatIsNotRunning;
       CreateVocab("走る", "to-run", "はしる");
-      var sentence = CreateSentence("毎日走っている");
-      sentence.MarkAsAParsingCase();
-      sentence.NameTheParsingCase("the progressive");
+      var sentence = CreateSentence("毎日走っている").Reference();
+      sentence.Current.Edit(it =>
+      {
+         it.MarkAsAParsingCase();
+         it.NameTheParsingCase("the progressive");
+      });
       ReparseItsSentences(CreateVocab("ている", "is-doing", "ている"));
       ReparseItsSentences(CreateVocab("毎日", "every-day", "まいにち"));
 
       _page = OnTheUIThread(() =>
       {
          var workspace = new WorkspaceViewModel(Services);
-         workspace.OpenNote(sentence);
+         workspace.OpenNote(sentence.Current);
          return (SentencePageViewModel)workspace.SelectedTab!.NotePage!;
       });
       _window = Open(() =>

@@ -1,0 +1,130 @@
+{
+  "Question": {
+    "Text": "というか",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "how-should-I-put-it | I-mean/like/or-something | <tag title=\"sentence start\">s.st:</tag>rather/more-like/actually",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [
+      {
+        "Text": "という",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "か",
+        "Disambiguation": ""
+      }
+    ],
+    "Alternative": []
+  },
+  "Readings": [
+    "というか"
+  ],
+  "PartsOfSpeech": [
+    "conjunction",
+    "expression"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "と言うか",
+      "IsOwned": false
+    },
+    {
+      "Text": "っていうか",
+      "IsOwned": false
+    },
+    {
+      "Text": "って言うか",
+      "IsOwned": false
+    },
+    {
+      "Text": "ってゆーか",
+      "IsOwned": false
+    },
+    {
+      "Text": "ってゆうか",
+      "IsOwned": false
+    },
+    {
+      "Text": "ていうか",
+      "IsOwned": false
+    },
+    {
+      "Text": "てゆーか",
+      "IsOwned": false
+    },
+    {
+      "Text": "てゆうか",
+      "IsOwned": false
+    },
+    {
+      "Text": "て言うか",
+      "IsOwned": false
+    },
+    {
+      "Text": "つうか",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 37,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [
+      {
+        "Text": "っていうか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていうか",
+        "Disambiguation": ""
+      }
+    ],
+    "Synonyms": [
+      {
+        "Text": "っていうか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "つうか",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "ていうか",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "or-rather-(say)/or-better-(say)/or-perhaps-I-should-say/or,-how-should-I-put-it/I-mean",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_というか_と言うか_2023-09-14-06-32-45.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "4a489750-0c54-4dba-99bf-d3f51beeaae9",
+  "Tags": [
+    "source::yomitan"
+  ]
+}
