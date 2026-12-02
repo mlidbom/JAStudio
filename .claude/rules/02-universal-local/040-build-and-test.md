@@ -11,6 +11,8 @@ Always use `venv\Scripts\python.exe` (not bare `python`) — the venv is require
 | Lint Python (autofix) | `ruff check --fix` |
 | Format Python | `ruff format` |
 | Full validation (Definition of Done) | `.\full-build.ps1` |
+| The add-on in a real Anki, apart from Magnus's, with a copy of a profile's collection | `.\dev_scripts\start-an-anki-of-its-own.ps1` |
+| Drive that Anki with no keyboard or mouse: run Python inside it | `.\dev_scripts\run-in-the-anki-of-its-own.ps1 -Code "print(mw.state)"` |
 
 Run the fast .NET build for iteration. Run `full-build.ps1` only when validating completion or when the .NET
 API surface changed — it does .NET build → regenerate Python type stubs → run basedpyright, so stubs need
