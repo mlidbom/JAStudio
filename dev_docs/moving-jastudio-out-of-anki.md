@@ -1,6 +1,7 @@
 # Moving JAStudio out of Anki
 
-> **Status: the changeover is built (2026-12-02), and waits for Magnus's trial: the Anki add-on no longer loads .NET.
+> **Status: the changeover is built and in use (2026-12-02): the Anki add-on no longer loads .NET. Magnus tried it in
+> his own Anki the same day: "It all just works!"
 > Anki and JAStudio are programs of their own, which talk HTTP both ways, and the standalone JAStudio is the JAStudio.
 > See [The changeover, as built](#the-changeover-as-built-2026-12-02). Increments 1 to 4 are built: the names, the
 > Sync in place of Anki's notifications, the menus, and the HTTP path both ways. Left: deleting pythonnet and what only
