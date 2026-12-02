@@ -17,8 +17,16 @@ $corpusScript = Join-Path $checkout 'dev_scripts/check-out-the-corpus.ps1'
 $worktree = Join-Path ([IO.Path]::GetTempPath()) "jastudio-new-worktree-$(Get-Random)"
 $failed = [Collections.Generic.List[string]]::new()
 
-# Git's bash, as Claude Code runs hooks with on Windows: there, bash on the PATH may be WSL's.
-$bash = if($IsWindows) { Join-Path (Split-Path (Split-Path (Get-Command git).Source)) 'bin/bash.exe' } else { 'bash' }
+# Git's bash, as Claude Code runs hooks with on Windows: there, bash on the PATH may be WSL's. The git on the PATH may be Git's cmd\git.exe or,
+# from Git Bash, its ucrt64\bin\git.exe, so bin\bash.exe is looked for in each folder above it.
+function Find-GitsBash {
+   for($folder = Split-Path (Get-Command git).Source; $folder; $folder = Split-Path $folder) {
+      $bash = Join-Path $folder 'bin/bash.exe'
+      if(Test-Path $bash) { return $bash }
+   }
+   throw "No bin\bash.exe in any folder above $((Get-Command git).Source)."
+}
+$bash = if($IsWindows) { Find-GitsBash } else { 'bash' }
 
 function Confirm-That([bool]$holds, [string]$what) {
    if($holds) { "  ok: $what" }
