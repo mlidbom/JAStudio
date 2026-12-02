@@ -236,8 +236,9 @@ Checked against the collections in the `Magnus` and `Anki-Development` profiles,
 
 **The rendering is all Blazor.**
 
-- Vocab, kanji and sentence cards all render through `AppendingPrerenderer`, sentences included:
-  `SentenceNoteRenderer` builds the Blazor iframe, and `SentenceCard.razor` renders it.
+- Vocab, kanji and sentence cards all render as the card server's page in an iframe, sentences included
+  (`SentenceCard.razor`). The Anki add-on puts the iframe on the card (`jastudio.ui.web.cards_as_jastudio_draws_them`),
+  since 2026-12-02; until then JAStudio inside Anki did, through `AppendingPrerenderer`.
 - The "Sentence Next" status in `web-rendering-architecture.md` is out of date.
 - **Question side:** Anki's rendered HTML is thrown away and replaced by the iframe.
 - **Answer side:** the iframe (fixed, full-window) is appended on top of Anki's rendered HTML.

@@ -1,10 +1,11 @@
 # Project orientation
 
-Hybrid **Python + .NET** addon for **Anki** (Japanese-language study).
+JAStudio, for Japanese-language study with **Anki**: a **.NET** program of its own, and an **Anki add-on** in Python that
+talks with it over HTTP.
 
-- **C# / .NET 11 is the primary language.** UI (Avalonia), business logic (Core), Python interop, and Anki
-  integration all live in `src/src_dotnet/`. Solution: `JAStudio.slnx` at the repo root.
-- **Python 3.13 is a thin integration layer with Anki only.** The project is actively porting UI/business
+- **C# / .NET 11 is the primary language.** UI (Avalonia), business logic (Core) and Anki integration all live in
+  `src/src_dotnet/`. Solution: `JAStudio.slnx` at the repo root.
+- **Python 3.13 is a thin integration layer with Anki only: the Anki add-on.** The project is actively porting UI/business
   logic from Python to C# — **don't expand Python functionality; prefer moving logic to C#.** Python source:
   `src/jastudio_src/`, `src/jaspythonutils_src/`. Tests: `src/tests/`.
 - **Multiplatform: Windows, macOS and Linux.** We want JAStudio to run on all three, as Anki does, unless achieving it
@@ -12,8 +13,8 @@ Hybrid **Python + .NET** addon for **Anki** (Japanese-language study).
   exists, and put a platform API that can't be avoided behind a seam with an implementation per platform. What still
   ties JAStudio to Windows is tracked in `dev_docs/multiplatform.md`.
 - **The Anki add-on and JAStudio talk HTTP,** each a program of its own, since the add-on stopped loading .NET
-  (2026-12-02): see `dev_docs/moving-jastudio-out-of-anki.md`. `pythonnet`, which loaded JAStudio into Anki, and the
-  type stubs in `typings/` it needed, stay until Magnus has studied without it for a while.
+  (2026-12-02): see `dev_docs/moving-jastudio-out-of-anki.md`. `pythonnet`, which loaded JAStudio into Anki until then,
+  is gone, with the type stubs it needed.
 - **Compze** — a library JAStudio depends on heavily, consumed as **published NuGet packages** (from
   nuget.org; like every package's, their versions are in `src/src_dotnet/Directory.Packages.props`, central package
   management with transitive pinning).

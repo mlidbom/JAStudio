@@ -103,23 +103,19 @@ reads: the loop of changing the UI and looking at it, without Magnus.
 **Direction agreed (Magnus, 2026-11-14):** JAStudio becomes a program of its own, and its Anki add-on pure Python, the
 two talking HTTP. The design, with the answers to the open questions below, is in `moving-jastudio-out-of-anki.md`.
 
-**Now:** a new build reaches the JAStudio inside Anki only when Anki restarts. The addon copies the newest build into
-`src/runtime_binaries` as Anki starts (`jastudio/dotnet/copy_runtime_binaries.py`), and pythonnet loads it into Anki's
-process, where it stays until Anki closes. So every change to code that runs in Anki waits for Magnus to restart Anki,
-and anything checked live waits with it.
+**Done (2026-12-02):** JAStudio is a program of its own, the standalone JAStudio, which the add-on in Anki talks with
+over HTTP, so a new build reaches the live JAStudio when the standalone JAStudio restarts, while Anki keeps running.
+Until then a new build reached JAStudio inside Anki only when Anki restarted: the addon copied the newest build into
+`src/runtime_binaries` as Anki started, and pythonnet loaded it into Anki's process, where it stayed until Anki closed.
 
 **Goal:** a new build reaches the live JAStudio without Anki restarting, so that Claude can put one there, and check it,
 on its own. The likeliest way is JAStudio's .NET side running in a process of its own, which Claude or Magnus restarts on
 a new build while Anki keeps running, with the addon in Anki talking to it. That points the same way as the corpus data
 model's goal of using Anki only for reviewing and importing (`corpus-data-model.md`).
 
-**Open questions:**
-- Whether it's feasible, and at what cost: how much of what crosses between Anki and JAStudio now, through pythonnet and
-  `JAStudio.PythonInterop`, can cross a process boundary instead, such as Anki's hooks, rendering cards, and the windows
-  shown over Anki's, and how fast each crossing must be.
-- What has to stay in Anki's process.
-- Whether a smaller way does enough: loading JAStudio's assemblies into a .NET `AssemblyLoadContext` that can be unloaded,
-  so a new build replaces the old inside Anki's process.
+The open questions were how much of what crossed between Anki and JAStudio could cross a process boundary, what had to
+stay in Anki's process, and whether an unloadable `AssemblyLoadContext` inside Anki would do: `moving-jastudio-out-of-anki.md`
+answers them.
 
 ## 3. Parsing specifications that run against the vocab of the actual corpus
 
@@ -226,7 +222,7 @@ naming vocab). And specifications against the real vocab are worth most when the
   creating a sentence note, so all the cases share one collection that nothing changes.
 - **Size:** each sentence sampled loads 20 to 30 vocab, many of them shared (particles, endings). The about 174 cases might
   load 1,000 to 2,000 vocab: 5 to 10 MB of the corpus's JSON, at about 5 KB a vocab. A guess, for the first run to measure.
-- **CI** checks out only the stub generator's submodule, not the corpus. The parsing cases' committed corpus lets the
+- **CI** checks out no submodule, so not the corpus. The parsing cases' committed corpus lets the
   everyday mode run there.
 - **Both repositories are public,** so committing vocab to the source repository publishes nothing new.
 
@@ -379,4 +375,4 @@ Not decided. Each starts with scoping, and the scoping decides the order.
    reproducible, and its fix checkable, without Magnus. *Done 2026-11-09.*
 3. **Scoping 2.** Its biggest gain, Claude seeing the UI without Anki, item 1 now gives. What remains is a new build
    reaching Magnus without a restart, and checking code that only runs inside Anki: worth it, but the biggest change of
-   the four.
+   the four. *Done 2026-12-02, when JAStudio became a program of its own.*

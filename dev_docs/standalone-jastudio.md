@@ -1,13 +1,14 @@
 # The standalone JAStudio
 
-**JAStudio with its workspace window, exactly as inside Anki, as a program of its own** (Magnus, 2026-11-13). It
+**JAStudio with its workspace window, as a program of its own** (Magnus, 2026-11-13), as it was inside Anki. It
 runs from Rider, on the checkout Rider has open, so two checkouts' JAStudios, such as main's and a branch's, can
 run side by side and be compared: Anki allows one instance at a time.
 
 **Since 2026-11-15 it calls the Anki that runs beside it, over HTTP,** where it had no Anki at all: see
 [What is Anki's](#what-is-ankis-it-calls-the-anki-that-runs-for) below. **Since 2026-12-02 it's the JAStudio**: the Anki
 add-on no longer loads JAStudio into Anki, and asks the standalone JAStudio for what Anki shows of JAStudio
-(`moving-jastudio-out-of-anki.md`, "The changeover, as built").
+(`moving-jastudio-out-of-anki.md`, "The changeover, as built"). JAStudio inside Anki, and pythonnet, which loaded it, are
+gone since the same day.
 
 The project is `JAStudio.StandaloneHost`, beside `JAStudio.HeadlessHost`, the headless JAStudio, which has no screen
 and serves JAStudio's MCP server.
@@ -18,10 +19,9 @@ Run the Rider run configuration **Standalone JAStudio** (`.run/Standalone JAStud
 `JAStudio.StandaloneHost` on the add-on folder of the checkout Rider has open, `$PROJECT_DIR$/src`. Started by hand,
 it takes that folder as its one argument.
 
-## What is the same as inside Anki
+## What it works on
 
-It works on the add-on folder as JAStudio inside Anki works on the one Anki loads it from, so everything comes from
-the same files:
+It works on the add-on folder, the one Anki loads the add-on from, so everything comes from the checkout's files:
 
 | What | Where |
 |---|---|
@@ -31,7 +31,7 @@ the same files:
 | The workspace's tabs and search | `src/user_files/workspace-state.json` (`SavedWorkspaceState`) |
 
 The workspace window is the same one, made by the same call (`UIApp.InitializeWorkspaceWindow`), with the same main
-menu. It shows at once, and the collection loads in the background, as inside Anki once an Anki profile opens.
+menu. It shows at once, and the collection loads in the background.
 
 The configuration was Anki's to keep until 2026-11-13, as the add-on's config in `src/meta.json`. JAStudio keeps it
 itself now; the first time it finds no `configuration.json`, it starts from what Anki kept.
@@ -39,11 +39,11 @@ itself now; the first time it finds no `configuration.json`, it starts from what
 ## What is Anki's, it calls the Anki that runs for
 
 Anki is a program beside it, which starts, ends and opens another profile on its own. The standalone JAStudio
-finds the Anki that runs through the access file the Anki add-on writes, and calls it over HTTP (`AnkiOverHttp`),
-with the classes JAStudio inside Anki reaches Anki with. How it's built is in `moving-jastudio-out-of-anki.md`,
+finds the Anki that runs through the access file the Anki add-on writes, and calls it over HTTP (`AnkiOverHttp`).
+How it's built is in `moving-jastudio-out-of-anki.md`,
 under "The standalone JAStudio calls the Anki that runs, as built".
 
-- **While Anki runs with a profile open,** it has what JAStudio inside Anki has of Anki: the study-notes, read as
+- **While Anki runs with a profile open,** it has what JAStudio inside Anki had of Anki: the study-notes, read as
   it loads and at each sync, with their studying statuses and Anki tags; the Sync button; importing; Anki's
   browser and previewer; suspending and unsuspending cards.
 - **While Anki can't be used,** it loads all the same, with no study-notes: every note shows as not studied, none
@@ -73,7 +73,7 @@ deletes it when the process ends, however it ends, so a crash leaves no lock beh
 
 ## Its MCP server
 
-As inside Anki, it runs JAStudio's MCP server from its start, before the collection has loaded, and announces it among the running
+It runs JAStudio's MCP server from its start, before the collection has loaded, and announces it among the running
 JAStudios (`RunningJAStudios`), so Claude can connect to it, as `standalone-<branch>`, such as `standalone-unidic`, and
 to several JAStudios at once, such as to compare how two branches parse (Magnus, 2026-11-13). See `jastudio-mcp.md`.
 

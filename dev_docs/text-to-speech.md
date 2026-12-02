@@ -243,7 +243,7 @@ or write Magnus's keys (since 2026-11-15).
    - **Playing** is SoundFlow's (`SoundFlowAudioPlayer`, `IAudioPlayer`): a cross-platform .NET audio library built on
      miniaudio, a native library of 660 KB on Windows, which it brings for each platform. Tried on 2026-11-07: playback
      starts 9 to 27 ms after the call. JAStudio is built for one platform at a time, so `miniaudio.dll` sits beside
-     its assemblies, as SkiaSharp's native library already does inside Anki.
+     its assemblies, as SkiaSharp's native library does.
    - **Verified in Anki** by Magnus on 2026-11-07: generating, playing, comparing and keeping (now using).
 3. **The batch TTS dialog,** TTS audio for many notes at once. *(Built 2026-11-15, as Magnus described it; not yet tried
    in Anki.)* Asked for because few of the parsing cases had audio. With it came the search condition "Has audio"

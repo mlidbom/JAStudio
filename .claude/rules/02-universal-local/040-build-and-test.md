@@ -1,6 +1,6 @@
 # Build and test
 
-Always use `venv\Scripts\python.exe` (not bare `python`) — the venv is required for Anki/Qt/pythonnet.
+Always use `venv\Scripts\python.exe` (not bare `python`) — the venv is required for Anki and Qt.
 
 | Task | Command |
 |---|---|
@@ -14,15 +14,14 @@ Always use `venv\Scripts\python.exe` (not bare `python`) — the venv is require
 | The add-on in a real Anki, apart from Magnus's, with a copy of a profile's collection | `.\dev_scripts\start-an-anki-of-its-own.ps1` |
 | Drive that Anki with no keyboard or mouse: run Python inside it | `.\dev_scripts\run-in-the-anki-of-its-own.ps1 -Code "print(mw.state)"` |
 
-Run the fast .NET build for iteration. Run `full-build.ps1` only when validating completion or when the .NET
-API surface changed — it does .NET build → regenerate Python type stubs → run basedpyright, so stubs need
-regenerating whenever the API surface changes.
+Run the fast .NET build for iteration, and `full-build.ps1` when validating completion: it builds every sproj, then
+runs basedpyright.
 
 ## Definition of Done
 
 A task that changes code, or anything the build or the tests read, isn't complete until:
 
-- `.\full-build.ps1` succeeds end-to-end: .NET build clean, stubs regenerated, **0 basedpyright errors**.
+- `.\full-build.ps1` succeeds end-to-end: .NET build clean, **0 basedpyright errors**.
 - All .NET tests pass (`dotnet test JAStudio.slnx`).
 - All Python tests pass (`pytest`).
 

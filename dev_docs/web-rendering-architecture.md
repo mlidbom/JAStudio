@@ -15,14 +15,14 @@ stays for the cards in Anki's reviewer. See `jastudio-workspace.md`, "Technology
 ## Completed Work
 
 ### Infrastructure (Done)
-- **CardServer** (`JAStudio.Web/CardServer.cs`): In-process Kestrel/Blazor Server on OS-assigned port
+- **CardServer** (`JAStudio.Web/CardServer.cs`): a Kestrel/Blazor Server in JAStudio's process, on a port the system picks
 - **The card's iframe, written by the Anki add-on** (`jastudio.ui.web.cards_as_jastudio_draws_them`, since
   2026-12-02): on Anki's `card_will_show`, a card of one of JAStudio's own note types gets an iframe of
   `/anki/card/{side}` on the primary JAStudio's card server, which sends it on to the card's page
   (`EndpointsForTheAnkiAddOn`). The question's HTML is the iframe alone; the answer's is Anki's own HTML with the iframe
   over it. See `moving-jastudio-out-of-anki.md`, "The changeover, as built".
   - Until then JAStudio inside Anki wrote it, through pythonnet: `AppendingPrerenderer`, which also built the back
-    side's iframe ahead of time, a string. It is unused since, and goes with pythonnet.
+    side's iframe ahead of time, a string. It was deleted with pythonnet, the same day.
 
 ### Vocab Cards (Done)
 - `VocabCard.razor` — page at `/card/vocab/{Side}?NoteId=X&CardType=Y`
@@ -75,7 +75,8 @@ Anki processes `{{Audio_*}}` tags and queues audio playback **before** the `card
   - **Reading front:** shows the question.
   - **Listening front:** renders nothing; Anki plays the audio.
   - **Back:** the screenshot, question, answers, comments and the sentence breakdown.
-- `SentenceNoteRenderer.cs` now returns an `AppendingPrerenderer`, the same pattern as vocab and kanji.
+- `SentenceNoteRenderer.cs` returned an `AppendingPrerenderer`, as vocab's and kanji's did, until they went with pythonnet
+  (2026-12-02).
 - The Blazor components live in `Components/Sentence/`:
   - `SentenceAnswer`, `SentenceComments`, `SentenceExpression`, `SentenceInvalidForDisplay`
   - `SentenceBreakdown`, `SentenceBreakdownEntry`, `SentenceBreakdownCompoundPart`, `SentenceBreakdownKanji`
@@ -151,9 +152,8 @@ search, editors) is in `jastudio-workspace.md`.
   created notes, a result opened from the workspace's note search pane (Ctrl+S), and Ctrl+O in Anki's reviewer,
   previewer and browser.
 - **Not yet:** the menu items that open a *list* of notes still open Anki's browser.
-- **Without Anki:** the standalone JAStudio (`JAStudio.StandaloneHost`, see `standalone-jastudio.md`) and the headless
-  JAStudio each start their own `CardServer`, on a port the system picks, leaving alone the port the one inside Anki
-  remembers.
+- **The standalone JAStudio** (`JAStudio.StandaloneHost`, see `standalone-jastudio.md`) and the headless JAStudio each
+  start their own `CardServer`, on a port the system picks.
 
 ## Card Templates Installed in Anki (status 2026-11-05)
 

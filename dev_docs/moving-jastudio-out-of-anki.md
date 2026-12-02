@@ -4,8 +4,9 @@
 > his own Anki the same day: "It all just works!"
 > Anki and JAStudio are programs of their own, which talk HTTP both ways, and the standalone JAStudio is the JAStudio.
 > See [The changeover, as built](#the-changeover-as-built-2026-12-02). Increments 1 to 4 are built: the names, the
-> Sync in place of Anki's notifications, the menus, and the HTTP path both ways. Left: deleting pythonnet and what only
-> it used, once Magnus has studied without it for a while, and starting, installing and publishing JAStudio.** The
+> Sync in place of Anki's notifications, the menus, and the HTTP path both ways. pythonnet and what only it used are
+> deleted, on Magnus's word the same day: see [Step 6, as built](#step-6-as-built-pythonnet-deleted-2026-12-02). Left:
+> starting, installing and publishing JAStudio.** The
 > names are Claude's, and wait for Magnus's pass: see
 > [Increment 1 as built](#increment-1-as-built-the-names-2026-11-15).
 
@@ -271,7 +272,8 @@ and leaves JAStudio usable inside Anki as today, until the fifth.
      restart, where a switch would cost a setting and a restart. A switch could never run both at once anyway: JAStudio
      inside Anki and the standalone JAStudio can't both hold the main corpus checkout (`CorpusCheckoutLock`).
 6. **Once Magnus has studied with it for a while,** pythonnet, `runtime_binaries`, `typings/` and the stub generator
-   are deleted.
+   are deleted. *Done 2026-12-02, the day of the changeover:* "I want it all gone now. We are not going back :)" (Magnus).
+   See [Step 6, as built](#step-6-as-built-pythonnet-deleted-2026-12-02).
 7. **Starting JAStudio, installing it, publishing:** see [Distribution](#distribution-the-anki-add-on-on-ankiweb-is-the-way-in).
 
 ## Increment 1 as built: the names (2026-11-15)
@@ -979,8 +981,8 @@ its own before Magnus tries it. The add-on no longer loads .NET: nothing imports
 - **Startup, shutdown and Anki's lifecycle events** went with .NET: the standalone JAStudio loads its own collection,
   and learns of Anki's syncs from the add-on's server.
 - **`jastudio.dotnet`, `runtime_binaries`, the C# that only Python called** (`JAStudioAnkiAppRoot`,
-  `AnkiHTMLRenderers`, `AppendingPrerenderer`, `AnkiThroughPythonnet`) and `typings/` stay, unused, until step 6:
-  reverting the changeover is the way back meanwhile.
+  `AnkiHTMLRenderers`, `AppendingPrerenderer`, `AnkiThroughPythonnet`) and `typings/` stayed, unused, so that reverting
+  the changeover was the way back, until step 6 deleted them the same day.
 
 **The standalone JAStudio as the JAStudio:** Ctrl+Shift+O minimizes its workspace where JAStudio inside Anki hid it
 (Claude's call, 2026-12-02): hidden, a standalone JAStudio would have no window left to bring it back from while Anki
@@ -990,13 +992,40 @@ doesn't run, and would hold its corpus checkout unseen.
 `run-in-the-anki-of-its-own.ps1`, with a copy of `Anki-Development`'s collection), with the standalone JAStudio on the
 main checkout: the cards of the three note types through the hooks, and the reviewer showing a vocab card's page;
 auto-advance with JAStudio's seconds; the reviewer's keys and a note view shortcut; Ctrl+Shift+O and Ctrl+O; the
-timebox; and the cards and the hooks once JAStudio had ended. **Not tried:** a person's keys, so not whether Windows
-lets JAStudio's window take the foreground from Anki's.
+timebox; and the cards and the hooks once JAStudio had ended. **Not tried there:** a person's keys, so not whether
+Windows lets JAStudio's window take the foreground from Anki's. **Magnus tried it in his own Anki the same day,** keys
+included: "It all just works!"
 
 **What it costs when JAStudio ends without stopping,** as when it crashes or is killed: its access file stays, naming a
 port nothing listens on, until the next JAStudio to start replaces it. Each request then fails after a second, and
 Anki's scheduling and reviewer hooks make several for each card. The card's iframe shows the browser's own error,
 where the card says why while no JAStudio runs.
+
+## Step 6, as built: pythonnet deleted (2026-12-02)
+
+**Deleted on Magnus's word, the day of the changeover: "I want it all gone now. We are not going back :)". Reverting the
+changeover is no longer a way back.**
+
+- **From the add-on:** `jastudio.dotnet`, which loaded .NET, copied `runtime_binaries` and held the functions .NET
+  called; and pythonnet, from `requirements.txt` and from the libraries `copy_libraries.ps1` bundles into `_lib`.
+- **The type stubs of .NET:** `typings/`'s, the stub generator's submodule, `regenerate-stubs.ps1`, and the full build's
+  step that ran it. `typings/` keeps `autoslot`'s stubs, which the add-on still needs.
+- **The C# that only Python called, or only JAStudio inside Anki used:**
+  - the sprojs `JAStudio.PythonInterop` and `JAStudio.Anki.PythonInterop`, with `JAStudioAnkiAppRoot` and its registrar;
+  - `AnkiThroughPythonnet` and `AnkiEnvironmentPaths`;
+  - `AnkisAvailability`, `FollowingAnkisLifecycle` and `AnkiLifecycleEvent`, with their specifications: the standalone
+    JAStudio asks Anki whether it can be used (`AnkisAvailabilityOverHttp`);
+  - the card's prerendering: `AnkiHTMLRenderers`, `AppendingPrerenderer`, the three note renderers and `DisplayType`;
+  - the card server's remembered port, `cardserver-port.txt`: it starts on a port the system picks, which the primary
+    JAStudio's access file tells the add-on;
+  - `JAStudioHost.Anki`, `UIApp.WaitForInitialization`, and the members marked as called from Python, such as
+    `JPCollection.NoteOfTheStudyNote` and `AnkiDialogs.ShowTheNoteInTheWorkspace`. `AnkiDialogs` is
+    `WorkspaceWindowToggles` since: the two toggles were all that was left of it.
+- **The tooling:** CI no longer checks out the stub generator (Magnus's go, 2026-12-02); `setup-dev.sh` no longer
+  installs pythonnet, nor Janome and jamdict, which nothing uses since; and a new worktree no longer checks the stub
+  generator out.
+- **Kept, unused:** `AutomaticImportRunReports`, which only JAStudio inside Anki called. The standalone JAStudio is to
+  show the import runs' reports, on Magnus's go: its own topic.
 
 ## Increment 3 as built: the menus (2026-11-15)
 
