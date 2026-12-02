@@ -5,6 +5,8 @@
 
 Usage: python generate_both.py <components> <properties per component> <output Program.cs>
 """
+from __future__ import annotations
+
 import sys
 
 components = int(sys.argv[1])
@@ -77,7 +79,7 @@ add("   public static RegisteredNote Load(string[] values) { var note = new Regi
 add("   public void Edit()")
 add("   {")
 for c in range(components):
-    add(f"      Part{c}.SetProperty0(\"b\");")
+    add(f'      Part{c}.SetProperty0("b");')
 add("      ((ITaggregate)this).Commit(_ => {});")
 add("   }")
 add("}")
@@ -85,7 +87,7 @@ for c in range(components):
     add(f"public class RegisteredPart{c} : RegisteredNote.Component<RegisteredPart{c}, INoteTevent.Part{c}, NoteTevent.Part{c}>")
     add("{")
     for p in range(properties_per_component):
-        add(f"   public string Property{p} {{ get; private set; }} = \"\";")
+        add(f'   public string Property{p} {{ get; private set; }} = "";')
     add(f"   public RegisteredPart{c}(RegisteredNote note) : base(note)")
     add("   {")
     add("      RegisterTeventAppliers()")
@@ -118,7 +120,7 @@ add("   public static DeclaredNote LoadFromSnapshot(string[] values) { var note 
 add("   public void Edit()")
 add("   {")
 for c in range(components):
-    add(f"      Part{c}.SetProperty0(\"b\");")
+    add(f'      Part{c}.SetProperty0("b");')
 add("      ((ITaggregate)this).Commit(_ => {});")
 add("   }")
 add("}")
@@ -131,7 +133,7 @@ for c in range(components):
     add("   );")
     add("   protected override TeventRouting TeventAppliers => Appliers;")
     for p in range(properties_per_component):
-        add(f"   public string Property{p} {{ get; private set; }} = \"\";")
+        add(f'   public string Property{p} {{ get; private set; }} = "";')
     add(f"   public DeclaredPart{c}(DeclaredNote note) : base(note) {{}}")
     add(f"   public void SetProperty0(string value) => Publish(new NoteTevent.Part{c}.Property0Updated(value));")
     add("}")
@@ -146,7 +148,7 @@ for c in range(components):
     add(f"public class PlainPart{c}")
     add("{")
     for p in range(properties_per_component):
-        add(f"   public string Property{p} {{ get; set; }} = \"\";")
+        add(f'   public string Property{p} {{ get; set; }} = "";')
     add("}")
 
 add("""
@@ -210,7 +212,8 @@ public static class Program
       {
          const int corpus = 80_000;
          for(var round = 1; round <= 3; round++)
-            Console.WriteLine($"round {round}: loading {corpus:N0} notes took {LoadSeconds(() => RegisteredNote.Load(values), corpus):F2} s registered, {LoadSeconds(() => DeclaredNote.Load(values), corpus):F2} s declared, {LoadSeconds(() => DeclaredNote.LoadFromSnapshot(values), corpus):F2} s declared from a snapshot");
+            Console.WriteLine($"round {round}: loading {corpus:N0} notes took {LoadSeconds(() => RegisteredNote.Load(values), corpus):F2} s registered, " +
+                              $"{LoadSeconds(() => DeclaredNote.Load(values), corpus):F2} s declared, {LoadSeconds(() => DeclaredNote.LoadFromSnapshot(values), corpus):F2} s declared from a snapshot");
       }
    }
 }
