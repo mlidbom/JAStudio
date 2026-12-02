@@ -5,14 +5,14 @@ Starts an Anki of its own, beside Magnus's: Anki with a base folder of its own (
 and the JAStudio add-on of a checkout. Nothing it does reaches his own Anki's profiles.
 
 .DESCRIPTION
-For trying the Anki add-on of a checkout in a real Anki without touching Magnus's: his Anki's add-on is a link to the main checkout's src, and
+For trying the Anki add-on of a checkout in a real Anki without touching Magnus's: his Anki's add-on is a link to the main checkout's anki-addon/addon, and
 his profiles are his data.
 
 - The base folder is created the first time, with a profile of the same name as the one copied, and with no sync login: nothing syncs with
   AnkiWeb.
 - The profile gets a copy of the collection of that profile of Magnus's, without its media. -Fresh copies it anew; otherwise the copy is kept,
   with what was done in it.
-- Its add-ons folder holds only JAStudio's add-on, a junction to the checkout's src, and its driver, which runs Python scripts inside it for an
+- Its add-ons folder holds only JAStudio's add-on, a junction to the checkout's anki-addon/addon, and its driver, which runs Python scripts inside it for an
   aigent, without the keyboard or the mouse: see run-in-the-anki-of-its-own.ps1.
 
 Copying a collection Anki has open could copy it half written, so the script refuses while an Anki on Magnus's own base folder runs.
@@ -27,8 +27,8 @@ param(
     [string]$Profile = "Anki-Development",
     # The folder Anki of its own keeps its profiles, preferences and add-ons in.
     [string]$BaseFolder = (Join-Path $env:TEMP "anki-of-its-own"),
-    # The add-on folder its JAStudio add-on is: the src of a checkout. This script's checkout's by default.
-    [string]$AddOnFolder = (Join-Path (Split-Path -Parent $PSScriptRoot) "src"),
+    # The add-on folder its JAStudio add-on is: a checkout's anki-addon/addon. This script's checkout's by default.
+    [string]$AddOnFolder = (Join-Path (Split-Path -Parent $PSScriptRoot) "anki-addon" "addon"),
     # Copies the collection anew, discarding what was done in the copy.
     [switch]$Fresh
 )

@@ -34,6 +34,7 @@ select = [
 ]
 
 isort.required-imports = ["from __future__ import annotations"] # since vital other warnings only appear if this line is there we want it in every file.
+isort.known-first-party = ["jastudio"] # the add-on's own package, which ruff no longer finds as the package of its files: the add-on folder above it is a package too
 
 #select = ["ALL"]
 
@@ -56,11 +57,11 @@ ignore = [
 ]
 
 [tool.pyright]
-include=["src"]
+include=["anki-addon"]
 venvPath="."
 venv="venv"
-extraPaths=["src/jastudio_src", "src/jaspythonutils_src"]
-exclude=["**/node_modules", "**/__pycache__", "**/.*", "src/jastudio_src/_lib/", "**venv/*", "src/jas_database"]
+extraPaths=["anki-addon/addon"]
+exclude=["**/node_modules", "**/__pycache__", "**/.*", "anki-addon/addon/_lib/", "**venv/*", "corpus"]
 typeCheckingMode="strict" # "off", "basic", "standard", "strict" # basedpyright only:  "recommended", "all"
 
 #forced because of incompatibility between basedpyright and pyright, remove once we can use only basedpyright

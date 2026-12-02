@@ -1,7 +1,7 @@
 {
     "terminal.integrated.rightClickBehavior": "default",
     "python.testing.pytestArgs": [
-        "src/tests"
+        "anki-addon/tests"
     ],
     "python.envFile": "${workspaceFolder}/.env",
     "python.terminal.useEnvFile": true,
@@ -14,10 +14,10 @@
     "python.terminal.activateEnvInCurrentTerminal": true,
     "search.exclude": {
         "**/language_services/english_dictionary/**": true,
-        "src/jas_database/**": true
+        "corpus/**": true
     },
     "files.exclude": {
-        "src/jas_database/**": true,
+        "corpus/**": true,
         "**/.idea/**": true,
         "**/obj/**": true,
         "**/bin/**": true,
@@ -26,7 +26,7 @@
         "**/.pytest_cache/**": true
     },
     "files.watcherExclude": {
-        "src/jas_database/**": true,
+        "corpus/**": true,
         "**/.idea/**": true,
         "**/obj/**": true,
         "**/bin/**": true,

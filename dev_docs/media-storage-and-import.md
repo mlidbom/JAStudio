@@ -22,7 +22,7 @@ holders can be aggressive, so:
 
 ## Where the files are
 
-`jas_database/media` is a folder of the corpus repository, `jas_database`. It used to be a repository of its own,
+`corpus/media` is a folder of the corpus repository, the submodule `corpus`. It used to be a repository of its own,
 `JAStudioData-media`, but that made creating vocab by hand a pain, so its files moved into the corpus repository.
 *A leftover of that: the git data of the `commercial-01` and `commercial-02` submodules is still inside the old
 repository's git data, in `.git/modules/src/jas_database/modules/media/modules/` of the main repository. That

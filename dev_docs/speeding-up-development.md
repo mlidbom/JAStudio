@@ -139,7 +139,7 @@ date rather than over the code.
   specification sentences parses.
 
 **Points to debate:**
-- **Which corpus the full mode reads:** the commit the source commit records as `src/jas_database`, so that a run can be
+- **Which corpus the full mode reads:** the commit the source commit records as `corpus`, so that a run can be
   repeated, or the corpus checkout as it is.
 - **Which vocab count as contributing to a sentence's parsing:** Magnus's guess, 2026-11-09, is every vocab the parsing
   machinery loads at all, tracked by a hook in it. That errs on the safe side: a vocab never looked at can't have changed
@@ -245,7 +245,7 @@ better designed once the tooling shows how specifications like these work in pra
    corpus right, the code wrong, or the old expectation an artifact of the copies.
 
 **Calls made, open to change:**
-- The full mode reads the corpus checkout as it is (`src/jas_database`), not the commit the source records. That's what
+- The full mode reads the corpus checkout as it is (`corpus`), not the commit the source records. That's what
   the specifications should match, and the parsing cases' committed corpus records what a run used.
 - The full mode is a mode of the specifications, run from the IDE or the command line, so Magnus can run it as easily as
   Claude. A tool of the MCP server that makes a case from a corpus sentence comes later.

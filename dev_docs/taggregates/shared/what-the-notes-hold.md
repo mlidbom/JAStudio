@@ -3,7 +3,7 @@
 > **Written 2026-11-16 by `taggregates-opus`, from a survey of every part class the three notes are built from,** at
 > Magnus's word: "apply the same thinking to other data stored in the notes. There may be other overcomplications in
 > there." It decides what each part becomes when step 10 of [the migration](the-migration.md) converts it. Paths are
-> under `src/src_dotnet/JAStudio.Core/Note/`.
+> under `src/Core/JAStudio.Core/Note/`.
 
 ## The headline
 

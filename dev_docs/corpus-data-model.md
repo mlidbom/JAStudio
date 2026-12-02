@@ -6,7 +6,7 @@
 
 ## Why this document exists
 
-JAStudio used to keep its data in Anki notes. The corpus now lives in JSON files in `src/jas_database`, but the
+JAStudio used to keep its data in Anki notes. The corpus now lives in JSON files in `corpus`, but the
 move changed where the data lives, not what shape it has. Each corpus file is close to a one-to-one copy of the
 old Anki fields. It keeps:
 
@@ -67,7 +67,7 @@ nothing stored only for Anki's sake.
 | Question | Answer |
 |---|---|
 | Anki's role from now on | The review scheduler, a way to import notes, and a way to update audio. |
-| Consumers of `jas_database` | Only Magnus, for the foreseeable future. One-time migrations are enough. |
+| Consumers of the corpus repository | Only Magnus, for the foreseeable future. One-time migrations are enough. |
 | Origin of `-::priority::…` and `-::sentence::difficulty::…` tags | Priority: tagged by hand in Anki, usually a whole deck or season at a time. Difficulty, *corrected 2026-11-06*: written by JAStudio code that sorted sentences into decks by difficulty, which was deleted the same day (2024-10-30). See [Tags](#tags). |
 | Renaming "note" (`JPNote`, `VocabNote`, …) now that JAStudio owns the data | Probably yes, but as a separate effort. Out of scope here. |
 | The "unresolved design concerns" about removing media fields (in `media-storage-and-import.md`) | Not remembered. See [Media](#media-open). |
@@ -760,8 +760,8 @@ notes and Anki only of a student's studying. Found when `list_the_study_notes_th
   and `StudyNoteWrites` are gone, and JAStudio writes the study-notes at a sync only. See
   `moving-jastudio-out-of-anki.md`, "Part 4 as built".* The Anki state is all JAStudio takes from Anki, through `ISRSStudyNotes.ReadAll`: which Anki note is each
   note's study-note (the id mappings), the studying statuses of the study-notes' cards, and the study-notes' tags.
-  Nothing else depends on the Anki profile or on a sync: the corpus and its media layer live in the add-on folder, the
-  configuration is the add-on's, and JAStudio only writes a study-note's fields, never reads them back but for its id.
+  Nothing else depends on the Anki profile or on a sync: the corpus and its media layer live in the source checkout, the
+  configuration is JAStudio's own, and JAStudio only writes a study-note's fields, never reads them back but for its id.
   - **When:** after every Anki operation that changed notes, undo and redo included (Anki's own undo, not a text box's
     undo in Anki's editor, which isn't an operation), after a sync, and when a profile opens. In the background, one
     re-read at a time, announcing through `JPCollection.StudyNoteChanged` only the notes whose study-note differs. It
@@ -1298,14 +1298,14 @@ most of what folders, tags and decks do in other programs. The source tree is th
 ## Migration approach (tentative)
 
 - **One-time migrations, no permanent dual-format readers, no format version field.** This is justified by
-  Magnus being the only consumer of `jas_database`.
+  Magnus being the only consumer of the corpus repository.
 - Each vertical-slice ships as:
   - a JAStudio commit that changes the domain type, the corpus data type and the editor (by then, the
     Anki-projection only writes the study-note fields, so a slice rarely touches it);
   - a migration run once over the corpus, whose code is deleted in the same or the next commit;
-  - a `jas_database` commit with the migrated files.
+  - a corpus repository commit with the migrated files.
 
-  The JAStudio commit moves the `src/jas_database` submodule pointer to the migrated data, so every JAStudio
+  The JAStudio commit moves the `corpus` submodule pointer to the migrated data, so every JAStudio
   commit pairs with corpus data it can read.
 - **The on-disk MemoryPack snapshot** (`JsonFilesystemObjectRepository.SaveSnapshot`) can't be trusted across a
   format change, so each migration deletes it. I haven't checked whether anything already detects a stale

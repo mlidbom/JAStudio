@@ -61,8 +61,8 @@ try {
    Confirm-That ([string]::IsNullOrEmpty((Invoke-TheHookIn $mainCheckout))) 'it says nothing'
 
    if($AndTheCorpus) {
-      $corpus = Join-Path $worktree 'src/jas_database'
-      $recorded = (git -C $worktree ls-tree HEAD src/jas_database).Split()[2]
+      $corpus = Join-Path $worktree 'corpus'
+      $recorded = (git -C $worktree ls-tree HEAD corpus).Split()[2]
       $worktreesCorpusScript = Join-Path $worktree 'dev_scripts/check-out-the-corpus.ps1'
       Copy-Item $corpusScript $worktreesCorpusScript -Force
 

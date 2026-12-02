@@ -45,7 +45,7 @@ limited it, and what was done about it (Magnus and Claude, 2026-11-12).
 2. **The garbage collector in workstation mode.** Its collections pause every thread that allocates, and parsing
    allocates fast: on 32 threads, the pauses took almost half the time, and analyzing on 16 and 32 threads was slower
    than on 8. JAStudio now runs the garbage collector in server mode, with DATAS off, wherever it parses: in Anki
-   (`src/jastudio_src/jastudio/dotnet/runtimeconfig.json`), in the headless JAStudio and in the desktop host (their
+   (`anki-addon/addon/jastudio/dotnet/runtimeconfig.json`), in the headless JAStudio and in the desktop host (their
    project files).
 
    Analyzing every sentence, with the garbage collector's pauses in brackets and the peak private memory, each run

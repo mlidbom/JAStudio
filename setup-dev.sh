@@ -48,4 +48,4 @@ fi
 
 echo "=== Setup complete ==="
 echo "To run .NET tests:    dotnet test JAStudio.slnx --verbosity quiet"
-echo "To run Python tests:  source venv/bin/activate && pytest src/tests"
+echo "To run Python tests:  source venv/bin/activate && pytest anki-addon/tests"

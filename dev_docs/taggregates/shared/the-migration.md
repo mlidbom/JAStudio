@@ -27,10 +27,10 @@ pull_request triggers are back. No commit is pushed that references the pending 
 in Compze is then in JAStudio's next build, with no packing, and no locally built package reaches the global NuGet
 cache.
 
-- **Today:** central package management with transitive pinning, in `src/src_dotnet/Directory.Packages.props`.
+- **Today:** central package management with transitive pinning, in `src/Directory.Packages.props`.
   Sixteen projects reference fourteen Compze packages, and three more are pinned because they come through the others.
   Each pinned version is the version in Compze's source, so the switch brings no unreleased changes besides the spike's.
-- **The switch, in one file:** `src/src_dotnet/Directory.Build.targets` turns each Compze package reference into a
+- **The switch, in one file:** `src/Directory.Build.targets` turns each Compze package reference into a
   reference to the project of the same name, under a folder given by a property. None of the sixteen project files
   changes, and switching back is deleting that block. Every Compze package must switch at once: a project built from
   source beside the same library from a package gives two copies of one assembly.

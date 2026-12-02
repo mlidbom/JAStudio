@@ -16,19 +16,20 @@ and serves JAStudio's MCP server.
 ## Running it
 
 Run the Rider run configuration **Standalone JAStudio** (`.run/Standalone JAStudio.run.xml`). It builds and starts
-`JAStudio.StandaloneHost` on the add-on folder of the checkout Rider has open, `$PROJECT_DIR$/src`. Started by hand,
-it takes that folder as its one argument.
+`JAStudio.StandaloneHost` on the checkout Rider has open, `$PROJECT_DIR$`. Started by hand, it takes the checkout's
+folder as its one argument.
 
 ## What it works on
 
-It works on the add-on folder, the one Anki loads the add-on from, so everything comes from the checkout's files:
+It works on the source checkout it was started on, so everything comes from the checkout's files:
 
 | What | Where |
 |---|---|
-| The notes | the checkout's corpus checkout, `src/jas_database` |
-| The configuration | `src/user_files/configuration.json` (`ConfigurationFile`) |
-| Every window's size and place | `src/user_files/window-places.json` (`RememberedWindowPlaces`) |
-| The workspace's tabs and search | `src/user_files/workspace-state.json` (`SavedWorkspaceState`) |
+| The notes | the checkout's corpus checkout, `corpus` |
+| The readings mappings | `corpus/readings-mappings.txt` (`FileReadingsMappingsSource`) |
+| The configuration | `user-files/configuration.json` (`ConfigurationFile`) |
+| Every window's size and place | `user-files/window-places.json` (`RememberedWindowPlaces`) |
+| The workspace's tabs and search | `user-files/workspace-state.json` (`SavedWorkspaceState`) |
 
 The workspace window is the same one, made by the same call (`UIApp.InitializeWorkspaceWindow`), with the same main
 menu. It shows at once, and the collection loads in the background.
@@ -69,7 +70,7 @@ Two JAStudios saving notes to one corpus checkout would each overwrite the other
 Anki, standalone or headless, holds the corpus checkout it works on for as long as it runs (`CorpusCheckoutLock`, in
 `CoreApp`), and one started on a checkout another holds refuses to start, saying so.
 
-The hold is a file beside the corpus checkout, `src/jas_database.lock`, held open and shared with no one. The system
+The hold is a file beside the corpus checkout, `corpus.lock`, held open and shared with no one. The system
 deletes it when the process ends, however it ends, so a crash leaves no lock behind.
 
 ## Its MCP server

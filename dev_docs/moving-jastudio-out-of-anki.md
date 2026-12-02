@@ -32,7 +32,7 @@ Decided by Magnus on 2026-11-15, on Claude's suggestion. There are three things 
     known acronym, and anyone dealing with this domain should know it already"): see
     `code_standard_exceptions/srs-for-the-spaced-repetition-system.md`. In prose it stays spelled out.
 - **the Anki integration** — JAStudio's code that works with Anki: `JAStudio.Anki`.
-- **the Anki add-on** — the Python code that Anki loads, in `src/jastudio_src`. Add-on is Anki's own word for such
+- **the Anki add-on** — the Python code that Anki loads, in `anki-addon/addon`. Add-on is Anki's own word for such
   code.
 
 **Nothing in JAStudio is called an add-on.** On 2026-11-14 Magnus held that a studying-add-on and an Anki add-on don't
@@ -581,7 +581,7 @@ package `jastudio.anki_http`, in the Anki add-on. The add-on starts it as an Ank
   whether JAStudio may use it, and Anki's windows (`AnkisWindows`), which are told of an operation and asked to
   open, show and refresh. Inside Anki it's `AnkiWithItsWindow`. For the tests it's a collection file with windows
   that record what they're asked for.
-- **Specified without Anki's window** (`src/tests/jastudio_tests/anki_http`): each function, and each refusal, called
+- **Specified without Anki's window** (`anki-addon/tests/jastudio_tests/anki_http`): each function, and each refusal, called
   over HTTP on a copy of the test collection opened with Anki's own library. The repository had no such test.
 - **It answers one request a connection, and says so** (`Connection: close`, since 2026-11-15). Until it did, .NET's
   `HttpClient` kept each connection for its next request, found it closed, and failed about one call in ten with

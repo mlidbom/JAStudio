@@ -5,7 +5,7 @@ description: >-
   word extraction, matching vocab to the words of sentences, a note's generated data), and a change to the corpus's
   notes themselves, such as a fix to some notes' tags or to a vocab's match-condition. Full rebuilds before and after
   it in the headless JAStudio, an analysis of what changed, and the corpus committed with the source. Use it before
-  changing any such code or any note in src/jas_database, when a sentence that parses wrong or a word that matches the
+  changing any such code or any note in corpus, when a sentence that parses wrong or a word that matches the
   wrong vocab is to be fixed, and after merging a branch whose work changes what the corpus stores.
 ---
 
@@ -98,7 +98,7 @@ The move to Compze's System.Text.Json serializer (2026-12-01, source `fb758cdf8`
 
 ## In a linked worktree, on a branch
 
-The session goes through the same cycles in its worktree's `src/jas_database`, to check and analyze, and commits
+The session goes through the same cycles in its worktree's `corpus`, to check and analyze, and commits
 nothing there without Magnus's permission. A new worktree has no corpus checkout: `dev_scripts/check-out-the-corpus.ps1`
 checks it out at the commit the branch records, from Magnus's clone, in about a minute.
 
@@ -107,7 +107,7 @@ checks it out at the commit the branch records, from Magnus's clone, in about a 
 - **With Magnus's permission to commit to the corpus,** the session works as the main checkout's does, with two
   differences. It starts from the commit Magnus's checkout is at, which it fetches into its worktree's clone first. And
   its commits are in its worktree's clone, so the fast-forward fetches them: `fast_forward_the_corpus_checkout` with
-  `fetchingItFrom` set to the worktree's `src/jas_database`.
+  `fetchingItFrom` set to the worktree's `corpus`.
 
 ## After a merge to `main` of work that changes what the corpus stores
 

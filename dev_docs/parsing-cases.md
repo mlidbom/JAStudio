@@ -1,7 +1,7 @@
 # Parsing cases: specifications of how sentences parse, against the real corpus, expecting the exact result
 
 **Status: built, and the old parsing specifications converted (2026-11-09).** Items 3 and 4 of `speeding-up-development.md`, which has the plan and its
-open points. The code is in `src/src_dotnet/JAStudio.Core.Specifications/LanguageServices/ParsingCases/`.
+open points. The code is in `src/Core/JAStudio.Core.Specifications/LanguageServices/ParsingCases/`.
 
 **The corpus is the master of the parsing cases (Magnus, 2026-11-15).** A parsing case is a sentence of the corpus marked
 as one (`SentenceNote.ParsingCase`), with what it's expected to parse to and a person's verdict on it. The case files
@@ -58,7 +58,7 @@ nothing anyone sees.
 - **The full mode, `In_the_full_mode`,** is run by hand, and often: it's explicit, so it runs only when run by name. In
   Rider, run it from the test explorer; on the command line, run the specifications' executable,
   `JAStudio.Core.Specifications.exe -explicit only -class "JAStudio.Core.Specifications.LanguageServices.ParsingCases.In_the_full_mode+<the nested class>"`.
-  It loads every vocab of the corpus checkout, `src/jas_database`, and its sentences that are parsing cases, reading its
+  It loads every vocab of the corpus checkout, `corpus`, and its sentences that are parsing cases, reading its
   files and changing nothing there. It parses each of those sentences, recording every vocab the parsing looks up, replaces
   the case files with one generated from each sentence, and the parsing cases' corpus with those vocab. Its one class,
   `generating_the_case_files_and_the_parsing_cases_corpus_from_the_corpus_checkout`, checks two things:

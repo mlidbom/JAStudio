@@ -1,23 +1,39 @@
 <Solution>
-   <Project Path="src/src_dotnet/JAStudio.Anki/JAStudio.Anki.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Audio.Specifications/JAStudio.Audio.Specifications.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Audio/JAStudio.Audio.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Core.Specifications/JAStudio.Core.Specifications.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Core/JAStudio.Core.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Dictionary/JAStudio.Dictionary.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.HeadlessHost/JAStudio.HeadlessHost.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Mcp/JAStudio.Mcp.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Mcp.Discovery/JAStudio.Mcp.Discovery.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Mcp.Gateway/JAStudio.Mcp.Gateway.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Mcp.Specifications/JAStudio.Mcp.Specifications.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.TextToSpeech.Specifications/JAStudio.TextToSpeech.Specifications.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.TextToSpeech/JAStudio.TextToSpeech.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.UI.Specifications/JAStudio.UI.Specifications.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.UI.Views.Specifications/JAStudio.UI.Views.Specifications.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.UI/JAStudio.UI.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Web/JAStudio.Web.csproj" />
-   <Project Path="src/src_dotnet/JAStudio.Web.Specifications/JAStudio.Web.Specifications.csproj" />
-   <Project Path="src/src_dotnet/Mp3LoudnessNormalization.Specifications/Mp3LoudnessNormalization.Specifications.csproj" />
-   <Project Path="src/src_dotnet/Mp3LoudnessNormalization/Mp3LoudnessNormalization.csproj" />
+   <Folder Name="/Hosts/">
+      <Project Path="src/Hosts/JAStudio.HeadlessHost/JAStudio.HeadlessHost.csproj" />
+      <Project Path="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+   </Folder>
+   <Folder Name="/Core/">
+      <Project Path="src/Core/JAStudio.Core/JAStudio.Core.csproj" />
+      <Project Path="src/Core/JAStudio.Core.Specifications/JAStudio.Core.Specifications.csproj" />
+   </Folder>
+   <Folder Name="/UI/">
+      <Project Path="src/UI/JAStudio.UI/JAStudio.UI.csproj" />
+      <Project Path="src/UI/JAStudio.UI.Specifications/JAStudio.UI.Specifications.csproj" />
+      <Project Path="src/UI/JAStudio.UI.Views.Specifications/JAStudio.UI.Views.Specifications.csproj" />
+   </Folder>
+   <Folder Name="/Web/">
+      <Project Path="src/Web/JAStudio.Web/JAStudio.Web.csproj" />
+      <Project Path="src/Web/JAStudio.Web.Specifications/JAStudio.Web.Specifications.csproj" />
+   </Folder>
+   <Folder Name="/Anki/">
+      <Project Path="src/Anki/JAStudio.Anki/JAStudio.Anki.csproj" />
+   </Folder>
+   <Folder Name="/Dictionary/">
+      <Project Path="src/Dictionary/JAStudio.Dictionary/JAStudio.Dictionary.csproj" />
+   </Folder>
+   <Folder Name="/Audio/">
+      <Project Path="src/Audio/JAStudio.Audio/JAStudio.Audio.csproj" />
+      <Project Path="src/Audio/JAStudio.Audio.Specifications/JAStudio.Audio.Specifications.csproj" />
+      <Project Path="src/Audio/JAStudio.TextToSpeech/JAStudio.TextToSpeech.csproj" />
+      <Project Path="src/Audio/JAStudio.TextToSpeech.Specifications/JAStudio.TextToSpeech.Specifications.csproj" />
+      <Project Path="src/Audio/Mp3LoudnessNormalization/Mp3LoudnessNormalization.csproj" />
+      <Project Path="src/Audio/Mp3LoudnessNormalization.Specifications/Mp3LoudnessNormalization.Specifications.csproj" />
+   </Folder>
+   <Folder Name="/Mcp/">
+      <Project Path="src/Mcp/JAStudio.Mcp/JAStudio.Mcp.csproj" />
+      <Project Path="src/Mcp/JAStudio.Mcp.Discovery/JAStudio.Mcp.Discovery.csproj" />
+      <Project Path="src/Mcp/JAStudio.Mcp.Gateway/JAStudio.Mcp.Gateway.csproj" />
+      <Project Path="src/Mcp/JAStudio.Mcp.Specifications/JAStudio.Mcp.Specifications.csproj" />
+   </Folder>
 </Solution>

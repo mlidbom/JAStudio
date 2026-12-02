@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-Checks out the corpus, the submodule src/jas_database, in a linked worktree of JAStudio's source repository, at the commit its branch records.
+Checks out the corpus, the submodule in the folder corpus, in a linked worktree of JAStudio's source repository, at the commit its branch records.
 
 .DESCRIPTION
 For work that reads the corpus in a worktree: the parsing cases' full mode (In_the_full_mode), and the headless JAStudio, which works on the
@@ -14,16 +14,18 @@ fetched from there.
 
 Its media submodules, media/commercial-01 and -02, aren't checked out: nothing run in a worktree reads them.
 
-Does nothing in the main checkout, whose corpus checkout JAStudio inside Anki works on, nor to a corpus already checked out, which it leaves
+Does nothing in the main checkout, whose corpus checkout Magnus's standalone JAStudio works on, nor to a corpus already checked out, which it leaves
 at the commit it's at: a session's analysis may be in it.
 #>
 $ErrorActionPreference = 'Stop'
-$corpus = 'src/jas_database'
+$corpus = 'corpus'
+# The submodule's name, which git keeps each clone of it under in .git/modules: the path it had until 2026-12-03.
+$corpusSubmodule = 'src/jas_database'
 $checkout = git -C $PSScriptRoot rev-parse --show-toplevel
 $gitFolder = git -C $checkout rev-parse --absolute-git-dir
 $commonGitFolder = git -C $checkout rev-parse --path-format=absolute --git-common-dir
 if($gitFolder -eq $commonGitFolder) {
-   "This is the main checkout, whose corpus checkout JAStudio inside Anki works on: left as it is."
+   "This is the main checkout, whose corpus checkout Magnus's standalone JAStudio works on: left as it is."
    return
 }
 
@@ -36,11 +38,11 @@ if(Test-Path (Join-Path $corpusCheckout '.git')) {
    return
 }
 
-$theMainCheckoutsClone = Join-Path $commonGitFolder "modules/$corpus"
-$gitHub = git -C $checkout config --file .gitmodules "submodule.$corpus.url"
+$theMainCheckoutsClone = Join-Path $commonGitFolder "modules/$corpusSubmodule"
+$gitHub = git -C $checkout config --file .gitmodules "submodule.$corpusSubmodule.url"
 "Checking out the corpus at $recorded, cloned from the main checkout's clone of it, $theMainCheckoutsClone. It takes about a minute."
 $took = [Diagnostics.Stopwatch]::StartNew()
-git -C $checkout -c protocol.file.allow=always -c "submodule.$corpus.url=$theMainCheckoutsClone" submodule update --init --quiet -- $corpus
+git -C $checkout -c protocol.file.allow=always -c "submodule.$corpusSubmodule.url=$theMainCheckoutsClone" submodule update --init --quiet -- $corpus
 $checkedOut = $LASTEXITCODE -eq 0
 if(Test-Path (Join-Path $corpusCheckout '.git')) { git -C $corpusCheckout remote set-url origin $gitHub }
 if(-not $checkedOut) {

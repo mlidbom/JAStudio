@@ -33,7 +33,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.local/share/JAStudio/jmdict.db
-          key: jmdict-db-${{ runner.os }}-${{ hashFiles('src/src_dotnet/JAStudio.Dictionary/**/*.cs', 'src/src_dotnet/JAStudio.Dictionary/*.csproj') }}
+          key: jmdict-db-${{ runner.os }}-${{ hashFiles('src/Dictionary/JAStudio.Dictionary/**/*.cs', 'src/Dictionary/JAStudio.Dictionary/*.csproj') }}
 
       - name: Setup dev environment
         run: ./setup-dev.sh

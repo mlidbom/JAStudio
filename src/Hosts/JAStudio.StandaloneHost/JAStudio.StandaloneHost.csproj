@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+   <PropertyGroup>
+      <OutputType>WinExe</OutputType>
+      <ImplicitUsings>disable</ImplicitUsings>
+      <Nullable>enable</Nullable>
+      <RuntimeIdentifier Condition="$([MSBuild]::IsOSPlatform('Windows'))">win-x64</RuntimeIdentifier>
+      <RuntimeIdentifier Condition="$([MSBuild]::IsOSPlatform('Linux'))">linux-x64</RuntimeIdentifier>
+      <RuntimeIdentifier Condition="$([MSBuild]::IsOSPlatform('OSX'))">osx-x64</RuntimeIdentifier>
+      <SelfContained>false</SelfContained>
+      <ApplicationManifest>app.manifest</ApplicationManifest>
+      <!-- The garbage collector in server mode, with DATAS off, as in Anki: parsing on many threads allocates fast. See dev_docs/parsing-speed.md. -->
+      <ServerGarbageCollection>true</ServerGarbageCollection>
+      <GarbageCollectionAdaptationMode>0</GarbageCollectionAdaptationMode>
+   </PropertyGroup>
+
+   <ItemGroup>
+      <ProjectReference Include="..\..\Anki\JAStudio.Anki\JAStudio.Anki.csproj" />
+      <ProjectReference Include="..\..\UI\JAStudio.UI\JAStudio.UI.csproj" />
+      <ProjectReference Include="..\..\Web\JAStudio.Web\JAStudio.Web.csproj" />
+      <ProjectReference Include="..\..\Mcp\JAStudio.Mcp\JAStudio.Mcp.csproj" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <PackageReference Include="Avalonia" />
+      <PackageReference Include="Avalonia.Desktop" />
+      <PackageReference Include="Compze.DependencyInjection" />
+      <PackageReference Include="Compze.DependencyInjection.Microsoft" />
+      <PackageReference Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" />
+   </ItemGroup>
+
+</Project>

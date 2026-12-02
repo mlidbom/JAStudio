@@ -4,10 +4,10 @@ JAStudio, for Japanese-language study with **Anki**: a **.NET** program of its o
 talks with it over HTTP.
 
 - **C# / .NET 11 is the primary language.** UI (Avalonia), business logic (Core) and Anki integration all live in
-  `src/src_dotnet/`. Solution: `JAStudio.slnx` at the repo root.
+  `src/`. Solution: `JAStudio.slnx` at the repo root.
 - **Python 3.13 is a thin integration layer with Anki only: the Anki add-on.** The project is actively porting UI/business
   logic from Python to C# — **don't expand Python functionality; prefer moving logic to C#.** Python source:
-  `src/jastudio_src/`, `src/jaspythonutils_src/`. Tests: `src/tests/`.
+  `anki-addon/addon/`, the folder Anki loads. Tests: `anki-addon/tests/`.
 - **Multiplatform: Windows, macOS and Linux.** We want JAStudio to run on all three, as Anki does, unless achieving it
   would really slow progress: it's a goal, not non-negotiable. Don't add Windows-only code where a multiplatform way
   exists, and put a platform API that can't be avoided behind a seam with an implementation per platform. What still
@@ -16,7 +16,7 @@ talks with it over HTTP.
   (2026-12-02): see `dev_docs/moving-jastudio-out-of-anki.md`. `pythonnet`, which loaded JAStudio into Anki until then,
   is gone, with the type stubs it needed.
 - **Compze** — a library JAStudio depends on heavily, consumed as **published NuGet packages** (from
-  nuget.org; like every package's, their versions are in `src/src_dotnet/Directory.Packages.props`, central package
+  nuget.org; like every package's, their versions are in `src/Directory.Packages.props`, central package
   management with transitive pinning).
   Compze knows nothing about JAStudio; treat changes to Compze as Compze's own concern (separate repo,
   separate workflow). Its API is pre-1.0 and may change between versions, so bumping Compze is a deliberate
