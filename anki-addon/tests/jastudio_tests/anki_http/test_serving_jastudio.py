@@ -7,9 +7,9 @@ import json
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow
 
 from jastudio.anki_http.serving_jastudio import ServingJAStudio, the_access_file_of_this_user
+from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

@@ -4,7 +4,6 @@ import os
 from typing import TYPE_CHECKING
 
 from jaspythonutils.sysutils.lazy import Lazy
-
 from jastudio.testutils import ex_pytest
 
 if TYPE_CHECKING:

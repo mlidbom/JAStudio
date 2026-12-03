@@ -5,8 +5,8 @@ from typing import cast
 from anki.decks import DeckId
 from anki.models import NotetypeDict, NotetypeId
 from autoslot import Slots
-from jaspythonutils.sysutils import typed
 
+from jaspythonutils.sysutils import typed
 from jastudio.anki_extentions.notetype_ex.note_type_field import NoteFieldEx
 from jastudio.anki_extentions.notetype_ex.note_type_template import NoteTemplateEx
 

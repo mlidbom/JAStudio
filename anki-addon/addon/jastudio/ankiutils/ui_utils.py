@@ -9,9 +9,9 @@ from aqt.browser.previewer import Previewer
 from aqt.editcurrent import EditCurrent
 from aqt.reviewer import RefreshNeeded
 from autoslot import Slots
-from jaspythonutils.sysutils.typed import non_optional
 from typed_linq_collections.q_iterable import query
 
+from jaspythonutils.sysutils.typed import non_optional
 from jastudio.ankiutils.audio_suppressor import audio_suppressor
 from jastudio.ankiutils.ui_utils_interface import IUIUtils
 

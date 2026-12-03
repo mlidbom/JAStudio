@@ -6,9 +6,9 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 from autoslot import Slots
+
 from jaspythonutils.sysutils import typed
 from jaspythonutils.sysutils.time_span import TimeSpan
-
 from jastudio import mylog
 
 if TYPE_CHECKING:

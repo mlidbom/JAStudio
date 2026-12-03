@@ -5,9 +5,9 @@ from typing import TYPE_CHECKING, Literal
 from aqt import mw
 from aqt.reviewer import Reviewer
 from aqt.utils import tooltip
+
 from jaspythonutils.sysutils.timeutil import StopWatch
 from jaspythonutils.sysutils.typed import non_optional
-
 from jastudio.ui import asking_jastudio
 
 # noinspection PyProtectedMember

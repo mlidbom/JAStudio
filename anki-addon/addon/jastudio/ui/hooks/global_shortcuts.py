@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from aqt import gui_hooks, mw
-from jaspythonutils.sysutils import ex_assert, typed
-from jaspythonutils.sysutils.typed import checked_cast
 from PyQt6.QtCore import pyqtBoundSignal
 from PyQt6.QtGui import QKeySequence, QShortcut
 from PyQt6.QtWidgets import QWidget
 
+from jaspythonutils.sysutils import ex_assert, typed
+from jaspythonutils.sysutils.typed import checked_cast
 from jastudio.anki_extentions.card_ex import CardEx
 from jastudio.ankiutils import app
 from jastudio.ui import asking_jastudio

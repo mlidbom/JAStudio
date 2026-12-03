@@ -24,9 +24,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, TextIO
 
 if TYPE_CHECKING:
-    from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow
-
     from jastudio.anki_http.serving_jastudio import ServingJAStudio
+    from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow
 
 
 @dataclass(frozen=True)
@@ -39,9 +38,8 @@ class ServedCopy:
 
     @staticmethod
     def start() -> ServedCopy:
-        from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow
-
         from jastudio.anki_http.serving_jastudio import ServingJAStudio
+        from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow
 
         folder = Path(tempfile.mkdtemp(prefix="jastudio-anki-http-"))
         access_file = Path(tempfile.mkdtemp(prefix="jastudio-anki-http-access-")) / "anki-http-server-access.json"

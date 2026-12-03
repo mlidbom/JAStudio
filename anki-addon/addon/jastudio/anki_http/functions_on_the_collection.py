@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 
 from anki.collection import SearchNode
 from anki.notes import NoteId
+
 from jaspythonutils.sysutils.typed import non_optional, str_
 
 if TYPE_CHECKING:

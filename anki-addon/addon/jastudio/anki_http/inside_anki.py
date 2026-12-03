@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING
 
 import aqt
 from aqt import gui_hooks
-from jaspythonutils.sysutils.typed import non_optional
 
+from jaspythonutils.sysutils.typed import non_optional
 from jastudio import mylog
 from jastudio.anki_http.anki_with_its_window import AnkiWithItsWindow
 from jastudio.anki_http.serving_jastudio import ServingJAStudio, the_access_file_of_this_user

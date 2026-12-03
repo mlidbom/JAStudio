@@ -5,9 +5,9 @@ from os.path import dirname
 from aqt.reviewer import Reviewer
 from aqt.sound import av_player
 from aqt.utils import askUserDialog
-from jaspythonutils.sysutils import timeutil, typed
 from PyQt6.QtWidgets import QMessageBox
 
+from jaspythonutils.sysutils import timeutil, typed
 from jastudio.ankiutils import app
 
 addon_path: str = dirname(__file__)

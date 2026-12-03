@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from autoslot import Slots
+
 from jaspythonutils.sysutils.abstract_method_called_error import AbstractMethodCalledError
 
 

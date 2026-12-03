@@ -6,10 +6,10 @@ import os
 from anki.cards import Card, CardId
 from aqt import gui_hooks, mw
 from autoslot import Slots
+
 from jaspythonutils.sysutils import typed
 from jaspythonutils.sysutils.typed import non_optional
 from jaspythonutils.sysutils.weak_ref import WeakRefable
-
 from jastudio import add_on_folder
 from jastudio.ankiutils import app, query_builder, search_executor, ui_utils
 

@@ -30,7 +30,6 @@ from typing import TYPE_CHECKING, cast, override
 from urllib.parse import parse_qs, urlsplit
 
 from jaspythonutils.sysutils.typed import non_optional
-
 from jastudio.anki_http.functions_on_ankis_windows import FunctionsOnAnkisWindows
 from jastudio.anki_http.functions_on_the_collection import FunctionsOnTheCollection, JsonText
 from jastudio.contract_with_jastudio import CONTRACT_VERSION

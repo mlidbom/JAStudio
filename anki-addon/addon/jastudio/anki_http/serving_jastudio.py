@@ -11,7 +11,6 @@ import os
 from typing import TYPE_CHECKING
 
 from jaspythonutils.sysutils.typed import non_optional
-
 from jastudio.anki_http.http_server_for_jastudio import HttpServerForJAStudio
 from jastudio.users_folder_for_jastudio import the_users_folder_for_jastudio
 

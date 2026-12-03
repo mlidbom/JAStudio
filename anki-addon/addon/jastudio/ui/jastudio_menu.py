@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from jaspythonutils.sysutils.typed import non_optional
-
 from jastudio.ankiutils.app import main_window
 from jastudio.ui.hooks.global_shortcuts import show_in_the_workspace_the_note_of, toggle_the_note_search, toggle_the_workspace_window
 

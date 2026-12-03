@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from autoslot import Slots
+
 from jaspythonutils.sysutils import typed
 
 

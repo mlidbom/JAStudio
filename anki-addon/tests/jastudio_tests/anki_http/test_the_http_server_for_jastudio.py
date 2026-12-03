@@ -5,10 +5,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 from anki.notes import NoteId
-from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow, Answered, JAStudioCallingAnki
 
 from jastudio.anki_http.http_server_for_jastudio import HttpServerForJAStudio
 from jastudio.contract_with_jastudio import CONTRACT_VERSION
+from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow, Answered, JAStudioCallingAnki
 
 if TYPE_CHECKING:
     from collections.abc import Iterator

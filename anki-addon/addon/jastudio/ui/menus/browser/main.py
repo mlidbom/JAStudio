@@ -9,8 +9,8 @@ from functools import partial
 from typing import TYPE_CHECKING
 
 from aqt import gui_hooks
-from jaspythonutils.sysutils.typed import non_optional
 
+from jaspythonutils.sysutils.typed import non_optional
 from jastudio.ankiutils import app
 from jastudio.note import queue_manager
 

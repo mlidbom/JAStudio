@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from aqt import gui_hooks
-from jaspythonutils.sysutils.typed import checked_cast, non_optional
 
+from jaspythonutils.sysutils.typed import checked_cast, non_optional
 from jastudio import mylog
 from jastudio.testutils import ex_pytest
 

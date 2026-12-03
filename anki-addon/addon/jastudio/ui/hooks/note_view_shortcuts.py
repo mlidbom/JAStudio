@@ -10,10 +10,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from aqt import gui_hooks, mw
-from jaspythonutils.sysutils import typed
 from PyQt6.QtCore import pyqtBoundSignal
 from PyQt6.QtGui import QKeySequence, QShortcut
 
+from jaspythonutils.sysutils import typed
 from jastudio.anki_extentions.card_ex import CardEx
 from jastudio.ui import asking_jastudio
 

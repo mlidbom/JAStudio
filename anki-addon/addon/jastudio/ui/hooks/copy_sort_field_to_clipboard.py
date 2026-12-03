@@ -4,9 +4,9 @@ from typing import TYPE_CHECKING
 
 import pyperclip
 from aqt import gui_hooks
+
 from jaspythonutils.sysutils import ex_str, typed
 from jaspythonutils.sysutils.timeutil import StopWatch
-
 from jastudio.anki_extentions.note_ex import NoteEx
 from jastudio.ankiutils.app import get_ui_utils
 from jastudio.sysutils import app_thread_pool
