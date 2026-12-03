@@ -2,12 +2,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from anki import consts
 from autoslot import Slots
 from jaspythonutils.sysutils.timeutil import StopWatch
 from jaspythonutils.sysutils.typed import non_optional
 from typed_linq_collections.collections.q_list import QList
 
-from anki import consts
 from jastudio.anki_extentions.deck_ex import DeckEx
 from jastudio.note.jastudios_own_note_types import THE_FIELD_THAT_HOLDS_THE_JASTUDIO_NOTES_ID, NoteTypes
 
