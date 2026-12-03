@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+   <PropertyGroup>
+      <PlatformTarget>x64</PlatformTarget>
+      <ImplicitUsings>disable</ImplicitUsings>
+      <Nullable>enable</Nullable>
+      <IsPackable>false</IsPackable>
+      <!-- Include native libraries for current platform -->
+      <RuntimeIdentifier Condition="$([MSBuild]::IsOSPlatform('Windows'))">win-x64</RuntimeIdentifier>
+      <RuntimeIdentifier Condition="$([MSBuild]::IsOSPlatform('Linux'))">linux-x64</RuntimeIdentifier>
+      <RuntimeIdentifier Condition="$([MSBuild]::IsOSPlatform('OSX'))">osx-x64</RuntimeIdentifier>
+   </PropertyGroup>
+
+   <ItemGroup>
+      <PackageReference Include="Microsoft.NET.Test.Sdk" />
+      <PackageReference Include="xunit.runner.visualstudio">
+         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+         <PrivateAssets>all</PrivateAssets>
+      </PackageReference>
+      <PackageReference Include="xunit.v3.mtp-off" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <Using Include="Xunit"/>
+   </ItemGroup>
+
+   <ItemGroup>
+      <ProjectReference Include="..\JAStudio.UI\JAStudio.UI.csproj"/>
+      <!-- For SpecificationStartingWithAnEmptyCollection: the application's real services with an empty collection. -->
+      <ProjectReference Include="..\JAStudio.Core.Specifications\JAStudio.Core.Specifications.csproj"/>
+   </ItemGroup>
+
+   <ItemGroup>
+      <!-- The fake tts-provider's speech, made by dev_scripts/generate-mp3-fixtures.cs. -->
+      <None Include="FakeSpeech\**" CopyToOutputDirectory="PreserveNewest"/>
+   </ItemGroup>
+
+</Project>

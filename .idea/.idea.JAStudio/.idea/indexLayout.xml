@@ -6,9 +6,9 @@
     <explicitExcludes>
       <Path>dev_docs</Path>
       <Path>anki-addon/addon/_lib</Path>
-      <Path>src/Hosts/JAStudio.HeadlessHost/bin</Path>
-      <Path>src/Hosts/JAStudio.HeadlessHost/bin/Debug/net10.0/win-x64/.playwright</Path>
-      <Path>src/Hosts/JAStudio.HeadlessHost/obj</Path>
+      <Path>src/JAStudio.HeadlessHost/bin</Path>
+      <Path>src/JAStudio.HeadlessHost/bin/Debug/net10.0/win-x64/.playwright</Path>
+      <Path>src/JAStudio.HeadlessHost/obj</Path>
       <Path>../../Users/magnu/.nuget/packages/microsoft.playwright/1.64.1/.playwright</Path>
     </explicitExcludes>
   </component>

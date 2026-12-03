@@ -1,7 +1,7 @@
 # Parsing cases: specifications of how sentences parse, against the real corpus, expecting the exact result
 
 **Status: built, and the old parsing specifications converted (2026-11-09).** Items 3 and 4 of `speeding-up-development.md`, which has the plan and its
-open points. The code is in `src/Core/JAStudio.Core.Specifications/LanguageServices/ParsingCases/`.
+open points. The code is in `src/JAStudio.Core.Specifications/LanguageServices/ParsingCases/`.
 
 **The corpus is the master of the parsing cases (Magnus, 2026-11-15).** A parsing case is a sentence of the corpus marked
 as one (`SentenceNote.ParsingCase`), with what it's expected to parse to and a person's verdict on it. The case files

@@ -14,7 +14,7 @@ card_history.json
 *.DotSettings.user
 CopilotIndices
 .vs
-/src/UI/JAStudio.UI/publish
+/src/JAStudio.UI/publish
 /diff_out.tmp
 diag*.txt
 snapshot_kanji.json
@@ -23,7 +23,7 @@ snapshot_vocab.json
 /venv/
 /.spec-runs/
 /dev_docs/resharper-report.txt
-/src/Web/JAStudio.Web/wwwroot/css/
+/src/JAStudio.Web/wwwroot/css/
 /dev_docs/scratch.txt
 *.orig
 *.cache

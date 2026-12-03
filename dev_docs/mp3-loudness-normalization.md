@@ -4,7 +4,7 @@ A library that brings MP3 files to ReplayGain's reference loudness the way `mp3g
 decoding or re-encoding them. It knows nothing of JAStudio: JAStudio uses it to normalize the speech its voices give it
 (see [text-to-speech.md](text-to-speech.md#normalizing)), and it could move to a repository or NuGet package of its own.
 
-Projects: `src/Audio/Mp3LoudnessNormalization`, and `Mp3LoudnessNormalization.Specifications`.
+Projects: `src/Mp3LoudnessNormalization`, and `Mp3LoudnessNormalization.Specifications`.
 
 ## What it does
 
@@ -56,7 +56,7 @@ Against mp3gain 1.4.6, the version Magnus's normalizing script uses:
   MPEG-1, -2 and -2.5, mono and stereo, CBR and VBR, a CRC, ID3 and APE tags, silent granules, and two files joined by a
   tag. Specified in `When_normalizing_mp3_files_to_the_replaygain_reference`, in the regular suite.
 - **JAStudio's media layer,** up to 300 files per folder, by an explicit specification, run on purpose:
-  `MP3GAIN=<path to mp3gain.exe> dotnet test src/Audio/Mp3LoudnessNormalization.Specifications --filter FullyQualifiedName~media_layers -- xUnit.Explicit=only`
+  `MP3GAIN=<path to mp3gain.exe> dotnet test src/Mp3LoudnessNormalization.Specifications --filter FullyQualifiedName~media_layers -- xUnit.Explicit=only`
   (`When_normalizing_the_media_layers_mp3_files_as_mp3gain_does`). It takes under a minute.
 - **On 2026-11-07, 7,565 files,** 7,500 from the media layer and 65 TTS files: every one came out byte for byte as mp3gain
   made it, but for the exceptions below.

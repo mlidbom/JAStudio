@@ -10,7 +10,7 @@
     "jastudio": {
       "type": "stdio",
       "command": "pwsh",
-      "args": ["-NoProfile", "-NonInteractive", "-File", "src/Mcp/JAStudio.Mcp.Gateway/start-the-gateway.ps1"]
+      "args": ["-NoProfile", "-NonInteractive", "-File", "src/JAStudio.Mcp.Gateway/start-the-gateway.ps1"]
     },
     "jetbrains-rider": {
       "type": "streamable-http",

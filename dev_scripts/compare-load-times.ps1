@@ -64,7 +64,7 @@ if(-not $AnkiCollectionFile) { $AnkiCollectionFile = (Get-ChildItem (Join-Path $
 New-Item -ItemType Directory -Force $LogFolder | Out-Null
 
 function Get-HeadlessHostDll([string] $checkout) {
-   $projectFolder = Join-Path $checkout 'src\Hosts\JAStudio.HeadlessHost'
+   $projectFolder = Join-Path $checkout 'src\JAStudio.HeadlessHost'
    $dll = Get-ChildItem (Join-Path $projectFolder 'bin\Debug') -Recurse -Filter 'JAStudio.HeadlessHost.dll' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
    if(-not $dll) { throw "No build of the headless JAStudio in $projectFolder" }
    $dll.FullName
@@ -150,7 +150,7 @@ foreach($corpus in @($CorpusFolder) + @($checkouts.Keys | ForEach-Object { Get-C
 $dlls = [ordered]@{}
 foreach($name in $checkouts.Keys) {
    Write-Host "Building $name's headless JAStudio ($($checkouts[$name]))"
-   dotnet build (Join-Path $checkouts[$name] 'src\Hosts\JAStudio.HeadlessHost\JAStudio.HeadlessHost.csproj') -c Debug -v quiet -nologo --disable-build-servers -nodeReuse:false | Out-Null
+   dotnet build (Join-Path $checkouts[$name] 'src\JAStudio.HeadlessHost\JAStudio.HeadlessHost.csproj') -c Debug -v quiet -nologo --disable-build-servers -nodeReuse:false | Out-Null
    if($LASTEXITCODE -ne 0) { throw "Building $name's headless JAStudio failed" }
    $dlls[$name] = Get-HeadlessHostDll $checkouts[$name]
 }

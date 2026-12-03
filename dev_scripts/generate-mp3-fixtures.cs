@@ -22,8 +22,8 @@ var mp3Gain = args[0];
 var ttsSamples = args[1];
 var repository = Path.GetFullPath(Path.Combine(AppContext.GetData("EntryPointFileDirectoryPath") as string ?? Directory.GetCurrentDirectory(), ".."));
 var lame = Path.Combine(repository, "dev_scripts", "lame.exe");
-var fixtures = Path.Combine(repository, "src", "Audio", "Mp3LoudnessNormalization.Specifications", "Mp3Fixtures");
-var fakeSpeech = Path.Combine(repository, "src", "UI", "JAStudio.UI.Specifications", "FakeSpeech");
+var fixtures = Path.Combine(repository, "src", "Mp3LoudnessNormalization.Specifications", "Mp3Fixtures");
+var fakeSpeech = Path.Combine(repository, "src", "JAStudio.UI.Specifications", "FakeSpeech");
 var work = Path.Combine(Path.GetTempPath(), "jastudio-mp3-fixtures");
 foreach(var folder in new[] { fixtures, fakeSpeech, work })
 {

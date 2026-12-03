@@ -3,21 +3,21 @@
   <component name="AvaloniaProject">
     <option name="projectPerEditor">
       <map>
-        <entry key="src/UI/JAStudio.UI/Controls/RequireForbidControl.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Controls/StringSetControl.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Dialogs/TaskProgressDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/AboutDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/ContextMenuPopup.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/EnglishWordSearchDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/KanjiEditorDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/MediaImportDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/NoteSearchDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/OptionsDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/ReadingsMappingsDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/VocabEditorDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/VocabFlagsDialog.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/Workspace/Editors/KanjiEditorSection.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
-        <entry key="src/UI/JAStudio.UI/Views/Workspace/Editors/Matching/MatchConditionWindow.axaml" value="src/Hosts/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Controls/RequireForbidControl.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Controls/StringSetControl.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Dialogs/TaskProgressDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/AboutDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/ContextMenuPopup.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/EnglishWordSearchDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/KanjiEditorDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/MediaImportDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/NoteSearchDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/OptionsDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/ReadingsMappingsDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/VocabEditorDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/VocabFlagsDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/Workspace/Editors/KanjiEditorSection.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/Workspace/Editors/Matching/MatchConditionWindow.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
       </map>
     </option>
   </component>
