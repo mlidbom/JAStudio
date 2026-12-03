@@ -8,6 +8,7 @@ using JAStudio.Anki.ThePrimaryJAStudio;
 using JAStudio.Core;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Live;
+using JAStudio.SourceCheckouts;
 using JAStudio.UI;
 using JAStudio.UI.Views.Workspace;
 using JAStudio.Web;
@@ -45,7 +46,7 @@ sealed class StandaloneJAStudio
    /// (<see cref="LiveJAStudioMcpServer"/>), and is announced among the
    /// <see cref="RunningJAStudios"/>.
    /// </summary>
-   public static StandaloneJAStudio StartOn(DirectoryInfo sourceCheckout)
+   public static StandaloneJAStudio StartOn(SourceCheckout sourceCheckout)
    {
       var plan = AppBootstrapper.PrepareProduction(new EnvironmentDependenciesRegistrar(sourceCheckout));
       var host = Host.CreateDefaultBuilder()

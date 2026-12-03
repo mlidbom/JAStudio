@@ -5,6 +5,7 @@ using System.IO;
 using System.Text.Json;
 using Compze.Threading;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
+using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Core.Specifications.Fixtures;
 
@@ -26,7 +27,7 @@ public sealed class PythonScriptOfTheAddOnsTests
 
    /// <param name="pathInTheTestsFolder">The script's path in <c>anki-addon/tests</c>, a folder or file name each, such as <c>"jastudio_tests", "anki_http", "serving_copies_of_the_test_collection.py"</c>.</param>
    public PythonScriptOfTheAddOnsTests(params string[] pathInTheTestsFolder) =>
-      _script = new FileInfo(Path.Combine([SourceCheckout.Folder.FullName, "anki-addon", "tests", .. pathInTheTestsFolder]));
+      _script = new FileInfo(Path.Combine([SourceCheckout.OfThisBuild.TheAnkiAddOnsTests.FullName, .. pathInTheTestsFolder]));
 
    /// <summary>The script's answer to <paramref name="command"/>, one line. One command at a time: the specifications run in parallel.</summary>
    public JsonElement AnswerTo(string command) => _monitor.Locked(() =>
@@ -74,7 +75,7 @@ public sealed class PythonScriptOfTheAddOnsTests
       {
          var venv = Environment.GetEnvironmentVariable("JASTUDIO_VENV_PATH") is { Length: > 0 } namedByTheEnvironment
                        ? namedByTheEnvironment
-                       : Path.Combine(SourceCheckout.Folder.FullName, "venv");
+                       : SourceCheckout.OfThisBuild.PythonEnvironment.FullName;
          return new FileInfo(OperatingSystem.IsWindows() ? Path.Combine(venv, "Scripts", "python.exe") : Path.Combine(venv, "bin", "python"));
       }
    }

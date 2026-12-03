@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Mcp.Gateway.Headless;
 
@@ -15,12 +16,12 @@ record HeadlessJAStudioSetup(DirectoryInfo SourceCheckoutFolder, DirectoryInfo C
 {
    /// <summary>
    /// The setup Claude chose when starting the headless JAStudio from <paramref name="sourceCheckout"/>: on the corpus checkout <paramref name="corpusFolder"/>,<br/>
-   /// or with none named on <see cref="SourceCheckout.DefaultHeadlessCorpusFolderAsync"/>, and with the collection of the Anki profile<br/>
+   /// or with none named on the <see cref="DefaultHeadlessCorpusFolder"/>, and with the collection of the Anki profile<br/>
    /// <paramref name="ankiProfile"/>, or with none named of the profile used last.
    /// </summary>
    public static async Task<HeadlessJAStudioSetup> ChosenAsync(SourceCheckout sourceCheckout, string? corpusFolder, string? ankiProfile, CancellationToken cancellationToken) =>
       new(sourceCheckout.Folder,
-          corpusFolder == null ? await sourceCheckout.DefaultHeadlessCorpusFolderAsync(cancellationToken) : new DirectoryInfo(corpusFolder),
+          corpusFolder == null ? await DefaultHeadlessCorpusFolder.OfAsync(sourceCheckout, cancellationToken) : new DirectoryInfo(corpusFolder),
           AnkiProfiles.CollectionFileOf(ankiProfile));
 
    /// <summary>

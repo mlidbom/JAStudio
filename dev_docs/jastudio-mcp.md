@@ -147,7 +147,8 @@ Four projects, plus each host's part, and the specifications of the tools, of th
   - **Every build reads and writes the announcements,** main's and every branch's, and every session's gateway. So
     their JSON only gains properties, and what a newer build announced that an older one doesn't know, the older one
     passes on as it was (`WhatANewerBuildAnnouncedToo`).
-  - It depends on nothing of JAStudio's: the gateway references it, and no other JAStudio assembly.
+  - It depends on nothing of JAStudio's. Of JAStudio's assemblies the gateway references only it and
+    `JAStudio.SourceCheckouts`, the layout of the source checkout it builds the headless JAStudio from.
 - **`JAStudio.Mcp.Gateway`, the MCP gateway:** the stdio MCP server Claude Code starts, `jastudio` in `.mcp.json`
   (until 2026-11-13 there were two, `jastudio-headless` and `jastudio-live`, each for one JAStudio):
   - **It connects to any running JAStudio, several at once** (`ConnectedJAStudios`), each under a name of its own, which

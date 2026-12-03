@@ -19,6 +19,7 @@
       <ProjectReference Include="..\JAStudio.Anki\JAStudio.Anki.csproj" />
       <ProjectReference Include="..\JAStudio.Mcp\JAStudio.Mcp.csproj" />
       <ProjectReference Include="..\JAStudio.Web\JAStudio.Web.csproj" />
+      <ProjectReference Include="..\JAStudio.SourceCheckouts\JAStudio.SourceCheckouts.csproj" />
    </ItemGroup>
 
    <ItemGroup>

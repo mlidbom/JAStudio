@@ -2,6 +2,7 @@
    <Folder Name="/Hosts/">
       <Project Path="src/JAStudio.HeadlessHost/JAStudio.HeadlessHost.csproj" />
       <Project Path="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+      <Project Path="src/JAStudio.SourceCheckouts/JAStudio.SourceCheckouts.csproj" />
    </Folder>
    <Folder Name="/Core/">
       <Project Path="src/JAStudio.Core/JAStudio.Core.csproj" />

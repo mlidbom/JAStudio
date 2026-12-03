@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using JAStudio.SourceCheckouts;
 
 namespace JAStudio.HeadlessHost;
 
@@ -12,7 +13,7 @@ sealed class HeadlessJAStudioSetup
 {
    HeadlessJAStudioSetup(CommandLineValues values)
    {
-      SourceCheckout = values.ExistingFolder("source-checkout");
+      SourceCheckout = SourceCheckout.In(values.ExistingFolder("source-checkout"));
       CorpusFolder = values.ExistingFolder("corpus-folder");
       AnkiCollectionFile = values.ExistingFile("anki-collection-file");
       AnkiProfileFolder = AnkiCollectionFile.Directory ?? throw new ArgumentException($"--anki-collection-file: {AnkiCollectionFile.FullName} is in no folder");
@@ -22,7 +23,7 @@ sealed class HeadlessJAStudioSetup
    public static HeadlessJAStudioSetup From(CommandLineValues values) => new(values);
 
    /// <summary>The checkout of JAStudio's source repository the headless JAStudio was built from, with the user files it copies (<see cref="HeadlessUserFiles"/>).</summary>
-   public DirectoryInfo SourceCheckout { get; }
+   public SourceCheckout SourceCheckout { get; }
 
    /// <summary>The checkout of the corpus repository to load the notes from, and save them to.</summary>
    public DirectoryInfo CorpusFolder { get; }

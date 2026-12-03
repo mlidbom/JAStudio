@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
+using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Mcp.Gateway.Headless;
 

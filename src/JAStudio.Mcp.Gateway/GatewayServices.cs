@@ -2,6 +2,7 @@ using System;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Gateway.Connections;
 using JAStudio.Mcp.Gateway.Headless;
+using JAStudio.SourceCheckouts;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using ModelContextProtocol.Protocol;
@@ -28,7 +29,7 @@ static class GatewayServices
 
          @this.AddSingleton(sourceCheckout);
          @this.AddSingleton(_ => openTheRunningJAStudios());
-         @this.AddSingleton(services => new ConnectedJAStudios(services.GetRequiredService<RunningJAStudios>(), TheGatewaysTools(services), sourceCheckout.CorpusRepository));
+         @this.AddSingleton(services => new ConnectedJAStudios(services.GetRequiredService<RunningJAStudios>(), TheGatewaysTools(services), sourceCheckout.CorpusCheckout));
          @this.AddSingleton<HeadlessJAStudio>();
          return mcpServer;
       }

@@ -21,6 +21,9 @@ The solution folders of `JAStudio.slnx` group the sprojs by concept, as below; o
     `dev_docs/standalone-jastudio.md`)
   - `JAStudio.HeadlessHost/` — the headless JAStudio: JAStudio without Anki or a screen, serving JAStudio's MCP server
     (see `dev_docs/jastudio-mcp.md`)
+  - `JAStudio.SourceCheckouts/` — `SourceCheckout`, the one place in the code that knows where things are in a source
+    checkout, such as the corpus checkout and the user files. The hosts, the MCP gateway and the specifications ask it
+    rather than spell out a path
 - `JAStudio.Core/` — pure domain logic; no UI / Anki / Python dependencies
 - `JAStudio.UI/` — Avalonia UI (Views in `.axaml`, ViewModels in `.cs`)
 - `JAStudio.Web/` — in-process Kestrel/Blazor card-rendering server (see `dev_docs/web-rendering-architecture.md`)

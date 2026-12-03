@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using JAStudio.SourceCheckouts;
 
 namespace JAStudio.HeadlessHost;
 
@@ -10,7 +11,7 @@ namespace JAStudio.HeadlessHost;
 /// </summary>
 /// <remarks>
 /// The source checkout's user files are the standalone JAStudio's: the window places and the workspace's state, its tabs and its search, are saved there.<br/>
-/// Rendering the headless JAStudio's windows would otherwise move Magnus's windows, and change his workspace, the next time Anki starts.
+/// Rendering the headless JAStudio's windows would otherwise move Magnus's windows, and change his workspace, the next time his JAStudio starts.
 /// </remarks>
 static class HeadlessUserFiles
 {
@@ -20,11 +21,11 @@ static class HeadlessUserFiles
    /// Replaces <see cref="Folder"/> with a copy of the user files of <paramref name="sourceCheckout"/>, or with an empty folder where it has none, as<br/>
    /// a checkout has none until a standalone JAStudio has started on it.
    /// </summary>
-   public static void ReplaceWithACopyOfTheUserFilesOf(DirectoryInfo sourceCheckout)
+   public static void ReplaceWithACopyOfTheUserFilesOf(SourceCheckout sourceCheckout)
    {
       var folder = Folder;
       if(folder.Exists) folder.Delete(recursive: true);
-      var theCheckoutsUserFiles = new DirectoryInfo(Path.Combine(sourceCheckout.FullName, "user-files"));
+      var theCheckoutsUserFiles = sourceCheckout.UserFiles;
       if(theCheckoutsUserFiles.Exists) CopyEverything(theCheckoutsUserFiles, folder);
       else folder.Create();
    }

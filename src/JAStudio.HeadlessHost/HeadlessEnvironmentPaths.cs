@@ -13,7 +13,7 @@ class HeadlessEnvironmentPaths : IEnvironmentPaths
 
    public HeadlessEnvironmentPaths(HeadlessJAStudioSetup setup) => _setup = setup;
 
-   public string SourceCheckoutDir => _setup.SourceCheckout.FullName;
+   public string SourceCheckoutDir => _setup.SourceCheckout.Folder.FullName;
 
    /// <summary>The media folder of the Anki profile whose collection the headless JAStudio reads, in the profile's folder, as Anki keeps it.</summary>
    public string AnkiMediaDir => Path.Combine(_setup.AnkiProfileFolder.FullName, "collection.media");

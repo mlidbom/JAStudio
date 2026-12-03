@@ -21,6 +21,7 @@
 
    <ItemGroup>
       <ProjectReference Include="..\Mp3LoudnessNormalization\Mp3LoudnessNormalization.csproj" />
+      <ProjectReference Include="..\JAStudio.SourceCheckouts\JAStudio.SourceCheckouts.csproj" />
    </ItemGroup>
 
    <ItemGroup>

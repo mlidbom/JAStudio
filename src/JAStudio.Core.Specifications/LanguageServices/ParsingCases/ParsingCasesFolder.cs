@@ -4,6 +4,7 @@ using System.Linq;
 using Compze.Must;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
+using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 
@@ -13,7 +14,7 @@ namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 /// </summary>
 static class ParsingCasesFolder
 {
-   static readonly DirectoryInfo Folder = new(Path.Combine(SourceCheckout.Folder.FullName, "src", "JAStudio.Core.Specifications", "LanguageServices", "ParsingCases"));
+   static readonly DirectoryInfo Folder = new(Path.Combine(SourceCheckout.OfThisBuild.FolderOfTheSproj("JAStudio.Core.Specifications").FullName, "LanguageServices", "ParsingCases"));
 
    static DirectoryInfo CasesFolder => new(Path.Combine(Folder.FullName, "Cases"));
 

@@ -9,7 +9,7 @@ namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 
 /// <summary>
 /// One run of the parsing cases' full mode (<see cref="In_the_full_mode"/>): the sentences of the corpus checkout that are parsing cases<br/>
-/// (<see cref="SentenceNote.ParsingCase"/>) parsed against the corpus checkout (<see cref="SourceCheckout.CorpusCheckout"/>), recording every vocab<br/>
+/// (<see cref="SentenceNote.ParsingCase"/>) parsed against the corpus checkout (<see cref="CorpusFolder.OfTheSourceCheckout"/>), recording every vocab<br/>
 /// the parsing looks up (<see cref="LookupRecording{TNote}"/>); the case files replaced with one generated from each of those sentences; the<br/>
 /// parsing cases' corpus (<see cref="ParsingCasesFolder.Corpus"/>) replaced with those vocab; and every case parsed again against it, to<br/>
 /// check that it parses each case exactly as the corpus checkout does.
@@ -19,9 +19,9 @@ sealed class FullModeRun
    public FullModeRun()
    {
       Dictionary<ParsingCaseFile, ParsingCaseResult> resultAgainstTheCorpusCheckout;
-      using(var corpusCheckout = new JAStudioWithTheVocabOf(SourceCheckout.CorpusCheckout))
+      using(var corpusCheckout = new JAStudioWithTheVocabOf(CorpusFolder.OfTheSourceCheckout))
       {
-         var parsingCasesOfTheCorpus = SourceCheckout.CorpusCheckout.ReadTheSentencesThatAreParsingCases(corpusCheckout.Serializer);
+         var parsingCasesOfTheCorpus = CorpusFolder.OfTheSourceCheckout.ReadTheSentencesThatAreParsingCases(corpusCheckout.Serializer);
          var (results, vocabLookedUp) = ParseEachRecordingTheVocabLookedUp(parsingCasesOfTheCorpus, corpusCheckout);
          HowTheParsingCasesOfTheCorpusCheckoutDifferFromWhatTheyExpect =
          [
@@ -30,7 +30,7 @@ sealed class FullModeRun
          ];
 
          var caseOf = ParsingCasesFolder.ReplaceTheCasesWithThoseOf(parsingCasesOfTheCorpus, corpusCheckout.Collection);
-         ParsingCasesFolder.Corpus.ReplaceTheVocabWith(vocabLookedUp, corpusCheckout, SourceCheckout.CorpusCheckout);
+         ParsingCasesFolder.Corpus.ReplaceTheVocabWith(vocabLookedUp, corpusCheckout, CorpusFolder.OfTheSourceCheckout);
          resultAgainstTheCorpusCheckout = parsingCasesOfTheCorpus.ToDictionary(sentence => caseOf[sentence], sentence => results[sentence]);
       }
 

@@ -10,6 +10,7 @@ using JAStudio.Core.Importing.RawNotes;
 using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;
 using JAStudio.Core.TaskRunners;
+using JAStudio.SourceCheckouts;
 using JAStudio.UI.Utils;
 
 namespace JAStudio.StandaloneHost;
@@ -22,9 +23,9 @@ namespace JAStudio.StandaloneHost;
 /// </summary>
 sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependenciesRegistrar
 {
-   readonly DirectoryInfo _sourceCheckout;
+   readonly SourceCheckout _sourceCheckout;
 
-   public EnvironmentDependenciesRegistrar(DirectoryInfo sourceCheckout) => _sourceCheckout = sourceCheckout;
+   public EnvironmentDependenciesRegistrar(SourceCheckout sourceCheckout) => _sourceCheckout = sourceCheckout;
 
    public void WireEnvironmentSpecificServices(IComponentRegistrar registrar) =>
       registrar.Register(

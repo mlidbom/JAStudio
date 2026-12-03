@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Gateway.Connections;
+using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Mcp.Gateway.Headless;
 
@@ -31,7 +32,7 @@ sealed class HeadlessJAStudio : IAsyncDisposable
    /// Builds the headless JAStudio and starts it on <paramref name="corpusFolder"/>, stopping the one running first, and connects to it. Returns a<br/>
    /// report of what runs, and of the connection.
    /// </summary>
-   /// <param name="corpusFolder">The corpus checkout to work on, or none for <see cref="SourceCheckout.DefaultHeadlessCorpusFolderAsync"/>.</param>
+   /// <param name="corpusFolder">The corpus checkout to work on, or none for the <see cref="DefaultHeadlessCorpusFolder"/>.</param>
    /// <param name="ankiProfile">The Anki profile to read studying statuses from, or none for the one used last.</param>
    /// <param name="cancellationToken">Cancels the build and the wait for the headless JAStudio to start.</param>
    public Task<string> StartAsync(string? corpusFolder, string? ankiProfile, CancellationToken cancellationToken) => _startsAndStops.RunAsync(async () =>

@@ -4,6 +4,7 @@ using System.Text;
 using Avalonia;
 using Avalonia.Controls;
 using Compze.Internals.Logging;
+using JAStudio.SourceCheckouts;
 using JAStudio.UI;
 
 namespace JAStudio.StandaloneHost;
@@ -46,8 +47,8 @@ static class Program
       AppDomain.CurrentDomain.UnhandledException += (_, unhandled) =>
          Environment.FailFast("An exception nothing in the standalone JAStudio handled.", unhandled.ExceptionObject as Exception);
 
-   static DirectoryInfo TheSourceCheckoutIn(string[] args) =>
-      args is [var path] && new DirectoryInfo(path) is { Exists: true } folder
-         ? folder
-         : throw new ArgumentException($"Expected the source checkout to work on, that exists. Got: {string.Join(' ', args)}");
+   static SourceCheckout TheSourceCheckoutIn(string[] args) =>
+      args is [var path]
+         ? SourceCheckout.In(new DirectoryInfo(path))
+         : throw new ArgumentException($"Expected the source checkout to work on. Got: {string.Join(' ', args)}");
 }

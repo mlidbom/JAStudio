@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using JAStudio.SourceCheckouts;
 using Xunit;
 
 namespace Mp3LoudnessNormalization.Specifications;
@@ -28,7 +29,7 @@ sealed class Mp3GainComparison
    {
       var mp3Gain = Environment.GetEnvironmentVariable("MP3GAIN");
       if(mp3Gain is null || !File.Exists(mp3Gain)) Assert.Skip("Set the MP3GAIN environment variable to mp3gain.exe's path to compare Mp3LoudnessNormalization with mp3gain.");
-      var media = Path.Combine(RepositoryRoot(), "corpus", "media");
+      var media = Path.Combine(SourceCheckout.OfThisBuild.CorpusCheckout.FullName, "media");
       if(!Directory.Exists(media)) Assert.Skip($"The media layer isn't at {media}.");
 
       var work = Path.Combine(Path.GetTempPath(), "jastudio-mp3gain-comparison");
@@ -55,13 +56,6 @@ sealed class Mp3GainComparison
                      return all.Where((_, index) => index % stride == 0).Take(filesPerFolder);
                   })
    ];
-
-   static string RepositoryRoot()
-   {
-      for(var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
-         if(File.Exists(Path.Combine(folder.FullName, "JAStudio.slnx"))) return folder.FullName;
-      throw new InvalidOperationException($"No folder above {AppContext.BaseDirectory} holds JAStudio.slnx.");
-   }
 
    static void Run(string program, string folder, IEnumerable<string> arguments)
    {

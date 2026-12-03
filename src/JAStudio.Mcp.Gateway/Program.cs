@@ -1,7 +1,11 @@
+using System;
+using System.IO;
 using System.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Gateway.Connections;
 using JAStudio.Mcp.Gateway.Headless;
+using JAStudio.SourceCheckouts;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,8 +25,9 @@ namespace JAStudio.Mcp.Gateway;
 /// <br/><br/>
 /// Claude Code starts it through <c>start-the-gateway.ps1</c>, which builds it into a folder of its own for each start and runs it from there, so that<br/>
 /// building JAStudio, in Rider or for the Definition of Done, never needs to replace a file a running gateway has loaded. Of JAStudio's assemblies it<br/>
-/// references only <c>JAStudio.Mcp.Discovery</c>, the running JAStudios, which it shares with them, so that what changes with JAStudio lives in the<br/>
-/// JAStudios behind it, which restart at will, not in the gateway.
+/// references only <c>JAStudio.Mcp.Discovery</c>, the running JAStudios, which it shares with them, and <c>JAStudio.SourceCheckouts</c>, the layout of<br/>
+/// the checkout it builds the headless JAStudio from, so that what changes with JAStudio lives in the JAStudios behind it, which restart at will, not<br/>
+/// in the gateway.
 /// </remarks>
 static class Program
 {
@@ -31,9 +36,16 @@ static class Program
       var builder = Host.CreateApplicationBuilder(args);
       builder.Logging.AddConsole(options => options.LogToStandardErrorThreshold = LogLevel.Trace); // standard output is the stdio connection to Claude Code
 
-      builder.Services.AddTheGateway(SourceCheckout.In(builder.Configuration["source-checkout"]), RunningJAStudios.OfThisUser)
+      builder.Services.AddTheGateway(TheSourceCheckoutIn(builder.Configuration), RunningJAStudios.OfThisUser)
              .WithStdioServerTransport();
 
       await builder.Build().RunAsync();
    }
+
+   /// <summary>
+   /// The checkout named by <c>--source-checkout</c>, which <c>start-the-gateway.ps1</c> passes: the checkout whose <c>.mcp.json</c> Claude Code<br/>
+   /// started the gateway from.
+   /// </summary>
+   static SourceCheckout TheSourceCheckoutIn(IConfiguration configuration) =>
+      SourceCheckout.In(new DirectoryInfo(configuration["source-checkout"] ?? throw new ArgumentException("The gateway needs --source-checkout <folder>: the JAStudio source checkout to work with.")));
 }

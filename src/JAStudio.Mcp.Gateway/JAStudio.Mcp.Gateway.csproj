@@ -12,8 +12,10 @@
    </ItemGroup>
 
    <ItemGroup>
-      <!-- The running JAStudios, which the gateway shares with them: the one JAStudio assembly it references. -->
+      <!-- The running JAStudios, which the gateway shares with them, and the source checkout it builds the headless JAStudio from: the two JAStudio
+           assemblies it references, both of which depend on nothing else of JAStudio's. -->
       <ProjectReference Include="..\JAStudio.Mcp.Discovery\JAStudio.Mcp.Discovery.csproj" />
+      <ProjectReference Include="..\JAStudio.SourceCheckouts\JAStudio.SourceCheckouts.csproj" />
    </ItemGroup>
 
    <ItemGroup>

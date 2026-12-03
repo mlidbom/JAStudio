@@ -8,6 +8,7 @@ using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Gateway;
 using JAStudio.Mcp.Gateway.Connections;
 using JAStudio.Mcp.Gateway.Headless;
+using JAStudio.SourceCheckouts;
 using Microsoft.Extensions.DependencyInjection;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
@@ -39,7 +40,7 @@ public abstract class GatewaySpecification : McpServerSpecification
       ItsAnnouncement = RunningJAStudios.Announce(TheJAStudio);
 
       var services = new ServiceCollection();
-      services.AddTheGateway(SourceCheckout.In(TheSourceCheckout.FullName), () => RunningJAStudios.In(registryFolder));
+      services.AddTheGateway(SourceCheckout.In(TheSourceCheckout), () => RunningJAStudios.In(registryFolder));
       _gateway = services.BuildServiceProvider();
    }
 

@@ -2,7 +2,7 @@
 
    <!--
    The running JAStudios, as each announces itself for Claude's MCP gateway to find: what the JAStudios and the gateway share, so it depends on
-   nothing of JAStudio's. The gateway references it, and no other JAStudio assembly. See dev_docs/jastudio-mcp.md.
+   nothing of JAStudio's. Of JAStudio's assemblies the gateway references only it and JAStudio.SourceCheckouts. See dev_docs/jastudio-mcp.md.
    -->
 
    <PropertyGroup>

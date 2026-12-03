@@ -7,18 +7,25 @@ using JAStudio.Core.Storage;
 using JAStudio.Core.SysUtils.IO;
 using System;
 using JAStudio.Core.Note.Sentences;
+using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 
 /// <summary>
 /// A folder holding notes as the corpus repository stores them, one JSON file per note, and the shared-conditions their match-conditions use by name:<br/>
-/// the corpus checkout (<see cref="SourceCheckout.CorpusCheckout"/>), or the parsing cases' corpus (<see cref="ParsingCasesFolder.Corpus"/>).<br/>
+/// the corpus checkout (<see cref="OfTheSourceCheckout"/>), or the parsing cases' corpus (<see cref="ParsingCasesFolder.Corpus"/>).<br/>
 /// Its vocab are what the parsing cases are parsed against, and the corpus checkout's sentences that are parsing cases are what the case files are<br/>
 /// generated from.
 /// </summary>
 public sealed class CorpusFolder(DirectoryInfo folder)
 {
    readonly DirectoryInfo _folder = folder;
+
+   /// <summary>
+   /// The corpus checkout of the source checkout these specifications were built in, <see cref="SourceCheckout.CheckedOutCorpusCheckout"/>: the<br/>
+   /// one the standalone JAStudio works on there. It must be checked out, as a new linked worktree's isn't.
+   /// </summary>
+   public static CorpusFolder OfTheSourceCheckout => new(SourceCheckout.OfThisBuild.CheckedOutCorpusCheckout);
 
    DirectoryInfo VocabFolder => new(Path.Combine(_folder.FullName, "vocab"));
    DirectoryInfo SentencesFolder => new(Path.Combine(_folder.FullName, "sentences"));
