@@ -8,20 +8,22 @@ Always use `venv\Scripts\python.exe` (not bare `python`) — the venv is require
 | .NET tests | `dotnet test JAStudio.slnx --verbosity quiet` |
 | The specifications, keeping each failure's message and stack trace | `.\dev_scripts\run-the-specifications.ps1` (`-Times N` to hunt a flaky one) |
 | Python tests | `venv\Scripts\python.exe -m pytest` |
-| Lint Python (autofix) | `ruff check --fix` |
-| Format Python | `ruff format` |
+| Lint Python (autofix) | `venv\Scripts\ruff.exe check --fix` |
 | Full validation (Definition of Done) | `.\full-build.ps1` |
 | The add-on in a real Anki, apart from Magnus's, with a copy of a profile's collection | `.\dev_scripts\start-an-anki-of-its-own.ps1` |
 | Drive that Anki with no keyboard or mouse: run Python inside it | `.\dev_scripts\run-in-the-anki-of-its-own.ps1 -Code "print(mw.state)"` |
 
 Run the fast .NET build for iteration, and `full-build.ps1` when validating completion: it builds every sproj, then
-runs basedpyright.
+runs basedpyright and `ruff check`.
+
+Don't run `ruff format`: it rewrites the code's own style, such as a statement on the line of its `if` or `def`, which
+the lint configuration allows on purpose (E701).
 
 ## Definition of Done
 
 A task that changes code, or anything the build or the tests read, isn't complete until:
 
-- `.\full-build.ps1` succeeds end-to-end: .NET build clean, **0 basedpyright errors**.
+- `.\full-build.ps1` succeeds end-to-end: .NET build clean, **0 basedpyright errors**, `ruff check` clean.
 - All .NET tests pass (`dotnet test JAStudio.slnx`).
 - All Python tests pass (`pytest`).
 

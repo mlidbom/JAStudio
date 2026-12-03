@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# Full build: compile .NET and run basedpyright.
+# Full build: compile .NET, run basedpyright and lint the Python code with ruff.
 # Use this as a pre-commit validation.
 #
 # For a fast build that only compiles .NET, run:
@@ -28,6 +28,12 @@ try {
         & "$ScriptDir/basedpyright-wrapper.sh"
     }
     if ($LASTEXITCODE -ne 0) { throw "basedpyright reported errors" }
+
+    # 3. Lint the Python code with ruff, the venv's
+    Write-Host "`n=== Running ruff ===" -ForegroundColor Cyan
+    $ruff = if ($IsWindows -or (-not (Test-Path variable:IsWindows))) { Join-Path $ScriptDir "venv\Scripts\ruff.exe" } else { Join-Path $ScriptDir "venv/bin/ruff" }
+    & $ruff check
+    if ($LASTEXITCODE -ne 0) { throw "ruff reported problems: 'ruff check --fix' fixes most of them" }
 
     Write-Host "`n=== Full build succeeded ===" -ForegroundColor Green
 }
