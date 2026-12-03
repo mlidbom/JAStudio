@@ -2,7 +2,7 @@
 
 > **Status: step 6 of [the migration](the-migration.md), revised 2026-11-16 after Magnus's look, with `jastudio-rep-opus`.**
 > Interfaces and their classes only. Nothing publishes or subscribes to them yet. Branch
-> `migrating-the-notes-to-the-state-store`, in `src/src_dotnet/JAStudio.Core/`: `Note/Tevents/` and
+> `migrating-the-notes-to-the-state-store`, in `src/JAStudio.Core/`: `Note/Tevents/` and
 > `Note/Vocabulary/Tevents/`, a file with every interface of a taggregate's tevents and one with their classes.
 
 ## The headline

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+   <!--
+   A checkout of JAStudio's source repository, and where in it each thing is: the one place that knows the checkout's layout, for the hosts that
+   start on a checkout, the MCP gateway that builds the headless JAStudio from one, and the specifications that read the checkout they were built
+   from. It depends on nothing, so that the gateway, which references no other JAStudio assembly but the discovery one, can reference it too.
+   -->
+
+   <PropertyGroup>
+      <ImplicitUsings>disable</ImplicitUsings>
+      <Nullable>enable</Nullable>
+   </PropertyGroup>
+
+</Project>

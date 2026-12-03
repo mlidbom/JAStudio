@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+   <PropertyGroup>
+      <ImplicitUsings>disable</ImplicitUsings>
+      <Nullable>enable</Nullable>
+      <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+   </PropertyGroup>
+
+   <ItemGroup>
+      <ProjectReference Include="..\JAStudio.Dictionary\JAStudio.Dictionary.csproj" />
+      <ProjectReference Include="..\Mp3LoudnessNormalization\Mp3LoudnessNormalization.csproj" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <None Update="UserFiles\**\*">
+         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="LanguageServices\EnglishDictionary\data\**\*">
+         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+   </ItemGroup>
+
+   <ItemGroup>
+      <PackageReference Include="HtmlAgilityPack" />
+      <PackageReference Include="JetBrains.Annotations" />
+      <PackageReference Include="MeCab.DotNet" />
+      <PackageReference Include="MemoryPack" />
+      <PackageReference Include="Newtonsoft.Json" />
+      <PackageReference Include="Microsoft.Data.Sqlite" />
+      <PackageReference Include="ZstdSharp.Port" />
+      <PackageReference Include="Microsoft.Extensions.Hosting" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <PackageReference Include="Compze.Abstractions" />
+      <PackageReference Include="Compze.Contracts" />
+      <PackageReference Include="Compze.DependencyInjection" />
+      <PackageReference Include="Compze.DependencyInjection.Microsoft" />
+      <PackageReference Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" />
+      <PackageReference Include="Compze.Internals.Logging" />
+      <PackageReference Include="Compze.Internals.SystemCE" />
+      <PackageReference Include="Compze.Serialization.SystemTextJson" />
+      <PackageReference Include="Compze.Tessaging" />
+      <PackageReference Include="Compze.Teventive" />
+      <PackageReference Include="Compze.Teventive.MemoryImageStateStore" />
+      <PackageReference Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" />
+      <PackageReference Include="Compze.Threading" />
+      <PackageReference Include="Compze.Underscore" />
+   </ItemGroup>
+
+</Project>

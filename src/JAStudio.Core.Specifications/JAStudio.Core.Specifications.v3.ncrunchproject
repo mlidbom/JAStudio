@@ -1,0 +1,8 @@
+﻿<ProjectConfiguration>
+  <Settings>
+    <AdditionalFilesToIncludeForProject>
+      <Value>..\..\anki-addon\tests\collection.anki2</Value>
+    </AdditionalFilesToIncludeForProject>
+    <HiddenComponentWarnings />
+  </Settings>
+</ProjectConfiguration>

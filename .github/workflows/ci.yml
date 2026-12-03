@@ -17,9 +17,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Init required submodules
-        run: git submodule update --init submodules/pythonnet-stub-generator
-
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
@@ -36,14 +33,12 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.local/share/JAStudio/jmdict.db
-          key: jmdict-db-${{ runner.os }}-${{ hashFiles('src/src_dotnet/JAStudio.Dictionary/**/*.cs', 'src/src_dotnet/JAStudio.Dictionary/*.csproj') }}
+          key: jmdict-db-${{ runner.os }}-${{ hashFiles('src/JAStudio.Dictionary/**/*.cs', 'src/JAStudio.Dictionary/*.csproj') }}
 
       - name: Setup dev environment
         run: ./setup-dev.sh
 
       - name: Run .NET tests
-        env:
-          JASTUDIO_VENV_PATH: ${{ github.workspace }}/venv
         run: >
           dotnet test JAStudio.slnx
           --verbosity quiet

@@ -1,16 +1,5 @@
 /mpv.exe
 __pycache__/
-/src/jastudio_src/_lib/jamdict_data/jamdict.db
-/src/jastudio_src/_lib/
-!/src/jastudio_src/_lib/__init__.py
-/src/jastudio_src/user_files/logs/MagnusAddon.log
-/src/jastudio_src/card_history.json
-/src/web/obj/
-/src/web/collection.media/*.css
-/src/web/collection.media/*.css.map
-/src/jastudio_src/user_files/card_history.json
-/src/jastudio_src/meta.json
-/src/jastudio_src/user_files/logs/MagnusAddon.log*
 /profile_output.txt
 *.py.pclprof
 *.lprof
@@ -20,15 +9,12 @@ __pycache__/
 *.speedscope.json
 bin
 obj
-runtime_binaries
-/src/jastudio_src/jastudio/user_files/logs/*
 card_history.json
 *.ncrunchsolution.user
 *.DotSettings.user
 CopilotIndices
 .vs
-/src/meta.json
-/src/src_dotnet/JAStudio.UI/publish
+/src/JAStudio.UI/publish
 /diff_out.tmp
 diag*.txt
 snapshot_kanji.json
@@ -37,16 +23,23 @@ snapshot_vocab.json
 /venv/
 /.spec-runs/
 /dev_docs/resharper-report.txt
-/src/src_dotnet/JAStudio.Web/wwwroot/css/
+/src/JAStudio.Web/wwwroot/css/
 /dev_docs/scratch.txt
 *.orig
 *.cache
 *.ncrunchproject.user
 *.lscache
-/src/user_files/window-places.json
-/src/user_files/workspace-state.json
-/src/user_files/configuration.json
-/src/jas_database.lock
+
+# The Anki add-on's: the libraries copy_libraries.ps1 bundles, its own user files, such as its card history and its logs, and
+# the metadata Anki keeps for it
+/anki-addon/addon/_lib/
+/anki-addon/addon/user_files/
+/anki-addon/addon/meta.json
+
+# JAStudio's user files, each checkout's own, such as its configuration, its window places and its workspace's state, and
+# the hold a running JAStudio has on the corpus checkout
+/user-files/
+/corpus.lock
 
 /.idea/.idea.JAStudio/.idea/.name
 

@@ -14,7 +14,7 @@ Push-Location $ScriptDir
 try {
     Write-Host "`n=== JAStudio Windows Development Setup ===" -ForegroundColor Cyan
 
-    # 1. Enable long paths for Git (required for Compze submodule)
+    # 1. Enable long paths for Git
     if(-not $SkipSubmodules) {
         Write-Host "`nEnabling Git long paths support..." -ForegroundColor Yellow
         git config --global core.longpaths true

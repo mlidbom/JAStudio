@@ -37,14 +37,14 @@ This script will:
 dotnet build JAStudio.slnx -c Debug   # Fast .NET build
 dotnet test JAStudio.slnx             # .NET tests
 venv\Scripts\python.exe -m pytest     # Python tests
-.\full-build.ps1                      # Full validation (build + stubs + type check)
+.\full-build.ps1                      # Full validation (build + type check)
 ```
 
 ### Linux / CI
 
 ```bash
 ./setup-dev.sh                                        # One-time setup
-JASTUDIO_VENV_PATH="$(pwd)/venv" dotnet test JAStudio.slnx --filter "FullyQualifiedName!~BulkLoaderTests"
+dotnet test JAStudio.slnx --filter "FullyQualifiedName!~BulkLoaderTests"
 source venv/bin/activate && pytest
 ```
 

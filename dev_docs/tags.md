@@ -116,7 +116,7 @@ The tree has 368 nodes today (330 distinct tags plus their parents), so its size
 | **Clear unused tags** | Not needed: the tag tree is computed from the notes. |
 | **Find and replace** on tags, with regex | Deferred. |
 
-**Why confirm:** JAStudio has no undo. Git in `src/jas_database` can restore the corpus files, but a restore is
+**Why confirm:** JAStudio has no undo. Git in `corpus` can restore the corpus files, but a restore is
 far more work than a confirmation. The rename dialog says how many notes change, such as "`source::anime` and
 every tag below it change on 28,693 notes.", so accepting it is the confirmation. Deleting asks first, naming how
 many notes change.

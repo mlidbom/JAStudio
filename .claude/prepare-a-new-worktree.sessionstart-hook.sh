@@ -1,13 +1,11 @@
 #!/bin/sh
 # SessionStart hook: prepares a linked worktree of JAStudio's source repository for the Definition of Done (full-build.ps1, the .NET
-# specifications, pytest) when a session starts in it. git gives a new worktree the tracked files only, and these need two things more:
+# specifications, pytest) when a session starts in it. git gives a new worktree the tracked files only, and these need one thing more:
 #
 # - venv: linked to the main checkout's venv, a directory junction on Windows and a symbolic link elsewhere. A venv of its own would be a
-#   large install (Anki, Qt, pythonnet), and the Definition of Done only reads it. A pip install in the worktree changes the main
-#   checkout's venv.
-# - submodules/pythonnet-stub-generator: checked out, since full-build.ps1 regenerates the Python type stubs with it.
+#   large install (Anki, Qt), and the Definition of Done only reads it. A pip install in the worktree changes the main checkout's venv.
 #
-# Not the corpus, src/jas_database: nothing in the Definition of Done reads it, and checking it out takes over a minute. The work that
+# Not the corpus, the submodule in corpus: nothing in the Definition of Done reads it, and checking it out takes over a minute. The work that
 # does, the parsing cases' full mode and the headless JAStudio, says to run dev_scripts/check-out-the-corpus.ps1 when it's missing.
 #
 # It does nothing in the main checkout, nor for what the worktree already has, so it is silent in every session but a worktree's first.
@@ -41,23 +39,12 @@ link_the_venv() {
    fi
 }
 
-check_out_the_stub_generator() {
-   stub_generator=submodules/pythonnet-stub-generator
-   if [ -e "$checkout/$stub_generator/.git" ]; then return; fi
-   if why=$(git -C "$checkout" submodule update --init --quiet -- "$stub_generator" 2>&1); then
-      done_here="$done_here Checked out the submodule $stub_generator, which full-build.ps1 regenerates the Python type stubs with."
-   else
-      failed_here="$failed_here Checking out the submodule $stub_generator failed, so full-build.ps1 will: $why"
-   fi
-}
-
 link_the_venv
-check_out_the_stub_generator
 
 if [ -n "$done_here" ] || [ -n "$failed_here" ]; then
    echo "Preparing this new worktree of JAStudio for the Definition of Done:$done_here$failed_here"
-   if [ ! -e "$checkout/src/jas_database/.git" ]; then
-      echo "The corpus, src/jas_database, isn't checked out: the Definition of Done doesn't need it. For work that reads it, such as the parsing cases' full mode or the headless JAStudio, run dev_scripts/check-out-the-corpus.ps1 first."
+   if [ ! -e "$checkout/corpus/.git" ]; then
+      echo "The corpus, the submodule in corpus, isn't checked out: the Definition of Done doesn't need it. For work that reads it, such as the parsing cases' full mode or the headless JAStudio, run dev_scripts/check-out-the-corpus.ps1 first."
    fi
 fi
 exit 0

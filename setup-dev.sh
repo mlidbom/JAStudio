@@ -28,8 +28,8 @@ source venv/bin/activate
 
 pip install --quiet --upgrade pip
 
-# Install packages needed by .NET tests (pythonnet, Janome, jamdict)
-# and by Python tests (pytest, beartype, etc.): anki is Anki's own library, without its window, which the
+# Install the packages the Python tests need (pytest, beartype, etc.), which the .NET specifications that run the
+# add-on's own code with the venv's Python need too: anki is Anki's own library, without its window, which the
 # specifications of the Anki add-on's HTTP server open a collection file with
 pip install --quiet \
   pytest \
@@ -38,11 +38,7 @@ pip install --quiet \
   typing_extensions \
   deepdiff \
   pyperclip \
-  autoslot \
-  Janome \
-  pythonnet \
-  "jamdict==0.1a11.post2" \
-  "jamdict-data-fix==1.5.1a2"
+  autoslot
 
 # ── .NET build ───────────────────────────────────────────────────────────────
 if [ "$SKIP_BUILD" = false ]; then
@@ -51,5 +47,5 @@ if [ "$SKIP_BUILD" = false ]; then
 fi
 
 echo "=== Setup complete ==="
-echo "To run .NET tests:    JASTUDIO_VENV_PATH=\"\$(pwd)/venv\" dotnet test JAStudio.slnx --verbosity quiet"
-echo "To run Python tests:  source venv/bin/activate && pytest src/tests"
+echo "To run .NET tests:    dotnet test JAStudio.slnx --verbosity quiet"
+echo "To run Python tests:  source venv/bin/activate && pytest anki-addon/tests"

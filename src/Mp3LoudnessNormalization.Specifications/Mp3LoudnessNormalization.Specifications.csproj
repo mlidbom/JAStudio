@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+   <PropertyGroup>
+      <ImplicitUsings>disable</ImplicitUsings>
+      <Nullable>enable</Nullable>
+
+      <IsPackable>false</IsPackable>
+      <IsTestProject>true</IsTestProject>
+   </PropertyGroup>
+
+   <ItemGroup>
+      <PackageReference Include="Microsoft.NET.Test.Sdk" />
+      <PackageReference Include="xunit.runner.visualstudio">
+         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+         <PrivateAssets>all</PrivateAssets>
+      </PackageReference>
+      <PackageReference Include="xunit.v3.mtp-off" />
+      <PackageReference Include="Compze.Must" />
+      <PackageReference Include="Compze.xUnitBDD" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <ProjectReference Include="..\Mp3LoudnessNormalization\Mp3LoudnessNormalization.csproj" />
+      <ProjectReference Include="..\JAStudio.SourceCheckouts\JAStudio.SourceCheckouts.csproj" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <!-- Made by dev_scripts/generate-mp3-fixtures.cs, with what mp3gain made of them. -->
+      <None Include="Mp3Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+   </ItemGroup>
+
+</Project>

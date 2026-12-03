@@ -15,17 +15,14 @@ stays for the cards in Anki's reviewer. See `jastudio-workspace.md`, "Technology
 ## Completed Work
 
 ### Infrastructure (Done)
-- **CardServer** (`JAStudio.Web/CardServer.cs`): In-process Kestrel/Blazor Server on OS-assigned port
-- **AppendingPrerenderer** (`JAStudio.Core/UI/Web/AppendingPrerenderer.cs`): Generic iframe renderer
-  - Takes `Func<TNote, string cardTemplateName, string side, string>` — builds iframe URL
-  - On question: returns front iframe, schedules background prerender of back iframe
-  - On answer: appends prerendered back iframe to mustache HTML
-  - Knows nothing about card types — fully generic
-- **Python shim** (`dotnet_rendering_content_renderer_anki_shim.py`): Passes `card.template()["name"]` as `cardTemplateName` to .NET `Render()` method
-- **The requests the Anki add-on makes of JAStudio** (`EndpointsForTheAnkiAddOn`, since 2026-11-15), on the card server
-  under `/anki/`, for when the add-on no longer loads .NET: among them `/anki/card/{side}`, the address of a card's
-  iframe, which sends it on to the card's page. The add-on's hooks don't use them yet. See
-  `moving-jastudio-out-of-anki.md`, "What goes from Anki to JAStudio".
+- **CardServer** (`JAStudio.Web/CardServer.cs`): a Kestrel/Blazor Server in JAStudio's process, on a port the system picks
+- **The card's iframe, written by the Anki add-on** (`jastudio.ui.web.cards_as_jastudio_draws_them`, since
+  2026-12-02): on Anki's `card_will_show`, a card of one of JAStudio's own note types gets an iframe of
+  `/anki/card/{side}` on the primary JAStudio's card server, which sends it on to the card's page
+  (`EndpointsForTheAnkiAddOn`). The question's HTML is the iframe alone; the answer's is Anki's own HTML with the iframe
+  over it. See `moving-jastudio-out-of-anki.md`, "The changeover, as built".
+  - Until then JAStudio inside Anki wrote it, through pythonnet: `AppendingPrerenderer`, which also built the back
+    side's iframe ahead of time, a string. It was deleted with pythonnet, the same day.
 
 ### Vocab Cards (Done)
 - `VocabCard.razor` — page at `/card/vocab/{Side}?NoteId=X&CardType=Y`
@@ -78,7 +75,8 @@ Anki processes `{{Audio_*}}` tags and queues audio playback **before** the `card
   - **Reading front:** shows the question.
   - **Listening front:** renders nothing; Anki plays the audio.
   - **Back:** the screenshot, question, answers, comments and the sentence breakdown.
-- `SentenceNoteRenderer.cs` now returns an `AppendingPrerenderer`, the same pattern as vocab and kanji.
+- `SentenceNoteRenderer.cs` returned an `AppendingPrerenderer`, as vocab's and kanji's did, until they went with pythonnet
+  (2026-12-02).
 - The Blazor components live in `Components/Sentence/`:
   - `SentenceAnswer`, `SentenceComments`, `SentenceExpression`, `SentenceInvalidForDisplay`
   - `SentenceBreakdown`, `SentenceBreakdownEntry`, `SentenceBreakdownCompoundPart`, `SentenceBreakdownKanji`
@@ -154,9 +152,8 @@ search, editors) is in `jastudio-workspace.md`.
   created notes, a result opened from the workspace's note search pane (Ctrl+S), and Ctrl+O in Anki's reviewer,
   previewer and browser.
 - **Not yet:** the menu items that open a *list* of notes still open Anki's browser.
-- **Without Anki:** the standalone JAStudio (`JAStudio.StandaloneHost`, see `standalone-jastudio.md`) and the headless
-  JAStudio each start their own `CardServer`, on a port the system picks, leaving alone the port the one inside Anki
-  remembers.
+- **The standalone JAStudio** (`JAStudio.StandaloneHost`, see `standalone-jastudio.md`) and the headless JAStudio each
+  start their own `CardServer`, on a port the system picks.
 
 ## Card Templates Installed in Anki (status 2026-11-05)
 
@@ -173,8 +170,8 @@ search, editors) is in `jastudio-workspace.md`.
 - Both profiles still have the old full templates. Their back templates reference 10 to 15 fields each, plus
   `{{Tags}}`.
 - The invisible body therefore still loads images such as `{{Screenshot}}` and runs its `<script>`.
-- `src/web/notes/` holds an older copy of the full templates. Nothing in the code or the build reads it; only
-  `.gitignore` mentions `src/web/`.
+- An older copy of the full templates was in `src/web/notes/`, which nothing read, until 2026-12-03: it's in git
+  history, `git show 2c62f00f5:src/web/notes/`.
 
 **Next step (changed 2026-11-06):** basic review must work on mobile, where the add-on doesn't run and the card
 is exactly what the template renders. So the stubs are not the target any more: they would show a mobile card

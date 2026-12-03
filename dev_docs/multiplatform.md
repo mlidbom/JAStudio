@@ -51,18 +51,14 @@ the project instructions say it too (`.claude/rules/02-universal-local/020-proje
 
 ## Not known yet
 
-*The first three go once JAStudio has moved out of Anki's process, as agreed on 2026-11-14: see
-`moving-jastudio-out-of-anki.md`. Handing the keyboard between JAStudio and Anki is then the new unknown.*
+*JAStudio moved out of Anki's process on 2026-12-02 (`moving-jastudio-out-of-anki.md`), which took three unknowns
+away: pythonnet loading .NET in Anki on macOS and Linux, Avalonia's UI thread beside Qt's on macOS, which requires UI on
+the main thread, and two GUI toolkits in one process on Linux. Handing the keyboard between JAStudio and Anki is the new
+unknown.*
 
-- **Whether the add-on runs in Anki on macOS or Linux at all:** pythonnet loading .NET 11, and where the .NET
-  runtime comes from.
-- **Avalonia's UI thread inside Anki on macOS.** JAStudio runs Avalonia on a thread of its own (`AvaloniaUIThread` in
-  `JAStudioAnkiAppRoot`), while Qt has Anki's main thread. macOS requires UI to run on the main thread, so this may be
-  the hardest part.
-- **Two GUI toolkits in one process on Linux:** Qt, and Avalonia with WebKitGTK.
-- **Native libraries per platform.** `runtime_binaries` is copied from the newest local build
-  (`copy_runtime_binaries.py`), built for the build machine's runtime identifier. SkiaSharp, HarfBuzz, SoundFlow's
-  audio and the web view have native parts per platform, so other platforms need builds of their own.
+- **Native libraries per platform.** The standalone JAStudio is built for the build machine's runtime identifier.
+  SkiaSharp, HarfBuzz, SoundFlow's audio and the web view have native parts per platform, so other platforms need builds
+  of their own.
 - **Developer tooling:** `full-build.ps1` is PowerShell, which runs on all three, but uses `venv\Scripts` paths.
   `setup-dev.sh` already sets up Linux, and CI runs on Linux.
 

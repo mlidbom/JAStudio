@@ -16,15 +16,13 @@ moving logic to C#** (see [020-project-orientation.md](../../02-universal-local/
 - **Every file must start with `from __future__ import annotations`** — enforced by ruff
   (`isort.required-imports` in `pyproject.toml`). Missing it fails lint and can hide other type warnings.
 
-## Calling C#
-- Import the auto-generated stubs in `typings/` for C# APIs (e.g.
-  `from JAStudio.Core.Note import KanjiNote`). C# exceptions propagate as Python exceptions — handle them
-  appropriately.
-- **Stubs can be stale.** If a C# API just changed, run `.\full-build.ps1` (it regenerates stubs) before
-  relying on `typings/` for the new surface.
+## Asking JAStudio
+- The add-on doesn't call C#: it asks Anki's primary JAStudio over HTTP (`jastudio.primary_jastudio`, from Anki's hooks
+  through `jastudio.ui.asking_jastudio`), and JAStudio calls the add-on's server (`jastudio.anki_http`). What the two
+  sides must agree on is their contract (`jastudio.contract_with_jastudio`, C#'s `AnkiAddOnContract`).
 
 ## Testing
-- Tests are in `src/tests/`: `jaspythonutils_tests/`, and `jastudio_tests/` for the Anki add-on's own code that needs
+- Tests are in `anki-addon/tests/`: `jaspythonutils_tests/`, and `jastudio_tests/` for the Anki add-on's own code that needs
   neither .NET nor Anki's window, such as its HTTP server for JAStudio. Follow existing pytest patterns; type-hint test
   code too. Run: `pytest`.
 - Anki's modules import each other in a circle, which only resolves when `anki.collection` is the first of them to be

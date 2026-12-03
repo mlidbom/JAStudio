@@ -22,10 +22,11 @@ not an occasional one, so it's built as a permanent part of JAStudio, not as thr
 
 - **One MCP server, in every JAStudio.** The tools only use JAStudio's own services (the collection, the dictionary,
   the analysis, `LocalNoteUpdater`), so the same server runs in each:
-  - **live, with Magnus working in it:** inside Anki, as JAStudio runs now, or as the standalone JAStudio
-    (`standalone-jastudio.md`), so Claude can help Magnus with real, live data while JAStudio is open;
-  - **headless, without Anki or a UI**, a process Claude builds, starts and restarts itself. Anki takes in a new build
-    only when it restarts, so after a code change only the headless JAStudio runs the new code without Magnus.
+  - **live, with Magnus working in it:** the standalone JAStudio (`standalone-jastudio.md`), and inside Anki until
+    2026-12-02, so Claude can help Magnus with real, live data while JAStudio is open;
+  - **headless, without Anki or a UI**, a process Claude builds, starts and restarts itself. Magnus's JAStudio takes in a
+    new build only when he restarts it, so after a code change only the headless JAStudio runs the new code without
+    Magnus.
     The test environment's registrar (`TestEnvironmentSpecificDependenciesRegistrar`) shows the seams this needs: the
     note repository, the Anki backends, and the configuration sources Anki provides.
 - **Reading and writing, live too** (Magnus, 2026-11-09). The corpus is a git repository, so every change shows as a
@@ -65,25 +66,24 @@ Four projects, plus each host's part, and the specifications of the tools, of th
   (`ToolExceptionReporting`).
 - **`JAStudio.HeadlessHost`, the headless JAStudio:** JAStudio wired by `HeadlessEnvironmentDependenciesRegistrar`
   instead of Anki's registrar.
-  - **The notes** come from the corpus checkout it's started on, saved there as inside Anki.
-  - **The studying statuses and Anki note ids** come from an Anki profile's `collection.anki2`, read as JAStudio inside
-    Anki reads it. While Anki runs, its latest changes may still be in the database's write-ahead log, which reading
+  - **The notes** come from the corpus checkout it's started on, saved there as in the standalone JAStudio.
+  - **The studying statuses and Anki note ids** come from an Anki profile's `collection.anki2`, read with the SELECTs the
+    standalone JAStudio reads Anki's database with. While Anki runs, its latest changes may still be in the database's write-ahead log, which reading
     the file doesn't see.
   - **It holds its corpus checkout while it runs** (`CorpusCheckoutLock`), as every JAStudio does: a standalone JAStudio
-    on the same corpus checkout, such as a linked worktree's on its own `src/jas_database`, or a reservoir command, is
+    on the same corpus checkout, such as a linked worktree's on its own `corpus`, or a reservoir command, is
     refused until it stops. See `standalone-jastudio.md`.
   - **Its configuration is the same at every start, in every checkout** (`HeadlessConfigDictSource`): JAStudio's
     defaults, except that the batches run on one thread per logical core. A setting changed while it runs, such as a
     sentence breakdown's setting toggled with its hotkey, is kept in memory only. It never reads Magnus's configuration,
-    the add-on folder's `user_files/configuration.json` (`ConfigurationFile`; Anki kept it in the add-on's `meta.json` until
-    2026-11-13): he toggles the sentence breakdown's settings from second to second as he
+    the source checkout's `user-files/configuration.json` (`ConfigurationFile`): he toggles the sentence breakdown's settings from second to second as he
     studies, so read at the start it made results depend on when the headless JAStudio was started (Magnus,
     2026-11-12). What he sees right now is the live JAStudio's to show.
-  - **The user files are a copy of its own** (`HeadlessUserFiles`), of the add-on's, made as it starts: the add-on's are
-    the live JAStudio's, where the window places and the workspace's state are saved.
-  - **Its UI runs on Avalonia's headless platform** (`HeadlessUI`, in `JAStudio.Mcp`), on a thread of its own, as the UI
-    inside Anki runs on one: windows open and are drawn as on a screen, but on none, for `render_window`. It has a
-    workspace window, created as inside Anki, whose tabs show their pages as images (`NoteTabImageView`), since a native
+  - **The user files are a copy of its own** (`HeadlessUserFiles`), of the source checkout's, made as it starts: the
+    source checkout's are its standalone JAStudio's, where the window places and the workspace's state are saved.
+  - **Its UI runs on Avalonia's headless platform** (`HeadlessUI`, in `JAStudio.Mcp`), on a thread of its own: windows
+    open and are drawn as on a screen, but on none, for `render_window`. It has a workspace window, created as in the
+    standalone JAStudio, whose tabs show their pages as images (`NoteTabImageView`), since a native
     web view needs a real window. A page takes the keys pressed on it as the web view's does: the note view shortcuts,
     such as those that toggle the sentence breakdown's settings, work with `press_keys`.
   - **Its screen** (`HeadlessScreen`) is what a person would see of that UI: the windows open and their popups, where
@@ -104,17 +104,16 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     every call after it would wait forever.
   - **Web pages are rendered by a headless browser** (`PlaywrightWebPageImages`): the installed Edge on Windows, Chrome
     elsewhere, driven by Playwright, muted, since card pages play their note's audio. Only the headless JAStudio
-    references Playwright, so its driver stays out of what Anki loads.
-  - **Its card server is its own** (`CardServer.StartOnAPortTheSystemPicks`), on a port the system picks, leaving alone
-    the port the card server inside Anki remembers.
+    references Playwright, so its driver stays out of the standalone JAStudio.
+  - **Its card server is its own** (`CardServer.StartOnAPortTheSystemPicks`), on a port the system picks.
   - **What needs Anki itself refuses with an exception:** changing a note's cards, and importing. Creating a note needs no
     Anki: it never creates a study-note. The note types for raw notes, which the import profiles window lists, it reads from the collection, as
-    JAStudio inside Anki does.
+    the standalone JAStudio does.
   - It loads the collection and starts the MCP server, on a port the system picks, announces it among the running
     JAStudios, then writes the server's address to standard output, and exits when the process it was told to live
     with, the gateway, exits.
-- **The live JAStudio, the one Magnus works in,** runs the same server (`LiveJAStudioMcpServer`), inside Anki (started
-  from `JAStudioAnkiAppRoot`) and in the standalone JAStudio (`StandaloneJAStudio`):
+- **The live JAStudio, the one Magnus works in,** runs the same server (`LiveJAStudioMcpServer`): the standalone JAStudio
+  (`StandaloneJAStudio`), and JAStudio inside Anki until 2026-12-02:
   - **It starts as the JAStudio starts, before the collection has loaded,** on a port the system picks, so that the
     tools that diagnose a load that fails are there when one does (Magnus, 2026-11-17). It stops as the JAStudio stops.
   - **Until a load of the collection has succeeded, the tools that read the notes answer with why there are none to use
@@ -123,9 +122,6 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     tools marked `WorksWithoutTheNotes` run anyway: `reload_the_collection`, `fast_forward_the_corpus_checkout`,
     `list_changed_notes`, `diff_the_changed_notes`, `describe_collection`, which says why too, `describe_memory` and
     `describe_what_the_heap_holds`.
-  - **Anki takes in the server's assemblies** because `JAStudio.Anki.PythonInterop` copies its NuGet assemblies to its
-    output (`CopyLocalLockFileAssemblies`), which `copy_runtime_binaries.py` copies Anki's runtime from. That added
-    exactly the MCP SDK's assemblies and `JAStudio.Mcp.dll`, and changed none Anki already had (checked 2026-11-09).
 - **Reloading** (`JPCollection.ReloadFromBackend`, and `ReloadFromBackendAfter`, which makes a change to the corpus
   checkout, such as the fast-forward, while the collection holds no notes):
   - **Each note whose file changed on disk is passed on as updated,** so what follows note updates catches up, such as
@@ -134,11 +130,11 @@ Four projects, plus each host's part, and the specifications of the tools, of th
   - **Notes added or deleted on disk** are loaded or dropped, but not passed on: an added note gets no Anki note, and a
     deleted note's Anki note stays. A change that adds or deletes notes is better made through JAStudio.
 - **`JAStudio.Mcp.Discovery`, the running JAStudios** (`RunningJAStudios`, 2026-11-13): every JAStudio announces its MCP
-  server there once it listens, and withdraws it as it stops (`JAStudioMcpServer.AnnounceAs`): inside Anki, standalone
-  and headless, built from any source checkout. Magnus: "Any running instance should turn up and be possible for you to
+  server there once it listens, and withdraws it as it stops (`JAStudioMcpServer.AnnounceAs`): standalone and
+  headless, built from any source checkout. Magnus: "Any running instance should turn up and be possible for you to
   connect to".
   - **What a JAStudio announces** (`RunningJAStudio`): what hosts it (`JAStudioHost`), its MCP server's address, its
-    corpus checkout and add-on folder, links followed, and its process: id and start time.
+    corpus checkout and the source checkout it was started on, links followed, and its process: id and start time.
   - **They're an object shared between processes,** Compze's `IInterprocessObject`: a memory-mapped file in
     `%LOCALAPPDATA%\JAStudio`, `running-jastudios.mmf`, which each process sees every change to at once, and whose every
     change wakes the processes waiting for one, holding no thread (`AwaitAChangeFromAsync`).
@@ -151,7 +147,8 @@ Four projects, plus each host's part, and the specifications of the tools, of th
   - **Every build reads and writes the announcements,** main's and every branch's, and every session's gateway. So
     their JSON only gains properties, and what a newer build announced that an older one doesn't know, the older one
     passes on as it was (`WhatANewerBuildAnnouncedToo`).
-  - It depends on nothing of JAStudio's: the gateway references it, and no other JAStudio assembly.
+  - It depends on nothing of JAStudio's. Of JAStudio's assemblies the gateway references only it and
+    `JAStudio.SourceCheckouts`, the layout of the source checkout it builds the headless JAStudio from.
 - **`JAStudio.Mcp.Gateway`, the MCP gateway:** the stdio MCP server Claude Code starts, `jastudio` in `.mcp.json`
   (until 2026-11-13 there were two, `jastudio-headless` and `jastudio-live`, each for one JAStudio):
   - **It connects to any running JAStudio, several at once** (`ConnectedJAStudios`), each under a name of its own, which
@@ -162,7 +159,7 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     started on: `anki-main`, `standalone-unidic`, `headless-main`. A second JAStudio with the same name gets a number:
     `headless-main-2`.
   - **Its own tools:** `list_the_running_jastudios`, `connect_to_jastudio` (by name, or with none, the JAStudio on the
-    source checkout's own corpus checkout, `src/jas_database`), `disconnect_from_jastudio`, and
+    source checkout's own corpus checkout, `corpus`), `disconnect_from_jastudio`, and
     `start_headless_jastudio` and `stop_headless_jastudio`, below.
   - **A connection follows its JAStudio through its restarts** (`JAStudioConnection`): when the JAStudio stops, its
     tools are withdrawn, and when it runs again, such as when Anki has restarted, they're offered again under the same
@@ -190,9 +187,9 @@ Four projects, plus each host's part, and the specifications of the tools, of th
   - **Each run's output** is logged in `%LOCALAPPDATA%\JAStudio\headless\logs`. A run that fails to start, or a build
     that fails, fails the tool call with the end of the log or the build's output.
   - **The default corpus checkout** depends on the source checkout (2026-11-12):
-    - **In a linked worktree of the source repository,** the worktree's own corpus checkout, `src/jas_database`, at the
-      commit its branch records. No JAStudio inside Anki works on it, and git keeps it in step with the branch.
-    - **In the main checkout,** whose `src/jas_database` JAStudio inside Anki works on, the headless JAStudio's own
+    - **In a linked worktree of the source repository,** the worktree's own corpus checkout, `corpus`, at the
+      commit its branch records, which git keeps in step with the branch.
+    - **In the main checkout,** whose `corpus` Magnus's standalone JAStudio works on, the headless JAStudio's own
       worktree of the corpus repository, next to the source checkout's worktrees:
       `C:\Dev\JAStudio.worktrees\headless-corpus` for `C:\Dev\JAStudio`. It's created the first time it's needed.
 

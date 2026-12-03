@@ -1,6 +1,5 @@
-[submodule "submodules/pythonnet-stub-generator"]
-	path = submodules/pythonnet-stub-generator
-	url = https://github.com/mlidbom/pythonnet-stub-generator.git
+# The corpus repository. Its name is the path it had until 2026-12-03, src/jas_database: git keeps each checkout's clone of it
+# under .git/modules/<name>, so a new name would leave the existing clones behind.
 [submodule "src/jas_database"]
-	path = src/jas_database
+	path = corpus
 	url = https://github.com/mlidbom/JAStudioData.git

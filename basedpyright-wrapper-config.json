@@ -1,17 +1,16 @@
 {
   "include": [
-    "src"
+    "anki-addon"
   ],
   "extraPaths": [
-    "src/jastudio_src",
-    "src/jaspythonutils_src"
+    "anki-addon/addon"
   ],
   "exclude": [
     "**/node_modules",
     "**/__pycache__",
     "**/.*",
-    "src/jas_database",
-    "src/jastudio_src/_lib/",
+    "corpus",
+    "anki-addon/addon/_lib/",
     "**venv/*"
   ],
   "ignore": [],

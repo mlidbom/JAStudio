@@ -23,16 +23,17 @@ branch = 'C:\Dev\JAStudio.wt2' }. Each is built first, as the MCP gateway builds
 made with: git worktree add --detach <folder> main
 
 .PARAMETER CorpusFolder
-The corpus checkout every run loads. By default that of the source checkout this script is in, src\jas_database.
+The corpus checkout every run loads. By default that of the source checkout this script is in, corpus.
 
 .PARAMETER CorpusFolderOf
 A corpus checkout of its own for some of the source checkouts, by their names in SourceCheckouts, such as
-@{ main = 'C:\Dev\JAStudio.worktrees\measuring-main\src\jas_database' }: for checkouts that can't load the same corpus checkout, as
+@{ main = 'C:\Dev\JAStudio.worktrees\measuring-main\corpus' }: for checkouts that can't load the same corpus checkout, as
 across a change to the format of the note files. The others load CorpusFolder. Each corpus checkout has its own load caches, which a
 cold run of a checkout deletes in its own. Check the two out at the same commit, and the comparison stays fair.
 
-.PARAMETER AddonFolder
-The add-on folder, with the user files, every run is started on. By default that of the source checkout this script is in, src.
+.PARAMETER UserFilesOf
+The source checkout whose user files every run copies. By default the source checkout this script is in. Builds from before 2026-12-03, which
+take an add-on folder instead, can't be compared with this script's version.
 
 .PARAMETER AnkiCollectionFile
 The collection the notes' studying statuses are read from. By default that of the Anki profile whose collection was written last.
@@ -44,7 +45,7 @@ param(
    [Parameter(Mandatory)] [System.Collections.IDictionary] $SourceCheckouts,
    [string] $CorpusFolder,
    [System.Collections.IDictionary] $CorpusFolderOf = @{},
-   [string] $AddonFolder,
+   [string] $UserFilesOf,
    [string] $AnkiCollectionFile,
    [int] $ColdRounds = 1,
    [int] $WarmRounds = 5,
@@ -56,14 +57,14 @@ $ErrorActionPreference = 'Stop'
 $checkouts = [ordered]@{}
 foreach($name in $SourceCheckouts.Keys) { $checkouts[$name] = (Resolve-Path $SourceCheckouts[$name]).Path }
 $thisCheckout = Split-Path $PSScriptRoot
-if(-not $CorpusFolder) { $CorpusFolder = Join-Path $thisCheckout 'src\jas_database' }
-if(-not $AddonFolder) { $AddonFolder = Join-Path $thisCheckout 'src' }
+if(-not $CorpusFolder) { $CorpusFolder = Join-Path $thisCheckout 'corpus' }
+if(-not $UserFilesOf) { $UserFilesOf = $thisCheckout }
 if(-not (Test-Path (Join-Path $CorpusFolder 'vocab'))) { throw "$CorpusFolder holds no notes: is it an initialized corpus checkout?" }
 if(-not $AnkiCollectionFile) { $AnkiCollectionFile = (Get-ChildItem (Join-Path $env:APPDATA 'Anki2\*\collection.anki2') | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName }
 New-Item -ItemType Directory -Force $LogFolder | Out-Null
 
 function Get-HeadlessHostDll([string] $checkout) {
-   $projectFolder = Join-Path $checkout 'src\src_dotnet\JAStudio.HeadlessHost'
+   $projectFolder = Join-Path $checkout 'src\JAStudio.HeadlessHost'
    $dll = Get-ChildItem (Join-Path $projectFolder 'bin\Debug') -Recurse -Filter 'JAStudio.HeadlessHost.dll' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
    if(-not $dll) { throw "No build of the headless JAStudio in $projectFolder" }
    $dll.FullName
@@ -105,7 +106,7 @@ function Measure-ALoad([string] $name, [string] $dll, [string] $kind, [int] $rou
    $corpus = Get-CorpusFolderOf $name
    if($kind -eq 'cold') { Remove-TheLoadCaches $corpus }
    $logFile = Join-Path $LogFolder "$name-$kind-$round.log"
-   $arguments = @("`"$dll`"", '--addon-folder', "`"$AddonFolder`"", '--corpus-folder', "`"$corpus`"", '--anki-collection-file', "`"$AnkiCollectionFile`"", '--mcp-server-port', '0', '--exit-with-process', $PID)
+   $arguments = @("`"$dll`"", '--source-checkout', "`"$UserFilesOf`"", '--corpus-folder', "`"$corpus`"", '--anki-collection-file', "`"$AnkiCollectionFile`"", '--mcp-server-port', '0', '--exit-with-process', $PID)
 
    $before = Get-ProcessorSecondsByProcess
    $stopwatch = [Diagnostics.Stopwatch]::StartNew()
@@ -149,7 +150,7 @@ foreach($corpus in @($CorpusFolder) + @($checkouts.Keys | ForEach-Object { Get-C
 $dlls = [ordered]@{}
 foreach($name in $checkouts.Keys) {
    Write-Host "Building $name's headless JAStudio ($($checkouts[$name]))"
-   dotnet build (Join-Path $checkouts[$name] 'src\src_dotnet\JAStudio.HeadlessHost\JAStudio.HeadlessHost.csproj') -c Debug -v quiet -nologo --disable-build-servers -nodeReuse:false | Out-Null
+   dotnet build (Join-Path $checkouts[$name] 'src\JAStudio.HeadlessHost\JAStudio.HeadlessHost.csproj') -c Debug -v quiet -nologo --disable-build-servers -nodeReuse:false | Out-Null
    if($LASTEXITCODE -ne 0) { throw "Building $name's headless JAStudio failed" }
    $dlls[$name] = Get-HeadlessHostDll $checkouts[$name]
 }

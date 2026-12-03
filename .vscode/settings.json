@@ -1,7 +1,7 @@
 {
     "terminal.integrated.rightClickBehavior": "default",
     "python.testing.pytestArgs": [
-        "src/tests"
+        "anki-addon/tests"
     ],
     "python.envFile": "${workspaceFolder}/.env",
     "python.terminal.useEnvFile": true,
@@ -14,31 +14,25 @@
     "python.terminal.activateEnvInCurrentTerminal": true,
     "search.exclude": {
         "**/language_services/english_dictionary/**": true,
-        "src/jas_database/**": true
+        "corpus/**": true
     },
     "files.exclude": {
-        "src/jas_database/**": true,
-        "submodules/pythonnet-stub-generator/**": true,
+        "corpus/**": true,
         "**/.idea/**": true,
-        "typings/**": true,
         "**/obj/**": true,
         "**/bin/**": true,
         "**/.run/**": true,
         "**/.ruff_cache/**": true,
-        "**/.pytest_cache/**": true,
-        "src/runtime_binaries/**": true
+        "**/.pytest_cache/**": true
     },
     "files.watcherExclude": {
-        "src/jas_database/**": true,
-        "submodules/pythonnet-stub-generator/**": true,
+        "corpus/**": true,
         "**/.idea/**": true,
-        "typings/**": true,
         "**/obj/**": true,
         "**/bin/**": true,
         "**/.run/**": true,
         "**/.ruff_cache/**": true,
-        "**/.pytest_cache/**": true,
-        "src/runtime_binaries/**": true
+        "**/.pytest_cache/**": true
     },
     "python.analysis.inlayHints.callArgumentNames": "all",
     "python.analysis.inlayHints.variableTypes": true,

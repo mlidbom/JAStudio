@@ -3,7 +3,7 @@
 **JAStudio's MCP server is Claude's UI into JAStudio, and one of the tools Claude develops with.** What that means is in
 the [collaboration rules](../01-universal-shared/001-collaboration-rules.md), under "The tools you develop with are
 yours, as a product": add to it, change it and redesign it without asking, tell Magnus afterwards, and commit it
-separately. Its design is in `dev_docs/jastudio-mcp.md`: one server, started live inside Anki or headless without it.
+separately. Its design is in `dev_docs/jastudio-mcp.md`: one server, in the standalone JAStudio or in a headless one.
 
 **Claude is the server's only user,** so its changes aren't put to Magnus to check off, in the unanswered list's changes
 made without asking, as no change to a tool he doesn't use himself is: a line in the report is enough (Magnus,

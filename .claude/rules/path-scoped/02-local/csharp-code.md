@@ -28,12 +28,8 @@ quick-fixes, so it is not documented here. This file holds only JAStudio's archi
 - Pure domain logic: no UI, Anki, or Python dependencies. Prefer dependency injection and immutable types
   (readonly properties, private setters).
 
-### Python interop — `JAStudio.PythonInterop`
-- The **only** layer that bridges C# ↔ Python. Expose clean C# APIs that hide pythonnet complexity; convert
-  Python exceptions to appropriate C# exceptions; document Python type mappings.
-
 ### Anki integration — `JAStudio.Anki`
-- C#-side Anki utilities. No direct pythonnet here — that belongs in PythonInterop.
+- C#-side Anki integration: Anki's functions, which JAStudio calls over HTTP, and Anki's collection database.
 
 ## NuGet packages
 

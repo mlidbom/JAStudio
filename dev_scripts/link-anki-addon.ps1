@@ -1,5 +1,5 @@
 #!/usr/bin/env pwsh
-# Repoints the Anki addon symlink to the src/ folder of the current worktree.
+# Repoints the Anki addon symlink to the anki-addon/addon folder of the current worktree.
 # Run from any worktree root (or it auto-detects from script location).
 # Requires elevated permissions (symlinks on Windows need admin or Developer Mode).
 
@@ -9,11 +9,11 @@ $ErrorActionPreference = "Stop"
 $WorkspaceRoot = Split-Path -Parent $PSScriptRoot  # script is in dev_scripts/, so parent is workspace root
 
 # If the script somehow ends up at the workspace root itself, use $PSScriptRoot
-if (-not (Test-Path (Join-Path $WorkspaceRoot "src"))) {
+if (-not (Test-Path (Join-Path $WorkspaceRoot "anki-addon"))) {
     $WorkspaceRoot = $PSScriptRoot
 }
 
-$SourceDir = Join-Path $WorkspaceRoot "src"
+$SourceDir = Join-Path $WorkspaceRoot "anki-addon" "addon"
 $AnkiAddonsDir = Join-Path $env:APPDATA "Anki2\addons21"
 $LinkPath = Join-Path $AnkiAddonsDir "jastudio_module"
 

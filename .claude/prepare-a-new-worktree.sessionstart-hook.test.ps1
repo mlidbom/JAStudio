@@ -17,8 +17,16 @@ $corpusScript = Join-Path $checkout 'dev_scripts/check-out-the-corpus.ps1'
 $worktree = Join-Path ([IO.Path]::GetTempPath()) "jastudio-new-worktree-$(Get-Random)"
 $failed = [Collections.Generic.List[string]]::new()
 
-# Git's bash, as Claude Code runs hooks with on Windows: there, bash on the PATH may be WSL's.
-$bash = if($IsWindows) { Join-Path (Split-Path (Split-Path (Get-Command git).Source)) 'bin/bash.exe' } else { 'bash' }
+# Git's bash, as Claude Code runs hooks with on Windows: there, bash on the PATH may be WSL's. The git on the PATH may be Git's cmd\git.exe or,
+# from Git Bash, its ucrt64\bin\git.exe, so bin\bash.exe is looked for in each folder above it.
+function Find-GitsBash {
+   for($folder = Split-Path (Get-Command git).Source; $folder; $folder = Split-Path $folder) {
+      $bash = Join-Path $folder 'bin/bash.exe'
+      if(Test-Path $bash) { return $bash }
+   }
+   throw "No bin\bash.exe in any folder above $((Get-Command git).Source)."
+}
+$bash = if($IsWindows) { Find-GitsBash } else { 'bash' }
 
 function Confirm-That([bool]$holds, [string]$what) {
    if($holds) { "  ok: $what" }
@@ -43,8 +51,7 @@ try {
    Confirm-That ($null -ne $venv -and $venv.LinkType -in 'Junction', 'SymbolicLink') 'venv is a link'
    Confirm-That ($null -ne $venv -and (Test-IsTheSameFolder $venv.LinkTarget (Join-Path $mainCheckout 'venv'))) "it links to the main checkout's venv"
    Confirm-That (Test-Path (Join-Path $worktree 'venv/pyvenv.cfg')) 'a venv is reached through it'
-   Confirm-That (Test-Path (Join-Path $worktree 'submodules/pythonnet-stub-generator/.git')) 'the stub-generator is checked out'
-   Confirm-That ($said -match 'Linked venv' -and $said -match 'Checked out the submodule') "it says what it did: $said"
+   Confirm-That ($said -match 'Linked venv') "it says what it did: $said"
    Confirm-That ($said -match 'check-out-the-corpus\.ps1') 'it says how to check out the corpus'
 
    "Another session starting there:"
@@ -54,8 +61,8 @@ try {
    Confirm-That ([string]::IsNullOrEmpty((Invoke-TheHookIn $mainCheckout))) 'it says nothing'
 
    if($AndTheCorpus) {
-      $corpus = Join-Path $worktree 'src/jas_database'
-      $recorded = (git -C $worktree ls-tree HEAD src/jas_database).Split()[2]
+      $corpus = Join-Path $worktree 'corpus'
+      $recorded = (git -C $worktree ls-tree HEAD corpus).Split()[2]
       $worktreesCorpusScript = Join-Path $worktree 'dev_scripts/check-out-the-corpus.ps1'
       Copy-Item $corpusScript $worktreesCorpusScript -Force
 
