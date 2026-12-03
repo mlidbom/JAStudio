@@ -14,23 +14,24 @@ using JAStudio.Core.Storage.Dto;
 namespace JAStudio.Core.Note.Vocabulary.Tevents;
 
 /// <summary>
-/// The tevent appliers apply only <c>PropertyUpdated</c> tevents, each the whole new value of one property. A domain tevent, such as<br/>
-/// <see cref="Question.Renamed"/>, is also the <c>PropertyUpdated</c> tevent it causes.
+/// Apart from <see cref="Cloned"/>, which gives a new vocab all its data at once, the tevent appliers apply only <see cref="PropertyUpdated"/><br/>
+/// tevents, each the whole new value of one property: the vocab's own, and its parts', such as <see cref="Question.PropertyUpdated"/>, which<br/>
+/// extend it. A domain tevent, such as <see cref="Question.Renamed"/>, is also the <see cref="PropertyUpdated"/> tevent it causes.
 /// </summary>
 public interface IVocabTevent : INoteTevent
 {
-   public new static class PropertyUpdated
+   public new interface PropertyUpdated : IVocabTevent, INoteTevent.PropertyUpdated
    {
-      public interface CorpusAnswer : IVocabTevent { string CorpusAnswer { get; } }
-      public interface Explanation : IVocabTevent { string Explanation { get; } }
-      public interface ExplanationLong : IVocabTevent { string ExplanationLong { get; } }
-      public interface Mnemonic : IVocabTevent { string Mnemonic { get; } }
-      public interface TechnicalNotes : IVocabTevent { string TechnicalNotes { get; } }
-      public interface References : IVocabTevent { string References { get; } }
-      public interface Readings : IVocabTevent { IReadOnlyList<string> Readings { get; } }
-      public interface Audio : IVocabTevent { IReadOnlyList<AudioReference> Audio { get; } }
-      public interface Images : IVocabTevent { IReadOnlyList<ImageReference> Images { get; } }
-      public interface PartsOfSpeech : IVocabTevent { IReadOnlyList<PartOfSpeech> PartsOfSpeech { get; } }
+      public interface CorpusAnswer : PropertyUpdated { new string CorpusAnswer { get; } }
+      public interface Explanation : PropertyUpdated { new string Explanation { get; } }
+      public interface ExplanationLong : PropertyUpdated { new string ExplanationLong { get; } }
+      public interface Mnemonic : PropertyUpdated { new string Mnemonic { get; } }
+      public interface TechnicalNotes : PropertyUpdated { new string TechnicalNotes { get; } }
+      public interface References : PropertyUpdated { new string References { get; } }
+      public interface Readings : PropertyUpdated { new IReadOnlyList<string> Readings { get; } }
+      public interface Audio : PropertyUpdated { new IReadOnlyList<AudioReference> Audio { get; } }
+      public interface Images : PropertyUpdated { new IReadOnlyList<ImageReference> Images { get; } }
+      public interface PartsOfSpeech : PropertyUpdated { new IReadOnlyList<PartOfSpeech> PartsOfSpeech { get; } }
    }
 
    public interface Created : IVocabTevent, ITaggregateCreatedTevent, Question.PropertyUpdated.Text;
@@ -56,10 +57,10 @@ public interface IVocabTevent : INoteTevent
 
    public interface Question : IVocabTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : Question, IVocabTevent.PropertyUpdated
       {
-         public interface Text : Question { string Text { get; } }
-         public interface Disambiguation : Question { string Disambiguation { get; } }
+         public interface Text : PropertyUpdated { new string Text { get; } }
+         public interface Disambiguation : PropertyUpdated { new string Disambiguation { get; } }
       }
 
       /// <remarks>Carries the old name, which nothing else has inside the unit of work: the vocab read there is its own copy, already renamed.</remarks>
@@ -71,30 +72,30 @@ public interface IVocabTevent : INoteTevent
 
    public interface SourceData : IVocabTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : SourceData, IVocabTevent.PropertyUpdated
       {
-         public interface Answer : SourceData { string Answer { get; } }
-         public interface Mnemonic : SourceData { string Mnemonic { get; } }
-         public interface ReadingMnemonic : SourceData { string ReadingMnemonic { get; } }
-         public interface Audio : SourceData { IReadOnlyList<AudioReference> Audio { get; } }
-         public interface Images : SourceData { IReadOnlyList<ImageReference> Images { get; } }
+         public interface Answer : PropertyUpdated { new string Answer { get; } }
+         public new interface Mnemonic : PropertyUpdated { new string Mnemonic { get; } }
+         public interface ReadingMnemonic : PropertyUpdated { new string ReadingMnemonic { get; } }
+         public new interface Audio : PropertyUpdated { new IReadOnlyList<AudioReference> Audio { get; } }
+         public new interface Images : PropertyUpdated { new IReadOnlyList<ImageReference> Images { get; } }
       }
    }
 
    public interface MetaData : IVocabTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : MetaData, IVocabTevent.PropertyUpdated
       {
-         public interface SentenceCount : MetaData { int SentenceCount { get; } }
+         public interface SentenceCount : PropertyUpdated { new int SentenceCount { get; } }
       }
    }
 
    public interface CompoundParts : IVocabTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : CompoundParts, IVocabTevent.PropertyUpdated
       {
-         public interface Primary : CompoundParts { IReadOnlyList<WordReference> Primary { get; } }
-         public interface EnteredAlternatives : CompoundParts { IReadOnlySet<WordReference> EnteredAlternatives { get; } }
+         public interface Primary : PropertyUpdated { new IReadOnlyList<WordReference> Primary { get; } }
+         public interface EnteredAlternatives : PropertyUpdated { new IReadOnlySet<WordReference> EnteredAlternatives { get; } }
       }
    }
 
@@ -110,11 +111,11 @@ public interface IVocabTevent : INoteTevent
    /// </remarks>
    public interface RelatedVocab : IVocabTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : RelatedVocab, IVocabTevent.PropertyUpdated
       {
-         public interface ErgativeTwins : RelatedVocab
+         public interface ErgativeTwins : PropertyUpdated
          {
-            IReadOnlySet<WordReference> ErgativeTwins { get; }
+            new IReadOnlySet<WordReference> ErgativeTwins { get; }
 
             public interface Added : ErgativeTwins { WordReference Word { get; } }
             public interface Removed : ErgativeTwins { WordReference Word { get; } }
@@ -122,9 +123,9 @@ public interface IVocabTevent : INoteTevent
             public interface RemovedAsTheMirrorOf : ErgativeTwins { WordReference Word { get; } }
          }
 
-         public interface Synonyms : RelatedVocab
+         public interface Synonyms : PropertyUpdated
          {
-            IReadOnlySet<WordReference> Synonyms { get; }
+            new IReadOnlySet<WordReference> Synonyms { get; }
 
             public interface Added : Synonyms { WordReference Word { get; } }
             public interface Removed : Synonyms { WordReference Word { get; } }
@@ -132,17 +133,17 @@ public interface IVocabTevent : INoteTevent
             public interface RemovedAsTheMirrorOf : Synonyms { WordReference Word { get; } }
          }
 
-         public interface PerfectSynonyms : RelatedVocab
+         public interface PerfectSynonyms : PropertyUpdated
          {
-            IReadOnlySet<WordReference> PerfectSynonyms { get; }
+            new IReadOnlySet<WordReference> PerfectSynonyms { get; }
 
             public interface Added : PerfectSynonyms { WordReference Word { get; } }
             public interface Removed : PerfectSynonyms { WordReference Word { get; } }
          }
 
-         public interface Antonyms : RelatedVocab
+         public interface Antonyms : PropertyUpdated
          {
-            IReadOnlySet<WordReference> Antonyms { get; }
+            new IReadOnlySet<WordReference> Antonyms { get; }
 
             public interface Added : Antonyms { WordReference Word { get; } }
             public interface Removed : Antonyms { WordReference Word { get; } }
@@ -150,9 +151,9 @@ public interface IVocabTevent : INoteTevent
             public interface RemovedAsTheMirrorOf : Antonyms { WordReference Word { get; } }
          }
 
-         public interface SeeAlso : RelatedVocab
+         public interface SeeAlso : PropertyUpdated
          {
-            IReadOnlySet<WordReference> SeeAlso { get; }
+            new IReadOnlySet<WordReference> SeeAlso { get; }
 
             public interface Added : SeeAlso { WordReference Word { get; } }
             public interface Removed : SeeAlso { WordReference Word { get; } }
@@ -160,36 +161,36 @@ public interface IVocabTevent : INoteTevent
             public interface RemovedAsTheMirrorOf : SeeAlso { WordReference Word { get; } }
          }
 
-         public interface DerivedFrom : RelatedVocab { WordReference? DerivedFrom { get; } }
-         public interface ConfusedWith : RelatedVocab { IReadOnlySet<WordReference> ConfusedWith { get; } }
+         public interface DerivedFrom : PropertyUpdated { new WordReference? DerivedFrom { get; } }
+         public interface ConfusedWith : PropertyUpdated { new IReadOnlySet<WordReference> ConfusedWith { get; } }
       }
    }
 
    public interface Register : IVocabTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : Register, IVocabTevent.PropertyUpdated
       {
-         public interface NamesOfTheSetFlags : Register { IReadOnlyList<string> NamesOfTheSetFlags { get; } }
+         public interface NamesOfTheSetFlags : PropertyUpdated { new IReadOnlyList<string> NamesOfTheSetFlags { get; } }
       }
    }
 
    public interface UsuallyWrittenInKana : IVocabTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : UsuallyWrittenInKana, IVocabTevent.PropertyUpdated
       {
-         public interface Decision : UsuallyWrittenInKana { UsuallyWrittenInKanaDecision Decision { get; } }
+         public interface Decision : PropertyUpdated { new UsuallyWrittenInKanaDecision Decision { get; } }
       }
    }
 
    public interface MatchingConfiguration : IVocabTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : MatchingConfiguration, IVocabTevent.PropertyUpdated
       {
-         public interface NamesOfTheSetFlags : MatchingConfiguration { IReadOnlyList<string> NamesOfTheSetFlags { get; } }
-         public interface DictionaryFormStart : MatchingConfiguration { RequireForbidChoice DictionaryFormStart { get; } }
-         public interface YieldLastToken : MatchingConfiguration { RequireForbidChoice YieldLastToken { get; } }
-         public interface YieldToSurface : MatchingConfiguration { IReadOnlyList<string> YieldToSurface { get; } }
-         public interface MatchCondition : MatchingConfiguration { AllOfGroup<CandidateWordVariant> MatchCondition { get; } }
+         public interface NamesOfTheSetFlags : PropertyUpdated { new IReadOnlyList<string> NamesOfTheSetFlags { get; } }
+         public interface DictionaryFormStart : PropertyUpdated { new RequireForbidChoice DictionaryFormStart { get; } }
+         public interface YieldLastToken : PropertyUpdated { new RequireForbidChoice YieldLastToken { get; } }
+         public interface YieldToSurface : PropertyUpdated { new IReadOnlyList<string> YieldToSurface { get; } }
+         public interface MatchCondition : PropertyUpdated { new AllOfGroup<CandidateWordVariant> MatchCondition { get; } }
       }
 
       /// <summary>
@@ -204,11 +205,11 @@ public interface IVocabTevent : INoteTevent
 
    public interface Forms : IVocabTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : Forms, IVocabTevent.PropertyUpdated
       {
-         public interface EnteredForms : Forms
+         public interface EnteredForms : PropertyUpdated
          {
-            IReadOnlyList<EnteredForm> EnteredForms { get; }
+            new IReadOnlyList<EnteredForm> EnteredForms { get; }
 
             public interface Added : EnteredForms { string Form { get; } }
             public interface Removed : EnteredForms { string Form { get; } }

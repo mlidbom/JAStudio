@@ -11,8 +11,8 @@ using JAStudio.Core.Note.Vocabulary;
 namespace JAStudio.Core.Note.KanjiTevents;
 
 /// <summary>
-/// The tevent appliers apply only <c>PropertyUpdated</c> tevents, each the whole new value of one property, as a vocab's do
-/// (<see cref="Vocabulary.Tevents.IVocabTevent"/>).
+/// Apart from <see cref="Created"/>, which gives a kanji its character, the tevent appliers apply only <see cref="PropertyUpdated"/> tevents, each<br/>
+/// the whole new value of one property, as a vocab's do (<see cref="Vocabulary.Tevents.IVocabTevent"/>).
 /// </summary>
 /// <remarks>
 /// A kanji's relationship to other kanji goes both ways (<see cref="KanjiRelationships.MutualKanjiRelationship"/>), and publishes the kanji it changed,<br/>
@@ -22,17 +22,17 @@ namespace JAStudio.Core.Note.KanjiTevents;
 /// </remarks>
 public interface IKanjiTevent : INoteTevent
 {
-   public new static class PropertyUpdated
+   public new interface PropertyUpdated : IKanjiTevent, INoteTevent.PropertyUpdated
    {
-      public interface CorpusAnswer : IKanjiTevent { string CorpusAnswer { get; } }
-      public interface Mnemonic : IKanjiTevent { string Mnemonic { get; } }
-      public interface KanjiReferences : IKanjiTevent { string KanjiReferences { get; } }
-      public interface Radicals : IKanjiTevent { IReadOnlyList<string> Radicals { get; } }
-      public interface PrimaryVocab : IKanjiTevent { IReadOnlyList<WordReference> PrimaryVocab { get; } }
+      public interface CorpusAnswer : PropertyUpdated { new string CorpusAnswer { get; } }
+      public interface Mnemonic : PropertyUpdated { new string Mnemonic { get; } }
+      public interface KanjiReferences : PropertyUpdated { new string KanjiReferences { get; } }
+      public interface Radicals : PropertyUpdated { new IReadOnlyList<string> Radicals { get; } }
+      public interface PrimaryVocab : PropertyUpdated { new IReadOnlyList<WordReference> PrimaryVocab { get; } }
 
-      public interface SimilarMeaning : IKanjiTevent
+      public interface SimilarMeaning : PropertyUpdated
       {
-         IReadOnlyList<string> SimilarMeaning { get; }
+         new IReadOnlyList<string> SimilarMeaning { get; }
 
          public interface Added : SimilarMeaning { string Kanji { get; } }
          public interface Removed : SimilarMeaning { string Kanji { get; } }
@@ -40,9 +40,9 @@ public interface IKanjiTevent : INoteTevent
          public interface RemovedAsTheMirrorOf : SimilarMeaning { string Kanji { get; } }
       }
 
-      public interface ConfusedWith : IKanjiTevent
+      public interface ConfusedWith : PropertyUpdated
       {
-         IReadOnlyList<string> ConfusedWith { get; }
+         new IReadOnlyList<string> ConfusedWith { get; }
 
          public interface Added : ConfusedWith { string Kanji { get; } }
          public interface Removed : ConfusedWith { string Kanji { get; } }
@@ -50,7 +50,7 @@ public interface IKanjiTevent : INoteTevent
          public interface RemovedAsTheMirrorOf : ConfusedWith { string Kanji { get; } }
       }
 
-      public interface Images : IKanjiTevent { IReadOnlyList<ImageReference> Images { get; } }
+      public interface Images : PropertyUpdated { new IReadOnlyList<ImageReference> Images { get; } }
    }
 
    /// <remarks>Carries the kanji's question, its character, which no tevent changes: a kanji with another character is another kanji.</remarks>
@@ -60,23 +60,23 @@ public interface IKanjiTevent : INoteTevent
 
    public interface Readings : IKanjiTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : Readings, IKanjiTevent.PropertyUpdated
       {
-         public interface On : Readings { IReadOnlyList<KanjiReading> On { get; } }
-         public interface Kun : Readings { IReadOnlyList<KanjiReading> Kun { get; } }
-         public interface Nanori : Readings { IReadOnlyList<KanjiReading> Nanori { get; } }
+         public interface On : PropertyUpdated { new IReadOnlyList<KanjiReading> On { get; } }
+         public interface Kun : PropertyUpdated { new IReadOnlyList<KanjiReading> Kun { get; } }
+         public interface Nanori : PropertyUpdated { new IReadOnlyList<KanjiReading> Nanori { get; } }
       }
    }
 
    public interface SourceData : IKanjiTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : SourceData, IKanjiTevent.PropertyUpdated
       {
-         public interface Answer : SourceData { string Answer { get; } }
-         public interface MeaningMnemonic : SourceData { string MeaningMnemonic { get; } }
-         public interface ReadingMnemonic : SourceData { string ReadingMnemonic { get; } }
-         public interface MeaningInfo : SourceData { string MeaningInfo { get; } }
-         public interface ReadingInfo : SourceData { string ReadingInfo { get; } }
+         public interface Answer : PropertyUpdated { new string Answer { get; } }
+         public interface MeaningMnemonic : PropertyUpdated { new string MeaningMnemonic { get; } }
+         public interface ReadingMnemonic : PropertyUpdated { new string ReadingMnemonic { get; } }
+         public interface MeaningInfo : PropertyUpdated { new string MeaningInfo { get; } }
+         public interface ReadingInfo : PropertyUpdated { new string ReadingInfo { get; } }
       }
    }
 }
