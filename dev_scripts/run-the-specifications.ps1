@@ -26,7 +26,7 @@ shows here when it came.
 How many times to run the suite in a row. 1 by default.
 
 .PARAMETER Filter
-A filter for dotnet test, such as "FullyQualifiedName~When_following_Ankis_lifecycle", to run only those specifications.
+A filter for dotnet test, such as "FullyQualifiedName~When_JAStudio_calls_Anki_over_HTTP", to run only those specifications.
 
 .PARAMETER NoBuild
 Runs the specifications as last built, without building first.
