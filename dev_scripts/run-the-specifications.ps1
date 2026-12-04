@@ -98,7 +98,9 @@ function Read-TheResults([string] $folder, [string] $project) {
 
 function Invoke-TheBuild {
    Write-Host 'Building...' -ForegroundColor Cyan
-   & dotnet build $Solution --verbosity quiet | Where-Object { $_ -match ': error ' } | ForEach-Object { Write-Host "  $_" }
+   # At most 8 of MSBuild's worker nodes, not one for each logical processor: JAStudio builds no slower with 8, and the processors it
+   # leaves go to the other builds on the machine (timed 2026-11-29).
+   & dotnet build $Solution --verbosity quiet -maxCpuCount:8 | Where-Object { $_ -match ': error ' } | ForEach-Object { Write-Host "  $_" }
    if($LASTEXITCODE -ne 0) { throw "The build of $Solution failed." }
 }
 

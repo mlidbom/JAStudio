@@ -16,8 +16,10 @@ Push-Location $ScriptDir
 try {
     # 1. Build .NET, every project compiled: an incremental build skips the projects that didn't change, and with them their warnings,
     #    so a warning could stand in the code while the build reported none. It costs about 6 seconds (1.8 s against 7.5 s, 2026-11-18).
+    #    At most 8 of MSBuild's worker nodes, not one for each logical processor: JAStudio builds no slower with 8, and the
+    #    processors it leaves go to the other builds on the machine (timed 2026-11-29).
     Write-Host "`n=== Building .NET ($Configuration) ===" -ForegroundColor Cyan
-    dotnet build "JAStudio.slnx" -c $Configuration --no-incremental
+    dotnet build "JAStudio.slnx" -c $Configuration --no-incremental -maxCpuCount:8
     if ($LASTEXITCODE -ne 0) { throw "dotnet build failed" }
 
     # 2. Run basedpyright
