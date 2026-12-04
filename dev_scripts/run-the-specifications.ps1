@@ -47,7 +47,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $Checkout = Split-Path -Parent $PSScriptRoot
 $Solution = Join-Path $Checkout 'JAStudio.slnx'
-$RunFolder = Join-Path $Checkout ".spec-runs\$(Get-Date -Format 'yyyy-MM-dd_HH-mm-ss')"
+$SpecRuns = Join-Path $Checkout '.spec-runs'
+$RunFolder = Join-Path $SpecRuns (Get-Date -Format 'yyyy-MM-dd_HH-mm-ss')
 $TrxNamespace = @{ trx = 'http://microsoft.com/schemas/VisualStudio/TeamTest/2010' }
 
 <# The solution's specification projects, by their project files: each one whose name ends in Specifications. #>
@@ -63,13 +64,25 @@ function Get-ProcessorSecondsByProcess {
    $seconds
 }
 
+<# Each running process's id and command line. On Windows in one query for them all, where PowerShell's CommandLine property of a process
+   asks Windows for that process's alone; elsewhere, such as on CI's Linux, by that property. A process that exits while it's read is left
+   out. #>
+function Get-TheCommandLineOfEachProcess {
+   if($IsWindows) {
+      return Get-CimInstance Win32_Process | ForEach-Object { [pscustomobject]@{ Id = [int]$_.ProcessId; CommandLine = $_.CommandLine } }
+   }
+   foreach($process in Get-Process) {
+      try { [pscustomobject]@{ Id = $process.Id; CommandLine = $process.CommandLine } } catch { }
+   }
+}
+
 <# The processes that aren't this run's: neither this script nor a process whose command line names this checkout, as the specifications'
    test hosts and the builds do. A process of this run that exited before the end isn't seen, nor counted. The compiler server, VBCSCompiler,
    serves every build on the machine, this run's own too, so in a run that builds, much of its time may be this run's. #>
 function Get-TheRestOfTheMachine($before, $after) {
    $ours = @{ [int]$PID = $true }
-   foreach($process in Get-CimInstance Win32_Process) {
-      if($process.CommandLine -and $process.CommandLine.IndexOf($Checkout, [StringComparison]::OrdinalIgnoreCase) -ge 0) { $ours[[int]$process.ProcessId] = $true }
+   foreach($process in Get-TheCommandLineOfEachProcess) {
+      if($process.CommandLine -and $process.CommandLine.IndexOf($Checkout, [StringComparison]::OrdinalIgnoreCase) -ge 0) { $ours[$process.Id] = $true }
    }
    foreach($id in $after.Keys) {
       if($ours.ContainsKey($id)) { continue }
@@ -190,7 +203,7 @@ function Write-TheReport($runs) {
 
    $report = Join-Path $RunFolder 'report.md'
    Set-Content -LiteralPath $report -Value $lines -Encoding utf8
-   Copy-Item $report (Join-Path $Checkout '.spec-runs\latest-report.md')
+   Copy-Item $report (Join-Path $SpecRuns 'latest-report.md')
    $report
 }
 
