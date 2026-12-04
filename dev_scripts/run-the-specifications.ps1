@@ -13,7 +13,8 @@ output gives only its name.
 A specification project that leaves no results is named in the report, and fails the run unless -Filter is given, under which a
 project may have no specification the filter matches. A single dotnet test of the whole solution would write every project's TRX file
 to one folder, named by the second the project's run started, and projects starting in the same second overwrote each other's
-files: a run reported 4 of the 8 projects and didn't say so.
+files: a run reported 4 of the 8 projects and didn't say so. A project whose dotnet test fails with no failed specification in its
+results, as when its test host crashes, is named too, and fails the run, filter or not.
 
 With -Times, it runs the suite that many times in a row, building only before the first, and the report says how many of the
 runs each failing specification failed in: the way to hunt a flaky one, and to confirm a fix to it under load.
@@ -118,7 +119,8 @@ function Invoke-TheBuild {
 }
 
 <# Runs each specification project's specifications at once, each writing its results to a folder of its own under $folder, named after
-   the project. #>
+   the project. Returns each project's dotnet test exit code: not 0 when a specification failed, nor when the run failed outside any, as
+   when its test host crashed; 0 when the filter matched nothing in the project. #>
 function Invoke-TheSpecificationProjects([string] $folder) {
    $SpecificationProjects | ForEach-Object -ThrottleLimit $SpecificationProjects.Count -Parallel {
       $arguments = @('test', $_.FullName, '--no-build', '--verbosity', 'quiet', '--logger', 'trx', '--results-directory', (Join-Path $using:folder $_.BaseName))
@@ -126,8 +128,9 @@ function Invoke-TheSpecificationProjects([string] $folder) {
       $project = $_.BaseName
       # Standard error too, into the pipeline: dotnet test writes each failure's line there, and under $ErrorActionPreference = 'Stop' a line on
       # the error stream ended the whole run at the first failure, with no report.
-      & dotnet @arguments 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -match '^\s*(Passed!|Failed!)' -or $_ -match 'error' } | ForEach-Object { "  ${project}: $($_.Trim())" }
-   } | ForEach-Object { Write-Host $_ }
+      & dotnet @arguments 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -match '^\s*(Passed!|Failed!)' -or $_ -match 'error|aborted|crashed' } | ForEach-Object { "  ${project}: $($_.Trim())" }
+      [pscustomobject]@{ Project = $project; ExitCode = $LASTEXITCODE }
+   } | ForEach-Object { if($_ -is [string]) { Write-Host $_ } else { $_ } }
 }
 
 function Invoke-ARun([int] $number) {
@@ -135,20 +138,23 @@ function Invoke-ARun([int] $number) {
    Write-Host "Run $number of $Times..." -ForegroundColor Cyan
    $before = Get-ProcessorSecondsByProcess
    $stopwatch = [Diagnostics.Stopwatch]::StartNew()
-   Invoke-TheSpecificationProjects $folder
+   $exitCodes = @(Invoke-TheSpecificationProjects $folder)
    $seconds = $stopwatch.Elapsed.TotalSeconds
    $others = @(Get-TheRestOfTheMachine $before (Get-ProcessorSecondsByProcess))
 
    $results = @($SpecificationProjects | ForEach-Object { Read-TheResults (Join-Path $folder $_.BaseName) $_.BaseName })
    $projectsWithResults = @($results | ForEach-Object Project | Select-Object -Unique)
+   $failures = @($results | Where-Object Outcome -ne 'Passed' | Where-Object Outcome -ne 'NotExecuted')
+   $projectsWithFailures = @($failures | ForEach-Object Project | Select-Object -Unique)
    [pscustomobject]@{
-      Number                = $number
-      Seconds               = [math]::Round($seconds, 1)
-      Results               = $results
-      ProjectsWithNoResults = @($SpecificationProjects | ForEach-Object BaseName | Where-Object { $_ -notin $projectsWithResults })
-      Failures              = @($results | Where-Object Outcome -ne 'Passed' | Where-Object Outcome -ne 'NotExecuted')
-      OtherProcessorSeconds = [math]::Round(($others | Measure-Object Seconds -Sum).Sum, 1)
-      OthersUsingTheMost    = ($others | Sort-Object Seconds -Descending | Select-Object -First 5 | ForEach-Object { "$($_.Name) $([math]::Round($_.Seconds, 1)) s" }) -join ', '
+      Number                                 = $number
+      Seconds                                = [math]::Round($seconds, 1)
+      Results                                = $results
+      ProjectsWithNoResults                  = @($SpecificationProjects | ForEach-Object BaseName | Where-Object { $_ -notin $projectsWithResults })
+      Failures                               = $failures
+      ProjectsFailingOutsideAnySpecification = @($exitCodes | Where-Object { $_.ExitCode -ne 0 -and $_.Project -notin $projectsWithFailures } | ForEach-Object Project)
+      OtherProcessorSeconds                  = [math]::Round(($others | Measure-Object Seconds -Sum).Sum, 1)
+      OthersUsingTheMost                     = ($others | Sort-Object Seconds -Descending | Select-Object -First 5 | ForEach-Object { "$($_.Name) $([math]::Round($_.Seconds, 1)) s" }) -join ', '
    }
 }
 
@@ -159,12 +165,20 @@ function Write-TheReport($runs) {
    $lines.Add('')
    $runsDone = if($runs.Count -eq 1) { '1 run of the suite' } else { "$($runs.Count) runs of the suite" }
    $filtered = if($Filter) { ', filtered by ' + [char]96 + $Filter + [char]96 } else { '' }
-   $outcome = if($failing.Count -eq 0) { 'Every specification passed.' } elseif($failing.Count -eq 1) { '1 specification failed.' } else { "$($failing.Count) specifications failed." }
+   $failedOutsideAnySpecification = @($runs | ForEach-Object { $_.ProjectsFailingOutsideAnySpecification } | Select-Object -Unique)
+   $outcome = if($failing.Count -eq 1) { '1 specification failed.' }
+              elseif($failing.Count -gt 1) { "$($failing.Count) specifications failed." }
+              elseif($failedOutsideAnySpecification.Count -gt 0) { 'No specification failed, but a project failed outside any.' }
+              else { 'Every specification passed.' }
    $lines.Add("$runsDone$filtered, in $Checkout. $outcome")
    $leftNoResults = @($runs | ForEach-Object { $_.ProjectsWithNoResults } | Select-Object -Unique)
    if($leftNoResults.Count -gt 0) {
       $lines.Add('')
       $lines.Add("**Specification projects that left no results** in at least one run: $($leftNoResults -join ', ').")
+   }
+   if($failedOutsideAnySpecification.Count -gt 0) {
+      $lines.Add('')
+      $lines.Add("**Specification projects that failed outside any specification**, as when a test host crashed, in at least one run: $($failedOutsideAnySpecification -join ', ').")
    }
    if($failing.Count -gt 0) {
       $lines.Add('')
@@ -180,6 +194,10 @@ function Write-TheReport($runs) {
       if($run.ProjectsWithNoResults.Count -gt 0) {
          $why = if($Filter) { 'no specification in them matched the filter, or they failed before running any' } else { 'they failed before running any specification' }
          $lines.Add("**Left no results:** $($run.ProjectsWithNoResults -join ', '): $why.")
+         $lines.Add('')
+      }
+      if($run.ProjectsFailingOutsideAnySpecification.Count -gt 0) {
+         $lines.Add("**Failed outside any specification:** $($run.ProjectsFailingOutsideAnySpecification -join ', '): dotnet test failed with no failed specification in the results, as when a test host crashed. The console output says why.")
          $lines.Add('')
       }
       $lines.Add('| Project | Passed | Failed |')
@@ -215,10 +233,13 @@ $failed = @($runs | ForEach-Object { $_.Failures })
 $failedOnes = @($failed | Group-Object Name).Count
 $projectsLeavingNoResults = @($runs | ForEach-Object { $_.ProjectsWithNoResults } | Select-Object -Unique)
 $missingResultsFail = $projectsLeavingNoResults.Count -gt 0 -and -not $Filter
+$failedOutsideAnySpecification = @($runs | ForEach-Object { $_.ProjectsFailingOutsideAnySpecification } | Select-Object -Unique)
+$passed = $failed.Count -eq 0 -and $failedOutsideAnySpecification.Count -eq 0 -and -not $missingResultsFail
 Write-Host ''
-if($failed.Count -eq 0) { Write-Host "Every specification passed in $Times run$(if($Times -ne 1) { 's' })." -ForegroundColor Green }
-elseif($failedOnes -eq 1) { Write-Host '1 specification failed: see the report.' -ForegroundColor Red }
-else { Write-Host "$failedOnes specifications failed: see the report." -ForegroundColor Red }
+if($failedOnes -eq 1) { Write-Host '1 specification failed: see the report.' -ForegroundColor Red }
+elseif($failedOnes -gt 1) { Write-Host "$failedOnes specifications failed: see the report." -ForegroundColor Red }
+if($failedOutsideAnySpecification.Count -gt 0) { Write-Host "Failed outside any specification, as when a test host crashed: $($failedOutsideAnySpecification -join ', ')." -ForegroundColor Red }
 if($projectsLeavingNoResults.Count -gt 0) { Write-Host "Left no results: $($projectsLeavingNoResults -join ', ')." -ForegroundColor $(if($missingResultsFail) { 'Red' } else { 'Yellow' }) }
+if($passed) { Write-Host "Every specification passed in $Times run$(if($Times -ne 1) { 's' })." -ForegroundColor Green }
 Write-Host "Report: $report"
-exit $(if($failed.Count -eq 0 -and -not $missingResultsFail) { 0 } else { 1 })
+exit $(if($passed) { 0 } else { 1 })
