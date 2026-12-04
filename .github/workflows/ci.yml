@@ -38,12 +38,17 @@ jobs:
       - name: Setup dev environment
         run: ./setup-dev.sh
 
-      - name: Run .NET tests
-        run: >
-          dotnet test JAStudio.slnx
-          --verbosity quiet
-          --logger "console;verbosity=minimal"
-          --filter "FullyQualifiedName!~BulkLoaderTests"
+      # Each specification project runs in a dotnet test of its own: dotnet test of the solution never ran the projects that reference a
+      # project whose specifications failed, so one failure in Core's hid whether those of UI, UI.Views, Web and Mcp passed.
+      - name: Run the .NET specifications
+        shell: pwsh
+        run: ./dev_scripts/run-the-specifications.ps1 -NoBuild -Filter "FullyQualifiedName!~BulkLoaderTests"
+
+      # The report gives each failing specification's message and stack trace, which dotnet test's console output leaves out.
+      - name: Show the specifications' report
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f .spec-runs/latest-report.md ]; then cat .spec-runs/latest-report.md >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Run Python tests
         run: |

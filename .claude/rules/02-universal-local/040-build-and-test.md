@@ -5,8 +5,7 @@ Always use `venv\Scripts\python.exe` (not bare `python`) — the venv is require
 | Task | Command |
 |---|---|
 | Fast .NET build (iteration) | `dotnet build JAStudio.slnx -c Debug` |
-| .NET tests | `dotnet test JAStudio.slnx --verbosity quiet` |
-| The specifications, keeping each failure's message and stack trace | `.\dev_scripts\run-the-specifications.ps1` (`-Times N` to hunt a flaky one) |
+| .NET tests: the specifications, keeping each failure's message and stack trace | `.\dev_scripts\run-the-specifications.ps1` (`-Times N` to hunt a flaky one) |
 | Python tests | `venv\Scripts\python.exe -m pytest` |
 | Lint Python (autofix) | `venv\Scripts\ruff.exe check --fix` |
 | Full validation (Definition of Done) | `.\full-build.ps1` |
@@ -24,10 +23,15 @@ the lint configuration allows on purpose (E701).
 A task that changes code, or anything the build or the tests read, isn't complete until:
 
 - `.\full-build.ps1` succeeds end-to-end: .NET build clean, **0 basedpyright errors**, `ruff check` clean.
-- All .NET tests pass (`dotnet test JAStudio.slnx`).
+- All .NET tests pass (`.\dev_scripts\run-the-specifications.ps1`).
 - All Python tests pass (`pytest`).
 
 A change to documents alone, or to comments alone, needs none of it.
+
+Don't run the .NET tests as `dotnet test JAStudio.slnx`: when a project's specifications fail, it never runs the projects
+that reference that project, and says nothing of them. One failure in Core's specifications hid UI's, UI.Views', Web's and
+Mcp's, 1,053 specifications (2026-12-04). `run-the-specifications.ps1` runs each project in a `dotnet test` of its own,
+as CI does.
 
 ## Python type checking
 

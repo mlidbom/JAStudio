@@ -34,17 +34,17 @@ This script will:
 
 **Quick commands:**
 ```powershell
-dotnet build JAStudio.slnx -c Debug   # Fast .NET build
-dotnet test JAStudio.slnx             # .NET tests
-venv\Scripts\python.exe -m pytest     # Python tests
-.\full-build.ps1                      # Full validation (build + type check)
+dotnet build JAStudio.slnx -c Debug        # Fast .NET build
+.\dev_scripts\run-the-specifications.ps1   # .NET tests
+venv\Scripts\python.exe -m pytest          # Python tests
+.\full-build.ps1                           # Full validation (build + type check)
 ```
 
 ### Linux / CI
 
 ```bash
 ./setup-dev.sh                                        # One-time setup
-dotnet test JAStudio.slnx --filter "FullyQualifiedName!~BulkLoaderTests"
+pwsh ./dev_scripts/run-the-specifications.ps1 -NoBuild -Filter "FullyQualifiedName!~BulkLoaderTests"
 source venv/bin/activate && pytest
 ```
 
