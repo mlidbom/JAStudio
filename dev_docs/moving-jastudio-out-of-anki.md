@@ -196,8 +196,9 @@ is for would be data on the tommand, and its handler talks to the right one. Mag
 has distinct advantages, and dogfooding it is good practice and and testing and real world API form drivers, but is not
 set in stone in any way."
 
-JAStudio doesn't reference Compze.Tessaging today. Claude's view: the move out of Anki doesn't depend on the choice,
-since the renamed seam works as interfaces first.
+JAStudio.Core uses Compze.Tessaging's in-process tessage bus, for the tevents of the notes and the configuration, and
+none of its transports (2026-12-05). Claude's view: the move out of Anki doesn't depend on the choice, since the renamed
+seam works as interfaces first.
 
 **For the move out of Anki it's interfaces** (Magnus, 2026-11-15, on Claude's recommendation: "Interfaces should work
 fine for this."). Tommands can replace them later, one group of functions at a time.
