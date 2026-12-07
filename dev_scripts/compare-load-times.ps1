@@ -72,8 +72,30 @@ function Get-HeadlessHostDll([string] $checkout) {
 
 function Get-TheHeadlessHosts { Get-CimInstance Win32_Process -Filter "Name = 'dotnet.exe'" | Where-Object { $_.CommandLine -like '*JAStudio.HeadlessHost.dll*' } }
 
-function Stop-TheHeadlessHostsStartedHere([int[]] $processIds) {
-   foreach($id in $processIds) { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }
+# With no console window: a console program started where there is no console to inherit gets a Windows Terminal window of its own, which a
+# hidden window style only minimizes. Its output and errors go to the log file and the .errors file beside it, as they come.
+function Start-TheHeadlessHost([string] $dll, [string[]] $arguments, [string] $logFile) {
+   $startInfo = [Diagnostics.ProcessStartInfo]::new('dotnet')
+   $startInfo.WorkingDirectory = Split-Path $dll
+   $startInfo.UseShellExecute = $false
+   $startInfo.CreateNoWindow = $true
+   $startInfo.RedirectStandardOutput = $true
+   $startInfo.RedirectStandardError = $true
+   foreach($argument in @($dll) + $arguments) { $startInfo.ArgumentList.Add($argument) }
+   $process = [Diagnostics.Process]::Start($startInfo)
+   $logFiles = @([IO.FileStream]::new($logFile, 'Create', 'Write', 'ReadWrite', 1), [IO.FileStream]::new("$logFile.errors", 'Create', 'Write', 'ReadWrite', 1))
+   [pscustomobject]@{
+      Process  = $process
+      LogFiles = $logFiles
+      Copying  = @($process.StandardOutput.BaseStream.CopyToAsync($logFiles[0]), $process.StandardError.BaseStream.CopyToAsync($logFiles[1]))
+   }
+}
+
+function Stop-TheHeadlessHost($headlessHost) {
+   if(-not $headlessHost.Process.HasExited) { $headlessHost.Process.Kill() }
+   $headlessHost.Process.WaitForExit()
+   [Threading.Tasks.Task]::WaitAll($headlessHost.Copying)
+   $headlessHost.LogFiles | ForEach-Object Dispose
    Start-Sleep -Seconds 2
 }
 
@@ -106,11 +128,12 @@ function Measure-ALoad([string] $name, [string] $dll, [string] $kind, [int] $rou
    $corpus = Get-CorpusFolderOf $name
    if($kind -eq 'cold') { Remove-TheLoadCaches $corpus }
    $logFile = Join-Path $LogFolder "$name-$kind-$round.log"
-   $arguments = @("`"$dll`"", '--source-checkout', "`"$UserFilesOf`"", '--corpus-folder', "`"$corpus`"", '--anki-collection-file', "`"$AnkiCollectionFile`"", '--mcp-server-port', '0', '--exit-with-process', $PID)
+   $arguments = @('--source-checkout', $UserFilesOf, '--corpus-folder', $corpus, '--anki-collection-file', $AnkiCollectionFile, '--mcp-server-port', '0', '--exit-with-process', "$PID")
 
    $before = Get-ProcessorSecondsByProcess
    $stopwatch = [Diagnostics.Stopwatch]::StartNew()
-   $process = Start-Process dotnet -ArgumentList $arguments -WorkingDirectory (Split-Path $dll) -RedirectStandardOutput $logFile -RedirectStandardError "$logFile.errors" -WindowStyle Hidden -PassThru
+   $headlessHost = Start-TheHeadlessHost $dll $arguments $logFile
+   $process = $headlessHost.Process
    try {
       while(-not (Read-SharedFile $logFile).Contains("JAStudio's MCP server listens at")) {
          if($process.HasExited) { throw "$name's headless JAStudio exited before its MCP server listened: see $logFile" }
@@ -120,14 +143,14 @@ function Measure-ALoad([string] $name, [string] $dll, [string] $kind, [int] $rou
       $untilTheMcpServer = $stopwatch.Elapsed.TotalSeconds
       $after = Get-ProcessorSecondsByProcess
    }
-   finally { Stop-TheHeadlessHostsStartedHere @($process.Id) }
+   finally { Stop-TheHeadlessHost $headlessHost }
 
    $others = foreach($id in $after.Keys) {
       if($id -eq $process.Id -or $id -eq $PID) { continue }
       $start = if($before.ContainsKey($id)) { $before[$id].Seconds } else { 0 }
       [pscustomobject]@{ Name = $after[$id].Name; Seconds = $after[$id].Seconds - $start }
    }
-   $log = Read-SharedFile $logFile
+   $log = (Read-SharedFile $logFile) + (Read-SharedFile "$logFile.errors") # Compze's log lines, the load's summary among them, go to standard error.
    [pscustomobject]@{
       Round                  = $round
       Checkout               = $name
@@ -162,13 +185,19 @@ function Measure-Rounds([string] $kind, [int] $rounds) {
 $runs = @(Measure-Rounds 'cold' $ColdRounds; Measure-Rounds 'warm' $WarmRounds)
 
 $runs | Format-Table Round, Checkout, Kind, PopulatingSeconds, NotesSeconds, DictionarySeconds, UntilTheMcpServer, OwnProcessorSeconds, OtherProcessorSeconds, OthersUsingTheMost -AutoSize | Out-String -Width 250 | Write-Host
+function Get-TheSpreadOf([object[]] $seconds) {
+   $sorted = @($seconds | Where-Object { $null -ne $_ } | Sort-Object)
+   if($sorted.Count -eq 0) { return 'not in the log' }
+   $middle = [math]::Floor($sorted.Count / 2)
+   $median = if($sorted.Count % 2 -eq 1) { $sorted[$middle] } else { ($sorted[$middle - 1] + $sorted[$middle]) / 2 }
+   "median $([math]::Round($median, 2)) s, from $($sorted[0]) to $($sorted[-1]) s"
+}
+
 foreach($kind in 'cold', 'warm') {
    foreach($name in $dlls.Keys) {
-      $populating = @($runs | Where-Object { $_.Checkout -eq $name -and $_.Kind -eq $kind } | ForEach-Object PopulatingSeconds | Sort-Object)
-      if($populating.Count -eq 0) { continue }
-      $middle = [math]::Floor($populating.Count / 2)
-      $median = if($populating.Count % 2 -eq 1) { $populating[$middle] } else { ($populating[$middle - 1] + $populating[$middle]) / 2 }
-      Write-Host "$kind, $name`: populating median $([math]::Round($median, 2)) s, from $($populating[0]) to $($populating[-1]) s over $($populating.Count) runs"
+      $runsOfIt = @($runs | Where-Object { $_.Checkout -eq $name -and $_.Kind -eq $kind })
+      if($runsOfIt.Count -eq 0) { continue }
+      Write-Host "$kind, $name, over $($runsOfIt.Count) runs: populating $(Get-TheSpreadOf $runsOfIt.PopulatingSeconds); the notes $(Get-TheSpreadOf $runsOfIt.NotesSeconds)"
    }
 }
 Write-Host "The runs' logs: $LogFolder"
