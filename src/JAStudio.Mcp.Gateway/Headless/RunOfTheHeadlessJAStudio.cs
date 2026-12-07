@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 using JAStudio.SourceCheckouts;
+using ModelContextProtocol;
 
 namespace JAStudio.Mcp.Gateway.Headless;
 
@@ -28,10 +29,22 @@ sealed class RunOfTheHeadlessJAStudio : IAsyncDisposable
    /// Starts the headless JAStudio from <paramref name="runtimeFolder"/>, the copy of its build output, and waits until its MCP server listens, which it<br/>
    /// announces among <paramref name="runningJAStudios"/> first.
    /// </summary>
+   /// <remarks>
+   /// The headless JAStudio is built from the checkout as it is now, and the gateway as it was when its MCP server was connected: one that announces<br/>
+   /// itself where this gateway doesn't read, as across a Compze upgrade that changed the format of the announcements' file, is stopped.
+   /// </remarks>
    public static async Task<RunOfTheHeadlessJAStudio> StartAsync(DirectoryInfo runtimeFolder, HeadlessJAStudioSetup setup, RunningJAStudios runningJAStudios, CancellationToken cancellationToken)
    {
       var process = await HeadlessJAStudioProcess.StartAsync(runtimeFolder, setup, cancellationToken);
-      return new RunOfTheHeadlessJAStudio(setup, process, runningJAStudios.All.Single(it => it.ProcessId == process.Id));
+      if(runningJAStudios.All.SingleOrDefault(it => it.ProcessId == process.Id) is {} announced) return new RunOfTheHeadlessJAStudio(setup, process, announced);
+
+      await process.DisposeAsync();
+      throw new McpException("""
+                             The headless JAStudio started, but didn't announce itself among the running JAStudios this gateway reads, so it was stopped.
+                             This gateway was built from older code of the checkout than the headless JAStudio, before a change to where JAStudios announce
+                             themselves, such as a Compze upgrade that changed the format of the announcements' file. Reconnect the jastudio MCP server
+                             (/mcp), which builds the gateway again.
+                             """);
    }
 
    /// <summary>What <see cref="HeadlessJAStudioTools.StartHeadlessJAStudio"/> answers once the run has started: what it runs, and on what.</summary>
