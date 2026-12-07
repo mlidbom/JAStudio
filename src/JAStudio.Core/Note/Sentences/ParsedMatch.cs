@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using Compze.Abstractions;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches;
 using JAStudio.Core.Note.Sentences.Serialization;
@@ -11,7 +12,8 @@ namespace JAStudio.Core.Note.Sentences;
 /// </summary>
 /// <remarks>
 /// A sentence holds about 13, and the corpus over 600,000, so what they repeat is shared: <see cref="Variant"/> is one of the two constants,<br/>
-/// and <see cref="ParsedForm"/> an interned string, one for each form. Loaded, each held its own copies: 31 MB of strings (2026-11-12).
+/// and <see cref="ParsedForm"/> one string for each form (<see cref="TheStringOfEachParsedForm"/>). Loaded, each held its own copies: 31 MB of<br/>
+/// strings (2026-11-12).
 /// </remarks>
 public sealed record ParsedMatch
 {
@@ -20,6 +22,13 @@ public sealed record ParsedMatch
 
    /// <summary>The <see cref="Variant"/> of a word matched by its base form, the dictionary form of the inflected word the sentence has.</summary>
    public const string BaseVariant = "B";
+
+   /// <summary>
+   /// The one string of each <see cref="ParsedForm"/>, which every match of that form shares: a pool of its own rather than <see cref="string.Intern"/>,<br/>
+   /// whose one lock the threads of a load, which restore sentences at once, all waited on. In a profile of a load from the load cache, 3.1 of its<br/>
+   /// 6.3 processor seconds of restoring went to <see cref="string.Intern"/> (2026-12-07).
+   /// </summary>
+   static readonly ConcurrentDictionary<string, string> TheStringOfEachParsedForm = new(StringComparer.Ordinal);
 
    public int StartIndex { get; }
    public bool IsDisplayed { get; }
@@ -32,7 +41,7 @@ public sealed record ParsedMatch
       StartIndex = startIndex;
       IsDisplayed = isDisplayed;
       Variant = TheConstantFor(variant);
-      ParsedForm = string.Intern(word);
+      ParsedForm = TheStringOfEachParsedForm.GetOrAdd(word, word);
       VocabId = vocabId;
    }
 

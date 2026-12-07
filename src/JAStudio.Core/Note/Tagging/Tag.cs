@@ -1,7 +1,7 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Threading;
 
 namespace JAStudio.Core.Note.Tagging;
 
@@ -18,8 +18,11 @@ public class Tag
    /// <summary>What separates the levels of a tag path, as in <c>source::anime</c>.</summary>
    public const string LevelSeparator = "::";
 
-   static readonly IMonitor Monitor = IMonitor.New();
-   static readonly Dictionary<string, Tag> ByName = new(StringComparer.OrdinalIgnoreCase);
+   /// <summary>
+   /// Every tag, by its name, ignoring case. Concurrent rather than behind a lock: a load restores notes on many threads at once, and each restore<br/>
+   /// looks up each of its note's tags.
+   /// </summary>
+   static readonly ConcurrentDictionary<string, Tag> ByName = new(StringComparer.OrdinalIgnoreCase);
 
    public string Name { get; }
 
@@ -39,14 +42,7 @@ public class Tag
    }
 
    /// <summary>The tag named <paramref name="name"/>, ignoring case, created with that spelling if there is none yet.</summary>
-   public static Tag FromName(string name) => Monitor.Locked(() =>
-   {
-      if(ByName.TryGetValue(name, out var existing)) return existing;
-
-      var created = new Tag(name);
-      ByName.Add(name, created);
-      return created;
-   });
+   public static Tag FromName(string name) => ByName.GetOrAdd(name, static it => new Tag(it));
 
    /// <summary>
    /// Why <paramref name="typedName"/>, typed by a person, can't be the name of a tag, of a note's own or, below <c>anki::</c>, of its study-note in Anki<br/>
