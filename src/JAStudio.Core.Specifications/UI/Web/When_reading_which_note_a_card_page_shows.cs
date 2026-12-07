@@ -1,7 +1,6 @@
 using System;
 using Compze.Abstractions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -17,7 +16,7 @@ public class When_reading_which_note_a_card_page_shows : SpecificationStartingWi
 
    public class from_the_url_of_a_note_page : When_reading_which_note_a_card_page_shows
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
       readonly EntityId? _noteIdOfThePage;
 

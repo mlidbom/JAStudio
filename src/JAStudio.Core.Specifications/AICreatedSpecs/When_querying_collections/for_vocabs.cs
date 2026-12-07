@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -13,9 +12,9 @@ public class for_vocabs : SpecificationStartingWithAnEmptyCollection, IAIGenerat
 {
    public class given_three_vocabs : for_vocabs
    {
-      readonly ITaggregateReference<VocabNote> _vocab1Reference;
+      readonly INoteReference<VocabNote> _vocab1Reference;
       VocabNote _vocab1 => _vocab1Reference.Current;
-      readonly ITaggregateReference<VocabNote> _vocab2Reference;
+      readonly INoteReference<VocabNote> _vocab2Reference;
       VocabNote _vocab2 => _vocab2Reference.Current;
 
       public given_three_vocabs()

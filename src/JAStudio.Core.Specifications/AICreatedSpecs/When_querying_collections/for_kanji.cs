@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -12,7 +11,7 @@ public class for_kanji : SpecificationStartingWithAnEmptyCollection, IAIGenerate
 {
    public class given_two_kanji : for_kanji
    {
-      readonly ITaggregateReference<KanjiNote> _kanji1Reference;
+      readonly INoteReference<KanjiNote> _kanji1Reference;
       KanjiNote _kanji1 => _kanji1Reference.Current;
 
       public given_two_kanji()

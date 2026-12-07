@@ -3,7 +3,6 @@ using System.IO;
 using System.Linq;
 using Compze.Contracts.Exceptions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -22,7 +21,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Matching;
 /// </summary>
 public class When_renaming_a_shared_condition : When_sharing_a_condition
 {
-   readonly ITaggregateReference<VocabNote> _ますReference;
+   readonly INoteReference<VocabNote> _ますReference;
    VocabNote _ます => _ますReference.Current;
 
    public When_renaming_a_shared_condition()

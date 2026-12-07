@@ -1,6 +1,5 @@
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.UI.Controls.NoteFields;
@@ -13,7 +12,7 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 
 public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<KanjiNote> _kanjiReference;
+   readonly INoteReference<KanjiNote> _kanjiReference;
    KanjiNote _kanji => _kanjiReference.Current;
    readonly KanjiEditorSectionViewModel _editor;
 
@@ -106,7 +105,7 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
 
    public class after_adding_歩_in_the_similar_meaning_box : When_editing_a_kanji_in_the_workspace
    {
-      readonly ITaggregateReference<KanjiNote> _walkReference;
+      readonly INoteReference<KanjiNote> _walkReference;
       KanjiNote _walk => _walkReference.Current;
 
       public after_adding_歩_in_the_similar_meaning_box()

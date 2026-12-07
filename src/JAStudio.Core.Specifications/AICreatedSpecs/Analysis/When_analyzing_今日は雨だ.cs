@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -32,7 +31,7 @@ public class When_analyzing_今日は雨だ : SpecificationStartingWithAnEmptyCo
 
    public class with_a_vocab_は雨だ : When_analyzing_今日は雨だ
    {
-      protected readonly ITaggregateReference<VocabNote> VocabReference;
+      protected readonly INoteReference<VocabNote> VocabReference;
       protected VocabNote Vocab => VocabReference.Current;
       readonly List<string> _candidateWords;
 

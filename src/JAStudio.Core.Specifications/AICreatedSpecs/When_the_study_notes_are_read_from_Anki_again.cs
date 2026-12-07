@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -22,7 +21,7 @@ public class When_the_study_notes_are_read_from_Anki_again : SpecificationStarti
 {
    protected readonly JPCollection Collection;
    protected readonly PretendAnki Anki;
-   protected readonly ITaggregateReference<SentenceNote> TheSentenceReference;
+   protected readonly INoteReference<SentenceNote> TheSentenceReference;
    protected SentenceNote TheSentence => TheSentenceReference.Current;
    readonly int _teventsObservedInTheSetup;
 

@@ -39,7 +39,7 @@ public class MutualKanjiRelationship
    /// changed them: a kanji added to a kanji's relationship adds the kanji to the same relationship of the kanji added, and a kanji removed removes it<br/>
    /// (<see cref="MirrorTheAdding"/>, <see cref="MirrorTheRemoving"/>).
    /// </summary>
-   internal static void MirrorTheRelationshipsThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void MirrorTheRelationshipsThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IKanjiTevent.PropertyUpdated.SimilarMeaning.Added it, JPCollection collection) =>
          collection.TheRunningUnitOfWork.NoteThatPublished<KanjiNote>(it).SimilarMeaning.MirrorTheAdding(it.Kanji))
      .ForTevent(static (IKanjiTevent.PropertyUpdated.SimilarMeaning.Removed it, JPCollection collection) =>

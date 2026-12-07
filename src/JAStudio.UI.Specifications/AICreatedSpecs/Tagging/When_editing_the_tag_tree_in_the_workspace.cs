@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Tagging;
@@ -25,11 +24,11 @@ public class When_editing_the_tag_tree_in_the_workspace : SpecificationUsingAWor
    static readonly TimeSpan TimeToWaitForTheChange = TimeSpan.FromSeconds(10);
 
    readonly TagManagementViewModel _tags;
-   readonly ITaggregateReference<JPNote> _sentenceAboutHomeReference;
+   readonly INoteReference<JPNote> _sentenceAboutHomeReference;
    JPNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
-   readonly ITaggregateReference<JPNote> _sentenceAboutSchoolReference;
+   readonly INoteReference<JPNote> _sentenceAboutSchoolReference;
    JPNote _sentenceAboutSchool => _sentenceAboutSchoolReference.Current;
-   readonly ITaggregateReference<JPNote> _vocabReference;
+   readonly INoteReference<JPNote> _vocabReference;
    JPNote _vocab => _vocabReference.Current;
 
    /// <summary>The rename dialog the tag management showed last.</summary>

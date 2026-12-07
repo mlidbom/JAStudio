@@ -3,7 +3,6 @@ using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -23,7 +22,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Corpus;
 public class When_diffing_the_changed_notes : CorpusRepositorySpecification
 {
    protected readonly string FirstCommit;
-   protected readonly ITaggregateReference<VocabNote> Vocab学校Reference;
+   protected readonly INoteReference<VocabNote> Vocab学校Reference;
    protected VocabNote Vocab学校 => Vocab学校Reference.Current;
 
    public When_diffing_the_changed_notes()

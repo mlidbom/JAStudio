@@ -3,7 +3,6 @@ using System.IO;
 using System.Linq;
 using Compze.Contracts.Exceptions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note;
@@ -26,9 +25,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Matching;
 public class When_deleting_a_shared_condition : When_sharing_a_condition
 {
    readonly SharedCondition<CandidateWordVariant> _followsAVerbAsASingleToken;
-   readonly ITaggregateReference<VocabNote> _ますReference;
+   readonly INoteReference<VocabNote> _ますReference;
    VocabNote _ます => _ますReference.Current;
-   readonly ITaggregateReference<VocabNote> _をReference;
+   readonly INoteReference<VocabNote> _をReference;
    VocabNote _を => _をReference.Current;
 
    public When_deleting_a_shared_condition()

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -18,7 +17,7 @@ public class When_getting_a_note : McpServerSpecification
 
    public class by_the_id_of_a_vocab : When_getting_a_note
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
       readonly CallToolResult _result;
 
@@ -33,7 +32,7 @@ public class When_getting_a_note : McpServerSpecification
 
    public class by_the_id_of_a_kanji : When_getting_a_note
    {
-      readonly ITaggregateReference<KanjiNote> _kanjiReference;
+      readonly INoteReference<KanjiNote> _kanjiReference;
       KanjiNote _kanji => _kanjiReference.Current;
       readonly CallToolResult _result;
 

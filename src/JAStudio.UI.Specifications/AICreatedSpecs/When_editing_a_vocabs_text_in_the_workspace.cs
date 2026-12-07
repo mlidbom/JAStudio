@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -15,7 +14,7 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 
 public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
    readonly VocabEditorSectionViewModel _editor;
 
@@ -110,7 +109,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
 
    public class with_a_sentence_containing_another_form_of_it : When_editing_a_vocabs_text_in_the_workspace
    {
-      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      readonly INoteReference<SentenceNote> _sentenceReference;
       SentenceNote _sentence => _sentenceReference.Current;
 
       public with_a_sentence_containing_another_form_of_it() => _sentenceReference = CreateSentence("毎日駆ける。").Reference();

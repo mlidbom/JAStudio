@@ -52,5 +52,5 @@ class TestEnvironmentSpecificDependenciesRegistrar(NotesKept notesKept) : IEnvir
       else CorpusNoteFiles.DeclareIn(store);
    }
 
-   public void ObserveTevents(TeventObservationRegistrar observe) => observe.ForTevent<ITevent>((tevent, _) => _teventsObserved.Add(tevent));
+   public void ObserveTevents(ITeventObservationRegistrar observe) => observe.ForTevent<ITevent>((tevent, _) => _teventsObserved.Add(tevent));
 }

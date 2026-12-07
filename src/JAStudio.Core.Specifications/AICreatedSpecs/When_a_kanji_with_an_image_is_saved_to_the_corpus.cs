@@ -1,6 +1,5 @@
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Media;
@@ -14,7 +13,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_kanji_with_an_image_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    static readonly ImageReference Image = new("Ishikari-River.jpg") { AltText = "The Ishikari River, \"Japan's third longest\"" };
-   readonly ITaggregateReference<KanjiNote> _readBackReference;
+   readonly INoteReference<KanjiNote> _readBackReference;
    KanjiNote _readBack => _readBackReference.Current;
 
    public When_a_kanji_with_an_image_is_saved_to_the_corpus()

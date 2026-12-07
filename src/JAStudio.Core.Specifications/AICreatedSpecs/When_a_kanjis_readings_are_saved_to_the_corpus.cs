@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.KanjiReadings;
@@ -19,7 +18,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_kanjis_readings_are_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly JsonElement _readings;
-   readonly ITaggregateReference<KanjiNote> _readBackReference;
+   readonly INoteReference<KanjiNote> _readBackReference;
    KanjiNote _readBack => _readBackReference.Current;
 
    public When_a_kanjis_readings_are_saved_to_the_corpus()

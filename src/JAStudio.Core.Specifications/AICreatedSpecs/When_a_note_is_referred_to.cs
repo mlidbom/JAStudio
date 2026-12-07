@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -18,7 +17,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_note_is_referred_to : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    protected readonly VocabNote Vocab;
-   protected readonly ITaggregateReference<VocabNote> Reference;
+   protected readonly INoteReference<VocabNote> Reference;
 
    public When_a_note_is_referred_to()
    {

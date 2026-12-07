@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -15,7 +14,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_note_is_created : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<JPNote> _sentenceReference;
+   readonly INoteReference<JPNote> _sentenceReference;
    JPNote _sentence => _sentenceReference.Current;
 
    public When_a_note_is_created() => _sentenceReference = CreateSentence("家に帰る").Reference();

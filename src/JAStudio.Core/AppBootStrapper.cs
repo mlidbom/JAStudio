@@ -167,13 +167,14 @@ public static class AppBootstrapper
    /// made the change, synchronously, as the note that changed ends publishing the tevent the handler handles: what a handler changes is committed,<br/>
    /// or rolled back, with the change. A handler gets the notes it changes through the unit of work running (<see cref="NoteUnitOfWork"/>).
    /// </summary>
-   static void DeclareWhatReachesOtherNotes(TessageBusHandlerRegistrar handle)
+   static void DeclareWhatReachesOtherNotes(ITessageBusHandlerRegistrar handle)
    {
-      PerfectSynonyms.ShareTheAnswerThrough(handle);
-      PerfectSynonyms.KeepTheWebWholeThrough(handle);
-      VocabNoteQuestion.RenameTheWordReferencesThrough(handle);
-      VocabNoteForms.MirrorTheFormsThrough(handle);
-      RelatedVocab.MirrorTheMutualRelationshipsThrough(handle);
-      MutualKanjiRelationship.MirrorTheRelationshipsThrough(handle);
+      var noteTevents = handle.BestEffortTevents;
+      PerfectSynonyms.ShareTheAnswerThrough(noteTevents);
+      PerfectSynonyms.KeepTheWebWholeThrough(noteTevents);
+      VocabNoteQuestion.RenameTheWordReferencesThrough(noteTevents);
+      VocabNoteForms.MirrorTheFormsThrough(noteTevents);
+      RelatedVocab.MirrorTheMutualRelationshipsThrough(noteTevents);
+      MutualKanjiRelationship.MirrorTheRelationshipsThrough(noteTevents);
    }
 }

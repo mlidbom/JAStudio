@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -28,11 +27,11 @@ public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsin
    /// <summary>The Parsing cases tab, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
    ParsingCasesViewModel TheParsingCases => OnceCaughtUp(_parsingCases);
 
-   readonly ITaggregateReference<SentenceNote> _theProgressiveReference;
+   readonly INoteReference<SentenceNote> _theProgressiveReference;
    SentenceNote _theProgressive => _theProgressiveReference.Current;
-   readonly ITaggregateReference<SentenceNote> _thePastTenseReference;
+   readonly INoteReference<SentenceNote> _thePastTenseReference;
    SentenceNote _thePastTense => _thePastTenseReference.Current;
-   readonly ITaggregateReference<SentenceNote> _theOrdinarySentenceReference;
+   readonly INoteReference<SentenceNote> _theOrdinarySentenceReference;
    SentenceNote _theOrdinarySentence => _theOrdinarySentenceReference.Current;
 
    protected When_listing_the_parsing_cases_in_the_workspace()

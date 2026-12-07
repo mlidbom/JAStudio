@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -25,9 +24,9 @@ public class When_deleting_a_tag_branch : McpServerSpecification
    const string Episode07 = "source::anime::violet::07";
    const string Episode08 = "source::anime::violet::08";
 
-   readonly ITaggregateReference<SentenceNote> _sentenceTaggedWithBothEpisodesReference;
+   readonly INoteReference<SentenceNote> _sentenceTaggedWithBothEpisodesReference;
    SentenceNote _sentenceTaggedWithBothEpisodes => _sentenceTaggedWithBothEpisodesReference.Current;
-   readonly ITaggregateReference<SentenceNote> _sentenceTaggedWithEpisode08OnlyReference;
+   readonly INoteReference<SentenceNote> _sentenceTaggedWithEpisode08OnlyReference;
    SentenceNote _sentenceTaggedWithEpisode08Only => _sentenceTaggedWithEpisode08OnlyReference.Current;
    readonly PretendAnki _anki;
 

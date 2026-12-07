@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -18,7 +17,7 @@ namespace JAStudio.Mcp.Specifications.Tools.ParsingCases;
 /// </summary>
 public class When_listing_the_parsing_cases : McpServerSpecification
 {
-   protected readonly ITaggregateReference<SentenceNote> SentenceReference;
+   protected readonly INoteReference<SentenceNote> SentenceReference;
    protected SentenceNote Sentence => SentenceReference.Current;
 
    public When_listing_the_parsing_cases()

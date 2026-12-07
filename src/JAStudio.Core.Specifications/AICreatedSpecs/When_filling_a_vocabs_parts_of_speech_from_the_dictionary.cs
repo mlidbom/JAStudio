@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -16,7 +15,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public abstract class When_filling_a_vocabs_parts_of_speech_from_the_dictionary : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
 
    protected When_filling_a_vocabs_parts_of_speech_from_the_dictionary(string question, string reading)

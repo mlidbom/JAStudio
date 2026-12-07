@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Core.Note;
 using JAStudio.Core.Storage.Media;
 using JAStudio.TextToSpeech;
@@ -34,7 +33,7 @@ partial class NoteInTheBatchViewModel : ObservableObject
       CurrentAudio = CurrentAudioViewModel.Of(note, media);
    }
 
-   readonly ITaggregateReference<IHasTextToSpeechAudio> _note;
+   readonly INoteReference<IHasTextToSpeechAudio> _note;
 
    /// <summary>The note as it is now.</summary>
    IHasTextToSpeechAudio Note => _note.Current;

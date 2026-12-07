@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core;
 using JAStudio.Core.Note;
@@ -21,7 +20,7 @@ public class When_generating_tts_audio_for_many_notes : SpecificationUsingAWorks
 {
    readonly FakeTextToSpeechProvider _provider = new();
    readonly RecordingAudioPlayer _player = new();
-   readonly ITaggregateReference<SentenceNote>[] _sentenceReferences;
+   readonly INoteReference<SentenceNote>[] _sentenceReferences;
    SentenceNote[] _sentences => [.. _sentenceReferences.Select(it => it.Current)];
    readonly BatchTextToSpeechDialogViewModel _dialog;
 

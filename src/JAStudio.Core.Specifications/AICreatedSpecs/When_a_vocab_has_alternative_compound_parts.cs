@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Text.Json;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -19,7 +18,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_vocab_has_alternative_compound_parts : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
 
    public When_a_vocab_has_alternative_compound_parts()
@@ -53,7 +52,7 @@ public class When_a_vocab_has_alternative_compound_parts : SpecificationStarting
    public class after_saving_it_to_the_corpus_and_reading_it_back : When_a_vocab_has_alternative_compound_parts
    {
       readonly string _json;
-      readonly ITaggregateReference<VocabNote> _readBackReference;
+      readonly INoteReference<VocabNote> _readBackReference;
       VocabNote _readBack => _readBackReference.Current;
 
       public after_saving_it_to_the_corpus_and_reading_it_back()

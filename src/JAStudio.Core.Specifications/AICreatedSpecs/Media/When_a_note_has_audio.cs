@@ -1,6 +1,5 @@
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Media;
@@ -25,7 +24,7 @@ public class When_a_note_has_audio : SpecificationStartingWithAnEmptyCollection,
    /// </summary>
    public class a_vocab_with_recordings_from_its_source_and_tts_audio_and_a_recording_of_the_corpuss_own : When_a_note_has_audio
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public a_vocab_with_recordings_from_its_source_and_tts_audio_and_a_recording_of_the_corpuss_own()
@@ -53,7 +52,7 @@ public class When_a_note_has_audio : SpecificationStartingWithAnEmptyCollection,
    /// <summary>The sentence 家に帰る with only TTS audio of the corpus's own, hypertts-家に帰る.mp3.</summary>
    public class a_sentence_with_only_tts_audio : When_a_note_has_audio
    {
-      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      readonly INoteReference<SentenceNote> _sentenceReference;
       SentenceNote _sentence => _sentenceReference.Current;
 
       public a_sentence_with_only_tts_audio()
@@ -69,7 +68,7 @@ public class When_a_note_has_audio : SpecificationStartingWithAnEmptyCollection,
    /// <summary>The sentence 家に帰る with a recording from its source, natsume_ep01.mp3, and TTS audio of the corpus's own, hypertts-家に帰る.mp3.</summary>
    public class a_sentence_with_a_recording_from_its_source_and_tts_audio_of_the_corpuss_own : When_a_note_has_audio
    {
-      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      readonly INoteReference<SentenceNote> _sentenceReference;
       SentenceNote _sentence => _sentenceReference.Current;
 
       public a_sentence_with_a_recording_from_its_source_and_tts_audio_of_the_corpuss_own()
@@ -90,7 +89,7 @@ public class When_a_note_has_audio : SpecificationStartingWithAnEmptyCollection,
    /// <summary>The sentence 家に帰る with no audio.</summary>
    public class a_sentence_without_audio : When_a_note_has_audio
    {
-      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      readonly INoteReference<SentenceNote> _sentenceReference;
       SentenceNote _sentence => _sentenceReference.Current;
 
       public a_sentence_without_audio() => _sentenceReference = CreateTestSentence("家に帰る", "Go home").Reference();

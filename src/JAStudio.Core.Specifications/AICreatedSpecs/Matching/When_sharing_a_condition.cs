@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using Compze.Contracts.Exceptions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
@@ -86,7 +85,7 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
    /// <summary>The vocab ます's match-condition is <c>FollowsAVerb</c>.</summary>
    public class used_in_a_vocabs_match_condition : When_sharing_a_condition
    {
-      protected readonly ITaggregateReference<VocabNote> _vocabReference;
+      protected readonly INoteReference<VocabNote> _vocabReference;
       protected VocabNote _vocab => _vocabReference.Current;
 
       public used_in_a_vocabs_match_condition()
@@ -110,7 +109,7 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
 
       public class after_reloading_the_collection : used_in_a_vocabs_match_condition
       {
-         readonly ITaggregateReference<VocabNote> _vocabAsStoredReference;
+         readonly INoteReference<VocabNote> _vocabAsStoredReference;
          VocabNote _vocabAsStored => _vocabAsStoredReference.Current;
 
          public after_reloading_the_collection()

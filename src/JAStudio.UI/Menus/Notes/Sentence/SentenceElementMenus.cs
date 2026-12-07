@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Core;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches;
 using JAStudio.Core.Note;
@@ -30,7 +29,7 @@ namespace JAStudio.UI.Menus.Notes.Sentence;
 sealed class SentenceElementMenus
 {
    readonly TemporaryServiceCollection _services;
-   readonly ITaggregateReference<SentenceNote> _sentence;
+   readonly INoteReference<SentenceNote> _sentence;
    readonly INotePageHost _host;
    readonly NoteContextMenu _noteMenus;
 

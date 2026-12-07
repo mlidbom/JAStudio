@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.Input;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
@@ -15,7 +14,7 @@ namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences.ParsingCases;
 /// </summary>
 sealed partial class VerdictChoiceViewModel
 {
-   readonly ITaggregateReference<SentenceNote> _sentence;
+   readonly INoteReference<SentenceNote> _sentence;
    readonly IFatalErrorHandler _fatalErrorHandler;
 
    /// <summary>The sentence as it is now.</summary>

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -24,7 +23,7 @@ public class When_listing_the_compounds_a_vocab_is_in : SpecificationStartingWit
 
    public class given_a_vocab_with_another_form : When_listing_the_compounds_a_vocab_is_in
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public given_a_vocab_with_another_form() => _vocabReference = CreateVocab("時間", "time", ["じかん"], ["時間", "じかん"]).Reference();
@@ -52,7 +51,7 @@ public class When_listing_the_compounds_a_vocab_is_in : SpecificationStartingWit
 
       public class with_a_compound_that_has_its_other_form_as_a_part_while_another_vocab_has_that_form_as_its_question : given_a_vocab_with_another_form
       {
-         readonly ITaggregateReference<VocabNote> _otherVocabReference;
+         readonly INoteReference<VocabNote> _otherVocabReference;
          VocabNote _otherVocab => _otherVocabReference.Current;
 
          public with_a_compound_that_has_its_other_form_as_a_part_while_another_vocab_has_that_form_as_its_question()
@@ -92,7 +91,7 @@ public class When_listing_the_compounds_a_vocab_is_in : SpecificationStartingWit
 
    public class given_a_disambiguated_vocab : When_listing_the_compounds_a_vocab_is_in
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public given_a_disambiguated_vocab()

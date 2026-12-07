@@ -1,6 +1,5 @@
 using Compze.Contracts.Exceptions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.KanjiReadings;
@@ -16,7 +15,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_changing_a_kanjis_readings : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<KanjiNote> _kanjiReference;
+   readonly INoteReference<KanjiNote> _kanjiReference;
    KanjiNote _kanji => _kanjiReference.Current;
 
    protected When_changing_a_kanjis_readings() => _kanjiReference = CreateKanji("頁", "page", "", "").Reference();

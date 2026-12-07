@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -19,7 +18,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Editing;
 /// <summary>The vocab 勉強, with the reading べんきょう and the answer "study".</summary>
 public class When_running_a_command_on_a_note : McpServerSpecification
 {
-   protected readonly ITaggregateReference<VocabNote> VocabReference;
+   protected readonly INoteReference<VocabNote> VocabReference;
    protected VocabNote Vocab => VocabReference.Current;
 
    public When_running_a_command_on_a_note() => VocabReference = CreateVocab("勉強", "study", "べんきょう").Reference();
@@ -117,7 +116,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
    /// <summary>The sentence 会いに行った.</summary>
    public class marking_a_sentence_as_a_parsing_case : When_running_a_command_on_a_note
    {
-      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      readonly INoteReference<SentenceNote> _sentenceReference;
       SentenceNote _sentence => _sentenceReference.Current;
       readonly NoteCommandRun _run;
 

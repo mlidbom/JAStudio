@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -34,7 +33,7 @@ public class When_keeping_the_results_of_a_search_up_to_date : SpecificationUsin
    /// <summary>The search, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
    NoteSearchViewModel TheSearch => OnceCaughtUp(_search);
 
-   readonly ITaggregateReference<SentenceNote> _sentenceAboutHomeReference;
+   readonly INoteReference<SentenceNote> _sentenceAboutHomeReference;
    SentenceNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
    readonly SentenceSearchResultViewModel _rowOfTheSentenceAboutHome;
 

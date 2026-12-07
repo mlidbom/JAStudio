@@ -17,7 +17,7 @@ public interface IEnvironmentSpecificDependenciesRegistrar
    /// Declares, through <paramref name="observe"/>, the observers of tevents that this environment adds to the app's own, such as the test harness's,<br/>
    /// which records every tevent for the specifications to assert on. An observer gets a tevent once the unit of work that published it has committed.
    /// </summary>
-   void ObserveTevents(TeventObservationRegistrar observe) {}
+   void ObserveTevents(ITeventObservationRegistrar observe) {}
 
    /// <summary>
    /// Declares where <paramref name="store"/>, the memory image state store that keeps the notes, keeps them: unless the environment says<br/>

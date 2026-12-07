@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.RawNotes;
@@ -16,7 +15,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Importing;
 public class When_running_an_import_profile_that_maps_a_source_name : ImportingSpecification, IAIGeneratedSpec
 {
    const string JLabNoteType = "JLab Sentence";
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
+   readonly INoteReference<SentenceNote> _sentenceReference;
    SentenceNote _sentence => _sentenceReference.Current;
 
    public When_running_an_import_profile_that_maps_a_source_name()

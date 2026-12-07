@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Search;
@@ -27,7 +26,7 @@ public class When_browsing_the_tag_tree_in_the_workspace : SpecificationUsingAWo
    readonly NavigationPaneViewModel _navigation;
    readonly NoteSearchViewModel _search;
    readonly TagManagementViewModel _tags;
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
 
    public When_browsing_the_tag_tree_in_the_workspace()

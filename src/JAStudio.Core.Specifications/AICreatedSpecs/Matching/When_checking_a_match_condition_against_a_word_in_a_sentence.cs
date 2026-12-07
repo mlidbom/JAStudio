@@ -1,6 +1,5 @@
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.JanomeEx;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
@@ -28,7 +27,7 @@ public class When_checking_a_match_condition_against_a_word_in_a_sentence : Spec
    static readonly ConditionPosition PrecedingTokenIsNotAGodanVerb = ConditionPosition.Root.Child(1);
    static readonly ConditionPosition PrecedingTokenIsAGodanVerb = PrecedingTokenIsNotAGodanVerb.Child(0);
 
-   readonly ITaggregateReference<VocabNote> _ますReference;
+   readonly INoteReference<VocabNote> _ますReference;
    VocabNote _ます => _ますReference.Current;
 
    public When_checking_a_match_condition_against_a_word_in_a_sentence()

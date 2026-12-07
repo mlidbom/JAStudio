@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Commands;
@@ -24,9 +23,9 @@ namespace JAStudio.Mcp.Tools.Editing;
 /// </summary>
 public sealed class EditableNote
 {
-   readonly ITaggregateReference<JPNote> _note;
+   readonly INoteReference<JPNote> _note;
 
-   EditableNote(ITaggregateReference<JPNote> note, IReadOnlyList<EditableFieldOfANote> fields, IReadOnlyList<CommandOfANote> commands)
+   EditableNote(INoteReference<JPNote> note, IReadOnlyList<EditableFieldOfANote> fields, IReadOnlyList<CommandOfANote> commands)
    {
       _note = note;
       Fields = fields;
@@ -62,7 +61,7 @@ public sealed class EditableNote
       Commands.SingleOrDefault(it => it.Name == name)
       ?? throw new ArgumentException($"A {TypeName(Note)} has no command named '{name}'. Its commands are: {NamesOf(Commands.Select(it => it.Name))}.");
 
-   static EditableNote Of<TNote>(ITaggregateReference<TNote> note, IEnumerable<IEditableField<TNote>> fields, IEnumerable<INoteCommand<TNote>> commands) where TNote : JPNote =>
+   static EditableNote Of<TNote>(INoteReference<TNote> note, IEnumerable<IEditableField<TNote>> fields, IEnumerable<INoteCommand<TNote>> commands) where TNote : JPNote =>
       new(note, EditableFieldOfANote.EachOf(fields, note), CommandOfANote.EachOf(commands, note));
 
    static string NamesOf(IEnumerable<string> names) => string.Join(", ", names.Select(it => $"\"{it}\""));

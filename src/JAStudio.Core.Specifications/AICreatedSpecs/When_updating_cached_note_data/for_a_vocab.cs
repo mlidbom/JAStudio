@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -13,7 +12,7 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
 {
    public class after_changing_its_question : for_a_vocab
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public after_changing_its_question()
@@ -54,7 +53,7 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
 
    public class after_adding_and_then_removing_a_form : for_a_vocab
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public after_adding_and_then_removing_a_form()
@@ -76,7 +75,7 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
 
    public class after_multiple_updates : for_a_vocab
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public after_multiple_updates()

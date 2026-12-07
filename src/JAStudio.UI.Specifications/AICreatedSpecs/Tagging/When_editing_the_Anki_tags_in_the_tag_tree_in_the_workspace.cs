@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -27,9 +26,9 @@ public class When_editing_the_Anki_tags_in_the_tag_tree_in_the_workspace : Speci
 
    readonly TagManagementViewModel _tags;
    readonly PretendAnki _anki;
-   readonly ITaggregateReference<JPNote> _sentenceAboutHomeReference;
+   readonly INoteReference<JPNote> _sentenceAboutHomeReference;
    JPNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
-   readonly ITaggregateReference<JPNote> _sentenceAboutSchoolReference;
+   readonly INoteReference<JPNote> _sentenceAboutSchoolReference;
    JPNote _sentenceAboutSchool => _sentenceAboutSchoolReference.Current;
 
    /// <summary>The rename dialog the tag management showed last.</summary>

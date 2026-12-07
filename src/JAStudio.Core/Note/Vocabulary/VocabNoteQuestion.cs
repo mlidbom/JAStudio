@@ -35,7 +35,7 @@ public class VocabNoteQuestion : TeventiveComponent<VocabNote, INoteTevent, Note
    /// every word-reference that named it by its old name is renamed to its new one, in the unit of work that renamed it<br/>
    /// (<see cref="JPCollection.RenameTheWordReferences"/>). A vocab without a question had no name to be referred to by.
    /// </summary>
-   internal static void RenameTheWordReferencesThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void RenameTheWordReferencesThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.Question.Renamed it, JPCollection collection) =>
       {
          if(it.From.Text != string.Empty) collection.RenameTheWordReferences(it.From, new WordReference(it.Text, it.Disambiguation));

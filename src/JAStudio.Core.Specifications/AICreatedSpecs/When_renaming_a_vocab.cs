@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -19,17 +18,17 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_renaming_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly ITaggregateReference<VocabNote> ToHangReference;
+   protected readonly INoteReference<VocabNote> ToHangReference;
    protected VocabNote ToHang => ToHangReference.Current;
-   protected readonly ITaggregateReference<VocabNote> ToBeHangingReference;
+   protected readonly INoteReference<VocabNote> ToBeHangingReference;
    protected VocabNote ToBeHanging => ToBeHangingReference.Current;
-   protected readonly ITaggregateReference<VocabNote> ToStartTalkingToReference;
+   protected readonly INoteReference<VocabNote> ToStartTalkingToReference;
    protected VocabNote ToStartTalkingTo => ToStartTalkingToReference.Current;
-   protected readonly ITaggregateReference<VocabNote> MultiplicationReference;
+   protected readonly INoteReference<VocabNote> MultiplicationReference;
    protected VocabNote Multiplication => MultiplicationReference.Current;
-   protected readonly ITaggregateReference<VocabNote> ToHookReference;
+   protected readonly INoteReference<VocabNote> ToHookReference;
    protected VocabNote ToHook => ToHookReference.Current;
-   protected readonly ITaggregateReference<KanjiNote> HangReference;
+   protected readonly INoteReference<KanjiNote> HangReference;
    protected KanjiNote Hang => HangReference.Current;
 
    public When_renaming_a_vocab()
@@ -87,11 +86,11 @@ public class When_renaming_a_vocab : SpecificationStartingWithAnEmptyCollection,
    /// </summary>
    public class and_five_more_vocab_have_it_each_in_one_other_relationship_to_words : When_renaming_a_vocab
    {
-      readonly ITaggregateReference<VocabNote> _synonymReference;
-      readonly ITaggregateReference<VocabNote> _antonymReference;
-      readonly ITaggregateReference<VocabNote> _seeAlsoReference;
-      readonly ITaggregateReference<VocabNote> _confusedWithReference;
-      readonly ITaggregateReference<VocabNote> _perfectSynonymReference;
+      readonly INoteReference<VocabNote> _synonymReference;
+      readonly INoteReference<VocabNote> _antonymReference;
+      readonly INoteReference<VocabNote> _seeAlsoReference;
+      readonly INoteReference<VocabNote> _confusedWithReference;
+      readonly INoteReference<VocabNote> _perfectSynonymReference;
 
       public and_five_more_vocab_have_it_each_in_one_other_relationship_to_words()
       {

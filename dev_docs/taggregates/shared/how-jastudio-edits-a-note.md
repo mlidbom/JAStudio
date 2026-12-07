@@ -59,7 +59,7 @@ Each a commit that builds and passes the whole suite, so the switch to the store
      renaming also edits every kanji. Each edit copies its note once the store keeps them, about 28,000 copies: measure
      it then. And some operations are several edits in a row, such as the MCP server's `edit_a_note`, which writes the
      fields, reparses and updates the generated data: one unit of work around each operation would commit it whole.
-3. **Done. The holders, and the specifications' fields, hold references:** `ITaggregateReference<TNote>`, made over the
+3. **Done. The holders, and the specifications' fields, hold references:** `INoteReference<TNote>`, made over the
    collection until the store keeps the notes.
    - **`note.Reference()`** (`ReferringToANote`) gives a `NoteReference<TNote>`: `Current` finds the note in the
      collection by its id, and fails once the collection no longer holds it. `ForUpdate` gives the note an edit of it is
@@ -171,7 +171,7 @@ their query API, made over the store's indexes, and return `reference.Current`, 
 the note's reference, with a property of the old name that reads it:
 
 ```csharp
-readonly ITaggregateReference<VocabNote> _vocabReference;
+readonly INoteReference<VocabNote> _vocabReference;
 VocabNote _vocab => _vocabReference.Current;
 ```
 

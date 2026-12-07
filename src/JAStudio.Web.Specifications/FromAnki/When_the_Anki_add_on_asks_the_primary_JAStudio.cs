@@ -8,7 +8,6 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Anki.ThePrimaryJAStudio;
 using JAStudio.Core.Anki;
@@ -42,9 +41,9 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
    readonly PrimaryJAStudioAccessFile _accessFile;
    readonly CardServer _server;
    readonly BeingThePrimaryJAStudio _beingThePrimaryJAStudio;
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
-   readonly ITaggregateReference<KanjiNote> _kanjiReference;
+   readonly INoteReference<KanjiNote> _kanjiReference;
    KanjiNote _kanji => _kanjiReference.Current;
 
    public When_the_Anki_add_on_asks_the_primary_JAStudio()

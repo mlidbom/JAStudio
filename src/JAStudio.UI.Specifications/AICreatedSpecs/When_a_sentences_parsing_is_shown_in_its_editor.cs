@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -20,7 +19,7 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_sentences_parsing_is_shown_in_its_editor : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
+   readonly INoteReference<SentenceNote> _sentenceReference;
    SentenceNote _sentence => _sentenceReference.Current;
 
    public When_a_sentences_parsing_is_shown_in_its_editor()

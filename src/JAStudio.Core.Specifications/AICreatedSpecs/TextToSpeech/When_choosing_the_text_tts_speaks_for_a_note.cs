@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -12,9 +11,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.TextToSpeech;
 /// <summary>The text TTS speaks for a vocab or a sentence: its question, cleaned as HyperTTS cleaned it.</summary>
 public class When_choosing_the_text_tts_speaks_for_a_note : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
+   readonly INoteReference<SentenceNote> _sentenceReference;
    SentenceNote _sentence => _sentenceReference.Current;
 
    public When_choosing_the_text_tts_speaks_for_a_note()

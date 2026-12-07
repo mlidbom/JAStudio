@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
@@ -40,22 +39,22 @@ public abstract class When_using_a_shared_condition_wherever_its_definition_is :
    protected readonly SharedCondition<CandidateWordVariant> _followsAVerb;
 
    /// <summary>Godan potential required, its two facts the other way round: <c>FirstToken.AnyOf(IsAGodanPotentialInflection, IsAGodanPotentialStem)</c>.</summary>
-   protected readonly ITaggregateReference<VocabNote> _godanPotentialInTheOtherOrderReference;
+   protected readonly INoteReference<VocabNote> _godanPotentialInTheOtherOrderReference;
    protected VocabNote _godanPotentialInTheOtherOrder => _godanPotentialInTheOtherOrderReference.Current;
    /// <summary>Godan potential forbidden: <c>!FirstToken.AnyOf(IsAGodanPotentialStem, IsAGodanPotentialInflection)</c>.</summary>
-   protected readonly ITaggregateReference<VocabNote> _godanPotentialForbiddenReference;
+   protected readonly INoteReference<VocabNote> _godanPotentialForbiddenReference;
    protected VocabNote _godanPotentialForbidden => _godanPotentialForbiddenReference.Current;
    /// <summary>Irrealis required, single token required and ichidan forbidden, in that order.</summary>
-   protected readonly ITaggregateReference<VocabNote> _irrealisSingleTokenAndNoIchidanReference;
+   protected readonly INoteReference<VocabNote> _irrealisSingleTokenAndNoIchidanReference;
    protected VocabNote _irrealisSingleTokenAndNoIchidan => _irrealisSingleTokenAndNoIchidanReference.Current;
    /// <summary>Irrealis required and ichidan forbidden, and nothing else: its whole match-condition is a shared-condition's definition.</summary>
-   protected readonly ITaggregateReference<VocabNote> _irrealisAndNoIchidanReference;
+   protected readonly INoteReference<VocabNote> _irrealisAndNoIchidanReference;
    protected VocabNote _irrealisAndNoIchidan => _irrealisAndNoIchidanReference.Current;
    /// <summary><c>FollowingToken.AnyOf(IsAnIchidanVerb, IsAGodanVerb)</c>: <c>Token.IsAVerb</c>'s definition in the other order, under a token.</summary>
-   protected readonly ITaggregateReference<VocabNote> _followedByAVerbReference;
+   protected readonly INoteReference<VocabNote> _followedByAVerbReference;
    protected VocabNote _followedByAVerb => _followedByAVerbReference.Current;
    /// <summary>Masu stem required, which no shared-condition is.</summary>
-   protected readonly ITaggregateReference<VocabNote> _masuStemReference;
+   protected readonly INoteReference<VocabNote> _masuStemReference;
    protected VocabNote _masuStem => _masuStemReference.Current;
 
    readonly Dictionary<VocabNote, AllOfGroup<CandidateWordVariant>> _matchConditionsBefore;

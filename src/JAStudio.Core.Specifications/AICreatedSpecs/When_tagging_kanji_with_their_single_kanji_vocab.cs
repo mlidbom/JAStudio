@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Batches;
 using JAStudio.Core.Note;
@@ -19,7 +18,7 @@ public class When_tagging_kanji_with_their_single_kanji_vocab : SpecificationSta
 
    public class for_a_kanji_whose_single_kanji_vocab_has_a_reading_that_is_not_a_primary_reading : When_tagging_kanji_with_their_single_kanji_vocab
    {
-      readonly ITaggregateReference<KanjiNote> _kanjiReference;
+      readonly INoteReference<KanjiNote> _kanjiReference;
       KanjiNote _kanji => _kanjiReference.Current;
 
       public for_a_kanji_whose_single_kanji_vocab_has_a_reading_that_is_not_a_primary_reading()
@@ -35,7 +34,7 @@ public class When_tagging_kanji_with_their_single_kanji_vocab : SpecificationSta
 
    public class for_a_kanji_tagged_as_having_one_with_a_different_reading_that_has_no_single_kanji_vocab : When_tagging_kanji_with_their_single_kanji_vocab
    {
-      readonly ITaggregateReference<KanjiNote> _kanjiReference;
+      readonly INoteReference<KanjiNote> _kanjiReference;
       KanjiNote _kanji => _kanjiReference.Current;
 
       public for_a_kanji_tagged_as_having_one_with_a_different_reading_that_has_no_single_kanji_vocab()

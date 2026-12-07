@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -27,11 +26,11 @@ public class When_renaming_or_deleting_a_tag_branch : SpecificationStartingWithA
    static readonly TagBranch TheBranchOfATagJAStudioDefines = new(Tags.Kanji.InAnyVocabForm.Name);
 
    readonly JPCollection _collection;
-   readonly ITaggregateReference<JPNote> _sentenceAboutSchoolReference;
+   readonly INoteReference<JPNote> _sentenceAboutSchoolReference;
    JPNote _sentenceAboutSchool => _sentenceAboutSchoolReference.Current;
-   readonly ITaggregateReference<JPNote> _sentenceAboutHomeReference;
+   readonly INoteReference<JPNote> _sentenceAboutHomeReference;
    JPNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
-   readonly ITaggregateReference<JPNote> _vocabReference;
+   readonly INoteReference<JPNote> _vocabReference;
    JPNote _vocab => _vocabReference.Current;
 
    public When_renaming_or_deleting_a_tag_branch()

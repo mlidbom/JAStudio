@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Tagging;
@@ -13,7 +12,7 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
 {
    public class given_one_tagged_with_a_tag_JAStudio_maintains : for_a_vocab
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public given_one_tagged_with_a_tag_JAStudio_maintains()
@@ -35,9 +34,9 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
 
    public class given_two_where_only_one_is_tagged : for_a_vocab
    {
-      readonly ITaggregateReference<VocabNote> _taggedReference;
+      readonly INoteReference<VocabNote> _taggedReference;
       VocabNote _tagged => _taggedReference.Current;
-      readonly ITaggregateReference<VocabNote> _untaggedReference;
+      readonly INoteReference<VocabNote> _untaggedReference;
       VocabNote _untagged => _untaggedReference.Current;
 
       public given_two_where_only_one_is_tagged()

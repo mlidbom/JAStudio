@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -14,14 +13,14 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_vocab_is_cloned_to_one_of_its_forms : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
 
    public When_a_vocab_is_cloned_to_one_of_its_forms() => _vocabReference = CreateVocab("それなり", "as-it-is", "それなり").Reference();
 
    public class that_is_decided_as_usually_written_in_kana : When_a_vocab_is_cloned_to_one_of_its_forms
    {
-      readonly ITaggregateReference<VocabNote> _cloneReference;
+      readonly INoteReference<VocabNote> _cloneReference;
       VocabNote _clone => _cloneReference.Current;
 
       public that_is_decided_as_usually_written_in_kana()
@@ -35,7 +34,7 @@ public class When_a_vocab_is_cloned_to_one_of_its_forms : SpecificationStartingW
 
    public class that_is_decided_as_not_usually_written_in_kana : When_a_vocab_is_cloned_to_one_of_its_forms
    {
-      readonly ITaggregateReference<VocabNote> _cloneReference;
+      readonly INoteReference<VocabNote> _cloneReference;
       VocabNote _clone => _cloneReference.Current;
 
       public that_is_decided_as_not_usually_written_in_kana()

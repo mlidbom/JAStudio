@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -16,7 +15,7 @@ public class When_a_vocab_has_a_form_starting_with_the_dictionary_form_ending_pl
 {
    static readonly HashSet<string> TheFormStartingWithEachOtherDictionaryFormEnding = ["く限り", "ぐ限り", "す限り", "つ限り", "ぬ限り", "ぶ限り", "む限り", "る限り"];
 
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
 
    protected When_a_vocab_has_a_form_starting_with_the_dictionary_form_ending_placeholder() => _vocabReference = CreateVocab("う限り", "as-long-as", "うかぎり").Reference();
@@ -86,7 +85,7 @@ public class When_a_vocab_has_a_form_starting_with_the_dictionary_form_ending_pl
 
       public class after_creating_a_suffix_version_of_it : that_requires_the_dictionary_form_start
       {
-         readonly ITaggregateReference<VocabNote> _suffixVersionReference;
+         readonly INoteReference<VocabNote> _suffixVersionReference;
          VocabNote _suffixVersion => _suffixVersionReference.Current;
 
          public after_creating_a_suffix_version_of_it() => _suffixVersionReference = _vocab.Cloner.CreateSuffixVersion("では").Vocab.Reference();

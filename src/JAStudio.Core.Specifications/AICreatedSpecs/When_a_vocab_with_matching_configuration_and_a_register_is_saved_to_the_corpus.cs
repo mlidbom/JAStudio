@@ -2,7 +2,6 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -21,10 +20,10 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_vocab_with_matching_configuration_and_a_register_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
    readonly JsonElement _json;
-   readonly ITaggregateReference<VocabNote> _readBackReference;
+   readonly INoteReference<VocabNote> _readBackReference;
    VocabNote _readBack => _readBackReference.Current;
 
    public When_a_vocab_with_matching_configuration_and_a_register_is_saved_to_the_corpus()

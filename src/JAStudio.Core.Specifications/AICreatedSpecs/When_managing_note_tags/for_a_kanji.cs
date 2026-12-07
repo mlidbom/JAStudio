@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Tagging;
@@ -12,7 +11,7 @@ public class for_a_kanji : SpecificationStartingWithAnEmptyCollection, IAIGenera
 {
    public class given_one_with_multiple_tags : for_a_kanji
    {
-      readonly ITaggregateReference<KanjiNote> _kanjiReference;
+      readonly INoteReference<KanjiNote> _kanjiReference;
       KanjiNote _kanji => _kanjiReference.Current;
 
       public given_one_with_multiple_tags()

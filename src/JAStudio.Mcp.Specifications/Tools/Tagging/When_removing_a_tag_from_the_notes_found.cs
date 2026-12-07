@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -25,9 +24,9 @@ public class When_removing_a_tag_from_the_notes_found : McpServerSpecification
    protected const string Episode07 = "source::anime::violet::07";
    protected const string Episode08 = "source::anime::violet::08";
 
-   protected readonly ITaggregateReference<SentenceNote> _sentenceTaggedWithBothEpisodesReference;
+   protected readonly INoteReference<SentenceNote> _sentenceTaggedWithBothEpisodesReference;
    protected SentenceNote _sentenceTaggedWithBothEpisodes => _sentenceTaggedWithBothEpisodesReference.Current;
-   protected readonly ITaggregateReference<SentenceNote> _sentenceTaggedWithEpisode08OnlyReference;
+   protected readonly INoteReference<SentenceNote> _sentenceTaggedWithEpisode08OnlyReference;
    protected SentenceNote _sentenceTaggedWithEpisode08Only => _sentenceTaggedWithEpisode08OnlyReference.Current;
 
    public When_removing_a_tag_from_the_notes_found()

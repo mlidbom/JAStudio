@@ -1,7 +1,6 @@
 using System.IO;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.Checking;
@@ -21,7 +20,7 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
    {
       protected readonly RawNote SentenceCard;
       protected readonly ImportRun FirstRun;
-      protected readonly ITaggregateReference<SentenceNote> SentenceReference;
+      protected readonly INoteReference<SentenceNote> SentenceReference;
       protected SentenceNote Sentence => SentenceReference.Current;
 
       protected string StoredAudioPath => Path.Combine(MediaLayerFolder, AudioFolder, "garden_of_words_346.mp3");

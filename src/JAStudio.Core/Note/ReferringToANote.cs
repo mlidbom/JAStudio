@@ -1,4 +1,3 @@
-using Compze.Teventive.TaggregateStores;
 
 namespace JAStudio.Core.Note;
 
@@ -15,6 +14,6 @@ public static class ReferringToANote
    extension<TNote>(TNote note) where TNote : JPNote
    {
       /// <summary>The reference of the note, a note of the collection.</summary>
-      public ITaggregateReference<TNote> Reference() => new NoteReference<TNote>(note);
+      public INoteReference<TNote> Reference() => new NoteReference<TNote>(note);
    }
 }

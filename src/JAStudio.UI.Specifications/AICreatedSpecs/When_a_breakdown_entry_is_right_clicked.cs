@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches;
@@ -25,9 +24,9 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
+   readonly INoteReference<SentenceNote> _sentenceReference;
    SentenceNote _sentence => _sentenceReference.Current;
-   readonly ITaggregateReference<VocabNote> _toEatReference;
+   readonly INoteReference<VocabNote> _toEatReference;
    VocabNote _toEat => _toEatReference.Current;
 
    public When_a_breakdown_entry_is_right_clicked()

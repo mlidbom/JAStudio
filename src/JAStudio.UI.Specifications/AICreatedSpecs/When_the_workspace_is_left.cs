@@ -1,6 +1,5 @@
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core;
 using JAStudio.Core.Note;
@@ -26,7 +25,7 @@ public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGener
    const string SentenceAboutHome = "家に帰る";
    const string SentenceAboutSchool = "学校に行く";
 
-   readonly ITaggregateReference<SentenceNote> _sentenceAboutHomeReference;
+   readonly INoteReference<SentenceNote> _sentenceAboutHomeReference;
    SentenceNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
 
    public When_the_workspace_is_left()

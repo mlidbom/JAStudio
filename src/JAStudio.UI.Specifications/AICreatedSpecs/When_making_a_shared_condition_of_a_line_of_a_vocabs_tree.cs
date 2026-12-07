@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
@@ -29,7 +28,7 @@ public class When_making_a_shared_condition_of_a_line_of_a_vocabs_tree : Specifi
 {
    static readonly Condition<CandidateWordVariant> FollowsASurfaceEndingWithん = PrecedingToken.Meets(TokenConditions.Surface.Meets(TextConditions.EndsWithOneOf("ん")));
 
-   readonly ITaggregateReference<VocabNote> _んだReference;
+   readonly INoteReference<VocabNote> _んだReference;
    VocabNote _んだ => _んだReference.Current;
    readonly MatchConditionWindowViewModel _window;
    readonly NewSharedConditionDialogViewModel _dialog;

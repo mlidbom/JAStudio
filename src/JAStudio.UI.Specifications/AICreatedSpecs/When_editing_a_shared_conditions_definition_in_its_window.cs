@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core;
 using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
@@ -30,7 +29,7 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
 {
    readonly SharedCondition<IAnalysisToken> _isAVerb;
    readonly SharedCondition<CandidateWordVariant> _followsAVerb;
-   readonly ITaggregateReference<VocabNote> _ますReference;
+   readonly INoteReference<VocabNote> _ますReference;
    VocabNote _ます => _ますReference.Current;
    readonly List<string> _definitionsOpened = [];
    readonly List<string> _vocabWhoseSentencesWereReparsed = [];

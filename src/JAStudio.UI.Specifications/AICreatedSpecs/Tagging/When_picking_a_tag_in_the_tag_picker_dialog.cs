@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -18,9 +17,9 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs.Tagging;
 /// </summary>
 public class When_picking_a_tag_in_the_tag_picker_dialog : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   protected readonly ITaggregateReference<SentenceNote> _sentenceFromMiscReference;
+   protected readonly INoteReference<SentenceNote> _sentenceFromMiscReference;
    protected SentenceNote _sentenceFromMisc => _sentenceFromMiscReference.Current;
-   protected readonly ITaggregateReference<SentenceNote> _sentenceWithNoTagsReference;
+   protected readonly INoteReference<SentenceNote> _sentenceWithNoTagsReference;
    protected SentenceNote _sentenceWithNoTags => _sentenceWithNoTagsReference.Current;
 
    public When_picking_a_tag_in_the_tag_picker_dialog()

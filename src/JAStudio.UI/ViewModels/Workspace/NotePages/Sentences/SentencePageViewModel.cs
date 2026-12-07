@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Core;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -30,7 +29,7 @@ namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
 sealed partial class SentencePageViewModel : NotePageViewModel
 {
    readonly SentenceElementMenus _elementMenus;
-   readonly ITaggregateReference<SentenceNote> _sentence;
+   readonly INoteReference<SentenceNote> _sentence;
 
    /// <summary>The sentence as it is now.</summary>
    SentenceNote Sentence => _sentence.Current;

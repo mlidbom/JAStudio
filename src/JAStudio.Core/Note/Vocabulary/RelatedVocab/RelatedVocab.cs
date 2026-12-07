@@ -57,7 +57,7 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
    /// work that changed it: a word added to a vocab's relationship adds the vocab to the same relationship of each vocab the word refers to, and a<br/>
    /// word removed removes it (<see cref="MutualWordRelationship.MirrorTheAdding"/>, <see cref="MutualWordRelationship.MirrorTheRemoving"/>).
    /// </summary>
-   internal static void MirrorTheMutualRelationshipsThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void MirrorTheMutualRelationshipsThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.ErgativeTwins.Added it, JPCollection collection) =>
          TheRelationshipThatPublished(it, collection, static related => related.ErgativeTwins).MirrorTheAdding(it.Word))
      .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.ErgativeTwins.Removed it, JPCollection collection) =>

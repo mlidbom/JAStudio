@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -23,7 +22,7 @@ public class When_creating_a_note : McpServerSpecification
    /// <summary>The sentence 時間を要する exists before the vocab is created.</summary>
    public class a_vocab_from_the_word_要する : When_creating_a_note
    {
-      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      readonly INoteReference<SentenceNote> _sentenceReference;
       SentenceNote _sentence => _sentenceReference.Current;
       readonly NoteSummary _created;
 

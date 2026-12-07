@@ -1,6 +1,5 @@
 using Compze.Contracts.Exceptions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -18,7 +17,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_vocab_would_get_the_question_of_another_vocab : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<VocabNote> _vocabReference;
+   readonly INoteReference<VocabNote> _vocabReference;
    VocabNote _vocab => _vocabReference.Current;
 
    public When_a_vocab_would_get_the_question_of_another_vocab() => _vocabReference = CreateVocab("食べる", "to-eat", "たべる").Reference();
@@ -27,7 +26,7 @@ public class When_a_vocab_would_get_the_question_of_another_vocab : Specificatio
 
    public class creating_its_masu_form_when_the_masu_form_exists_already : When_a_vocab_would_get_the_question_of_another_vocab
    {
-      readonly ITaggregateReference<VocabNote> _masuFormReference;
+      readonly INoteReference<VocabNote> _masuFormReference;
       VocabNote _masuForm => _masuFormReference.Current;
       readonly CreatedOrExistingVocab _givenBack;
       readonly int _numberOfVocabBefore;
@@ -48,7 +47,7 @@ public class When_a_vocab_would_get_the_question_of_another_vocab : Specificatio
 
    public class cloning_it_to_a_form_that_another_vocab_has_as_its_question : When_a_vocab_would_get_the_question_of_another_vocab
    {
-      readonly ITaggregateReference<VocabNote> _vocabOfTheFormReference;
+      readonly INoteReference<VocabNote> _vocabOfTheFormReference;
       VocabNote _vocabOfTheForm => _vocabOfTheFormReference.Current;
       readonly CreatedOrExistingVocab _givenBack;
 
@@ -95,7 +94,7 @@ public class When_a_vocab_would_get_the_question_of_another_vocab : Specificatio
 
    public class giving_another_vocab_its_question_text : When_a_vocab_would_get_the_question_of_another_vocab
    {
-      readonly ITaggregateReference<VocabNote> _otherVocabReference;
+      readonly INoteReference<VocabNote> _otherVocabReference;
       VocabNote _otherVocab => _otherVocabReference.Current;
 
       public giving_another_vocab_its_question_text() => _otherVocabReference = CreateVocab("飲む", "to-drink", "のむ").Reference();

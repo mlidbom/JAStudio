@@ -4,7 +4,6 @@ using System.Linq;
 using Compze.Internals.SystemCE.ReactiveCE;
 using Compze.Must;
 using Compze.Teventive;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note;
@@ -133,7 +132,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
 
    public class given_a_kanji_in_the_collection : When_notes_publish_tevents
    {
-      readonly ITaggregateReference<KanjiNote> _kanjiReference;
+      readonly INoteReference<KanjiNote> _kanjiReference;
       KanjiNote _kanji => _kanjiReference.Current;
 
       public given_a_kanji_in_the_collection() => _kanjiReference = CreateKanji("走", "run", "ソウ", "はし.る").Reference();
@@ -269,7 +268,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
 
    public class given_a_sentence_in_the_collection : When_notes_publish_tevents
    {
-      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      readonly INoteReference<SentenceNote> _sentenceReference;
       SentenceNote _sentence => _sentenceReference.Current;
 
       public given_a_sentence_in_the_collection() => _sentenceReference = CreateSentence("家に帰る").Reference();
@@ -386,7 +385,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
 
    public class given_a_vocab_in_the_collection : When_notes_publish_tevents
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public given_a_vocab_in_the_collection() => _vocabReference = CreateVocab("走る", "to run", "はしる").Reference();

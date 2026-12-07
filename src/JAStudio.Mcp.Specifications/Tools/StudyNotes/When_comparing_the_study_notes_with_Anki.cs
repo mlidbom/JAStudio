@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Anki;
 using JAStudio.Core.Note;
@@ -21,7 +20,7 @@ namespace JAStudio.Mcp.Specifications.Tools.StudyNotes;
 /// </summary>
 public class When_comparing_the_study_notes_with_Anki : McpServerSpecification
 {
-   protected readonly ITaggregateReference<VocabNote> VocabReference;
+   protected readonly INoteReference<VocabNote> VocabReference;
    protected VocabNote Vocab => VocabReference.Current;
    protected readonly PretendAnki Anki;
 

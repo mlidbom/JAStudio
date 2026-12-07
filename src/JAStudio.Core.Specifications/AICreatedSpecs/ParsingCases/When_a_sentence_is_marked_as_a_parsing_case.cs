@@ -1,7 +1,6 @@
 using System.Linq;
 using Compze.Contracts.Exceptions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
@@ -20,7 +19,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.ParsingCases;
 
 public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
+   readonly INoteReference<SentenceNote> _sentenceReference;
    SentenceNote _sentence => _sentenceReference.Current;
 
    protected When_a_sentence_is_marked_as_a_parsing_case()
@@ -111,7 +110,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
    public class and_written_as_the_corpus_stores_it_and_read_back : When_a_sentence_is_marked_as_a_parsing_case
    {
-      readonly ITaggregateReference<SentenceNote> _readBackReference;
+      readonly INoteReference<SentenceNote> _readBackReference;
       SentenceNote _readBack => _readBackReference.Current;
 
       public and_written_as_the_corpus_stores_it_and_read_back()
@@ -138,7 +137,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
    public class a_sentence_that_is_not_one : When_a_sentence_is_marked_as_a_parsing_case
    {
-      readonly ITaggregateReference<SentenceNote> _ordinarySentenceReference;
+      readonly INoteReference<SentenceNote> _ordinarySentenceReference;
       SentenceNote _ordinarySentence => _ordinarySentenceReference.Current;
       public a_sentence_that_is_not_one() => _ordinarySentenceReference = CreateSentence("毎日走る").Reference();
 
@@ -232,7 +231,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
       public class and_another_sentence_with_the_same_words_is_marked_as_a_parsing_case : and_then_the_breakdown_is_switched_to_edit_mode
       {
-         readonly ITaggregateReference<SentenceNote> _markedInEditModeReference;
+         readonly INoteReference<SentenceNote> _markedInEditModeReference;
          SentenceNote _markedInEditMode => _markedInEditModeReference.Current;
 
          public and_another_sentence_with_the_same_words_is_marked_as_a_parsing_case()

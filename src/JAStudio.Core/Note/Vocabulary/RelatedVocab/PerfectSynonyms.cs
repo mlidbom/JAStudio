@@ -25,7 +25,7 @@ public class PerfectSynonyms
    /// <see cref="VocabNote.CorpusAnswer"/>, or to its source's (<see cref="VocabSourceData.Answer"/>), gives each of its perfect synonyms the answer the<br/>
    /// vocab then shows, in the unit of work that changed it (<see cref="PushAnswerToOtherSynonyms"/>).
    /// </summary>
-   internal static void ShareTheAnswerThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void ShareTheAnswerThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.PropertyUpdated.CorpusAnswer it, JPCollection collection) => PushTheAnswerOfTheVocabThatPublished(it, collection))
      .ForTevent(static (IVocabTevent.SourceData.PropertyUpdated.Answer it, JPCollection collection) => PushTheAnswerOfTheVocabThatPublished(it, collection));
 
@@ -38,7 +38,7 @@ public class PerfectSynonyms
    /// one removed leaves the web, staying a synonym of each vocab in it (<see cref="TakeOutOfTheWeb"/>), and a vocab deleted leaves its web the same<br/>
    /// way (<see cref="TakeTheDeletedVocabOutOfItsWeb"/>).
    /// </summary>
-   internal static void KeepTheWebWholeThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void KeepTheWebWholeThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.PerfectSynonyms.Added it, JPCollection collection) => PerfectSynonymsOfTheVocabThatPublished(it, collection).JoinTheWebs())
      .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.PerfectSynonyms.Removed it, JPCollection collection) => PerfectSynonymsOfTheVocabThatPublished(it, collection).TakeOutOfTheWeb(it.Word))
      .ForTevent(static (IVocabTevent.Deleted it, JPCollection collection) => TakeTheDeletedVocabOutOfItsWeb(it.Word, collection.Vocab));

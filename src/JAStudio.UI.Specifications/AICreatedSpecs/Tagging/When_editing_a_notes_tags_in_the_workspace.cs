@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -30,7 +29,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
    const string Label = "-::counting";
    const string NewTag = "-::todo::check-the-reading";
 
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
+   readonly INoteReference<SentenceNote> _sentenceReference;
    SentenceNote _sentence => _sentenceReference.Current;
    readonly NoteTagsEditorViewModel _tagsEditor;
 

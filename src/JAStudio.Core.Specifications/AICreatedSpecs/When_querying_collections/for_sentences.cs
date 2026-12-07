@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -13,7 +12,7 @@ public class for_sentences : SpecificationStartingWithAnEmptyCollection, IAIGene
 {
    public class given_a_sentence : for_sentences
    {
-      readonly ITaggregateReference<SentenceNote> _sentenceReference;
+      readonly INoteReference<SentenceNote> _sentenceReference;
       SentenceNote _sentence => _sentenceReference.Current;
 
       public given_a_sentence() => _sentenceReference = CreateTestSentence("これは本です。", "This is a book.").Reference();

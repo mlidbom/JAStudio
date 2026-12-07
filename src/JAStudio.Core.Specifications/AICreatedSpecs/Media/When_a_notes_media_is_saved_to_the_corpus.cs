@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Text.Json;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Media;
@@ -36,7 +35,7 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       static readonly ImageReference WebImage = new("web-文句.jpg") { AltText = "Complaints & \"grumbling\"" };
       static readonly ImageReference AIImage = new("OIG3.jpg") { IsOurs = true };
       readonly string _json;
-      readonly ITaggregateReference<VocabNote> _readBackReference;
+      readonly INoteReference<VocabNote> _readBackReference;
       VocabNote _readBack => _readBackReference.Current;
 
       public a_vocab_with_audio_and_images_from_its_source_and_of_the_corpuss_own()
@@ -92,7 +91,7 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       static readonly AudioReference TextToSpeech = new("hypertts-家に帰る.mp3") { IsOurs = true, IsTextToSpeech = true, TextToSpeechVoice = "Azure ja-JP-DaichiNeural", VoiceGender = VoiceGender.Male };
       static readonly ImageReference Frame = new("natsume_ep01.jpg");
       static readonly ImageReference PastedScreenshot = new("paste-1.jpg");
-      readonly ITaggregateReference<SentenceNote> _readBackReference;
+      readonly INoteReference<SentenceNote> _readBackReference;
       SentenceNote _readBack => _readBackReference.Current;
 
       public a_sentence_with_audio_and_screenshots_from_its_source_and_of_the_corpuss_own()

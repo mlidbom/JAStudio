@@ -1,6 +1,5 @@
 using Compze.Contracts.Exceptions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -21,9 +20,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </remarks>
 public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly ITaggregateReference<VocabNote> VocabReference;
+   protected readonly INoteReference<VocabNote> VocabReference;
    protected VocabNote Vocab => VocabReference.Current;
-   protected readonly ITaggregateReference<VocabNote> OtherVocabReference;
+   protected readonly INoteReference<VocabNote> OtherVocabReference;
    protected VocabNote OtherVocab => OtherVocabReference.Current;
 
    public When_a_note_is_changed()

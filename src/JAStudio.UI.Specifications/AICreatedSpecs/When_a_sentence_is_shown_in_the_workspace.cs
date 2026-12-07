@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -24,9 +23,9 @@ public class When_a_sentence_is_shown_in_the_workspace : SpecificationUsingAWork
    const string Question = "パンを食べる。";
    const string Answer = "I eat bread.";
 
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
+   readonly INoteReference<SentenceNote> _sentenceReference;
    SentenceNote _sentence => _sentenceReference.Current;
-   readonly ITaggregateReference<VocabNote> _toEatReference;
+   readonly INoteReference<VocabNote> _toEatReference;
    VocabNote _toEat => _toEatReference.Current;
 
    public When_a_sentence_is_shown_in_the_workspace()

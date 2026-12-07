@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -22,11 +21,11 @@ public class When_following_links_in_a_workspace_tab : SpecificationUsingAWorksp
    const string SecondSentence = "学校に行く";
    const string ThirdSentence = "駅で待つ";
 
-   readonly ITaggregateReference<SentenceNote> _firstReference;
+   readonly INoteReference<SentenceNote> _firstReference;
    SentenceNote _first => _firstReference.Current;
-   readonly ITaggregateReference<SentenceNote> _secondReference;
+   readonly INoteReference<SentenceNote> _secondReference;
    SentenceNote _second => _secondReference.Current;
-   readonly ITaggregateReference<SentenceNote> _thirdReference;
+   readonly INoteReference<SentenceNote> _thirdReference;
    SentenceNote _third => _thirdReference.Current;
 
    public When_following_links_in_a_workspace_tab()

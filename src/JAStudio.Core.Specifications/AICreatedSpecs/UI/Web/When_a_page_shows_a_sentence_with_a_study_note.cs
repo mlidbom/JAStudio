@@ -1,7 +1,6 @@
 using System;
 using System.Threading;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -21,9 +20,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.UI.Web;
 public class When_a_page_shows_a_sentence_with_a_study_note : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    protected readonly JPCollection Collection;
-   protected readonly ITaggregateReference<SentenceNote> TheShownSentenceReference;
+   protected readonly INoteReference<SentenceNote> TheShownSentenceReference;
    protected SentenceNote TheShownSentence => TheShownSentenceReference.Current;
-   protected readonly ITaggregateReference<SentenceNote> TheOtherSentenceReference;
+   protected readonly INoteReference<SentenceNote> TheOtherSentenceReference;
    protected SentenceNote TheOtherSentence => TheOtherSentenceReference.Current;
    protected readonly IDisposable ThePagesObservationOfTheChanges;
    int _timesThePageWasOutdated;

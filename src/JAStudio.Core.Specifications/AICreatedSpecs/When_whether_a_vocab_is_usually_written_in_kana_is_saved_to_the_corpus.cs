@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Text.Json;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -18,7 +17,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly JsonElement _json;
-   readonly ITaggregateReference<VocabNote> _readBackReference;
+   readonly INoteReference<VocabNote> _readBackReference;
    VocabNote _readBack => _readBackReference.Current;
 
    protected When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_corpus(UsuallyWrittenInKanaDecision decision)

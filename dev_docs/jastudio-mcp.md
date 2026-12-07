@@ -136,8 +136,10 @@ Four projects, plus each host's part, and the specifications of the tools, of th
   - **What a JAStudio announces** (`RunningJAStudio`): what hosts it (`JAStudioHost`), its MCP server's address, its
     corpus checkout and the source checkout it was started on, links followed, and its process: id and start time.
   - **They're an object shared between processes,** Compze's `IInterprocessObject`: a memory-mapped file in
-    `%LOCALAPPDATA%\JAStudio`, `running-jastudios.mmf`, which each process sees every change to at once, and whose every
-    change wakes the processes waiting for one, holding no thread (`AwaitAChangeFromAsync`).
+    `%LOCALAPPDATA%\JAStudio`, `running-jastudios_f3.mmf`, which each process sees every change to at once, and whose every
+    change wakes the processes waiting for one, holding no thread (`AwaitAChangeFromAsync`). Its name ends in the format
+    Compze keeps it in (`IInterprocessObject.FileFormatVersion`): builds on a Compze of another format share a file of
+    their own, since each refuses the other's.
   - **A JAStudio that crashed never withdrew its announcement,** so an announcement whose process no longer runs isn't
     listed, and the next announcement removes it. Compze.Hosting's `InterprocessEndpointRegistry` does the same for
     endpoints; JAStudio keeps its own, as Magnus decided: not general enough for a public Compze API.

@@ -1,6 +1,5 @@
 using Compze.Contracts.Exceptions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -36,7 +35,7 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
 
    public class after_updating_a_vocabs_readings : When_working_with_a_VocabNote
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public after_updating_a_vocabs_readings()
@@ -92,7 +91,7 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
 
    public class after_adding_a_form : When_working_with_a_VocabNote
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public after_adding_a_form()
@@ -157,7 +156,7 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
 
    public class given_a_vocab_with_its_corpus_fields_set : When_working_with_a_VocabNote
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public given_a_vocab_with_its_corpus_fields_set()
@@ -178,7 +177,7 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
 
    public class given_a_vocab_with_a_source_answer : When_working_with_a_VocabNote
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public given_a_vocab_with_a_source_answer() => _vocabReference = GetService<VocabNoteFactory>().Create("本", "book", ["ほん"]).Reference();

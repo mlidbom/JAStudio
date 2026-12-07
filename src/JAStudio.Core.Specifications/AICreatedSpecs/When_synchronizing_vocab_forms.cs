@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -15,9 +14,9 @@ public class When_synchronizing_vocab_forms : SpecificationStartingWithAnEmptyCo
 {
    public class after_adding_a_form_that_matches_another_vocabs_question : When_synchronizing_vocab_forms
    {
-      readonly ITaggregateReference<VocabNote> _vocabAReference;
+      readonly INoteReference<VocabNote> _vocabAReference;
       VocabNote _vocabA => _vocabAReference.Current;
-      readonly ITaggregateReference<VocabNote> _vocabBReference;
+      readonly INoteReference<VocabNote> _vocabBReference;
       VocabNote _vocabB => _vocabBReference.Current;
 
       public after_adding_a_form_that_matches_another_vocabs_question()
@@ -42,7 +41,7 @@ public class When_synchronizing_vocab_forms : SpecificationStartingWithAnEmptyCo
    /// <summary>食べる has the form 食う, and 食う the form 食べる, each set as the vocab's whole list of forms, which mirrors nothing.</summary>
    public class after_removing_a_form_that_is_another_vocabs_question_whose_forms_have_this_vocabs_question : When_synchronizing_vocab_forms
    {
-      readonly ITaggregateReference<VocabNote> _vocabBReference;
+      readonly INoteReference<VocabNote> _vocabBReference;
 
       public after_removing_a_form_that_is_another_vocabs_question_whose_forms_have_this_vocabs_question()
       {
@@ -58,8 +57,8 @@ public class When_synchronizing_vocab_forms : SpecificationStartingWithAnEmptyCo
 
    public class after_adding_a_form_that_matches_another_vocabs_question_in_a_unit_of_work_that_then_fails : When_synchronizing_vocab_forms
    {
-      readonly ITaggregateReference<VocabNote> _vocabAReference;
-      readonly ITaggregateReference<VocabNote> _vocabBReference;
+      readonly INoteReference<VocabNote> _vocabAReference;
+      readonly INoteReference<VocabNote> _vocabBReference;
 
       public after_adding_a_form_that_matches_another_vocabs_question_in_a_unit_of_work_that_then_fails()
       {
@@ -80,7 +79,7 @@ public class When_synchronizing_vocab_forms : SpecificationStartingWithAnEmptyCo
 
    public class given_a_vocab_with_an_owned_and_a_not_owned_entered_form : When_synchronizing_vocab_forms
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public given_a_vocab_with_an_owned_and_a_not_owned_entered_form()
@@ -96,7 +95,7 @@ public class When_synchronizing_vocab_forms : SpecificationStartingWithAnEmptyCo
 
    public class given_a_newly_created_vocab : When_synchronizing_vocab_forms
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
+      readonly INoteReference<VocabNote> _vocabReference;
       VocabNote _vocab => _vocabReference.Current;
 
       public given_a_newly_created_vocab() => _vocabReference = CreateVocab("本", "book", "ほん").Reference();
@@ -106,11 +105,11 @@ public class When_synchronizing_vocab_forms : SpecificationStartingWithAnEmptyCo
 
    public class given_a_vocab_with_forms_pointing_to_other_vocabs : When_synchronizing_vocab_forms
    {
-      readonly ITaggregateReference<VocabNote> _vocab1Reference;
+      readonly INoteReference<VocabNote> _vocab1Reference;
       VocabNote _vocab1 => _vocab1Reference.Current;
-      readonly ITaggregateReference<VocabNote> _vocab2Reference;
+      readonly INoteReference<VocabNote> _vocab2Reference;
       VocabNote _vocab2 => _vocab2Reference.Current;
-      readonly ITaggregateReference<VocabNote> _vocab3Reference;
+      readonly INoteReference<VocabNote> _vocab3Reference;
       VocabNote _vocab3 => _vocab3Reference.Current;
 
       public given_a_vocab_with_forms_pointing_to_other_vocabs()

@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -20,7 +19,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_vocab_is_deleted_in_Anki : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly VocabCollection _vocab;
-   readonly ITaggregateReference<VocabNote> _deletedInAnkiReference;
+   readonly INoteReference<VocabNote> _deletedInAnkiReference;
    VocabNote _deletedInAnki => _deletedInAnkiReference.Current;
 
    public When_a_vocab_is_deleted_in_Anki()

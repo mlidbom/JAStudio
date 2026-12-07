@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Tagging;
@@ -20,11 +19,11 @@ public class When_adding_a_tag_to_the_notes_found : McpServerSpecification
 {
    protected const string ToReview = "-::to-review";
 
-   protected readonly ITaggregateReference<VocabNote> _vocabFromWaniKaniReference;
+   protected readonly INoteReference<VocabNote> _vocabFromWaniKaniReference;
    protected VocabNote _vocabFromWaniKani => _vocabFromWaniKaniReference.Current;
-   protected readonly ITaggregateReference<VocabNote> _vocabWithNoTagsReference;
+   protected readonly INoteReference<VocabNote> _vocabWithNoTagsReference;
    protected VocabNote _vocabWithNoTags => _vocabWithNoTagsReference.Current;
-   protected readonly ITaggregateReference<KanjiNote> _kanjiWithNoTagsReference;
+   protected readonly INoteReference<KanjiNote> _kanjiWithNoTagsReference;
    protected KanjiNote _kanjiWithNoTags => _kanjiWithNoTagsReference.Current;
 
    public When_adding_a_tag_to_the_notes_found()

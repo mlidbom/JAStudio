@@ -302,7 +302,7 @@ What a change to one note does to other notes leaves the domain method, into Com
   Not at the commit, as Compze's design first had it. So what a handler changes commits or rolls back with the change,
   and an exception it throws comes out of the domain call.
 - **Where they are declared:** each by the part whose concept it is, as `PerfectSynonyms.ShareTheAnswerThrough`, given
-  Compze's `TessageBusHandlerRegistrar`. `AppBootStrapper.DeclareWhatReachesOtherNotes` lists them, as it lists the
+  Compze's `IBestEffortTeventHandlerRegistrar`. `AppBootStrapper.DeclareWhatReachesOtherNotes` lists them, as it lists the
   indexes.
 - **How a handler gets its notes:** the note that published, through the running unit of work,
   `NoteUnitOfWork.NoteThatPublished<TNote>(tevent)`, which is that unit of work's copy. The notes it changes, by `Edit`,

@@ -242,7 +242,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    /// The other vocab's change is an <see cref="Add"/> or a <see cref="Remove"/> too, so it is mirrored in turn, which ends at the vocab that has the<br/>
    /// question already, or lacks it. A form is a text, so the vocab whose question it is are every vocab with that text, whatever its disambiguation.
    /// </remarks>
-   internal static void MirrorTheFormsThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void MirrorTheFormsThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.Forms.PropertyUpdated.EnteredForms.Added it, JPCollection collection) =>
          collection.TheRunningUnitOfWork.NoteThatPublished<VocabNote>(it).Forms.AddTheQuestionToTheFormsOfEachVocabWhoseQuestionIs(it.Form))
      .ForTevent(static (IVocabTevent.Forms.PropertyUpdated.EnteredForms.Removed it, JPCollection collection) =>

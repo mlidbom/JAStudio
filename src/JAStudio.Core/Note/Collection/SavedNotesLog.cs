@@ -14,7 +14,7 @@ static class SavedNotesLog
    static readonly ILogger Log = CompzeLogger.For(typeof(SavedNotesLog));
 
    /// <summary>Declares, at composition, the observer of each unit of work's <see cref="INoteTevent"/>s that logs the notes it saved.</summary>
-   internal static void LogTheNotesEachUnitOfWorkSaved(TeventObservationRegistrar observe) =>
+   internal static void LogTheNotesEachUnitOfWorkSaved(ITeventObservationRegistrar observe) =>
       observe.ForTeventsOfEachUnitOfWork<INoteTevent, JPCollection>((tevents, collection) =>
       {
          if(!collection.NoteServices.Settings.LogWhenFlushingNotes()) return;

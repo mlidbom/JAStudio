@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -12,7 +11,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// <summary>A sentence whose source name is set, written as the corpus's JSON and read back, as JAStudio saves and loads the corpus.</summary>
 public class When_a_sentence_with_a_source_name_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<SentenceNote> _readBackReference;
+   readonly INoteReference<SentenceNote> _readBackReference;
    SentenceNote _readBack => _readBackReference.Current;
 
    public When_a_sentence_with_a_source_name_is_saved_to_the_corpus()
