@@ -78,6 +78,9 @@ class ScopeProgressPresenter : IDisposable
    /// <summary> Blocks until the task completes, pumping UI events if on the UI thread to keep the dialog responsive during synchronous waits. </summary>
    internal void KeepUIResponsiveUntilTaskIsDone(Task task)
    {
+      //performance: on the UI thread this loop spins, never waiting, as pumping returns at once when nothing is posted: a whole processor
+      //   for as long as the task runs. In the headless JAStudio, 2.5 processor seconds of a 4 s load from the load cache (dotTrace, 2026-12-07),
+      //   beside a load that restores notes on every physical core. Waiting for the task a few milliseconds between pumps would free it.
       while(!task.IsCompleted)
       {
          if(_dispatcher.CurrentThreadIsUIThread())
