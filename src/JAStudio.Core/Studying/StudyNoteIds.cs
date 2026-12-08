@@ -13,8 +13,8 @@ namespace JAStudio.Core.Studying;
 /// </summary>
 /// <remarks>Any number of threads read and change it at once.</remarks>
 /// <remarks>
-/// review-naming:studying: StudyNoteIds was ExternalNoteIdMap, and a study-note id was an external id (Claude, 2026-11-15). NoteIdOfTheStudyNote was<br/>
-/// FromExternalId, StudyNoteIdOf was ToExternalId, and RequiredStudyNoteIdOf was RequireExternalId.
+/// review-naming:studying: StudyNoteIds was ExternalNoteIdMap, and a study-note id was an external id (Claude, 2026-11-15). StudyNoteIdOf was<br/>
+/// ToExternalId, and RequiredStudyNoteIdOf was RequireExternalId.
 /// </remarks>
 public class StudyNoteIds
 {
@@ -27,9 +27,6 @@ public class StudyNoteIds
       _noteIdOfEachStudyNote[studyNoteId] = noteId;
       _studyNoteIdOfEachNote[noteId] = studyNoteId;
    }
-
-   /// <summary>The id of the note that the study-note with the id <paramref name="studyNoteId"/> belongs to, or null when no note is known to have it.</summary>
-   public EntityId? NoteIdOfTheStudyNote(long studyNoteId) => _noteIdOfEachStudyNote.GetValueOrDefault(studyNoteId);
 
    /// <summary>The id of the study-note of the note with the id <paramref name="noteId"/>, or null when the note has none.</summary>
    public long? StudyNoteIdOf(EntityId noteId) => _studyNoteIdOfEachNote.TryGetValue(noteId, out var studyNoteId) ? studyNoteId : null;

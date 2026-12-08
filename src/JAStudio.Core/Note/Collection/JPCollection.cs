@@ -170,9 +170,9 @@ public class JPCollection
       VocabNoteGeneratedData = new VocabNoteGeneratedData();
       VocabNoteFactory = new VocabNoteFactory(DictLookup, this);
 
-      Vocab = new VocabCollection(NoteServices, resolver);
-      Kanji = new KanjiCollection(NoteServices, resolver);
-      Sentences = new SentenceCollection(NoteServices, resolver);
+      Vocab = new VocabCollection(resolver);
+      Kanji = new KanjiCollection(resolver);
+      Sentences = new SentenceCollection(resolver);
    }
 
    readonly Lazy<IMemoryImageStateStore> _store;

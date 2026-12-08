@@ -17,9 +17,9 @@ public class SentenceCollection
    readonly NoteIndex<SentenceNote, SentenceIndexes.HighlightedWord> _byHighlightedWord;
    readonly NoteIndex<SentenceNote, SentenceIndexes.WordMarkedAsMatchedIncorrectly> _byWordMarkedAsMatchedIncorrectly;
 
-   internal SentenceCollection(NoteServices noteServices, IRootResolver resolver)
+   internal SentenceCollection(IRootResolver resolver)
    {
-      _notes = new StoredNotes<SentenceNote>(noteServices, resolver);
+      _notes = new StoredNotes<SentenceNote>(resolver);
       _byQuestion = _notes.IndexBy<SentenceIndexes.Question>();
       _byWord = _notes.IndexBy<SentenceIndexes.Word>();
       _byMatchedVocab = _notes.IndexBy<SentenceIndexes.MatchedVocab>();
@@ -56,7 +56,6 @@ public class SentenceCollection
    public List<ComparedParsingCase> ParsingCasesCompared() => [.. ThatAreParsingCases().AsParallel().Select(ComparedParsingCase.Of)];
 
    public SentenceNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
-   public SentenceNote? WithTheStudyNoteOrNone(long studyNoteId) => _notes.WithTheStudyNoteOrNone(studyNoteId);
 
    public List<SentenceNote> WithQuestion(string question) => _byQuestion.NotesWith(new(question));
 

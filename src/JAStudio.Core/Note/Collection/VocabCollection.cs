@@ -27,9 +27,9 @@ public class VocabCollection
    readonly NoteIndex<VocabNote, VocabIndexes.Reading> _byReading;
    readonly NoteIndex<VocabNote, VocabIndexes.Stem> _byStem;
 
-   internal VocabCollection(NoteServices noteServices, IRootResolver resolver)
+   internal VocabCollection(IRootResolver resolver)
    {
-      _notes = new StoredNotes<VocabNote>(noteServices, resolver);
+      _notes = new StoredNotes<VocabNote>(resolver);
       _byQuestion = _notes.IndexBy<VocabIndexes.Question>();
       _byReferenceNamingIt = _notes.IndexBy<VocabIndexes.ReferenceNamingIt>();
       _byForm = _notes.IndexBy<VocabIndexes.Form>();
@@ -63,7 +63,6 @@ public class VocabCollection
       [.. All().Where(it => it.MatchingConfiguration.MatchCondition.Uses(sharedCondition))];
 
    public VocabNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
-   public VocabNote? WithTheStudyNoteOrNone(long studyNoteId) => _notes.WithTheStudyNoteOrNone(studyNoteId);
    public List<VocabNote> WithForm(string form) => _byForm.NotesWith(new(form));
 
    /// <summary>Whether any vocab has a form that starts with <paramref name="text"/>, or is it.</summary>

@@ -14,9 +14,9 @@ public class KanjiCollection
    readonly NoteIndex<KanjiNote, KanjiIndexes.Radical> _byRadical;
    readonly NoteIndex<KanjiNote, KanjiIndexes.Reading> _byReading;
 
-   internal KanjiCollection(NoteServices noteServices, IRootResolver resolver)
+   internal KanjiCollection(IRootResolver resolver)
    {
-      _notes = new StoredNotes<KanjiNote>(noteServices, resolver);
+      _notes = new StoredNotes<KanjiNote>(resolver);
       _byQuestion = _notes.IndexBy<KanjiIndexes.Question>();
       _byRadical = _notes.IndexBy<KanjiIndexes.Radical>();
       _byReading = _notes.IndexBy<KanjiIndexes.Reading>();
@@ -25,7 +25,6 @@ public class KanjiCollection
    public List<KanjiNote> All() => _notes.All();
 
    public KanjiNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
-   public KanjiNote? WithTheStudyNoteOrNone(long studyNoteId) => _notes.WithTheStudyNoteOrNone(studyNoteId);
 
    public List<KanjiNote> WithAnyKanjiIn(List<string> kanjiList)
    {
