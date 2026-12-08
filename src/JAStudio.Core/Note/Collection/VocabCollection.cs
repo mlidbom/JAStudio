@@ -174,6 +174,9 @@ public class VocabCollection
          Include(compound);
       }
 
+      //review: "alphabetical" here is the machine's current culture's order, so it can differ between machines. Ordinal would be the same
+      //   everywhere, but isn't alphabetical: hiragana, katakana and kanji apart. Japanese order on every machine would be
+      //   StringComparer.Create(CultureInfo.GetCultureInfo("ja-JP"), false). Which does Magnus want?
       return [.. result.OrderBy(it => it.GetQuestion())];
 
       void Include(VocabNote compound)
