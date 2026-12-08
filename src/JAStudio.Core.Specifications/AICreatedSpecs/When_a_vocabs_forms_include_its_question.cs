@@ -35,14 +35,16 @@ public class When_a_vocabs_forms_include_its_question : SpecificationStartingWit
    {
       readonly VocabNote _vocab;
 
-      public because_they_were_stored_including_it_owned() =>
-         _vocab = new VocabNote(NoteServices,
-                                new VocabDto
-                                {
-                                   Id = Guid.NewGuid(),
-                                   Question = new VocabQuestionDto { Text = "走る" },
-                                   Forms = [new EnteredFormDto { Text = "走る", IsOwned = true }, new EnteredFormDto { Text = "駆ける" }]
-                                });
+      public because_they_were_stored_including_it_owned()
+      {
+         _vocab = AnEmptyNoteOutsideTheCollection<VocabNote>();
+         _vocab.RestoreFrom(new VocabDto
+                            {
+                               Id = Guid.NewGuid(),
+                               Question = new VocabQuestionDto { Text = "走る" },
+                               Forms = [new EnteredFormDto { Text = "走る", IsOwned = true }, new EnteredFormDto { Text = "駆ける" }]
+                            });
+      }
 
       [XF] public void the_question_is_dropped_from_the_entered_forms() => _vocab.Forms.EnteredFormsList().Must().SequenceEqual(["駆ける"]);
       [XF] public void the_question_is_owned() => _vocab.Forms.IsOwnedForm("走る").Must().BeTrue();

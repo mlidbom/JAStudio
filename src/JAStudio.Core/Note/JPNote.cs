@@ -44,8 +44,12 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    /// <summary>Every tag the note shows: its own <see cref="Tags"/> and its <see cref="AnkiTags"/>. These are what a person browses and searches.</summary>
    public IEnumerable<Tag> AllTags => Tags.Concat(AnkiTags);
 
-   /// <summary>An empty note, which is no note yet: it gets its id, and so becomes a note, from its class's created tevent or by being restored.</summary>
-   protected JPNote(NoteServices services)
+   /// <summary>
+   /// An empty note, which is no note yet: it gets its id, and so becomes a note, from the tevent its class creates a note by, or by being restored.<br/>
+   /// Compze builds it, as the memory image state store of the notes is declared to (<see cref="AppBootstrapper"/>), handing it<br/>
+   /// <paramref name="dependencies"/>, what Compze gives every taggregate, and <paramref name="services"/>, through which the note reaches the rest of JAStudio.
+   /// </summary>
+   protected JPNote(TaggregateDependencies dependencies, NoteServices services) : base(dependencies)
    {
       Services = services;
       Tags = new NoteTags(this);

@@ -6,8 +6,10 @@ using Compze.Abstractions;
 using Compze.Contracts;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Anki;
 using JAStudio.Core.LanguageServices;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary.Matching;
@@ -17,7 +19,6 @@ using JAStudio.Core.Storage.Converters;
 using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.SysUtils;
-using JAStudio.Core.Note;
 
 namespace JAStudio.Core.Note.Vocabulary;
 
@@ -135,8 +136,11 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
 
    IReadOnlyList<string> _readings;
 
-   /// <summary>An empty vocab, which is no vocab yet: <see cref="RestoreFrom"/> makes it a stored one, and <see cref="VocabTevent.Created"/> a new one.</summary>
-   internal VocabNote(NoteServices services) : base(services)
+   /// <summary>
+   /// An empty vocab, which is no vocab yet: <see cref="RestoreFrom"/> makes it a stored one, <see cref="CreateWithTheQuestion"/> a new one, and<br/>
+   /// <see cref="Clone"/> a clone.
+   /// </summary>
+   internal VocabNote(TaggregateDependencies dependencies, NoteServices services) : base(dependencies, services)
    {
       Kanji = new VocabNoteKanji(this);
       Conjugator = new VocabNoteConjugator(this);
@@ -145,29 +149,37 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
       BuildThePartsFrom(null);
    }
 
-   /// <summary>A new vocab, whose question is <paramref name="question"/>. No other vocab may have it.</summary>
-   public VocabNote(NoteServices services, string question) : this(services)
+   /// <summary>
+   /// Makes this empty vocab, such as one a unit of work created (<see cref="NoteUnitOfWork.Create{TNote}"/>), a new vocab whose question is<br/>
+   /// <paramref name="question"/>, by publishing <see cref="VocabTevent.Created"/>, which gives it its id. No other vocab may have the question.
+   /// </summary>
+   /// <remarks>review-naming: CreateWithTheQuestion, the one name of the three classes of note for publishing their created tevent (Claude, 2026-12-08).</remarks>
+   public void CreateWithTheQuestion(string question)
    {
       Question.AssertCanBeTheText(question);
       Publish(new VocabTevent.Created(EntityId.New(), question));
    }
 
-   /// <summary>The vocab <paramref name="data"/> holds, as it was stored.</summary>
-   public VocabNote(NoteServices services, VocabDto data) : this(services) => RestoreFrom(data);
-
    /// <summary>
-   /// Clones <paramref name="original"/> into the collection: a new vocab holding <paramref name="state"/>, the original's data under a question no<br/>
-   /// other vocab has, with the clone's id, created by <see cref="VocabTevent.Cloned"/>. Each of its synonyms gets the clone as a synonym too.
+   /// Clones <paramref name="original"/> into the collection, in a unit of work: a new vocab holding <paramref name="state"/>, the original's data under a<br/>
+   /// question no other vocab has, with the clone's id, created by <see cref="VocabTevent.Cloned"/>. Each of its synonyms gets the clone as a synonym too.
    /// </summary>
-   internal static VocabNote Clone(VocabNote original, VocabDto state)
+   internal static VocabNote Clone(VocabNote original, VocabDto state) => original.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var clone = new VocabNote(original.Services);
-      clone.Publish(new VocabTevent.Cloned(original.Id, state));
+      var clone = unitOfWork.Create<VocabNote>();
+      clone.CreateAsACloneOf(original, state);
       //refactor: a participation handler of IVocabTevent.Cloned could give each of the clone's synonyms the clone, as the one of
       //   IVocabTevent.RelatedVocab.PropertyUpdated.Synonyms.Added does for an added synonym, instead of the synonyms being added again here.
       foreach(var synonym in clone.RelatedNotes.Synonyms.Words.ToList()) clone.RelatedNotes.Synonyms.Add(synonym);
-      original.Services.Collection.Vocab.Add(clone);
       return clone;
+   });
+
+   /// <summary>Makes this empty vocab the clone of <paramref name="original"/> that holds <paramref name="state"/>, by publishing <see cref="VocabTevent.Cloned"/>.</summary>
+   void CreateAsACloneOf(VocabNote original, VocabDto state)
+   {
+      var question = new WordReference(state.Question.Text, state.Question.Disambiguation);
+      Contract.Argument.Assert(Collection.Vocab.NamedExactlyBy(question).Count == 0, () => $"A vocab named {question.DisambiguationName} exists already, and no two vocab may share a question.");
+      Publish(new VocabTevent.Cloned(original.Id, state));
    }
 
    /// <summary>Makes this empty vocab the clone <paramref name="cloned"/> creates: its tags and its parts, from the state the tevent carries.</summary>
@@ -306,21 +318,21 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
       UpdateGeneratedData();
    }
 
-   public static VocabNote Create(NoteServices services, string question, string answer, List<string> readings, List<string> forms)
-   {
-      var note = new VocabNote(services, question);
-      note.SetCorpusAnswer(answer);
-      note.SetReadings(readings);
-
-      if(forms.Any())
+   /// <summary>
+   /// Creates a vocab in the collection, in a unit of work: with the question <paramref name="question"/>, the corpus's answer <paramref name="answer"/>,<br/>
+   /// the readings <paramref name="readings"/> and, unless it's empty, the entered forms <paramref name="forms"/>, and with its generated data.
+   /// </summary>
+   public static VocabNote Create(NoteServices services, string question, string answer, List<string> readings, List<string> forms) =>
+      services.Collection.InAUnitOfWork(unitOfWork =>
       {
-         note.Forms.SetEnteredForms(forms.Select(EnteredForm.NotOwned));
-      }
-
-      note.UpdateGeneratedData();
-      services.Collection.Vocab.Add(note);
-      return note;
-   }
+         var vocab = unitOfWork.Create<VocabNote>();
+         vocab.CreateWithTheQuestion(question);
+         vocab.SetCorpusAnswer(answer);
+         vocab.SetReadings(readings);
+         if(forms.Any()) vocab.Forms.SetEnteredForms(forms.Select(EnteredForm.NotOwned));
+         vocab.UpdateGeneratedData();
+         return vocab;
+      });
 
    public static VocabNote Create(NoteServices services, string question, string answer, params string[] readings) =>
       Create(services, question, answer, [.. readings], []);

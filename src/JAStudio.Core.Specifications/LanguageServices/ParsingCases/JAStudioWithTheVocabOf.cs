@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using Compze.Teventive;
 using Compze.Teventive.MemoryImageStateStore;
+using Compze.Teventive.TaggregateStores;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -47,15 +48,21 @@ public class JAStudioWithTheVocabOf : IDisposable
    /// <summary>The analysis <paramref name="parsingCase"/>'s sentence gets as a sentence note of the corpus, with the case's configuration: what its parsing result is made from.</summary>
    public TextAnalysis AnalysisOf(ParsingCaseFile parsingCase) => SentenceNoteOf(parsingCase).CreateAnalysis();
 
-   /// <summary>A sentence note of <paramref name="parsingCase"/>'s sentence and configuration, as the corpus would have it.</summary>
-   SentenceNote SentenceNoteOf(ParsingCaseFile parsingCase) =>
-      new(_app.CoreApp.Services.NoteServices,
-          new SentenceDto
-          {
-             Id = parsingCase.SentenceId,
-             SourceData = new SentenceSourceDataDto { Question = parsingCase.Sentence },
-             Configuration = parsingCase.Configuration
-          });
+   /// <summary>
+   /// A sentence note of <paramref name="parsingCase"/>'s sentence and configuration, as the corpus would have it, restored outside the collection as<br/>
+   /// its store restores one (<see cref="ITaggregateInstantiator"/>).
+   /// </summary>
+   SentenceNote SentenceNoteOf(ParsingCaseFile parsingCase)
+   {
+      var sentence = _app.CoreApp.Services.Resolve<ITaggregateInstantiator>().Create<SentenceNote>();
+      sentence.RestoreFrom(new SentenceDto
+                           {
+                              Id = parsingCase.SentenceId,
+                              SourceData = new SentenceSourceDataDto { Question = parsingCase.Sentence },
+                              Configuration = parsingCase.Configuration
+                           });
+      return sentence;
+   }
 
    public void Dispose()
    {

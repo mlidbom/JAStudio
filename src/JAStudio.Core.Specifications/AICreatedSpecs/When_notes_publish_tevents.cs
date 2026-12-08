@@ -34,12 +34,16 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   /// <summary>The tevents <paramref name="note"/> published since this was last asked, as a taggregate store takes them when it commits the note.</summary>
-   static IReadOnlyList<INoteTevent> TheTeventsPublishedBy(JPNote note)
+   /// <summary>
+   /// A new note of <typeparamref name="TNote"/> outside the collection, which <paramref name="create"/> makes of an empty one, and the tevents it<br/>
+   /// published as it was created.
+   /// </summary>
+   (TNote Note, IReadOnlyList<INoteTevent> Published) ANoteCreatedOutsideTheCollection<TNote>(Action<TNote> create) where TNote : JPNote
    {
-      IReadOnlyList<INoteTevent> published = [];
-      ((ITaggregate)note).Commit(tevents => published = [.. tevents.Select(it => (INoteTevent)it.Tevent)]);
-      return published;
+      var note = AnEmptyNoteOutsideTheCollection<TNote>();
+      List<INoteTevent> published = [];
+      using(((ITaggregate)note).TeventStream.Subscribe(tevent => published.Add((INoteTevent)tevent.Tevent))) create(note);
+      return (note, published);
    }
 
    public class given_a_new_vocab : When_notes_publish_tevents
@@ -47,11 +51,8 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
       readonly VocabNote _vocab;
       readonly IReadOnlyList<INoteTevent> _published;
 
-      public given_a_new_vocab()
-      {
-         _vocab = new VocabNote(NoteServices, "走る");
-         _published = TheTeventsPublishedBy(_vocab);
-      }
+      public given_a_new_vocab() =>
+         (_vocab, _published) = ANoteCreatedOutsideTheCollection<VocabNote>(it => it.CreateWithTheQuestion("走る"));
 
       [XF] public void it_published_its_created_tevent_alone() => _published.Must().Satisfy(it => it is [IVocabTevent.Created]);
       [XF] public void the_created_tevent_carries_its_question() => ((IVocabTevent.Created)_published[0]).Text.Must().Be("走る");
@@ -64,11 +65,8 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
       readonly KanjiNote _kanji;
       readonly IReadOnlyList<INoteTevent> _published;
 
-      public given_a_new_kanji()
-      {
-         _kanji = new KanjiNote(NoteServices, "漢");
-         _published = TheTeventsPublishedBy(_kanji);
-      }
+      public given_a_new_kanji() =>
+         (_kanji, _published) = ANoteCreatedOutsideTheCollection<KanjiNote>(it => it.CreateWithTheQuestion("漢"));
 
       [XF] public void it_published_its_created_tevent_alone() => _published.Must().Satisfy(it => it is [IKanjiTevent.Created]);
       [XF] public void the_created_tevent_gave_it_its_id() => _kanji.Id.Must().Be(_published[0].TaggregateId);
@@ -80,11 +78,8 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
       readonly SentenceNote _sentence;
       readonly IReadOnlyList<INoteTevent> _published;
 
-      public given_a_new_sentence()
-      {
-         _sentence = new SentenceNote(NoteServices, "家に帰る");
-         _published = TheTeventsPublishedBy(_sentence);
-      }
+      public given_a_new_sentence() =>
+         (_sentence, _published) = ANoteCreatedOutsideTheCollection<SentenceNote>(it => it.CreateWithTheQuestion("家に帰る"));
 
       [XF] public void it_published_its_created_tevent_alone() => _published.Must().Satisfy(it => it is [ISentenceTevent.Created]);
       [XF] public void the_created_tevent_carries_its_source_question() => ((ISentenceTevent.Created)_published[0]).Question.Must().Be("家に帰る");

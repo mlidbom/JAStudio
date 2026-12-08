@@ -11,17 +11,15 @@ namespace JAStudio.Core.Note.Collection;
 public class SentenceCollection
 {
    readonly StoredNotes<SentenceNote> _notes;
-   readonly NoteUnitsOfWork _unitsOfWork;
    readonly NoteIndex<SentenceNote, SentenceIndexes.Question> _byQuestion;
    readonly NoteIndex<SentenceNote, SentenceIndexes.Word> _byWord;
    readonly NoteIndex<SentenceNote, SentenceIndexes.MatchedVocab> _byMatchedVocab;
    readonly NoteIndex<SentenceNote, SentenceIndexes.HighlightedWord> _byHighlightedWord;
    readonly NoteIndex<SentenceNote, SentenceIndexes.WordMarkedAsMatchedIncorrectly> _byWordMarkedAsMatchedIncorrectly;
 
-   internal SentenceCollection(NoteServices noteServices, IRootResolver resolver, NoteUnitsOfWork unitsOfWork)
+   internal SentenceCollection(NoteServices noteServices, IRootResolver resolver)
    {
       _notes = new StoredNotes<SentenceNote>(noteServices, resolver);
-      _unitsOfWork = unitsOfWork;
       _byQuestion = _notes.IndexBy<SentenceIndexes.Question>();
       _byWord = _notes.IndexBy<SentenceIndexes.Word>();
       _byMatchedVocab = _notes.IndexBy<SentenceIndexes.MatchedVocab>();
@@ -85,13 +83,4 @@ public class SentenceCollection
    public List<SentenceNote> WithForm(string form) => _byWord.NotesWith(new(form));
 
    public List<SentenceNote> WithHighlightedVocab(string form) => _byHighlightedWord.NotesWith(new(form));
-
-   /// <summary>
-   /// Adds <paramref name="note"/>, a note just created, to the collection and saves it to the corpus, in a unit of work. It gets no study-note in Anki: the corpus holds every note, and Anki only the notes being<br/>
-   /// studied (Magnus, 2026-11-13).
-   /// </summary>
-   public void Add(SentenceNote note)
-   {
-      _unitsOfWork.Run(it => it.Add(note));
-   }
 }

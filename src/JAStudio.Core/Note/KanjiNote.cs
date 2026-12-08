@@ -8,8 +8,10 @@ using Compze.Contracts;
 using Compze.Internals.SystemCE;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Anki;
 using JAStudio.Core.LanguageServices;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.KanjiReadings;
 using JAStudio.Core.Note.KanjiRelationships;
 using JAStudio.Core.Note.KanjiTevents;
@@ -87,11 +89,16 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    /// <summary>The kanji's character: what the note is about, so it never changes. A kanji with another character is another kanji.</summary>
    string _question;
 
-   /// <summary>An empty kanji, which is no kanji yet: <see cref="RestoreFrom"/> makes it a stored one, and <see cref="KanjiTevent.Created"/> a new one.</summary>
-   internal KanjiNote(NoteServices services) : base(services) => BuildThePartsFrom(null);
+   /// <summary>
+   /// An empty kanji, which is no kanji yet: <see cref="RestoreFrom"/> makes it a stored one, and <see cref="CreateWithTheQuestion"/> a new one.
+   /// </summary>
+   internal KanjiNote(TaggregateDependencies dependencies, NoteServices services) : base(dependencies, services) => BuildThePartsFrom(null);
 
-   /// <summary>A new kanji, for the character <paramref name="question"/>.</summary>
-   public KanjiNote(NoteServices services, string question) : this(services) => Publish(new KanjiTevent.Created(EntityId.New(), question));
+   /// <summary>
+   /// Makes this empty kanji, such as one a unit of work created (<see cref="NoteUnitOfWork.Create{TNote}"/>), a new kanji for the character<br/>
+   /// <paramref name="question"/>, by publishing <see cref="KanjiTevent.Created"/>, which gives it its id.
+   /// </summary>
+   public void CreateWithTheQuestion(string question) => Publish(new KanjiTevent.Created(EntityId.New(), question));
 
    public KanjiDto TakeSnapshot() => KanjiNoteConverter.ToDto(this);
 
@@ -331,14 +338,14 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       SetMnemonic(Services.KanjiNoteMnemonicMaker.CreateDefaultMnemonic(this));
    }
 
-   /// <summary>Creates a kanji with no readings and adds it to the collection.</summary>
-   public static KanjiNote Create(NoteServices services, string question, string answer)
+   /// <summary>Creates a kanji with no readings in the collection, in a unit of work.</summary>
+   public static KanjiNote Create(NoteServices services, string question, string answer) => services.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var note = new KanjiNote(services, question);
-      note.SetCorpusAnswer(answer);
-      services.Collection.Kanji.Add(note);
-      return note;
-   }
+      var kanji = unitOfWork.Create<KanjiNote>();
+      kanji.CreateWithTheQuestion(question);
+      kanji.SetCorpusAnswer(answer);
+      return kanji;
+   });
 
    /// <summary>
    /// Creates a kanji by hand, as the note menus' "Create" does: one of our own, such as a radical or a component, tagged<br/>

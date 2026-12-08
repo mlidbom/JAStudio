@@ -6,6 +6,7 @@ using Compze.Tessaging.Engine;
 using Compze.Tessaging.TessageTypes;
 using Compze.Teventive.MemoryImageStateStore;
 using Compze.Teventive.MemoryImageStateStore.Testing;
+using Compze.Teventive.TaggregateStores;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
@@ -109,6 +110,36 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
    {
       GetService<PretendAnki>().GiveAStudyNoteTo(note);
       return note;
+   }
+
+   /// <summary>
+   /// A new, empty <typeparamref name="TNote"/> that goes into no store, so never into the collection, built as the collection's store builds one<br/>
+   /// (<see cref="ITaggregateInstantiator"/>): for a specification of a note's own logic, which changes it outside any edit.
+   /// </summary>
+   protected TNote AnEmptyNoteOutsideTheCollection<TNote>() where TNote : JPNote => GetService<ITaggregateInstantiator>().Create<TNote>();
+
+   /// <summary>A new vocab outside the collection (<see cref="AnEmptyNoteOutsideTheCollection{TNote}"/>), whose question is <paramref name="question"/>.</summary>
+   protected VocabNote AVocabOutsideTheCollection(string question)
+   {
+      var vocab = AnEmptyNoteOutsideTheCollection<VocabNote>();
+      vocab.CreateWithTheQuestion(question);
+      return vocab;
+   }
+
+   /// <summary>A new kanji outside the collection (<see cref="AnEmptyNoteOutsideTheCollection{TNote}"/>), for the character <paramref name="question"/>.</summary>
+   protected KanjiNote AKanjiOutsideTheCollection(string question)
+   {
+      var kanji = AnEmptyNoteOutsideTheCollection<KanjiNote>();
+      kanji.CreateWithTheQuestion(question);
+      return kanji;
+   }
+
+   /// <summary>A new sentence outside the collection (<see cref="AnEmptyNoteOutsideTheCollection{TNote}"/>), whose source's question is <paramref name="question"/>.</summary>
+   protected SentenceNote ASentenceOutsideTheCollection(string question)
+   {
+      var sentence = AnEmptyNoteOutsideTheCollection<SentenceNote>();
+      sentence.CreateWithTheQuestion(question);
+      return sentence;
    }
 
    protected SentenceNote CreateSentence(string question) =>

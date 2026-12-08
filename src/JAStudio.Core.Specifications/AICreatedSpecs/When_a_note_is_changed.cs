@@ -2,6 +2,7 @@ using Compze.Contracts.Exceptions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
 using static Compze.Must.MustActions;
 
@@ -11,7 +12,8 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 
 /// <summary>
 /// A note of the collection is changed only in an edit of it, <c>note.Edit(it => ...)</c> (<see cref="EditingANote"/>): a change outside any edit, or in<br/>
-/// an edit of another note, fails before it changes anything. A note being created isn't in the collection yet, and is changed freely.
+/// an edit of another note, fails before it changes anything. A note being created is changed in the unit of work that creates it<br/>
+/// (<see cref="NoteUnitOfWork.Create{TNote}"/>), outside any edit.
 /// </summary>
 /// <remarks>
 /// The memory image state store that keeps the notes checks this: the notes it serves to readers refuse every change, and an edit changes the<br/>
@@ -57,16 +59,19 @@ public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection
       [XF] public void the_change_fails() => Invoking(() => OtherVocab.Edit(_ => ChangeTheVocabsAnswer())).Must().Throw<StateAssertionFailedException>();
    }
 
-   public class before_it_is_added_to_the_collection : When_a_note_is_changed
+   public class in_the_unit_of_work_that_creates_it : When_a_note_is_changed
    {
-      readonly VocabNote _beingCreated;
+      readonly INoteReference<VocabNote> _createdReference;
 
-      public before_it_is_added_to_the_collection()
-      {
-         _beingCreated = new VocabNote(NoteServices, "泳ぐ");
-         _beingCreated.SetCorpusAnswer("to swim");
-      }
+      public in_the_unit_of_work_that_creates_it() =>
+         _createdReference = GetService<JPCollection>().InAUnitOfWork(unitOfWork =>
+         {
+            var beingCreated = unitOfWork.Create<VocabNote>();
+            beingCreated.CreateWithTheQuestion("泳ぐ");
+            beingCreated.SetCorpusAnswer("to swim");
+            return beingCreated;
+         }).Reference();
 
-      [XF] public void the_change_is_made_outside_any_edit() => _beingCreated.GetAnswer().Must().Be("to swim");
+      [XF] public void the_change_is_made_outside_any_edit() => _createdReference.Current.GetAnswer().Must().Be("to swim");
    }
 }

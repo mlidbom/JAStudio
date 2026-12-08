@@ -46,6 +46,10 @@ public class JPCollection
    /// </summary>
    public void InAUnitOfWork(Action<NoteUnitOfWork> work) => _unitsOfWork.Run(work);
 
+   /// <inheritdoc cref="InAUnitOfWork(Action{NoteUnitOfWork})"/>
+   /// <returns>What <paramref name="work"/> returned, such as a note it created.</returns>
+   public TResult InAUnitOfWork<TResult>(Func<NoteUnitOfWork, TResult> work) => _unitsOfWork.Run(work);
+
    /// <summary>The unit of work running on this thread (<see cref="InAUnitOfWork"/>). Fails when none is.</summary>
    internal NoteUnitOfWork TheRunningUnitOfWork => _unitsOfWork.Running;
 
@@ -164,11 +168,11 @@ public class JPCollection
       _unitsOfWork = new NoteUnitsOfWork(resolver);
       DictLookup = new DictLookup(this);
       VocabNoteGeneratedData = new VocabNoteGeneratedData();
-      VocabNoteFactory = new VocabNoteFactory(DictLookup, this, noteServices);
+      VocabNoteFactory = new VocabNoteFactory(DictLookup, this);
 
-      Vocab = new VocabCollection(NoteServices, resolver, _unitsOfWork);
-      Kanji = new KanjiCollection(NoteServices, resolver, _unitsOfWork);
-      Sentences = new SentenceCollection(NoteServices, resolver, _unitsOfWork);
+      Vocab = new VocabCollection(NoteServices, resolver);
+      Kanji = new KanjiCollection(NoteServices, resolver);
+      Sentences = new SentenceCollection(NoteServices, resolver);
    }
 
    readonly Lazy<IMemoryImageStateStore> _store;

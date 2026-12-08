@@ -10,15 +10,13 @@ namespace JAStudio.Core.Note.Collection;
 public class KanjiCollection
 {
    readonly StoredNotes<KanjiNote> _notes;
-   readonly NoteUnitsOfWork _unitsOfWork;
    readonly NoteIndex<KanjiNote, KanjiIndexes.Question> _byQuestion;
    readonly NoteIndex<KanjiNote, KanjiIndexes.Radical> _byRadical;
    readonly NoteIndex<KanjiNote, KanjiIndexes.Reading> _byReading;
 
-   internal KanjiCollection(NoteServices noteServices, IRootResolver resolver, NoteUnitsOfWork unitsOfWork)
+   internal KanjiCollection(NoteServices noteServices, IRootResolver resolver)
    {
       _notes = new StoredNotes<KanjiNote>(noteServices, resolver);
-      _unitsOfWork = unitsOfWork;
       _byQuestion = _notes.IndexBy<KanjiIndexes.Question>();
       _byRadical = _notes.IndexBy<KanjiIndexes.Radical>();
       _byReading = _notes.IndexBy<KanjiIndexes.Reading>();
@@ -54,11 +52,5 @@ public class KanjiCollection
    {
       var hiraganaReading = KanaUtils.AnythingToHiragana(reading);
       return _byReading.NotesWith(new(hiraganaReading)).ToHashSet();
-   }
-
-   /// <inheritdoc cref="SentenceCollection.Add"/>
-   public void Add(KanjiNote note)
-   {
-      _unitsOfWork.Run(it => it.Add(note));
    }
 }

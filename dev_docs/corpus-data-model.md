@@ -1543,7 +1543,7 @@ Progress on step 3:
           vocab's own sentences are reparsed, as for any change to its question.
       - **No two vocab share a question (Magnus, 2026-11-10):** its text and its disambiguation together, since other notes
         refer to a vocab by them. *Built 2026-11-10:* the corpus had one duplicate, ましょうか, whose copy from jamdict with no
-        answer of its own was deleted. Adding a vocab (`VocabCollection.Add`) and changing a question (`VocabNoteQuestion`) fail
+        answer of its own was deleted. Creating a vocab (`VocabNote.CreateWithTheQuestion`, `VocabNote.Clone`) and changing a question (`VocabNoteQuestion`) fail
         on another vocab's question, saying so. Creating a version of a vocab that exists already, such as its ます-form, gives
         back that vocab, unchanged, and the menus open it (`VocabCloner`); so does the context menu's "Create vocab" for a text
         a vocab has as its question. The one copy that keeps everything is "Clone with the disambiguation" (Magnus: "a way to

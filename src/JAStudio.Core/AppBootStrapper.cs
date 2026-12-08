@@ -9,6 +9,7 @@ using Compze.Serialization.SystemTextJson.Wiring;
 using Compze.Tessaging.Engine.Wiring;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive.MemoryImageStateStore;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Batches;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Importing;
@@ -131,8 +132,9 @@ public static class AppBootstrapper
    }
 
    /// <summary>
-   /// Composes the memory image state store that keeps the notes: the three classes of note, which it builds empty with <see cref="NoteServices"/> to restore
-   /// from their snapshots, their DTOs; the indexes the collections look notes up by; and its storage, which <paramref name="environment"/> declares:
+   /// Composes the memory image state store that keeps the notes: the three classes of note, which it builds empty with Compze's
+   /// <see cref="TaggregateDependencies"/> and the <see cref="NoteServices"/>, both to restore them from their snapshots, their DTOs, and to create
+   /// new ones (<see cref="NoteUnitOfWork.Create{TNote}"/>); the indexes the collections look notes up by; and its storage, which <paramref name="environment"/> declares:
    /// the notes' files in the corpus checkout (<see cref="CorpusNoteFiles"/>), in <see cref="IEnvironmentPaths.CorpusCheckoutDir"/>, unless it says otherwise.
    /// </summary>
    static void ComposeTheMemoryImageStateStoreOfTheNotes(IComponentRegistrar registrar, IEnvironmentSpecificDependenciesRegistrar environment)
@@ -142,9 +144,9 @@ public static class AppBootstrapper
       registrar.MemoryImageStateStore(store =>
       {
          environment.DeclareWhereTheNotesAreKept(store);
-         store.Taggregate(TrackedTransient.For<VocabNote>().CreatedBy((NoteServices services) => new VocabNote(services)))
-              .Taggregate(TrackedTransient.For<KanjiNote>().CreatedBy((NoteServices services) => new KanjiNote(services)))
-              .Taggregate(TrackedTransient.For<SentenceNote>().CreatedBy((NoteServices services) => new SentenceNote(services)));
+         store.Taggregate(TrackedTransient.For<VocabNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new VocabNote(dependencies, services)))
+              .Taggregate(TrackedTransient.For<KanjiNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new KanjiNote(dependencies, services)))
+              .Taggregate(TrackedTransient.For<SentenceNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new SentenceNote(dependencies, services)));
          VocabIndexes.DeclareIn(store);
          KanjiIndexes.DeclareIn(store);
          SentenceIndexes.DeclareIn(store);

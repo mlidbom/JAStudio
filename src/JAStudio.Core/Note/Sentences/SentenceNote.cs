@@ -5,10 +5,12 @@ using System.Linq;
 using Compze.Abstractions;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Anki;
 using JAStudio.Core.LanguageServices;
 using JAStudio.Core.LanguageServices.JanomeEx;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.NoteFields;
 using JAStudio.Core.Note.Sentences.Tevents;
@@ -16,7 +18,6 @@ using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Storage.Converters;
 using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Storage.Media;
-using JAStudio.Core.Note;
 
 namespace JAStudio.Core.Note.Sentences;
 
@@ -94,21 +95,24 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
    /// <summary>The answer shown: the <see cref="CorpusAnswer"/>, or the source's answer while the corpus has none, without its HTML.</summary>
    public StripHtmlOnReadFallbackStringField Answer => new(CorpusAnswer, SourceData.Answer);
 
-   /// <summary>An empty sentence, which is no sentence yet: <see cref="RestoreFrom"/> makes it a stored one, and <see cref="SentenceTevent.Created"/> a new one.</summary>
-   internal SentenceNote(NoteServices services) : base(services) => BuildThePartsFrom(null);
-
-   /// <summary>A new sentence, whose source's question is <paramref name="question"/>.</summary>
-   public SentenceNote(NoteServices services, string question) : this(services)
-   {
-      Publish(new SentenceTevent.Created(EntityId.New(), question.Trim()));
-   }
-
-   /// <summary>The sentence <paramref name="data"/> holds, as it was stored.</summary>
-   public SentenceNote(NoteServices services, SentenceDto data) : this(services) => RestoreFrom(data);
+   /// <summary>
+   /// An empty sentence, which is no sentence yet: <see cref="RestoreFrom"/> makes it a stored one, <see cref="CreateWithTheQuestion"/> a new one, and<br/>
+   /// <see cref="Import"/> an imported one.
+   /// </summary>
+   internal SentenceNote(TaggregateDependencies dependencies, NoteServices services) : base(dependencies, services) => BuildThePartsFrom(null);
 
    /// <summary>
-   /// Imports a sentence from a note of Anki into the collection: a new sentence holding <paramref name="state"/>, what the import profile takes from<br/>
-   /// the note, and its tags, with the sentence's id, created by <see cref="SentenceTevent.Imported"/>, and with its generated data.
+   /// Makes this empty sentence, such as one a unit of work created (<see cref="NoteUnitOfWork.Create{TNote}"/>), a new sentence whose source's<br/>
+   /// question is <paramref name="question"/>, trimmed, by publishing <see cref="SentenceTevent.Created"/>, which gives it its id.
+   /// </summary>
+   public void CreateWithTheQuestion(string question) => Publish(new SentenceTevent.Created(EntityId.New(), question.Trim()));
+
+   /// <summary>Makes this empty sentence the one imported holding <paramref name="state"/>, by publishing <see cref="SentenceTevent.Imported"/>.</summary>
+   void CreateAsImported(SentenceDto state) => Publish(new SentenceTevent.Imported(state));
+
+   /// <summary>
+   /// Imports a sentence from a note of Anki into the collection, in a unit of work: a new sentence holding <paramref name="state"/>, what the import<br/>
+   /// profile takes from the note, and its tags, with the sentence's id, created by <see cref="SentenceTevent.Imported"/>, and with its generated data.
    /// </summary>
    /// <remarks>
    /// review: the collections could be the notes' factories instead, such as <c>collection.Sentences.Import(state)</c> and<br/>
@@ -117,14 +121,13 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
    ///    would stop reaching the collection through <see cref="NoteServices.Collection"/>, which the Fable end reviewer of Compze's<br/>
    ///    taggregate-store spike counted in 31 places. Magnus, 2026-11-18: to consider when going through the todo comments.
    /// </remarks>
-   public static SentenceNote Import(NoteServices services, SentenceDto state)
+   public static SentenceNote Import(NoteServices services, SentenceDto state) => services.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var sentence = new SentenceNote(services);
-      sentence.Publish(new SentenceTevent.Imported(state));
+      var sentence = unitOfWork.Create<SentenceNote>();
+      sentence.CreateAsImported(state);
       sentence.UpdateGeneratedData();
-      services.Collection.Sentences.Add(sentence);
       return sentence;
-   }
+   });
 
    /// <summary>Makes this empty sentence the one <paramref name="imported"/> creates: its tags and its parts, from the state the tevent carries.</summary>
    void BecomeTheImportedSentence(ISentenceTevent.Imported imported)
@@ -246,20 +249,21 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
       ];
    }
 
-   public static SentenceNote CreateTestNote(NoteServices services, string question, string answer)
+   public static SentenceNote CreateTestNote(NoteServices services, string question, string answer) => services.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var note = new SentenceNote(services, question);
-      note.SetCorpusAnswer(answer);
-      note.UpdateGeneratedData();
-      services.Collection.Sentences.Add(note);
-      return note;
-   }
+      var sentence = unitOfWork.Create<SentenceNote>();
+      sentence.CreateWithTheQuestion(question);
+      sentence.SetCorpusAnswer(answer);
+      sentence.UpdateGeneratedData();
+      return sentence;
+   });
 
-   public static SentenceNote Create(NoteServices services, string question)
+   /// <summary>Creates a sentence in the collection, in a unit of work, whose source's question is <paramref name="question"/>, with its generated data.</summary>
+   public static SentenceNote Create(NoteServices services, string question) => services.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var note = new SentenceNote(services, question);
-      note.UpdateGeneratedData();
-      services.Collection.Sentences.Add(note);
-      return note;
-   }
+      var sentence = unitOfWork.Create<SentenceNote>();
+      sentence.CreateWithTheQuestion(question);
+      sentence.UpdateGeneratedData();
+      return sentence;
+   });
 }

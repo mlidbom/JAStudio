@@ -6,6 +6,7 @@ using Compze.Contracts.Exceptions;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Teventive.TaggregateStores;
+using JAStudio.Core.SysUtils;
 
 namespace JAStudio.Core.Note.Collection;
 
@@ -36,31 +37,30 @@ sealed class NoteUnitsOfWork
    public NoteUnitsOfWork(IRootResolver resolver) => _scopes = new Lazy<IScopeFactory>(resolver.Resolve<IScopeFactory>);
 
    /// <summary>Runs <paramref name="work"/> in the unit of work running, or else in a new one, which commits once it is done.</summary>
-   public void Run(Action<NoteUnitOfWork> work)
+   public void Run(Action<NoteUnitOfWork> work) => Run(work.AsFunc());
+
+   /// <summary>Runs <paramref name="work"/> in the unit of work running, or else in a new one, which commits once it is done.</summary>
+   /// <returns>What <paramref name="work"/> returned.</returns>
+   public TResult Run<TResult>(Func<NoteUnitOfWork, TResult> work)
    {
-      if(_running.Value is {} running)
-      {
-         work(running);
-         return;
-      }
+      if(_running.Value is {} running) return work(running);
 
       Contract.State.Assert(Transaction.Current == null, () => "A note is changed in a unit of work JAStudio didn't begin, which would do nothing of what is to be done once it has committed: change notes only in JAStudio's units of work, such as note.Edit(it => ...).");
-      var unitOfWork = _scopes.Value.ExecuteUnitOfWork(unitOfWorkResolver =>
+      var (unitOfWork, result) = _scopes.Value.ExecuteUnitOfWork(unitOfWorkResolver =>
       {
          var begun = new NoteUnitOfWork(unitOfWorkResolver.Resolve<ITaggregateStoreUpdater>());
          _running.Value = begun;
          try
          {
-            work(begun);
+            return (begun, work(begun));
          }
          finally
          {
             _running.Value = null;
          }
-
-         return begun;
       });
       unitOfWork.Committed();
+      return result;
    }
 
    /// <summary>The unit of work running. Fails when none is.</summary>

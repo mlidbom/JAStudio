@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
-using Compze.Contracts;
 using Compze.DependencyInjection.Abstractions;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
@@ -17,7 +16,6 @@ namespace JAStudio.Core.Note.Collection;
 public class VocabCollection
 {
    readonly StoredNotes<VocabNote> _notes;
-   readonly NoteUnitsOfWork _unitsOfWork;
    readonly NoteIndex<VocabNote, VocabIndexes.Question> _byQuestion;
    readonly NoteIndex<VocabNote, VocabIndexes.ReferenceNamingIt> _byReferenceNamingIt;
    readonly NoteIndex<VocabNote, VocabIndexes.Form> _byForm;
@@ -29,10 +27,9 @@ public class VocabCollection
    readonly NoteIndex<VocabNote, VocabIndexes.Reading> _byReading;
    readonly NoteIndex<VocabNote, VocabIndexes.Stem> _byStem;
 
-   internal VocabCollection(NoteServices noteServices, IRootResolver resolver, NoteUnitsOfWork unitsOfWork)
+   internal VocabCollection(NoteServices noteServices, IRootResolver resolver)
    {
       _notes = new StoredNotes<VocabNote>(noteServices, resolver);
-      _unitsOfWork = unitsOfWork;
       _byQuestion = _notes.IndexBy<VocabIndexes.Question>();
       _byReferenceNamingIt = _notes.IndexBy<VocabIndexes.ReferenceNamingIt>();
       _byForm = _notes.IndexBy<VocabIndexes.Form>();
@@ -169,14 +166,6 @@ public class VocabCollection
    public List<VocabNote> WithStem(string stem) => _byStem.NotesWith(new(stem));
 
    public List<VocabNote> WithAnyFormIn(IEnumerable<string> forms) => [.. forms.SelectMany(WithForm).Distinct()];
-
-   /// <inheritdoc cref="SentenceCollection.Add"/>
-   /// <remarks>Its question must be one no vocab has.</remarks>
-   public void Add(VocabNote note)
-   {
-      Contract.Argument.Assert(NamedExactlyBy(note.Question.Reference).Count == 0, () => $"A vocab named {note.Question.DisambiguationName} exists already, and no two vocab may share a question.");
-      _unitsOfWork.Run(it => it.Add(note));
-   }
 
    List<VocabNote> IncludingTheCompoundsTheyArePartOf(List<VocabNote> compounds)
    {

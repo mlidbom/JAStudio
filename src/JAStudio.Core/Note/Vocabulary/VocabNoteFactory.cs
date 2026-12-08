@@ -11,13 +11,11 @@ public class VocabNoteFactory
 {
    readonly DictLookup _dictLookup;
    readonly JPCollection _collection;
-   readonly NoteServices _noteServices;
 
-   internal VocabNoteFactory(DictLookup dictLookup, JPCollection collection, NoteServices noteServices)
+   internal VocabNoteFactory(DictLookup dictLookup, JPCollection collection)
    {
       _dictLookup = dictLookup;
       _collection = collection;
-      _noteServices = noteServices;
    }
 
    /// <summary>
@@ -37,22 +35,17 @@ public class VocabNoteFactory
       return created.Reference().Current;
    }
 
-   /// <summary>Creates a vocab whose answer, <paramref name="sourceAnswer"/>, is its source's, such as the dictionary's.</summary>
-   public VocabNote Create(string question, string sourceAnswer, List<string> readings, Action<VocabNote>? initializer = null)
+   /// <summary>Creates a vocab in the collection, in a unit of work, whose answer, <paramref name="sourceAnswer"/>, is its source's, such as the dictionary's.</summary>
+   public VocabNote Create(string question, string sourceAnswer, List<string> readings, Action<VocabNote>? initializer = null) => _collection.InAUnitOfWork(unitOfWork =>
    {
-      var note = new VocabNote(_noteServices, question);
-      note.SourceData.SetAnswer(sourceAnswer);
-      note.SetReadings(readings);
-
-      if(initializer != null)
-      {
-         initializer(note);
-      }
-
-      FillFromTheDictionaryIfItHasNoPartsOfSpeech(note);
-      _collection.Vocab.Add(note);
-      return note;
-   }
+      var vocab = unitOfWork.Create<VocabNote>();
+      vocab.CreateWithTheQuestion(question);
+      vocab.SourceData.SetAnswer(sourceAnswer);
+      vocab.SetReadings(readings);
+      initializer?.Invoke(vocab);
+      FillFromTheDictionaryIfItHasNoPartsOfSpeech(vocab);
+      return vocab;
+   });
 
    /// <summary>
    /// Gives a new vocab that has no parts of speech the dictionary's, and decides it as usually written in kana where the dictionary says so.<br/>
