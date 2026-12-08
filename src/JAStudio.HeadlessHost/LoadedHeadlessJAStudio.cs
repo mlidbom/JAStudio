@@ -43,8 +43,13 @@ sealed class LoadedHeadlessJAStudio : IDisposable
    /// <summary>The loaded JAStudio's UI thread dispatcher, which is told the headless UI's thread once that runs.</summary>
    public HeadlessJAStudioUIThreadDispatcher UIThreadDispatcher { get; }
 
+   /// <summary>
+   /// Stops JAStudio: first its <see cref="CoreApp"/>, which waits for the background tasks, whose units of work publish their tevents through<br/>
+   /// the tessaging engine; then the host, whose disposal disposes the container, which stops the engine first.
+   /// </summary>
    public void Dispose()
    {
+      Root.Resolve<CoreApp>().Dispose();
       _host.StopAsync().GetAwaiter().GetResult();
       _host.Dispose();
    }
