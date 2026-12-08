@@ -1,8 +1,6 @@
 using System;
 using System.Text;
 using Compze.DependencyInjection;
-using Compze.DependencyInjection.Abstractions;
-using Compze.DependencyInjection.Microsoft.Extensions.Hosting;
 using Compze.Internals.Logging;
 using JAStudio.Core;
 using JAStudio.Mcp;
@@ -11,8 +9,6 @@ using JAStudio.Mcp.UI;
 using JAStudio.UI;
 using JAStudio.UI.Views.Workspace;
 using JAStudio.Web;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 
 namespace JAStudio.HeadlessHost;
 

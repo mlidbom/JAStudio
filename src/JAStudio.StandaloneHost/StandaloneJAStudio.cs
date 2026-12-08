@@ -1,9 +1,5 @@
 using System;
-using System.IO;
 using System.Threading.Tasks;
-using Compze.DependencyInjection;
-using Compze.DependencyInjection.Abstractions;
-using Compze.DependencyInjection.Microsoft.Extensions.Hosting;
 using JAStudio.Anki.ThePrimaryJAStudio;
 using JAStudio.Core;
 using JAStudio.Mcp.Discovery;
@@ -12,8 +8,6 @@ using JAStudio.SourceCheckouts;
 using JAStudio.UI;
 using JAStudio.UI.Views.Workspace;
 using JAStudio.Web;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 
 namespace JAStudio.StandaloneHost;
 
@@ -24,16 +18,14 @@ namespace JAStudio.StandaloneHost;
 /// </summary>
 sealed class StandaloneJAStudio
 {
-   readonly IHost _host;
-   readonly CoreApp _coreApp;
+   readonly CoreAppHost _coreAppHost;
    readonly CardServer _cardServer;
    readonly LiveJAStudioMcpServer _mcpServer;
    readonly BeingThePrimaryJAStudio? _beingThePrimaryJAStudio;
 
-   StandaloneJAStudio(IHost host, CoreApp coreApp, CardServer cardServer, BeingThePrimaryJAStudio? beingThePrimaryJAStudio, LiveJAStudioMcpServer mcpServer)
+   StandaloneJAStudio(CoreAppHost coreAppHost, CardServer cardServer, BeingThePrimaryJAStudio? beingThePrimaryJAStudio, LiveJAStudioMcpServer mcpServer)
    {
-      _host = host;
-      _coreApp = coreApp;
+      _coreAppHost = coreAppHost;
       _cardServer = cardServer;
       _beingThePrimaryJAStudio = beingThePrimaryJAStudio;
       _mcpServer = mcpServer;
@@ -48,21 +40,14 @@ sealed class StandaloneJAStudio
    /// </summary>
    public static StandaloneJAStudio StartOn(SourceCheckout sourceCheckout)
    {
-      var plan = AppBootstrapper.PrepareProduction(new EnvironmentDependenciesRegistrar(sourceCheckout));
-      var host = Host.CreateDefaultBuilder()
-                     .UseServiceProviderFactory(new MicrosoftServiceProviderFactory(plan.Builder))
-                     .Build();
-      host.StartAsync().GetAwaiter().GetResult();
-
-      var resolver = host.Services.GetRequiredService<IRootResolver>();
-      var coreApp = resolver.Resolve<CoreApp>();
-      var cardServer = new CardServer(resolver, new NoteLinkOpener(coreApp.Services), new WorkspaceWindowToggles());
+      var coreAppHost = AppBootstrapper.StartProduction(new EnvironmentDependenciesRegistrar(sourceCheckout));
+      var cardServer = new CardServer(coreAppHost.Root, new NoteLinkOpener(coreAppHost.CoreApp.Services), new WorkspaceWindowToggles());
       cardServer.StartOnAPortTheSystemPicks();
       var beingThePrimaryJAStudio = PrimaryJAStudioAccessFile.OfThisUser.TakeUnlessAnotherJAStudioIsIt(cardServer.Port);
       Console.WriteLine(beingThePrimaryJAStudio != null ? "[StandaloneJAStudio] Anki's primary JAStudio: the Anki add-on sends what goes from Anki to JAStudio here."
                                                         : "[StandaloneJAStudio] Not Anki's primary JAStudio: another JAStudio that runs is.");
-      var mcpServer = LiveJAStudioMcpServer.Start(resolver, JAStudioHost.Standalone);
-      return new StandaloneJAStudio(host, coreApp, cardServer, beingThePrimaryJAStudio, mcpServer);
+      var mcpServer = LiveJAStudioMcpServer.Start(coreAppHost.Root, JAStudioHost.Standalone);
+      return new StandaloneJAStudio(coreAppHost, cardServer, beingThePrimaryJAStudio, mcpServer);
    }
 
    /// <summary>
@@ -71,13 +56,15 @@ sealed class StandaloneJAStudio
    /// </summary>
    public void ShowTheWorkspace()
    {
-      UIApp.InitializeWorkspaceWindow(_coreApp.Services);
+      var coreApp = _coreAppHost.CoreApp;
+      UIApp.InitializeWorkspaceWindow(coreApp.Services);
       WorkspaceWindow.Shown();
-      _coreApp.Services.BackgroundTaskManager.Run(() => _coreApp.Collection.ReloadFromBackend());
+      coreApp.Services.BackgroundTaskManager.Run(() => coreApp.Collection.ReloadFromBackend());
    }
 
    /// <summary>
-   /// Stops JAStudio, once its workspace has closed: its MCP server, its being Anki's primary JAStudio, its card server, its services and its host.<br/>
+   /// Stops JAStudio, once its workspace has closed: its MCP server, its being Anki's primary JAStudio, its card server, and its services<br/>
+   /// (<see cref="CoreAppHost.Dispose"/>).<br/>
    /// On a thread of its own: this is called on the UI thread, which no longer runs its dispatcher, so the stops' continuations, posted to it, would<br/>
    /// never run.
    /// </summary>
@@ -88,8 +75,6 @@ sealed class StandaloneJAStudio
       _mcpServer.Stop();
       _beingThePrimaryJAStudio?.Dispose();
       _cardServer.StopAsync().GetAwaiter().GetResult();
-      _coreApp.Dispose();
-      _host.StopAsync().GetAwaiter().GetResult();
-      _host.Dispose();
+      _coreAppHost.Dispose();
    }
 }

@@ -1,10 +1,6 @@
 using System;
-using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
-using Compze.DependencyInjection.Microsoft.Extensions.Hosting;
 using JAStudio.Core;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 
 namespace JAStudio.HeadlessHost;
 
@@ -14,12 +10,11 @@ namespace JAStudio.HeadlessHost;
 /// </summary>
 sealed class LoadedHeadlessJAStudio : IDisposable
 {
-   readonly IHost _host;
+   readonly CoreAppHost _coreAppHost;
 
-   LoadedHeadlessJAStudio(IHost host, IRootResolver root, HeadlessJAStudioUIThreadDispatcher uiThreadDispatcher)
+   LoadedHeadlessJAStudio(CoreAppHost coreAppHost, HeadlessJAStudioUIThreadDispatcher uiThreadDispatcher)
    {
-      _host = host;
-      Root = root;
+      _coreAppHost = coreAppHost;
       UIThreadDispatcher = uiThreadDispatcher;
    }
 
@@ -27,30 +22,17 @@ sealed class LoadedHeadlessJAStudio : IDisposable
    {
       HeadlessUserFiles.ReplaceWithACopyOfTheUserFilesOf(setup.SourceCheckout);
       var uiThreadDispatcher = new HeadlessJAStudioUIThreadDispatcher();
-      var plan = AppBootstrapper.PrepareProduction(new HeadlessEnvironmentDependenciesRegistrar(setup, uiThreadDispatcher));
-      var host = Host.CreateDefaultBuilder()
-                     .UseServiceProviderFactory(new MicrosoftServiceProviderFactory(plan.Builder))
-                     .Build();
-      host.StartAsync().GetAwaiter().GetResult();
-      var root = host.Services.GetRequiredService<IRootResolver>();
-      root.Resolve<CoreApp>().Collection.ReloadFromBackend();
-      return new LoadedHeadlessJAStudio(host, root, uiThreadDispatcher);
+      var coreAppHost = AppBootstrapper.StartProduction(new HeadlessEnvironmentDependenciesRegistrar(setup, uiThreadDispatcher));
+      coreAppHost.CoreApp.Collection.ReloadFromBackend();
+      return new LoadedHeadlessJAStudio(coreAppHost, uiThreadDispatcher);
    }
 
    /// <summary>JAStudio's services, to resolve what's needed from.</summary>
-   public IRootResolver Root { get; }
+   public IRootResolver Root => _coreAppHost.Root;
 
    /// <summary>The loaded JAStudio's UI thread dispatcher, which is told the headless UI's thread once that runs.</summary>
    public HeadlessJAStudioUIThreadDispatcher UIThreadDispatcher { get; }
 
-   /// <summary>
-   /// Stops JAStudio: first its <see cref="CoreApp"/>, which waits for the background tasks, whose units of work publish their tevents through<br/>
-   /// the tessaging engine; then the host, whose disposal disposes the container, which stops the engine first.
-   /// </summary>
-   public void Dispose()
-   {
-      Root.Resolve<CoreApp>().Dispose();
-      _host.StopAsync().GetAwaiter().GetResult();
-      _host.Dispose();
-   }
+   /// <summary>Stops JAStudio (<see cref="CoreAppHost.Dispose"/>).</summary>
+   public void Dispose() => _coreAppHost.Dispose();
 }

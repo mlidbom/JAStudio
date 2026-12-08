@@ -2,12 +2,8 @@ using System;
 using System.Collections.Concurrent;
 using Compze.Contracts;
 using Compze.DependencyInjection;
-using Compze.DependencyInjection.Abstractions;
-using Compze.DependencyInjection.Microsoft.Extensions.Hosting;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 using JAStudio.Core.TestUtils;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 
 namespace JAStudio.Core.Specifications.Fixtures;
 
@@ -42,23 +38,18 @@ public static class CollectionFactory
    /// <summary>A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, with no notes.</summary>
    internal static AppScope StartAnApp(NotesKept notesKept)
    {
-      var plan = AppBootstrapper.PrepareForTests(notesKept);
-      var host = Host.CreateDefaultBuilder()
-                     .UseServiceProviderFactory(new MicrosoftServiceProviderFactory(plan.Builder))
-                     .Build();
-      host.StartAsync().GetAwaiter().GetResult();
-      var root = host.Services.GetRequiredService<IRootResolver>();
-      return new AppScope(host, root.Resolve<CoreApp>(), root.Resolve<TestEnvironmentPaths>());
+      var coreAppHost = AppBootstrapper.StartForTests(notesKept);
+      return new AppScope(coreAppHost, coreAppHost.Root.Resolve<TestEnvironmentPaths>());
    }
 
    static TheSpecificationsCorpus TheCorpusWith(DataNeeded data) =>
       Corpora.GetOrAdd(data, it => new Lazy<TheSpecificationsCorpus>(() => TheSpecificationsCorpus.With(it))).Value;
 
-   public sealed class AppScope(IHost host, CoreApp coreApp, TestEnvironmentPaths paths) : IDisposable
+   public sealed class AppScope(CoreAppHost coreAppHost, TestEnvironmentPaths paths) : IDisposable
    {
-      readonly IHost _host = host;
+      readonly CoreAppHost _coreAppHost = coreAppHost;
       readonly TestEnvironmentPaths _paths = paths;
-      public CoreApp CoreApp { get; } = coreApp;
+      public CoreApp CoreApp => _coreAppHost.CoreApp;
 
       /// <summary>
       /// Stops the JAStudio, and then deletes its folders: once the container has disposed the services that use them, such as the memory image<br/>
@@ -66,9 +57,7 @@ public static class CollectionFactory
       /// </summary>
       public void Dispose()
       {
-         CoreApp.Dispose();
-         _host.StopAsync().GetAwaiter().GetResult();
-         _host.Dispose();
+         _coreAppHost.Dispose();
          _paths.Dispose();
       }
    }

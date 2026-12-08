@@ -32,29 +32,24 @@ using JAStudio.Core.TaskRunners;
 using JAStudio.Core.TestUtils;
 using JAStudio.Core.UI.Shortcuts;
 using JAStudio.Core.UI.Web;
-using JAStudio.Core.UI.Web.Sentence;
-using JAStudio.Core.UI.Web.Vocab;
 using JAStudio.Core.ViewModels.KanjiList;
 
 namespace JAStudio.Core;
 
 public static class AppBootstrapper
 {
-   /// <summary>An unbuilt Compze container builder pre-populated with all JAStudio service registrations.
-   /// Feed it to <c>new MicrosoftServiceProviderFactory(plan.Builder)</c> and plug into <c>IHostBuilder.UseServiceProviderFactory(...)</c>;
-   /// the host's Build() call drives Compze's Build() exactly once.</summary>
-   public readonly record struct BootstrapPlan(MicrosoftContainerBuilder Builder);
+   /// <summary>Starts JAStudio's services, as a host program runs them, with what <paramref name="environment"/> registers.</summary>
+   public static CoreAppHost StartProduction(IEnvironmentSpecificDependenciesRegistrar environment) => CoreAppHost.StartedWith(Prepare(environment));
 
-   public static BootstrapPlan PrepareProduction(IEnvironmentSpecificDependenciesRegistrar deps) => Prepare(deps);
-
-   /// <summary>Prepares the application as the specifications run it, with its notes kept as <paramref name="notesKept"/> says.</summary>
-   public static BootstrapPlan PrepareForTests(NotesKept notesKept = NotesKept.InMemory)
+   /// <summary>Starts JAStudio's services as the specifications run them, with their notes kept as <paramref name="notesKept"/> says.</summary>
+   public static CoreAppHost StartForTests(NotesKept notesKept = NotesKept.InMemory)
    {
       Contract.State.Assert(CoreApp.IsTesting);
-      return Prepare(new TestEnvironmentSpecificDependenciesRegistrar(notesKept));
+      return CoreAppHost.StartedWith(Prepare(new TestEnvironmentSpecificDependenciesRegistrar(notesKept)));
    }
 
-   static BootstrapPlan Prepare(IEnvironmentSpecificDependenciesRegistrar environmentSpecificDependenciesRegistrar)
+   /// <summary>The builder of the container of JAStudio's services, with each of them registered, and what <paramref name="environmentSpecificDependenciesRegistrar"/> registers.</summary>
+   static MicrosoftContainerBuilder Prepare(IEnvironmentSpecificDependenciesRegistrar environmentSpecificDependenciesRegistrar)
    {
       var builder = new MicrosoftContainerBuilder();
       var registrar = builder.Registrar;
@@ -128,7 +123,7 @@ public static class AppBootstrapper
       // child container whose singletons delegate back to the parent.
       MicrosoftChildContainerHostIntegration.RegisterWith(registrar);
 
-      return new BootstrapPlan(builder);
+      return builder;
    }
 
    /// <summary>
