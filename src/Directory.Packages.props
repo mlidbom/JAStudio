@@ -21,8 +21,8 @@
       <PackageVersion Include="Compze.Serialization.SystemTextJson" Version="0.4.17-alpha" />
       <PackageVersion Include="Compze.Tessaging" Version="0.33.0-alpha" />
       <PackageVersion Include="Compze.Teventive" Version="0.16.2-alpha" />
-      <PackageVersion Include="Compze.Teventive.MemoryImageStateStore" Version="0.14.0-alpha" />
-      <PackageVersion Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" Version="0.3.0-alpha" />
+      <PackageVersion Include="Compze.Teventive.MemoryImageStateStore" Version="0.16.0-alpha" />
+      <PackageVersion Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" Version="0.4.1-alpha" />
       <PackageVersion Include="Compze.Threading" Version="0.20.0-alpha" />
       <PackageVersion Include="Compze.Threading.Interprocess" Version="0.20.0-alpha" />
       <PackageVersion Include="Compze.Underscore" Version="0.6.1-beta" />
