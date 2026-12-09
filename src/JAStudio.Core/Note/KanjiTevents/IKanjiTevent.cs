@@ -8,7 +8,6 @@ using JAStudio.Core.Note.Vocabulary;
 // ReSharper disable InconsistentNaming
 // ReSharper disable PossibleInterfaceMemberAmbiguity
 
-#pragma warning disable CA1715 // Nested tevent interfaces are named without an I, by Compze's semantic-events convention, so that IVocabTevent.Forms.Added reads as what happened (Magnus, 2026-11-16 and 2026-12-09).
 #pragma warning disable CA1724 // A type may share its sname with a namespace, even another library's: a word already in use is no collision (Magnus, 2026-12-09).
 
 namespace JAStudio.Core.Note.KanjiTevents;

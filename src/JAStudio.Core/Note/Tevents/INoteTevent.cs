@@ -4,7 +4,6 @@ using JAStudio.Core.Note.Tagging;
 
 // ReSharper disable InconsistentNaming
 
-#pragma warning disable CA1715 // Nested tevent interfaces are named without an I, by Compze's semantic-events convention, so that IVocabTevent.Forms.Added reads as what happened (Magnus, 2026-11-16 and 2026-12-09).
 
 namespace JAStudio.Core.Note.Tevents;
 
