@@ -39,9 +39,7 @@ sealed class JAStudioConnection : IAsyncDisposable
    {
       var itsRun = running.SingleOrDefault(it => it.Identity == JAStudio);
       if(_toItsCurrentRun != null && itsRun?.IsTheSameRunAs(_toItsCurrentRun.JAStudio) != true) await EndTheConnectionToItsRunAsync().caf();
-#pragma warning disable CA2000 //todo:compze: the connection goes to _toItsCurrentRun, which EndTheConnectionToItsRunAsync disposes: CA2000 doesn't follow it through caf(). Delete this once Compze.Threading suppresses CA2000 there (topic 788220def3ec445fb49b0caeae412500).
       if(_toItsCurrentRun == null && itsRun != null) _toItsCurrentRun = await ConnectionToTheMcpServer.OpenAsync(itsRun, Name, _toolsOfferedToClaudeCode, cancellationToken).caf();
-#pragma warning restore CA2000
    }
 
    /// <summary>What the connection is connected to now, and the tools it offers, or that it waits for the JAStudio to run again.</summary>
