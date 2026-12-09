@@ -13,7 +13,9 @@ namespace JAStudio.Core.Note.Collection;
 /// Every vocab of the corpus, and the ways to look them up: by form, by reading, by what a <see cref="WordReference"/> refers to, by the compounds a vocab<br/>
 /// is part of, and so on.
 /// </summary>
+#pragma warning disable CA1711 // "Collection" is the domain's word here: JAStudio's collection of notes, as Anki has its own, not a .NET collection (Magnus, 2026-12-09).
 public class VocabCollection
+#pragma warning restore CA1711
 {
    readonly StoredNotes<VocabNote> _notes;
    readonly NoteIndex<VocabNote, VocabIndexes.Question> _byQuestion;

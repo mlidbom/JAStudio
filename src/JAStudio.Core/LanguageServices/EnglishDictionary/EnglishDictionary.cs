@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
+#pragma warning disable CA1724 // A type may share its sname with a namespace, even another library's: a word already in use is no collision (Magnus, 2026-12-09).
+
 namespace JAStudio.Core.LanguageServices.EnglishDictionary;
 
 public class WordSense
@@ -43,7 +45,9 @@ public class EnglishWord
    }
 }
 
+#pragma warning disable CA1711 // "Dictionary" is the domain's word here: a dictionary of English, not a .NET dictionary (Magnus, 2026-12-09).
 public class EnglishDictionary
+#pragma warning restore CA1711
 {
    static readonly Lazy<EnglishDictionary> _instance = new(() => new EnglishDictionary());
    public static EnglishDictionary Instance => _instance.Value;

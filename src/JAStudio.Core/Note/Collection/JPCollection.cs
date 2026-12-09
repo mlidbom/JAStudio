@@ -21,7 +21,9 @@ using JAStudio.Core.SysUtils.Threading;
 
 namespace JAStudio.Core.Note.Collection;
 
+#pragma warning disable CA1711 // "Collection" is the domain's word here: JAStudio's collection of notes, as Anki has its own, not a .NET collection (Magnus, 2026-12-09).
 public class JPCollection
+#pragma warning restore CA1711
 {
    public VocabCollection Vocab { get; }
    public KanjiCollection Kanji { get; }

@@ -17,7 +17,9 @@ using JAStudio.Core.TestUtils;
 
 namespace JAStudio.Core.Specifications;
 
+#pragma warning disable CA1711 // "Collection" is the domain's word here: JAStudio's collection of notes, as Anki has its own, not a .NET collection (Magnus, 2026-12-09).
 public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded.All, NotesKept notesKept = NotesKept.InMemory) : IDisposable
+#pragma warning restore CA1711
 {
    /// <summary>
    /// Disposes the app once the work the specification started in the background has finished, and every tevent published has been observed, and<br/>

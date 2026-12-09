@@ -7,7 +7,9 @@ using JAStudio.Core.Note.Vocabulary;
 
 namespace JAStudio.Core.Note.Collection;
 
+#pragma warning disable CA1711 // "Collection" is the domain's word here: JAStudio's collection of notes, as Anki has its own, not a .NET collection (Magnus, 2026-12-09).
 public class KanjiCollection
+#pragma warning restore CA1711
 {
    readonly StoredNotes<KanjiNote> _notes;
    readonly NoteIndex<KanjiNote, KanjiIndexes.Question> _byQuestion;

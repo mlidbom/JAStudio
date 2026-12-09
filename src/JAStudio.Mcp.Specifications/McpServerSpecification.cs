@@ -28,7 +28,9 @@ public abstract class McpServerSpecification : SpecificationStartingWithAnEmptyC
    readonly McpClientOverHttp _clientOverHttp;
 
    /// <summary>Whether the specification's JAStudio has loaded its collection when its server starts.</summary>
+   #pragma warning disable CA1711 // "Collection" is the domain's word here: JAStudio's collection of notes, as Anki has its own, not a .NET collection (Magnus, 2026-12-09).
    protected enum TheCollection
+   #pragma warning restore CA1711
    {
       Loaded,
 

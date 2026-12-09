@@ -13,6 +13,8 @@ using ModelContextProtocol.Protocol;
 
 // ReSharper disable InconsistentNaming
 
+#pragma warning disable CA1724 // A type may share its sname with a namespace, even another library's: a word already in use is no collision (Magnus, 2026-12-09).
+
 namespace JAStudio.Mcp.Specifications.Tools.Notes;
 
 /// <summary>Searches a collection of the kanji 行, the vocab 行く, and the sentences 明日学校に行く and 家に帰る.</summary>
