@@ -88,7 +88,7 @@ public class AnalysisTools
          if(collectAllGarbageFirst) TheGarbageCollector.CollectAllGarbage();
          var sentences = _collection.Sentences.All().ToList();
          var threadCount = ThreadCount.WithThreads(threads ?? Environment.ProcessorCount);
-         var tokenizing = TimedPass.Of(() => Parallel.ForEach(sentences, threadCount.ParallelOptions, it => JNTokenizer.GetInstance().Tokenize(it.Question.WithInvisibleSpace())));
+         var tokenizing = TimedPass.Of(() => Parallel.ForEach(sentences, threadCount.ParallelOptions, it => JNTokenizer.Instance.Tokenize(it.Question.WithInvisibleSpace())));
          var analyzing = TimedPass.Of(() => Parallel.ForEach(sentences, threadCount.ParallelOptions, it => it.CreateAnalysis()));
          return new TimeToParseEverySentence(sentences.Count, threadCount.Threads, TheGarbageCollector.Mode, tokenizing, analyzing);
       }

@@ -21,7 +21,7 @@ static class VocabNoteConverter
                 ExplanationLong = note.ExplanationLong,
                 Mnemonic = note.Mnemonic,
                 CompoundParts = new VocabCompoundPartsDto { Primary = ToDtos(note.CompoundParts.Primary()), Alternative = ToDtos(note.CompoundParts.EnteredAlternatives()) },
-                Readings = [.. note.GetReadings()],
+                Readings = [.. note.Readings],
                 PartsOfSpeech = note.PartsOfSpeech.ToDto(),
                 Register = note.Register.ToDto(),
                 UsuallyWrittenInKana = note.UsuallyWrittenInKana.ToDto(),

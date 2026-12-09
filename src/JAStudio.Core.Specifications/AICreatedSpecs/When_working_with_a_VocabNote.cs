@@ -29,9 +29,9 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
 
       public given_a_vocab_with_two_readings() => _vocab = CreateVocab("食べる", "to eat", "たべる", "くう");
 
-      [XF] public void it_has_two_readings() => _vocab.GetReadings().Count.Must().Be(2);
-      [XF] public void it_includes_the_first_reading() => _vocab.GetReadings().Must().Contain("たべる");
-      [XF] public void it_includes_the_second_reading() => _vocab.GetReadings().Must().Contain("くう");
+      [XF] public void it_has_two_readings() => _vocab.Readings.Count.Must().Be(2);
+      [XF] public void it_includes_the_first_reading() => _vocab.Readings.Must().Contain("たべる");
+      [XF] public void it_includes_the_second_reading() => _vocab.Readings.Must().Contain("くう");
    }
 
    public class after_updating_a_vocabs_readings : When_working_with_a_VocabNote
@@ -45,9 +45,9 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
          Vocab.Edit(it => it.SetReadings(["ほん", "もと"]));
       }
 
-      [XF] public void it_has_two_readings() => Vocab.GetReadings().Count.Must().Be(2);
-      [XF] public void it_includes_the_first_reading() => Vocab.GetReadings().Must().Contain("ほん");
-      [XF] public void it_includes_the_second_reading() => Vocab.GetReadings().Must().Contain("もと");
+      [XF] public void it_has_two_readings() => Vocab.Readings.Count.Must().Be(2);
+      [XF] public void it_includes_the_first_reading() => Vocab.Readings.Must().Contain("ほん");
+      [XF] public void it_includes_the_second_reading() => Vocab.Readings.Must().Contain("もと");
    }
 
    public class given_a_question_with_a_disambiguation : When_working_with_a_VocabNote

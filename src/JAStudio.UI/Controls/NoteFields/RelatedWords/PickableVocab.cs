@@ -19,7 +19,7 @@ sealed class PickableVocab
    {
       Name = vocab.Question.DisambiguationName;
       Answer = vocab.GetAnswer();
-      _textsItIsFoundBy = [Name, .. vocab.Forms.MatchedFormsList(), .. vocab.GetReadings()];
+      _textsItIsFoundBy = [Name, .. vocab.Forms.MatchedFormsList(), .. vocab.Readings];
    }
 
    /// <summary>The vocab's name, its <see cref="VocabNoteQuestion.DisambiguationName"/>, as <c>入る:masu</c>: what's added when it's picked.</summary>

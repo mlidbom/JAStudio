@@ -74,7 +74,7 @@ public class VocabSentenceViewModel
    {
       Vocab = vocabNote;
       Sentence = sentenceNote;
-      Result = sentenceNote.GetParsingResult();
+      Result = sentenceNote.ParsingResult;
       Matches = Result.ParsedWords
                       .Where(match => match.VocabId == vocabNote.Id)
                       .Select(match => new VocabSentenceMatchViewModel(match, this))

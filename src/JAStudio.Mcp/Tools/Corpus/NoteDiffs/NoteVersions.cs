@@ -92,7 +92,7 @@ public class NoteVersions
    {
       if(before is not SentenceNote sentenceBefore || after is not SentenceNote sentenceAfter) return null;
 
-      var change = ParsedWordsChange.Between(sentenceBefore.GetParsingResult(), sentenceAfter.GetParsingResult(), collection);
+      var change = ParsedWordsChange.Between(sentenceBefore.ParsingResult, sentenceAfter.ParsingResult, collection);
       return change.IsNoChange() ? null : change;
    }
 

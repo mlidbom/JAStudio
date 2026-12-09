@@ -20,7 +20,7 @@ static class SentenceIndexes
    public static void DeclareIn(MemoryImageStateStoreBuilder store) => store
      .Index<SentenceNote, Question>(sentence => [new Question(sentence.GetQuestion())])
      .Index<SentenceNote, Word>(sentence => sentence.GetWords().Distinct().Select(word => new Word(word)))
-     .Index<SentenceNote, MatchedVocab>(sentence => sentence.GetParsingResult().MatchedVocabIds.Distinct().Select(id => new MatchedVocab(id)))
+     .Index<SentenceNote, MatchedVocab>(sentence => sentence.ParsingResult.MatchedVocabIds.Distinct().Select(id => new MatchedVocab(id)))
      .Index<SentenceNote, HighlightedWord>(sentence => sentence.Configuration.HighlightedWords.Distinct().Select(word => new HighlightedWord(word)))
      .Index<SentenceNote, WordMarkedAsMatchedIncorrectly>(sentence => sentence.Configuration.IncorrectMatches.Words().Distinct().Select(word => new WordMarkedAsMatchedIncorrectly(word)));
 

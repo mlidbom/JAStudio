@@ -33,7 +33,7 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
      .For<IVocabTevent.PropertyUpdated.Mnemonic>(static (vocab, tevent) => vocab.Mnemonic = tevent.Mnemonic)
      .For<IVocabTevent.PropertyUpdated.TechnicalNotes>(static (vocab, tevent) => vocab.TechnicalNotes = tevent.TechnicalNotes)
      .For<IVocabTevent.PropertyUpdated.References>(static (vocab, tevent) => vocab.References = tevent.References)
-     .For<IVocabTevent.PropertyUpdated.Readings>(static (vocab, tevent) => vocab._readings = tevent.Readings)
+     .For<IVocabTevent.PropertyUpdated.Readings>(static (vocab, tevent) => vocab.Readings = tevent.Readings)
      .For<IVocabTevent.PropertyUpdated.Audio>(static (vocab, tevent) => vocab.Audio.Apply(tevent.Audio))
      .For<IVocabTevent.PropertyUpdated.Images>(static (vocab, tevent) => vocab.Images.Apply(tevent.Images))
      .For<IVocabTevent.PropertyUpdated.PartsOfSpeech>(static (vocab, tevent) => vocab.PartsOfSpeech.Apply(tevent.PartsOfSpeech))
@@ -135,7 +135,8 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
    /// <summary>Gives the vocab <paramref name="references"/>, trimmed, as its <see cref="References"/>.</summary>
    public void SetReferences(string references) => PublishIfChanged(References, references.Trim(), static it => new VocabTevent.ReferencesUpdated(it));
 
-   IReadOnlyList<string> _readings;
+   /// <summary>The vocab's readings, in kana, in their order.</summary>
+   public IReadOnlyList<string> Readings { get; private set; }
 
    /// <summary>
    /// An empty vocab, which is no vocab yet: <see cref="RestoreFrom"/> makes it a stored one, <see cref="CreateWithTheQuestion"/> a new one, and<br/>
@@ -200,7 +201,7 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
 
    /// <summary>Builds the parts that hold the vocab's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(CorpusAnswer), nameof(Explanation), nameof(ExplanationLong), nameof(Mnemonic), nameof(SourceData), nameof(Audio), nameof(Images),
-                  nameof(AllAudio), nameof(TechnicalNotes), nameof(References), nameof(_readings), nameof(Question), nameof(Forms), nameof(PartsOfSpeech),
+                  nameof(AllAudio), nameof(TechnicalNotes), nameof(References), nameof(Readings), nameof(Question), nameof(Forms), nameof(PartsOfSpeech),
                   nameof(CompoundParts), nameof(RelatedNotes), nameof(MetaData), nameof(Register), nameof(UsuallyWrittenInKana), nameof(MatchingConfiguration))]
    void BuildThePartsFrom(VocabDto? data)
    {
@@ -214,7 +215,7 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
       AllAudio = new AllAudioOfANote(SourceData.Audio, Audio);
       TechnicalNotes = data?.TechnicalNotes ?? string.Empty;
       References = data?.References ?? string.Empty;
-      _readings = data?.Readings != null ? [..data.Readings] : [];
+      Readings = data?.Readings != null ? [..data.Readings] : [];
 
       Question = new VocabNoteQuestion(this, data);
       Forms = new VocabNoteForms(this, data);
@@ -277,8 +278,8 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
    public override IEnumerable<string> SearchableTexts() =>
    [
       ..base.SearchableTexts(),
-      .._readings,
-      .._readings.Select(KanaUtils.Romanize),
+      ..Readings,
+      ..Readings.Select(KanaUtils.Romanize),
       ..Forms.MatchedFormsWithoutNoiseCharacters()
    ];
 
@@ -302,10 +303,8 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
    /// <summary>Whether the vocab holds <paramref name="word"/> as a word-reference, in its related vocab or its compound parts: whether <see cref="RenameTheReferences"/> renames it.</summary>
    internal bool HoldsTheWordReference(WordReference word) => RelatedNotes.HoldsTheWord(word) || CompoundParts.HasEnteredThePart(word);
 
-   public IReadOnlyList<string> GetReadings() => [.. _readings];
-
    /// <summary>Gives the vocab <paramref name="readings"/>, in their order, as its readings.</summary>
-   public void SetReadings(IReadOnlyList<string> readings) => PublishIfTheListChanged(_readings, readings, static it => new VocabTevent.ReadingsUpdated(it));
+   public void SetReadings(IReadOnlyList<string> readings) => PublishIfTheListChanged(Readings, readings, static it => new VocabTevent.ReadingsUpdated(it));
 
    public void GenerateAndSetAnswer()
    {

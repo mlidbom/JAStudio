@@ -418,7 +418,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_its_readings_were_updated_to_the_new_readings() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.PropertyUpdated.Readings { Readings: ["はしる", "かける"] }]);
 
-         [XF] public void the_committed_vocab_has_the_new_readings() => Vocab.GetReadings().Must().SequenceEqual(["はしる", "かける"]);
+         [XF] public void the_committed_vocab_has_the_new_readings() => Vocab.Readings.Must().SequenceEqual(["はしる", "かける"]);
       }
 
       public class when_its_readings_are_set_to_the_readings_it_has : given_a_vocab_in_the_collection

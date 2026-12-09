@@ -22,7 +22,7 @@ sealed class ExpectedBreakdownEntryViewModel
       Word = expected.Form;
       WordLinkedToItsVocab = vocab is null ? null : new NoteLinkViewModel(expected.Form, vocab.Id);
       FormShownBesideTheWord = expected.ShownAs;
-      Readings = vocab is null ? null : string.Join(", ", vocab.GetReadings());
+      Readings = vocab is null ? null : string.Join(", ", vocab.Readings);
       Answer = vocab?.GetAnswer() ?? (expected.VocabId != null ? "(its vocab is no longer in the corpus)" : "");
    }
 

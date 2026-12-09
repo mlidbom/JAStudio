@@ -11,7 +11,7 @@ public sealed class TextAnalysis
 {
    public const string Version = "text_analysis_0.1";
 
-   static readonly JNTokenizer Tokenizer = JNTokenizer.GetInstance();
+   static readonly JNTokenizer Tokenizer = JNTokenizer.Instance;
 
    public AnalysisServices Services { get; }
 

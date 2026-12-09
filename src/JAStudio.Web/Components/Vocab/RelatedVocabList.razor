@@ -13,7 +13,7 @@
                         <AudioPlayButton Audio="vocab.PreferredAudio" />
                         <NoteLink Note="vocab">
                             <span class="question clipboard">@vocab.Question.DisambiguationName</span>
-                            @{ var readings = string.Join(", ", vocab.GetReadings()); }
+                            @{ var readings = string.Join(", ", vocab.Readings); }
                             @if(ShowReadings && readings != vocab.GetQuestion())
                             {
                                 <span class="clipboard vocabReading">@readings</span>

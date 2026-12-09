@@ -16,7 +16,7 @@ public abstract class IchidanVerbUnknownToTheTokenizerSpecification : IAIGenerat
    protected const string StemOfAPotentialFormUnknownToTheTokenizer = "磨げ";
    protected const string StemOfAPotentialFormKnownToTheTokenizer = "泳げ";
 
-   protected static IReadOnlyList<JNToken> TokensOf(string text) => JNTokenizer.GetInstance().Tokenize(text).Tokens;
+   protected static IReadOnlyList<JNToken> TokensOf(string text) => JNTokenizer.Instance.Tokenize(text).Tokens;
 
    /// <summary>Everything about the tokens of <paramref name="text"/> that the analysis uses, except their readings.</summary>
    protected static IReadOnlyList<string> TokenDescriptionsOf(string text) =>

@@ -39,7 +39,7 @@ public class When_editing_a_note : McpServerSpecification
    /// <summary>The vocab as its file holds it.</summary>
    protected VocabNote VocabStored() => GetService<NoteSerializer>().DeserializeVocab(TheStoredFileOf(Vocab));
 
-   protected IReadOnlyList<ParsedMatch> TheSentencesParsedWords() => [.. Sentence.GetParsingResult().ParsedWords];
+   protected IReadOnlyList<ParsedMatch> TheSentencesParsedWords() => [.. Sentence.ParsingResult.ParsedWords];
 
    public class of_a_vocab_writing_its_readings_its_answer_and_its_yield_last_token_rule : When_editing_a_note
    {
@@ -58,7 +58,7 @@ public class When_editing_a_note : McpServerSpecification
       [XF] public void the_edit_reports_the_readings_before() => _edit.Changes[0].Before.Must().Satisfy(it => JsonNode.DeepEquals(it, new JsonArray("いいた")));
       [XF] public void the_edit_reports_the_readings_after() => _edit.Changes[0].After.Must().Satisfy(it => JsonNode.DeepEquals(it, new JsonArray("いった", "おこなった")));
       [XF] public void the_edit_reports_the_yield_last_token_rule_before_as_unset() => _edit.Changes[2].Before.Must().Satisfy(it => JsonNode.DeepEquals(it, JsonValue.Create("unset")));
-      [XF] public void the_vocab_has_the_readings() => Vocab.GetReadings().Must().SequenceEqual(["いった", "おこなった"]);
+      [XF] public void the_vocab_has_the_readings() => Vocab.Readings.Must().SequenceEqual(["いった", "おこなった"]);
       [XF] public void the_vocab_has_the_answer() => Vocab.CorpusAnswer.Must().Be("went/left");
       [XF] public void the_vocab_requires_yielding_its_last_token() => Vocab.MatchingConfiguration.RequiresForbids.YieldLastToken.Choice.Must().Be(RequireForbidChoice.Required);
       [XF] public void the_vocab_is_saved_with_the_answer() => VocabStored().CorpusAnswer.Must().Be("went/left");

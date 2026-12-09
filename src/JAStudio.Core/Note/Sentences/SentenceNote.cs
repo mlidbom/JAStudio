@@ -31,7 +31,7 @@ public sealed partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnaps
      .For<ISentenceTevent.PropertyUpdated.Comments>(static (sentence, tevent) => sentence.Comments = tevent.Comments)
      .For<ISentenceTevent.PropertyUpdated.SourceName>(static (sentence, tevent) => sentence.SourceName = tevent.SourceName)
      .For<ISentenceTevent.PropertyUpdated.Reading>(static (sentence, tevent) => sentence.Reading = tevent.Reading)
-     .For<ISentenceTevent.PropertyUpdated.ParsingResult>(static (sentence, tevent) => sentence._parsingResult = tevent.ParsingResult)
+     .For<ISentenceTevent.PropertyUpdated.ParsingResult>(static (sentence, tevent) => sentence.ParsingResult = tevent.ParsingResult)
      .For<ISentenceTevent.PropertyUpdated.ParsingCase>(static (sentence, tevent) => sentence.ParsingCase = tevent.ParsingCase)
      .For<ISentenceTevent.PropertyUpdated.Audio>(static (sentence, tevent) => sentence.Audio.Apply(tevent.Audio))
      .For<ISentenceTevent.PropertyUpdated.Screenshots>(static (sentence, tevent) => sentence.Screenshots.Apply(tevent.Screenshots))
@@ -87,7 +87,8 @@ public sealed partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnaps
    /// <summary>The corpus's own screenshots for the sentence, added since its source, such as one pasted in. Its card shows them after its source's.</summary>
    public MediaReferenceList<ImageReference> Screenshots { get; private set; }
 
-   ParsingResult _parsingResult;
+   /// <summary>What parsing the sentence's question came to, as the sentence stores it: made anew once it's out of date (<see cref="UpdateParsedWords"/>).</summary>
+   public ParsingResult ParsingResult { get; private set; }
 
    /// <summary>The question shown: the <see cref="CorpusQuestion"/>, or the source's question while the corpus has none.</summary>
    public SentenceQuestionField Question => new(this);
@@ -146,7 +147,7 @@ public sealed partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnaps
 
    /// <summary>Builds the parts that hold the sentence's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(SourceName), nameof(Reading), nameof(CorpusQuestion), nameof(CorpusAnswer), nameof(Comments), nameof(SourceData), nameof(Audio),
-                  nameof(Screenshots), nameof(AllAudio), nameof(Configuration), nameof(_parsingResult))]
+                  nameof(Screenshots), nameof(AllAudio), nameof(Configuration), nameof(ParsingResult))]
    void BuildThePartsFrom(SentenceDto? data)
    {
       SourceName = data?.SourceName ?? string.Empty;
@@ -160,7 +161,7 @@ public sealed partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnaps
       AllAudio = new AllAudioOfANote(SourceData.Audio, Audio);
 
       Configuration = new SentenceNoteConfiguration(this, data?.Configuration);
-      _parsingResult = SentenceDto.CreateParsingResult(data?.ParsingResult);
+      ParsingResult = SentenceDto.CreateParsingResult(data?.ParsingResult);
       ParsingCase = data?.ParsingCase?.ToParsingCase();
    }
 
@@ -202,14 +203,12 @@ public sealed partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnaps
    public TextAnalysis CreateBreakdownAnalysis(BreakdownParsingOptions breakdownParsingOptions) =>
       new(AnalysisServices, Question.WithInvisibleSpace(), Configuration.Configuration, breakdownParsingOptions);
 
-   public ParsingResult GetParsingResult() => _parsingResult;
-
    /// <summary>Gives the sentence <paramref name="value"/> as its parsing result: a reparse that comes to the result it has changes nothing.</summary>
-   public void SetParsingResult(ParsingResult value) => PublishIfChanged(_parsingResult, value, static it => new SentenceTevent.ParsingResultUpdated(it));
+   public void SetParsingResult(ParsingResult value) => PublishIfChanged(ParsingResult, value, static it => new SentenceTevent.ParsingResultUpdated(it));
 
    public IReadOnlyList<string> GetWords()
    {
-      var parsedWords = GetParsingResult().ParsedWordsStrings();
+      var parsedWords = ParsingResult.ParsedWordsStrings();
       var highlightedWords = Configuration.HighlightedWords;
       var incorrectWords = Configuration.IncorrectMatches.Words();
 
@@ -229,7 +228,7 @@ public sealed partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnaps
 
    public void UpdateParsedWords(bool force = false)
    {
-      var parsingResult = GetParsingResult();
+      var parsingResult = ParsingResult;
       var questionText = Question.WithoutInvisibleSpace();
 
       if(!force && parsingResult.Sentence == questionText && parsingResult.ParserVersion == TextAnalysis.Version)

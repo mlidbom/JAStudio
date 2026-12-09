@@ -10,7 +10,7 @@ static class SentenceNoteConverter
    public static SentenceDto ToDto(SentenceNote note)
    {
       var config = note.Configuration.Configuration;
-      var parsingResult = note.GetParsingResult();
+      var parsingResult = note.ParsingResult;
 
       return new SentenceDto
              {

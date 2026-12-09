@@ -7,9 +7,7 @@ namespace JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 
 public sealed class JNTokenizer
 {
-   static readonly JNTokenizer Instance = new();
-
-   public static JNTokenizer GetInstance() => Instance;
+   public static JNTokenizer Instance { get; } = new();
 
    static readonly HashSet<string> CharactersThatMayConfuseTokenizerSoWeReplaceThemWithOrdinaryFullWidthSpaces =
       ["!", "！", "|", "（", "）", " "];

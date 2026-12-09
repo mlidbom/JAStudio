@@ -48,7 +48,7 @@ public class VocabCloner
 
       VocabNote Create()
       {
-         var newReadings = Note.GetReadings().Select(AppendPrependAddendum).ToList();
+         var newReadings = Note.Readings.Select(AppendPrependAddendum).ToList();
          var newVocab = CreateNewVocabCopyingTagsRegisterAndMatchingConfiguration(AppendPrependAddendum(Note.GetQuestion()), Note.GetAnswer(), newReadings);
          newVocab.Edit(it =>
          {
@@ -210,7 +210,7 @@ public class VocabCloner
          clone.Edit(it =>
          {
             it.Forms.SetEnteredForms(Note.Forms.EnteredFormsList().Select(CreateFullForm).Select(EnteredForm.NotOwned));
-            it.SetReadings([.. Note.GetReadings().Select(CreateFullForm)]);
+            it.SetReadings([.. Note.Readings.Select(CreateFullForm)]);
             it.PartsOfSpeech.Set([PartOfSpeech.Expression]);
             it.CompoundParts.SetPrimary([Note.Question.Reference, new(formSuffix)]);
             finish?.Invoke(it);
@@ -269,7 +269,7 @@ public class VocabCloner
          clone.Edit(it =>
          {
             it.Forms.SetEnteredForms(Note.Forms.EnteredFormsList().Select(CreateImperativeForm).Select(EnteredForm.NotOwned));
-            it.SetReadings([.. Note.GetReadings().Select(CreateImperativeForm)]);
+            it.SetReadings([.. Note.Readings.Select(CreateImperativeForm)]);
             it.PartsOfSpeech.Set([PartOfSpeech.Expression]);
          });
          return clone.Reference().Current;

@@ -178,7 +178,7 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
 
    public HashSet<VocabNote> HomophonesNotes() =>
    [
-      .. _vocab.GetReadings()
+      .. _vocab.Readings
                .SelectMany(reading => _vocab.Services.Collection.Vocab.WithReading(reading))
                .Where(homophone => !Equals(homophone, _vocab))
    ];

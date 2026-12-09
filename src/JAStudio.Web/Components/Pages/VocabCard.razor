@@ -48,7 +48,7 @@
 
                         @if(!_hasAudio)
                         {
-                            <span class="reading clipboard noaudio">@(string.Join(", ", _note.GetReadings()))</span>
+                            <span class="reading clipboard noaudio">@(string.Join(", ", _note.Readings))</span>
                         }
 
                         <VocabMeaning Note="_note"/>

@@ -37,11 +37,11 @@ public class DictLookup
 
    public DictLookupResult LookupVocabWordOrName(VocabNote vocab)
    {
-      if(vocab.GetReadings().Any())
+      if(vocab.Readings.Any())
       {
          return LookupWordOrNameWithMatchingReading(
             vocab.Question.WithoutNoiseCharacters,
-            vocab.GetReadings()
+            vocab.Readings
          );
       }
 

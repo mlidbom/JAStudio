@@ -24,7 +24,7 @@ public class When_the_tokenizer_gives_a_word_of_any_inflection_type_its_dictiona
    /// </summary>
    static readonly IReadOnlyList<string[]> FeaturesOfEveryWord = ReadTheFeaturesOfEveryWord();
 
-   readonly JNTokenizer _tokenizer = JNTokenizer.GetInstance();
+   readonly JNTokenizer _tokenizer = JNTokenizer.Instance;
 
    [XF] public void JAStudio_knows_every_inflection_type_in_the_dictionary() =>
       FeaturesOfEveryWord.Select(it => it[4]).Distinct().Where(it => !InflectionTypes.IsKnown(it)).Must().BeEmpty();

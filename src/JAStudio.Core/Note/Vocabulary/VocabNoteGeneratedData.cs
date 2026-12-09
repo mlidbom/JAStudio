@@ -12,7 +12,7 @@ public class VocabNoteGeneratedData
       vocab.MetaData.SetSentenceCount(vocab.Sentences.All().Count);
 
       var question = vocab.Question.WithoutNoiseCharacters.Trim();
-      var readings = string.Join(",", vocab.GetReadings());
+      var readings = string.Join(",", vocab.Readings);
 
       if(string.IsNullOrEmpty(readings) && KanaUtils.IsOnlyKana(question))
       {

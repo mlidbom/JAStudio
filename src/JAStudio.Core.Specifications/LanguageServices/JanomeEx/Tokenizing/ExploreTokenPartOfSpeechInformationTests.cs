@@ -12,7 +12,7 @@ public class ExploreTokenPartOfSpeechInformationTests : IDisposable
 {
    readonly JNTokenizer _tokenizer;
 
-   public ExploreTokenPartOfSpeechInformationTests() => _tokenizer = JNTokenizer.GetInstance();
+   public ExploreTokenPartOfSpeechInformationTests() => _tokenizer = JNTokenizer.Instance;
 
    public void Dispose() {}
 

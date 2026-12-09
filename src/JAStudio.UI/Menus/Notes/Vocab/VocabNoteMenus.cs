@@ -143,7 +143,7 @@ class VocabNoteMenus(Core.TemporaryServiceLocator services)
 
    SpecMenuItem BuildOpenHomonymsMenuSpec(VocabNote vocab, string title)
    {
-      var readings = vocab.GetReadings();
+      var readings = vocab.Readings;
       var items = new List<SpecMenuItem>();
 
       for(var i = 0; i < readings.Count; i++)

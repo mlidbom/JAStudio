@@ -113,7 +113,7 @@ public class NoteSerializerRoundtripTests : SpecificationUsingACollection
       var roundtripped = _serializer.DeserializeVocab(json);
 
       Assert.Equal("試す", roundtripped.GetQuestion());
-      Assert.Contains("ためす", roundtripped.GetReadings());
+      Assert.Contains("ためす", roundtripped.Readings);
       Assert.Equal(json, _serializer.Serialize(roundtripped));
    }
 

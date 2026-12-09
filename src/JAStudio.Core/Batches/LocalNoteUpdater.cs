@@ -157,7 +157,7 @@ public class LocalNoteUpdater
          bool HasVocabWithReading(string kanjiReading)
          {
             return vocabWithKanjiInMainForm.Any(voc =>
-                                                   voc.GetReadings().Any(vocabReading =>
+                                                   voc.Readings.Any(vocabReading =>
                                                                             ReadingInVocabReading(kanji, kanjiReading, vocabReading, voc.GetQuestion())));
          }
 
@@ -178,7 +178,7 @@ public class LocalNoteUpdater
 
          kanji.Tags.Toggle(Tags.Kanji.WithSingleKanjiVocab, singleKanjiVocab.Any());
          kanji.Tags.Toggle(Tags.Kanji.WithSingleKanjiVocabWithDifferentReading,
-                           singleKanjiVocab.Any(vocab => vocab.GetReadings().Any(reading => !primaryReadings.Contains(reading))));
+                           singleKanjiVocab.Any(vocab => vocab.Readings.Any(reading => !primaryReadings.Contains(reading))));
       }
 
       using var scope = _taskRunner.Current("Tagging kanji");
@@ -316,7 +316,7 @@ public class LocalNoteUpdater
       var dictionaryWordsWithNoVocab = scope.RunIndeterminate(
          "Fetching parsed words with no vocab notes from parsing results",
          () => _sentences.All()
-                         .SelectMany(sentence => sentence.GetParsingResult().ParsedWords
+                         .SelectMany(sentence => sentence.ParsingResult.ParsedWords
                                                          .Where(word => word.VocabId == null)
                                                          .Select(word => word.ParsedForm))
                          .Distinct()

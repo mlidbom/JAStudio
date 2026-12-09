@@ -81,7 +81,7 @@ public class VocabNotePartsOfSpeech
       {
          var question = Vocab.Question.WithoutNoiseCharacters;
          question = question[..^2];
-         var readings = Vocab.GetReadings().Select(it => it[..^2]).ToList();
+         var readings = Vocab.Readings.Select(it => it[..^2]).ToList();
          lookup = Vocab.Services.DictLookup.LookupWordOrNameWithMatchingReading(question, readings);
          Set([PartOfSpeech.SuruVerb, .. lookup.PartsOfSpeech().Intersect([PartOfSpeech.Transitive, PartOfSpeech.Intransitive])]);
       }

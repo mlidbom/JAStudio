@@ -70,7 +70,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
       public creating_the_suru_verb_of_a_vocab() => _run = ResultOf<NoteCommandRun>(Run(Vocab, "createSuruVerb"));
 
       [XF] public void the_run_reports_the_vocab_created() => _run.VocabCreated.Must().SequenceEqual([NoteSummary.Of(TheVocabWithTheQuestion("勉強する"))]);
-      [XF] public void the_vocab_created_is_in_the_collection_with_the_reading_suffixed_too() => TheVocabWithTheQuestion("勉強する").GetReadings().Must().SequenceEqual(["べんきょうする"]);
+      [XF] public void the_vocab_created_is_in_the_collection_with_the_reading_suffixed_too() => TheVocabWithTheQuestion("勉強する").Readings.Must().SequenceEqual(["べんきょうする"]);
       [XF] public void the_run_reports_no_change_to_the_vocab_it_was_created_from() => _run.Changes.Must().BeEmpty();
    }
 
@@ -78,7 +78,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
    {
       public suffixing_a_text_onto_a_vocab() => ResultOf<NoteCommandRun>(Run(Vocab, "suffixOntoDictionaryForm", "中"));
 
-      [XF] public void a_vocab_with_the_text_suffixed_onto_the_question_and_the_reading_is_created() => TheVocabWithTheQuestion("勉強中").GetReadings().Must().SequenceEqual(["べんきょう中"]);
+      [XF] public void a_vocab_with_the_text_suffixed_onto_the_question_and_the_reading_is_created() => TheVocabWithTheQuestion("勉強中").Readings.Must().SequenceEqual(["べんきょう中"]);
    }
 
    public class suffixing_onto_a_vocab_without_giving_a_text : When_running_a_command_on_a_note

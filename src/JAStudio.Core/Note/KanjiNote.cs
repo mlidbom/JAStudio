@@ -199,7 +199,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       {
          foreach(var vocab in studyingReadingVocabInDescendingStudyingSentencesOrder)
          {
-            var readings = vocab.GetReadings();
+            var readings = vocab.Readings;
             if(readings.Count > 0 && ReadingInVocabReading(primaryReading, readings[0], vocab.GetQuestion()))
             {
                result.Add(vocab);
@@ -253,7 +253,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       var result = new List<string>();
       var vocabForm = vocab.GetQuestion();
 
-      foreach(var vocabReading in vocab.GetReadings())
+      foreach(var vocabReading in vocab.Readings)
       {
          var found = false;
 

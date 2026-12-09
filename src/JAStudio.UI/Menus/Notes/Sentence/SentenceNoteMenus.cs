@@ -109,7 +109,7 @@ class SentenceNoteMenus
    /// was parsed: such a vocab has no note to list.
    /// </summary>
    IEnumerable<VocabNote> ParsedWordsNotes(SentenceNote sentence) =>
-      sentence.GetParsingResult().ParsedWords
+      sentence.ParsingResult.ParsedWords
               .Select(it => it.VocabId)
               .OfType<EntityId>()
               .Distinct()

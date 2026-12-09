@@ -69,7 +69,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
          Text.Readings.Text = "はしる, かける, ";
       }
 
-      [XF] public void the_vocab_has_both_readings() => string.Join(", ", Vocab.GetReadings()).Must().Be("はしる, かける");
+      [XF] public void the_vocab_has_both_readings() => string.Join(", ", Vocab.Readings).Must().Be("はしる, かける");
       [XF] public void the_readings_text_keeps_the_comma() => Text.Readings.Text.Must().Be("はしる, かける, ");
 
       public class and_a_change_made_elsewhere : after_typing_another_reading_followed_by_a_comma

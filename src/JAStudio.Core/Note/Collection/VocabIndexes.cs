@@ -29,7 +29,7 @@ static class VocabIndexes
      .Index<VocabNote, DerivedFrom>(vocab => vocab.RelatedNotes.DerivedFrom.Word is {} word ? [new DerivedFrom(word)] : [])
      .Index<VocabNote, KanjiInTheMainForm>(vocab => vocab.Kanji.ExtractMainFormKanji().Distinct().Select(kanji => new KanjiInTheMainForm(kanji)))
      .Index<VocabNote, KanjiInAnyForm>(vocab => vocab.Kanji.ExtractAllKanji().Distinct().Select(kanji => new KanjiInAnyForm(kanji)))
-     .Index<VocabNote, Reading>(vocab => vocab.GetReadings().Distinct().Select(reading => new Reading(reading)))
+     .Index<VocabNote, Reading>(vocab => vocab.Readings.Distinct().Select(reading => new Reading(reading)))
      .Index<VocabNote, Stem>(vocab => vocab.Conjugator.GetStemsForPrimaryForm().Distinct().Select(stem => new Stem(stem)));
 
    /// <summary>Every start of <paramref name="form"/>: its first character, its first two, and so on to the whole form. 行く gives 行 and 行く.</summary>
