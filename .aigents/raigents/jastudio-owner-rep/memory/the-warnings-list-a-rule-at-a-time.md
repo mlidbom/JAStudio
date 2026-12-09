@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T17:04:33.469Z
+  modified: 2026-12-09T17:14:59.074Z
 ---
 
 **How it works:** JAStudio builds at `latest-all`, and `full-build.ps1` and CI's last step refuse any warning; nothing
@@ -16,7 +16,7 @@ its line is gone. The cross-fproj strategy is tooling-with-magnus's topic af736f
 
 **Topics:** 48b0b8be3ab64039aaa34625eb1c9f58 held Magnus's six calls, all done, and he tagged it closed at 08:57.
 f500bc6e8d41449f8dcb13da8a8daca8 (opened 09:28) he closed at 09:36 too. Each new report or call opens a new topic,
-linked from the last; the latest is 5ea516e9bc5b4a1a80d450193d938db2.
+linked from the last; the latest is f2ead9722b56493d99d7a6c7d0d9c87f.
 
 **Done (2026-12-09):** disposal rules (56c685e3d); CA2007 via `caf()` (142b13708); his six calls (79c1b7730,
 dac2adfe1, 56bac9519); CA1051, the specifications' fields to properties (a3edf12f2); CA1002, read-only lists
@@ -40,12 +40,23 @@ diffs; I recommended leaving it); machine-manager told. Its Compze wish, an orde
 Compze.Must (checked: 0.14 has only `SequenceEqual`), is topic f81c27583df74153bfa382b6d139576b; on his go, to
 compze-owner-rep.
 
-**Started 18:03 on machine-manager's go:** `json-uri-and-http-warnings`, `aigent:56f5221cfa0d4e96bc5f761f9718677a`,
-CA2026, CA2234, CA1056, CA1055 and CA5399 (about 30), brief
-`C:\Dev\AgentTMP\a43b85ab\json-uri-and-http-warnings-brief.md`; it asks machine-manager before its full-build.ps1 and
-its specifications run, and stops to tell me if the revocation check would change what a call does. Wait for its one
-report; report to Magnus on a new topic linked from 5ea516e9; tell machine-manager when it ends. After it, the list's
-next largest, related rules together: parameter names matching the base (CA1725, 13) with the other API-design rules.
+**Done 18:13:** `json-uri-and-http-warnings`, CA2026, CA2234, CA1056, CA1055 and CA5399 (main 4ddc3e375), reported on
+f2ead9722b56493d99d7a6c7d0d9c87f; machine-manager told.
+
+**Queued with machine-manager at 18:15, in this order:**
+1. `type-and-member-design-warnings`: CA1725, CA1033, CA2227, CA1024, CA1721, CA1052 (outside the specifications),
+   CA1003, CA1028, CA1036, CA2225, CA1065 (about 37), brief
+   `C:\Dev\AgentTMP\a43b85ab\type-and-member-design-warnings-brief.md`.
+2. `heap-census-flake`: the MCP's `When_describing_what_the_heap_holds` undercounts under load (6+ failures, 3 on
+   2026-12-09); find the cause, fix it in `HeapCensus` if the tool undercounts too. Brief
+   `C:\Dev\AgentTMP\a43b85ab\heap-census-flake-brief.md`. Its looped runs ask machine-manager each time.
+Start each with its brief verbatim and no topic when machine-manager says; report each to Magnus on a new topic linked
+from the last; tell machine-manager when each ends.
+
+**Then the last group, about 44, which empties the list:** CA1826, CA1031, CA2100, CA1812, CA1810, CA1854, CA5392,
+CA1508, CA1823, CA5394, CA1507, CA1875, CA2025. CA1031 (catching every exception) clashes with the code standard that
+boundaries catch everything: a brief must say those are for Magnus to turn off for good where the standard asks for
+the catch, and CA2100 (SQL) needs a look at what the queries take.
 
 **Left at the code:** a `bug:` at `CoreAppHost.StartedWith`, a host whose start fails is never disposed.
 
