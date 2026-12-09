@@ -29,6 +29,10 @@ public class VocabSentenceMatchViewModel
       {
          var allParsedWords = SentenceViewModel.Result.ParsedWords.ToList();
          allParsedWords.Reverse();
+         //review: EndIndex is the index after a match's last character, so StartIndex <= match.EndIndex counts a displayed match that ends
+         //   right where this one starts as shading it. YieldsTo's match.StartIndex <= EndIndex likewise counts one starting right after this
+         //   one ends as overlapping it. Probably meant as < in both, from when the end was taken to be the last character; not changed, since
+         //   it changes what the vocab card shows.
          var shading = allParsedWords
                       .Where(match => match.IsDisplayed && match.StartIndex <= StartIndex && StartIndex <= match.EndIndex)
                       .ToList();
