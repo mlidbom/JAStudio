@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T12:26:49.098Z
+  modified: 2026-12-09T12:39:38.405Z
 ---
 
 **Magnus's go, forwarded by tooling-with-magnus on 2026-12-09 at 13:26** (his topic 8d41e0460d294da8a7ee1f1c35083a03):
@@ -22,6 +22,12 @@ it fixes: `sed -i` turning CRLF files to LF, as it did for a haigent of mine.
 4. One full test run. Expected break: a multi-line verbatim or raw string holds `\n` where `Environment.NewLine`,
    `AppendLine` and `WriteLine` give `\r\n`.
 
-**When:** after string-comparison-warnings ends, before the next haigent starts, so no haigent's worktree is rewritten
-under it. Decide then whether the corpus repository switches too: 80k note files, and what JAStudio's serializer
-writes. Tell Magnus on 8d41e0460d294da8a7ee1f1c35083a03 when done.
+**Where it stands, 13:45:** steps 1 and 2 are on main, 90110c0e0 (the index already held every text file with LF). No
+haigent of mine is at work. machine-manager said yes, but not yet: the script fails on a checkout with an empty tracked
+file, and JAStudio has 13; tooling-with-magnus's haigent line-endings-script-empty-file is fixing it, and
+machine-manager messages "go" once it's merged. Then, one after another in the main checkout: the script (`-WhatIf`
+first), one full build, one run of the specifications; fix what breaks. Start no new haigent before it's done.
+
+**The corpus repository is left out for now:** it has no `.gitattributes`, its 80k note files are CRLF on disk, and
+JAStudio may write them with CRLF itself. Switching it would need JAStudio to write LF first, a change to what it
+writes: put it to Magnus if worth it. Tell Magnus on 8d41e0460d294da8a7ee1f1c35083a03 when done.

@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T08:28:21.911Z
+  modified: 2026-12-09T12:39:33.801Z
 ---
 
 **How it works:** JAStudio builds at `latest-all`, and `full-build.ps1` and CI's last step refuse any warning; nothing
@@ -24,12 +24,13 @@ dac2adfe1, 56bac9519); CA1051, the specifications' fields to properties (a3edf12
 **Decided on f500bc6e 09:33, "yes", done in cc7c72973:** CA1308 (uppercase over lowercase, 24) off for good: they
 lowercase file extensions, HTML names, romaji, key gestures and the stored voice gender.
 
-**At work:** `string-comparison-warnings`, CA1307, CA1305, CA1847, CA1304 and CA1862 together (139), brief
-`C:\Dev\AgentTMP\a43b85ab\string-comparison-and-culture-warnings-brief.md`, started 13:23 with no topic at
-`aigent:802ccd83e7c540ff9e54f8e2ee50032f`. It asks machine-manager before its run of the specifications. Waiting for
-its report; tell machine-manager when it ends; report to Magnus on a new topic.
+**Done 13:37:** CA1307, CA1305, CA1847, CA1304 and CA1862, `string-comparison-warnings` (main c6155e922), reported on
+4495267673db41cfaa639547adb7fa07; machine-manager told. Its two Compze wishes went to Magnus as topics
+23accbf92b544f3a846bf51a59437c0d (StringCE's char overloads, 5 `todo:compze: StringCE`) and
+2e5acf5e82244915aeeaab7d1735ae07 (rename `GetHashcodeOrdinal`); on his go, they go to compze-owner-rep. Its idea on
+interpolated strings' decimal commas is in `dev_docs/new_ideas_to_discuss.md`.
 
-**Later:** a rename sweep of 135 private properties in the specifications named like fields (`_vocab =>
+**Next, after [[lf-line-endings-for-jastudio]]:** a rename sweep of 135 private properties in the specifications named like fields (`_vocab =>
 _vocabReference.Current`), grep `grep -rnE "^\s+(private )?[A-Z][A-Za-z0-9]*(<[^>]*>)?\?? _[a-zA-Z0-9]+ =>" src
 --include=*.cs`. Then the list's next largest.
 
