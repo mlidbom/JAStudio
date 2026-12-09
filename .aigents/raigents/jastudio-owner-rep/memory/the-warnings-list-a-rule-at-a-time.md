@@ -1,11 +1,11 @@
 ---
 name: the-warnings-list-a-rule-at-a-time
-description: "JAStudio at latest-all, 0 warnings; haigents work the OFF ONLY UNTIL FIXED list a rule at a time; progress and calls for Magnus on topic f500bc6e8d41449f8dcb13da8a8daca8; lowercasing (CA1308) off for good by his decision"
+description: "JAStudio at latest-all, 0 warnings; haigents work the OFF ONLY UNTIL FIXED list a rule at a time; each report on a new topic linked from the last; lowercasing (CA1308) off for good by his decision"
 metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T14:35:52.126Z
+  modified: 2026-12-09T17:04:33.469Z
 ---
 
 **How it works:** JAStudio builds at `latest-all`, and `full-build.ps1` and CI's last step refuse any warning; nothing
@@ -16,7 +16,7 @@ its line is gone. The cross-fproj strategy is tooling-with-magnus's topic af736f
 
 **Topics:** 48b0b8be3ab64039aaa34625eb1c9f58 held Magnus's six calls, all done, and he tagged it closed at 08:57.
 f500bc6e8d41449f8dcb13da8a8daca8 (opened 09:28) he closed at 09:36 too. Each new report or call opens a new topic,
-linked from the last; the latest is 51fd287cea04434d8b87e11817bba167.
+linked from the last; the latest is 5ea516e9bc5b4a1a80d450193d938db2.
 
 **Done (2026-12-09):** disposal rules (56c685e3d); CA2007 via `caf()` (142b13708); his six calls (79c1b7730,
 dac2adfe1, 56bac9519); CA1051, the specifications' fields to properties (a3edf12f2); CA1002, read-only lists
@@ -34,12 +34,18 @@ interpolated strings' decimal commas is in `dev_docs/new_ideas_to_discuss.md`.
 **Done 15:34:** `field-like-property-renames`, the specifications' 129 private properties named like fields (main
 6817d339e), reported on 51fd287cea04434d8b87e11817bba167; machine-manager told. Its new snames carry `review-naming:`.
 
-**Started 15:36 on machine-manager's go:** `array-warnings`, `aigent:fa40289f373540dcb55f3bcff86eaa51`, CA1861,
-CA1819 and CA1814 (about 30), brief `C:\Dev\AgentTMP\a43b85ab\array-warnings-brief.md`; it asks machine-manager before
-its full-build.ps1 and its specifications run. Wait for its one report; report to Magnus on a new topic linked from
-51fd287c; tell machine-manager when it ends. The account's five-hour limit was forecast to run out at 15:37, resetting
-about 17:39: if the haigent stopped, bring it back then with Peers' `resume_aigent`. After it, the list's next
-largest, related rules together, such as JSON and URIs (CA2026, CA2234, CA1056, CA1055, CA5399).
+**Done 18:02:** `array-warnings`, CA1861, CA1819 and CA1814 (main 2674c2836), reported on
+5ea516e9bc5b4a1a80d450193d938db2 with one call for Magnus (named tuples lose their labels in three DeepEqual failure
+diffs; I recommended leaving it); machine-manager told. Its Compze wish, an order-insensitive collection assertion in
+Compze.Must (checked: 0.14 has only `SequenceEqual`), is topic f81c27583df74153bfa382b6d139576b; on his go, to
+compze-owner-rep.
+
+**Started 18:03 on machine-manager's go:** `json-uri-and-http-warnings`, `aigent:56f5221cfa0d4e96bc5f761f9718677a`,
+CA2026, CA2234, CA1056, CA1055 and CA5399 (about 30), brief
+`C:\Dev\AgentTMP\a43b85ab\json-uri-and-http-warnings-brief.md`; it asks machine-manager before its full-build.ps1 and
+its specifications run, and stops to tell me if the revocation check would change what a call does. Wait for its one
+report; report to Magnus on a new topic linked from 5ea516e9; tell machine-manager when it ends. After it, the list's
+next largest, related rules together: parameter names matching the base (CA1725, 13) with the other API-design rules.
 
 **Left at the code:** a `bug:` at `CoreAppHost.StartedWith`, a host whose start fails is never disposed.
 
