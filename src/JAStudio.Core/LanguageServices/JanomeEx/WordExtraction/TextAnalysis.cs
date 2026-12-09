@@ -24,13 +24,13 @@ public sealed class TextAnalysis
    public string Text { get; }
    public SentenceConfiguration Configuration { get; }
    public JNTokenizedText TokenizedText { get; }
-   public List<IAnalysisToken> PreProcessedTokens { get; }
-   public List<TextAnalysisLocation> Locations { get; }
+   public IReadOnlyList<IAnalysisToken> PreProcessedTokens { get; }
+   public IReadOnlyList<TextAnalysisLocation> Locations { get; }
    public TextAnalysisLocation StartLocation { get; }
-   public List<CandidateWordVariant> IndexingWordVariants { get; }
-   public List<CandidateWordVariant> DisplayWordVariants { get; }
-   public List<Match> ValidMatches { get; }
-   public List<Match> DisplayMatches { get; }
+   public IReadOnlyList<CandidateWordVariant> IndexingWordVariants { get; }
+   public IReadOnlyList<CandidateWordVariant> DisplayWordVariants { get; }
+   public IReadOnlyList<Match> ValidMatches { get; }
+   public IReadOnlyList<Match> DisplayMatches { get; }
 
    /// <summary>
    /// Every match the analysis made, valid or not: those of every variant of every candidate word at every location. A rejected match keeps<br/>
@@ -57,15 +57,15 @@ public sealed class TextAnalysis
       TokenizedText = Tokenizer.Tokenize(sentence);
       PreProcessedTokens = TokenizedText.PreProcess(services.Vocab, services.DictLookup);
 
-      Locations = [];
-
+      List<TextAnalysisLocation> locations = [];
       var characterIndex = 0;
       for(var tokenIndex = 0; tokenIndex < PreProcessedTokens.Count; tokenIndex++)
       {
          var token = PreProcessedTokens[tokenIndex];
-         Locations.Add(new TextAnalysisLocation(this, token, characterIndex, tokenIndex));
+         locations.Add(new TextAnalysisLocation(this, token, characterIndex, tokenIndex));
          characterIndex += token.Surface.Length;
       }
+      Locations = locations;
 
       StartLocation = Locations[0];
       ConnectNextAndPreviousToLocations();
@@ -85,7 +85,7 @@ public sealed class TextAnalysis
 
    public static TextAnalysis FromText(AnalysisServices services, string text) => new(services, text, SentenceConfiguration.Empty());
 
-   public List<string> AllWordsStrings() => [.. ValidMatches.Select(w => w.ParsedForm)];
+   public IReadOnlyList<string> AllWordsStrings() => [.. ValidMatches.Select(w => w.ParsedForm)];
 
    public override string ToString() => Text;
 

@@ -86,7 +86,7 @@ public static class Conjugator
 
    static bool IsAruVerb(string word) => AruVerbs.Any(word.EndsWith);
 
-   public static List<string> GetWordStems(string word, bool isIchidanVerb = false, bool isGodan = false)
+   public static IReadOnlyList<string> GetWordStems(string word, bool isIchidanVerb = false, bool isGodan = false)
    {
       try
       {
@@ -186,7 +186,7 @@ public static class Conjugator
       return word;
    }
 
-   public static List<string> GetVocabStems(VocabNote vocab) => GetWordStems(vocab.GetQuestion(), vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
+   public static IReadOnlyList<string> GetVocabStems(VocabNote vocab) => GetWordStems(vocab.GetQuestion(), vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
 
    public static string GetIStem(string word, bool isIchidan = false, bool isGodan = false) => GetStem(word, IStemIndex, isIchidan, isGodan);
 

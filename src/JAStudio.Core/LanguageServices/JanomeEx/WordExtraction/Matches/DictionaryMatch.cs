@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Collections.Generic;
 using System.Linq;
 using JAStudio.Core.LanguageServices.JamdictEx;
@@ -9,13 +10,13 @@ namespace JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches;
 /// <summary>A match of a candidate word to an entry in the dictionary, when no vocab decides whether the word matches.</summary>
 public sealed class DictionaryMatch : Match
 {
-   static readonly List<System.Func<MatchInspector, FailedMatchRequirement?>> RequirementsList =
+   static readonly ImmutableArray<System.Func<MatchInspector, FailedMatchRequirement?>> RequirementsList =
    [
       new Forbids("dict_match_with_dictionary_form_stem",
                   it => it.StartLocationIsDictionaryVerbInflection).ApplyTo
    ];
 
-   static readonly List<System.Func<MatchInspector, FailedMatchRequirement?>> CombinedRequirements = [.. MatchPrimaryValidityRequirements, .. RequirementsList];
+   static readonly ImmutableArray<System.Func<MatchInspector, FailedMatchRequirement?>> CombinedRequirements = [.. MatchPrimaryValidityRequirements, .. RequirementsList];
 
    public DictEntry DictionaryEntry { get; }
 
@@ -26,6 +27,6 @@ public sealed class DictionaryMatch : Match
 
    protected override bool IsPrimarilyValid() => NoneFail(CombinedRequirements, Inspector);
 
-   protected override List<FailedMatchRequirement> CreatePrimaryValidityFailures() =>
+   protected override IReadOnlyList<FailedMatchRequirement> CreatePrimaryValidityFailures() =>
       [.. CombinedRequirements.Select(requirement => requirement(Inspector)).OfType<FailedMatchRequirement>()];
 }

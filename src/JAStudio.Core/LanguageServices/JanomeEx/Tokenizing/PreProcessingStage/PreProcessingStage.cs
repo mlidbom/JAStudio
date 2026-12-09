@@ -16,7 +16,7 @@ class PreProcessingStage
       _dictLookup = dictLookup;
    }
 
-   public List<IAnalysisToken> PreProcess(List<JNToken> tokens) => tokens.SelectMany(PreProcessToken).ToList();
+   public IReadOnlyList<IAnalysisToken> PreProcess(IEnumerable<JNToken> tokens) => tokens.SelectMany(PreProcessToken).ToList();
 
    List<IAnalysisToken> PreProcessToken(JNToken token)
    {

@@ -15,16 +15,16 @@ public abstract class IchidanVerbUnknownToTheTokenizerSpecification : IAIGenerat
    protected const string StemOfAPotentialFormUnknownToTheTokenizer = "磨げ";
    protected const string StemOfAPotentialFormKnownToTheTokenizer = "泳げ";
 
-   protected static List<JNToken> TokensOf(string text) => JNTokenizer.GetInstance().Tokenize(text).Tokens;
+   protected static IReadOnlyList<JNToken> TokensOf(string text) => JNTokenizer.GetInstance().Tokenize(text).Tokens;
 
    /// <summary>Everything about the tokens of <paramref name="text"/> that the analysis uses, except their readings.</summary>
-   protected static List<string> TokenDescriptionsOf(string text) =>
+   protected static IReadOnlyList<string> TokenDescriptionsOf(string text) =>
       [..TokensOf(text).Select(it => $"{it.Surface}|{it.BaseForm}|{it.InflectionType}|{it.InflectedForm}|{it.PartsOfSpeech}")];
 
    /// <summary>
    /// <paramref name="descriptions"/> of text containing the potential form known to the tokenizer,<br/>
    /// rewritten to be about the potential form unknown to it instead.
    /// </summary>
-   protected static List<string> AsIfAboutThePotentialFormUnknownToTheTokenizer(IEnumerable<string> descriptions) =>
+   protected static IReadOnlyList<string> AsIfAboutThePotentialFormUnknownToTheTokenizer(IEnumerable<string> descriptions) =>
       [..descriptions.Select(it => it.Replace("泳", "磨"))];
 }

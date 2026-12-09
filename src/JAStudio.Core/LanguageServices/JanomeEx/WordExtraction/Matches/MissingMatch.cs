@@ -12,6 +12,6 @@ public sealed class MissingMatch : Match
    public override bool IsValid => false;
    public override IReadOnlyList<string> Readings => [];
 
-   public override List<string> FailureReasons =>
+   public override IReadOnlyList<string> FailureReasons =>
       [..base.FailureReasons, "no_dictionary_or_vocabulary_match_found"];
 }

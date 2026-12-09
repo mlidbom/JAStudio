@@ -7,7 +7,10 @@ namespace JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 
 public sealed class CandidateWord
 {
-   public List<TextAnalysisLocation> Locations { get; }
+   readonly List<CandidateWordVariant> _indexingVariants = [];
+   readonly List<CandidateWordVariant> _validVariants = [];
+
+   public IReadOnlyList<TextAnalysisLocation> Locations { get; }
    public string SurfaceForm { get; }
    public string BaseForm { get; }
    public CandidateWordVariant SurfaceVariant { get; }
@@ -16,8 +19,8 @@ public sealed class CandidateWord
    /// <summary>Both of the word's variants: its <see cref="SurfaceVariant"/>, and its <see cref="BaseVariant"/> when its base form differs from its surface.</summary>
    public IEnumerable<CandidateWordVariant> Variants => BaseVariant == null ? [SurfaceVariant] : [SurfaceVariant, BaseVariant];
 
-   public List<CandidateWordVariant> IndexingVariants { get; private set; }
-   public List<CandidateWordVariant> ValidVariants { get; private set; }
+   public IReadOnlyList<CandidateWordVariant> IndexingVariants => _indexingVariants;
+   public IReadOnlyList<CandidateWordVariant> ValidVariants => _validVariants;
 
    /// <summary>
    /// The variant the word is displayed as, if any: its <see cref="SurfaceVariant"/> when that has matches to display, or else its <see cref="BaseVariant"/><br/>
@@ -28,7 +31,7 @@ public sealed class CandidateWord
    /// <summary>Whether the word is displayed: whether it has a <see cref="DisplayVariant"/>.</summary>
    public bool IsDisplayed => DisplayVariant != null;
 
-   public CandidateWord(List<TextAnalysisLocation> locations)
+   public CandidateWord(IReadOnlyList<TextAnalysisLocation> locations)
    {
       Locations = locations;
 
@@ -38,9 +41,6 @@ public sealed class CandidateWord
 
       SurfaceVariant = new CandidateWordVariant(this, SurfaceForm);
       BaseVariant = BaseForm != SurfaceForm ? new CandidateWordVariant(this, BaseForm) : null;
-
-      IndexingVariants = [];
-      ValidVariants = [];
    }
 
    public bool HasBaseVariantWithValidMatch => BaseVariant != null && BaseVariant.HasValidMatch;
@@ -57,25 +57,25 @@ public sealed class CandidateWord
       if(BaseVariant != null) BaseVariant.RunValidityAnalysis();
       SurfaceVariant.RunValidityAnalysis();
 
-      ValidVariants = [];
+      _validVariants.Clear();
       if(HasBaseVariantWithValidMatch)
       {
-         ValidVariants.Add(BaseVariant!);
+         _validVariants.Add(BaseVariant!);
       }
 
       if(SurfaceVariant.HasValidMatch)
       {
-         ValidVariants.Add(SurfaceVariant);
+         _validVariants.Add(SurfaceVariant);
       }
 
       if(ShouldIndexSurface)
       {
-         IndexingVariants.Add(SurfaceVariant);
+         _indexingVariants.Add(SurfaceVariant);
       }
 
       if(ShouldIndexBase)
       {
-         IndexingVariants.Add(BaseVariant!);
+         _indexingVariants.Add(BaseVariant!);
       }
    }
 

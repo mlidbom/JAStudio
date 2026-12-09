@@ -8,11 +8,14 @@ public sealed class TextAnalysisLocation
 {
    const int MaxLookahead = 12; // In my collection the longest so far is 9, so 12 seems a pretty good choice.
 
+   readonly List<TextAnalysisLocation> _isShadowedBy = [];
+   readonly List<TextAnalysisLocation> _shadows = [];
+
    public TextAnalysisLocation? Next { get; set; }
    public TextAnalysisLocation? Previous { get; set; }
    public IAnalysisToken Token { get; }
-   public List<TextAnalysisLocation> IsShadowedBy { get; }
-   public List<TextAnalysisLocation> Shadows { get; }
+   public IReadOnlyList<TextAnalysisLocation> IsShadowedBy => _isShadowedBy;
+   public IReadOnlyList<TextAnalysisLocation> Shadows => _shadows;
    public TextAnalysis Analysis { get; }
    public int TokenIndex { get; }
    public int CharacterStartIndex { get; }
@@ -23,15 +26,13 @@ public sealed class TextAnalysisLocation
    /// location's word shadows that word. A location that displays no word has none (<see cref="UpdateShadowing"/>).
    /// </summary>
    public CandidateWordVariant? DisplayVariant { get; private set; }
-   public List<CandidateWordVariant> IndexingVariants { get; set; }
-   public List<CandidateWord> CandidateWords { get; set; }
-   public List<CandidateWord> DisplayWords { get; set; }
+   public IReadOnlyList<CandidateWordVariant> IndexingVariants { get; private set; }
+   public IReadOnlyList<CandidateWord> CandidateWords { get; private set; }
+   public IReadOnlyList<CandidateWord> DisplayWords { get; private set; }
 
    public TextAnalysisLocation(TextAnalysis analysis, IAnalysisToken token, int characterStartIndex, int tokenIndex)
    {
       Token = token;
-      IsShadowedBy = [];
-      Shadows = [];
       Analysis = analysis;
       TokenIndex = tokenIndex;
       CharacterStartIndex = characterStartIndex;
@@ -51,10 +52,10 @@ TextLocation('{CharacterStartIndex}-{CharacterEndIndex}, {Token.Surface} | {Toke
 ";
    }
 
-   public List<TextAnalysisLocation> ForwardList(int length = 99999)
+   public IReadOnlyList<TextAnalysisLocation> ForwardList(int length = 99999)
    {
       var actualLength = System.Math.Min(length + 1, Analysis.Locations.Count - TokenIndex);
-      return Analysis.Locations.GetRange(TokenIndex, actualLength);
+      return [.. Analysis.Locations.Skip(TokenIndex).Take(actualLength)];
    }
 
    public CandidateWord NonCompoundCandidate => CandidateWords[^1];
@@ -117,7 +118,7 @@ TextLocation('{CharacterStartIndex}-{CharacterEndIndex}, {Token.Surface} | {Toke
 
       if(changesMade)
       {
-         DisplayWords = CandidateWords.FindAll(it => it.IsDisplayed);
+         DisplayWords = [.. CandidateWords.Where(it => it.IsDisplayed)];
       }
 
       return changesMade;
@@ -154,8 +155,8 @@ TextLocation('{CharacterStartIndex}-{CharacterEndIndex}, {Token.Surface} | {Toke
          var coveringForwardCount = DisplayWords[0].LocationCount - 1;
          foreach(var shadowed in ForwardList(coveringForwardCount).Skip(1))
          {
-            shadowed.IsShadowedBy.Add(this);
-            Shadows.Add(shadowed);
+            shadowed._isShadowedBy.Add(this);
+            _shadows.Add(shadowed);
             shadowed.ClearShadowed();
          }
       } else
@@ -169,10 +170,10 @@ TextLocation('{CharacterStartIndex}-{CharacterEndIndex}, {Token.Surface} | {Toke
    {
       foreach(var shadowedShadowed in Shadows)
       {
-         shadowedShadowed.IsShadowedBy.Remove(this);
+         shadowedShadowed._isShadowedBy.Remove(this);
       }
 
-      Shadows.Clear();
+      _shadows.Clear();
    }
 
    public bool IsNextLocationInflectingWord() => Next != null && Next.IsInflectingWord();

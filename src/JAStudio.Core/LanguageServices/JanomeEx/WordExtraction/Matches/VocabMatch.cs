@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,26 +14,26 @@ namespace JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches;
 
 public sealed class VocabMatch : Match
 {
-   static readonly List<Func<VocabMatchInspector, FailedMatchRequirement?>> VocabStaticDisplayRequirementsList =
+   static readonly ImmutableArray<Func<VocabMatchInspector, FailedMatchRequirement?>> VocabStaticDisplayRequirementsList =
    [
       ForbidsCompositionallyTransparentCompound.ApplyTo,
       ForbidsYieldsToValidSurfaceSurface.ApplyTo
    ];
 
-   static readonly List<Func<VocabMatchInspector, FailedMatchRequirement?>> VocabStaticDisplayRequirementsListCombined =
+   static readonly ImmutableArray<Func<VocabMatchInspector, FailedMatchRequirement?>> VocabStaticDisplayRequirementsListCombined =
       [.. VocabStaticDisplayRequirementsList, .. MatchStaticDisplayRequirements];
 
    /// <summary>
    /// The vocab's requirements that its <see cref="MatchCondition"/> doesn't replace: the poison word flag, and dictionary form (start), which is<br/>
    /// forbidden by default for every vocab (open question 1 in dev_docs/matching-configuration.md).
    /// </summary>
-   static readonly List<Func<VocabMatchInspector, FailedMatchRequirement?>> RequirementsBesidesTheMatchCondition =
+   static readonly ImmutableArray<Func<VocabMatchInspector, FailedMatchRequirement?>> RequirementsBesidesTheMatchCondition =
    [
       ForbidsIsPoisonWord.ApplyTo,
       RequiresOrForbidsDictionaryFormStart.ApplyTo
    ];
 
-   static readonly List<Func<VocabMatchInspector, FailedMatchRequirement?>> CombinedRequirements =
+   static readonly ImmutableArray<Func<VocabMatchInspector, FailedMatchRequirement?>> CombinedRequirements =
       [.. MatchPrimaryValidityRequirements, .. RequirementsBesidesTheMatchCondition];
 
    public VocabMatchInspector VocabInspector { get; }
@@ -48,14 +49,14 @@ public sealed class VocabMatch : Match
       Vocab = vocab;
    }
 
-   protected override List<FailedMatchRequirement> CreateStaticDisplayRequirementFailures() =>
+   protected override IReadOnlyList<FailedMatchRequirement> CreateStaticDisplayRequirementFailures() =>
       [.. VocabStaticDisplayRequirementsListCombined.Select(requirement => requirement(VocabInspector)).OfType<FailedMatchRequirement>()];
 
    protected override bool StaticDisplayRequirementsFulfilledInternal() => NoneFail(VocabStaticDisplayRequirementsListCombined, VocabInspector);
 
    protected override IEnumerable<MatchRequirement?> CreateDynamicDisplayRequirements() => [ForbidsHasDisplayedOverlappingFollowingCompound.ApplyTo(VocabInspector)];
 
-   protected override List<FailedMatchRequirement> CreatePrimaryValidityFailures() =>
+   protected override IReadOnlyList<FailedMatchRequirement> CreatePrimaryValidityFailures() =>
    [
       .. CombinedRequirements.Select(requirement => requirement(VocabInspector)).OfType<FailedMatchRequirement>(),
       .. MatchCondition.ConditionsNotMetBy(Variant).Select(FailedMatchRequirement.NotMet)
@@ -66,7 +67,7 @@ public sealed class VocabMatch : Match
    /// <summary>The vocab's match-condition (<see cref="VocabNoteMatchingConfiguration.MatchCondition"/>): a word matches the vocab only when it meets it.</summary>
    public AllOfGroup<CandidateWordVariant> MatchCondition => Vocab.MatchingConfiguration.MatchCondition;
 
-   protected override List<FailedMatchRequirement> CreateInterdependentValidityFailures()
+   protected override IReadOnlyList<FailedMatchRequirement> CreateInterdependentValidityFailures()
    {
       var failure = ForbidsAnotherMatchIsHigherPriority.ApplyTo(VocabInspector);
       return failure != null ? [failure] : [];
