@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: e4e090ec-a428-4cb4-9fe7-112abcfa7ee1
-  modified: 2026-12-09T22:09:57.778Z
+  modified: 2026-12-09T22:26:47.078Z
 ---
 
 **Asked by:** compze-code-to-its-checks, 2026-12-09 23:07. It released Compze.Internals.SystemCE 0.24.0-internal with
@@ -14,9 +14,7 @@ No reply is owed to it.
 
 **State:** started 23:26 on machine-manager's place, at `aigent:c010c7ef0f844ad497601bee3c984193`, worktree
 `C:/Dev/JAStudio.worktrees/jastudio-compze-systemce-0-24`. Wait for its report. Its full build,
-specifications run and corpus rebuild each ask machine-manager first. Start it with Peers' `start_aigent`, name
-`jastudio-compze-systemce-0-24`, task = the brief in `C:/Dev/AgentTMP/a43b85ab/brief-compze-systemce-0-24.md`, topics
-23accbf9... and 2e5acf5e....
+specifications run and corpus rebuild each ask machine-manager first.
 
 **What matters in it:** Compze.Serialization.SystemTextJson 0.6.0 writes the corpus's note files with LF on Windows.
 The corpus repository has `core.autocrlf` on and no `.gitattributes`, so git should show no change. The haigent checks
