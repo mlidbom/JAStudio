@@ -21,7 +21,7 @@ public class When_rendering_a_card : McpServerSpecification
 {
    const string AddressOfACardServerThatIsNotRunning = "http://localhost";
 
-   protected readonly INoteReference<VocabNote> VocabReference;
+   protected INoteReference<VocabNote> VocabReference { get; }
    protected VocabNote Vocab => VocabReference.Current;
 
    protected When_rendering_a_card() : base(HeadlessUIOfTheSpecifications.Started)

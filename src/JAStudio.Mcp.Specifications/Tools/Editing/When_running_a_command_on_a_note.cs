@@ -18,7 +18,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Editing;
 /// <summary>The vocab 勉強, with the reading べんきょう and the answer "study".</summary>
 public class When_running_a_command_on_a_note : McpServerSpecification
 {
-   protected readonly INoteReference<VocabNote> VocabReference;
+   protected INoteReference<VocabNote> VocabReference { get; }
    protected VocabNote Vocab => VocabReference.Current;
 
    public When_running_a_command_on_a_note() => VocabReference = CreateVocab("勉強", "study", "べんきょう").Reference();

@@ -14,7 +14,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.Dialogs;
 /// </summary>
 public class When_a_dialog_with_a_message_is_shown_over_a_window : SpecificationOpeningWindows, IAIGeneratedSpec
 {
-   protected readonly Window Owner;
+   protected Window Owner { get; }
 
    public When_a_dialog_with_a_message_is_shown_over_a_window() => Owner = Open(() =>
    {

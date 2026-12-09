@@ -11,11 +11,11 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// <summary>The vocab 起こす, 起きる and 起こる, none with ergative twins: 起こす is the transitive counterpart of both the others.</summary>
 public class When_changing_a_vocabs_ergative_twins : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly INoteReference<VocabNote> ToWakeSomeoneReference;
+   protected INoteReference<VocabNote> ToWakeSomeoneReference { get; }
    protected VocabNote ToWakeSomeone => ToWakeSomeoneReference.Current;
-   protected readonly INoteReference<VocabNote> ToWakeUpReference;
+   protected INoteReference<VocabNote> ToWakeUpReference { get; }
    protected VocabNote ToWakeUp => ToWakeUpReference.Current;
-   protected readonly INoteReference<VocabNote> ToHappenReference;
+   protected INoteReference<VocabNote> ToHappenReference { get; }
    protected VocabNote ToHappen => ToHappenReference.Current;
 
    public When_changing_a_vocabs_ergative_twins()

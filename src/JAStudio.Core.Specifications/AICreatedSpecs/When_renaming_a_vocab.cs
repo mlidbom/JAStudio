@@ -18,17 +18,17 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_renaming_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly INoteReference<VocabNote> ToHangReference;
+   protected INoteReference<VocabNote> ToHangReference { get; }
    protected VocabNote ToHang => ToHangReference.Current;
-   protected readonly INoteReference<VocabNote> ToBeHangingReference;
+   protected INoteReference<VocabNote> ToBeHangingReference { get; }
    protected VocabNote ToBeHanging => ToBeHangingReference.Current;
-   protected readonly INoteReference<VocabNote> ToStartTalkingToReference;
+   protected INoteReference<VocabNote> ToStartTalkingToReference { get; }
    protected VocabNote ToStartTalkingTo => ToStartTalkingToReference.Current;
-   protected readonly INoteReference<VocabNote> MultiplicationReference;
+   protected INoteReference<VocabNote> MultiplicationReference { get; }
    protected VocabNote Multiplication => MultiplicationReference.Current;
-   protected readonly INoteReference<VocabNote> ToHookReference;
+   protected INoteReference<VocabNote> ToHookReference { get; }
    protected VocabNote ToHook => ToHookReference.Current;
-   protected readonly INoteReference<KanjiNote> HangReference;
+   protected INoteReference<KanjiNote> HangReference { get; }
    protected KanjiNote Hang => HangReference.Current;
 
    public When_renaming_a_vocab()

@@ -21,7 +21,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.Studying;
 /// </summary>
 public class When_opening_the_studying_window : SpecificationOpeningWindows, IAIGeneratedSpec
 {
-   protected readonly PretendAnki Anki;
+   protected PretendAnki Anki { get; }
    readonly Window _window;
 
    public When_opening_the_studying_window()

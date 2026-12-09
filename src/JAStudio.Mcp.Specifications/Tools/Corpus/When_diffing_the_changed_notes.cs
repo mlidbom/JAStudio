@@ -21,8 +21,8 @@ namespace JAStudio.Mcp.Specifications.Tools.Corpus;
 /// </summary>
 public class When_diffing_the_changed_notes : CorpusRepositorySpecification
 {
-   protected readonly string FirstCommit;
-   protected readonly INoteReference<VocabNote> Vocab学校Reference;
+   protected string FirstCommit { get; }
+   protected INoteReference<VocabNote> Vocab学校Reference { get; }
    protected VocabNote Vocab学校 => Vocab学校Reference.Current;
 
    public When_diffing_the_changed_notes()

@@ -32,14 +32,14 @@ public class When_deleting_a_shared_condition : When_sharing_a_condition
 
    public When_deleting_a_shared_condition()
    {
-      _followsAVerbAsASingleToken = _sharedConditions.Define(Level, "FollowsAVerbAsASingleToken", ConditionGroup.AllOf(_followsAVerb, IsASingleToken));
+      _followsAVerbAsASingleToken = SharedConditions.Define(Level, "FollowsAVerbAsASingleToken", ConditionGroup.AllOf(FollowsAVerb, IsASingleToken));
       _ますReference = CreateVocab("ます", "polite ending", "ます").Reference();
       _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerbAsASingleToken, IsMatchedByItsSurface)));
       _をReference = CreateVocab("を", "object marker", "を").Reference();
-      _を.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(_isAVerb))));
+      _を.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(IsAVerb))));
    }
 
-   void Delete(ISharedCondition sharedCondition) => _sharedConditions.Delete(sharedCondition);
+   void Delete(ISharedCondition sharedCondition) => SharedConditions.Delete(sharedCondition);
 
    public class after_deleting_FollowsAVerbAsASingleToken : When_deleting_a_shared_condition
    {
@@ -48,7 +48,7 @@ public class When_deleting_a_shared_condition : When_sharing_a_condition
       [XF] public void the_vocab_using_it_has_its_definitions_conditions_in_its_place_in_its_all_of() =>
          _ます.MatchingConfiguration.MatchCondition.ToString().Must().Be("AllOf(FollowsAVerb, IsASingleToken, IsMatchedByItsSurface)");
 
-      [XF] public void it_is_no_shared_condition_of_the_corpus() => FullNamesOf(_sharedConditions.All).Must().SequenceEqual(["Word.FollowsAVerb", "Token.IsAVerb"]);
+      [XF] public void it_is_no_shared_condition_of_the_corpus() => FullNamesOf(SharedConditions.All).Must().SequenceEqual(["Word.FollowsAVerb", "Token.IsAVerb"]);
 
       [XF] public void its_file_is_deleted() =>
          new DirectoryInfo(TheFolderOfTheSharedConditions).GetFiles().Select(it => it.Name).Order(StringComparer.Ordinal).Must().SequenceEqual(["Token.IsAVerb.json", "Word.FollowsAVerb.json"]);
@@ -58,20 +58,20 @@ public class When_deleting_a_shared_condition : When_sharing_a_condition
 
       public class and_defining_one_anew_by_its_name : after_deleting_FollowsAVerbAsASingleToken
       {
-         public and_defining_one_anew_by_its_name() => _sharedConditions.Define(Level, "FollowsAVerbAsASingleToken", IsASingleToken);
+         public and_defining_one_anew_by_its_name() => SharedConditions.Define(Level, "FollowsAVerbAsASingleToken", IsASingleToken);
 
-         [XF] public void the_deleted_one_is_not_held_though_one_has_its_name() => _sharedConditions.Holds(_followsAVerbAsASingleToken).Must().BeFalse();
+         [XF] public void the_deleted_one_is_not_held_though_one_has_its_name() => SharedConditions.Holds(_followsAVerbAsASingleToken).Must().BeFalse();
 
          [XF] public void redefining_the_deleted_one_throws_as_an_edit_in_its_window_would() =>
-            Invoking(() => _sharedConditions.Redefine(_followsAVerbAsASingleToken, IsMatchedByItsSurface)).Must().Throw<ArgumentAssertionFailedException>();
+            Invoking(() => SharedConditions.Redefine(_followsAVerbAsASingleToken, IsMatchedByItsSurface)).Must().Throw<ArgumentAssertionFailedException>();
       }
    }
 
    public class after_deleting_IsAVerb : When_deleting_a_shared_condition
    {
-      public after_deleting_IsAVerb() => Delete(_isAVerb);
+      public after_deleting_IsAVerb() => Delete(IsAVerb);
 
-      [XF] public void the_definition_using_it_has_its_definition_written_out_in_its_place() => _followsAVerb.Definition.ToString().Must().Be("PrecedingToken.AnyOf(IsAGodanVerb, IsAnIchidanVerb)");
+      [XF] public void the_definition_using_it_has_its_definition_written_out_in_its_place() => FollowsAVerb.Definition.ToString().Must().Be("PrecedingToken.AnyOf(IsAGodanVerb, IsAnIchidanVerb)");
 
       [XF] public void the_vocab_using_it_has_its_definition_written_out_in_its_place() => _を.MatchingConfiguration.MatchCondition.ToString().Must().Be("AllOf(PrecedingToken.AnyOf(IsAGodanVerb, IsAnIchidanVerb))");
 
@@ -83,7 +83,7 @@ public class When_deleting_a_shared_condition : When_sharing_a_condition
          public and_reloading_the_collection() => GetService<JPCollection>().ReloadFromBackend();
 
          [XF] public void the_shared_conditions_left_are_read_back_from_their_files() =>
-            _sharedConditions.All.Select(it => $"{it.FullName} = {it.Definition}")
+            SharedConditions.All.Select(it => $"{it.FullName} = {it.Definition}")
                              .Must().SequenceEqual(["Word.FollowsAVerb = PrecedingToken.AnyOf(IsAGodanVerb, IsAnIchidanVerb)", "Word.FollowsAVerbAsASingleToken = AllOf(FollowsAVerb, IsASingleToken)"]);
       }
    }

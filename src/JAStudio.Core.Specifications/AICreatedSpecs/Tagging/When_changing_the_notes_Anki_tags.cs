@@ -22,9 +22,9 @@ public class When_changing_the_notes_Anki_tags : SpecificationStartingWithAnEmpt
 {
    readonly EntityId _goingHomeId;
    readonly EntityId _goingToTheStationId;
-   protected readonly JPCollection Collection;
-   protected readonly PretendAnki Anki;
-   protected readonly AnkiTagChanges AnkiTagChanges;
+   protected JPCollection Collection { get; }
+   protected PretendAnki Anki { get; }
+   protected AnkiTagChanges AnkiTagChanges { get; }
 
    public When_changing_the_notes_Anki_tags()
    {

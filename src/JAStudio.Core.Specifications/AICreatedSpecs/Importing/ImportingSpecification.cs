@@ -36,7 +36,7 @@ public abstract class ImportingSpecification : SpecificationStartingWithAnEmptyC
    protected string AnkiMediaFolder => GetService<IEnvironmentPaths>().AnkiMediaDir;
    protected string MediaLayerFolder => GetService<IEnvironmentPaths>().MediaDir;
 
-   protected readonly ImportProfile ImmersionKitProfile = new()
+   protected ImportProfile ImmersionKitProfile { get; } = new()
    {
       Name = "Immersion Kit",
       AnkiNoteType = ImmersionKitNoteType,

@@ -24,7 +24,7 @@ public class When_a_background_refresh_is_asked_to_run : SpecificationStartingWi
    readonly SemaphoreSlim _finishedRuns = new(0);
    int _runs;
 
-   protected readonly BackgroundRefresh Refresh;
+   protected BackgroundRefresh Refresh { get; }
 
    public When_a_background_refresh_is_asked_to_run()
    {

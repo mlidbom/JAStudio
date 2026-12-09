@@ -23,9 +23,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Studying;
 /// </summary>
 public class When_syncing_with_the_spaced_repetition_system : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly JPCollection Collection;
-   protected readonly PretendAnki Anki;
-   protected readonly SRSSync Sync;
+   protected JPCollection Collection { get; }
+   protected PretendAnki Anki { get; }
+   protected SRSSync Sync { get; }
    readonly EntityId _idOfTheSentenceAboutHome;
    readonly EntityId _idOfTheSentenceAboutTheStation;
 

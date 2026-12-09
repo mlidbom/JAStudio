@@ -15,7 +15,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Editing;
 /// <summary>The vocab 勉強, with the answer "study". The specifications' Anki is one whose card operations do nothing.</summary>
 public class When_running_a_universal_note_action : McpServerSpecification
 {
-   protected readonly VocabNote Vocab;
+   protected VocabNote Vocab { get; }
 
    public When_running_a_universal_note_action() => Vocab = WithAStudyNote(CreateVocab("勉強", "study", "べんきょう"));
 

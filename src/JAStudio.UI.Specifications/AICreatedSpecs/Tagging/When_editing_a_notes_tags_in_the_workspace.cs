@@ -66,7 +66,8 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
 
    public class when_removing_a_tag_with_its_button : When_editing_a_notes_tags_in_the_workspace
    {
-      protected readonly List<string> _questionsAsked = [];
+      readonly List<string> _questionsAsked = [];
+      protected IReadOnlyList<string> QuestionsAsked => _questionsAsked;
 
       protected void RemoveWithItsButton(string tagPath, bool answerToTheQuestion) =>
          TheTagsEditor.Remove(TheTagShown(tagPath), question =>
@@ -79,7 +80,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
       {
          public that_is_not_a_source_tag() => RemoveWithItsButton(Label, answerToTheQuestion: false);
 
-         [XF] public void it_asks_nothing() => _questionsAsked.Must().BeEmpty();
+         [XF] public void it_asks_nothing() => QuestionsAsked.Must().BeEmpty();
          [XF] public void the_sentence_no_longer_has_it() => _sentence.Tags.Must().Satisfy(it => !it.Contains(Tag.FromName(Label)));
          [XF] public void the_editor_no_longer_shows_it() => TagsShownInTheEditor().Must().SequenceEqual([Tags.Sentence.Uses.HiddenMatches.Name, SourceTag]);
       }
@@ -89,7 +90,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
          public that_is_a_source_tag_confirming_it() => RemoveWithItsButton(SourceTag, answerToTheQuestion: true);
 
          [XF] public void it_asks_first_saying_it_changes_the_notes_source() =>
-            _questionsAsked.Must().SequenceEqual([$"{SourceTag} is a source tag: removing it changes the note's source. Remove it?"]);
+            QuestionsAsked.Must().SequenceEqual([$"{SourceTag} is a source tag: removing it changes the note's source. Remove it?"]);
          [XF] public void the_sentence_no_longer_has_it() => _sentence.Tags.Must().Satisfy(it => !it.Contains(Tag.FromName(SourceTag)));
          [XF] public void the_tag_JAStudio_maintains_stays() => _sentence.Tags.Must().Contain(Tags.Sentence.Uses.HiddenMatches);
       }

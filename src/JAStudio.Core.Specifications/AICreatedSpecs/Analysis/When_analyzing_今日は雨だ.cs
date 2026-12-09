@@ -31,7 +31,7 @@ public class When_analyzing_今日は雨だ : SpecificationStartingWithAnEmptyCo
 
    public class with_a_vocab_は雨だ : When_analyzing_今日は雨だ
    {
-      protected readonly INoteReference<VocabNote> VocabReference;
+      protected INoteReference<VocabNote> VocabReference { get; }
       protected VocabNote Vocab => VocabReference.Current;
       readonly List<string> _candidateWords;
 

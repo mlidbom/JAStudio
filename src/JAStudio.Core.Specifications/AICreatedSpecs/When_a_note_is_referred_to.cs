@@ -16,8 +16,8 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_note_is_referred_to : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly VocabNote Vocab;
-   protected readonly INoteReference<VocabNote> Reference;
+   protected VocabNote Vocab { get; }
+   protected INoteReference<VocabNote> Reference { get; }
 
    public When_a_note_is_referred_to()
    {

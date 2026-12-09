@@ -12,11 +12,11 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// <summary>The kanji 走 (run), 歩 (walk) and 赴 (proceed), and the radicals 土 (soil) and 人 (person).</summary>
 public class When_relating_kanji_to_other_kanji : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly INoteReference<KanjiNote> RunReference;
+   protected INoteReference<KanjiNote> RunReference { get; }
    protected KanjiNote Run => RunReference.Current;
-   protected readonly INoteReference<KanjiNote> WalkReference;
+   protected INoteReference<KanjiNote> WalkReference { get; }
    protected KanjiNote Walk => WalkReference.Current;
-   protected readonly INoteReference<KanjiNote> ProceedReference;
+   protected INoteReference<KanjiNote> ProceedReference { get; }
    protected KanjiNote Proceed => ProceedReference.Current;
 
    public When_relating_kanji_to_other_kanji()

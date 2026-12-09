@@ -12,12 +12,12 @@ namespace JAStudio.Core.Specifications.Batches;
 
 public class When_running_a_full_rebuild : SpecificationUsingACollection
 {
-   protected readonly LocalNoteUpdater _localNoteUpdater;
+   protected LocalNoteUpdater LocalNoteUpdater { get; }
 
    public When_running_a_full_rebuild()
    {
-      _localNoteUpdater = GetService<LocalNoteUpdater>();
-      _localNoteUpdater.FullRebuild();
+      LocalNoteUpdater = GetService<LocalNoteUpdater>();
+      LocalNoteUpdater.FullRebuild();
    }
 
    public class and_then_another_one : When_running_a_full_rebuild
@@ -27,7 +27,7 @@ public class When_running_a_full_rebuild : SpecificationUsingACollection
       public and_then_another_one()
       {
          _teventsObservedBeforeTheSecond = TeventsObservedSoFar().Count;
-         _localNoteUpdater.FullRebuild();
+         LocalNoteUpdater.FullRebuild();
       }
 
       /// <summary>The type and question of each note that published a tevent in the second rebuild, each once.</summary>

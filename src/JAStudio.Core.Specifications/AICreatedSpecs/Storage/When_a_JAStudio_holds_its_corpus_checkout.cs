@@ -16,13 +16,18 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Storage;
 public class When_a_JAStudio_holds_its_corpus_checkout : IAIGeneratedSpec, IDisposable
 {
    readonly DirectoryInfo _folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"JAStudio_corpus_lock_{Guid.NewGuid():N}"));
-   protected readonly string CorpusCheckout;
-   protected readonly CorpusCheckoutLock TheFirstJAStudiosHold;
+   protected string CorpusCheckout { get; }
+   /// <summary>
+   /// The first JAStudio's hold on the corpus checkout, which <see cref="Dispose"/> lets go of. A field behind <see cref="TheFirstJAStudiosHold"/>,<br/>
+   /// not an auto-property, since the analyzer's check that a class disposes what it owns (CA2213) sees only fields.
+   /// </summary>
+   readonly CorpusCheckoutLock _theFirstJAStudiosHold;
+   protected CorpusCheckoutLock TheFirstJAStudiosHold => _theFirstJAStudiosHold;
 
    public When_a_JAStudio_holds_its_corpus_checkout()
    {
       CorpusCheckout = _folder.CreateSubdirectory("corpus").FullName;
-      TheFirstJAStudiosHold = CorpusCheckoutLock.On(CorpusCheckout);
+      _theFirstJAStudiosHold = CorpusCheckoutLock.On(CorpusCheckout);
    }
 
    protected string TheLockFile => CorpusCheckout + ".lock";
@@ -41,7 +46,7 @@ public class When_a_JAStudio_holds_its_corpus_checkout : IAIGeneratedSpec, IDisp
 
    public void Dispose()
    {
-      TheFirstJAStudiosHold.Dispose();
+      _theFirstJAStudiosHold.Dispose();
       _folder.Delete(recursive: true);
    }
 }

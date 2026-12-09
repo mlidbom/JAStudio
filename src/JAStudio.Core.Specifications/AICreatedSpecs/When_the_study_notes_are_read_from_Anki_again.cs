@@ -19,9 +19,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_the_study_notes_are_read_from_Anki_again : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly JPCollection Collection;
-   protected readonly PretendAnki Anki;
-   protected readonly INoteReference<SentenceNote> TheSentenceReference;
+   protected JPCollection Collection { get; }
+   protected PretendAnki Anki { get; }
+   protected INoteReference<SentenceNote> TheSentenceReference { get; }
    protected SentenceNote TheSentence => TheSentenceReference.Current;
    readonly int _teventsObservedInTheSetup;
 

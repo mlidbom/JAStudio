@@ -18,7 +18,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Screen;
 [Collection<SpecificationsUsingTheSharedHeadlessUI>]
 public class When_driving_the_screen : McpServerSpecification
 {
-   protected readonly WindowToDrive Window;
+   protected WindowToDrive Window { get; }
 
    protected When_driving_the_screen() : base(HeadlessUIOfTheSpecifications.Started) => Window = TheHeadlessUI.Do(() =>
    {
@@ -184,7 +184,7 @@ public class When_driving_the_screen : McpServerSpecification
    public class with_a_second_window_opened_over_it : When_driving_the_screen
    {
       protected const string TheSecondTitle = "A second window to drive";
-      protected readonly WindowToDrive SecondWindow;
+      protected WindowToDrive SecondWindow { get; }
 
       public with_a_second_window_opened_over_it() => SecondWindow = TheHeadlessUI.Do(() => WindowToDrive.Shown(TheSecondTitle));
 

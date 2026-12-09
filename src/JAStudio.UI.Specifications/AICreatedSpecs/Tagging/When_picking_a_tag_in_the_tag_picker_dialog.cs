@@ -17,16 +17,16 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs.Tagging;
 /// </summary>
 public class When_picking_a_tag_in_the_tag_picker_dialog : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   protected readonly INoteReference<SentenceNote> _sentenceFromMiscReference;
-   protected SentenceNote _sentenceFromMisc => _sentenceFromMiscReference.Current;
-   protected readonly INoteReference<SentenceNote> _sentenceWithNoTagsReference;
-   protected SentenceNote _sentenceWithNoTags => _sentenceWithNoTagsReference.Current;
+   protected INoteReference<SentenceNote> SentenceFromMiscReference { get; }
+   protected SentenceNote SentenceFromMisc => SentenceFromMiscReference.Current;
+   protected INoteReference<SentenceNote> SentenceWithNoTagsReference { get; }
+   protected SentenceNote SentenceWithNoTags => SentenceWithNoTagsReference.Current;
 
    public When_picking_a_tag_in_the_tag_picker_dialog()
    {
-      _sentenceFromMiscReference = CreateTestSentence("家に帰る", "Go home").Reference();
-      _sentenceFromMisc.Edit(it => it.Tags.Set(Tag.FromName("source::misc")));
-      _sentenceWithNoTagsReference = CreateTestSentence("学校に行く", "Go to school").Reference();
+      SentenceFromMiscReference = CreateTestSentence("家に帰る", "Go home").Reference();
+      SentenceFromMisc.Edit(it => it.Tags.Set(Tag.FromName("source::misc")));
+      SentenceWithNoTagsReference = CreateTestSentence("学校に行く", "Go to school").Reference();
    }
 
    private protected static string TheSourceWarningOf(TagPickerDialogViewModel dialog) =>
@@ -41,7 +41,7 @@ public class When_picking_a_tag_in_the_tag_picker_dialog : SpecificationUsingAWo
    public class to_add_to_both_notes : When_picking_a_tag_in_the_tag_picker_dialog
    {
       private protected TagPickerDialogViewModel Adding(string typedParts) =>
-         Typing(typedParts, TagPickerDialogViewModel.ForAddingATagTo([_sentenceFromMisc, _sentenceWithNoTags], GetService<JPCollection>()));
+         Typing(typedParts, TagPickerDialogViewModel.ForAddingATagTo([SentenceFromMisc, SentenceWithNoTags], GetService<JPCollection>()));
 
       [XF] public void a_new_source_tag_warns_that_it_changes_the_source_of_both() =>
          TheSourceWarningOf(Adding("source::tatoeba")).Must().Be("source::tatoeba is a source tag: adding it changes the source of 2 notes.");
@@ -53,7 +53,7 @@ public class When_picking_a_tag_in_the_tag_picker_dialog : SpecificationUsingAWo
    public class to_remove_from_both_notes : When_picking_a_tag_in_the_tag_picker_dialog
    {
       [XF] public void the_source_tag_one_of_them_has_warns_that_it_changes_the_source_of_that_one() =>
-         TheSourceWarningOf(Typing("source::misc", TagPickerDialogViewModel.ForRemovingATagFrom([_sentenceFromMisc, _sentenceWithNoTags])))
+         TheSourceWarningOf(Typing("source::misc", TagPickerDialogViewModel.ForRemovingATagFrom([SentenceFromMisc, SentenceWithNoTags])))
             .Must().Be("source::misc is a source tag: removing it changes the source of 1 note.");
    }
 }

@@ -69,18 +69,18 @@ public class When_JAStudio_creates_a_vocab : SpecificationStartingWithAnEmptyCol
 
    public class from_the_dictionary_for_a_word_it_has : When_JAStudio_creates_a_vocab
    {
-      protected readonly INoteReference<VocabNote> _vocabReference;
-      protected VocabNote _vocab => _vocabReference.Current;
-      public from_the_dictionary_for_a_word_it_has() => _vocabReference = (GetService<VocabNoteFactory>().CreateWithDictionary("書く")).Reference();
+      protected INoteReference<VocabNote> VocabReference { get; }
+      protected VocabNote Vocab => VocabReference.Current;
+      public from_the_dictionary_for_a_word_it_has() => VocabReference = (GetService<VocabNoteFactory>().CreateWithDictionary("書く")).Reference();
 
-      [XF] public void it_is_tagged_as_the_dictionarys() => _vocab.Tags.Must().Contain(Tags.Source.Jamdict);
-      [XF] public void it_is_not_tagged_as_our_own() => _vocab.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jastudio));
+      [XF] public void it_is_tagged_as_the_dictionarys() => Vocab.Tags.Must().Contain(Tags.Source.Jamdict);
+      [XF] public void it_is_not_tagged_as_our_own() => Vocab.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jastudio));
 
       public class and_then_cloned_with_a_disambiguation : from_the_dictionary_for_a_word_it_has
       {
          readonly INoteReference<VocabNote> _cloneReference;
          VocabNote _clone => _cloneReference.Current;
-         public and_then_cloned_with_a_disambiguation() => _cloneReference = _vocab.Cloner.CloneWithDisambiguation("clone").Vocab.Reference();
+         public and_then_cloned_with_a_disambiguation() => _cloneReference = Vocab.Cloner.CloneWithDisambiguation("clone").Vocab.Reference();
 
          [XF] public void the_clone_is_tagged_as_the_dictionarys_as_the_original_is() => _clone.Tags.Must().Contain(Tags.Source.Jamdict);
          [XF] public void the_clone_is_not_tagged_as_our_own() => _clone.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jastudio));
@@ -90,7 +90,7 @@ public class When_JAStudio_creates_a_vocab : SpecificationStartingWithAnEmptyCol
       {
          readonly INoteReference<VocabNote> _suffixVersionReference;
          VocabNote _suffixVersion => _suffixVersionReference.Current;
-         public and_then_its_suffix_version_created() => _suffixVersionReference = _vocab.Cloner.CreateSuffixVersion("ば").Vocab.Reference();
+         public and_then_its_suffix_version_created() => _suffixVersionReference = Vocab.Cloner.CreateSuffixVersion("ば").Vocab.Reference();
 
          [XF] public void the_suffix_version_is_tagged_as_our_own() => _suffixVersion.Tags.Must().Contain(Tags.Source.Jastudio);
          [XF] public void the_suffix_version_is_not_tagged_as_the_dictionarys() => _suffixVersion.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jamdict));

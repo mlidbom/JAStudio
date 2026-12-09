@@ -22,9 +22,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </remarks>
 public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly INoteReference<VocabNote> VocabReference;
+   protected INoteReference<VocabNote> VocabReference { get; }
    protected VocabNote Vocab => VocabReference.Current;
-   protected readonly INoteReference<VocabNote> OtherVocabReference;
+   protected INoteReference<VocabNote> OtherVocabReference { get; }
    protected VocabNote OtherVocab => OtherVocabReference.Current;
 
    public When_a_note_is_changed()

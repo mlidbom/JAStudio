@@ -17,7 +17,7 @@ namespace JAStudio.Mcp.Specifications.Tools.ParsingCases;
 /// </summary>
 public class When_listing_the_parsing_cases : McpServerSpecification
 {
-   protected readonly INoteReference<SentenceNote> SentenceReference;
+   protected INoteReference<SentenceNote> SentenceReference { get; }
    protected SentenceNote Sentence => SentenceReference.Current;
 
    public When_listing_the_parsing_cases()

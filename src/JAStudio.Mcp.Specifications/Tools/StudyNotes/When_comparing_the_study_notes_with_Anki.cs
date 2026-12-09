@@ -20,9 +20,9 @@ namespace JAStudio.Mcp.Specifications.Tools.StudyNotes;
 /// </summary>
 public class When_comparing_the_study_notes_with_Anki : McpServerSpecification
 {
-   protected readonly INoteReference<VocabNote> VocabReference;
+   protected INoteReference<VocabNote> VocabReference { get; }
    protected VocabNote Vocab => VocabReference.Current;
-   protected readonly PretendAnki Anki;
+   protected PretendAnki Anki { get; }
 
    public When_comparing_the_study_notes_with_Anki()
    {

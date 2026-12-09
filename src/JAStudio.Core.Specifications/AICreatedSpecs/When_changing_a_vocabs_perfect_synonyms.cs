@@ -19,11 +19,11 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// <summary>The vocab てよろしい, ていい and んでいい, which all mean "may", made one web of perfect synonyms by adding the other two to てよろしい.</summary>
 public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly INoteReference<VocabNote> TeyoroshiiReference;
+   protected INoteReference<VocabNote> TeyoroshiiReference { get; }
    protected VocabNote Teyoroshii => TeyoroshiiReference.Current;
-   protected readonly INoteReference<VocabNote> TeiiReference;
+   protected INoteReference<VocabNote> TeiiReference { get; }
    protected VocabNote Teii => TeiiReference.Current;
-   protected readonly INoteReference<VocabNote> NdeiiReference;
+   protected INoteReference<VocabNote> NdeiiReference { get; }
    protected VocabNote Ndeii => NdeiiReference.Current;
 
    public When_changing_a_vocabs_perfect_synonyms()

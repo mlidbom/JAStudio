@@ -28,10 +28,10 @@ public class When_import_profiles_run_automatically : ImportingSpecification, IA
 
    readonly ConcurrentQueue<ImportRun> _executedRuns = new();
    readonly ConcurrentQueue<ImportProfile> _profilesStoppedByProblems = new();
-   protected readonly RawNote SentenceCard;
-   protected readonly RawNote Subs2srsNote;
+   protected RawNote SentenceCard { get; }
+   protected RawNote Subs2srsNote { get; }
 
-   protected readonly ImportProfile Subs2srsProfile = new()
+   protected ImportProfile Subs2srsProfile { get; } = new()
    {
       Name = "subs2srs",
       AnkiNoteType = Subs2srsNoteType,

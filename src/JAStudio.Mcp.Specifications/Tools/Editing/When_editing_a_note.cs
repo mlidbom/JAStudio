@@ -20,9 +20,9 @@ namespace JAStudio.Mcp.Specifications.Tools.Editing;
 /// <summary>The vocab 行った, with the reading いいた and the answer "went", and the sentence 会いに行った, which contains it, with no answer.</summary>
 public class When_editing_a_note : McpServerSpecification
 {
-   protected readonly INoteReference<VocabNote> VocabReference;
+   protected INoteReference<VocabNote> VocabReference { get; }
    protected VocabNote Vocab => VocabReference.Current;
-   protected readonly INoteReference<SentenceNote> SentenceReference;
+   protected INoteReference<SentenceNote> SentenceReference { get; }
    protected SentenceNote Sentence => SentenceReference.Current;
 
    public When_editing_a_note()

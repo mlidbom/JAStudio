@@ -29,15 +29,15 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Matching;
 /// </summary>
 public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly SharedConditions _sharedConditions;
-   protected readonly SharedCondition<IAnalysisToken> _isAVerb;
-   protected readonly SharedCondition<CandidateWordVariant> _followsAVerb;
+   protected SharedConditions SharedConditions { get; }
+   protected SharedCondition<IAnalysisToken> IsAVerb { get; }
+   protected SharedCondition<CandidateWordVariant> FollowsAVerb { get; }
 
    protected When_sharing_a_condition()
    {
-      _sharedConditions = GetService<SharedConditions>();
-      _isAVerb = _sharedConditions.Define(TokenConditions.Level, "IsAVerb", ConditionGroup.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb));
-      _followsAVerb = _sharedConditions.Define(WordConditions.Level, "FollowsAVerb", PrecedingToken.Meets(_isAVerb));
+      SharedConditions = GetService<SharedConditions>();
+      IsAVerb = SharedConditions.Define(TokenConditions.Level, "IsAVerb", ConditionGroup.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb));
+      FollowsAVerb = SharedConditions.Define(WordConditions.Level, "FollowsAVerb", PrecedingToken.Meets(IsAVerb));
    }
 
    protected string TheFolderOfTheSharedConditions => Path.Combine(GetService<IEnvironmentPaths>().CorpusCheckoutDir, "shared-conditions");
@@ -46,34 +46,34 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
 
    public class as_defined : When_sharing_a_condition
    {
-      [XF] public void the_shared_conditions_are_listed_those_on_a_word_first() => FullNamesOf(_sharedConditions.All).Must().SequenceEqual(["Word.FollowsAVerb", "Token.IsAVerb"]);
+      [XF] public void the_shared_conditions_are_listed_those_on_a_word_first() => FullNamesOf(SharedConditions.All).Must().SequenceEqual(["Word.FollowsAVerb", "Token.IsAVerb"]);
 
-      [XF] public void the_one_on_a_token_is_offered_where_a_condition_on_a_token_goes() => FullNamesOf(_sharedConditions.On(TokenConditions.Level)).Must().SequenceEqual(["Token.IsAVerb"]);
+      [XF] public void the_one_on_a_token_is_offered_where_a_condition_on_a_token_goes() => FullNamesOf(SharedConditions.On(TokenConditions.Level)).Must().SequenceEqual(["Token.IsAVerb"]);
 
-      [XF] public void the_one_on_a_word_is_offered_where_a_condition_on_a_word_goes() => FullNamesOf(_sharedConditions.On(WordConditions.Level)).Must().SequenceEqual(["Word.FollowsAVerb"]);
+      [XF] public void the_one_on_a_word_is_offered_where_a_condition_on_a_word_goes() => FullNamesOf(SharedConditions.On(WordConditions.Level)).Must().SequenceEqual(["Word.FollowsAVerb"]);
 
       [XF] public void each_is_kept_in_a_file_of_its_own_in_the_corpus_named_by_its_full_name() =>
          new DirectoryInfo(TheFolderOfTheSharedConditions).GetFiles().Select(it => it.Name).Order(StringComparer.Ordinal).Must().SequenceEqual(["Token.IsAVerb.json", "Word.FollowsAVerb.json"]);
 
       [XF] public void the_one_on_a_word_is_written_as_code_by_its_full_name_with_its_definition_under_it() =>
-         ConditionCode.AsText(ConditionCode.LinesOfASharedCondition(_followsAVerb)).Must().Be($"Word.FollowsAVerb ={Environment.NewLine}   PrecedingToken.IsAVerb");
+         ConditionCode.AsText(ConditionCode.LinesOfASharedCondition(FollowsAVerb)).Must().Be($"Word.FollowsAVerb ={Environment.NewLine}   PrecedingToken.IsAVerb");
 
-      [XF] public void the_one_on_a_word_uses_the_one_on_a_token() => FullNamesOf(_followsAVerb.Definition.SharedConditionsUsed()).Must().SequenceEqual(["Token.IsAVerb"]);
+      [XF] public void the_one_on_a_word_uses_the_one_on_a_token() => FullNamesOf(FollowsAVerb.Definition.SharedConditionsUsed()).Must().SequenceEqual(["Token.IsAVerb"]);
 
       [XF] public void defining_another_with_a_name_one_has_already_on_the_same_subject_throws() =>
-         Invoking(() => _sharedConditions.Define(WordConditions.Level, "FollowsAVerb", IsASingleToken)).Must().Throw<ArgumentAssertionFailedException>();
+         Invoking(() => SharedConditions.Define(WordConditions.Level, "FollowsAVerb", IsASingleToken)).Must().Throw<ArgumentAssertionFailedException>();
 
       [XF] public void defining_one_with_the_name_of_a_fact_on_the_same_subject_throws() =>
-         Invoking(() => _sharedConditions.Define(TokenConditions.Level, "IsAGodanVerb", TokenConditions.IsAnAdverb)).Must().Throw<ArgumentAssertionFailedException>();
+         Invoking(() => SharedConditions.Define(TokenConditions.Level, "IsAGodanVerb", TokenConditions.IsAnAdverb)).Must().Throw<ArgumentAssertionFailedException>();
 
       [XF] public void defining_one_whose_name_is_no_name_in_code_throws() =>
-         Invoking(() => _sharedConditions.Define(WordConditions.Level, "follows a verb", IsASingleToken)).Must().Throw<ArgumentAssertionFailedException>();
+         Invoking(() => SharedConditions.Define(WordConditions.Level, "follows a verb", IsASingleToken)).Must().Throw<ArgumentAssertionFailedException>();
    }
 
    public class tested_on_a_word_in_its_sentence : When_sharing_a_condition
    {
       bool Meets(string word, string sentence) =>
-         _followsAVerb.IsMetBy(CreateSentence(sentence).CreateAnalysis().Locations.SelectMany(it => it.CandidateWords).Single(it => it.SurfaceForm == word).SurfaceVariant);
+         FollowsAVerb.IsMetBy(CreateSentence(sentence).CreateAnalysis().Locations.SelectMany(it => it.CandidateWords).Single(it => it.SurfaceForm == word).SurfaceVariant);
 
       [XF] public void ます_after_the_godan_verb_読み_in_読みます_meets_it() => Meets("ます", "読みます").Must().BeTrue();
 
@@ -85,26 +85,26 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
    /// <summary>The vocab ます's match-condition is <c>FollowsAVerb</c>.</summary>
    public class used_in_a_vocabs_match_condition : When_sharing_a_condition
    {
-      protected readonly INoteReference<VocabNote> _vocabReference;
-      protected VocabNote _vocab => _vocabReference.Current;
+      protected INoteReference<VocabNote> VocabReference { get; }
+      protected VocabNote Vocab => VocabReference.Current;
 
       public used_in_a_vocabs_match_condition()
       {
-         _vocabReference = CreateVocab("ます", "polite ending", "ます").Reference();
-         _vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf<CandidateWordVariant>(_followsAVerb)));
+         VocabReference = CreateVocab("ます", "polite ending", "ます").Reference();
+         Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf<CandidateWordVariant>(FollowsAVerb)));
       }
 
       [XF] public void the_match_condition_is_written_as_code_with_the_shared_conditions_name() =>
-         ConditionCode.AsText(ConditionCode.LinesOfAMatchCondition(_vocab.MatchingConfiguration.MatchCondition))
+         ConditionCode.AsText(ConditionCode.LinesOfAMatchCondition(Vocab.MatchingConfiguration.MatchCondition))
                       .Must().Be($"// {ConditionCode.MatchConditionHeading}{Environment.NewLine}FollowsAVerb");
 
-      [XF] public void the_match_condition_uses_the_shared_condition() => FullNamesOf(_vocab.MatchingConfiguration.MatchCondition.SharedConditionsUsed()).Must().SequenceEqual(["Word.FollowsAVerb"]);
+      [XF] public void the_match_condition_uses_the_shared_condition() => FullNamesOf(Vocab.MatchingConfiguration.MatchCondition.SharedConditionsUsed()).Must().SequenceEqual(["Word.FollowsAVerb"]);
 
       /// <summary>The vocab as the corpus stores it, read back, as the collection reads it from its file. The specifications keep the notes in memory, so a reload doesn't.</summary>
       protected VocabNote TheVocabAsStoredReadBack()
       {
          var serializer = GetService<NoteSerializer>();
-         return serializer.DeserializeVocab(serializer.Serialize(_vocab));
+         return serializer.DeserializeVocab(serializer.Serialize(Vocab));
       }
 
       public class after_reloading_the_collection : used_in_a_vocabs_match_condition
@@ -119,10 +119,10 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
          }
 
          [XF] public void the_vocab_as_stored_uses_the_shared_condition_by_its_name() =>
-            _vocabAsStored.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf<CandidateWordVariant>(_followsAVerb));
+            _vocabAsStored.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf<CandidateWordVariant>(FollowsAVerb));
 
          [XF] public void the_shared_conditions_are_read_back_from_their_files_with_their_definitions() =>
-            _sharedConditions.All.Select(it => $"{it.FullName} = {it.Definition}").Must().SequenceEqual(["Word.FollowsAVerb = PrecedingToken.IsAVerb", "Token.IsAVerb = AnyOf(IsAGodanVerb, IsAnIchidanVerb)"]);
+            SharedConditions.All.Select(it => $"{it.FullName} = {it.Definition}").Must().SequenceEqual(["Word.FollowsAVerb = PrecedingToken.IsAVerb", "Token.IsAVerb = AnyOf(IsAGodanVerb, IsAnIchidanVerb)"]);
       }
 
       public class after_its_file_was_deleted_and_the_collection_reloaded : used_in_a_vocabs_match_condition
@@ -138,7 +138,7 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
          [XF] public void the_reload_fails_since_the_vocab_as_stored_uses_a_shared_condition_there_is_none_of() =>
             _theReloadsFailure.Message.Must().Contain("There's no shared-condition Word.FollowsAVerb");
 
-         [XF] public void the_failure_names_the_vocabs_file() => _theReloadsFailure.Message.Must().Contain($"{_vocab.Id.Value}.json");
+         [XF] public void the_failure_names_the_vocabs_file() => _theReloadsFailure.Message.Must().Contain($"{Vocab.Id.Value}.json");
       }
    }
 
@@ -155,7 +155,7 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
    {
       public after_a_file_was_changed_so_that_IsAVerb_uses_IsAVerbToo_which_uses_it()
       {
-         _sharedConditions.Define(TokenConditions.Level, "IsAVerbToo", _isAVerb);
+         SharedConditions.Define(TokenConditions.Level, "IsAVerbToo", IsAVerb);
          File.WriteAllText(Path.Combine(TheFolderOfTheSharedConditions, "Token.IsAVerb.json"), """{"subject": "Token", "name": "IsAVerb", "definition": {"sharedCondition": "IsAVerbToo"}}""");
       }
 

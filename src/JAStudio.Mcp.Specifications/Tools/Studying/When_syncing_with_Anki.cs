@@ -23,7 +23,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Studying;
 /// </summary>
 public class When_syncing_with_Anki : McpServerSpecification
 {
-   protected readonly PretendAnki Anki;
+   protected PretendAnki Anki { get; }
    readonly EntityId _idOfStudy;
 
    public When_syncing_with_Anki()

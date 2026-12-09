@@ -24,22 +24,22 @@ public class When_removing_a_tag_from_the_notes_found : McpServerSpecification
    protected const string Episode07 = "source::anime::violet::07";
    protected const string Episode08 = "source::anime::violet::08";
 
-   protected readonly INoteReference<SentenceNote> _sentenceTaggedWithBothEpisodesReference;
-   protected SentenceNote _sentenceTaggedWithBothEpisodes => _sentenceTaggedWithBothEpisodesReference.Current;
-   protected readonly INoteReference<SentenceNote> _sentenceTaggedWithEpisode08OnlyReference;
-   protected SentenceNote _sentenceTaggedWithEpisode08Only => _sentenceTaggedWithEpisode08OnlyReference.Current;
+   protected INoteReference<SentenceNote> SentenceTaggedWithBothEpisodesReference { get; }
+   protected SentenceNote SentenceTaggedWithBothEpisodes => SentenceTaggedWithBothEpisodesReference.Current;
+   protected INoteReference<SentenceNote> SentenceTaggedWithEpisode08OnlyReference { get; }
+   protected SentenceNote SentenceTaggedWithEpisode08Only => SentenceTaggedWithEpisode08OnlyReference.Current;
 
    public When_removing_a_tag_from_the_notes_found()
    {
-      _sentenceTaggedWithBothEpisodesReference = WithAStudyNote(CreateTestSentence("明日学校に行く", "I'll go to school tomorrow")).Reference();
-      _sentenceTaggedWithBothEpisodes.Edit(it =>
+      SentenceTaggedWithBothEpisodesReference = WithAStudyNote(CreateTestSentence("明日学校に行く", "I'll go to school tomorrow")).Reference();
+      SentenceTaggedWithBothEpisodes.Edit(it =>
       {
          it.Tags.Set(Tag.FromName(Episode07));
          it.Tags.Set(Tag.FromName(Episode08));
       });
 
-      _sentenceTaggedWithEpisode08OnlyReference = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Reference();
-      _sentenceTaggedWithEpisode08Only.Edit(it => it.Tags.Set(Tag.FromName(Episode08)));
+      SentenceTaggedWithEpisode08OnlyReference = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Reference();
+      SentenceTaggedWithEpisode08Only.Edit(it => it.Tags.Set(Tag.FromName(Episode08)));
    }
 
    protected CallToolResult RemoveATagFromTheNotesFound(JsonObject search, string tag) =>
@@ -56,9 +56,9 @@ public class When_removing_a_tag_from_the_notes_found : McpServerSpecification
                                                           new JsonObject { ["allOf"] = new JsonArray(new JsonObject { ["tagsInclude"] = Episode07 }, new JsonObject { ["tagsInclude"] = Episode08 }) },
                                                           Episode08));
 
-      [XF] public void the_sentence_tagged_with_both_no_longer_has_episode_08() => TagNamesOf(_sentenceTaggedWithBothEpisodes).Must().Satisfy(it => !it.Contains(Episode08));
-      [XF] public void the_sentence_tagged_with_both_keeps_episode_07() => TagNamesOf(_sentenceTaggedWithBothEpisodes).Must().Contain(Episode07);
-      [XF] public void the_sentence_the_search_did_not_find_keeps_episode_08() => TagNamesOf(_sentenceTaggedWithEpisode08Only).Must().Contain(Episode08);
+      [XF] public void the_sentence_tagged_with_both_no_longer_has_episode_08() => TagNamesOf(SentenceTaggedWithBothEpisodes).Must().Satisfy(it => !it.Contains(Episode08));
+      [XF] public void the_sentence_tagged_with_both_keeps_episode_07() => TagNamesOf(SentenceTaggedWithBothEpisodes).Must().Contain(Episode07);
+      [XF] public void the_sentence_the_search_did_not_find_keeps_episode_08() => TagNamesOf(SentenceTaggedWithEpisode08Only).Must().Contain(Episode08);
       [XF] public void it_reports_one_note_changed() => _result.NotesChanged.Must().Be(1);
       [XF] public void it_lists_the_sentence_it_changed() => _result.Notes.Select(it => it.Question).Must().SequenceEqual(["明日学校に行く"]);
    }
@@ -71,7 +71,7 @@ public class When_removing_a_tag_from_the_notes_found : McpServerSpecification
          _result = ResultOf<NotesTheTagChangedOn>(RemoveATagFromTheNotesFound(new JsonObject { ["allOf"] = new JsonArray() }, "source::anime::violet"));
 
       [XF] public void it_reports_no_note_changed_since_no_note_has_that_tag_itself() => _result.NotesChanged.Must().Be(0);
-      [XF] public void the_tags_below_it_stay() => TagNamesOf(_sentenceTaggedWithEpisode08Only).Must().Contain(Episode08);
+      [XF] public void the_tags_below_it_stay() => TagNamesOf(SentenceTaggedWithEpisode08Only).Must().Contain(Episode08);
    }
 
    public class a_tag_JAStudio_defines : When_removing_a_tag_from_the_notes_found
@@ -80,13 +80,13 @@ public class When_removing_a_tag_from_the_notes_found : McpServerSpecification
 
       public a_tag_JAStudio_defines()
       {
-         _sentenceTaggedWithEpisode08Only.Edit(it => it.Tags.Set(Tags.Sentence.Uses.HiddenMatches));
+         SentenceTaggedWithEpisode08Only.Edit(it => it.Tags.Set(Tags.Sentence.Uses.HiddenMatches));
          _result = RemoveATagFromTheNotesFound(new JsonObject { ["allOf"] = new JsonArray() }, Tags.Sentence.Uses.HiddenMatches.Name);
       }
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
       [XF] public void the_failure_names_the_tag() => TextOf(_result).Must().Contain(Tags.Sentence.Uses.HiddenMatches.Name);
-      [XF] public void the_note_keeps_the_tag() => _sentenceTaggedWithEpisode08Only.Tags.Must().Contain(Tags.Sentence.Uses.HiddenMatches);
+      [XF] public void the_note_keeps_the_tag() => SentenceTaggedWithEpisode08Only.Tags.Must().Contain(Tags.Sentence.Uses.HiddenMatches);
    }
 
    /// <summary>A tag below <c>anki::</c>, one of the notes' tags in Anki: the study-note of each sentence is tagged <c>marked</c> in Anki, here the pretend Anki.</summary>
@@ -96,15 +96,15 @@ public class When_removing_a_tag_from_the_notes_found : McpServerSpecification
 
       public anki_marked_from_the_sentences_tagged_with_episode_08()
       {
-         GetService<PretendAnki>().Tag(_sentenceTaggedWithBothEpisodes, "marked");
-         GetService<PretendAnki>().Tag(_sentenceTaggedWithEpisode08Only, "marked");
+         GetService<PretendAnki>().Tag(SentenceTaggedWithBothEpisodes, "marked");
+         GetService<PretendAnki>().Tag(SentenceTaggedWithEpisode08Only, "marked");
          GetService<JPCollection>().ReadTheStudyNotesFromTheSRSAgain();
          _result = ResultOf<NotesTheTagChangedOn>(RemoveATagFromTheNotesFound(new JsonObject { ["tagsInclude"] = Episode08 }, "anki::marked"));
       }
 
       [XF] public void the_study_notes_no_longer_have_it_in_Anki() =>
-         (GetService<PretendAnki>().TagsOf(_sentenceTaggedWithBothEpisodes).Count + GetService<PretendAnki>().TagsOf(_sentenceTaggedWithEpisode08Only).Count).Must().Be(0);
-      [XF] public void the_sentences_no_longer_show_it() => new { BothEpisodes = _sentenceTaggedWithBothEpisodes.AnkiTags, Episode08Only = _sentenceTaggedWithEpisode08Only.AnkiTags }.Must().Satisfy(it => !it.BothEpisodes.Any() && !it.Episode08Only.Any());
+         (GetService<PretendAnki>().TagsOf(SentenceTaggedWithBothEpisodes).Count + GetService<PretendAnki>().TagsOf(SentenceTaggedWithEpisode08Only).Count).Must().Be(0);
+      [XF] public void the_sentences_no_longer_show_it() => new { BothEpisodes = SentenceTaggedWithBothEpisodes.AnkiTags, Episode08Only = SentenceTaggedWithEpisode08Only.AnkiTags }.Must().Satisfy(it => !it.BothEpisodes.Any() && !it.Episode08Only.Any());
       [XF] public void it_reports_both_sentences_changed() => _result.NotesChanged.Must().Be(2);
    }
 }

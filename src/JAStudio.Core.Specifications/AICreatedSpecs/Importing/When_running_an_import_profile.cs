@@ -18,9 +18,9 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
 {
    public class on_an_Immersion_Kit_sentence_card : When_running_an_import_profile
    {
-      protected readonly RawNote SentenceCard;
-      protected readonly ImportRun FirstRun;
-      protected readonly INoteReference<SentenceNote> SentenceReference;
+      protected RawNote SentenceCard { get; }
+      protected ImportRun FirstRun { get; }
+      protected INoteReference<SentenceNote> SentenceReference { get; }
       protected SentenceNote Sentence => SentenceReference.Current;
 
       protected string StoredAudioPath => Path.Combine(MediaLayerFolder, AudioFolder, "garden_of_words_346.mp3");
