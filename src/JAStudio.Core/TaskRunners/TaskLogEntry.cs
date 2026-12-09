@@ -53,7 +53,7 @@ public class TaskLogEntry
       if(elapsed.TotalMinutes >= 1)
          return elapsed.ToString(@"m\:ss\.f", CultureInfo.InvariantCulture);
       if(elapsed.TotalSeconds >= 1)
-         return $"{elapsed.TotalSeconds:F2}s";
-      return $"{elapsed.TotalMilliseconds:F0}ms";
+         return string.Create(CultureInfo.InvariantCulture, $"{elapsed.TotalSeconds:F2}s");
+      return string.Create(CultureInfo.InvariantCulture, $"{elapsed.TotalMilliseconds:F0}ms");
    }
 }
