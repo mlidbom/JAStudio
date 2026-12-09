@@ -24,7 +24,7 @@ using JAStudio.Core.SysUtils;
 
 namespace JAStudio.Core.Note;
 
-public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
+public sealed class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
 {
    static readonly TeventRouting<KanjiNote, INoteTevent> Appliers = NoteAppliers.Extend<KanjiNote>(it => it
      .For<IKanjiTevent.Created>(static (kanji, tevent) => kanji._question = tevent.Question)
