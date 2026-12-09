@@ -27,7 +27,7 @@ class UsingASpeech(TemporaryServiceLocator services)
    public string Use(IHasTextToSpeechAudio note, SynthesizedSpeech speech)
    {
       var fileName = speech.UniqueFileName();
-      var stored = _mediaStorage.StoreNewAudioFile(speech.Mp3, TextToSpeechAudioFolders.For(note), fileName);
+      var stored = _mediaStorage.StoreNewAudioFile(speech.Mp3.Span, TextToSpeechAudioFolders.For(note), fileName);
       _srsMedia.Add(stored);
       note.Edit(it => it.Audio.ReplaceTheTextToSpeechAudioWith(new AudioReference(fileName)
       {

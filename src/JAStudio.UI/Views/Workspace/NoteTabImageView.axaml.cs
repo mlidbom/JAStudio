@@ -113,7 +113,7 @@ public partial class NoteTabImageView : UserControl, INoteTabView
       var viewport = new ViewportSize((int)PageArea.Bounds.Width, (int)PageArea.Bounds.Height);
       if(!IsVisible || !_tab.ShowsTheCardPage || viewport.Width == 0 || viewport.Height == 0) return;
 
-      using var png = new MemoryStream(_webPageImages.OfTheViewport(_tab.ShownPageUrl, viewport).Png);
+      using var png = new ReadOnlyMemoryStream(_webPageImages.OfTheViewport(_tab.ShownPageUrl, viewport).Png);
       var imageReplaced = _imageOfThePage;
       Page.Source = _imageOfThePage = new Bitmap(png);
       imageReplaced?.Dispose();

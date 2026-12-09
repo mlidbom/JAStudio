@@ -83,7 +83,7 @@ public class When_using_azure_speech : IAIGeneratedSpec, IDisposable
       [XF] public void the_ssml_names_the_voice() =>
          (TheVoiceInTheSsmlSent().Attribute("name") ?? throw new InvalidOperationException("The SSML's voice has no name.")).Value.Must().Be("ja-JP-DaichiNeural");
       [XF] public void the_ssml_holds_the_text_as_text_rather_than_as_markup() => TheVoiceInTheSsmlSent().Value.Must().Be(Text);
-      [XF] public void the_speech_is_the_audio_the_service_answered_with() => _speech.Mp3.Must().SequenceEqual(TheAudio);
+      [XF] public void the_speech_is_the_audio_the_service_answered_with() => _speech.Mp3.ToArray().Must().SequenceEqual(TheAudio);
       [XF] public void the_speech_knows_its_text_and_voice() => (_speech.Text, _speech.Voice.Name).Must().Be((Text, "ja-JP-DaichiNeural"));
    }
 

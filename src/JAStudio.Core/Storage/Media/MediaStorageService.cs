@@ -23,7 +23,7 @@ public class MediaStorageService
    /// Stores <paramref name="audioFile"/>, an audio file's bytes, as <paramref name="fileName"/> in <paramref name="targetDirectory"/> of the media layer,<br/>
    /// and registers it in the <see cref="MediaFileIndex"/>, so that a note referencing the name finds it at once. The name must be new to the index.
    /// </summary>
-   public AudioAttachment StoreNewAudioFile(byte[] audioFile, string targetDirectory, string fileName)
+   public AudioAttachment StoreNewAudioFile(ReadOnlySpan<byte> audioFile, string targetDirectory, string fileName)
    {
       Contract.Argument.Assert(!_index.ContainsByOriginalFileName(fileName), () => $"The media layer already has a file named {fileName}.");
 

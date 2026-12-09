@@ -82,7 +82,7 @@ public class When_using_google_text_to_speech : IAIGeneratedSpec, IDisposable
       [XF] public void it_sends_the_text_as_plain_text() => ValueSentAt("input", "text").Must().Be(Text);
       [XF] public void it_names_the_voice_and_the_language() => (ValueSentAt("voice", "name"), ValueSentAt("voice", "languageCode")).Must().Be(("ja-JP-Neural2-B", "ja-JP"));
       [XF] public void it_asks_for_mp3() => ValueSentAt("audioConfig", "audioEncoding").Must().Be("MP3");
-      [XF] public void the_speech_is_the_audio_decoded_from_the_answers_base64() => _speech.Mp3.Must().SequenceEqual((byte[])[1, 2, 3]);
+      [XF] public void the_speech_is_the_audio_decoded_from_the_answers_base64() => _speech.Mp3.ToArray().Must().SequenceEqual((byte[])[1, 2, 3]);
    }
 
    public class when_the_service_refuses_the_request : When_using_google_text_to_speech

@@ -12,7 +12,7 @@ namespace JAStudio.Core.Reservoir.Storage.Media;
 public sealed record MediaStoreFileName(string Hash, string Extension)
 {
    /// <summary>The name <paramref name="content"/>, from a file with <paramref name="extension"/>, is kept under.</summary>
-   public static MediaStoreFileName Of(byte[] content, string extension) => new(Convert.ToHexStringLower(SHA256.HashData(content)), extension);
+   public static MediaStoreFileName Of(ReadOnlySpan<byte> content, string extension) => new(Convert.ToHexStringLower(SHA256.HashData(content)), extension);
 
    public override string ToString() => Hash + Extension;
 }

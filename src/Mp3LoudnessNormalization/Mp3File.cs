@@ -38,7 +38,7 @@ public sealed class Mp3File
    readonly byte[] _bytes;
 
    /// <summary>The MP3 file whose bytes are <paramref name="bytes"/>, which it keeps a copy of.</summary>
-   public Mp3File(byte[] bytes) => _bytes = [..bytes];
+   public Mp3File(ReadOnlySpan<byte> bytes) => _bytes = [..bytes];
 
    /// <summary>A copy of the file's bytes.</summary>
    public byte[] Bytes() => [.._bytes];

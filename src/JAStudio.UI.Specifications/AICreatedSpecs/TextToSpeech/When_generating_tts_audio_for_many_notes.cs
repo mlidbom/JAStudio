@@ -61,7 +61,7 @@ public class When_generating_tts_audio_for_many_notes : SpecificationUsingAWorks
 
       [XF] public void the_batch_voice_spoke_its_text() => _provider.Spoken.Must().SequenceEqual(["Steady: 家に帰る"]);
       [XF] public void the_speech_is_an_attempt_in_the_notes_own_text_to_speech() => Note(0).TextToSpeech.Attempts.Select(it => it.Description).Must().SequenceEqual(["#1 Fake Steady"]);
-      [XF] public void the_attempt_is_played() => _player.Played.Single().Must().SequenceEqual(Note(0).TextToSpeech.Attempts.Single().Speech.Mp3);
+      [XF] public void the_attempt_is_played() => _player.Played.Single().ToArray().Must().SequenceEqual(Note(0).TextToSpeech.Attempts.Single().Speech.Mp3.ToArray());
       [XF] public void the_note_is_unchanged() => _sentences[0].AllAudio.InTheOrderPreferred.Must().BeEmpty();
       [XF] public void the_notes_button_plays_its_speech_by_the_voice() => TheBatchVoicesButtonOfEveryNote().Must().SequenceEqual(["▶", "Generate", "Generate"]);
 
@@ -79,7 +79,7 @@ public class When_generating_tts_audio_for_many_notes : SpecificationUsingAWorks
 
          [XF] public void nothing_is_spoken_again() => _provider.Spoken.Count.Must().Be(1);
          [XF] public void the_attempt_is_played_again() =>
-            (_player.Played.Count, _player.Played.Last().AsSpan().SequenceEqual(Note(0).TextToSpeech.Attempts.Single().Speech.Mp3)).Must().Be((2, true));
+            (_player.Played.Count, _player.Played.Last().Span.SequenceEqual(Note(0).TextToSpeech.Attempts.Single().Speech.Mp3.Span)).Must().Be((2, true));
       }
 
       public class and_trying_it_on_the_third_note_from_its_row : after_trying_the_batch_voice_on_the_first_note
@@ -110,7 +110,7 @@ public class When_generating_tts_audio_for_many_notes : SpecificationUsingAWorks
             public and_trying_the_batch_voice_on_the_second_note() => _dialog.TryTheBatchVoiceOn(Note(1));
 
             [XF] public void nothing_is_spoken_since_its_tts_audio_is_of_the_voice() => _provider.Spoken.Count.Must().Be(3);
-            [XF] public void its_tts_audio_is_played() => _player.Played.Last().Must().SequenceEqual(Note(0).TextToSpeech.Attempts.Single().Speech.Mp3);
+            [XF] public void its_tts_audio_is_played() => _player.Played.Last().ToArray().Must().SequenceEqual(Note(0).TextToSpeech.Attempts.Single().Speech.Mp3.ToArray());
          }
 
          public class and_discarding_the_tts_audio_of_the_second_note : and_running_the_batch
@@ -152,7 +152,7 @@ public class When_generating_tts_audio_for_many_notes : SpecificationUsingAWorks
          {
             public and_selecting_the_second_note() => _dialog.SelectedNote = Note(1);
 
-            [XF] public void its_new_tts_audio_plays() => _player.Played.Last().Must().SequenceEqual(Note(0).TextToSpeech.Attempts.Single().Speech.Mp3);
+            [XF] public void its_new_tts_audio_plays() => _player.Played.Last().ToArray().Must().SequenceEqual(Note(0).TextToSpeech.Attempts.Single().Speech.Mp3.ToArray());
             [XF] public void nothing_is_spoken() => _provider.Spoken.Count.Must().Be(3);
          }
 

@@ -28,9 +28,9 @@ public class When_a_voice_speaks_a_text : IAIGeneratedSpec
    }
 
    [XF] public void the_speech_is_what_azure_sent_brought_to_the_replaygain_reference() =>
-      _speech.Mp3.Must().SequenceEqual(new Mp3File(WhatAzureSent).NormalizedToTheReplayGainReference().Bytes());
+      _speech.Mp3.ToArray().Must().SequenceEqual(new Mp3File(WhatAzureSent).NormalizedToTheReplayGainReference().Bytes());
 
-   [XF] public void the_speech_differs_from_what_azure_sent_which_was_louder() => _speech.Mp3.Must().Satisfy(it => !it.AsSpan().SequenceEqual(WhatAzureSent));
+   [XF] public void the_speech_differs_from_what_azure_sent_which_was_louder() => _speech.Mp3.ToArray().Must().Satisfy(it => !it.AsSpan().SequenceEqual(WhatAzureSent));
 
    public class that_azure_first_refuses_for_the_rate_of_requests : IAIGeneratedSpec, IDisposable
    {
@@ -46,7 +46,7 @@ public class When_a_voice_speaks_a_text : IAIGeneratedSpec
       }
 
       [XF] public void the_voice_asks_again_after_a_wait() => _service.Requests.Count.Must().Be(2);
-      [XF] public void the_speech_is_what_azure_sent_the_second_time() => _speech.Mp3.Must().SequenceEqual(new Mp3File(WhatAzureSent).NormalizedToTheReplayGainReference().Bytes());
+      [XF] public void the_speech_is_what_azure_sent_the_second_time() => _speech.Mp3.ToArray().Must().SequenceEqual(new Mp3File(WhatAzureSent).NormalizedToTheReplayGainReference().Bytes());
 
       public void Dispose() => _service.Dispose();
    }

@@ -48,7 +48,7 @@ public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace
    [XF] public void the_text_to_speak_is_the_notes() => _dialog.TextToSpeak.Must().Be(Sentence.TextToSpeak);
    [XF] public void the_default_voice_spoke_it_as_the_dialog_opened() => _provider.Spoken.Must().SequenceEqual(["Steady: 家に帰る"]);
    [XF] public void its_speech_is_the_first_attempt() => TheAttempts().Must().SequenceEqual(["#1 Fake Steady"]);
-   [XF] public void the_new_attempt_is_selected_and_played() => (_dialog.SelectedAttempt == Attempt(1), _player.Played.Single() == Attempt(1).Speech.Mp3).Must().Be((true, true));
+   [XF] public void the_new_attempt_is_selected_and_played() => (_dialog.SelectedAttempt == Attempt(1), _player.Played.Single().Equals(Attempt(1).Speech.Mp3)).Must().Be((true, true));
    [XF] public void the_attempt_says_how_long_it_lasts() => Attempt(1).Length.Must().Be("1.00 s");
    [XF] public void the_note_has_no_tts_audio_yet() => (_dialog.CurrentAudio.Description, _dialog.CurrentAudio.CanPlay).Must().Be(("none", false));
    [XF] public void the_note_is_unchanged() => Sentence.AllAudio.InTheOrderPreferred.Must().BeEmpty();
@@ -75,7 +75,7 @@ public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace
       {
          public and_playing_attempt_1_by_its_number() => _dialog.PlayTheAttemptNumbered(1);
 
-         [XF] public void attempt_1_is_selected_and_played_again() => (_dialog.SelectedAttempt == Attempt(1), _player.Played.Last() == Attempt(1).Speech.Mp3).Must().Be((true, true));
+         [XF] public void attempt_1_is_selected_and_played_again() => (_dialog.SelectedAttempt == Attempt(1), _player.Played.Last().Equals(Attempt(1).Speech.Mp3)).Must().Be((true, true));
          [XF] public void nothing_was_spoken_again() => _provider.Spoken.Count.Must().Be(3);
       }
 
@@ -83,14 +83,14 @@ public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace
       {
          public and_playing_attempt_3_which_is_selected_by_its_number() => _dialog.PlayTheAttemptNumbered(3);
 
-         [XF] public void attempt_3_is_played_once_more() => (_player.Played.Count, _player.Played.Last() == Attempt(3).Speech.Mp3).Must().Be((4, true));
+         [XF] public void attempt_3_is_played_once_more() => (_player.Played.Count, _player.Played.Last().Equals(Attempt(3).Speech.Mp3)).Must().Be((4, true));
       }
 
       public class and_playing_attempt_1_which_is_not_selected : after_generating_with_the_varying_voice_twice
       {
          public and_playing_attempt_1_which_is_not_selected() => _dialog.Play(Attempt(1));
 
-         [XF] public void attempt_1_is_selected_and_played_once() => (_dialog.SelectedAttempt == Attempt(1), _player.Played.Count, _player.Played.Last() == Attempt(1).Speech.Mp3).Must().Be((true, 4, true));
+         [XF] public void attempt_1_is_selected_and_played_once() => (_dialog.SelectedAttempt == Attempt(1), _player.Played.Count, _player.Played.Last().Equals(Attempt(1).Speech.Mp3)).Must().Be((true, 4, true));
       }
    }
 
@@ -132,9 +132,9 @@ public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace
       [XF] public void the_file_is_named_after_the_voice_and_made_unique() => _fileName.Must().Satisfy(it => Regex.IsMatch(it, "^jastudio-tts-fake-steady-[0-9a-f]{32}\\.mp3$"));
       [XF] public void it_is_the_corpuss_own_audio_of_the_note_as_tts_audio_of_ours_with_its_voice_and_the_voices_gender() =>
          Sentence.Audio.All.Must().SequenceEqual([new AudioReference(_fileName) { IsOurs = true, IsTextToSpeech = true, TextToSpeechVoice = "Fake ja-JP-Steady", VoiceGender = VoiceGender.Female }]);
-      [XF] public void it_is_in_the_media_layers_folder_for_the_tts_audio_of_sentences() => File.ReadAllBytes(UsedFile).Must().SequenceEqual(Attempt(1).Speech.Mp3);
+      [XF] public void it_is_in_the_media_layers_folder_for_the_tts_audio_of_sentences() => File.ReadAllBytes(UsedFile).Must().SequenceEqual(Attempt(1).Speech.Mp3.ToArray());
       [XF] public void the_note_finds_it_in_the_media_layer() => (Sentence.PreferredAudio?.FilePath ?? "").Must().Be(UsedFile);
-      [XF] public void Anki_was_given_a_copy_of_it_under_the_same_name() => (GetService<PretendAnki>().MediaFileOrNoneNamed(_fileName) ?? []).Must().SequenceEqual(Attempt(1).Speech.Mp3);
+      [XF] public void Anki_was_given_a_copy_of_it_under_the_same_name() => (GetService<PretendAnki>().MediaFileOrNoneNamed(_fileName) ?? []).Must().SequenceEqual(Attempt(1).Speech.Mp3.ToArray());
 
       [XF] public void the_used_file_is_the_current_audio_at_once() => (_dialog.CurrentAudio.Description, _dialog.CanDiscardTheTextToSpeechAudio).Must().Be((_fileName, true));
 

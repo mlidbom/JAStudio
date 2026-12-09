@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO;
@@ -42,9 +43,9 @@ public sealed class MediaStore
    StoredMedia Store(PackagedMediaFile file)
    {
       var (content, gainSteps) = file.IsAnMp3 ? NormalizedMp3(file.Content) : (file.Content, 0);
-      var name = MediaStoreFileName.Of(content, file.Extension);
+      var name = MediaStoreFileName.Of(content.Span, file.Extension);
       var isNewToTheStore = IsNewAndClaimedForStoring(name);
-      if(isNewToTheStore) WriteAtomically(name, content);
+      if(isNewToTheStore) WriteAtomically(name, content.Span);
       return new StoredMedia(file.Name, name, file.Content.Length, gainSteps, isNewToTheStore);
    }
 
@@ -60,15 +61,15 @@ public sealed class MediaStore
    /// <summary>The folder the content named <paramref name="name"/> is kept in: one by its hash's first two bytes, to keep each folder small.</summary>
    DirectoryInfo FolderOf(MediaStoreFileName name) => new(Path.Combine(_folder.FullName, name.Hash[..2], name.Hash[2..4]));
 
-   static (byte[] Content, int GainSteps) NormalizedMp3(byte[] content)
+   static (ReadOnlyMemory<byte> Content, int GainSteps) NormalizedMp3(ReadOnlyMemory<byte> content)
    {
-      var mp3 = new Mp3File(content);
+      var mp3 = new Mp3File(content.Span);
       var gainSteps = mp3.MeasureReplayGainOrNone()?.Mp3GainSteps ?? 0;
       return (mp3.WithGainChangedBy(gainSteps).Bytes(), gainSteps);
    }
 
    /// <summary>Writes <paramref name="content"/> under <paramref name="name"/>, through a temporary file, so that the store never holds a file half written.</summary>
-   void WriteAtomically(MediaStoreFileName name, byte[] content)
+   void WriteAtomically(MediaStoreFileName name, ReadOnlySpan<byte> content)
    {
       FolderOf(name).Create();
       var path = PathOf(name);

@@ -43,7 +43,7 @@ public class When_the_media_of_a_package_of_the_latest_format_is_read : IAIGener
 
    [XF] public void each_file_has_the_name_the_map_gives_it() => _media.Select(it => it.Name).Must().SequenceEqual(["show_01.mp3", "show_01.jpg"]);
 
-   [XF] public void each_files_content_is_decompressed() => _media.Select(it => Encoding.ASCII.GetString(it.Content)).Must().SequenceEqual(["the audio", "the screenshot"]);
+   [XF] public void each_files_content_is_decompressed() => _media.Select(it => Encoding.ASCII.GetString(it.Content.Span)).Must().SequenceEqual(["the audio", "the screenshot"]);
 
    public void Dispose() => _folder.Delete(recursive: true);
 
