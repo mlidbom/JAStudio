@@ -47,6 +47,9 @@ dotnet_diagnostic.CA1303.severity = none # Do not pass literals as localized par
 dotnet_diagnostic.CA1820.severity = none # Test for empty strings using string length: a nano-optimization, off for the reason CA1860 is.
 dotnet_diagnostic.CA1845.severity = none # Use span-based string.Concat: a nano-optimization, off for the reason CA1860 is.
 
+#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic f500bc6e8d41449f8dcb13da8a8daca8)
+dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase: JAStudio lowercases file extensions, HTML names, romaji, key gestures and the voice gender it stores, none in a script that loses letters to lowercasing.
+
 
 #OFF ONLY UNTIL FIXED. Each rule below still has warnings in JAStudio, counted on 2026-12-09, and is off only so that
 #full-build.ps1, which refuses any warning, lets work go on. A haigent at a time fixes one rule's warnings and deletes its line:
@@ -54,7 +57,6 @@ dotnet_diagnostic.CA1845.severity = none # Use span-based string.Concat: a nano-
 #instead is Magnus's decision, with its reason, in a section above.
 dotnet_diagnostic.CA1307.severity = none # 109 warnings: Specify StringComparison for clarity
 dotnet_diagnostic.CA1305.severity = none # 26 warnings: Specify IFormatProvider
-dotnet_diagnostic.CA1308.severity = none # 24 warnings: Normalize strings to uppercase
 dotnet_diagnostic.CA1861.severity = none # 20 warnings: Avoid constant arrays as arguments
 dotnet_diagnostic.CA2026.severity = none # 18 warnings: Prefer JsonElement.Parse over JsonDocument.Parse().RootElement
 dotnet_diagnostic.CA1725.severity = none # 13 warnings: Parameter names should match base declaration
