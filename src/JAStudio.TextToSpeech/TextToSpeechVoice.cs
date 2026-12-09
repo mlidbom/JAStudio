@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.TextToSpeech;
 
@@ -37,11 +38,11 @@ public sealed record TextToSpeechVoice(ITextToSpeechProvider Provider, string Na
       {
          try
          {
-            return (await Provider.SpeakAsync(text, this, cancellation)).NormalizedToTheReplayGainReference();
+            return (await Provider.SpeakAsync(text, this, cancellation).caf()).NormalizedToTheReplayGainReference();
          }
          catch(TextToSpeechRequestFailedException refusal) when(refusal.IsARefusalForTheRateOfRequests && wait <= LongestWaitAfterARefusalForTheRate)
          {
-            await Task.Delay(wait, cancellation);
+            await Task.Delay(wait, cancellation).caf();
          }
       }
    }

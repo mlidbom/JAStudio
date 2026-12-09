@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using ModelContextProtocol.Client;
 
 namespace JAStudio.Mcp.Gateway.Connections;
@@ -46,19 +47,19 @@ sealed class McpClientOverHttp : IAsyncDisposable
 #pragma warning restore CA2000
       try
       {
-         var client = await McpClient.CreateAsync(transport, new McpClientOptions { DiscoverProbeTimeout = Timeout.InfiniteTimeSpan }, cancellationToken: cancellationToken);
+         var client = await McpClient.CreateAsync(transport, new McpClientOptions { DiscoverProbeTimeout = Timeout.InfiniteTimeSpan }, cancellationToken: cancellationToken).caf();
          return new McpClientOverHttp(transport, client);
       }
       catch
       {
-         await transport.DisposeAsync();
+         await transport.DisposeAsync().caf();
          throw;
       }
    }
 
    public async ValueTask DisposeAsync()
    {
-      await Client.DisposeAsync();
-      await _transport.DisposeAsync();
+      await Client.DisposeAsync().caf();
+      await _transport.DisposeAsync().caf();
    }
 }

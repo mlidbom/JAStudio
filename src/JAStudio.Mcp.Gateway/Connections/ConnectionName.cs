@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 
 namespace JAStudio.Mcp.Gateway.Connections;
@@ -24,7 +25,7 @@ sealed partial record ConnectionName
    /// of its folder instead of the branch's.
    /// </summary>
    public static async Task<ConnectionName> ForAsync(RunningJAStudio jastudio, CancellationToken cancellationToken) =>
-      new(AsPartOfAToolsName($"{jastudio.Host}-{await WhatTheCodeIsCalledAsync(jastudio.SourceCheckout, cancellationToken)}"));
+      new(AsPartOfAToolsName($"{jastudio.Host}-{await WhatTheCodeIsCalledAsync(jastudio.SourceCheckout, cancellationToken).caf()}"));
 
    /// <summary>Parses <paramref name="name"/>, a name Claude gave, such as <c>standalone-main</c>.</summary>
    public static ConnectionName Parse(string name) =>
@@ -46,7 +47,7 @@ sealed partial record ConnectionName
    {
       if(!IsAGitCheckout(sourceCheckout)) return sourceCheckout.Name;
 
-      var branch = (await ChildProcesses.RunToCompletionAsync(new CommandLine("git", ["branch", "--show-current"]), sourceCheckout, cancellationToken)).Trim();
+      var branch = (await ChildProcesses.RunToCompletionAsync(new CommandLine("git", ["branch", "--show-current"]), sourceCheckout, cancellationToken).caf()).Trim();
       return branch.Length > 0 ? branch : sourceCheckout.Name;
    }
 

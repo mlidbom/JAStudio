@@ -6,6 +6,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.TextToSpeech.Google;
 
@@ -39,10 +40,10 @@ public sealed class GoogleTextToSpeechProvider : ITextToSpeechProvider
    {
       using var request = new HttpRequestMessage(HttpMethod.Get, $"{Host}/v1/voices?languageCode={Japanese}");
       request.Headers.Add(KeyHeader, _settings.ApiKey);
-      using var response = await _http.SendAsync(request, cancellation);
-      await TextToSpeechRequestFailedException.ThrowUnlessItSucceeded(response, Name, cancellation);
+      using var response = await _http.SendAsync(request, cancellation).caf();
+      await TextToSpeechRequestFailedException.ThrowUnlessItSucceeded(response, Name, cancellation).caf();
 
-      var answer = await response.Content.ReadFromJsonAsync<JsonElement>(cancellation);
+      var answer = await response.Content.ReadFromJsonAsync<JsonElement>(cancellation).caf();
       return answer.TryGetProperty("voices", out var listedVoices) ? [..listedVoices.EnumerateArray().Select(VoiceListedAs)] : [];
    }
 
@@ -56,10 +57,10 @@ public sealed class GoogleTextToSpeechProvider : ITextToSpeechProvider
                                               audioConfig = new { audioEncoding = "MP3" }
                                            });
       request.Headers.Add(KeyHeader, _settings.ApiKey);
-      using var response = await _http.SendAsync(request, cancellation);
-      await TextToSpeechRequestFailedException.ThrowUnlessItSucceeded(response, Name, cancellation);
+      using var response = await _http.SendAsync(request, cancellation).caf();
+      await TextToSpeechRequestFailedException.ThrowUnlessItSucceeded(response, Name, cancellation).caf();
 
-      var answer = await response.Content.ReadFromJsonAsync<JsonElement>(cancellation);
+      var answer = await response.Content.ReadFromJsonAsync<JsonElement>(cancellation).caf();
       var audioAsBase64 = answer.GetProperty("audioContent").GetString() ?? throw new JsonException("Google answered with no audio.");
       return new SynthesizedSpeech(text, voice, Convert.FromBase64String(audioAsBase64));
    }

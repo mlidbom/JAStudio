@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Mcp.Gateway.SysUtils.IO;
 
@@ -48,7 +49,7 @@ static class DirectoryInfoExtensions
             }
             catch(Exception exception) when(exception is IOException or UnauthorizedAccessException && attempt < DeleteAttemptsAtMost)
             {
-               await Task.Delay(TimeBetweenDeleteAttempts);
+               await Task.Delay(TimeBetweenDeleteAttempts).caf();
             }
          }
       }

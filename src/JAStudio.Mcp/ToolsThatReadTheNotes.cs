@@ -1,4 +1,5 @@
 using System.Linq;
+using Compze.Threading.Tasks;
 using JAStudio.Core.Note.Collection;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
@@ -20,7 +21,7 @@ static class ToolsThatReadTheNotes
       callTheTool => async (request, cancellationToken) =>
          collection.WhyItHasNoNotesToUseYet is {} why && !WorksWithoutTheNotes(request.MatchedPrimitive)
             ? new CallToolResult { IsError = true, Content = [new TextContentBlock { Text = why }] }
-            : await callTheTool(request, cancellationToken);
+            : await callTheTool(request, cancellationToken).caf();
 
    static bool WorksWithoutTheNotes(IMcpServerPrimitive? tool) => tool != null && tool.Metadata.OfType<WorksWithoutTheNotesAttribute>().Any();
 }

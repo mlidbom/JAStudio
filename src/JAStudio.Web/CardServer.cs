@@ -9,6 +9,7 @@ using Compze.Abstractions;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Extensions.Hosting;
+using Compze.Threading.Tasks;
 using JAStudio.Core;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.SysUtils;
@@ -105,7 +106,7 @@ public class CardServer
             context.Response.Headers["Content-Security-Policy"] = "frame-ancestors *";
             return Task.CompletedTask;
          });
-         await next();
+         await next().caf();
       });
 
       _app.MapRazorComponents<Components.App>()
@@ -204,8 +205,8 @@ public class CardServer
       if(_app != null)
       {
          using var waitingForTheOpenConnections = new CancellationTokenSource(HowLongOpenConnectionsAreWaitedFor);
-         await _app.StopAsync(waitingForTheOpenConnections.Token);
-         await _app.DisposeAsync();
+         await _app.StopAsync(waitingForTheOpenConnections.Token).caf();
+         await _app.DisposeAsync().caf();
          _app = null;
          Console.WriteLine("[CardServer] Stopped");
       }

@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Mcp.Gateway;
 
@@ -16,9 +17,9 @@ class OneAtATime
 
    public async Task RunAsync(Func<Task> operation) => await RunAsync(async () =>
    {
-      await operation();
+      await operation().caf();
       return true;
-   });
+   }).caf();
 
    public async Task<TResult> RunAsync<TResult>(Func<Task<TResult>> operation)
    {
@@ -26,8 +27,8 @@ class OneAtATime
       var theOperationBefore = Interlocked.Exchange(ref _theOperationAskedForLast, thisOperationIsDone.Task);
       try
       {
-         await theOperationBefore;
-         return await operation();
+         await theOperationBefore.caf();
+         return await operation().caf();
       }
       finally
       {

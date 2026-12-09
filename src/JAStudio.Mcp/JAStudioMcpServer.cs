@@ -8,6 +8,7 @@ using Compze.Contracts;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Extensions.Hosting;
+using Compze.Threading.Tasks;
 using JAStudio.Core;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.SysUtils.Json;
@@ -107,8 +108,8 @@ public sealed partial class JAStudioMcpServer
    public async Task StopAsync()
    {
       _announcement?.Dispose();
-      await _webApplication.StopAsync(CancellationToken.None);
-      await _webApplication.DisposeAsync();
+      await _webApplication.StopAsync(CancellationToken.None).caf();
+      await _webApplication.DisposeAsync().caf();
    }
 
    static WebApplication WebApplicationServingTheTools(IRootResolver jastudio, int port, HeadlessUI? headlessUI)

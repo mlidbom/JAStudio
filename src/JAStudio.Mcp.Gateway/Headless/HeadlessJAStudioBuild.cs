@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Mcp.Gateway.Headless;
@@ -23,7 +24,7 @@ static class HeadlessJAStudioBuild
       await ChildProcesses.RunToCompletionAsync(
          new CommandLine("dotnet", ["build", sourceCheckout.ProjectFileOfTheSproj(TheHeadlessHostsSproj).FullName, "-c", "Debug", "-v", "quiet", "-nologo", "--disable-build-servers", "-nodeReuse:false"]),
          sourceCheckout.Folder,
-         cancellationToken);
+         cancellationToken).caf();
 
       return BuildOutputFolder(sourceCheckout);
    }

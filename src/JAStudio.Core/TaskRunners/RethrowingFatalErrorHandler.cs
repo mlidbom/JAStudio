@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Compze.Contracts;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
@@ -55,7 +56,7 @@ public class RethrowingFatalErrorHandler : IFatalErrorHandler
    {
       try
       {
-         await asyncWork();
+         await asyncWork().caf();
       }
       catch(Exception exception)
       {

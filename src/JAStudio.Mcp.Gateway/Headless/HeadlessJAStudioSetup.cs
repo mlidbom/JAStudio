@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Mcp.Gateway.Headless;
@@ -21,7 +22,7 @@ record HeadlessJAStudioSetup(DirectoryInfo SourceCheckoutFolder, DirectoryInfo C
    /// </summary>
    public static async Task<HeadlessJAStudioSetup> ChosenAsync(SourceCheckout sourceCheckout, string? corpusFolder, string? ankiProfile, CancellationToken cancellationToken) =>
       new(sourceCheckout.Folder,
-          corpusFolder == null ? await DefaultHeadlessCorpusFolder.OfAsync(sourceCheckout, cancellationToken) : new DirectoryInfo(corpusFolder),
+          corpusFolder == null ? await DefaultHeadlessCorpusFolder.OfAsync(sourceCheckout, cancellationToken).caf() : new DirectoryInfo(corpusFolder),
           AnkiProfiles.CollectionFileOf(ankiProfile));
 
    /// <summary>

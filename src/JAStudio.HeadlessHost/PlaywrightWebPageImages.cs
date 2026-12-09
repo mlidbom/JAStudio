@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.Core.UI;
 using JAStudio.Core.UI.Web;
 using Microsoft.Playwright;
@@ -26,22 +27,23 @@ sealed class PlaywrightWebPageImages : IWebPageImages, IDisposable
 
    PngImage ImageOf(Uri page, ViewportSize viewport, bool wholePage) => Task.Run(async () =>
    {
-      var (_, browser) = await _browser.Value;
-      await using var context = await browser.NewContextAsync(new BrowserNewContextOptions { ViewportSize = new Microsoft.Playwright.ViewportSize { Width = viewport.Width, Height = viewport.Height } });
-      var browserPage = await context.NewPageAsync();
-      await browserPage.GotoAsync(page.ToString(), new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });
-      return PngImage.Of(await browserPage.ScreenshotAsync(new PageScreenshotOptions { FullPage = wholePage, Type = ScreenshotType.Png }));
+      var (_, browser) = await _browser.Value.caf();
+      var context = await browser.NewContextAsync(new BrowserNewContextOptions { ViewportSize = new Microsoft.Playwright.ViewportSize { Width = viewport.Width, Height = viewport.Height } }).caf();
+      await using var _ = context.caf();
+      var browserPage = await context.NewPageAsync().caf();
+      await browserPage.GotoAsync(page.ToString(), new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle }).caf();
+      return PngImage.Of(await browserPage.ScreenshotAsync(new PageScreenshotOptions { FullPage = wholePage, Type = ScreenshotType.Png }).caf());
    }).GetAwaiter().GetResult();
 
    static async Task<(IPlaywright, IBrowser)> LaunchTheBrowserAsync()
    {
-      var playwright = await Playwright.CreateAsync();
+      var playwright = await Playwright.CreateAsync().caf();
       var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
       {
          Channel = OperatingSystem.IsWindows() ? "msedge" : "chrome",
          Headless = true,
          Args = ["--mute-audio"]
-      });
+      }).caf();
       return (playwright, browser);
    }
 
@@ -52,8 +54,8 @@ sealed class PlaywrightWebPageImages : IWebPageImages, IDisposable
 
       Task.Run(async () =>
       {
-         var (playwright, browser) = await _browser.Value;
-         await browser.CloseAsync();
+         var (playwright, browser) = await _browser.Value.caf();
+         await browser.CloseAsync().caf();
          playwright.Dispose();
       }).GetAwaiter().GetResult();
    }

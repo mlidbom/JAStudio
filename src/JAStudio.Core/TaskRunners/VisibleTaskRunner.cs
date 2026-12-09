@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Compze.Internals.Logging;
 using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
@@ -28,7 +29,7 @@ class VisibleTaskRunner(DialogProgressPresenter dialog, TaskProgressScopeViewMod
    {
       using var _ = this.Log().Info().ExecutionTime(message);
       _presenter.ShowSpinnerForTaskNamed(message);
-      return await TaskCE.RunAsync(action);
+      return await TaskCE.RunAsync(action).caf();
    }
 
    public List<TOutput> RunBatch<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
@@ -78,7 +79,7 @@ class VisibleTaskRunner(DialogProgressPresenter dialog, TaskProgressScopeViewMod
    }
 
    public async Task<List<TOutput>> RunBatchAsync<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
-      await TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads));
+      await TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads)).caf();
 
    public void Dispose() => _presenter.Dispose();
 }

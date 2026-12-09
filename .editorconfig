@@ -54,7 +54,6 @@ dotnet_diagnostic.CA1845.severity = none # Use span-based string.Concat: a nano-
 #instead is Magnus's decision, with its reason, in a section above.
 dotnet_diagnostic.CA1002.severity = none # 244 warnings: Do not expose generic lists
 dotnet_diagnostic.CA1307.severity = none # 109 warnings: Specify StringComparison for clarity
-dotnet_diagnostic.CA2007.severity = none # 102 warnings: Consider calling ConfigureAwait on the awaited task. Fixed with Compze.Threading's caf(), not ConfigureAwait(false). Off for good where code must come back to its thread: the sections at the end.
 dotnet_diagnostic.CA1051.severity = none # 99 warnings: Do not declare visible instance fields
 dotnet_diagnostic.CA1305.severity = none # 26 warnings: Specify IFormatProvider
 dotnet_diagnostic.CA1308.severity = none # 24 warnings: Normalize strings to uppercase

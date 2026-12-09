@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using ModelContextProtocol;
 
 namespace JAStudio.Mcp.Gateway.Headless;
@@ -48,7 +49,7 @@ sealed class HeadlessJAStudioProcess : IAsyncDisposable
       var process = ChildProcesses.Start(new CommandLine("dotnet", [Path.Combine(runtimeFolder.FullName, "JAStudio.HeadlessHost.dll"), .. setup.HeadlessHostArguments()]), runtimeFolder);
       var headlessJAStudio = new HeadlessJAStudioProcess(process, HeadlessJAStudioLog.New());
       headlessJAStudio.StartReadingWhatItWrites();
-      await headlessJAStudio.WaitUntilTheMcpServerListensAsync(cancellationToken);
+      await headlessJAStudio.WaitUntilTheMcpServerListensAsync(cancellationToken).caf();
       return headlessJAStudio;
    }
 
@@ -75,14 +76,14 @@ sealed class HeadlessJAStudioProcess : IAsyncDisposable
    async Task WaitUntilTheMcpServerListensAsync(CancellationToken cancellationToken)
    {
       var theMcpServerListensOrTheProcessExited = Task.WhenAny(_mcpServerUrl.Task, Exited);
-      await Task.WhenAny(theMcpServerListensOrTheProcessExited, Task.Delay(StartupTimeout, cancellationToken));
+      await Task.WhenAny(theMcpServerListensOrTheProcessExited, Task.Delay(StartupTimeout, cancellationToken)).caf();
       if(_mcpServerUrl.Task.IsCompletedSuccessfully) return;
 
       var whyItFailed = Exited.IsCompleted
                            ? $"The headless JAStudio exited with code {_process.ExitCode} before its MCP server started."
                            : $"The headless JAStudio's MCP server didn't start within {StartupTimeout}.";
       var report = $"{whyItFailed} The end of its log, {Log.File.FullName}:{Environment.NewLine}{Log.LastLines()}";
-      await DisposeAsync();
+      await DisposeAsync().caf();
       cancellationToken.ThrowIfCancellationRequested();
       throw new McpException(report);
    }
@@ -97,8 +98,8 @@ sealed class HeadlessJAStudioProcess : IAsyncDisposable
       //   after the first was made, their headless JAStudios long gone (2026-12-01). The headless JAStudio is killed all the same, so the next
       //   start works. Find what holds the handles, such as ClrMD's snapshot reader, or leave exited processes out of the tree killed here.
       if(!_process.HasExited) _process.Kill(entireProcessTree: true);
-      await _process.WaitForExitAsync();
+      await _process.WaitForExitAsync().caf();
       _process.Dispose();
-      await Log.DisposeAsync();
+      await Log.DisposeAsync().caf();
    }
 }

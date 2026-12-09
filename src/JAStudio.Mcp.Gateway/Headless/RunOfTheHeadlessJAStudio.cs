@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 using JAStudio.SourceCheckouts;
 using ModelContextProtocol;
@@ -36,7 +37,7 @@ sealed class RunOfTheHeadlessJAStudio : IAsyncDisposable
    public static async Task<RunOfTheHeadlessJAStudio> StartAsync(DirectoryInfo runtimeFolder, HeadlessJAStudioSetup setup, RunningJAStudios runningJAStudios, CancellationToken cancellationToken)
    {
 #pragma warning disable CA2000 //review: The run made with it owns it, and stops it as the run is disposed. Should the run fail to start, the catch stops it.
-      var process = await HeadlessJAStudioProcess.StartAsync(runtimeFolder, setup, cancellationToken);
+      var process = await HeadlessJAStudioProcess.StartAsync(runtimeFolder, setup, cancellationToken).caf();
 #pragma warning restore CA2000
       try
       {
@@ -50,7 +51,7 @@ sealed class RunOfTheHeadlessJAStudio : IAsyncDisposable
       }
       catch
       {
-         await process.DisposeAsync();
+         await process.DisposeAsync().caf();
          throw;
       }
    }
@@ -65,5 +66,5 @@ sealed class RunOfTheHeadlessJAStudio : IAsyncDisposable
        """;
 
    /// <summary>Ends the run: stops the headless JAStudio if it's still running.</summary>
-   public async ValueTask DisposeAsync() => await Process.DisposeAsync();
+   public async ValueTask DisposeAsync() => await Process.DisposeAsync().caf();
 }

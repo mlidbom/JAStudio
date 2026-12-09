@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
@@ -35,7 +36,7 @@ public interface IFatalErrorHandler
    {
       try
       {
-         await asyncWork();
+         await asyncWork().caf();
       }
       catch(Exception exception)
       {

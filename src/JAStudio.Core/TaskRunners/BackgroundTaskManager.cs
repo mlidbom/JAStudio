@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Compze.Internals.Logging;
 using Compze.Threading;
 using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
@@ -43,7 +44,7 @@ public sealed class BackgroundTaskManager : IDisposable
       {
          try
          {
-            await action();
+            await action().caf();
          }
          catch(Exception ex)
          {

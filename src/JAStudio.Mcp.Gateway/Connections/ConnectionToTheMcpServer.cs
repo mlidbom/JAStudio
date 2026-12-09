@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 using ModelContextProtocol.Server;
 
@@ -45,11 +46,11 @@ sealed class ConnectionToTheMcpServer : IAsyncDisposable
                                                                 CancellationToken cancellationToken)
    {
 #pragma warning disable CA2000 //review: The connection made with it owns it, and disposes it with itself. Should listing the tools fail, the catch disposes it.
-      var mcpServerConnection = await McpClientOverHttp.ConnectedToAsync(jastudio.McpServer, cancellationToken);
+      var mcpServerConnection = await McpClientOverHttp.ConnectedToAsync(jastudio.McpServer, cancellationToken).caf();
 #pragma warning restore CA2000
       try
       {
-         IReadOnlyList<JAStudioTool> tools = [.. (await mcpServerConnection.Client.ListToolsAsync(cancellationToken: cancellationToken)).Select(it => new JAStudioTool(it.ProtocolTool, connection, mcpServerConnection.Client))];
+         IReadOnlyList<JAStudioTool> tools = [.. (await mcpServerConnection.Client.ListToolsAsync(cancellationToken: cancellationToken).caf()).Select(it => new JAStudioTool(it.ProtocolTool, connection, mcpServerConnection.Client))];
 
          var connectionToTheMcpServer = new ConnectionToTheMcpServer(jastudio, mcpServerConnection, tools, toolsOfferedToClaudeCode);
          connectionToTheMcpServer.OfferTheTools();
@@ -57,7 +58,7 @@ sealed class ConnectionToTheMcpServer : IAsyncDisposable
       }
       catch
       {
-         await mcpServerConnection.DisposeAsync();
+         await mcpServerConnection.DisposeAsync().caf();
          throw;
       }
    }
@@ -78,6 +79,6 @@ sealed class ConnectionToTheMcpServer : IAsyncDisposable
    public async ValueTask DisposeAsync()
    {
       WithdrawTheTools();
-      await _mcpServerConnection.DisposeAsync();
+      await _mcpServerConnection.DisposeAsync().caf();
    }
 }
