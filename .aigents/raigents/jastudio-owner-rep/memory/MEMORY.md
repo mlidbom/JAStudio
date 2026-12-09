@@ -1,0 +1,6 @@
+- [Starting a haigent](which-harness-a-new-haigent-starts-on.md) — on Claude, start_aigent's default; for now (2026-12-09) ask machine-manager for a place first: six at work machine-wide, four while gates flake; tell it when one ends
+- [A worktree for each separate piece of work](a-worktree-for-each-separate-piece-of-work.md) — meaningful separate work goes on a worktree and branch of its own, not on the main checkout (Magnus, 2026-12-02)
+- [Machine load test kit](machine-load-test-kit.md) — JAStudio's part of the coordinated machine load test is in C:\Dev\machine-load-test\jastudio; its README says how to arm and report
+- [CA2007 done, and what it left](ca2007-warnings-haigent-waits-for-a-place.md) — main 142b13708; the 食べる card that fails to render waits for Magnus's go; one CA2000 suppression waits on Compze
+- [Warnings list and six calls for Magnus](latest-all-warnings-list-and-six-calls-for-magnus.md) — JAStudio at latest-all, 0 warnings; haigents work the list a rule at a time; four of his six calls done (79c1b7730); the specifications' fields (CA1051) and GitHub's check wait for him
+- [The unidic worktree is parked](the-unidic-worktree-is-parked.md) — worktree_1, 59 commits off main, idle since 2026-12-03, owner unknown; ask Magnus before touching it
