@@ -347,7 +347,10 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
   the most. It's how to find what the notes take in memory, and to measure what a change saves: before it, a heap dump of
   1.4 GB and minutes of `dotnet-dump`. The snapshot can catch memory being made into objects, which reads as objects that
   aren't, such as strings of length -1 at the end of a region of the heap: only objects that end within their region, and
-  strings of a length that isn't negative, are counted. See `dev_docs/memory-use.md`.
+  strings of a length that isn't negative, are counted. The snapshot is taken with garbage collections held off
+  (`CollectionsHeldOff`), and taken again when one runs anyway: one running as it was taken left the heap in it part-way
+  changed, and the census counted too few objects, as the specification did now and then on a busy machine (2026-12-09).
+  See `dev_docs/memory-use.md`.
 - **The reservoir, built on the branch `corpus-reservoir` (2026-11-11):** `what_a_vocab_does_in_the_reservoir` tells what
   a vocab, as JAStudio has it now, does in a reservoir's millions of sentences (`WhatAVocabDoesInTheReservoir`): where it
   matches, which sentences reject it and why, and where its matching changed since the reservoir's bulk analysis, which

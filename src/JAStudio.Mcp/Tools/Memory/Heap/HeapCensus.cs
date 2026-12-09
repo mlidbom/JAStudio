@@ -24,17 +24,30 @@ namespace JAStudio.Mcp.Tools.Memory.Heap;
 /// counted as <see cref="WhatTheHeapHolds.ObjectsThatCouldNotBeRead"/>, and left out of the rest.
 /// </remarks>
 /// <remarks>
-/// Some snapshots hold thousands of such objects, and then the counts are off by up to 1%: ClrMD's walk of a region skips objects, or reads<br/>
-/// one twice. In the specifications' process, after 300 specifications had run, now and then a snapshot couldn't read 2,000 to 3,000<br/>
-/// objects, at the ends of generation 2's regions, and counted 987 to 1002 of 1001 strings, though nothing else ran meanwhile. With background<br/>
-/// garbage collection turned off, it never did. Neither a no-GC region around the snapshot, with no collection induced meanwhile, nor taking<br/>
-/// the snapshot again, up to three times, helped: the next snapshot held as many (2026-11-12). On the headless JAStudio, the snapshot read<br/>
-/// every object, and matched <c>dotnet-dump</c>'s count.
+/// A garbage collection that runs as the snapshot is taken leaves the heap in it part-way changed: a background collection, which runs<br/>
+/// beside the process's threads, or a blocking one that another thread runs while this one waits for the operating system to take the<br/>
+/// snapshot. <see cref="ClrSegment.EnumerateObjects(bool)"/> then reads objects that aren't, some of them gigabytes long, and skips the<br/>
+/// objects after them. In a reproduction that set off background collections as it took snapshots, a census counted 497 of the 500 objects<br/>
+/// a static field held, and 98 of 101 strings, and two walks of one such snapshot found different objects (2026-12-09). The specification's<br/>
+/// own miscounts match it, such as 174 of 500 and 62 of 101, in full runs of the specifications on a busy machine. So the snapshot is<br/>
+/// taken with collections held off, and taken again when one runs anyway: see <see cref="SnapshotOfThisProcessTakenWhileNoCollectionRan"/>.<br/>
+/// Every snapshot so taken in the reproduction counted right. A no-GC region tried on 2026-11-12, against counts then off by up to 1%, seemed<br/>
+/// not to help: whether a collection had ended it early isn't recorded.
 /// </remarks>
 sealed class HeapCensus
 {
    /// <summary>The longest string compared by its value: a longer one is counted with the strings, but its copies aren't looked for.</summary>
    const int LongestStringCompared = 4096;
+
+   /// <summary>How many snapshots a census takes, each time a garbage collection ran as one was taken, before it gives up.</summary>
+   const int MostSnapshotsTaken = 10;
+
+   /// <summary>
+   /// What the process may allocate, with collections held off, in the few milliseconds a snapshot takes: more runs a collection, and the<br/>
+   /// snapshot is taken again. A larger hold can cost a full collection to make room for it: one of 64 MB took 114 ms to start on a heap<br/>
+   /// of 480 MB, and one of 16 MB under a millisecond (2026-12-09).
+   /// </summary>
+   const long BytesTheProcessMayAllocateWhileASnapshotIsTaken = 16_000_000;
 
    /// <summary>
    /// Makes a census wait for the one being taken and described: two at once would count each other's work, and five at once, each collecting<br/>
@@ -62,7 +75,7 @@ sealed class HeapCensus
    {
       TheGarbageCollector.CollectAllGarbage();
       var census = new HeapCensus();
-      using var snapshot = DataTarget.CreateSnapshotAndAttach(Environment.ProcessId);
+      using var snapshot = SnapshotOfThisProcessTakenWhileNoCollectionRan();
       using var runtime = snapshot.ClrVersions.Single().CreateRuntime();
       foreach(var region in runtime.Heap.Segments)
       foreach(var heapObject in region.EnumerateObjects(carefully: true).Where(it => !it.IsFree))
@@ -71,6 +84,25 @@ sealed class HeapCensus
          else census._objectsThatCouldNotBeRead++;
       }
       return census;
+   }
+
+   /// <summary>
+   /// A snapshot of this process taken while no garbage collection ran: one that runs as the snapshot is taken leaves the heap in it part-way<br/>
+   /// changed, which the census then miscounts (see the remarks on <see cref="HeapCensus"/>). Taken again each time a collection ran anyway,<br/>
+   /// up to <see cref="MostSnapshotsTaken"/> times.
+   /// </summary>
+   static DataTarget SnapshotOfThisProcessTakenWhileNoCollectionRan()
+   {
+      for(var snapshotsTaken = 1; snapshotsTaken <= MostSnapshotsTaken; snapshotsTaken++)
+      {
+         using var collectionsHeldOff = TheGarbageCollector.HoldOffCollections(BytesTheProcessMayAllocateWhileASnapshotIsTaken);
+         var snapshot = DataTarget.CreateSnapshotAndAttach(Environment.ProcessId);
+         if(collectionsHeldOff.NoCollectionHasRun) return snapshot;
+
+         snapshot.Dispose();
+      }
+
+      throw new InvalidOperationException($"A garbage collection ran as each of {MostSnapshotsTaken} snapshots of the process was taken, so none could be counted.");
    }
 
    static bool IsAnObjectThatCanBeRead(ClrObject heapObject, ClrSegment region, IDataReader memory) =>
