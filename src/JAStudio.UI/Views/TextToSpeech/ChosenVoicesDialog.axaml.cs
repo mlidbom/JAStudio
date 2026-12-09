@@ -30,7 +30,9 @@ partial class ChosenVoicesDialog : Window
    {
       _settingsFile = services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile;
       var settings = TextToSpeechSettings.ReadFrom(_settingsFile);
+#pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
       var player = new SoundFlowAudioPlayer();
+#pragma warning restore CA2000
       _dialog = new ChosenVoicesDialogViewModel(settings, _settingsFile, settings.ProvidersWithKeys(), player, services.Resolve<IFatalErrorHandler>());
       DataContext = _dialog;
       InitializeComponent();

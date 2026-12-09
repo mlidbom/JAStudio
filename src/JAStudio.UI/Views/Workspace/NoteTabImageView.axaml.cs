@@ -20,7 +20,9 @@ namespace JAStudio.UI.Views.Workspace;
 /// A <see cref="NativeWebView"/> needs a native window: on Avalonia's headless platform, creating one fails, and the workspace window with it,<br/>
 /// since the workspace opens the tabs it had when it was last left.
 /// </remarks>
+#pragma warning disable CA1001 //review: A control is never disposed: it releases the image of its page as it is detached, which it is as its tab closes.
 public partial class NoteTabImageView : UserControl, INoteTabView
+#pragma warning restore CA1001
 {
    readonly NoteTabViewModel _tab;
    readonly IWebPageImages _webPageImages;
@@ -53,7 +55,20 @@ public partial class NoteTabImageView : UserControl, INoteTabView
    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
    {
       base.OnAttachedToVisualTree(e);
+      ShowThePageIfTheTabIsShown();
       FocusThePageIfShown();
+   }
+
+   /// <summary>
+   /// Releases the image of the page as the view is detached, as it is when its tab closes. Attached again, it shows the page again as soon as it has<br/>
+   /// the room to.
+   /// </summary>
+   protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+   {
+      base.OnDetachedFromVisualTree(e);
+      Page.Source = null;
+      _imageOfThePage?.Dispose();
+      _imageOfThePage = null;
    }
 
    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)

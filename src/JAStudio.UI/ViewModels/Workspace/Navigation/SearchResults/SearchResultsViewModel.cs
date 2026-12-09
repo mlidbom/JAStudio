@@ -88,10 +88,10 @@ class SearchResultsViewModel : ObservableObject
    void FollowTheChangesToTheNotesIn(TemporaryServiceCollection services)
    {
       var collection = services.CoreApp.Collection;
-      _ = new TeventsObservedOnTheUIThread(services, observe => observe
-                                                               .ForTeventsOfEachUnitOfWork<INoteTevent>(ShowTheChangesOfAUnitOfWork)
-                                                               .ForTevent<IStudyNoteChanged>(it => ShowTheChangeTo(it.NoteId))
-                                                               .ForTevent<ICollectionReloaded>(_ => ShowEachType(it => it.ShowTheReloadedNotesOf(collection))));
+      TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(services, observe => observe
+                                                                               .ForTeventsOfEachUnitOfWork<INoteTevent>(ShowTheChangesOfAUnitOfWork)
+                                                                               .ForTevent<IStudyNoteChanged>(it => ShowTheChangeTo(it.NoteId))
+                                                                               .ForTevent<ICollectionReloaded>(_ => ShowEachType(it => it.ShowTheReloadedNotesOf(collection))));
       return;
 
       void ShowTheChangesOfAUnitOfWork(IReadOnlyList<INoteTevent> changes)

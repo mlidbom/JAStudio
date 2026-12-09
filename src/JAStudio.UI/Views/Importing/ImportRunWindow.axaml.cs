@@ -14,7 +14,9 @@ namespace JAStudio.UI.Views.Importing;
 /// The window that checks an <see cref="ImportProfile"/>, reports on it and runs it: see <see cref="ImportRunWindowViewModel"/>.<br/>
 /// A profile has one at most, so checking it again brings its window to the front rather than opening another.
 /// </summary>
+#pragma warning disable CA1001 //review: A window is never disposed: its Closed handler disposes the view model.
 partial class ImportRunWindow : Window
+#pragma warning restore CA1001
 {
    static readonly Dictionary<ImportProfile, ImportRunWindow> OpenWindowsByProfile = [];
 

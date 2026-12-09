@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -134,22 +135,19 @@ public sealed class HeadlessUI
    /// <paramref name="howLongBackgroundWorkIsWaitedFor"/> is how long an action (<see cref="Do{TResult}"/>) gives the work it started in the background:<br/>
    /// a quarter of a second does for JAStudio's searches; the specifications' windows do no work in the background.
    /// </summary>
-   /// <remarks>The signal that it's set up isn't disposed: if setting up takes too long, the UI thread may still signal after the wait has given up.</remarks>
    public static HeadlessUI Start(IWebPageImages webPageImages, TimeSpan howLongBackgroundWorkIsWaitedFor)
    {
       if(Interlocked.Exchange(ref _startedInThisProcess, 1) == 1)
          throw new InvalidOperationException("A headless UI has been started in this process already: Avalonia sets its application up only once in a process.");
 
-      var setUp = new ManualResetEventSlim();
-      HeadlessUI? started = null;
+      var started = new TaskCompletionSource<HeadlessUI>(TaskCreationOptions.RunContinuationsAsynchronously);
       var uiThread = new Thread(() =>
       {
          AppBuilder.Configure<UIApp>()
                    .UseSkia()
                    .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false, OverlayPopups = false })
                    .SetupWithoutStarting();
-         started = new HeadlessUI(Dispatcher.UIThread, HeadlessScreen.FollowingTheWindowsFromNowOn(), webPageImages, howLongBackgroundWorkIsWaitedFor);
-         setUp.Set();
+         started.SetResult(new HeadlessUI(Dispatcher.UIThread, HeadlessScreen.FollowingTheWindowsFromNowOn(), webPageImages, howLongBackgroundWorkIsWaitedFor));
          Dispatcher.UIThread.MainLoop(CancellationToken.None);
       })
       {
@@ -158,8 +156,8 @@ public sealed class HeadlessUI
       };
       uiThread.Start();
 
-      return setUp.Wait(HowLongStartingMayTake) && started is {} headlessUI
-                ? headlessUI
+      return started.Task.Wait(HowLongStartingMayTake)
+                ? started.Task.Result
                 : throw new TimeoutException($"JAStudio's headless UI didn't start within {HowLongStartingMayTake.TotalSeconds}s.");
    }
 

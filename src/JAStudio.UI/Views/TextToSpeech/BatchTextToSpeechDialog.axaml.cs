@@ -45,7 +45,9 @@ partial class BatchTextToSpeechDialog : Window
       var settings = TextToSpeechSettings.ReadFrom(services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile);
       _providers = settings.ProvidersWithKeys();
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+#pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
       var player = new SoundFlowAudioPlayer();
+#pragma warning restore CA2000
       _dialog = new BatchTextToSpeechDialogViewModel(notes, settings.ChosenVoicesOf(_providers), player, services);
       DataContext = _dialog;
       InitializeComponent();

@@ -137,11 +137,11 @@ partial class ParsingCasesViewModel : ObservableObject
    /// when one is deleted, its row goes; and after the collection is reloaded, which replaces every note object, every case is compared again.
    /// </summary>
    void FollowTheChangesToTheSentencesIn(TemporaryServiceCollection services) =>
-      _ = new TeventsObservedOnTheUIThread(services, observe => observe
-                                                               .ForTeventsOfEachUnitOfWork<ISentenceTevent>(ShowTheChangesOfAUnitOfWork)
-                                                               .ForTevent<ICollectionReloaded>(_ =>
-                                                                {
-                                                                   if(_hasComparedTheCases) CompareTheCasesAsTheyParseNow();
+      TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(services, observe => observe
+                                                                               .ForTeventsOfEachUnitOfWork<ISentenceTevent>(ShowTheChangesOfAUnitOfWork)
+                                                                               .ForTevent<ICollectionReloaded>(_ =>
+                                                                                {
+                                                                                   if(_hasComparedTheCases) CompareTheCasesAsTheyParseNow();
                                                                 }));
 
    /// <summary>After a unit of work changed or deleted the sentences that published <paramref name="changes"/>: shows each change (<see cref="ShowTheChangeTo"/>).</summary>

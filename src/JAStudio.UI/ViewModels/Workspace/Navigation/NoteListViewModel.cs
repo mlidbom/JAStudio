@@ -27,7 +27,7 @@ partial class NoteListViewModel : ObservableObject
    {
       _services = services;
       Notes = new ListedNotesViewModel(workspace);
-      _ = new TeventsObservedOnTheUIThread(services, observe => observe.ForTevent<INoteTevent.Deleted>(it => StopListing(it.NoteId)));
+      TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(services, observe => observe.ForTevent<INoteTevent.Deleted>(it => StopListing(it.NoteId)));
    }
 
    /// <summary>What the listed notes are, with how many there are.</summary>

@@ -186,7 +186,7 @@ partial class WorkspaceViewModel : ObservableObject
 
       var collection = _services.CoreApp.Collection;
       var uiThread = _services.Resolve<IUIThreadDispatcher>();
-      _ = new TeventsObservedOnTheUIThread(_services, observe => observe.ForTevent<ICollectionReloaded>(_ => ShowItIfNotShownYet()));
+      TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(_services, observe => observe.ForTevent<ICollectionReloaded>(_ => ShowItIfNotShownYet()));
       if(collection.IsInitialized) uiThread.PostToUIThread(ShowItIfNotShownYet);
       return;
 

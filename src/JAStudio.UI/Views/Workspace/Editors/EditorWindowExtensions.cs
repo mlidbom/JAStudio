@@ -24,7 +24,9 @@ static class EditorWindowExtensions
       {
          window.Activated += (_, _) => ShowItAsItIsNowOrCloseIfItIsGone();
 
+#pragma warning disable CA2000 //review: The window's Closed handler disposes it.
          var closingOnTheNextReload = new TeventsObservedOnTheUIThread(services, observe => observe.ForTevent<ICollectionReloaded>(_ => window.Close()));
+#pragma warning restore CA2000
          window.Closed += (_, _) => closingOnTheNextReload.Dispose();
          return;
 
