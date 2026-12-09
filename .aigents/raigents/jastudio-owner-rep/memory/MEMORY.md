@@ -6,3 +6,4 @@
 - [The Compze 0.40 upgrade](jastudio-compze-upgrade-haigent.md) — done 2026-12-09 (6ebc8f15c), reported on 64b58379d782442a9aef0b1211038bc5; what it left waiting on Compze
 - [The unidic worktree is parked](the-unidic-worktree-is-parked.md) — worktree_1, 59 commits off main, idle since 2026-12-03, owner unknown; ask Magnus before touching it
 - [LF line endings for JAStudio](lf-line-endings-for-jastudio.md) — done 2026-12-09 (90110c0e0, 8ea387fb6); the specifications' corpus and the corpus repository keep the machine's line endings
+- [Compze SystemCE 0.24 upgrade](compze-systemce-0-24-upgrade.md) — haigent queued at machine-manager 2026-12-09 23:09; start it with the brief when it says; the serializer now writes LF
