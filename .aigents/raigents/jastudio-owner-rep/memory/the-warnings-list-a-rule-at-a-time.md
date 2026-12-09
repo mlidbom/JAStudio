@@ -25,7 +25,7 @@ dac2adfe1, 56bac9519); CA1051, the specifications' fields to properties (a3edf12
 lowercase file extensions, HTML names, romaji, key gestures and the stored voice gender.
 
 **At work:** `string-comparison-warnings`, CA1307, CA1305, CA1847, CA1304 and CA1862 together (139), brief
-`C:\Dev\AgentTMP43b85ab\string-comparison-and-culture-warnings-brief.md`, started 13:23 with no topic at
+`C:\Dev\AgentTMP\a43b85ab\string-comparison-and-culture-warnings-brief.md`, started 13:23 with no topic at
 `aigent:802ccd83e7c540ff9e54f8e2ee50032f`. It asks machine-manager before its run of the specifications. Waiting for
 its report; tell machine-manager when it ends; report to Magnus on a new topic.
 
