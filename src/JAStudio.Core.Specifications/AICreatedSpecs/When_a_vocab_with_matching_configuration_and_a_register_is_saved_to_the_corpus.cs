@@ -39,7 +39,7 @@ public class When_a_vocab_with_matching_configuration_and_a_register_is_saved_to
       });
       var serializer = GetService<NoteSerializer>();
       var json = serializer.Serialize(Vocab);
-      _json = JsonDocument.Parse(json).RootElement;
+      _json = JsonElement.Parse(json);
       _readBackReference = serializer.DeserializeVocab(json).Reference();
    }
 

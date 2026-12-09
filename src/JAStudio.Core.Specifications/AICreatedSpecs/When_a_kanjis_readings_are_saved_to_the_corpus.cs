@@ -27,7 +27,7 @@ public class When_a_kanjis_readings_are_saved_to_the_corpus : SpecificationStart
       var kanji = CreateKanji("頁", "page", "<primary>ケツ</primary>, ヨウ", "かしら, <primary>ページ</primary>");
       var serializer = GetService<NoteSerializer>();
       var json = serializer.Serialize(kanji);
-      _readings = JsonDocument.Parse(json).RootElement.GetProperty("Readings");
+      _readings = JsonElement.Parse(json).GetProperty("Readings");
       _readBackReference = serializer.DeserializeKanji(json).Reference();
    }
 

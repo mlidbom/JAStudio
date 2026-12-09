@@ -54,7 +54,7 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
       using var request = new HttpRequestMessage(method, new Uri(_server.BaseUrl, path));
       return _http.Send(request);
    }
-   static JsonElement TheJsonOf(HttpResponseMessage response) => JsonDocument.Parse(response.Content.ReadAsStringAsync().GetAwaiter().GetResult()).RootElement;
+   static JsonElement TheJsonOf(HttpResponseMessage response) => JsonElement.Parse(response.Content.ReadAsStringAsync().GetAwaiter().GetResult());
 
    public async ValueTask DisposeAsync()
    {

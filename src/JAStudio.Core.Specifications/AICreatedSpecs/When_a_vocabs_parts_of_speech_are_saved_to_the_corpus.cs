@@ -31,7 +31,7 @@ public class When_a_vocabs_parts_of_speech_are_saved_to_the_corpus : Specificati
    }
 
    [XF] public void the_corpus_json_stores_their_names_in_alphabetical_order() =>
-      JsonDocument.Parse(_json).RootElement.GetProperty("PartsOfSpeech").EnumerateArray().Select(it => it.ToString()).Must().SequenceEqual(["godan verb", "intransitive"]);
+      JsonElement.Parse(_json).GetProperty("PartsOfSpeech").EnumerateArray().Select(it => it.ToString()).Must().SequenceEqual(["godan verb", "intransitive"]);
 
    [XF] public void they_are_read_back_as_they_were() =>
       _serializer.DeserializeVocab(_json).PartsOfSpeech.All().Must().SequenceEqual([PartOfSpeech.GodanVerb, PartOfSpeech.Intransitive]);

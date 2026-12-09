@@ -32,7 +32,7 @@ public class When_a_sentence_with_source_data_is_saved_to_the_corpus : Specifica
       });
       var serializer = GetService<NoteSerializer>();
       var json = serializer.Serialize(sentenceReference.Current);
-      _json = JsonDocument.Parse(json).RootElement;
+      _json = JsonElement.Parse(json);
       _readBackReference = serializer.DeserializeSentence(json).Reference();
    }
 

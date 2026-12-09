@@ -72,7 +72,7 @@ public class When_using_google_text_to_speech : IAIGeneratedSpec, IDisposable
          _speech = _google.SpeakAsync(Text, new TextToSpeechVoice(_google, "ja-JP-Neural2-B", TextToSpeechVoiceGender.Female), CancellationToken.None).GetAwaiter().GetResult();
       }
 
-      JsonElement TheRequestSent() => JsonDocument.Parse(_service.Request.Body).RootElement;
+      JsonElement TheRequestSent() => JsonElement.Parse(_service.Request.Body);
 
       string ValueSentAt(params string[] path) =>
          path.Aggregate(TheRequestSent(), (element, name) => element.GetProperty(name)).GetString() ?? throw new KeyNotFoundException(string.Join(".", path));

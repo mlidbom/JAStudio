@@ -85,7 +85,7 @@ public class When_a_JAStudio_announces_itself : IDisposable
       {
          _ofTheNewerBuild = new RunningJAStudio(JAStudioHost.Headless, new Uri("http://127.0.0.1:5003/"), CorpusCheckoutNamed("newer_corpus"), _folder, Environment.ProcessId, _theJAStudio.ProcessStartTime)
                             {
-                               WhatANewerBuildAnnouncedToo = new Dictionary<string, JsonElement> { ["sourceCommit"] = JsonDocument.Parse("\"5bdf24eb2\"").RootElement }
+                               WhatANewerBuildAnnouncedToo = new Dictionary<string, JsonElement> { ["sourceCommit"] = JsonElement.Parse("\"5bdf24eb2\"") }
                             };
          _runningJAStudios.Announce(_ofTheNewerBuild);
       }

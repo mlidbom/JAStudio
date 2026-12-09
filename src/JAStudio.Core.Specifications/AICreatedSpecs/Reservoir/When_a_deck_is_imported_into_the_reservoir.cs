@@ -111,9 +111,9 @@ public class When_a_deck_is_imported_into_the_reservoir : IAIGeneratedSpec, IDis
 
    static string Sha256Of(byte[] content) => Convert.ToHexStringLower(SHA256.HashData(content));
 
-   JsonElement Json(params string[] path) => JsonDocument.Parse(File.ReadAllText(Path.Combine([_folder.FullName, .. path]))).RootElement;
+   JsonElement Json(params string[] path) => JsonElement.Parse(File.ReadAllText(Path.Combine([_folder.FullName, .. path])));
 
-   JsonElement[] NoteLines() => [.. File.ReadAllLines(Path.Combine(_deckFolder.FullName, "notes.jsonl")).Select(it => JsonDocument.Parse(it).RootElement)];
+   JsonElement[] NoteLines() => [.. File.ReadAllLines(Path.Combine(_deckFolder.FullName, "notes.jsonl")).Select(it => JsonElement.Parse(it))];
 
    /// <summary>
    /// The package <c>show.apkg</c>: a <c>collection.anki2</c> with the note type subs2srs and two notes, and three images, numbered as Anki numbers<br/>

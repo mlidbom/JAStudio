@@ -53,7 +53,7 @@ public class When_builds_from_before_the_source_checkout_share_the_announcements
       public an_announcement_by_this_build()
       {
          var jastudio = RunningJAStudio.InThisProcess(JAStudioHost.Standalone, new Uri("http://127.0.0.1:5000/"), ItsCorpusCheckout, TheSourceCheckout);
-         _asTheJson = JsonDocument.Parse(TheJson.Serialize([jastudio])).RootElement[0];
+         _asTheJson = JsonElement.Parse(TheJson.Serialize([jastudio]))[0];
       }
 
       [XF] public void names_its_source_checkout() => _asTheJson.GetProperty("sourceCheckout").GetString().Must().Be(TheSourceCheckout.FullName);

@@ -23,7 +23,7 @@ public class When_a_vocab_with_a_disambiguation_is_saved_to_the_corpus : Specifi
       vocabReference.Current.Edit(it => it.Question.SetDisambiguation("masu"));
       var serializer = GetService<NoteSerializer>();
       var json = serializer.Serialize(vocabReference.Current);
-      _questionInTheJson = JsonDocument.Parse(json).RootElement.GetProperty("Question");
+      _questionInTheJson = JsonElement.Parse(json).GetProperty("Question");
       _readBackReference = serializer.DeserializeVocab(json).Reference();
    }
 

@@ -57,7 +57,7 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
          _readBackReference = Serializer.DeserializeVocab(_json).Reference();
       }
 
-      JsonElement TheWrittenVocab => JsonDocument.Parse(_json).RootElement;
+      JsonElement TheWrittenVocab => JsonElement.Parse(_json);
 
       /// <summary>The properties written for a reference, each with its value as JSON.</summary>
       static (string Name, string Value)[] PropertiesOf(JsonElement reference) => [..reference.EnumerateObject().Select(it => (it.Name, it.Value.GetRawText()))];

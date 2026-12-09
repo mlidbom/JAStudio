@@ -74,7 +74,7 @@ public class When_a_vocab_has_alternative_compound_parts : SpecificationStarting
 
       string[] CompoundPartsInTheJson(string kind) =>
       [
-         .. JsonDocument.Parse(_json).RootElement.GetProperty("CompoundParts").GetProperty(kind).EnumerateArray()
+         .. JsonElement.Parse(_json).GetProperty("CompoundParts").GetProperty(kind).EnumerateArray()
                         .Select(it => it.GetProperty("Text").GetString() ?? "")
       ];
    }
