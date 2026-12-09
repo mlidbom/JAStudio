@@ -5,7 +5,9 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using Compze.Internals.SystemCE;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Mcp.Corpus;
 
@@ -80,16 +82,22 @@ public class GitCommandLine
       foreach(var argument in arguments) startInfo.ArgumentList.Add(argument);
 
       using var git = Process.Start(startInfo) ?? throw new InvalidOperationException("git started no process.");
-      using var output = new MemoryStream();
-      var readingTheOutput = git.StandardOutput.BaseStream.CopyToAsync(output);
+      var readingTheOutput = EveryByteOf(git.StandardOutput.BaseStream);
       var readingTheErrors = git.StandardError.ReadToEndAsync();
       git.StandardInput.Write(standardInput);
       git.StandardInput.Close();
-      readingTheOutput.GetAwaiter().GetResult();
+      var output = readingTheOutput.GetAwaiter().GetResult();
       git.WaitForExit();
 
       return git.ExitCode == 0
-                ? output.ToArray()
+                ? output
                 : throw new InvalidOperationException($"`git {string.Join(' ', arguments)}` in {_checkoutFolder.FullName} failed with exit code {git.ExitCode}: {readingTheErrors.Result}");
+
+      static async Task<byte[]> EveryByteOf(Stream stream)
+      {
+         using var bytes = new MemoryStream();
+         await stream.CopyToAsync(bytes).caf();
+         return bytes.ToArray();
+      }
    }
 }
