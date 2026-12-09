@@ -114,7 +114,9 @@ public abstract class When_a_deck_is_read_for_the_reservoir : IAIGeneratedSpec, 
       void Execute(string sql)
       {
          using var command = connection.CreateCommand();
+#pragma warning disable CA2100 // A false positive: every statement is the specification's own text, which makes the collection it reads.
          command.CommandText = sql;
+#pragma warning restore CA2100
          command.ExecuteNonQuery();
       }
    }

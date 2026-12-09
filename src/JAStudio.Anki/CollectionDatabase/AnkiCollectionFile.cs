@@ -25,7 +25,9 @@ public sealed class AnkiCollectionFile : AnkiCollectionDatabase
    {
       using var connection = OpenedForOneRead();
       using var command = connection.CreateCommand();
+#pragma warning disable CA2100 // A false positive: every SELECT is the code's own text, with the ids of notes and note types in it as numbers, which can't hold SQL.
       command.CommandText = select;
+#pragma warning restore CA2100
       return command.ExecuteScalar() as string ?? throw new InvalidOperationException($"The SELECT returned no JSON text: {select}");
    }
 

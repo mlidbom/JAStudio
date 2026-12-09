@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -113,20 +114,23 @@ public sealed class AnkiPackageDatabase : IDisposable
       using var connection = OpenedReadOnly();
       var keepsNoteTypesInTables = KeepsNoteTypesInTablesOfTheirOwn(connection);
       return connection.Column<long>("select distinct mid from notes")
-                       .ToDictionary(id => new AnkiNoteType(connection.Column<string>(SelectTheName(id)).Single(), connection.Column<string>(SelectTheFieldNames(id))));
+                       .ToDictionary(id => new AnkiNoteType(TheNameOf(id), TheFieldNamesOf(id)));
 
-      string SelectTheName(long id) => keepsNoteTypesInTables
-                                          ? $"select name from notetypes where id = {id}"
-                                          : $"select json_extract(value, '$.name') from json_each((select models from col)) where key = '{id}'";
+      string TheNameOf(long id) => keepsNoteTypesInTables
+                                      ? connection.Column<string>("select name from notetypes where id = $id", ("$id", id)).Single()
+                                      : connection.Column<string>("select json_extract(value, '$.name') from json_each((select models from col)) where key = $key", ("$key", TheJsonKeyOf(id))).Single();
 
-      string SelectTheFieldNames(long id) => keepsNoteTypesInTables
-                                                ? $"select name from fields where ntid = {id} order by ord"
-                                                : $"""
-                                                   select json_extract(field.value, '$.name')
-                                                   from json_each((select models from col)) as noteType, json_each(json_extract(noteType.value, '$.flds')) as field
-                                                   where noteType.key = '{id}'
-                                                   order by json_extract(field.value, '$.ord')
-                                                   """;
+      IReadOnlyList<string> TheFieldNamesOf(long id) => keepsNoteTypesInTables
+                                                           ? connection.Column<string>("select name from fields where ntid = $id order by ord", ("$id", id))
+                                                           : connection.Column<string>("""
+                                                                                       select json_extract(field.value, '$.name')
+                                                                                       from json_each((select models from col)) as noteType, json_each(json_extract(noteType.value, '$.flds')) as field
+                                                                                       where noteType.key = $key
+                                                                                       order by json_extract(field.value, '$.ord')
+                                                                                       """,
+                                                                                       ("$key", TheJsonKeyOf(id)));
+
+      static string TheJsonKeyOf(long id) => id.ToString(CultureInfo.InvariantCulture);
    }
 
    SqliteConnection OpenedReadOnly()

@@ -65,7 +65,6 @@ dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase: JAStu
 #instead is Magnus's decision, with its reason, in a section above.
 dotnet_diagnostic.CA1826.severity = none # 7 warnings: Do not use Enumerable methods on indexable collections
 dotnet_diagnostic.CA1031.severity = none # 5 warnings: Do not catch general exception types. Each is a boundary where failures are surfaced, put to Magnus on 2026-12-09.
-dotnet_diagnostic.CA2100.severity = none # 6 warnings: Review SQL queries for security vulnerabilities
 
 
 [**.Specifications/**.cs]
