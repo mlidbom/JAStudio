@@ -56,3 +56,11 @@ jobs:
         run: |
           source venv/bin/activate
           pytest -v
+
+      # The build may have no warning, as full-build.ps1 says: this tells of one that reached a branch without it. No warning
+      # is an error, so everything still compiles; this fails the run once it has compiled every sproj again, as only a build
+      # that compiles a sproj reports its warnings (Magnus, 2026-12-09, Cloyd topic 48b0b8be3ab64039aaa34625eb1c9f58).
+      - name: Refuse any warning
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: ./dev_scripts/the-warnings-of-every-sproj.ps1
