@@ -1,0 +1,29 @@
+---
+name: word-length-in-the-sentence-haigent
+description: "The 食べる card bug: stored matches measure words by their dictionary form; Magnus's go on topic 2f4ecd2ce3f24c758aea9372b6ad5fa7; haigent word-length-in-the-sentence waits for a place, then I rebuild Magnus's corpus on main"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
+  modified: 2026-12-09T07:58:50.398Z
+---
+
+**The bug:** `ParsedMatch.EndIndex` is start + the stored form's length, and a base-form match stores the dictionary
+form. A shortened word at a sentence's end (「…好きなだけ食べ」) then ends past the sentence, and
+`VocabSentenceViewModel.FormatSentence` throws, failing the vocab's whole card. 438 of 637,156 stored matches (corpus
+8f74b683), among 48 vocab; 14 of them surface matches, unexplained. Count script:
+`C:\Dev\AgentTMP\a43b85ab\matches-past-the-sentence-end.py <corpus>\sentences`.
+
+**Magnus's go, 2026-12-09 08:57:** "Create a new topic for this please, and start work on it when you get a slot", on
+my recommendation: store each word's length in the sentence and highlight by it. Topic:
+2f4ecd2ce3f24c758aea9372b6ad5fa7, where I report.
+
+**The haigent `word-length-in-the-sentence`,** brief `C:\Dev\AgentTMP\a43b85ab\word-length-in-the-sentence-brief.md`:
+asked machine-manager at 09:00 for a place ahead of jastudio-compze-upgrade. Start it with topic
+2f4ecd2ce3f24c758aea9372b6ad5fa7 and the brief verbatim. It rebuilds only its worktree's corpus and commits nothing
+there.
+
+**After it merges, mine to do:** the corpus change on `main`, by the skill `changing-what-the-corpus-stores`'s last
+section: full rebuild in the headless JAStudio's corpus worktree, check against the haigent's report, commit corpus and
+pointer, fast-forward Magnus's checkout. If the old code can't read the new files, he closes JAStudio for it: ask him on
+the topic, and end with the restart notice.
