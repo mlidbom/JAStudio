@@ -17,7 +17,8 @@ namespace JAStudio.Mcp.Specifications.Tools.Memory;
 ///    other specifications run in it, and a garbage collection that one of them set off may be moving objects as the snapshot is taken. Holding<br/>
 ///    off collections while it's taken, such as with <c>GC.TryStartNoGCRegion</c>, would test that.<br/>
 ///    Again on 2026-12-09, in a full run while other processes kept the machine busy: it counted 174 of the 500 objects that
-///    <see cref="TheObjectsCounted"/> holds, and passed when run again on its own.
+///    <see cref="TheObjectsCounted"/> holds, and passed when run again on its own. And later that day, counting 477, in a full run while another<br/>
+///    session's compiler used 221 processor-seconds.
 /// </remarks>
 public class When_describing_what_the_heap_holds : McpServerSpecification
 {
