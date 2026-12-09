@@ -1,20 +1,23 @@
 ---
 name: jastudio-compze-upgrade-haigent
-description: "Compze 0.40 published (Tessaging 0.40, Threading 0.24, Serialization.SystemTextJson 0.4.32+); haigent jastudio-compze-upgrade waits for a place, after word-length-in-the-sentence"
+description: "Compze upgraded to Tessaging 0.40 and the rest, 2026-12-09 (main 6ebc8f15c); reported on topic 64b58379d782442a9aef0b1211038bc5; 7 todo:compze: and 10 CA2000 pragmas left"
 metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T12:11:37.317Z
+  modified: 2026-12-09T12:22:05.166Z
 ---
 
-**compze-owner-rep, 2026-12-09 08:57:** Compze.Tessaging 0.40.0-alpha is published with 39 other packages, among them
-Compze.Threading 0.24.x (`caf()` for `await foreach`, a fourth CA2000 suppressor shape) and
-Compze.Serialization.SystemTextJson 0.4.32+ (faster start). JAStudio is at Tessaging 0.36, Threading 0.22,
-Serialization 0.4.27. It has no exactly-once endpoint, so 0.40's new tommand runner locks shouldn't touch it; it has 10
-CA2000 pragmas the new suppressor may cover, and 9 `todo:compze:` comments.
+**Done 2026-12-09 13:20:** the haigent `jastudio-compze-upgrade` raised every Compze package to its newest (Tessaging
+0.40, Teventive 0.20, Threading 0.24.1, Serialization.SystemTextJson 0.5.0, SystemCE 0.23.0-internal, ...; main
+12b8eef4e), deleted EntityIdExtensions (8367bf487), and replaced `ExclusiveHoldOnAFile` with Compze's `IProcessLock` for
+the corpus checkout lock and the primary JAStudio (6ebc8f15c: lock files and `.holder` files now stay; a refusal names
+the holder). Reported to Magnus on 64b58379d782442a9aef0b1211038bc5 with the restart; machine-manager told.
 
-**The haigent `jastudio-compze-upgrade`,** brief `C:\Dev\AgentTMP\a43b85ab\compze-upgrade-0-40-brief.md`: started
-13:12 on machine-manager's go, at `aigent:08ebb8ab0b0149b384538f59252587e6`, with no topic. Waiting for its report;
-tell machine-manager when it ends. It came from no topic of Magnus's, so report its result to him on a topic only where
-it changes something he sees, or where he must restart JAStudio.
+**Left:**
+- **All 10 CA2000 pragmas stay:** CA2000's own blind spot for ownership handed on in a try/catch, not something
+  Compze's suppressor could cover.
+- **7 `todo:compze:` comments stay:** five wait on Compze.Must (no release past 0.14.0), and two on SystemCE helpers
+  it doesn't have (SubsetsExtensions, ZipArchiveEntryExtensions).
+- **Untested:** whether a JAStudio on old code and one on new code keep each other off a corpus checkout during the
+  change-over. The haigent reasoned that they do.
