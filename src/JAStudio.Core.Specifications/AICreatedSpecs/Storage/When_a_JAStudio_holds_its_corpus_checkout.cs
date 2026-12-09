@@ -33,6 +33,8 @@ public class When_a_JAStudio_holds_its_corpus_checkout : IAIGeneratedSpec, IDisp
    protected string TheLockFile => CorpusCheckout + ".lock";
 
    [XF] public void another_JAStudio_on_it_is_refused() => Invoking(() => CorpusCheckoutLock.On(CorpusCheckout)).Must().Throw<InvalidOperationException>();
+   [XF] public void another_JAStudio_on_it_is_told_which_process_holds_it() =>
+      Invoking(() => CorpusCheckoutLock.On(CorpusCheckout)).Must().Throw<InvalidOperationException>().Which.Message.Must().Contain($"by process {Environment.ProcessId} ");
    [XF] public void a_JAStudio_on_another_corpus_checkout_is_not_refused() => CorpusCheckoutLock.On(_folder.CreateSubdirectory("another_corpus").FullName).Dispose();
    [XF] public void the_lock_file_is_beside_the_corpus_checkout() => TheLockFile.Must().Satisfy(File.Exists);
 
@@ -40,7 +42,6 @@ public class When_a_JAStudio_holds_its_corpus_checkout : IAIGeneratedSpec, IDisp
    {
       public and_lets_go_of_it() => TheFirstJAStudiosHold.Dispose();
 
-      [XF] public void the_lock_file_is_gone() => TheLockFile.Must().Satisfy(it => !File.Exists(it));
       [XF] public void another_JAStudio_can_hold_it() => CorpusCheckoutLock.On(CorpusCheckout).Dispose();
    }
 

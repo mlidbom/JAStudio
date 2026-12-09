@@ -899,7 +899,8 @@ the code, as below. The add-on's hooks don't use it yet: they still ask JAStudio
    - *Correction: no token.* The card server takes none: its pages, and its requests for card pages' links, are open to
      any process on this computer. A token on the new requests alone would guard nothing the pages don't show.
    - *Which JAStudio is the primary one is a hold on a file,* which the system lets go of however the process ends
-     (`ExclusiveHoldOnAFile`, as `CorpusCheckoutLock` holds a corpus checkout). A JAStudio stopped in the debugger
+     (`ExclusiveHoldOnAFile` then, Compze's `IProcessLock` since 2026-12-09, as `CorpusCheckoutLock` holds a corpus
+     checkout). A JAStudio stopped in the debugger
      is then never taken for one that runs.
 2. **The requests are endpoints on the card server, under `/anki/`, naming notes by JAStudio's ids:** the id
    `jas_note_id` holds, never Anki's. So they work for a JAStudio that hasn't read the study-notes, and with several.

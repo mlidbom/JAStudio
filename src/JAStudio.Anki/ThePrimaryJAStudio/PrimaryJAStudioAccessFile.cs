@@ -1,7 +1,8 @@
 using System;
 using System.IO;
 using System.Text.Json;
-using JAStudio.Core.SysUtils.IO;
+using Compze.Threading;
+using Compze.Threading.Interprocess;
 
 namespace JAStudio.Anki.ThePrimaryJAStudio;
 
@@ -11,9 +12,9 @@ namespace JAStudio.Anki.ThePrimaryJAStudio;
 /// </summary>
 /// <remarks>
 /// The first JAStudio to start of those that run is the primary one: a JAStudio becomes it as its card server starts (<see cref="TakeUnlessAnotherJAStudioIsIt"/>)<br/>
-/// unless another that still runs is, and it stops being it as it stops. Which JAStudio is the primary one is the hold on a file beside the access<br/>
-/// file (<see cref="ExclusiveHoldOnAFile"/>), which the system lets go of when the JAStudio's process ends, however it ends: so a JAStudio that ended<br/>
-/// without stopping, as one stopped in the debugger does, is never taken for one that runs.
+/// unless another that still runs is, and it stops being it as it stops. Which JAStudio is the primary one is the hold on a lock between processes<br/>
+/// (<see cref="IProcessLock"/>) whose file is beside the access file, which the system lets go of when the JAStudio's process ends, however it ends:<br/>
+/// so a JAStudio that ended without stopping, as one stopped in the debugger does, is never taken for one that runs.
 /// </remarks>
 /// <remarks>
 /// It mirrors the add-on's access file (<see cref="AnkisFunctions.OverHttp.AnkisHttpServerAccessFile"/>), and lies beside it. It holds no token:<br/>
@@ -30,8 +31,8 @@ public sealed class PrimaryJAStudioAccessFile(DirectoryInfo folder)
    /// <summary>The access file itself. The add-on names the same file (Python's <c>the_primary_jastudios_access_file_of_this_user</c>).</summary>
    public FileInfo File => new(Path.Combine(_folder.FullName, "primary-jastudio-access.json"));
 
-   /// <summary>The file whose hold makes a JAStudio the primary one.</summary>
-   string TheHoldsFile => Path.Combine(_folder.FullName, "primary-jastudio.lock");
+   /// <summary>The lock whose hold makes a JAStudio the primary one.</summary>
+   IProcessLock TheLock => IProcessLock.New(new FileInfo(Path.Combine(_folder.FullName, "primary-jastudio.lock")));
 
    /// <summary>
    /// Makes this JAStudio, whose card server listens on <paramref name="cardServersPort"/>, the primary JAStudio, and writes the access file,<br/>
@@ -40,7 +41,7 @@ public sealed class PrimaryJAStudioAccessFile(DirectoryInfo folder)
    public BeingThePrimaryJAStudio? TakeUnlessAnotherJAStudioIsIt(int cardServersPort)
    {
       _folder.Create();
-      if(ExclusiveHoldOnAFile.TakeUnlessAnotherProcessHasIt(TheHoldsFile) is not {} hold) return null;
+      if(TheLock.TryTake("being Anki's primary JAStudio", WaitTimeout.Zero) is not {} hold) return null;
 
       WriteWholeOrNotAtAll(new { port = cardServersPort, processId = Environment.ProcessId });
       return new BeingThePrimaryJAStudio(hold, File);

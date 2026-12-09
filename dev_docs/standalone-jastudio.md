@@ -70,8 +70,10 @@ Two JAStudios saving notes to one corpus checkout would each overwrite the other
 Anki, standalone or headless, holds the corpus checkout it works on for as long as it runs (`CorpusCheckoutLock`, in
 `CoreApp`), and one started on a checkout another holds refuses to start, saying so.
 
-The hold is a file beside the corpus checkout, `corpus.lock`, held open and shared with no one. The system
-deletes it when the process ends, however it ends, so a crash leaves no lock behind.
+The hold is a lock between processes, Compze's `IProcessLock`, on a file beside the corpus checkout, `corpus.lock`. The
+system lets go of it when the process ends, however it ends, so a crash leaves no lock behind. The file stays, with
+`corpus.lock.holder` beside it, which says which JAStudio held it last: a JAStudio refused the checkout names the one
+that holds it.
 
 ## Its MCP server
 

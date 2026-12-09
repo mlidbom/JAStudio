@@ -42,6 +42,7 @@
       <PackageReference Include="Compze.Teventive.MemoryImageStateStore" />
       <PackageReference Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" />
       <PackageReference Include="Compze.Threading" />
+      <PackageReference Include="Compze.Threading.Interprocess" />
       <PackageReference Include="Compze.Underscore" />
    </ItemGroup>
 

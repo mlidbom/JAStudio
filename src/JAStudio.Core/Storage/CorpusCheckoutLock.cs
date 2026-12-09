@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using Compze.Threading;
+using Compze.Threading.Interprocess;
 using JAStudio.Core.SysUtils.IO;
 
 namespace JAStudio.Core.Storage;
@@ -9,29 +11,31 @@ namespace JAStudio.Core.Storage;
 /// checkout, such as a standalone and a headless JAStudio started on the same source checkout, would each overwrite the other's edits.
 /// </summary>
 /// <remarks>
-/// The hold is a file beside the corpus checkout, named after it, such as <c>corpus.lock</c> beside <c>corpus</c>, which the JAStudio holds<br/>
-/// for as long as it runs (<see cref="ExclusiveHoldOnAFile"/>), so a crash leaves no lock behind.
+/// The hold is a lock between processes (<see cref="IProcessLock"/>) on a file beside the corpus checkout, named after it, such as <c>corpus.lock</c><br/>
+/// beside <c>corpus</c>, which the JAStudio holds for as long as it runs. The system lets go of it when the process ends, however it ends, so a crash<br/>
+/// leaves no hold behind. The file stays, with <c>corpus.lock.holder</c> beside it, which says which JAStudio held it last.
 /// </remarks>
 public sealed class CorpusCheckoutLock : IDisposable
 {
-   readonly ExclusiveHoldOnAFile _hold;
+   readonly IProcessLockHold _hold;
 
-   CorpusCheckoutLock(ExclusiveHoldOnAFile hold) => _hold = hold;
+   CorpusCheckoutLock(IProcessLockHold hold) => _hold = hold;
 
    /// <summary>Holds the corpus checkout in <paramref name="corpusCheckoutFolder"/>, or refuses when another JAStudio holds it.</summary>
    public static CorpusCheckoutLock On(string corpusCheckoutFolder)
    {
-      var lockFile = LockFileOf(corpusCheckoutFolder);
-      return new CorpusCheckoutLock(ExclusiveHoldOnAFile.TakeUnlessAnotherProcessHasIt(lockFile)
-                                 ?? throw new InvalidOperationException($"Another JAStudio works on the corpus checkout {corpusCheckoutFolder}, which it holds ({lockFile}): a standalone or a headless " +
-                                                                        "JAStudio. Two JAStudios would overwrite each other's edits, so close the other one first."));
+      var theLock = IProcessLock.New(LockFileOf(corpusCheckoutFolder));
+      return new CorpusCheckoutLock(theLock.TryTake($"working on the corpus checkout {corpusCheckoutFolder}", WaitTimeout.Zero)
+                                 ?? throw new InvalidOperationException($"Another JAStudio works on the corpus checkout {corpusCheckoutFolder}: a standalone or a headless JAStudio holds it " +
+                                                                        $"{theLock.LastHoldersDescription() ?? "and hasn't yet said which it is"}. Two JAStudios would overwrite " +
+                                                                        "each other's edits, so close the other one first."));
    }
 
    /// <summary>
-   /// The file beside <paramref name="corpusCheckoutFolder"/> that a JAStudio holds open while it works on it: beside the folder itself, with links<br/>
+   /// The file beside <paramref name="corpusCheckoutFolder"/> that a JAStudio holds while it works on it: beside the folder itself, with links<br/>
    /// followed, so that every JAStudio on a corpus checkout holds the same lock file, whichever path leads it there.
    /// </summary>
-   static string LockFileOf(string corpusCheckoutFolder) => new DirectoryInfo(corpusCheckoutFolder).TheFolderItself().FullName + ".lock";
+   static FileInfo LockFileOf(string corpusCheckoutFolder) => new(new DirectoryInfo(corpusCheckoutFolder).TheFolderItself().FullName + ".lock");
 
    /// <summary>Lets go of the corpus checkout, as the JAStudio stops.</summary>
    public void Dispose() => _hold.Dispose();
