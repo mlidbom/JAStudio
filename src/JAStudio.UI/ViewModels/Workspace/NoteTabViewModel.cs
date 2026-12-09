@@ -197,7 +197,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    }
 
    /// <summary>The right-click menu for the note on the page: the same one Anki shows for it.</summary>
-   public List<SpecMenuItem> NoteContextMenuSpec(string selection, string clipboard) =>
+   public IReadOnlyList<SpecMenuItem> NoteContextMenuSpec(string selection, string clipboard) =>
       new NoteContextMenu(_services).BuildContextMenuSpec(TheShownNote(), selection, clipboard);
 
    /// <summary>Ctrl+T: picks a tag through <paramref name="pickATagInADialog"/> and adds it to the note on the page.</summary>

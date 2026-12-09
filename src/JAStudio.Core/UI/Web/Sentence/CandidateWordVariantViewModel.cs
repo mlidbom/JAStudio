@@ -10,10 +10,10 @@ public class CandidateWordVariantViewModel
 {
    public CandidateWordVariant CandidateWord { get; }
    public bool IsDisplayWord { get; }
-   public List<MatchViewModel> Matches { get; }
-   public List<MatchViewModel> DisplayMatches { get; }
+   public IReadOnlyList<MatchViewModel> Matches { get; }
+   public IReadOnlyList<MatchViewModel> DisplayMatches { get; }
    public bool HasPerfectMatch { get; }
-   public List<MatchViewModel> PrimaryDisplayForms { get; }
+   public IReadOnlyList<MatchViewModel> PrimaryDisplayForms { get; }
 
    public CandidateWordVariantViewModel(CandidateWordVariant variant, Settings settings, VocabCollection vocab)
    {

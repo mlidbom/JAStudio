@@ -60,10 +60,10 @@ public class VocabSentenceViewModel
    public VocabNote Vocab { get; }
    public SentenceNote Sentence { get; }
    public ParsingResult Result { get; }
-   public List<VocabSentenceMatchViewModel> Matches { get; }
-   public List<VocabSentenceMatchViewModel> DisplayedMatches { get; }
+   public IReadOnlyList<VocabSentenceMatchViewModel> Matches { get; }
+   public IReadOnlyList<VocabSentenceMatchViewModel> DisplayedMatches { get; }
    public HashSet<SentenceNote> HighlightedSentences { get; }
-   public List<VocabSentenceMatchViewModel> ShadedMatches { get; }
+   public IReadOnlyList<VocabSentenceMatchViewModel> ShadedMatches { get; }
    public HashSet<EntityId> MatchedVocabIds { get; }
 
    public VocabSentenceViewModel(VocabNote vocabNote, SentenceNote sentenceNote)

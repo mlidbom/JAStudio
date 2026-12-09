@@ -20,7 +20,7 @@ public class WorkspaceMainMenu
 
    public WorkspaceMainMenu(Core.TemporaryServiceLocator services) => _services = services;
 
-   public List<SpecMenuItem> BuildMenuSpec(Func<string> getClipboardContent) =>
+   public IReadOnlyList<SpecMenuItem> BuildMenuSpec(Func<string> getClipboardContent) =>
    [
       SpecMenuItem.Submenu(ShortcutFinger.Home1("Config"),
                            new List<SpecMenuItem>

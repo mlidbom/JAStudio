@@ -21,7 +21,7 @@ public class MatchViewModel
    public string ParsedForm { get; }
    public string Answer { get; }
    public string VocabForm { get; }
-   public List<CompoundPartViewModel> CompoundParts { get; }
+   public IReadOnlyList<CompoundPartViewModel> CompoundParts { get; }
    public bool IsHighlighted { get; }
    public string Readings { get; }
    public string MetaTagsHtml { get; }
@@ -71,7 +71,7 @@ public class MatchViewModel
 
    public string MetaTagsString => string.Join(" ", MetaTagsList);
 
-   public List<string> MetaTagsList
+   public IReadOnlyList<string> MetaTagsList
    {
       get
       {
@@ -82,9 +82,9 @@ public class MatchViewModel
       }
    }
 
-   public List<string> IncorrectReasons => Match.FailureReasons.ToList();
+   public IReadOnlyList<string> IncorrectReasons => Match.FailureReasons;
 
-   public List<string> HidingReasons => Match.HidingReasons.ToList();
+   public IReadOnlyList<string> HidingReasons => Match.HidingReasons;
 
    /// <summary>Whether the breakdown displays the match as it is now: every match in edit mode, and otherwise those it's <see cref="IsDisplayedOutsideEditMode"/>.</summary>
    public bool IsDisplayed => _settings.ShowBreakdownInEditMode() || IsDisplayedOutsideEditMode;
@@ -107,7 +107,7 @@ public class MatchViewModel
 
    public bool ShowCompoundParts => CompoundParts.Any() && !_settings.ShowBreakdownInEditMode();
 
-   public List<string> Kanji
+   public IReadOnlyList<string> Kanji
    {
       get
       {

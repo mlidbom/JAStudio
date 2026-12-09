@@ -29,7 +29,7 @@ public class NoteContextMenu(TemporaryServiceLocator services)
    /// The right-click menu for <paramref name="note"/>, the note being shown.<br/>
    /// With no note shown, it holds only the actions on the selected text and the clipboard text.
    /// </summary>
-   public List<SpecMenuItem> BuildContextMenuSpec(JPNote? note, string selection, string clipboard) =>
+   public IReadOnlyList<SpecMenuItem> BuildContextMenuSpec(JPNote? note, string selection, string clipboard) =>
       note switch
       {
          VocabNote vocab => BuildVocabContextMenuSpec(vocab.Id, selection, clipboard),
@@ -38,7 +38,7 @@ public class NoteContextMenu(TemporaryServiceLocator services)
          _ => BuildGenericContextMenuSpec(selection, clipboard)
       };
 
-   public List<SpecMenuItem> BuildVocabContextMenuSpec(EntityId vocabId, string selection, string clipboard)
+   public IReadOnlyList<SpecMenuItem> BuildVocabContextMenuSpec(EntityId vocabId, string selection, string clipboard)
    {
       var vocab = _services.CoreApp.Collection.Vocab.WithIdOrNone(vocabId);
       if(vocab == null)
@@ -59,7 +59,7 @@ public class NoteContextMenu(TemporaryServiceLocator services)
       return menuItems;
    }
 
-   public List<SpecMenuItem> BuildKanjiContextMenuSpec(EntityId kanjiId, string selection, string clipboard)
+   public IReadOnlyList<SpecMenuItem> BuildKanjiContextMenuSpec(EntityId kanjiId, string selection, string clipboard)
    {
       var kanji = _services.CoreApp.Collection.Kanji.WithIdOrNone(kanjiId);
       if(kanji == null)
@@ -80,7 +80,7 @@ public class NoteContextMenu(TemporaryServiceLocator services)
       return menuItems;
    }
 
-   public List<SpecMenuItem> BuildSentenceContextMenuSpec(EntityId sentenceId, string selection, string clipboard)
+   public IReadOnlyList<SpecMenuItem> BuildSentenceContextMenuSpec(EntityId sentenceId, string selection, string clipboard)
    {
       var sentence = _services.CoreApp.Collection.Sentences.WithIdOrNone(sentenceId);
       if(sentence == null)
@@ -101,7 +101,7 @@ public class NoteContextMenu(TemporaryServiceLocator services)
       return menuItems;
    }
 
-   public List<SpecMenuItem> BuildGenericContextMenuSpec(string selection, string clipboard)
+   public IReadOnlyList<SpecMenuItem> BuildGenericContextMenuSpec(string selection, string clipboard)
    {
       var menuItems = new List<SpecMenuItem>();
 

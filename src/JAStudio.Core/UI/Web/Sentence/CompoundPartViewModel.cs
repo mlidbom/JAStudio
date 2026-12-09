@@ -40,7 +40,7 @@ public class CompoundPartViewModel
       MetaTagsString += IsHighlighted ? " highlighted" : "";
    }
 
-   public static List<CompoundPartViewModel> GetCompoundPartsRecursive(
+   public static IReadOnlyList<CompoundPartViewModel> GetCompoundPartsRecursive(
       MatchViewModel matchViewModel,
       VocabNote vocabNote,
       SentenceConfiguration config,

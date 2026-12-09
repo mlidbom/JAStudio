@@ -43,7 +43,7 @@ public sealed class TokenViewModel
    public string BaseForm => _token.BaseForm;
 
    /// <summary>What JAStudio's analysis says the token is, such as <c>masu_stem</c> or <c>godan_verb</c>, each that's true of it.</summary>
-   public List<string> TrueFlags => [.. Flags.Where(it => it.IsTrueOf(_token)).Select(it => it.Name)];
+   public IReadOnlyList<string> TrueFlags => [.. Flags.Where(it => it.IsTrueOf(_token)).Select(it => it.Name)];
 
    /// <summary>The <see cref="TrueFlags"/>, separated by commas.</summary>
    public string TrueFlagsListed => string.Join(", ", TrueFlags);
@@ -55,7 +55,7 @@ public sealed class TokenViewModel
    public bool IsJAStudiosOwn => _token is not JNToken;
 
    /// <summary>The tokenizer's four levels of parts of speech, from the broadest, each in Japanese and in English.</summary>
-   public List<TokenPartOfSpeech> PartsOfSpeech
+   public IReadOnlyList<TokenPartOfSpeech> PartsOfSpeech
    {
       get
       {

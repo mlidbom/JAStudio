@@ -19,13 +19,13 @@ public sealed class TokenTableViewModel
 
    public string Title { get; }
 
-   public List<TokenViewModel> Tokens { get; }
+   public IReadOnlyList<TokenViewModel> Tokens { get; }
 
    /// <summary>
    /// The tables of <paramref name="analysis"/>'s tokens: "Tokens", those the analysis works with, and "Unprocessed Tokens", the tokenizer's, when the<br/>
    /// analysis made some of its own from them, such as by splitting a token.
    /// </summary>
-   public static List<TokenTableViewModel> Of(TextAnalysis analysis)
+   public static IReadOnlyList<TokenTableViewModel> Of(TextAnalysis analysis)
    {
       var tokens = analysis.PreProcessedTokens.ToList();
       return tokens.Any(it => it is not JNToken)
