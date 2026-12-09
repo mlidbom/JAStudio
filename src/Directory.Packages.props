@@ -16,13 +16,13 @@
       <PackageVersion Include="Compze.DependencyInjection.Microsoft" Version="0.11.1-alpha" />
       <PackageVersion Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" Version="0.6.0-alpha" />
       <PackageVersion Include="Compze.Internals.Logging" Version="0.11.1-alpha" />
-      <PackageVersion Include="Compze.Internals.SystemCE" Version="0.25.0-internal" />
+      <PackageVersion Include="Compze.Internals.SystemCE" Version="0.26.0-internal" />
       <PackageVersion Include="Compze.Must" Version="0.15.0-alpha" />
-      <PackageVersion Include="Compze.Serialization.SystemTextJson" Version="0.7.0-alpha" />
+      <PackageVersion Include="Compze.Serialization.SystemTextJson" Version="0.7.1-alpha" />
       <PackageVersion Include="Compze.Tessaging" Version="0.40.1-alpha" />
-      <PackageVersion Include="Compze.Teventive" Version="0.20.1-alpha" />
-      <PackageVersion Include="Compze.Teventive.MemoryImageStateStore" Version="0.20.1-alpha" />
-      <PackageVersion Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" Version="0.4.11-alpha" />
+      <PackageVersion Include="Compze.Teventive" Version="0.21.0-alpha" />
+      <PackageVersion Include="Compze.Teventive.MemoryImageStateStore" Version="0.20.2-alpha" />
+      <PackageVersion Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" Version="0.4.12-alpha" />
       <PackageVersion Include="Compze.Threading" Version="0.24.1-alpha" />
       <PackageVersion Include="Compze.Threading.Interprocess" Version="0.24.1-alpha" />
       <PackageVersion Include="Compze.Underscore" Version="0.6.1-beta" />
