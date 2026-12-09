@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T09:07:03.758Z
+  modified: 2026-12-09T11:44:25.093Z
 ---
 
 **Done, 2026-12-09:** each stored match has `LengthInTheSentence`, and the cards highlight by it. The haigent
@@ -18,9 +18,12 @@ its old load caches, pushed, recorded the pointer in fe0fa3c5b, and checked his 
 **Git on 49k files is slow here:** `git add -A` took 6 min 15 s (Defender, machine-manager thinks); the rebuild itself
 a minute.
 
-**Open, asked on the topic at 10:08, recommending yes:** `VocabSentenceMatchViewModel.ShadedBy` and `YieldsTo` compare
-with `<=` against an EndIndex past the last character, so a word only touching another counts as covered by it. A fix
-changes what some cards shade; a haigent on his yes, no corpus change needed.
+**Open, asked on the topic at 10:08, explained again at 12:45 on his request, recommending yes:**
+`VocabSentenceMatchViewModel.YieldsTo` compares with `<=` against an EndIndex past the last character, so the displayed
+word right after a hidden vocab is greyed as the word it "gave way to": 68,101 of 244,819 shaded sentence entries on
+vocab cards, such as に after 返事 in 「…お返事に満足…」. `ShadedBy` has the same comparison but changes nothing in the
+corpus (I first told him wrongly that it did, and corrected it). Script:
+`C:\Dev\AgentTMP\a43b85ab\touching-words-on-the-cards.py <corpus>`. A haigent on his yes; no corpus change.
 
 **Left at the code for him:** a `review:` at `VocabMatch.StartIndexInternal`: a vocab whose question is longer than
 its form (んでください) is placed with the extra part for でください and without for で下さい. And
