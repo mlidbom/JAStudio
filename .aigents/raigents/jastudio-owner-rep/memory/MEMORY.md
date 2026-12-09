@@ -8,4 +8,4 @@
 - [LF line endings for JAStudio](lf-line-endings-for-jastudio.md) — source repo LF since 2026-12-09 (90110c0e0); corpus repo LF too since 2026-12-10 (575601d34ad), as Compze's serializer writes LF
 - [Compze SystemCE 0.24 upgrade](compze-systemce-0-24-upgrade.md) — done 2026-12-10 with the corpus to LF (3b80d2236); next: Teventive 0.21 tevent analyzers, not started
 - [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — a chance byte match in a branch build, settled: main's build is clean; MpCmdRun -DisableRemediation scans without removing
-- [Lower case on purpose haigent](lower-case-on-purpose-haigent.md) — queued at machine-manager 2026-12-10 00:30; start it with its brief when it says; CA1308 back on with SystemCE 0.26
+- [Lower case on purpose haigent](lower-case-on-purpose-haigent.md) — at work since 2026-12-10 00:40 (aigent:2b0168f9…); await its report, then post on f25532c9, update the warnings list, tell machine-manager
