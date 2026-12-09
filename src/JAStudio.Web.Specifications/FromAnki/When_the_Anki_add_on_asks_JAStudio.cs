@@ -27,7 +27,7 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
    readonly CollectionFactory.AppScope _appScope = CollectionFactory.InjectCollectionWithSelectData(DataNeeded.Kanji | DataNeeded.Vocabulary);
    readonly NoteLinkOpenerThatRecordsRequests _noteLinkOpener = new();
    readonly WorkspaceTogglesThatRecordRequests _workspaceToggles = new();
-   readonly HttpClient _http = new(new HttpClientHandler { AllowAutoRedirect = false });
+   readonly HttpClient _http = new(new HttpClientHandler { AllowAutoRedirect = false, CheckCertificateRevocationList = true });
    readonly CardServer _server;
    readonly INoteReference<VocabNote> _vocabReference;
    VocabNote Vocab => _vocabReference.Current;

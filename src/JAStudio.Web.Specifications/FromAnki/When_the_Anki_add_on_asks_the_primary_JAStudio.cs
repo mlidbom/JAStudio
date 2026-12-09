@@ -96,6 +96,7 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
                       .GetProperty("answer").GetString()!;
          using var handler = new HttpClientHandler();
          handler.AllowAutoRedirect = false;
+         handler.CheckCertificateRevocationList = true;
          using var http = new HttpClient(handler);
          using var request = new HttpRequestMessage(HttpMethod.Get, address);
          _theAddressAnswered = http.Send(request);
