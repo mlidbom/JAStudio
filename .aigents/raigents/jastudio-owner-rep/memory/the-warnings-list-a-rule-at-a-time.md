@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T17:46:56.617Z
+  modified: 2026-12-09T18:40:21.113Z
 ---
 
 **How it works:** JAStudio builds at `latest-all`, and `full-build.ps1` and CI's last step refuse any warning; nothing
@@ -16,7 +16,7 @@ its line is gone. The cross-fproj strategy is tooling-with-magnus's topic af736f
 
 **Topics:** 48b0b8be3ab64039aaa34625eb1c9f58 held Magnus's six calls, all done, and he tagged it closed at 08:57.
 f500bc6e8d41449f8dcb13da8a8daca8 (opened 09:28) he closed at 09:36 too. Each new report or call opens a new topic,
-linked from the last; the latest is fd679fab703346d3a7c6fcd33a611a0d.
+linked from the last; the latest is cd927fdba6ec4fc79aeb07ad1fd23d78.
 
 **Done (2026-12-09):** disposal rules (56c685e3d); CA2007 via `caf()` (142b13708); his six calls (79c1b7730,
 dac2adfe1, 56bac9519); CA1051, the specifications' fields to properties (a3edf12f2); CA1002, read-only lists
@@ -55,13 +55,9 @@ recommending off for good): CA1826 (9, `.FirstOrDefault()` on lists) and CA1031 
 asks for). On his answer I edit `.editorconfig` myself: move each line to the off-for-good section with its reason
 (CA1826 for CA1860's reason). Then the list is empty, and this memory can shrink to how it works.
 
-**At work, on machine-manager's go:** `heap-census-flake`, `aigent:f576c202101a4dc7ae4dd35cb5c06524`, started 18:19:
-the MCP's `When_describing_what_the_heap_holds` undercounts under load (6+ failures, 3 on 2026-12-09); find the cause,
-fix it in `HeapCensus` if the tool undercounts too. Brief `C:\Dev\AgentTMP\a43b85ab\heap-census-flake-brief.md`. Its
-looped runs ask machine-manager each time; machine-manager arranges the load. last-warnings put CA1823 pragmas around
-its two static fields, so its rebase may conflict there. Report it on a new topic linked from fd679fab; tell
-machine-manager when it ends. The account's five-hour limit was forecast at 18:32 to run out at 21:19, resetting
-22:39: if it stops, bring it back then with Peers' `resume_aigent`.
+**Done 19:40:** `heap-census-flake` (main 47ca67458): a GC during the snapshot made the census undercount, for Claude
+too; it now holds off collections while snapshotting. Reported on cd927fdba6ec4fc79aeb07ad1fd23d78; machine-manager
+told. No haigent of mine at work now.
 
 **Left at the code:** a `bug:` at `CoreAppHost.StartedWith`, a host whose start fails is never disposed.
 
