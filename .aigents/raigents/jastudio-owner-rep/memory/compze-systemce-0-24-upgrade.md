@@ -44,3 +44,4 @@ machine-manager it ended.
 - Defender: the merge plan is build on main and scan ([[defender-flags-the-discovery-dll]]). The corpus check needs a
   headless JAStudio not built in the haigent's worktree (its bytes are the flagged ones): mine to arrange after
   Magnus's answer on 193db455, perhaps from the `headless-corpus` worktree or a fresh one.
+- 23:45: the Must change is committed on the branch, `c280b4cca`; the branch head, holding. Full Definition of Done at the end.
