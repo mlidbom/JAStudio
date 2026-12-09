@@ -1,6 +1,6 @@
 ---
 name: compze-systemce-0-24-upgrade
-description: "Haigent jastudio-compze-systemce-0-24 queued third at machine-manager (2026-12-09 23:09): upgrade to SystemCE 0.24 and its patch set, resolve 5 todo:compze: StringCE, GetHashCodeOrdinal rename; brief in C:/Dev/AgentTMP/a43b85ab/brief-compze-systemce-0-24.md"
+description: "Haigent jastudio-compze-systemce-0-24 at work since 2026-12-09 23:26 (aigent:c010c7ef0f844ad497601bee3c984193): upgrade to SystemCE 0.24 and its patch set, resolve 5 todo:compze: StringCE, GetHashCodeOrdinal rename; brief in C:/Dev/AgentTMP/a43b85ab/brief-compze-systemce-0-24.md"
 metadata:
   node_type: memory
   type: project
@@ -12,7 +12,8 @@ metadata:
 JAStudio's two wishes, which Magnus had okayed on 23accbf92b544f3a846bf51a59437c0d and 2e5acf5e82244915aeeaab7d1735ae07.
 No reply is owed to it.
 
-**State:** machine-manager queued the haigent third at 23:09 and will say when it may start. Its full build,
+**State:** started 23:26 on machine-manager's place, at `aigent:c010c7ef0f844ad497601bee3c984193`, worktree
+`C:/Dev/JAStudio.worktrees/jastudio-compze-systemce-0-24`. Wait for its report. Its full build,
 specifications run and corpus rebuild each ask machine-manager first. Start it with Peers' `start_aigent`, name
 `jastudio-compze-systemce-0-24`, task = the brief in `C:/Dev/AgentTMP/a43b85ab/brief-compze-systemce-0-24.md`, topics
 23accbf9... and 2e5acf5e....
