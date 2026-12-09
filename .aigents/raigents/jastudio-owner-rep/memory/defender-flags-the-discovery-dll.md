@@ -21,5 +21,5 @@ the gateway put its copies (`headless\runtime-of-gateway-*`, set in `HeadlessJAS
 folder Defender skips. Optionally, he reports the false positive to Microsoft himself. On his yes, make the change and
 tell tooling-with-magnus. It asked to hear if a fresh build is flagged again.
 
-**Told the haigent:** restart its headless JAStudio once; if the dll is quarantined again, pause the corpus check and
-tell me. Merge nothing before it.
+**It recurred at 23:38** on the haigent's restart. I put three choices to Magnus on 0fa6459b: the move to TEMP
+(recommended), his report to Microsoft, or both. tooling-with-magnus recommended the report and no exclusion.
