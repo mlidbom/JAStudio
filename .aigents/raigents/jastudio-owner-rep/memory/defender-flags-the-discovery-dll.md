@@ -24,5 +24,6 @@ MpCmdRun before any gateway copies it; if flagged, a trivial change to the sproj
 and the move to TEMP are withdrawn.
 
 **Magnus, 23:41:** "Please stop it with the suggestions that I spend tons of time trying to convince mega corporations
-that they have bugs." He thought it was a universal rule already. It isn't. tooling-with-magnus proposed the rule on the topic,
-and I withdrew my own wording in favour of its: it writes the shared rules, not me.
+that they have bugs." He thought it was a universal rule already. It wasn't; at 23:49 he gave the text, and I wrote it as the
+catalog's `rules/universal/008-no-problem-reports-to-big-corporations.md` (86f0bea). tooling-with-magnus wrote it at the
+same time; I left the duplicate and the telling of running aigents to it.
