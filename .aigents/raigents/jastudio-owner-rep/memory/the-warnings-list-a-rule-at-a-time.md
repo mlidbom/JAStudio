@@ -1,6 +1,6 @@
 ---
 name: the-warnings-list-a-rule-at-a-time
-description: "JAStudio at latest-all, 0 warnings; haigents work the OFF ONLY UNTIL FIXED list a rule at a time; progress and calls for Magnus on topic f500bc6e8d41449f8dcb13da8a8daca8; one call open: lowercasing (CA1308) off for good"
+description: "JAStudio at latest-all, 0 warnings; haigents work the OFF ONLY UNTIL FIXED list a rule at a time; progress and calls for Magnus on topic f500bc6e8d41449f8dcb13da8a8daca8; lowercasing (CA1308) off for good by his decision"
 metadata:
   node_type: memory
   type: project
@@ -21,7 +21,7 @@ Progress and new calls go on **f500bc6e8d41449f8dcb13da8a8daca8**, opened 2026-1
 dac2adfe1, 56bac9519); CA1051, the specifications' fields to properties (a3edf12f2); CA1002, read-only lists
 (fd1f2b1f7: also deleted the unused EnglishDictionary and JsonReader). New snames from these wait for his naming pass.
 
-**Open call, asked on f500bc6e 09:28, recommending yes:** CA1308 (uppercase over lowercase, 24) off for good: they
+**Decided on f500bc6e 09:33, "yes", done in cc7c72973:** CA1308 (uppercase over lowercase, 24) off for good: they
 lowercase file extensions, HTML names, romaji, key gestures and the stored voice gender.
 
 **Queued with machine-manager (09:27), behind four others:**
