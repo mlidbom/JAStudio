@@ -31,7 +31,7 @@ public class KanjiSpec : IEquatable<KanjiSpec>
 
    public override int GetHashCode() => Question.GetHashCode();
 
-   public static readonly List<KanjiSpec> TestKanjiList =
+   public static readonly IReadOnlyList<KanjiSpec> TestKanjiList =
    [
       new("病", "illness", "<primary>びょう</primary>", "<primary>や</primary>, <primary>やまい</primary>"),
       new("品", "goods | elegance", "<primary>ひん</primary>", "<primary>しな</primary>"),

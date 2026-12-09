@@ -23,7 +23,7 @@ public class by_having_audio : NoteSearchSpecification
 
    public class for_notes_that_have_audio : by_having_audio
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public for_notes_that_have_audio() => _found = QuestionsOfTheNotesFoundBy(NoteProperties.HasAudio.Is(true));
 
       [XF] public void the_sentence_with_tts_audio_and_the_vocab_with_a_recording_are_found() => _found.Must().SequenceEqual(InOrdinalOrder(SentenceAboutSchool, VocabToGo));
@@ -31,7 +31,7 @@ public class by_having_audio : NoteSearchSpecification
 
    public class for_notes_that_have_no_audio : by_having_audio
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public for_notes_that_have_no_audio() => _found = QuestionsOfTheNotesFoundBy(NoteProperties.HasAudio.Is(false));
 
       [XF] public void the_sentence_without_audio_and_the_kanji_are_found() => _found.Must().SequenceEqual(InOrdinalOrder(SentenceAboutHome, KanjiGo));

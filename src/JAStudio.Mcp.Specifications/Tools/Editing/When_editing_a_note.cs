@@ -39,7 +39,7 @@ public class When_editing_a_note : McpServerSpecification
    /// <summary>The vocab as its file holds it.</summary>
    protected VocabNote VocabStored() => GetService<NoteSerializer>().DeserializeVocab(TheStoredFileOf(Vocab));
 
-   protected List<ParsedMatch> TheSentencesParsedWords() => [.. Sentence.GetParsingResult().ParsedWords];
+   protected IReadOnlyList<ParsedMatch> TheSentencesParsedWords() => [.. Sentence.GetParsingResult().ParsedWords];
 
    public class of_a_vocab_writing_its_readings_its_answer_and_its_yield_last_token_rule : When_editing_a_note
    {
@@ -76,7 +76,7 @@ public class When_editing_a_note : McpServerSpecification
 
    public class of_a_vocab_making_it_a_poison_word : When_editing_a_note
    {
-      readonly List<ParsedMatch> _theSentencesParsedWordsBefore;
+      readonly IReadOnlyList<ParsedMatch> _theSentencesParsedWordsBefore;
 
       public of_a_vocab_making_it_a_poison_word()
       {
@@ -173,7 +173,7 @@ public class When_editing_a_note : McpServerSpecification
 
    public class of_a_sentence_marking_the_vocab_an_incorrect_match : When_editing_a_note
    {
-      readonly List<ParsedMatch> _theSentencesParsedWordsBefore;
+      readonly IReadOnlyList<ParsedMatch> _theSentencesParsedWordsBefore;
       readonly NoteEdit _edit;
 
       public of_a_sentence_marking_the_vocab_an_incorrect_match()

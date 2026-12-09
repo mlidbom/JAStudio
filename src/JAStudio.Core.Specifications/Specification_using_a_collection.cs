@@ -93,7 +93,7 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
    protected VocabNote CreateVocab(string question, string answer, params string[] readings) =>
       VocabNote.Create(NoteServices, question, answer, readings);
 
-   protected VocabNote CreateVocab(string question, string answer, List<string> readings, List<string> forms) =>
+   protected VocabNote CreateVocab(string question, string answer, IReadOnlyList<string> readings, IEnumerable<string> forms) =>
       VocabNote.Create(NoteServices, question, answer, readings, forms);
 
    /// <summary>Creates a kanji with the readings <paramref name="onReadings"/> and <paramref name="kunReadings"/>, each written in the <see cref="KanjiReadingsNotation"/>.</summary>

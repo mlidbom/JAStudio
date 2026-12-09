@@ -25,7 +25,7 @@ public abstract class When_filling_a_vocabs_parts_of_speech_from_the_dictionary 
    }
 
    /// <summary>The names of the vocab's parts of speech, in alphabetical order.</summary>
-   protected List<string> Names => [.. _vocab.PartsOfSpeech.All().Select(it => it.Name)];
+   protected IReadOnlyList<string> Names => [.. _vocab.PartsOfSpeech.All().Select(it => it.Name)];
 
    public class for_a_transitive_godan_verb() : When_filling_a_vocabs_parts_of_speech_from_the_dictionary("書く", "かく")
    {

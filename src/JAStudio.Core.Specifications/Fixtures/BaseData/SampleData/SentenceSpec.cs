@@ -25,7 +25,7 @@ public class SentenceSpec : IEquatable<SentenceSpec>
 
    public override int GetHashCode() => Question.GetHashCode();
 
-   public static readonly List<SentenceSpec> TestSentenceList =
+   public static readonly IReadOnlyList<SentenceSpec> TestSentenceList =
    [
       new("な何をそんなに一生懸命探しているんですか", "Wh-What are you searching for so desperately?"),
       new("ついに素晴らしい女性に逢えた。", "I was finally able to meet a wonderful woman."),

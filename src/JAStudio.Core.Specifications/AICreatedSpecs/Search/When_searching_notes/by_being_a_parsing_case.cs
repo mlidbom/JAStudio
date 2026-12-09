@@ -16,7 +16,7 @@ public class by_being_a_parsing_case : NoteSearchSpecification
 
    public class for_notes_that_are_parsing_cases : by_being_a_parsing_case
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public for_notes_that_are_parsing_cases() => _found = QuestionsOfTheNotesFoundBy(NoteProperties.ParsingCase.Is(true));
 
       [XF] public void only_the_sentence_marked_as_a_parsing_case_is_found() => _found.Must().SequenceEqual([SentenceAboutHome]);
@@ -24,7 +24,7 @@ public class by_being_a_parsing_case : NoteSearchSpecification
 
    public class for_notes_that_are_not_parsing_cases : by_being_a_parsing_case
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public for_notes_that_are_not_parsing_cases() => _found = QuestionsOfTheNotesFoundBy(NoteProperties.ParsingCase.Is(false));
 
       [XF] public void every_other_note_is_found() => _found.Must().SequenceEqual(InOrdinalOrder(SentenceAboutSchool, VocabToGo, KanjiGo));

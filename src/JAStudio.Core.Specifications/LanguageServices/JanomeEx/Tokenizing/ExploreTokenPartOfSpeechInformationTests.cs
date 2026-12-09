@@ -18,7 +18,7 @@ public class ExploreTokenPartOfSpeechInformationTests : IDisposable
 
    [Theory]
    [MemberData(nameof(GetTokenTestData))]
-   public void IdentifySomethingWords(string sentence, List<JNToken> expectedTokens)
+   public void IdentifySomethingWords(string sentence, IReadOnlyList<JNToken> expectedTokens)
    {
       var tokenized = _tokenizer.Tokenize(sentence);
       Assert.Equal(expectedTokens, tokenized.Tokens);
