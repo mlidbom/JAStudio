@@ -24,11 +24,10 @@ dac2adfe1, 56bac9519); CA1051, the specifications' fields to properties (a3edf12
 **Decided on f500bc6e 09:33, "yes", done in cc7c72973:** CA1308 (uppercase over lowercase, 24) off for good: they
 lowercase file extensions, HTML names, romaji, key gestures and the stored voice gender.
 
-**Queued with machine-manager (09:27), behind four others:**
-- `jastudio-compze-upgrade` ([[jastudio-compze-upgrade-haigent]]);
-- `string-comparison-warnings`, CA1307, CA1305, CA1847, CA1304 and CA1862 together (139), brief
-  `C:\Dev\AgentTMP\a43b85ab\string-comparison-and-culture-warnings-brief.md`; leaves CA1308 alone.
-- Start each with its brief verbatim and no topic, when machine-manager says; tell it when each ends.
+**At work:** `string-comparison-warnings`, CA1307, CA1305, CA1847, CA1304 and CA1862 together (139), brief
+`C:\Dev\AgentTMP43b85ab\string-comparison-and-culture-warnings-brief.md`, started 13:23 with no topic at
+`aigent:802ccd83e7c540ff9e54f8e2ee50032f`. It asks machine-manager before its run of the specifications. Waiting for
+its report; tell machine-manager when it ends; report to Magnus on a new topic.
 
 **Later:** a rename sweep of 135 private properties in the specifications named like fields (`_vocab =>
 _vocabReference.Current`), grep `grep -rnE "^\s+(private )?[A-Z][A-Za-z0-9]*(<[^>]*>)?\?? _[a-zA-Z0-9]+ =>" src
