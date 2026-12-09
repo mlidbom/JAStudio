@@ -12,9 +12,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.TextToSpeech;
 public class When_choosing_the_text_tts_speaks_for_a_note : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
    readonly INoteReference<SentenceNote> _sentenceReference;
-   SentenceNote _sentence => _sentenceReference.Current;
+   SentenceNote Sentence => _sentenceReference.Current;
 
    public When_choosing_the_text_tts_speaks_for_a_note()
    {
@@ -27,6 +27,6 @@ public class When_choosing_the_text_tts_speaks_for_a_note : SpecificationStartin
    [XF] public void a_vertical_bar_is_removed() => IHasTextToSpeechAudio.SpeakableTextOf("食べ|る").Must().Be("食べる");
    [XF] public void the_ends_are_trimmed() => IHasTextToSpeechAudio.SpeakableTextOf(" 行く ").Must().Be("行く");
 
-   [XF] public void a_vocab_speaks_its_question_cleaned() => _vocab.TextToSpeak.Must().Be("について");
-   [XF] public void a_sentence_speaks_its_question() => _sentence.TextToSpeak.Must().Be("家に帰る");
+   [XF] public void a_vocab_speaks_its_question_cleaned() => Vocab.TextToSpeak.Must().Be("について");
+   [XF] public void a_sentence_speaks_its_question() => Sentence.TextToSpeak.Must().Be("家に帰る");
 }

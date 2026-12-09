@@ -14,35 +14,35 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_vocab_is_cloned_to_one_of_its_forms : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
 
    public When_a_vocab_is_cloned_to_one_of_its_forms() => _vocabReference = CreateVocab("それなり", "as-it-is", "それなり").Reference();
 
    public class that_is_decided_as_usually_written_in_kana : When_a_vocab_is_cloned_to_one_of_its_forms
    {
       readonly INoteReference<VocabNote> _cloneReference;
-      VocabNote _clone => _cloneReference.Current;
+      VocabNote Clone => _cloneReference.Current;
 
       public that_is_decided_as_usually_written_in_kana()
       {
-         _vocab.Edit(it => it.UsuallyWrittenInKana.Decide(UsuallyWrittenInKanaDecision.Yes));
-         _cloneReference = _vocab.Cloner.CloneToForm("其れなり").Vocab.Reference();
+         Vocab.Edit(it => it.UsuallyWrittenInKana.Decide(UsuallyWrittenInKanaDecision.Yes));
+         _cloneReference = Vocab.Cloner.CloneToForm("其れなり").Vocab.Reference();
       }
 
-      [XF] public void the_clone_is_decided_as_usually_written_in_kana() => _clone.UsuallyWrittenInKana.Decision.Must().Be(UsuallyWrittenInKanaDecision.Yes);
+      [XF] public void the_clone_is_decided_as_usually_written_in_kana() => Clone.UsuallyWrittenInKana.Decision.Must().Be(UsuallyWrittenInKanaDecision.Yes);
    }
 
    public class that_is_decided_as_not_usually_written_in_kana : When_a_vocab_is_cloned_to_one_of_its_forms
    {
       readonly INoteReference<VocabNote> _cloneReference;
-      VocabNote _clone => _cloneReference.Current;
+      VocabNote Clone => _cloneReference.Current;
 
       public that_is_decided_as_not_usually_written_in_kana()
       {
-         _vocab.Edit(it => it.UsuallyWrittenInKana.Decide(UsuallyWrittenInKanaDecision.No));
-         _cloneReference = _vocab.Cloner.CloneToForm("其れなり").Vocab.Reference();
+         Vocab.Edit(it => it.UsuallyWrittenInKana.Decide(UsuallyWrittenInKanaDecision.No));
+         _cloneReference = Vocab.Cloner.CloneToForm("其れなり").Vocab.Reference();
       }
 
-      [XF] public void the_clone_is_decided_as_not_usually_written_in_kana() => _clone.UsuallyWrittenInKana.Decision.Must().Be(UsuallyWrittenInKanaDecision.No);
+      [XF] public void the_clone_is_decided_as_not_usually_written_in_kana() => Clone.UsuallyWrittenInKana.Decision.Must().Be(UsuallyWrittenInKanaDecision.No);
    }
 }

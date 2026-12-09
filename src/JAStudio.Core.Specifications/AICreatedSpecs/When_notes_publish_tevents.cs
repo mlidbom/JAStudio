@@ -128,7 +128,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
    public class given_a_kanji_in_the_collection : When_notes_publish_tevents
    {
       readonly INoteReference<KanjiNote> _kanjiReference;
-      KanjiNote _kanji => _kanjiReference.Current;
+      KanjiNote Kanji => _kanjiReference.Current;
 
       public given_a_kanji_in_the_collection() => _kanjiReference = CreateKanji("走", "run", "ソウ", "はし.る").Reference();
 
@@ -136,7 +136,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
       protected IReadOnlyList<INoteTevent> TheTeventsPublishedAs(Action<KanjiNote> change)
       {
          List<INoteTevent> published = [];
-         _kanji.Edit(it =>
+         Kanji.Edit(it =>
          {
             using var _ = ((ITaggregate)it).TeventStream.Subscribe(tevent => published.Add((INoteTevent)tevent.Tevent));
             change(it);
@@ -153,7 +153,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_its_corpus_answer_was_updated_to_the_new_answer_trimmed() =>
             _published.Must().Satisfy(it => it is [IKanjiTevent.PropertyUpdated.CorpusAnswer { CorpusAnswer: "run | dash" }]);
 
-         [XF] public void the_committed_kanji_has_the_new_answer() => _kanji.CorpusAnswer.Must().Be("run | dash");
+         [XF] public void the_committed_kanji_has_the_new_answer() => Kanji.CorpusAnswer.Must().Be("run | dash");
       }
 
       public class when_its_source_answer_is_changed : given_a_kanji_in_the_collection
@@ -165,7 +165,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_its_source_answer_was_updated_to_the_new_answer_trimmed() =>
             _published.Must().Satisfy(it => it is [IKanjiTevent.SourceData.PropertyUpdated.Answer { Answer: "running" }]);
 
-         [XF] public void the_committed_kanji_has_the_new_source_answer() => _kanji.SourceData.Answer.Must().Be("running");
+         [XF] public void the_committed_kanji_has_the_new_source_answer() => Kanji.SourceData.Answer.Must().Be("running");
       }
 
       public class when_an_on_reading_is_added_in_katakana : given_a_kanji_in_the_collection
@@ -177,7 +177,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_its_on_readings_with_the_new_one_last_in_hiragana_and_secondary() =>
             _published.Must().Satisfy(it => it is [IKanjiTevent.Readings.PropertyUpdated.On { On: [_, { Kana: "しゅ", IsPrimary: false }] }]);
 
-         [XF] public void the_committed_kanji_has_it() => _kanji.Readings.On.AllKana().Must().SequenceEqual(["そう", "しゅ"]);
+         [XF] public void the_committed_kanji_has_it() => Kanji.Readings.On.AllKana().Must().SequenceEqual(["そう", "しゅ"]);
 
          public class and_then_made_primary : when_an_on_reading_is_added_in_katakana
          {
@@ -199,7 +199,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_its_images() =>
             _published.Must().Satisfy(it => it is [IKanjiTevent.PropertyUpdated.Images { Images: [{ FileName: "run.png" }] }]);
 
-         [XF] public void the_committed_kanji_has_it() => _kanji.Images.All.Must().SequenceEqual([new ImageReference("run.png")]);
+         [XF] public void the_committed_kanji_has_it() => Kanji.Images.All.Must().SequenceEqual([new ImageReference("run.png")]);
       }
 
       public class when_it_is_given_the_same_radical_twice : given_a_kanji_in_the_collection
@@ -215,7 +215,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void each_publishes_the_radicals_it_has_in_their_order() =>
             _published.Must().Satisfy(it => it is [IKanjiTevent.PropertyUpdated.Radicals { Radicals: ["土"] }, IKanjiTevent.PropertyUpdated.Radicals { Radicals: ["土", "土"] }]);
 
-         [XF] public void the_committed_kanji_has_it_twice() => _kanji.Radicals.All.Must().SequenceEqual(["土", "土"]);
+         [XF] public void the_committed_kanji_has_it_twice() => Kanji.Radicals.All.Must().SequenceEqual(["土", "土"]);
       }
 
       public class when_a_vocab_is_made_its_last_primary_vocab : given_a_kanji_in_the_collection
@@ -227,7 +227,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_its_primary_vocab() =>
             _published.Must().Satisfy(it => it is [IKanjiTevent.PropertyUpdated.PrimaryVocab primaryVocab] && primaryVocab.PrimaryVocab.SequenceEqual([new WordReference("走る")]));
 
-         [XF] public void the_committed_kanji_has_it() => _kanji.PrimaryVocab.Words.Must().SequenceEqual([new WordReference("走る")]);
+         [XF] public void the_committed_kanji_has_it() => Kanji.PrimaryVocab.Words.Must().SequenceEqual([new WordReference("走る")]);
 
          public class and_then_made_its_last_again : when_a_vocab_is_made_its_last_primary_vocab
          {
@@ -248,7 +248,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_the_kanji_was_added_with_the_kanji_it_has_a_similar_meaning_to() =>
             _published.Must().Satisfy(it => it is [IKanjiTevent.PropertyUpdated.SimilarMeaning.Added { Kanji: "駆", SimilarMeaning: ["駆"] }]);
 
-         [XF] public void the_committed_kanji_has_it() => _kanji.SimilarMeaning.Kanji.Must().SequenceEqual(["駆"]);
+         [XF] public void the_committed_kanji_has_it() => Kanji.SimilarMeaning.Kanji.Must().SequenceEqual(["駆"]);
 
          public class and_then_the_same_kanji_again : when_it_is_given_a_kanji_of_similar_meaning_that_has_no_note
          {
@@ -264,7 +264,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
    public class given_a_sentence_in_the_collection : When_notes_publish_tevents
    {
       readonly INoteReference<SentenceNote> _sentenceReference;
-      SentenceNote _sentence => _sentenceReference.Current;
+      SentenceNote Sentence => _sentenceReference.Current;
 
       public given_a_sentence_in_the_collection() => _sentenceReference = CreateSentence("家に帰る").Reference();
 
@@ -272,7 +272,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
       protected IReadOnlyList<INoteTevent> TheTeventsPublishedAs(Action<SentenceNote> change)
       {
          List<INoteTevent> published = [];
-         _sentence.Edit(it =>
+         Sentence.Edit(it =>
          {
             using var _ = ((ITaggregate)it).TeventStream.Subscribe(tevent => published.Add((INoteTevent)tevent.Tevent));
             change(it);
@@ -289,7 +289,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_its_corpus_answer_was_updated_to_the_new_answer_trimmed() =>
             _published.Must().Satisfy(it => it is [ISentenceTevent.PropertyUpdated.CorpusAnswer { CorpusAnswer: "I go home." }]);
 
-         [XF] public void the_committed_sentence_has_the_new_answer() => _sentence.CorpusAnswer.Must().Be("I go home.");
+         [XF] public void the_committed_sentence_has_the_new_answer() => Sentence.CorpusAnswer.Must().Be("I go home.");
       }
 
       public class when_it_is_reparsed_to_the_result_it_has : given_a_sentence_in_the_collection
@@ -298,7 +298,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
 
          public when_it_is_reparsed_to_the_result_it_has()
          {
-            _sentence.Edit(it => it.UpdateParsedWords(force: true));
+            Sentence.Edit(it => it.UpdateParsedWords(force: true));
             _published = TheTeventsPublishedAs(it => it.UpdateParsedWords(force: true));
          }
 
@@ -314,7 +314,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_its_screenshots() =>
             _published.Must().Satisfy(it => it is [ISentenceTevent.PropertyUpdated.Screenshots { Screenshots: [{ FileName: "home.png" }] }]);
 
-         [XF] public void the_committed_sentence_has_it() => _sentence.Screenshots.All.Must().SequenceEqual([new ImageReference("home.png")]);
+         [XF] public void the_committed_sentence_has_it() => Sentence.Screenshots.All.Must().SequenceEqual([new ImageReference("home.png")]);
       }
 
       public class when_a_word_is_highlighted : given_a_sentence_in_the_collection
@@ -326,7 +326,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_its_highlighted_words_with_the_word_trimmed_first() =>
             _published.Must().Satisfy(it => it is [ISentenceTevent.Configuration.PropertyUpdated.HighlightedWords { HighlightedWords: ["家"] }, ..]);
 
-         [XF] public void the_committed_sentence_highlights_it() => _sentence.Configuration.HighlightedWords.Must().SequenceEqual(["家"]);
+         [XF] public void the_committed_sentence_highlights_it() => Sentence.Configuration.HighlightedWords.Must().SequenceEqual(["家"]);
 
          public class and_then_the_highlighted_words_are_reset : when_a_word_is_highlighted
          {
@@ -337,7 +337,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
             [XF] public void it_publishes_that_it_highlights_no_words_first() =>
                _publishedWhenReset.Must().Satisfy(it => it is [ISentenceTevent.Configuration.PropertyUpdated.HighlightedWords { HighlightedWords: [] }, ..]);
 
-            [XF] public void the_committed_sentence_highlights_nothing() => _sentence.Configuration.HighlightedWords.Must().BeEmpty();
+            [XF] public void the_committed_sentence_highlights_nothing() => Sentence.Configuration.HighlightedWords.Must().BeEmpty();
          }
       }
 
@@ -353,7 +353,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
                                           && incorrectMatches.SetEquals([WordExclusion.Global("帰る")])
                                           && parsingResult.ParsedWords.All(word => word.ParsedForm != "帰る"));
 
-         [XF] public void the_committed_sentence_has_it() => _sentence.Configuration.IncorrectMatches.Get().Must().SequenceEqual([WordExclusion.Global("帰る")]);
+         [XF] public void the_committed_sentence_has_it() => Sentence.Configuration.IncorrectMatches.Get().Must().SequenceEqual([WordExclusion.Global("帰る")]);
 
          public class and_then_marked_again : when_a_word_is_marked_an_incorrect_match_everywhere_in_it
          {
@@ -374,14 +374,14 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_its_source_question_was_updated_to_the_new_question_trimmed() =>
             _published.Must().Satisfy(it => it is [ISentenceTevent.SourceData.PropertyUpdated.Question { Question: "家へ帰る" }]);
 
-         [XF] public void the_committed_sentence_shows_the_new_question() => _sentence.GetQuestion().Must().Be("家へ帰る");
+         [XF] public void the_committed_sentence_shows_the_new_question() => Sentence.GetQuestion().Must().Be("家へ帰る");
       }
    }
 
    public class given_a_vocab_in_the_collection : When_notes_publish_tevents
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
 
       public given_a_vocab_in_the_collection() => _vocabReference = CreateVocab("走る", "to run", "はしる").Reference();
 
@@ -389,7 +389,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
       protected IReadOnlyList<INoteTevent> TheTeventsPublishedAs(Action<VocabNote> change)
       {
          List<INoteTevent> published = [];
-         _vocab.Edit(it =>
+         Vocab.Edit(it =>
          {
             using var _ = ((ITaggregate)it).TeventStream.Subscribe(tevent => published.Add((INoteTevent)tevent.Tevent));
             change(it);
@@ -406,7 +406,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_its_corpus_answer_was_updated_to_the_new_answer_trimmed() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.PropertyUpdated.CorpusAnswer { CorpusAnswer: "to dash" }]);
 
-         [XF] public void the_committed_vocab_has_the_new_answer() => _vocab.CorpusAnswer.Must().Be("to dash");
+         [XF] public void the_committed_vocab_has_the_new_answer() => Vocab.CorpusAnswer.Must().Be("to dash");
       }
 
       public class when_its_readings_are_changed : given_a_vocab_in_the_collection
@@ -418,7 +418,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_its_readings_were_updated_to_the_new_readings() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.PropertyUpdated.Readings { Readings: ["はしる", "かける"] }]);
 
-         [XF] public void the_committed_vocab_has_the_new_readings() => _vocab.GetReadings().Must().SequenceEqual(["はしる", "かける"]);
+         [XF] public void the_committed_vocab_has_the_new_readings() => Vocab.GetReadings().Must().SequenceEqual(["はしる", "かける"]);
       }
 
       public class when_its_readings_are_set_to_the_readings_it_has : given_a_vocab_in_the_collection
@@ -439,7 +439,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_its_source_answer_was_updated_to_the_new_answer_trimmed() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.SourceData.PropertyUpdated.Answer { Answer: "to sprint" }]);
 
-         [XF] public void the_committed_vocab_has_the_new_source_answer() => _vocab.SourceData.Answer.Must().Be("to sprint");
+         [XF] public void the_committed_vocab_has_the_new_source_answer() => Vocab.SourceData.Answer.Must().Be("to sprint");
       }
 
       public class when_its_answer_is_set_to_the_answer_it_has : given_a_vocab_in_the_collection
@@ -461,7 +461,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
             _published.Must().Satisfy(it => it is [IVocabTevent.PropertyUpdated.PartsOfSpeech partsOfSpeech]
                                           && partsOfSpeech.PartsOfSpeech.SequenceEqual([PartOfSpeech.GodanVerb, PartOfSpeech.Transitive]));
 
-         [XF] public void the_committed_vocab_has_them() => _vocab.PartsOfSpeech.All().Must().SequenceEqual([PartOfSpeech.GodanVerb, PartOfSpeech.Transitive]);
+         [XF] public void the_committed_vocab_has_them() => Vocab.PartsOfSpeech.All().Must().SequenceEqual([PartOfSpeech.GodanVerb, PartOfSpeech.Transitive]);
       }
 
       public class when_its_primary_compound_parts_are_set : given_a_vocab_in_the_collection
@@ -474,7 +474,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
             _published.Must().Satisfy(it => it is [IVocabTevent.CompoundParts.PropertyUpdated.Primary primary]
                                           && primary.Primary.SequenceEqual([new WordReference("走"), new WordReference("る")]));
 
-         [XF] public void the_committed_vocab_has_them() => _vocab.CompoundParts.Primary().Must().SequenceEqual([new WordReference("走"), new WordReference("る")]);
+         [XF] public void the_committed_vocab_has_them() => Vocab.CompoundParts.Primary().Must().SequenceEqual([new WordReference("走"), new WordReference("る")]);
       }
 
       public class when_audio_is_added_to_what_its_source_gave_it : given_a_vocab_in_the_collection
@@ -486,7 +486,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_its_sources_audio() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.SourceData.PropertyUpdated.Audio { Audio: [{ FileName: "hashiru.mp3" }] }]);
 
-         [XF] public void the_committed_vocab_has_it() => _vocab.SourceData.Audio.All.Must().SequenceEqual([new AudioReference("hashiru.mp3")]);
+         [XF] public void the_committed_vocab_has_it() => Vocab.SourceData.Audio.All.Must().SequenceEqual([new AudioReference("hashiru.mp3")]);
       }
 
       public class when_it_is_given_a_synonym_no_vocab_has : given_a_vocab_in_the_collection
@@ -500,7 +500,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
                                          && added.Word == new WordReference("駆ける")
                                          && added.Synonyms.SetEquals([new WordReference("駆ける")]));
 
-         [XF] public void the_committed_vocab_has_it() => _vocab.RelatedNotes.Synonyms.Words.Must().SequenceEqual([new WordReference("駆ける")]);
+         [XF] public void the_committed_vocab_has_it() => Vocab.RelatedNotes.Synonyms.Words.Must().SequenceEqual([new WordReference("駆ける")]);
 
          public class and_then_the_same_synonym_again : when_it_is_given_a_synonym_no_vocab_has
          {
@@ -521,7 +521,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_the_word() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.RelatedVocab.PropertyUpdated.DerivedFrom derivedFrom] && derivedFrom.DerivedFrom == new WordReference("走"));
 
-         [XF] public void the_committed_vocab_is_derived_from_it() => _vocab.RelatedNotes.DerivedFrom.Word.Must().Be(new WordReference("走"));
+         [XF] public void the_committed_vocab_is_derived_from_it() => Vocab.RelatedNotes.DerivedFrom.Word.Must().Be(new WordReference("走"));
       }
 
       public class when_it_is_put_in_two_registers : given_a_vocab_in_the_collection
@@ -538,7 +538,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
             _published.Must().Satisfy(it => it is [IVocabTevent.Register.PropertyUpdated.NamesOfTheSetFlags { NamesOfTheSetFlags: ["slang"] },
                                                    IVocabTevent.Register.PropertyUpdated.NamesOfTheSetFlags { NamesOfTheSetFlags: ["formal", "slang"] }]);
 
-         [XF] public void the_committed_vocab_is_in_both_and_in_no_other() => ((VocabDto)_vocab.ToDto()).Register.AsEnumerable().Must().SequenceEqual(["formal", "slang"]);
+         [XF] public void the_committed_vocab_is_in_both_and_in_no_other() => ((VocabDto)Vocab.ToDto()).Register.AsEnumerable().Must().SequenceEqual(["formal", "slang"]);
       }
 
       public class when_it_is_taken_out_of_a_register_it_is_not_in : given_a_vocab_in_the_collection
@@ -559,7 +559,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_the_names_of_its_set_matching_flags() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.MatchingConfiguration.PropertyUpdated.NamesOfTheSetFlags { NamesOfTheSetFlags: ["isPoisonWord"] }]);
 
-         [XF] public void the_committed_vocab_is_a_poison_word() => _vocab.MatchingConfiguration.Flags.IsPoisonWord.IsSet().Must().BeTrue();
+         [XF] public void the_committed_vocab_is_a_poison_word() => Vocab.MatchingConfiguration.Flags.IsPoisonWord.IsSet().Must().BeTrue();
       }
 
       public class when_it_is_made_to_require_the_dictionary_form_start : given_a_vocab_in_the_collection
@@ -572,7 +572,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_the_rules_new_choice() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.MatchingConfiguration.PropertyUpdated.DictionaryFormStart { DictionaryFormStart: RequireForbidChoice.Required }]);
 
-         [XF] public void the_committed_vocab_requires_it() => _vocab.MatchingConfiguration.RequiresForbids.DictionaryFormStart.Choice.Must().Be(RequireForbidChoice.Required);
+         [XF] public void the_committed_vocab_requires_it() => Vocab.MatchingConfiguration.RequiresForbids.DictionaryFormStart.Choice.Must().Be(RequireForbidChoice.Required);
       }
 
       public class when_it_is_made_to_forbid_yielding_its_last_token : given_a_vocab_in_the_collection
@@ -585,7 +585,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_the_rules_new_choice() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.MatchingConfiguration.PropertyUpdated.YieldLastToken { YieldLastToken: RequireForbidChoice.Forbidden }]);
 
-         [XF] public void the_committed_vocab_forbids_it() => _vocab.MatchingConfiguration.RequiresForbids.YieldLastToken.Choice.Must().Be(RequireForbidChoice.Forbidden);
+         [XF] public void the_committed_vocab_forbids_it() => Vocab.MatchingConfiguration.RequiresForbids.YieldLastToken.Choice.Must().Be(RequireForbidChoice.Forbidden);
       }
 
       public class when_it_is_made_to_yield_to_a_surface : given_a_vocab_in_the_collection
@@ -597,7 +597,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_the_surfaces_it_yields_to() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.MatchingConfiguration.PropertyUpdated.YieldToSurface { YieldToSurface: ["走っ"] }]);
 
-         [XF] public void the_committed_vocab_yields_to_it() => _vocab.MatchingConfiguration.YieldToSurface.Surfaces.Must().SequenceEqual(["走っ"]);
+         [XF] public void the_committed_vocab_yields_to_it() => Vocab.MatchingConfiguration.YieldToSurface.Surfaces.Must().SequenceEqual(["走っ"]);
 
          public class and_then_to_the_same_surface_again : when_it_is_made_to_yield_to_a_surface
          {
@@ -621,7 +621,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
 
          [XF] public void it_publishes_its_new_match_condition() => AsData(_published).Must().SequenceEqual(["MatchCondition: AllOf(IsMatchedByItsSurface)"]);
 
-         [XF] public void the_committed_vocab_has_it() => _vocab.MatchingConfiguration.MatchCondition.ToString().Must().Be("AllOf(IsMatchedByItsSurface)");
+         [XF] public void the_committed_vocab_has_it() => Vocab.MatchingConfiguration.MatchCondition.ToString().Must().Be("AllOf(IsMatchedByItsSurface)");
 
          public class and_then_set_to_the_same_again : when_its_match_condition_is_set
          {
@@ -643,7 +643,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_its_tags() =>
             _published.Must().Satisfy(it => it is [INoteTevent.PropertyUpdated.Tags tags] && tags.Tags.Contains(Tags.Source.Jastudio));
 
-         [XF] public void the_committed_vocab_has_it() => _vocab.Tags.ToStringList().Must().Satisfy(it => it.Contains(Tags.Source.Jastudio.Name));
+         [XF] public void the_committed_vocab_has_it() => Vocab.Tags.ToStringList().Must().Satisfy(it => it.Contains(Tags.Source.Jastudio.Name));
 
          public class and_then_set_again : when_a_tag_is_set
          {
@@ -661,7 +661,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
 
          public when_it_is_renamed_to_a_form_it_has()
          {
-            _vocab.Edit(it => it.Forms.SetEnteredForms([EnteredForm.Owned("奔る"), EnteredForm.NotOwned("走")]));
+            Vocab.Edit(it => it.Forms.SetEnteredForms([EnteredForm.Owned("奔る"), EnteredForm.NotOwned("走")]));
             _published = TheTeventsPublishedAs(it => it.Question.SetText("奔る"));
          }
 
@@ -669,9 +669,9 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
             _published.Must().Satisfy(it => it is [IVocabTevent.Question.Renamed { From.Text: "走る", Text: "奔る", Disambiguation: "" },
                                                    IVocabTevent.Forms.PropertyUpdated.EnteredForms { EnteredForms: [{ Text: "走" }] }]);
 
-         [XF] public void the_committed_vocab_has_the_new_question() => _vocab.GetQuestion().Must().Be("奔る");
-         [XF] public void the_committed_vocab_has_the_other_form_only() => _vocab.Forms.EnteredFormsList().Must().SequenceEqual(["走"]);
-         [XF] public void the_committed_vocab_matches_the_new_question() => _vocab.Forms.MatchedFormsList().Must().SequenceEqual(["奔る", "走"]);
+         [XF] public void the_committed_vocab_has_the_new_question() => Vocab.GetQuestion().Must().Be("奔る");
+         [XF] public void the_committed_vocab_has_the_other_form_only() => Vocab.Forms.EnteredFormsList().Must().SequenceEqual(["走"]);
+         [XF] public void the_committed_vocab_matches_the_new_question() => Vocab.Forms.MatchedFormsList().Must().SequenceEqual(["奔る", "走"]);
       }
 
       public class when_it_is_given_a_disambiguation : given_a_vocab_in_the_collection
@@ -683,7 +683,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_it_was_renamed_with_the_same_text() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.Question.Renamed { From.Disambiguation: "", Text: "走る", Disambiguation: "run" }]);
 
-         [XF] public void the_committed_vocab_has_it() => _vocab.Question.DisambiguationName.Must().Be("走る:run");
+         [XF] public void the_committed_vocab_has_it() => Vocab.Question.DisambiguationName.Must().Be("走る:run");
 
          public class and_then_the_same_again : when_it_is_given_a_disambiguation
          {
@@ -704,7 +704,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
          [XF] public void it_publishes_that_the_form_was_added_with_its_entered_forms_the_form_not_owned() =>
             _published.Must().Satisfy(it => it is [IVocabTevent.Forms.PropertyUpdated.EnteredForms.Added { Form: "奔る", EnteredForms: [{ Text: "奔る", IsOwned: false }] }]);
 
-         [XF] public void the_committed_vocab_has_it() => _vocab.Forms.EnteredForms().Must().SequenceEqual([EnteredForm.NotOwned("奔る")]);
+         [XF] public void the_committed_vocab_has_it() => Vocab.Forms.EnteredForms().Must().SequenceEqual([EnteredForm.NotOwned("奔る")]);
 
          public class and_then_added_again : when_a_form_is_added
          {
@@ -725,7 +725,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
                _publishedWhenOwned.Must().Satisfy(it => it is [IVocabTevent.Forms.PropertyUpdated.EnteredForms { EnteredForms: [{ Text: "奔る", IsOwned: true }] }
                                                                   and not IVocabTevent.Forms.PropertyUpdated.EnteredForms.Added]);
 
-            [XF] public void the_committed_vocab_owns_it() => _vocab.Forms.EnteredForms().Must().SequenceEqual([EnteredForm.Owned("奔る")]);
+            [XF] public void the_committed_vocab_owns_it() => Vocab.Forms.EnteredForms().Must().SequenceEqual([EnteredForm.Owned("奔る")]);
          }
 
          public class and_then_removed : when_a_form_is_added
@@ -737,7 +737,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
             [XF] public void it_publishes_that_the_form_was_removed_with_no_entered_forms_left() =>
                _publishedWhenRemoved.Must().Satisfy(it => it is [IVocabTevent.Forms.PropertyUpdated.EnteredForms.Removed { Form: "奔る", EnteredForms: [] }]);
 
-            [XF] public void the_committed_vocab_has_no_entered_forms() => _vocab.Forms.EnteredForms().Must().BeEmpty();
+            [XF] public void the_committed_vocab_has_no_entered_forms() => Vocab.Forms.EnteredForms().Must().BeEmpty();
          }
       }
    }

@@ -13,7 +13,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_reparsing_the_sentences_for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
 
    protected When_reparsing_the_sentences_for_a_vocab()
    {
@@ -25,21 +25,21 @@ public class When_reparsing_the_sentences_for_a_vocab : SpecificationStartingWit
 
    public class whose_only_sentence_matches_it : When_reparsing_the_sentences_for_a_vocab
    {
-      public whose_only_sentence_matches_it() => LocalNoteUpdater.ReparseSentencesForVocab(_vocab);
+      public whose_only_sentence_matches_it() => LocalNoteUpdater.ReparseSentencesForVocab(Vocab);
 
-      [XF] public void the_vocab_matches_the_sentence() => _vocab.Sentences.All().Must().HaveCount(1);
-      [XF] public void the_stored_sentence_count_is_1() => _vocab.MetaData.SentenceCount.Must().Be(1);
+      [XF] public void the_vocab_matches_the_sentence() => Vocab.Sentences.All().Must().HaveCount(1);
+      [XF] public void the_stored_sentence_count_is_1() => Vocab.MetaData.SentenceCount.Must().Be(1);
 
       public class after_requiring_the_vocab_to_start_the_sentence_which_it_does_not : whose_only_sentence_matches_it
       {
          public after_requiring_the_vocab_to_start_the_sentence_which_it_does_not()
          {
-            _vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(MatchingRules.SentenceStart.WhenRequired)));
-            LocalNoteUpdater.ReparseSentencesForVocab(_vocab);
+            Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(MatchingRules.SentenceStart.WhenRequired)));
+            LocalNoteUpdater.ReparseSentencesForVocab(Vocab);
          }
 
-         [XF] public void the_vocab_no_longer_matches_the_sentence() => _vocab.Sentences.All().Must().BeEmpty();
-         [XF] public void the_stored_sentence_count_is_0() => _vocab.MetaData.SentenceCount.Must().Be(0);
+         [XF] public void the_vocab_no_longer_matches_the_sentence() => Vocab.Sentences.All().Must().BeEmpty();
+         [XF] public void the_stored_sentence_count_is_0() => Vocab.MetaData.SentenceCount.Must().Be(0);
       }
    }
 }

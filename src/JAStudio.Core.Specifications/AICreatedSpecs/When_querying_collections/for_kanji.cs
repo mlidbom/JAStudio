@@ -12,7 +12,8 @@ public class for_kanji : SpecificationStartingWithAnEmptyCollection, IAIGenerate
    public class given_two_kanji : for_kanji
    {
       readonly INoteReference<KanjiNote> _kanji1Reference;
-      KanjiNote _kanji1 => _kanji1Reference.Current;
+      /// <remarks>review-naming: Eat was _kanji1 (Claude, 2026-12-09): the number told nothing. Eat is the answer of the kanji 食, as <c>When_editing_a_kanji_in_the_workspace</c> calls the kanji 歩 Walk.</remarks>
+      KanjiNote Eat => _kanji1Reference.Current;
 
       public given_two_kanji()
       {
@@ -21,7 +22,7 @@ public class for_kanji : SpecificationStartingWithAnEmptyCollection, IAIGenerate
       }
 
       [XF] public void WithKanji_finds_the_matching_kanji() =>
-         GetService<KanjiCollection>().WithKanji("食").Must().Be(_kanji1);
+         GetService<KanjiCollection>().WithKanji("食").Must().Be(Eat);
 
       [XF] public void WithKanji_returns_null_for_a_nonexistent_character() =>
          GetService<KanjiCollection>().WithKanji("存").Must().BeNull();

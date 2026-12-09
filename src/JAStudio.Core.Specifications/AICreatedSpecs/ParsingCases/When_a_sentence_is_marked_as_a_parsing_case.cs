@@ -20,18 +20,18 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.ParsingCases;
 public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly INoteReference<SentenceNote> _sentenceReference;
-   SentenceNote _sentence => _sentenceReference.Current;
+   SentenceNote Sentence => _sentenceReference.Current;
 
    protected When_a_sentence_is_marked_as_a_parsing_case()
    {
       CreateVocab("走る", "to-run", "はしる");
       CreateVocab("ている", "is-doing", "ている");
       _sentenceReference = CreateSentence("毎日走っている").Reference();
-      _sentence.Edit(it => it.MarkAsAParsingCase());
+      Sentence.Edit(it => it.MarkAsAParsingCase());
    }
 
-   ParsingCase TheCase => _sentence.ParsingCase!;
-   ParsingCaseComparison Comparison => _sentence.CompareWithWhatTheParsingCaseExpects();
+   ParsingCase TheCase => Sentence.ParsingCase!;
+   ParsingCaseComparison Comparison => Sentence.CompareWithWhatTheParsingCaseExpects();
 
    static readonly BreakdownParsingOptions EveryOptionOff = new(false, false, false, false, false);
 
@@ -48,7 +48,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
       get
       {
          var settings = GetService<Settings>();
-         var displayed = new SentenceViewModel(_sentence, settings, GetService<JPCollection>().Vocab).Analysis.MatchesDisplayedOutsideEditMode;
+         var displayed = new SentenceViewModel(Sentence, settings, GetService<JPCollection>().Vocab).Analysis.MatchesDisplayedOutsideEditMode;
          var beside = BreakdownBesideTheExpected.Of(displayed, TheCase.Expected.BreakdownUnder(settings.BreakdownParsingOptions()));
          return [.. beside.Rows.Select(it => $"{it.Displayed?.ParsedForm ?? "-"} | {it.Expected?.Form ?? "-"}{(it.IsTheSameWord ? "" : " (differs)")}")];
       }
@@ -58,7 +58,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
    public class at_first : When_a_sentence_is_marked_as_a_parsing_case
    {
-      [XF] public void it_is_a_parsing_case() => _sentence.ParsingCase.Must().NotBeNull();
+      [XF] public void it_is_a_parsing_case() => Sentence.ParsingCase.Must().NotBeNull();
       [XF] public void nobody_has_named_it() => TheCase.Name.Must().Be("");
       [XF] public void nobody_has_said_why() => TheCase.Why.Must().Be("");
       [XF] public void its_displayed_vocab_are_unverified() => TheCase.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Unverified);
@@ -70,7 +70,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
       [XF] public void it_expects_the_words_the_sentence_parses_to() => TheCase.Expected.ParsedWords.Must().NotBeEmpty();
       [XF] public void it_expects_a_breakdown_displaying_the_two_vocab() => TheCase.Expected.DisplayedVocab.Words.Count(it => it.VocabId != null).Must().Be(2);
       [XF] public void it_holds_each_vocab_by_its_id_alone() => TheCase.Expected.ParsedWords.Must().Satisfy(words => words.All(it => it.Vocab == null));
-      [XF] public void marking_it_again_fails() => Invoking(() => _sentence.MarkAsAParsingCase()).Must().Throw<StateAssertionFailedException>();
+      [XF] public void marking_it_again_fails() => Invoking(() => Sentence.MarkAsAParsingCase()).Must().Throw<StateAssertionFailedException>();
       [XF] public void only_hiding_all_compounds_changes_the_breakdown_it_expects() => TheCase.Expected.OptionsChangingTheBreakdown.Must().SequenceEqual(["hideAllCompounds"]);
       [XF] public void the_breakdown_it_expects_with_every_option_off_displays_the_compound() => FormsExpectedDisplayedUnder(EveryOptionOff).Must().Contain("ている");
       [XF] public void the_breakdown_it_expects_with_all_compounds_hidden_does_not_display_the_compound() => FormsExpectedDisplayedUnder(EveryOptionOff with { HideAllCompounds = true }).Must().Satisfy(forms => !forms.Contains("ている"));
@@ -82,7 +82,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
    {
       public and_named_and_given_its_why()
       {
-         _sentence.Edit(it =>
+         Sentence.Edit(it =>
          {
             it.NameTheParsingCase("the progressive");
             it.SayWhyItIsAParsingCase("ている was matched as て and いる");
@@ -92,16 +92,16 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
       [XF] public void it_has_the_name() => TheCase.Name.Must().Be("the progressive");
       [XF] public void it_has_the_why() => TheCase.Why.Must().Be("ている was matched as て and いる");
       [XF] public void it_still_expects_what_the_sentence_parses_to() => Comparison.Differences.Must().BeEmpty();
-      [XF] public void its_editable_name_field_reads_the_name() => SentenceEditableFields.ParsingCaseName.Read(_sentence).Must().Be("the progressive");
-      [XF] public void its_editable_why_field_reads_the_why() => SentenceEditableFields.ParsingCaseWhy.Read(_sentence).Must().Be("ている was matched as て and いる");
+      [XF] public void its_editable_name_field_reads_the_name() => SentenceEditableFields.ParsingCaseName.Read(Sentence).Must().Be("the progressive");
+      [XF] public void its_editable_why_field_reads_the_why() => SentenceEditableFields.ParsingCaseWhy.Read(Sentence).Must().Be("ている was matched as て and いる");
    }
 
    public class and_named_and_given_its_why_through_its_editable_fields : When_a_sentence_is_marked_as_a_parsing_case
    {
       public and_named_and_given_its_why_through_its_editable_fields()
       {
-         SentenceEditableFields.ParsingCaseName.Write(_sentence, "the progressive");
-         SentenceEditableFields.ParsingCaseWhy.Write(_sentence, "ている was matched as て and いる");
+         SentenceEditableFields.ParsingCaseName.Write(Sentence, "the progressive");
+         SentenceEditableFields.ParsingCaseWhy.Write(Sentence, "ている was matched as て and いる");
       }
 
       [XF] public void it_has_the_name() => TheCase.Name.Must().Be("the progressive");
@@ -111,23 +111,24 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
    public class and_written_as_the_corpus_stores_it_and_read_back : When_a_sentence_is_marked_as_a_parsing_case
    {
       readonly INoteReference<SentenceNote> _readBackReference;
-      SentenceNote _readBack => _readBackReference.Current;
+      /// <remarks>review-naming: SentenceReadBack was _readBack (Claude, 2026-12-09): ReadBack alone reads as a verb. It is the sentence as read back from the corpus.</remarks>
+      SentenceNote SentenceReadBack => _readBackReference.Current;
 
       public and_written_as_the_corpus_stores_it_and_read_back()
       {
-         _sentence.Edit(it =>
+         Sentence.Edit(it =>
          {
             it.NameTheParsingCase("the progressive");
             it.SetTheVerdictOnTheDisplayedVocab(Verdict.Broken);
          });
          var serializer = GetService<NoteSerializer>();
-         _readBackReference = serializer.DeserializeSentence(serializer.Serialize(_sentence)).Reference();
+         _readBackReference = serializer.DeserializeSentence(serializer.Serialize(Sentence)).Reference();
       }
 
-      [XF] public void it_has_its_name() => _readBack.ParsingCase!.Name.Must().Be("the progressive");
-      [XF] public void it_has_its_verdict() => _readBack.ParsingCase!.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Broken);
-      [XF] public void it_expects_the_same_result() => TheCase.Expected.HowItDiffersFromThisExpectedResult(_readBack.ParsingCase!.Expected, GetService<JPCollection>()).Must().BeEmpty();
-      [XF] public void it_parses_as_expected() => _readBack.CompareWithWhatTheParsingCaseExpects().Differences.Must().BeEmpty();
+      [XF] public void it_has_its_name() => SentenceReadBack.ParsingCase!.Name.Must().Be("the progressive");
+      [XF] public void it_has_its_verdict() => SentenceReadBack.ParsingCase!.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Broken);
+      [XF] public void it_expects_the_same_result() => TheCase.Expected.HowItDiffersFromThisExpectedResult(SentenceReadBack.ParsingCase!.Expected, GetService<JPCollection>()).Must().BeEmpty();
+      [XF] public void it_parses_as_expected() => SentenceReadBack.CompareWithWhatTheParsingCaseExpects().Differences.Must().BeEmpty();
    }
 
    public class a_sentence_that_is_not_one_written_as_the_corpus_stores_it : When_a_sentence_is_marked_as_a_parsing_case
@@ -138,15 +139,15 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
    public class a_sentence_that_is_not_one : When_a_sentence_is_marked_as_a_parsing_case
    {
       readonly INoteReference<SentenceNote> _ordinarySentenceReference;
-      SentenceNote _ordinarySentence => _ordinarySentenceReference.Current;
+      SentenceNote OrdinarySentence => _ordinarySentenceReference.Current;
       public a_sentence_that_is_not_one() => _ordinarySentenceReference = CreateSentence("毎日走る").Reference();
 
       [XF] public void is_not_among_the_parsing_cases_the_collection_lists() => GetService<JPCollection>().Sentences.ThatAreParsingCases().Select(it => it.GetQuestion()).Must().SequenceEqual(["毎日走っている"]);
-      [XF] public void has_an_empty_editable_name_field() => SentenceEditableFields.ParsingCaseName.Read(_ordinarySentence).Must().Be("");
-      [XF] public void has_an_empty_editable_why_field() => SentenceEditableFields.ParsingCaseWhy.Read(_ordinarySentence).Must().Be("");
-      [XF] public void reads_as_unverified_in_its_editable_verdict_field() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Read(_ordinarySentence).Must().Be(Verdict.Unverified);
-      [XF] public void cannot_be_given_a_verdict_through_its_editable_verdict_field() => Invoking(() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Write(_ordinarySentence, Verdict.Verified)).Must().Throw<StateAssertionFailedException>();
-      [XF] public void cannot_be_named_through_its_editable_name_field() => Invoking(() => SentenceEditableFields.ParsingCaseName.Write(_ordinarySentence, "the progressive")).Must().Throw<StateAssertionFailedException>();
+      [XF] public void has_an_empty_editable_name_field() => SentenceEditableFields.ParsingCaseName.Read(OrdinarySentence).Must().Be("");
+      [XF] public void has_an_empty_editable_why_field() => SentenceEditableFields.ParsingCaseWhy.Read(OrdinarySentence).Must().Be("");
+      [XF] public void reads_as_unverified_in_its_editable_verdict_field() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Read(OrdinarySentence).Must().Be(Verdict.Unverified);
+      [XF] public void cannot_be_given_a_verdict_through_its_editable_verdict_field() => Invoking(() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Write(OrdinarySentence, Verdict.Verified)).Must().Throw<StateAssertionFailedException>();
+      [XF] public void cannot_be_named_through_its_editable_name_field() => Invoking(() => SentenceEditableFields.ParsingCaseName.Write(OrdinarySentence, "the progressive")).Must().Throw<StateAssertionFailedException>();
    }
 
    public class after_a_vocab_is_added_that_the_breakdown_displays : When_a_sentence_is_marked_as_a_parsing_case
@@ -164,7 +165,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
       public class and_what_it_parses_to_is_accepted : after_a_vocab_is_added_that_the_breakdown_displays
       {
-         public and_what_it_parses_to_is_accepted() => _sentence.Edit(it => it.AcceptWhatItParsesToAsAParsingCase());
+         public and_what_it_parses_to_is_accepted() => Sentence.Edit(it => it.AcceptWhatItParsesToAsAParsingCase());
 
          [XF] public void it_parses_as_expected_again() => Comparison.Differences.Must().BeEmpty();
          [XF] public void its_displayed_vocab_are_still_unverified() => TheCase.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Unverified);
@@ -181,10 +182,10 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
    public class whose_displayed_vocab_a_person_has_verified : When_a_sentence_is_marked_as_a_parsing_case
    {
-      public whose_displayed_vocab_a_person_has_verified() => _sentence.Edit(it => it.SetTheVerdictOnTheDisplayedVocab(Verdict.Verified));
+      public whose_displayed_vocab_a_person_has_verified() => Sentence.Edit(it => it.SetTheVerdictOnTheDisplayedVocab(Verdict.Verified));
 
       [XF] public void they_are_verified() => TheCase.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Verified);
-      [XF] public void its_editable_verdict_field_reads_verified() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Read(_sentence).Must().Be(Verdict.Verified);
+      [XF] public void its_editable_verdict_field_reads_verified() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Read(Sentence).Must().Be(Verdict.Verified);
       [XF] public void it_does_not_fail() => Comparison.Fails.Must().BeFalse();
 
       public class and_then_a_vocab_is_added_that_the_breakdown_displays : whose_displayed_vocab_a_person_has_verified
@@ -197,7 +198,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
          public class and_what_it_then_parses_to_is_accepted : and_then_a_vocab_is_added_that_the_breakdown_displays
          {
-            public and_what_it_then_parses_to_is_accepted() => _sentence.Edit(it => it.AcceptWhatItParsesToAsAParsingCase());
+            public and_what_it_then_parses_to_is_accepted() => Sentence.Edit(it => it.AcceptWhatItParsesToAsAParsingCase());
 
             [XF] public void it_no_longer_fails() => Comparison.Fails.Must().BeFalse();
             [XF] public void its_displayed_vocab_are_still_verified() => TheCase.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Verified);
@@ -217,7 +218,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
    public class whose_displayed_vocab_are_marked_broken_through_its_editable_verdict_field : When_a_sentence_is_marked_as_a_parsing_case
    {
-      public whose_displayed_vocab_are_marked_broken_through_its_editable_verdict_field() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Write(_sentence, Verdict.Broken);
+      public whose_displayed_vocab_are_marked_broken_through_its_editable_verdict_field() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Write(Sentence, Verdict.Broken);
 
       [XF] public void they_are_broken() => TheCase.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Broken);
    }
@@ -232,25 +233,26 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
       public class and_another_sentence_with_the_same_words_is_marked_as_a_parsing_case : and_then_the_breakdown_is_switched_to_edit_mode
       {
          readonly INoteReference<SentenceNote> _markedInEditModeReference;
-         SentenceNote _markedInEditMode => _markedInEditModeReference.Current;
+         /// <remarks>review-naming: SentenceMarkedInEditMode was _markedInEditMode (Claude, 2026-12-09): MarkedInEditMode alone does not say it is a sentence.</remarks>
+         SentenceNote SentenceMarkedInEditMode => _markedInEditModeReference.Current;
 
          public and_another_sentence_with_the_same_words_is_marked_as_a_parsing_case()
          {
             _markedInEditModeReference = CreateSentence("毎日走っている").Reference();
-            _markedInEditMode.Edit(it => it.MarkAsAParsingCase());
+            SentenceMarkedInEditMode.Edit(it => it.MarkAsAParsingCase());
          }
 
          [XF] public void it_expects_the_same_breakdown_as_the_one_marked_outside_edit_mode() =>
-            _markedInEditMode.ParsingCase!.Expected.BreakdownWithEveryOptionOff.DisplayedWords.Must().SequenceEqual(TheCase.Expected.BreakdownWithEveryOptionOff.DisplayedWords);
+            SentenceMarkedInEditMode.ParsingCase!.Expected.BreakdownWithEveryOptionOff.DisplayedWords.Must().SequenceEqual(TheCase.Expected.BreakdownWithEveryOptionOff.DisplayedWords);
       }
    }
 
    public class and_then_stops_being_one : When_a_sentence_is_marked_as_a_parsing_case
    {
-      public and_then_stops_being_one() => _sentence.Edit(it => it.StopBeingAParsingCase());
+      public and_then_stops_being_one() => Sentence.Edit(it => it.StopBeingAParsingCase());
 
-      [XF] public void it_is_no_parsing_case() => _sentence.ParsingCase.Must().BeNull();
-      [XF] public void comparing_it_fails() => Invoking(() => _sentence.CompareWithWhatTheParsingCaseExpects()).Must().Throw<StateAssertionFailedException>();
-      [XF] public void accepting_what_it_parses_to_fails() => Invoking(() => _sentence.AcceptWhatItParsesToAsAParsingCase()).Must().Throw<StateAssertionFailedException>();
+      [XF] public void it_is_no_parsing_case() => Sentence.ParsingCase.Must().BeNull();
+      [XF] public void comparing_it_fails() => Invoking(() => Sentence.CompareWithWhatTheParsingCaseExpects()).Must().Throw<StateAssertionFailedException>();
+      [XF] public void accepting_what_it_parses_to_fails() => Invoking(() => Sentence.AcceptWhatItParsesToAsAParsingCase()).Must().Throw<StateAssertionFailedException>();
    }
 }

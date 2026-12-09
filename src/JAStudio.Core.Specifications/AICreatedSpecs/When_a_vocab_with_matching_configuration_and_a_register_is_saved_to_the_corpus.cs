@@ -21,15 +21,16 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_vocab_with_matching_configuration_and_a_register_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
    readonly JsonElement _json;
    readonly INoteReference<VocabNote> _readBackReference;
-   VocabNote _readBack => _readBackReference.Current;
+   /// <remarks>review-naming: VocabReadBack was _readBack (Claude, 2026-12-09): ReadBack alone reads as a verb. It is the vocab as read back from the corpus.</remarks>
+   VocabNote VocabReadBack => _readBackReference.Current;
 
    public When_a_vocab_with_matching_configuration_and_a_register_is_saved_to_the_corpus()
    {
       _vocabReference = CreateVocab("あれる", "get-_/is-_", "あれる").Reference();
-      _vocab.Edit(it =>
+      Vocab.Edit(it =>
       {
          it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(MatchingRules.Irrealis.WhenRequired, MatchingRules.GodanPotential.WhenForbidden));
          it.MatchingConfiguration.RequiresForbids.DictionaryFormStart.Choose(RequireForbidChoice.Forbidden);
@@ -37,7 +38,7 @@ public class When_a_vocab_with_matching_configuration_and_a_register_is_saved_to
          it.Register.Humble.SetTo(true);
       });
       var serializer = GetService<NoteSerializer>();
-      var json = serializer.Serialize(_vocab);
+      var json = serializer.Serialize(Vocab);
       _json = JsonDocument.Parse(json).RootElement;
       _readBackReference = serializer.DeserializeVocab(json).Reference();
    }
@@ -65,10 +66,10 @@ public class When_a_vocab_with_matching_configuration_and_a_register_is_saved_to
       //   JsonElement.ArrayEnumerator can't be: once Compze.Must's BeEmpty accepts it again, drop the ToList.
       _json.GetProperty("Tags").EnumerateArray().ToList().Must().BeEmpty();
 
-   [XF] public void it_is_read_back_with_the_same_match_condition() => _readBack.MatchingConfiguration.MatchCondition.Must().Be(_vocab.MatchingConfiguration.MatchCondition);
-   [XF] public void it_is_read_back_forbidding_dictionary_form_start() => _readBack.MatchingConfiguration.RequiresForbids.DictionaryFormStart.Choice.Must().Be(RequireForbidChoice.Forbidden);
-   [XF] public void it_is_read_back_with_the_matching_flag_set() => _readBack.MatchingConfiguration.Flags.IsInflectingWord.IsSet().Must().BeTrue();
-   [XF] public void it_is_read_back_with_the_other_matching_flags_unset() => _readBack.MatchingConfiguration.Flags.IsPoisonWord.IsSet().Must().BeFalse();
-   [XF] public void it_is_read_back_in_the_register() => _readBack.Register.Humble.IsSet().Must().BeTrue();
-   [XF] public void it_is_read_back_in_no_other_register() => _readBack.Register.Polite.IsSet().Must().BeFalse();
+   [XF] public void it_is_read_back_with_the_same_match_condition() => VocabReadBack.MatchingConfiguration.MatchCondition.Must().Be(Vocab.MatchingConfiguration.MatchCondition);
+   [XF] public void it_is_read_back_forbidding_dictionary_form_start() => VocabReadBack.MatchingConfiguration.RequiresForbids.DictionaryFormStart.Choice.Must().Be(RequireForbidChoice.Forbidden);
+   [XF] public void it_is_read_back_with_the_matching_flag_set() => VocabReadBack.MatchingConfiguration.Flags.IsInflectingWord.IsSet().Must().BeTrue();
+   [XF] public void it_is_read_back_with_the_other_matching_flags_unset() => VocabReadBack.MatchingConfiguration.Flags.IsPoisonWord.IsSet().Must().BeFalse();
+   [XF] public void it_is_read_back_in_the_register() => VocabReadBack.Register.Humble.IsSet().Must().BeTrue();
+   [XF] public void it_is_read_back_in_no_other_register() => VocabReadBack.Register.Polite.IsSet().Must().BeFalse();
 }

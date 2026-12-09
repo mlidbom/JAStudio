@@ -110,7 +110,7 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
       public class after_reloading_the_collection : used_in_a_vocabs_match_condition
       {
          readonly INoteReference<VocabNote> _vocabAsStoredReference;
-         VocabNote _vocabAsStored => _vocabAsStoredReference.Current;
+         VocabNote VocabAsStored => _vocabAsStoredReference.Current;
 
          public after_reloading_the_collection()
          {
@@ -119,7 +119,7 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
          }
 
          [XF] public void the_vocab_as_stored_uses_the_shared_condition_by_its_name() =>
-            _vocabAsStored.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf<CandidateWordVariant>(FollowsAVerb));
+            VocabAsStored.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf<CandidateWordVariant>(FollowsAVerb));
 
          [XF] public void the_shared_conditions_are_read_back_from_their_files_with_their_definitions() =>
             SharedConditions.All.Select(it => $"{it.FullName} = {it.Definition}").Must().SequenceEqual(["Word.FollowsAVerb = PrecedingToken.IsAVerb", "Token.IsAVerb = AnyOf(IsAGodanVerb, IsAnIchidanVerb)"]);

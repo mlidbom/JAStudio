@@ -37,17 +37,17 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
    public class after_updating_a_vocabs_readings : When_working_with_a_VocabNote
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
 
       public after_updating_a_vocabs_readings()
       {
          _vocabReference = CreateVocab("本", "book", "ほん").Reference();
-         _vocab.Edit(it => it.SetReadings(["ほん", "もと"]));
+         Vocab.Edit(it => it.SetReadings(["ほん", "もと"]));
       }
 
-      [XF] public void it_has_two_readings() => _vocab.GetReadings().Count.Must().Be(2);
-      [XF] public void it_includes_the_first_reading() => _vocab.GetReadings().Must().Contain("ほん");
-      [XF] public void it_includes_the_second_reading() => _vocab.GetReadings().Must().Contain("もと");
+      [XF] public void it_has_two_readings() => Vocab.GetReadings().Count.Must().Be(2);
+      [XF] public void it_includes_the_first_reading() => Vocab.GetReadings().Must().Contain("ほん");
+      [XF] public void it_includes_the_second_reading() => Vocab.GetReadings().Must().Contain("もと");
    }
 
    public class given_a_question_with_a_disambiguation : When_working_with_a_VocabNote
@@ -93,22 +93,22 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
    public class after_adding_a_form : When_working_with_a_VocabNote
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
 
       public after_adding_a_form()
       {
          _vocabReference = CreateVocab("走る", "to run", "はしる").Reference();
-         _vocab.Edit(it => it.Forms.Add("駆ける"));
+         Vocab.Edit(it => it.Forms.Add("駆ける"));
       }
 
-      [XF] public void the_form_appears_in_the_entered_forms() => _vocab.Forms.EnteredFormsList().Must().Contain("駆ける");
+      [XF] public void the_form_appears_in_the_entered_forms() => Vocab.Forms.EnteredFormsList().Must().Contain("駆ける");
 
       public class after_removing_it : after_adding_a_form
       {
-         public after_removing_it() => _vocab.Edit(it => it.Forms.Remove("駆ける"));
+         public after_removing_it() => Vocab.Edit(it => it.Forms.Remove("駆ける"));
 
          [XF] public void the_form_no_longer_appears_in_the_entered_forms() =>
-            _vocab.Forms.EnteredFormsList().Must().Satisfy(it => !it.Contains("駆ける"));
+            Vocab.Forms.EnteredFormsList().Must().Satisfy(it => !it.Contains("駆ける"));
       }
    }
 
@@ -158,12 +158,12 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
    public class given_a_vocab_with_its_corpus_fields_set : When_working_with_a_VocabNote
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
 
       public given_a_vocab_with_its_corpus_fields_set()
       {
          _vocabReference = CreateVocab("食べる", "to eat", "たべる").Reference();
-         _vocab.Edit(it =>
+         Vocab.Edit(it =>
          {
             it.SetCorpusAnswer("to consume");
             it.SetMnemonic("Remember 'taberu' sounds like 'table' where you eat");
@@ -171,26 +171,26 @@ public class When_working_with_a_VocabNote : SpecificationStartingWithAnEmptyCol
          });
       }
 
-      [XF] public void the_corpus_answer_is_stored() => _vocab.CorpusAnswer.Must().Be("to consume");
-      [XF] public void the_mnemonic_is_stored() => _vocab.Mnemonic.Must().Be("Remember 'taberu' sounds like 'table' where you eat");
-      [XF] public void the_explanation_is_stored() => _vocab.Explanation.Must().Be("Common verb");
+      [XF] public void the_corpus_answer_is_stored() => Vocab.CorpusAnswer.Must().Be("to consume");
+      [XF] public void the_mnemonic_is_stored() => Vocab.Mnemonic.Must().Be("Remember 'taberu' sounds like 'table' where you eat");
+      [XF] public void the_explanation_is_stored() => Vocab.Explanation.Must().Be("Common verb");
    }
 
    public class given_a_vocab_with_a_source_answer : When_working_with_a_VocabNote
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
 
       public given_a_vocab_with_a_source_answer() => _vocabReference = GetService<VocabNoteFactory>().Create("本", "book", ["ほん"]).Reference();
 
-      [XF] public void the_answer_shown_is_the_source_answer() => _vocab.GetAnswer().Must().Be("book");
+      [XF] public void the_answer_shown_is_the_source_answer() => Vocab.GetAnswer().Must().Be("book");
 
       public class after_setting_a_corpus_answer : given_a_vocab_with_a_source_answer
       {
-         public after_setting_a_corpus_answer() => _vocab.Edit(it => it.SetCorpusAnswer("written work"));
+         public after_setting_a_corpus_answer() => Vocab.Edit(it => it.SetCorpusAnswer("written work"));
 
-         [XF] public void the_answer_shown_is_the_corpus_answer() => _vocab.GetAnswer().Must().Be("written work");
-         [XF] public void the_source_answer_is_kept() => _vocab.SourceData.Answer.Must().Be("book");
+         [XF] public void the_answer_shown_is_the_corpus_answer() => Vocab.GetAnswer().Must().Be("written work");
+         [XF] public void the_source_answer_is_kept() => Vocab.SourceData.Answer.Must().Be("book");
       }
    }
 

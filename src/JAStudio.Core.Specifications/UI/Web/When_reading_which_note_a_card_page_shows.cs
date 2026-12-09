@@ -17,16 +17,16 @@ public class When_reading_which_note_a_card_page_shows : SpecificationStartingWi
    public class from_the_url_of_a_note_page : When_reading_which_note_a_card_page_shows
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
       readonly EntityId? _noteIdOfThePage;
 
       public from_the_url_of_a_note_page()
       {
          _vocabReference = CreateVocab("入れる", "to put in", "いれる").Reference();
-         _noteIdOfThePage = CardServerUrl.NoteIdOfPage(new Uri(CardServerBaseUrl, CardServerUrl.NotePagePath(_vocab)));
+         _noteIdOfThePage = CardServerUrl.NoteIdOfPage(new Uri(CardServerBaseUrl, CardServerUrl.NotePagePath(Vocab)));
       }
 
-      [XF] public void it_is_the_note_the_page_was_made_for() => _noteIdOfThePage.Must().Be(_vocab.Id);
+      [XF] public void it_is_the_note_the_page_was_made_for() => _noteIdOfThePage.Must().Be(Vocab.Id);
    }
 
    public class from_the_url_of_a_page_that_shows_no_note : When_reading_which_note_a_card_page_shows

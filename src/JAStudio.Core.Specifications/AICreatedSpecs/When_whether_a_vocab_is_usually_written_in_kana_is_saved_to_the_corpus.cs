@@ -18,7 +18,8 @@ public class When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_cor
 {
    readonly JsonElement _json;
    readonly INoteReference<VocabNote> _readBackReference;
-   VocabNote _readBack => _readBackReference.Current;
+   /// <remarks>review-naming: VocabReadBack was _readBack (Claude, 2026-12-09): ReadBack alone reads as a verb. It is the vocab as read back from the corpus.</remarks>
+   VocabNote VocabReadBack => _readBackReference.Current;
 
    protected When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_corpus(UsuallyWrittenInKanaDecision decision)
    {
@@ -31,7 +32,7 @@ public class When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_cor
    }
 
    JsonValueKind Stored => _json.GetProperty("UsuallyWrittenInKana").ValueKind;
-   UsuallyWrittenInKanaDecision ReadBack => _readBack.UsuallyWrittenInKana.Decision;
+   UsuallyWrittenInKanaDecision ReadBack => VocabReadBack.UsuallyWrittenInKana.Decision;
 
    public class while_it_is_undecided() : When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_corpus(UsuallyWrittenInKanaDecision.Undecided)
    {

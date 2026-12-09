@@ -16,16 +16,16 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public abstract class When_filling_a_vocabs_parts_of_speech_from_the_dictionary : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
 
    protected When_filling_a_vocabs_parts_of_speech_from_the_dictionary(string question, string reading)
    {
       _vocabReference = CreateVocab(question, "", reading).Reference();
-      _vocab.Edit(it => it.PartsOfSpeech.SetAutomaticallyFromDictionary());
+      Vocab.Edit(it => it.PartsOfSpeech.SetAutomaticallyFromDictionary());
    }
 
    /// <summary>The names of the vocab's parts of speech, in alphabetical order.</summary>
-   protected IReadOnlyList<string> Names => [.. _vocab.PartsOfSpeech.All().Select(it => it.Name)];
+   protected IReadOnlyList<string> Names => [.. Vocab.PartsOfSpeech.All().Select(it => it.Name)];
 
    public class for_a_transitive_godan_verb() : When_filling_a_vocabs_parts_of_speech_from_the_dictionary("書く", "かく")
    {

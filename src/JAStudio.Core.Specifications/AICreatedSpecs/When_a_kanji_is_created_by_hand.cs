@@ -11,9 +11,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_kanji_is_created_by_hand : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly INoteReference<KanjiNote> _kanjiReference;
-   KanjiNote _kanji => _kanjiReference.Current;
+   KanjiNote Kanji => _kanjiReference.Current;
 
    public When_a_kanji_is_created_by_hand() => _kanjiReference = KanjiNote.CreateByHand(NoteServices, "⺌", "TODO").Reference();
 
-   [XF] public void it_is_tagged_as_our_own() => _kanji.Tags.Must().Contain(Tags.Source.Jastudio);
+   [XF] public void it_is_tagged_as_our_own() => Kanji.Tags.Must().Contain(Tags.Source.Jastudio);
 }

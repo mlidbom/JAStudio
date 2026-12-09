@@ -13,11 +13,11 @@ public class for_sentences : SpecificationStartingWithAnEmptyCollection, IAIGene
    public class given_a_sentence : for_sentences
    {
       readonly INoteReference<SentenceNote> _sentenceReference;
-      SentenceNote _sentence => _sentenceReference.Current;
+      SentenceNote Sentence => _sentenceReference.Current;
 
       public given_a_sentence() => _sentenceReference = CreateTestSentence("これは本です。", "This is a book.").Reference();
 
       [XF] public void All_contains_the_sentence() =>
-         GetService<SentenceCollection>().All().Must().Contain(_sentence);
+         GetService<SentenceCollection>().All().Must().Contain(Sentence);
    }
 }

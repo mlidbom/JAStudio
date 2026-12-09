@@ -37,7 +37,8 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       static readonly ImageReference AIImage = new("OIG3.jpg") { IsOurs = true };
       readonly string _json;
       readonly INoteReference<VocabNote> _readBackReference;
-      VocabNote _readBack => _readBackReference.Current;
+      /// <remarks>review-naming: VocabReadBack was _readBack (Claude, 2026-12-09): ReadBack alone reads as a verb. It is the vocab as read back from the corpus.</remarks>
+      VocabNote VocabReadBack => _readBackReference.Current;
 
       public a_vocab_with_audio_and_images_from_its_source_and_of_the_corpuss_own()
       {
@@ -61,10 +62,10 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       /// <summary>The properties written for a reference, each with its value as JSON.</summary>
       static (string Name, string Value)[] PropertiesOf(JsonElement reference) => [..reference.EnumerateObject().Select(it => (it.Name, it.Value.GetRawText()))];
 
-      [XF] public void its_sources_audio_is_read_back_as_its_sources_with_the_voices_genders() => _readBack.SourceData.Audio.All.Must().SequenceEqual([MaleRecording, FemaleRecording]);
-      [XF] public void its_sources_images_are_read_back_as_its_sources() => _readBack.SourceData.Images.All.Must().SequenceEqual([SourceImage]);
-      [XF] public void the_corpuss_own_audio_is_read_back_as_its_own_with_every_fact_known() => _readBack.Audio.All.Must().SequenceEqual([ForvoRecording, TextToSpeech]);
-      [XF] public void the_corpuss_own_images_are_read_back_as_its_own_with_their_alt_texts_and_whether_they_are_ours() => _readBack.Images.All.Must().SequenceEqual([WebImage, AIImage]);
+      [XF] public void its_sources_audio_is_read_back_as_its_sources_with_the_voices_genders() => VocabReadBack.SourceData.Audio.All.Must().SequenceEqual([MaleRecording, FemaleRecording]);
+      [XF] public void its_sources_images_are_read_back_as_its_sources() => VocabReadBack.SourceData.Images.All.Must().SequenceEqual([SourceImage]);
+      [XF] public void the_corpuss_own_audio_is_read_back_as_its_own_with_every_fact_known() => VocabReadBack.Audio.All.Must().SequenceEqual([ForvoRecording, TextToSpeech]);
+      [XF] public void the_corpuss_own_images_are_read_back_as_its_own_with_their_alt_texts_and_whether_they_are_ours() => VocabReadBack.Images.All.Must().SequenceEqual([WebImage, AIImage]);
 
       [XF] public void a_file_of_which_nothing_is_known_is_written_as_its_name_alone() =>
          PropertiesOf(TheWrittenVocab.GetProperty("Audio")[0]).Select(it => it.Name).Must().SequenceEqual(["FileName"]);
@@ -76,7 +77,7 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       [XF] public void its_sources_media_is_written_in_its_source_data() =>
          PropertiesOf(TheWrittenVocab.GetProperty("SourceData").GetProperty("Audio")[0]).Must().SequenceEqual([("FileName", "\"文句_b.mp3\""), ("VoiceGender", "\"male\"")]);
 
-      [XF] public void the_vocab_is_written_the_same_again_after_being_read_back() => Serializer.Serialize(_readBack).Must().Be(_json);
+      [XF] public void the_vocab_is_written_the_same_again_after_being_read_back() => Serializer.Serialize(VocabReadBack).Must().Be(_json);
 
       public class read_from_a_file_with_a_property_the_vocab_does_not_have : a_vocab_with_audio_and_images_from_its_source_and_of_the_corpuss_own
       {
@@ -93,7 +94,8 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       static readonly ImageReference Frame = new("natsume_ep01.jpg");
       static readonly ImageReference PastedScreenshot = new("paste-1.jpg");
       readonly INoteReference<SentenceNote> _readBackReference;
-      SentenceNote _readBack => _readBackReference.Current;
+      /// <remarks>review-naming: SentenceReadBack was _readBack (Claude, 2026-12-09): ReadBack alone reads as a verb. It is the sentence as read back from the corpus.</remarks>
+      SentenceNote SentenceReadBack => _readBackReference.Current;
 
       public a_sentence_with_audio_and_screenshots_from_its_source_and_of_the_corpuss_own()
       {
@@ -108,11 +110,11 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
          _readBackReference = Serializer.DeserializeSentence(Serializer.Serialize(sentenceReference.Current)).Reference();
       }
 
-      [XF] public void its_sources_recording_is_read_back_as_its_sources() => _readBack.SourceData.Audio.All.Must().SequenceEqual([Recording]);
-      [XF] public void its_sources_frame_is_read_back_as_its_sources() => _readBack.SourceData.Screenshots.All.Must().SequenceEqual([Frame]);
-      [XF] public void the_corpuss_own_tts_audio_is_read_back_as_its_own() => _readBack.Audio.All.Must().SequenceEqual([TextToSpeech]);
-      [XF] public void the_corpuss_own_screenshot_is_read_back_as_its_own() => _readBack.Screenshots.All.Must().SequenceEqual([PastedScreenshot]);
+      [XF] public void its_sources_recording_is_read_back_as_its_sources() => SentenceReadBack.SourceData.Audio.All.Must().SequenceEqual([Recording]);
+      [XF] public void its_sources_frame_is_read_back_as_its_sources() => SentenceReadBack.SourceData.Screenshots.All.Must().SequenceEqual([Frame]);
+      [XF] public void the_corpuss_own_tts_audio_is_read_back_as_its_own() => SentenceReadBack.Audio.All.Must().SequenceEqual([TextToSpeech]);
+      [XF] public void the_corpuss_own_screenshot_is_read_back_as_its_own() => SentenceReadBack.Screenshots.All.Must().SequenceEqual([PastedScreenshot]);
 
-      [XF] public void its_card_shows_its_sources_screenshot_then_its_own() => _readBack.AllScreenshots.Must().SequenceEqual([Frame, PastedScreenshot]);
+      [XF] public void its_card_shows_its_sources_screenshot_then_its_own() => SentenceReadBack.AllScreenshots.Must().SequenceEqual([Frame, PastedScreenshot]);
    }
 }

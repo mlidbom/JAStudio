@@ -13,13 +13,13 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
    public class after_changing_its_question : for_a_vocab
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
 
       public after_changing_its_question()
       {
          _vocabReference = CreateVocab("食べる", "to eat", "たべる").Reference();
-         _vocab.GetQuestion();
-         _vocab.Edit(it =>
+         Vocab.GetQuestion();
+         Vocab.Edit(it =>
          {
             it.Question.SetText("飲む");
             it.UpdateGeneratedData();
@@ -33,7 +33,7 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
          GetService<VocabCollection>().WithQuestion("飲む").Count.Must().Be(1);
 
       [XF] public void the_new_question_returns_the_same_note() =>
-         GetService<VocabCollection>().WithQuestion("飲む")[0].Must().Be(_vocab);
+         GetService<VocabCollection>().WithQuestion("飲む")[0].Must().Be(Vocab);
    }
 
    public class after_adding_a_form : for_a_vocab
@@ -54,12 +54,12 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
    public class after_adding_and_then_removing_a_form : for_a_vocab
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
 
       public after_adding_and_then_removing_a_form()
       {
          _vocabReference = CreateVocab("食べる", "to eat", "たべる").Reference();
-         _vocab.Edit(it =>
+         Vocab.Edit(it =>
          {
             it.Forms.Add("食う");
             it.Forms.Remove("食う");
@@ -67,7 +67,7 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
       }
 
       [XF] public void the_removed_form_is_no_longer_present() =>
-         _vocab.Forms.EnteredFormsSet().Must().Satisfy(it => !it.Contains("食う"));
+         Vocab.Forms.EnteredFormsSet().Must().Satisfy(it => !it.Contains("食う"));
 
       [XF] public void the_original_question_still_finds_it() =>
          GetService<VocabCollection>().WithQuestion("食べる").Count.Must().Be(1);
@@ -76,12 +76,12 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
    public class after_multiple_updates : for_a_vocab
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
 
       public after_multiple_updates()
       {
          _vocabReference = CreateVocab("走る", "to run", "はしる").Reference();
-         _vocab.Edit(it =>
+         Vocab.Edit(it =>
          {
             it.Forms.Add("駆ける");
             it.Forms.Add("ダッシュする");
@@ -98,9 +98,9 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
          GetService<VocabCollection>().WithQuestion("走る").Must().BeEmpty();
 
       [XF] public void removed_forms_are_gone() =>
-         _vocab.Forms.EnteredFormsSet().Must().Satisfy(it => !it.Contains("駆ける"));
+         Vocab.Forms.EnteredFormsSet().Must().Satisfy(it => !it.Contains("駆ける"));
 
       [XF] public void surviving_forms_remain() =>
-         _vocab.Forms.EnteredFormsSet().Must().Contain("ダッシュする");
+         Vocab.Forms.EnteredFormsSet().Must().Contain("ダッシュする");
    }
 }

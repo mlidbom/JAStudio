@@ -14,24 +14,24 @@ public class When_a_kanjis_mnemonic_is_shown : SpecificationStartingWithAnEmptyC
 {
    const string SourceMnemonic = "A mnemonic from the source";
    readonly INoteReference<KanjiNote> _kanjiReference;
-   KanjiNote _kanji => _kanjiReference.Current;
+   KanjiNote Kanji => _kanjiReference.Current;
 
    public When_a_kanjis_mnemonic_is_shown()
    {
       _kanjiReference = CreateKanji("川", "river", "セン", "かわ").Reference();
-      _kanji.Edit(it => it.SourceData.SetMeaningMnemonic(SourceMnemonic));
+      Kanji.Edit(it => it.SourceData.SetMeaningMnemonic(SourceMnemonic));
    }
 
    public class and_the_corpus_has_no_mnemonic_for_it : When_a_kanjis_mnemonic_is_shown
    {
-      [XF] public void the_default_mnemonic_is_shown() => _kanji.ShownMnemonic.Must().StartWith("# ");
-      [XF] public void the_source_mnemonic_is_not_shown() => _kanji.ShownMnemonic.Must().NotContain(SourceMnemonic);
+      [XF] public void the_default_mnemonic_is_shown() => Kanji.ShownMnemonic.Must().StartWith("# ");
+      [XF] public void the_source_mnemonic_is_not_shown() => Kanji.ShownMnemonic.Must().NotContain(SourceMnemonic);
    }
 
    public class and_the_corpus_has_a_mnemonic_for_it : When_a_kanjis_mnemonic_is_shown
    {
-      public and_the_corpus_has_a_mnemonic_for_it() => _kanji.Edit(it => it.SetMnemonic("The corpus's mnemonic"));
+      public and_the_corpus_has_a_mnemonic_for_it() => Kanji.Edit(it => it.SetMnemonic("The corpus's mnemonic"));
 
-      [XF] public void the_corpus_mnemonic_is_shown() => _kanji.ShownMnemonic.Must().Be("The corpus's mnemonic");
+      [XF] public void the_corpus_mnemonic_is_shown() => Kanji.ShownMnemonic.Must().Be("The corpus's mnemonic");
    }
 }

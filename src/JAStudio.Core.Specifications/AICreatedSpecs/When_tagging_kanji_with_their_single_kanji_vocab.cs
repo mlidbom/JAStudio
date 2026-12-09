@@ -19,7 +19,7 @@ public class When_tagging_kanji_with_their_single_kanji_vocab : SpecificationSta
    public class for_a_kanji_whose_single_kanji_vocab_has_a_reading_that_is_not_a_primary_reading : When_tagging_kanji_with_their_single_kanji_vocab
    {
       readonly INoteReference<KanjiNote> _kanjiReference;
-      KanjiNote _kanji => _kanjiReference.Current;
+      KanjiNote Kanji => _kanjiReference.Current;
 
       public for_a_kanji_whose_single_kanji_vocab_has_a_reading_that_is_not_a_primary_reading()
       {
@@ -28,23 +28,23 @@ public class When_tagging_kanji_with_their_single_kanji_vocab : SpecificationSta
          TagKanjiMetadata();
       }
 
-      [XF] public void it_is_tagged_as_having_a_single_kanji_vocab() => _kanji.Tags.Must().Contain(Tags.Kanji.WithSingleKanjiVocab);
-      [XF] public void it_is_tagged_as_having_one_with_a_different_reading() => _kanji.Tags.Must().Contain(Tags.Kanji.WithSingleKanjiVocabWithDifferentReading);
+      [XF] public void it_is_tagged_as_having_a_single_kanji_vocab() => Kanji.Tags.Must().Contain(Tags.Kanji.WithSingleKanjiVocab);
+      [XF] public void it_is_tagged_as_having_one_with_a_different_reading() => Kanji.Tags.Must().Contain(Tags.Kanji.WithSingleKanjiVocabWithDifferentReading);
    }
 
    public class for_a_kanji_tagged_as_having_one_with_a_different_reading_that_has_no_single_kanji_vocab : When_tagging_kanji_with_their_single_kanji_vocab
    {
       readonly INoteReference<KanjiNote> _kanjiReference;
-      KanjiNote _kanji => _kanjiReference.Current;
+      KanjiNote Kanji => _kanjiReference.Current;
 
       public for_a_kanji_tagged_as_having_one_with_a_different_reading_that_has_no_single_kanji_vocab()
       {
          _kanjiReference = CreateKanji("莫", "not", "<primary>バク</primary>", "").Reference();
-         _kanji.Edit(it => it.Tags.Set(Tags.Kanji.WithSingleKanjiVocabWithDifferentReading));
+         Kanji.Edit(it => it.Tags.Set(Tags.Kanji.WithSingleKanjiVocabWithDifferentReading));
          TagKanjiMetadata();
       }
 
-      [XF] public void the_tag_is_removed() => _kanji.Tags.Must().Satisfy(it => !it.Contains(Tags.Kanji.WithSingleKanjiVocabWithDifferentReading));
-      [XF] public void it_is_not_tagged_as_having_a_single_kanji_vocab() => _kanji.Tags.Must().Satisfy(it => !it.Contains(Tags.Kanji.WithSingleKanjiVocab));
+      [XF] public void the_tag_is_removed() => Kanji.Tags.Must().Satisfy(it => !it.Contains(Tags.Kanji.WithSingleKanjiVocabWithDifferentReading));
+      [XF] public void it_is_not_tagged_as_having_a_single_kanji_vocab() => Kanji.Tags.Must().Satisfy(it => !it.Contains(Tags.Kanji.WithSingleKanjiVocab));
    }
 }
