@@ -18,7 +18,8 @@ namespace JAStudio.Mcp.Specifications.Tools.Memory;
 ///    off collections while it's taken, such as with <c>GC.TryStartNoGCRegion</c>, would test that.<br/>
 ///    Again on 2026-12-09, in a full run while other processes kept the machine busy: it counted 174 of the 500 objects that
 ///    <see cref="TheObjectsCounted"/> holds, and passed when run again on its own. And later that day, counting 477, in a full run while another<br/>
-///    session's compiler used 221 processor-seconds.
+///    session's compiler used 221 processor-seconds. And that evening, counting 62 of the 101 copies of the repeated string, in a full run while<br/>
+///    the compiler used 64 processor-seconds.
 /// </remarks>
 public class When_describing_what_the_heap_holds : McpServerSpecification
 {
