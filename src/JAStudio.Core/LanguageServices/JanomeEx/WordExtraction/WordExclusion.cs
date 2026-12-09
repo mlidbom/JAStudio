@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using JAStudio.Core.SysUtils.Json;
 
 namespace JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 
@@ -66,17 +65,4 @@ public sealed class WordExclusion
    public override string ToString() => $"WordExclusion('{Word}', {Index})";
 
    public bool ExcludesAllWordsExcludedBy(WordExclusion other) => Word == other.Word && (IsGlobal || Index == other.Index);
-
-   public Dictionary<string, object> ToDict() =>
-      new()
-      {
-         { "word", Word },
-         { "index", Index }
-      };
-
-   public static WordExclusion FromReader(JsonReader reader) =>
-      new(
-         reader.GetString("word"),
-         reader.GetInt("index")
-      );
 }
