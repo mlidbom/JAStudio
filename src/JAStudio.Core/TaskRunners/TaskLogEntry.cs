@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Text;
 
 namespace JAStudio.Core.TaskRunners;
@@ -48,9 +49,9 @@ public class TaskLogEntry
    static string FormatElapsed(TimeSpan elapsed)
    {
       if(elapsed.TotalHours >= 1)
-         return elapsed.ToString(@"h\:mm\:ss\.f");
+         return elapsed.ToString(@"h\:mm\:ss\.f", CultureInfo.InvariantCulture);
       if(elapsed.TotalMinutes >= 1)
-         return elapsed.ToString(@"m\:ss\.f");
+         return elapsed.ToString(@"m\:ss\.f", CultureInfo.InvariantCulture);
       if(elapsed.TotalSeconds >= 1)
          return $"{elapsed.TotalSeconds:F2}s";
       return $"{elapsed.TotalMilliseconds:F0}ms";

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Diagnostics.Tracing;
+using System.Globalization;
 using System.Linq;
 using Compze.Internals.SystemCE;
 
@@ -49,7 +50,7 @@ sealed class AllocationSampler : EventListener
       if(runtimeEvent.EventName?.StartsWithOrdinal("GCAllocationTick") != true) return;
 
       var type = (string?)PayloadValue("TypeName") ?? "(no type named)";
-      var bytesSinceTheLastReport = Convert.ToInt64(PayloadValue("AllocationAmount64"));
+      var bytesSinceTheLastReport = Convert.ToInt64(PayloadValue("AllocationAmount64"), CultureInfo.InvariantCulture);
       _bytesByType.AddOrUpdate(type, bytesSinceTheLastReport, (_, bytes) => bytes + bytesSinceTheLastReport);
 
       object? PayloadValue(string name) => runtimeEvent.Payload![runtimeEvent.PayloadNames!.IndexOf(name)];

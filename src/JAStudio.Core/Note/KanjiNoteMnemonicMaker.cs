@@ -120,7 +120,7 @@ public class KanjiNoteMnemonicMaker
          if(!string.IsNullOrEmpty(combined))
             return combined;
 
-         return $"<read>{char.ToUpper(reading[0]) + reading.Substring(1)}</read>";
+         return $"<read>{char.ToUpperInvariant(reading[0]) + reading.Substring(1)}</read>";
       }
 
       var radicalNames = kanjiNote.Radicals.Notes()

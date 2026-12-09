@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace JAStudio.Core.LanguageServices.JamdictEx;
@@ -46,22 +47,22 @@ public class PrioritySpec
       {
          PriorityString = "priority_maximum";
          var tag = tags.Intersect(FrequencyMaximum).First();
-         Priority = int.Parse(tag[^1..]); // the actual number from the nf tag
+         Priority = int.Parse(tag[^1..], CultureInfo.InvariantCulture); // the actual number from the nf tag
       } else if(tags.Overlaps(FrequencyHigh))
       {
          PriorityString = "priority_high";
          var tag = tags.Intersect(FrequencyHigh).First();
-         Priority = int.Parse(tag[^2..]); // the actual number from the nf tag
+         Priority = int.Parse(tag[^2..], CultureInfo.InvariantCulture); // the actual number from the nf tag
       } else if(tags.Overlaps(FrequencyMedium))
       {
          PriorityString = "priority_medium";
          var tag = tags.Intersect(FrequencyMedium).First();
-         Priority = int.Parse(tag[^2..]); // the actual number from the nf tag
+         Priority = int.Parse(tag[^2..], CultureInfo.InvariantCulture); // the actual number from the nf tag
       } else if(tags.Overlaps(FrequencyLow))
       {
          PriorityString = "priority_low";
          var tag = tags.Intersect(FrequencyLow).First();
-         Priority = int.Parse(tag[^2..]); // the actual number from the nf tag
+         Priority = int.Parse(tag[^2..], CultureInfo.InvariantCulture); // the actual number from the nf tag
       } else
       {
          PriorityString = "priority_low";

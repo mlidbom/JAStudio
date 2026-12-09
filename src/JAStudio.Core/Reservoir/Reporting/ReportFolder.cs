@@ -26,27 +26,27 @@ sealed class ReportFolder
    }
 
    /// <summary>Starts <c>report.md</c> with its title, <paramref name="title"/>.</summary>
-   public void Title(string title) => _markdown.AppendLine($"# {title}").AppendLine();
+   public void Title(string title) => _markdown.AppendLine(Invariant($"# {title}")).AppendLine();
 
    /// <summary>Starts a section, headed <paramref name="heading"/>, with what it found in a few <paramref name="bullets"/>.</summary>
    public void Section(string heading, params string[] bullets)
    {
-      _markdown.AppendLine($"## {heading}").AppendLine();
+      _markdown.AppendLine(Invariant($"## {heading}")).AppendLine();
       if(bullets.Length > 0) Bullets(bullets);
    }
 
    /// <summary>A list of <paramref name="bullets"/>, each a line of text.</summary>
    public void Bullets(params string[] bullets)
    {
-      foreach(var bullet in bullets) _markdown.AppendLine($"- {bullet}");
+      foreach(var bullet in bullets) _markdown.AppendLine(Invariant($"- {bullet}"));
       _markdown.AppendLine();
    }
 
    /// <summary>A table of <paramref name="rows"/>, under <paramref name="headings"/>, every row shown.</summary>
    public void Table(string[] headings, IEnumerable<string[]> rows)
    {
-      _markdown.AppendLine($"| {string.Join(" | ", headings)} |").AppendLine($"|{string.Concat(headings.Select(_ => "---|"))}");
-      foreach(var row in rows) _markdown.AppendLine($"| {string.Join(" | ", row.Select(it => it.Replace("|", "\\|", System.StringComparison.Ordinal)))} |");
+      _markdown.AppendLine(Invariant($"| {string.Join(" | ", headings)} |")).AppendLine(Invariant($"|{string.Concat(headings.Select(_ => "---|"))}"));
+      foreach(var row in rows) _markdown.AppendLine(Invariant($"| {string.Join(" | ", row.Select(it => it.Replace("|", "\\|", System.StringComparison.Ordinal)))} |"));
       _markdown.AppendLine();
    }
 

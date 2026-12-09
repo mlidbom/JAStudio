@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using Compze.Internals.Logging;
 
 namespace JAStudio.Core.SysUtils;
@@ -13,7 +14,7 @@ class StopWatch
 
    public double ElapsedSeconds() => _stopwatch.Elapsed.TotalSeconds;
 
-   public string ElapsedFormatted() => _stopwatch.Elapsed.ToString(@"hh\:mm\:ss\.fff");
+   public string ElapsedFormatted() => _stopwatch.Elapsed.ToString(@"hh\:mm\:ss\.fff", CultureInfo.InvariantCulture);
 
    /// <summary>
    /// Returns a disposable that logs a warning if the execution takes longer than the threshold.

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using Avalonia.Threading;
@@ -252,14 +253,14 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
       if(run.ProblemsWithTheProfile.Count > 0)
       {
          summary.AppendLine("Problems with the profile. Nothing can be imported until they're fixed:");
-         run.ProblemsWithTheProfile.ToList().ForEach(it => summary.AppendLine($"  • {it}"));
+         run.ProblemsWithTheProfile.ToList().ForEach(it => summary.AppendLine(CultureInfo.CurrentCulture, $"  • {it}"));
          return summary.ToString();
       }
 
       if(!run.CanExecute)
          summary.AppendLine("The raw notes with a red ✗ stop the run: fix them in Anki, and check again.");
       else if(run.HasNotesToImportAndNoProblems)
-         summary.AppendLine($"Running imports {run.With(RawNoteOutcome.WillBeImported).Count} sentences into the corpus, "
+         summary.AppendLine(CultureInfo.CurrentCulture, $"Running imports {run.With(RawNoteOutcome.WillBeImported).Count} sentences into the corpus, "
                           + $"then their raw notes are {WhatBecomesOfTheImportedRawNotesOf(run.Profile)}. The other raw notes are left as they are.");
       else
          summary.AppendLine("There's nothing to import.");

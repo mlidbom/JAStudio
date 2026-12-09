@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using JAStudio.Core.LanguageServices.JanomeEx;
@@ -67,12 +68,12 @@ public sealed partial class WhatAVocabDoesInTheReservoir
    public string Described()
    {
       var description = new StringBuilder()
-                       .AppendLine($"{Vocab.GetQuestion()}: {SentencesContainingItsTexts:N0} reservoir sentences contain one of {string.Join(", ", Vocab.TextsASentenceItCanMatchInContainsOneOf())}; {SentencesAnalyzed:N0} analyzed.")
-                       .AppendLine($"Matches in {Matching.Count:N0}: {Examples(Matching)}")
-                       .AppendLine($"Newly matches, since the bulk analysis, in {NewlyMatching.Count:N0}: {Examples(NewlyMatching)}")
-                       .AppendLine($"No longer matches in {NoLongerMatching.Count:N0}: {Examples(NoLongerMatching)}");
+                       .AppendLine(CultureInfo.InvariantCulture, $"{Vocab.GetQuestion()}: {SentencesContainingItsTexts:N0} reservoir sentences contain one of {string.Join(", ", Vocab.TextsASentenceItCanMatchInContainsOneOf())}; {SentencesAnalyzed:N0} analyzed.")
+                       .AppendLine(CultureInfo.InvariantCulture, $"Matches in {Matching.Count:N0}: {Examples(Matching)}")
+                       .AppendLine(CultureInfo.InvariantCulture, $"Newly matches, since the bulk analysis, in {NewlyMatching.Count:N0}: {Examples(NewlyMatching)}")
+                       .AppendLine(CultureInfo.InvariantCulture, $"No longer matches in {NoLongerMatching.Count:N0}: {Examples(NoLongerMatching)}");
       foreach(var (reason, sentences) in RejectedByReason.OrderByDescending(it => it.Value.Count))
-         description.AppendLine($"Rejected in {sentences.Count:N0}, {reason.ReplaceLineEndings(" ")}: {Examples(sentences)}");
+         description.AppendLine(CultureInfo.InvariantCulture, $"Rejected in {sentences.Count:N0}, {reason.ReplaceLineEndings(" ")}: {Examples(sentences)}");
       return description.ToString();
 
       static string Examples(IReadOnlyList<ReservoirSentence> sentences) => string.Join(" / ", sentences.Take(ExamplesShown).Select(it => $"「{it.Text}」"));

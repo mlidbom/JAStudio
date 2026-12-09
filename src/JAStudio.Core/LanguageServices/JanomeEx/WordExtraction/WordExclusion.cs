@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
@@ -44,7 +45,7 @@ public sealed class WordExclusion
          return Global(parts[0]);
       } else if(parts.Length == 2)
       {
-         return AtIndex(parts[0], int.Parse(parts[1]));
+         return AtIndex(parts[0], int.Parse(parts[1], CultureInfo.InvariantCulture));
       }
 
       throw new ArgumentException($"Invalid exclusion format: {value}");

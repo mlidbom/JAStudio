@@ -55,8 +55,6 @@ dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase: JAStu
 #full-build.ps1, which refuses any warning, lets work go on. A haigent at a time fixes one rule's warnings and deletes its line:
 #.\dev_scripts\the-warnings-of-every-sproj.ps1 -Rule <rule> tells them, once the line is gone. A rule that should stay off
 #instead is Magnus's decision, with its reason, in a section above.
-dotnet_diagnostic.CA1307.severity = none # 109 warnings: Specify StringComparison for clarity
-dotnet_diagnostic.CA1305.severity = none # 26 warnings: Specify IFormatProvider
 dotnet_diagnostic.CA1861.severity = none # 20 warnings: Avoid constant arrays as arguments
 dotnet_diagnostic.CA2026.severity = none # 18 warnings: Prefer JsonElement.Parse over JsonDocument.Parse().RootElement
 dotnet_diagnostic.CA1725.severity = none # 13 warnings: Parameter names should match base declaration
@@ -77,7 +75,6 @@ dotnet_diagnostic.CA1052.severity = none # 2 warnings: Static holder types shoul
 dotnet_diagnostic.CA1056.severity = none # 2 warnings: URI-like properties should not be strings
 dotnet_diagnostic.CA1508.severity = none # 2 warnings: Avoid dead conditional code
 dotnet_diagnostic.CA1823.severity = none # 2 warnings: Avoid unused private fields
-dotnet_diagnostic.CA1847.severity = none # 2 warnings: Use char literal for a single character lookup
 dotnet_diagnostic.CA5394.severity = none # 2 warnings: Do not use insecure randomness
 dotnet_diagnostic.CA5399.severity = none # 2 warnings: Enable HttpClient certificate revocation list check
 dotnet_diagnostic.CA1003.severity = none # 1 warning: Use generic event handler instances
@@ -85,10 +82,8 @@ dotnet_diagnostic.CA1028.severity = none # 1 warning: Enum Storage should be Int
 dotnet_diagnostic.CA1036.severity = none # 1 warning: Override methods on comparable types
 dotnet_diagnostic.CA1055.severity = none # 1 warning: URI-like return values should not be strings
 dotnet_diagnostic.CA1065.severity = none # 1 warning: Do not raise exceptions in unexpected locations
-dotnet_diagnostic.CA1304.severity = none # 1 warning: Specify CultureInfo
 dotnet_diagnostic.CA1507.severity = none # 1 warning: Use nameof to express symbol names
 dotnet_diagnostic.CA1814.severity = none # 1 warning: Prefer jagged arrays over multidimensional
-dotnet_diagnostic.CA1862.severity = none # 1 warning: Use the 'StringComparison' method overloads to perform case-insensitive string comparisons
 dotnet_diagnostic.CA1875.severity = none # 1 warning: Use 'Regex.Count'
 dotnet_diagnostic.CA2025.severity = none # 1 warning: Do not pass 'IDisposable' instances into unawaited tasks
 dotnet_diagnostic.CA2225.severity = none # 1 warning: Operator overloads have named alternates
