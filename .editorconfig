@@ -66,7 +66,6 @@ dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase: JAStu
 dotnet_diagnostic.CA1861.severity = none # 20 warnings: Avoid constant arrays as arguments
 dotnet_diagnostic.CA2026.severity = none # 18 warnings: Prefer JsonElement.Parse over JsonDocument.Parse().RootElement
 dotnet_diagnostic.CA1725.severity = none # 13 warnings: Parameter names should match base declaration
-dotnet_diagnostic.CA1819.severity = none # 9 warnings: Properties should not return arrays
 dotnet_diagnostic.CA1826.severity = none # 7 warnings: Do not use Enumerable methods on indexable collections
 dotnet_diagnostic.CA2234.severity = none # 7 warnings: Pass System.Uri objects instead of strings
 dotnet_diagnostic.CA1031.severity = none # 6 warnings: Do not catch general exception types

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Must;
@@ -36,9 +37,9 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
    protected ReloadObserved[] ReloadsObserved() =>
       [.. TeventsObservedSoFar().Skip(_teventsObservedInTheSetup).OfType<ICollectionReloaded>().Select(it => new ReloadObserved(QuestionsOf(it.Added), QuestionsOf(it.Changed), QuestionsOf(it.Removed)))];
 
-   string[] QuestionsOf(IReadOnlyCollection<EntityId> notes) => [.. notes.Select(it => Collection.NoteFromNoteId(it)?.GetQuestion() ?? "<not in the collection>").Order(StringComparer.Ordinal)];
+   ImmutableArray<string> QuestionsOf(IReadOnlyCollection<EntityId> notes) => [.. notes.Select(it => Collection.NoteFromNoteId(it)?.GetQuestion() ?? "<not in the collection>").Order(StringComparer.Ordinal)];
 
-   protected record ReloadObserved(string[] Added, string[] Changed, string[] Removed);
+   protected record ReloadObserved(ImmutableArray<string> Added, ImmutableArray<string> Changed, ImmutableArray<string> Removed);
 
    protected IReadOnlyList<string> QuestionsOfTheVocabHeld() => [.. Collection.Vocab.All().Select(it => it.GetQuestion()).Order(StringComparer.Ordinal)];
 
