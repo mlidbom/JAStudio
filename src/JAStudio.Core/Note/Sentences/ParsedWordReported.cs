@@ -1,7 +1,6 @@
 using System.Text.Json.Serialization;
 using Compze.Abstractions;
 using JAStudio.Core.Note.Collection;
-using JAStudio.Core.SysUtils;
 
 namespace JAStudio.Core.Note.Sentences;
 

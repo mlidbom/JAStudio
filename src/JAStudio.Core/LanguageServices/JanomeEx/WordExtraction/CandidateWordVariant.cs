@@ -78,7 +78,7 @@ public sealed class CandidateWordVariant
       _displayMatches = [.. OnceValidityAnalyzed._matches.Where(match => match.IsDisplayed)];
    }
 
-   public int StartIndex => Word.StartLocation.CharacterStartIndex;
+   public int StartIndex => Word.StartIndex;
    public SentenceConfiguration Configuration => Word.Analysis.Configuration;
    public bool IsKnownWord => VocabMatches.Count > 0 || _dictLookup.Value.FoundWords();
 

@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text.Json.Serialization;
-using Compze.Abstractions;
 using JAStudio.Core.Note.Sentences;
 using MemoryPack;
 
@@ -34,14 +33,11 @@ public partial class SentenceDto : CorpusNoteDto
    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
    public ParsingCaseDto? ParsingCase { get; init; }
 
-   static ParsedMatch FromParsedMatchDto(ParsedMatchDto d) =>
-      new(d.Variant, d.StartIndex, d.IsDisplayed, d.ParsedForm, d.VocabId.HasValue ? new EntityId(d.VocabId.Value) : null);
-
    public static ParsingResult CreateParsingResult(SentenceParsingResultDto? data)
    {
       if(data == null) return new ParsingResult([], "", "");
       return new ParsingResult(
-         [.. data.ParsedWords.Select(FromParsedMatchDto)],
+         [.. data.ParsedWords.Select(it => it.ToParsedMatch())],
          data.Sentence,
          data.ParserVersion);
    }

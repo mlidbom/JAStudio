@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
+using Compze.Contracts;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 
 namespace JAStudio.Core.Note.Sentences;
@@ -21,6 +22,8 @@ public sealed class ParsingResult : IEquatable<ParsingResult>
       ParsedWords = words;
       Sentence = sentence.Replace(StringExtensions.InvisibleSpace.ToString(), string.Empty);
       ParserVersion = parserVersion;
+      Contract.Argument.Assert(ParsedWords.All(it => it.LiesWithin(Sentence)),
+                               () => $"Every word of a parsing result lies within its sentence, {Sentence}, and these don't: {string.Join("; ", ParsedWords.Where(it => !it.LiesWithin(Sentence)))}");
    }
 
    internal HashSet<EntityId> MatchedVocabIds

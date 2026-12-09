@@ -149,6 +149,10 @@ public sealed class VocabMatch : Match
       if(MatchingConfiguration.Flags.QuestionOverridesForm.IsSet())
       {
          var lengthDiff = Vocab.GetQuestion().Length - TokenizedForm.Length;
+         //review: the match starts back over the question's part before the form only when the question has the form as written. んでください's
+         //   form でください in 読んでください starts at ん, so a vocab card highlights んでください, but its form で下さい in 読んで下さい starts at で, so
+         //   the card highlights で下さい: the same vocab, placed two ways. The same for えばいいものを's form ばよいものを in 断ればよいものを.
+         //   Should the question's part before the form always be placed, or never?
          if(lengthDiff != 0 && TokenizedForm != "" && Vocab.GetQuestion().Contains(TokenizedForm))
          {
             return base.StartIndexInternal() - lengthDiff;

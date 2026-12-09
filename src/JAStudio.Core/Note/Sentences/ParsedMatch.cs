@@ -7,8 +7,8 @@ using JAStudio.Core.Note.Sentences.Serialization;
 namespace JAStudio.Core.Note.Sentences;
 
 /// <summary>
-/// A match a sentence's stored parsing result holds: a word of the sentence, where it starts, by which variant it matched, whether the sentence<br/>
-/// breakdown displays it, and the vocab it matched, if any. A value: two with the same parts are equal.
+/// A match a sentence's stored parsing result holds: a word of the sentence, where it starts and how long it is there, by which variant it<br/>
+/// matched, whether the sentence breakdown displays it, and the vocab it matched, if any. A value: two with the same parts are equal.
 /// </summary>
 /// <remarks>
 /// A sentence holds about 13, and the corpus over 600,000, so what they repeat is shared: <see cref="Variant"/> is one of the two constants,<br/>
@@ -31,26 +31,40 @@ public sealed record ParsedMatch
    static readonly ConcurrentDictionary<string, string> TheStringOfEachParsedForm = new(StringComparer.Ordinal);
 
    public int StartIndex { get; }
+
+   /// <summary>
+   /// How many characters of the sentence the match covers, from <see cref="StartIndex"/>: the word as the sentence has it, which isn't<br/>
+   /// <see cref="ParsedForm"/> when the word is matched by its dictionary form, as 食べ is by 食べる, or shown as its vocab's question.
+   /// </summary>
+   /// <remarks>review-naming: LengthInTheSentence, here and as the corpus stores it, is a name Claude chose (2026-12-09).</remarks>
+   public int LengthInTheSentence { get; }
+
    public bool IsDisplayed { get; }
    public string Variant { get; }
    public string ParsedForm { get; }
    public EntityId? VocabId { get; }
 
-   public ParsedMatch(string variant, int startIndex, bool isDisplayed, string word, EntityId? vocabId)
+   public ParsedMatch(string variant, int startIndex, int lengthInTheSentence, bool isDisplayed, string word, EntityId? vocabId)
    {
       StartIndex = startIndex;
+      LengthInTheSentence = lengthInTheSentence;
       IsDisplayed = isDisplayed;
       Variant = TheConstantFor(variant);
       ParsedForm = TheStringOfEachParsedForm.GetOrAdd(word, word);
       VocabId = vocabId;
    }
 
-   public int EndIndex => StartIndex + ParsedForm.Length;
+   /// <summary>Where the match ends in the sentence: the index of the character after the last it covers.</summary>
+   public int EndIndex => StartIndex + LengthInTheSentence;
+
+   /// <summary>Whether the characters the match covers are all characters of <paramref name="sentence"/>.</summary>
+   public bool LiesWithin(string sentence) => StartIndex >= 0 && LengthInTheSentence >= 0 && EndIndex <= sentence.Length;
 
    public static ParsedMatch FromMatch(Match match) =>
       new(
          match.Variant.IsSurface ? SurfaceVariant : BaseVariant,
          match.StartIndex,
+         match.EndIndex - match.StartIndex,
          match.IsValidForDisplay,
          match.ParsedForm,
          match is VocabMatch vocabMatch ? vocabMatch.Vocab.Id : null

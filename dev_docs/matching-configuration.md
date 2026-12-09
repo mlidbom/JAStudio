@@ -526,7 +526,9 @@ question 1 below).
 5. **Display.** Three passes: display without shadowing, then shadowing, then shadowing again until nothing changes
    (`TextAnalysis`). A location's longest displayed word shadows the locations it covers. A word that yields its last
    token gives way to an overlapping compound that follows it.
-6. **What's stored (`ParsingResult`):** every valid match, with whether it's displayed when no breakdown option is set.
+6. **What's stored (`ParsingResult`):** every valid match, with where it starts and how long it is in the sentence,
+   which isn't the length of its form when it's matched by its dictionary form, and with whether it's displayed when no
+   breakdown option is set.
    That links vocab to sentences, and gives a vocab its sentence count. The sentence breakdown analyzes the sentence
    again, under the options.
 7. **After a vocab is edited,** the sentences that contain one of its forms or stems are reparsed, along with the

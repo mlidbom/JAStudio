@@ -12,7 +12,10 @@ namespace JAStudio.Core.Note.Sentences.ParsingCases;
 /// What a sentence parses to, as a parsing case records it (<see cref="ParsingCase"/>): the words of its parsing result, and its sentence breakdown<br/>
 /// under every combination of the options that change it. A parsing case expects one exactly.
 /// </summary>
-/// <param name="ParsedWords">The words of the stored parsing result: every valid match, displayed or not, each as <see cref="ParsedWordReported"/> has it.</param>
+/// <param name="ParsedWords">
+/// The words of the stored parsing result: every valid match, displayed or not. Each as <see cref="ParsedWordReported"/> has it, without how long<br/>
+/// it is in the sentence (<see cref="ParsedMatch.LengthInTheSentence"/>): a parsing case judges which words a sentence parses to, not where each ends.
+/// </param>
 /// <param name="Breakdowns">The breakdown under each combination of the options that change it: one, under any options, when none does.</param>
 public sealed record ParsingCaseResult(IReadOnlyList<ParsedWordReported> ParsedWords, IReadOnlyList<BreakdownUnderOptions> Breakdowns)
 {

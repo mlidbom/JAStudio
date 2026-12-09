@@ -21,7 +21,8 @@ is the case's name in the test explorer. It holds:
   sentence's.
 - `parsedWords`: the exact parsing result expected, as the corpus stores a sentence's: every valid match, one per line,
   with its form, where it starts, whether it's matched by its surface or its base form, whether it's displayed, and its
-  vocab's id. The vocab's question is beside the id, to read; it isn't compared.
+  vocab's id. The vocab's question is beside the id, to read; it isn't compared. How long each word is in the sentence,
+  which the corpus stores too, isn't in a case: a case judges which words a sentence parses to, not where each ends.
 - `breakdowns`: the exact sentence breakdown expected, the words JAStudio shows for the sentence, under every combination
   of the options that change it (below). Each breakdown names the options it's under, then lists its displayed words, one
   per line, in order: each with its form, where it starts, surface or base, the form shown beside it if any (such as う

@@ -54,17 +54,7 @@ static class SentenceNoteConverter
              {
                 Sentence = result.Sentence,
                 ParserVersion = result.ParserVersion,
-                ParsedWords = [.. result.ParsedWords.Select(ToParsedMatchDto)],
+                ParsedWords = [.. result.ParsedWords.Select(ParsedMatchDto.From)],
              };
    }
-
-   static ParsedMatchDto ToParsedMatchDto(ParsedMatch match) =>
-      new()
-      {
-         Variant = match.Variant,
-         StartIndex = match.StartIndex,
-         IsDisplayed = match.IsDisplayed,
-         ParsedForm = match.ParsedForm,
-         VocabId = match.VocabId?.Value,
-      };
 }

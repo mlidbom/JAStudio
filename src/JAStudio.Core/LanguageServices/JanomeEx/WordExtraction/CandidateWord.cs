@@ -103,6 +103,15 @@ public sealed class CandidateWord
    public bool IsCompound => LocationCount > 1;
    public TextAnalysisLocation StartLocation => Locations[0];
    public TextAnalysisLocation EndLocation => Locations[^1];
+
+   /// <summary>Where the word starts in the sentence, in characters.</summary>
+   public int StartIndex => StartLocation.CharacterStartIndex;
+
+   /// <summary>
+   /// Where the word ends in the sentence: the index of the character after its last. The sentence has the word's <see cref="SurfaceForm"/> from<br/>
+   /// <see cref="StartIndex"/> to here, whatever form it's matched by.
+   /// </summary>
+   public int EndIndex => EndLocation.CharacterEndIndex + 1;
    public int LocationCount => Locations.Count;
    public bool StartsWithNonWordToken => StartLocation.Token.IsNonWordCharacter;
    public bool IsWord => SurfaceVariant.IsKnownWord || (BaseVariant != null && BaseVariant.IsKnownWord);

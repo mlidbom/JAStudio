@@ -187,6 +187,13 @@ public abstract class Match
 
    protected virtual int StartIndexInternal() => Variant.StartIndex;
 
+   /// <summary>
+   /// Where the match ends in the sentence: where its <see cref="Word"/> does (<see cref="CandidateWord.EndIndex"/>). Not where <see cref="ParsedForm"/><br/>
+   /// would end, from <see cref="StartIndex"/>: the parsed form isn't what the sentence has when the word is matched by its dictionary form, as 食べ<br/>
+   /// is by 食べる, or shown as its vocab's question, as で下さい is as んでください.
+   /// </summary>
+   public int EndIndex => Word.EndIndex;
+
    public bool IsValidForDisplay =>
       IsValid &&
       StaticDisplayRequirementsFulfilled &&
