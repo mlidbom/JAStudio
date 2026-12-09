@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Controls;
@@ -71,7 +72,9 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
          OnTheUIThread(() => ViewModel.StudyNotesOfNoNote.Select(it => (it.Question, it.WhyItBelongsToNoNote)).ToList()).Must().SequenceEqual([("孤児", "It holds no corpus note's id.")]);
 
       [XF] public void the_question_of_the_sentence_about_home_is_in_Anki_as_JAStudio_writes_it() =>
-         Anki.ReadAll().Select(it => it.Fields[AnkiFieldNames.Question]).Order().Must().SequenceEqual(new[] { "家に帰る", "駅に行く", "孤児" }.Order());
+         //todo:compze: Compze.Must has no assertion that a collection holds the expected elements in any order, so the questions are ordered here,
+         //   by their characters' codes. Assert the questions themselves with one, once it has it.
+         Anki.ReadAll().Select(it => it.Fields[AnkiFieldNames.Question]).Order(StringComparer.Ordinal).Must().SequenceEqual(["孤児", "家に帰る", "駅に行く"]);
 
       [XF] public void its_Sync_button_is_marked_as_synced() => OnTheUIThread(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeTrue();
       [XF] public void its_Sync_button_no_longer_shows_a_sync_under_way() => OnTheUIThread(() => ViewModel.SyncButton.IsSyncing).Must().BeFalse();

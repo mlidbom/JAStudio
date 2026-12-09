@@ -110,21 +110,19 @@ public class When_renaming_a_vocab : SpecificationStartingWithAnEmptyCollection,
       }
 
       [XF] public void after_changing_its_question_to_懸ける_each_has_懸ける_instead() =>
-         new
-         {
-            SynonymsOf吊るす = SortedNamesOf(_synonymReference.Current.RelatedNotes.Synonyms.Words),
-            AntonymsOf外す = SortedNamesOf(_antonymReference.Current.RelatedNotes.Antonyms.Words),
-            SeeAlsoOf掛け軸 = SortedNamesOf(_seeAlsoReference.Current.RelatedNotes.SeeAlso.Words),
-            ConfusedWithOf賭ける = SortedNamesOf(_confusedWithReference.Current.RelatedNotes.ConfusedWith.Words),
-            PerfectSynonymsOfぶら下げる = SortedNamesOf(_perfectSynonymReference.Current.RelatedNotes.PerfectSynonyms.Words)
-         }.Must().DeepEqual(new
-         {
-            SynonymsOf吊るす = new[] { "懸ける" },
-            AntonymsOf外す = new[] { "懸ける" },
-            SeeAlsoOf掛け軸 = new[] { "懸ける" },
-            ConfusedWithOf賭ける = new[] { "懸ける" },
-            PerfectSynonymsOfぶら下げる = new[] { "懸ける" }
-         });
+         (
+            SynonymsOf吊るす: SortedNamesOf(_synonymReference.Current.RelatedNotes.Synonyms.Words),
+            AntonymsOf外す: SortedNamesOf(_antonymReference.Current.RelatedNotes.Antonyms.Words),
+            SeeAlsoOf掛け軸: SortedNamesOf(_seeAlsoReference.Current.RelatedNotes.SeeAlso.Words),
+            ConfusedWithOf賭ける: SortedNamesOf(_confusedWithReference.Current.RelatedNotes.ConfusedWith.Words),
+            PerfectSynonymsOfぶら下げる: SortedNamesOf(_perfectSynonymReference.Current.RelatedNotes.PerfectSynonyms.Words)
+         ).Must().DeepEqual((
+            SynonymsOf吊るす: ["懸ける"],
+            AntonymsOf外す: ["懸ける"],
+            SeeAlsoOf掛け軸: ["懸ける"],
+            ConfusedWithOf賭ける: ["懸ける"],
+            PerfectSynonymsOfぶら下げる: ["懸ける"]
+         ));
    }
 
    public class after_giving_it_the_disambiguation_hang : When_renaming_a_vocab

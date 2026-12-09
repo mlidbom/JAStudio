@@ -142,7 +142,7 @@ public class KanaUtilsTests
       var kanji = KanaUtils.ExtractKanji(text);
 
       // Assert
-      Assert.Equal(new[] { "今", "日", "良", "天", "気" }, kanji);
+      Assert.Equal(["今", "日", "良", "天", "気"], kanji);
    }
 
    [Fact]

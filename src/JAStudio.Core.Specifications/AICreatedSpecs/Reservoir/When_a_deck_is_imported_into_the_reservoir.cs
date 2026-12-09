@@ -29,6 +29,9 @@ public class When_a_deck_is_imported_into_the_reservoir : IAIGeneratedSpec, IDis
    static readonly byte[] AScreenshot = Encoding.ASCII.GetBytes("a screenshot");
    static readonly byte[] AnotherScreenshot = Encoding.ASCII.GetBytes("another screenshot");
 
+   /// <summary>The text files the import writes in the deck's folder: its companion file and its notes.</summary>
+   static readonly string[] TheDecksTextFiles = ["deck.json", "notes.jsonl"];
+
    readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-importing-spec-");
    readonly DirectoryInfo _deckFolder;
    readonly DirectoryInfo _mediaFolder;
@@ -51,7 +54,7 @@ public class When_a_deck_is_imported_into_the_reservoir : IAIGeneratedSpec, IDis
       Json("text", "decks", "show", "deck.json").GetProperty("noteTypes")[0].GetProperty("japaneseField").GetString().Must().Be("Expression");
 
    [XF] public void every_note_is_a_line_with_its_fields_as_they_are() =>
-      NoteLines().Select(it => it.GetProperty("fields").GetProperty("Expression").GetString()).Must().SequenceEqual(new string?[] { "（夏目）友人帳を 寄越せ", "いやだ、渡さない" }); //todo:compze: SequenceEqual infers its element type from the expected values, so string ones make a subject of string? elements break its constraint (CS8631). Infer it from the subject; then the expected values need no string?
+      NoteLines().Select(it => it.GetProperty("fields").GetProperty("Expression").GetString()).Must().SequenceEqual(["（夏目）友人帳を 寄越せ", "いやだ、渡さない"]);
 
    [XF] public void a_notes_line_gives_its_sentence_cleaned() => NoteLines()[0].GetProperty("sourceData").GetProperty("question").GetString().Must().Be("友人帳を 寄越せ");
 
@@ -74,7 +77,7 @@ public class When_a_deck_is_imported_into_the_reservoir : IAIGeneratedSpec, IDis
    [XF] public void each_notes_line_has_an_id_of_its_own() => NoteLines().Select(it => it.GetProperty("id").GetGuid()).Distinct().Count().Must().Be(2);
 
    [XF] public void its_lines_end_with_a_line_feed_alone_on_every_platform() =>
-      new[] { "deck.json", "notes.jsonl" }.Must().Satisfy(files => !files.Any(it => File.ReadAllText(Path.Combine(_deckFolder.FullName, it)).ContainsOrdinal('\r')));
+      TheDecksTextFiles.Must().Satisfy(files => !files.Any(it => File.ReadAllText(Path.Combine(_deckFolder.FullName, it)).ContainsOrdinal('\r')));
 
    [XF] public void the_deck_is_imported_already_for_a_later_run() => ImporterInto("text").HasImported(_package).Must().BeTrue();
 

@@ -84,7 +84,7 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
       }
 
       [XF] public void ていい_and_んでいい_get_the_answer() => new[] { Teii.GetAnswer(), Ndeii.GetAnswer() }.Must().SequenceEqual(["may, be allowed to", "may, be allowed to"]);
-      [XF] public void the_one_unit_of_work_that_gave_it_changed_all_three() => _notesChangedInEachUnitOfWork.ToArray().Must().DeepEqual(new[] { new[] { "ていい", "てよろしい", "んでいい" } });
+      [XF] public void the_one_unit_of_work_that_gave_it_changed_all_three() => _notesChangedInEachUnitOfWork.ToArray().Must().DeepEqual([["ていい", "てよろしい", "んでいい"]]);
    }
 
    public class giving_てよろしい_another_answer_in_a_unit_of_work_that_then_fails : When_changing_a_vocabs_perfect_synonyms
@@ -111,8 +111,8 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
            .Must().Throw<InvalidOperationException>();
 
       [XF] public void the_web_is_unchanged() =>
-         new { てよろしい = PerfectSynonymsOf(Teyoroshii), ていい = PerfectSynonymsOf(Teii), んでいい = PerfectSynonymsOf(Ndeii) }
-           .Must().DeepEqual(new { てよろしい = new[] { "ていい", "んでいい" }, ていい = new[] { "てよろしい", "んでいい" }, んでいい = new[] { "ていい", "てよろしい" } });
+         (てよろしい: PerfectSynonymsOf(Teyoroshii), ていい: PerfectSynonymsOf(Teii), んでいい: PerfectSynonymsOf(Ndeii))
+           .Must().DeepEqual((てよろしい: ["ていい", "んでいい"], ていい: ["てよろしい", "んでいい"], んでいい: ["ていい", "てよろしい"]));
    }
 
    public class deleting_ていい : When_changing_a_vocabs_perfect_synonyms
@@ -136,7 +136,7 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
            .Must().Throw<InvalidOperationException>();
 
       [XF] public void the_web_is_unchanged() =>
-         new { てよろしい = PerfectSynonymsOf(Teyoroshii), ていい = PerfectSynonymsOf(Teii), んでいい = PerfectSynonymsOf(Ndeii) }
-           .Must().DeepEqual(new { てよろしい = new[] { "ていい", "んでいい" }, ていい = new[] { "てよろしい", "んでいい" }, んでいい = new[] { "ていい", "てよろしい" } });
+         (てよろしい: PerfectSynonymsOf(Teyoroshii), ていい: PerfectSynonymsOf(Teii), んでいい: PerfectSynonymsOf(Ndeii))
+           .Must().DeepEqual((てよろしい: ["ていい", "んでいい"], ていい: ["てよろしい", "んでいい"], んでいい: ["ていい", "てよろしい"]));
    }
 }
