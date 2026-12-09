@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T21:50:50.856Z
+  modified: 2026-12-09T22:13:28.567Z
 ---
 
 **How it works:** JAStudio builds at `latest-all`, and `full-build.ps1` and CI's last step refuse any warning; nothing
@@ -25,6 +25,9 @@ off for good by his decision on f500bc6e. He asked whether JAStudio's are mostly
 write lower case on purpose (about 10), about 8 only compare, and 2 are in between. I recommended doing what the tooling
 does: turn the rule on, make the 8 compare while ignoring case, and suppress each of the rest with its reason. I'd do it
 myself in the main checkout on his yes.
+At 23:13 Magnus asked compze-owner-rep there for a SystemCE method that lower-cases on purpose instead of the
+suppressions. At 23:14 I backed it, and said my plan unless he objects: once SystemCE has it, the rule goes back on, the 8
+become comparisons that ignore case, and the rest use the method. Wait for that release.
 
 **Compze wishes from this work, each a topic waiting on Magnus; on his go, they go to compze-owner-rep:**
 23accbf92b544f3a846bf51a59437c0d (StringCE's char overloads, 5 `todo:compze: StringCE`),
