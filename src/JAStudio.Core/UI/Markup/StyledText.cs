@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Internals.SystemCE;
@@ -107,8 +106,7 @@ public sealed class StyledText
       {
          if(text.Length == 0) return;
 
-         //todo:compze: StringCE has no EndsWithOrdinal(char): use it here once it has.
-         if(_theNextTextStartsANewLine && _runs.Count > 0 && !_runs[^1].Text.EndsWith(LineBreak, StringComparison.Ordinal))
+         if(_theNextTextStartsANewLine && _runs.Count > 0 && !_runs[^1].Text.EndsWithOrdinal(LineBreak))
             Append(LineBreak.ToString(), TextStyle.Plain);
          _theNextTextStartsANewLine = false;
          Append(text.ReplaceOrdinal("\r", ""), style);

@@ -1,6 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.ConditionTrees;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
@@ -55,8 +55,7 @@ public sealed class CodeLine
          //review:matching: read off the code's last character, which holds since a text is always a quoted literal, so only a line that opens
          //   something ends in an opening parenthesis. CodeWriting.OpeningLineOf, which writes every line that opens something, could instead say so on the line it makes, so that
          //   it's a fact of the line rather than of how its code happens to be written. Left as it is, since it's true now and simple.
-         //todo:compze: StringCE has no EndsWithOrdinal(char): use it here once it has.
-         return Code.EndsWith('(', StringComparison.Ordinal);
+         return Code.EndsWithOrdinal('(');
       }
    }
 
