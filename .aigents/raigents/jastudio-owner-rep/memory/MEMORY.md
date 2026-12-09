@@ -2,6 +2,6 @@
 - [A worktree for each separate piece of work](a-worktree-for-each-separate-piece-of-work.md) — meaningful separate work goes on a worktree and branch of its own, not on the main checkout (Magnus, 2026-12-02)
 - [Machine load test kit](machine-load-test-kit.md) — JAStudio's part of the coordinated machine load test is in C:\Dev\machine-load-test\jastudio; its README says how to arm and report
 - [The warnings list, a rule at a time](the-warnings-list-a-rule-at-a-time.md) — 0 warnings at latest-all; topics closed after each report, so a new one each time; lowercasing off for good; string-comparison haigent queued
-- [Word length in the sentence: the 食べる card bug](word-length-in-the-sentence-haigent.md) — haigent at work since 09:27, topic 2f4ecd2ce3f24c758aea9372b6ad5fa7; after its merge I migrate his corpus on main, without asking if his JAStudio isn't running
+- [Word length in the sentence: the 食べる card bug](word-length-in-the-sentence-haigent.md) — fixed and his corpus migrated 2026-12-09 (fe0fa3c5b); open: touching words counted as covering, asked on 2f4ecd2ce3f24c758aea9372b6ad5fa7
 - [The Compze 0.40 upgrade](jastudio-compze-upgrade-haigent.md) — Tessaging 0.40 and the rest published 2026-12-09; haigent jastudio-compze-upgrade queued with machine-manager
 - [The unidic worktree is parked](the-unidic-worktree-is-parked.md) — worktree_1, 59 commits off main, idle since 2026-12-03, owner unknown; ask Magnus before touching it

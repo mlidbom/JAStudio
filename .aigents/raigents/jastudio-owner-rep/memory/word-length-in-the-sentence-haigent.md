@@ -1,32 +1,27 @@
 ---
 name: word-length-in-the-sentence-haigent
-description: "The 食べる card bug: stored matches measure words by their dictionary form; Magnus's go on topic 2f4ecd2ce3f24c758aea9372b6ad5fa7; haigent word-length-in-the-sentence waits for a place, then I rebuild Magnus's corpus on main"
+description: "The 食べる card bug, fixed and migrated 2026-12-09 (main 50bd21b24, corpus a130af788d6, pointer fe0fa3c5b); one question open for Magnus on topic 2f4ecd2ce3f24c758aea9372b6ad5fa7: touching words counted as covering"
 metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T08:28:25.469Z
+  modified: 2026-12-09T09:07:03.758Z
 ---
 
-**The bug:** `ParsedMatch.EndIndex` is start + the stored form's length, and a base-form match stores the dictionary
-form. A shortened word at a sentence's end (「…好きなだけ食べ」) then ends past the sentence, and
-`VocabSentenceViewModel.FormatSentence` throws, failing the vocab's whole card. 438 of 637,156 stored matches (corpus
-8f74b683), among 48 vocab; 14 of them surface matches, unexplained. Count script:
-`C:\Dev\AgentTMP\a43b85ab\matches-past-the-sentence-end.py <corpus>\sentences`.
+**Done, 2026-12-09:** each stored match has `LengthInTheSentence`, and the cards highlight by it. The haigent
+`word-length-in-the-sentence` merged 50bd21b24 and ended. I ran the rebuild on main in the headless corpus worktree
+(61 s; 49,272 sentence files, only that value added, 637,156 times), committed corpus a130af788d6, fast-forwarded
+Magnus's checkout with no JAStudio running (his go: "If it is not running when this starts, just go ahead"), deleted
+its old load caches, pushed, recorded the pointer in fe0fa3c5b, and checked his checkout loads. Reported on
+2f4ecd2ce3f24c758aea9372b6ad5fa7 at 10:08.
 
-**Magnus's go, 2026-12-09 08:57:** "Create a new topic for this please, and start work on it when you get a slot", on
-my recommendation: store each word's length in the sentence and highlight by it. Topic:
-2f4ecd2ce3f24c758aea9372b6ad5fa7, where I report.
+**Git on 49k files is slow here:** `git add -A` took 6 min 15 s (Defender, machine-manager thinks); the rebuild itself
+a minute.
 
-**The haigent `word-length-in-the-sentence`,** brief `C:\Dev\AgentTMP\a43b85ab\word-length-in-the-sentence-brief.md`
-(plus a note that its first rebuild checks fd1f2b1f7 changed no parsing): started 09:27 at
-`aigent:cb4b47060e30427584f97ef4904beb34`, with the topic. It rebuilds only its worktree's corpus, asking
-machine-manager before each rebuild, and commits nothing there. Waiting for its report; tell machine-manager when it
-ends.
+**Open, asked on the topic at 10:08, recommending yes:** `VocabSentenceMatchViewModel.ShadedBy` and `YieldsTo` compare
+with `<=` against an EndIndex past the last character, so a word only touching another counts as covered by it. A fix
+changes what some cards shade; a haigent on his yes, no corpus change needed.
 
-**After it merges, mine to do:** the corpus change on `main`, by the skill `changing-what-the-corpus-stores`'s last
-section: full rebuild in the headless JAStudio's corpus worktree, check against the haigent's report, commit corpus and
-pointer, fast-forward Magnus's checkout. Magnus, 09:01 on the topic: he isn't using JAStudio now and will say if he
-starts; "If it is not running when this starts, just go ahead and do the migration". So check that no JAStudio of his
-runs (`list_the_running_jastudios`), and if none, go ahead without asking; if one runs, ask him on the topic. End with
-the restart notice either way.
+**Left at the code for him:** a `review:` at `VocabMatch.StartIndexInternal`: a vocab whose question is longer than
+its form (んでください) is placed with the extra part for でください and without for で下さい. And
+`LengthInTheSentence` for his naming pass.
