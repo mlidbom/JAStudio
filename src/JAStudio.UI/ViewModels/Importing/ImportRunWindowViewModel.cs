@@ -185,9 +185,9 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
       if(CheckedRun is { IsOutOfDate: true }) CheckAgainUnlessBusy();
    }
 
-   void OnAProfileChanged(ImportProfile changedProfile)
+   void OnAProfileChanged(object? sender, ImportProfileChangedEventArgs change)
    {
-      if(changedProfile != _profile) return;
+      if(change.Profile != _profile) return;
 
       if(!_savedImportProfiles.Contains(_profile))
       {
