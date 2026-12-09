@@ -221,8 +221,7 @@ public class LocalNoteUpdater
       void ReparseSentence(SentenceNote sentence) => sentence.Edit(it => it.UpdateParsedWords(force: true));
 
       // Shuffle to get accurate time estimations
-      var random = new Random();
-      IReadOnlyList<SentenceNote> shuffled = [.. sentences.OrderBy(_ => random.Next())];
+      IReadOnlyList<SentenceNote> shuffled = [.. sentences.Shuffle()];
 
       using var runner = _taskRunner.Current("Reparse Sentences");
       runner.RunBatch(shuffled,

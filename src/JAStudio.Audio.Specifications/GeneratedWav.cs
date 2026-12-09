@@ -36,7 +36,9 @@ static class GeneratedWav
       writer.Write(sampleCount * 2);
       for(var index = 0; index < sampleCount; index++)
       {
+#pragma warning disable CA5394 // A false positive: the noise added to a tone a specification compares has nothing to do with security, and must repeat for a seed.
          var sample = Math.Sin(2 * Math.PI * hertz * index / SamplesPerSecond) + noise * (random.NextDouble() * 2 - 1);
+#pragma warning restore CA5394
          writer.Write((short)(Math.Clamp(sample * 0.5, -1, 1) * short.MaxValue));
       }
       writer.Flush();
