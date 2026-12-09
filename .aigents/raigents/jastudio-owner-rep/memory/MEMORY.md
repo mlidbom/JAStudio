@@ -7,3 +7,4 @@
 - [The unidic worktree is parked](the-unidic-worktree-is-parked.md) — worktree_1, 59 commits off main, idle since 2026-12-03, owner unknown; ask Magnus before touching it
 - [LF line endings for JAStudio](lf-line-endings-for-jastudio.md) — done 2026-12-09 (90110c0e0, 8ea387fb6); the specifications' corpus and the corpus repository keep the machine's line endings
 - [Compze SystemCE 0.24 upgrade](compze-systemce-0-24-upgrade.md) — haigent at work since 2026-12-09 23:26, wait for its report; the serializer now writes LF
+- [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — false positive 2026-12-09 23:35 on a gateway runtime copy; asked Magnus on 0fa6459b to move the copies under $env:TEMP
