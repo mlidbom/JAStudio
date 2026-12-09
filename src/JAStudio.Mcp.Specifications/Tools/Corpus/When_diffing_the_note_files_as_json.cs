@@ -96,8 +96,9 @@ public class When_diffing_the_note_files_as_json : CorpusRepositorySpecification
 
    static JsonNode? WithTheFirstLetterOfEachName(JsonNode? node, Func<char, char> changed) => node switch
    {
+      null => null,
       JsonObject json => WithTheFirstLetterOfEachName(json, changed),
       JsonArray array => new JsonArray([.. array.Select(it => WithTheFirstLetterOfEachName(it, changed))]),
-      _ => node?.DeepClone()
+      _ => node.DeepClone()
    };
 }

@@ -158,7 +158,7 @@ static class IchidanGodanPotentialOrImperativeHybridSplitter
       {
          // Handles cases like 放せよ which janome turns into a single token and believes is an ichidan よ imperative
          return true;
-      } else if(token.Next != null && token.Next.IsMoreLikelyToFollowImperativeThanIchidanStem())
+      } else if(token.Next.IsMoreLikelyToFollowImperativeThanIchidanStem())
       {
          return true;
       }
