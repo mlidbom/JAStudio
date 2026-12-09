@@ -1,10 +1,11 @@
 - [Starting a haigent](which-harness-a-new-haigent-starts-on.md) — on Claude, start_aigent's default; for now (2026-12-09) ask machine-manager for a place first: six at work machine-wide, four while gates flake; tell it when one ends
 - [A worktree for each separate piece of work](a-worktree-for-each-separate-piece-of-work.md) — meaningful separate work goes on a worktree and branch of its own, not on the main checkout (Magnus, 2026-12-02)
 - [Machine load test kit](machine-load-test-kit.md) — JAStudio's part of the coordinated machine load test is in C:\Dev\machine-load-test\jastudio; its README says how to arm and report
-- [The warnings list, a rule at a time](the-warnings-list-a-rule-at-a-time.md) — 0 warnings at latest-all, list empty (c13e9f767); open: lowercasing back on once SystemCE has a lower-case method, plan on f25532c9; three Compze wishes on topics; no haigent at work
+- [The warnings list, a rule at a time](the-warnings-list-a-rule-at-a-time.md) — 0 warnings at latest-all, list empty (c13e9f767); lowercasing back on: haigent queued (lower-case-on-purpose-haigent.md); three Compze wishes on topics; no haigent at work
 - [Word length in the sentence: the 食べる card bug](word-length-in-the-sentence-haigent.md) — fixed and his corpus migrated 2026-12-09 (fe0fa3c5b); open: touching words counted as covering, asked on 2f4ecd2ce3f24c758aea9372b6ad5fa7
 - [The Compze 0.40 upgrade](jastudio-compze-upgrade-haigent.md) — done 2026-12-09 (6ebc8f15c), reported on 64b58379d782442a9aef0b1211038bc5; what it left waiting on Compze
 - [The unidic worktree is parked](the-unidic-worktree-is-parked.md) — worktree_1, 59 commits off main, idle since 2026-12-03, owner unknown; ask Magnus before touching it
 - [LF line endings for JAStudio](lf-line-endings-for-jastudio.md) — source repo LF since 2026-12-09 (90110c0e0); corpus repo LF too since 2026-12-10 (575601d34ad), as Compze's serializer writes LF
 - [Compze SystemCE 0.24 upgrade](compze-systemce-0-24-upgrade.md) — done 2026-12-10 with the corpus to LF (3b80d2236); next: Teventive 0.21 tevent analyzers, not started
 - [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — a chance byte match in a branch build, settled: main's build is clean; MpCmdRun -DisableRemediation scans without removing
+- [Lower case on purpose haigent](lower-case-on-purpose-haigent.md) — queued at machine-manager 2026-12-10 00:30; start it with its brief when it says; CA1308 back on with SystemCE 0.26
