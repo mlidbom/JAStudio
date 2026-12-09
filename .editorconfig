@@ -63,7 +63,6 @@ dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase: JAStu
 #full-build.ps1, which refuses any warning, lets work go on. A haigent at a time fixes one rule's warnings and deletes its line:
 #.\dev_scripts\the-warnings-of-every-sproj.ps1 -Rule <rule> tells them, once the line is gone. A rule that should stay off
 #instead is Magnus's decision, with its reason, in a section above.
-dotnet_diagnostic.CA1725.severity = none # 13 warnings: Parameter names should match base declaration
 dotnet_diagnostic.CA1826.severity = none # 7 warnings: Do not use Enumerable methods on indexable collections
 dotnet_diagnostic.CA1031.severity = none # 6 warnings: Do not catch general exception types
 dotnet_diagnostic.CA1033.severity = none # 6 warnings: Interface methods should be callable by child types

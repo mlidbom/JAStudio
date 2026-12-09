@@ -20,15 +20,15 @@ public class AnkiTagOperations : ISRSTagOperations
       _ankisTags = ankisTags;
    }
 
-   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInAnki) => _ankisTags.AddToNotes(StudyNotesOf(notes), tagInAnki);
+   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS) => _ankisTags.AddToNotes(StudyNotesOf(notes), tagInTheSRS);
 
-   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInAnki) => _ankisTags.RemoveFromNotes(StudyNotesOf(notes), tagInAnki);
+   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS) => _ankisTags.RemoveFromNotes(StudyNotesOf(notes), tagInTheSRS);
 
-   public void RenameTheBranchOnEveryNoteInTheSRS(string pathInAnki, string renamedPathInAnki) => _ankisTags.Rename(pathInAnki, renamedPathInAnki);
+   public void RenameTheBranchOnEveryNoteInTheSRS(string pathInTheSRS, string renamedPathInTheSRS) => _ankisTags.Rename(pathInTheSRS, renamedPathInTheSRS);
 
-   public void DeleteTheBranchFromEveryNoteInTheSRS(string pathInAnki) => _ankisTags.Delete(pathInAnki);
+   public void DeleteTheBranchFromEveryNoteInTheSRS(string pathInTheSRS) => _ankisTags.Delete(pathInTheSRS);
 
-   public int NumberOfNotesInTheSRSWithATagIn(string pathInAnki) => _ankisTags.NumberOfNotesWithATagIn(pathInAnki);
+   public int NumberOfNotesInTheSRSWithATagIn(string pathInTheSRS) => _ankisTags.NumberOfNotesWithATagIn(pathInTheSRS);
 
    List<long> StudyNotesOf(IEnumerable<EntityId> notes) => [..notes.Select(_ankiNoteIds.RequiredStudyNoteIdOf)];
 }

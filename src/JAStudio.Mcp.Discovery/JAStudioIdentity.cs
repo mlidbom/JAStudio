@@ -29,7 +29,7 @@ public sealed class JAStudioIdentity : IEquatable<JAStudioIdentity>
 
    public bool Equals(JAStudioIdentity? other) => other is not null && Host == other.Host && other.WorksOn(CorpusCheckout);
 
-   public override bool Equals(object? other) => other is JAStudioIdentity identity && Equals(identity);
+   public override bool Equals(object? obj) => obj is JAStudioIdentity identity && Equals(identity);
 
    public override int GetHashCode() => HashCode.Combine(Host, FolderPathComparer.GetHashCode(PathOf(CorpusCheckout)));
 
