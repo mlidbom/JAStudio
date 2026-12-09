@@ -26,11 +26,11 @@ public class When_editing_the_tag_tree_in_the_workspace : SpecificationUsingAWor
 
    readonly TagManagementViewModel _tags;
    readonly INoteReference<JPNote> _sentenceAboutHomeReference;
-   JPNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
+   JPNote SentenceAboutHome => _sentenceAboutHomeReference.Current;
    readonly INoteReference<JPNote> _sentenceAboutSchoolReference;
-   JPNote _sentenceAboutSchool => _sentenceAboutSchoolReference.Current;
+   JPNote SentenceAboutSchool => _sentenceAboutSchoolReference.Current;
    readonly INoteReference<JPNote> _vocabReference;
-   JPNote _vocab => _vocabReference.Current;
+   JPNote Vocab => _vocabReference.Current;
 
    /// <summary>The rename dialog the tag management showed last.</summary>
    TagRenameDialogViewModel? _renameDialogShown;
@@ -110,7 +110,7 @@ public class When_editing_the_tag_tree_in_the_workspace : SpecificationUsingAWor
       [XF] public void the_dialog_showed_the_path_above_as_staying() => RenameDialogShown.FixedPathAbove.Must().Be("source::anime::");
       [XF] public void the_dialog_said_how_many_notes_change() => RenameDialogShown.WhatChanges.Must().Be($"{Natsume} and every tag below it change on 2 notes.");
       [XF] public void the_dialog_warned_that_it_changes_the_source_of_2_notes() => (RenameDialogShown.SourceWarning ?? throw new InvalidOperationException("The dialog showed no source warning.")).Must().Be("This changes the source of 2 notes.");
-      [XF] public void the_notes_have_the_renamed_tags() => TagsOf(_sentenceAboutHome).Must().SequenceEqual(["source::anime::soseki::s3::01"]);
+      [XF] public void the_notes_have_the_renamed_tags() => TagsOf(SentenceAboutHome).Must().SequenceEqual(["source::anime::soseki::s3::01"]);
       [XF] public void the_renamed_line_is_visible() => PathsOfTheVisibleLines().Must().Contain("source::anime::soseki");
       [XF] public void no_line_shows_the_old_name() => AllLines().Must().Satisfy(lines => !lines.Any(it => it.TagPath.StartsWithOrdinal(Natsume)));
    }
@@ -130,7 +130,7 @@ public class When_editing_the_tag_tree_in_the_workspace : SpecificationUsingAWor
       [XF] public void the_dialog_warned_that_it_merges() => RenameDialogShown.Merges.Must().BeTrue();
       [XF] public void the_dialog_named_the_tag_it_merges_with() => (RenameDialogShown.MergeWarning ?? throw new InvalidOperationException("The dialog showed no merge warning.")).Must().Contain($"merges with {Natsume}::s3::01, already in use");
       [XF] public void the_dialogs_accept_button_said_merge() => RenameDialogShown.AcceptText.Must().Be("Merge");
-      [XF] public void both_sentences_have_the_tag() => TagsOf(_sentenceAboutSchool).Must().SequenceEqual(TagsOf(_sentenceAboutHome));
+      [XF] public void both_sentences_have_the_tag() => TagsOf(SentenceAboutSchool).Must().SequenceEqual(TagsOf(SentenceAboutHome));
    }
 
    public class after_renaming_wani_with_its_parents_to_web_wani : When_editing_the_tag_tree_in_the_workspace
@@ -144,7 +144,7 @@ public class When_editing_the_tag_tree_in_the_workspace : SpecificationUsingAWor
 
       [XF] public void the_dialog_opened_with_the_whole_path() => NameTheRenameDialogOpenedWith.Must().Be("source::wani");
       [XF] public void the_dialog_showed_no_path_as_staying() => RenameDialogShown.FixedPathAbove.Must().Be("");
-      [XF] public void the_vocab_has_the_moved_tag() => TagsOf(_vocab).Must().SequenceEqual(["web::wani"]);
+      [XF] public void the_vocab_has_the_moved_tag() => TagsOf(Vocab).Must().SequenceEqual(["web::wani"]);
       [XF] public void the_moved_line_is_visible_below_its_expanded_parent() => PathsOfTheVisibleLines().Must().Contain("web::wani");
    }
 
@@ -161,8 +161,8 @@ public class When_editing_the_tag_tree_in_the_workspace : SpecificationUsingAWor
 
       [XF] public void the_question_said_what_is_deleted_from_how_many_notes() =>
          DeleteQuestionAsked.Must().Be($"Delete {Natsume} and every tag below it from 2 notes? This changes the source of 2 notes. This can't be undone.");
-      [XF] public void the_notes_no_longer_have_the_tags() => TagsOf(_sentenceAboutHome).Concat(TagsOf(_sentenceAboutSchool)).Must().BeEmpty();
-      [XF] public void the_other_notes_keep_their_tags() => TagsOf(_vocab).Must().SequenceEqual(["source::wani"]);
+      [XF] public void the_notes_no_longer_have_the_tags() => TagsOf(SentenceAboutHome).Concat(TagsOf(SentenceAboutSchool)).Must().BeEmpty();
+      [XF] public void the_other_notes_keep_their_tags() => TagsOf(Vocab).Must().SequenceEqual(["source::wani"]);
    }
 
    public class after_deleting_natsume_and_declining : When_editing_the_tag_tree_in_the_workspace
@@ -173,7 +173,7 @@ public class When_editing_the_tag_tree_in_the_workspace : SpecificationUsingAWor
          _tags.DeleteTheSelectedTag(Answering(yes: false));
       }
 
-      [XF] public void the_notes_keep_their_tags() => TagsOf(_sentenceAboutHome).Must().SequenceEqual([$"{Natsume}::s3::01"]);
+      [XF] public void the_notes_keep_their_tags() => TagsOf(SentenceAboutHome).Must().SequenceEqual([$"{Natsume}::s3::01"]);
    }
 
    List<SpecMenuItem> TheMenuOfTheLineOf(string tagPath)

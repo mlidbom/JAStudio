@@ -25,16 +25,16 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
    readonly INoteReference<SentenceNote> _sentenceReference;
-   SentenceNote _sentence => _sentenceReference.Current;
+   SentenceNote Sentence => _sentenceReference.Current;
    readonly INoteReference<VocabNote> _toEatReference;
-   VocabNote _toEat => _toEatReference.Current;
+   VocabNote ToEat => _toEatReference.Current;
 
    public When_a_breakdown_entry_is_right_clicked()
    {
       _toEatReference = CreateVocab("食べる", "to eat", "たべる").Reference();
       _sentenceReference = CreateTestSentence("パンを食べる。", "I eat bread.").Reference();
       GetService<JapaneseConfig>().ShowSentenceBreakdownInEditMode.Value = true;
-      Workspace.OpenNote(_sentence);
+      Workspace.OpenNote(Sentence);
    }
 
    SentencePageViewModel Page =>
@@ -43,7 +43,7 @@ public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorksp
 
    /// <summary>The menu of the entry of 食べる's match, on the page as it is now, with <paramref name="selection"/> selected on it.</summary>
    List<SpecMenuItem> TheMenuOf食べる(string selection = "") =>
-      Page.MenuOf(Page.Entries.First(it => it.Match is VocabMatch match && match.Vocab.Id.Equals(_toEat.Id)), selection);
+      Page.MenuOf(Page.Entries.First(it => it.Match is VocabMatch match && match.Vocab.Id.Equals(ToEat.Id)), selection);
 
    List<string> TheItemsOf食べる() => [.. TheMenuOf食べる().Select(it => it.Name)];
 
@@ -52,9 +52,9 @@ public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorksp
 
    void Pick(string item) => TheMenuOf食べる().Single(it => it.Name == item).Action();
 
-   List<string> IncorrectMatches() => [.. _sentence.Configuration.IncorrectMatches.Get().Select(it => it.ToString())];
+   List<string> IncorrectMatches() => [.. Sentence.Configuration.IncorrectMatches.Get().Select(it => it.ToString())];
 
-   List<string> HiddenMatches() => [.. _sentence.Configuration.HiddenMatches.Get().Select(it => it.ToString())];
+   List<string> HiddenMatches() => [.. Sentence.Configuration.HiddenMatches.Get().Select(it => it.ToString())];
 
    [XF] public void its_menu_checks_the_match_condition_against_it_marks_it_and_opens_the_vocab() =>
       TheItemsOf食べる().Must().SequenceEqual(["_u Match-condition of 食べる, checked against this word",
@@ -96,7 +96,7 @@ public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorksp
 
    public class after_the_sentence_marks_食べる_incorrect_everywhere_in_it : When_a_breakdown_entry_is_right_clicked
    {
-      public after_the_sentence_marks_食べる_incorrect_everywhere_in_it() => _sentence.Edit(it => it.Configuration.IncorrectMatches.AddGlobal("食べる"));
+      public after_the_sentence_marks_食べる_incorrect_everywhere_in_it() => Sentence.Edit(it => it.Configuration.IncorrectMatches.AddGlobal("食べる"));
 
       [XF] public void its_menu_says_unmarking_it_unmarks_it_everywhere_in_the_sentence() =>
          TheItemsOf食べる().Must().Contain("_e Unmark incorrect, everywhere in the sentence");
@@ -128,14 +128,14 @@ public class When_a_breakdown_entry_is_right_clicked : SpecificationUsingAWorksp
    {
       public after_highlighting_it() => Pick("_a Highlight");
 
-      [XF] public void the_sentence_highlights_食べる() => _sentence.Configuration.HighlightedWords.Must().SequenceEqual(["食べる"]);
+      [XF] public void the_sentence_highlights_食べる() => Sentence.Configuration.HighlightedWords.Must().SequenceEqual(["食べる"]);
       [XF] public void its_menu_removes_the_highlight() => TheItemsOf食べる().Must().Contain("_a Remove the highlight");
 
       public class then_removing_the_highlight : after_highlighting_it
       {
          public then_removing_the_highlight() => Pick("_a Remove the highlight");
 
-         [XF] public void the_sentence_highlights_nothing() => _sentence.Configuration.HighlightedWords.Must().BeEmpty();
+         [XF] public void the_sentence_highlights_nothing() => Sentence.Configuration.HighlightedWords.Must().BeEmpty();
       }
    }
 }

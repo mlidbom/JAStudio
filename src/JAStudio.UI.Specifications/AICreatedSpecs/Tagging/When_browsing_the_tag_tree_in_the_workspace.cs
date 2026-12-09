@@ -27,14 +27,14 @@ public class When_browsing_the_tag_tree_in_the_workspace : SpecificationUsingAWo
    readonly NoteSearchViewModel _search;
    readonly TagManagementViewModel _tags;
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
 
    public When_browsing_the_tag_tree_in_the_workspace()
    {
       CreateTestSentence("家に帰る", "Go home").Edit(it => it.Tags.Set(Tag.FromName("source::anime::natsume::s3::01")));
       CreateTestSentence("学校に行く", "Go to school").Edit(it => it.Tags.Set(Tag.FromName("source::anime::natsume::s3::02")));
       _vocabReference = CreateVocab("行く", "to go", "いく").Reference();
-      _vocab.Edit(it => it.Tags.Set(Tag.FromName("source::wani")));
+      Vocab.Edit(it => it.Tags.Set(Tag.FromName("source::wani")));
 
       _navigation = Workspace.Navigation;
       _search = _navigation.Search;
@@ -117,7 +117,7 @@ public class When_browsing_the_tag_tree_in_the_workspace : SpecificationUsingAWo
          LineOf("source").IsExpanded = true;
          _tags.SelectedLine = LineOf("source::wani");
          _navigation.ShowSearch();
-         _vocab.Edit(it => it.Tags.Set(Tag.FromName("source::anime::natsume::s4::01")));
+         Vocab.Edit(it => it.Tags.Set(Tag.FromName("source::anime::natsume::s4::01")));
       }
 
       public class and_showing_the_tags_tab_again : after_selecting_a_line_and_tagging_a_note_while_the_search_tab_is_shown

@@ -30,7 +30,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
    const string NewTag = "-::todo::check-the-reading";
 
    readonly INoteReference<SentenceNote> _sentenceReference;
-   SentenceNote _sentence => _sentenceReference.Current;
+   SentenceNote Sentence => _sentenceReference.Current;
    readonly NoteTagsEditorViewModel _tagsEditor;
 
    /// <summary>The note's Tags editor, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
@@ -39,13 +39,13 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
    public When_editing_a_notes_tags_in_the_workspace()
    {
       _sentenceReference = WithAStudyNote(CreateTestSentence("家に帰る", "Go home")).Reference();
-      _sentence.Edit(it =>
+      Sentence.Edit(it =>
       {
          it.Tags.Set(Tag.FromName(SourceTag));
          it.Tags.Set(Tag.FromName(Label));
          it.Tags.Set(Tags.Sentence.Uses.HiddenMatches);
       });
-      _tagsEditor = Edit<SentenceEditorSectionViewModel>(_sentence).Tags;
+      _tagsEditor = Edit<SentenceEditorSectionViewModel>(Sentence).Tags;
    }
 
    List<string> TagsShownInTheEditor() => [..TheTagsEditor.Tags.Select(it => it.Name)];
@@ -81,7 +81,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
          public that_is_not_a_source_tag() => RemoveWithItsButton(Label, answerToTheQuestion: false);
 
          [XF] public void it_asks_nothing() => QuestionsAsked.Must().BeEmpty();
-         [XF] public void the_sentence_no_longer_has_it() => _sentence.Tags.Must().Satisfy(it => !it.Contains(Tag.FromName(Label)));
+         [XF] public void the_sentence_no_longer_has_it() => Sentence.Tags.Must().Satisfy(it => !it.Contains(Tag.FromName(Label)));
          [XF] public void the_editor_no_longer_shows_it() => TagsShownInTheEditor().Must().SequenceEqual([Tags.Sentence.Uses.HiddenMatches.Name, SourceTag]);
       }
 
@@ -91,15 +91,15 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
 
          [XF] public void it_asks_first_saying_it_changes_the_notes_source() =>
             QuestionsAsked.Must().SequenceEqual([$"{SourceTag} is a source tag: removing it changes the note's source. Remove it?"]);
-         [XF] public void the_sentence_no_longer_has_it() => _sentence.Tags.Must().Satisfy(it => !it.Contains(Tag.FromName(SourceTag)));
-         [XF] public void the_tag_JAStudio_maintains_stays() => _sentence.Tags.Must().Contain(Tags.Sentence.Uses.HiddenMatches);
+         [XF] public void the_sentence_no_longer_has_it() => Sentence.Tags.Must().Satisfy(it => !it.Contains(Tag.FromName(SourceTag)));
+         [XF] public void the_tag_JAStudio_maintains_stays() => Sentence.Tags.Must().Contain(Tags.Sentence.Uses.HiddenMatches);
       }
 
       public class that_is_a_source_tag_declining_it : when_removing_a_tag_with_its_button
       {
          public that_is_a_source_tag_declining_it() => RemoveWithItsButton(SourceTag, answerToTheQuestion: false);
 
-         [XF] public void the_sentence_still_has_it() => _sentence.Tags.Must().Contain(Tag.FromName(SourceTag));
+         [XF] public void the_sentence_still_has_it() => Sentence.Tags.Must().Contain(Tag.FromName(SourceTag));
       }
    }
 
@@ -107,7 +107,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
    {
       public after_adding_a_new_tag_through_the_editor() => TheTagsEditor.AddATag(Picking(NewTag));
 
-      [XF] public void the_sentence_has_it() => _sentence.Tags.Must().Contain(Tag.FromName(NewTag));
+      [XF] public void the_sentence_has_it() => Sentence.Tags.Must().Contain(Tag.FromName(NewTag));
       [XF] public void the_editor_shows_it_in_alphabetical_order() => TagsShownInTheEditor().Must().SequenceEqual([Label, Tags.Sentence.Uses.HiddenMatches.Name, NewTag, SourceTag]);
    }
 
@@ -115,7 +115,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
    {
       public after_adding_a_tag_to_the_note_on_the_shown_tab_as_ctrl_t_does() => ShownTab().AddATagToTheShownNote(Picking(NewTag));
 
-      [XF] public void the_sentence_has_it() => _sentence.Tags.Must().Contain(Tag.FromName(NewTag));
+      [XF] public void the_sentence_has_it() => Sentence.Tags.Must().Contain(Tag.FromName(NewTag));
       [XF] public void the_editor_shows_it() => TagsShownInTheEditor().Must().Contain(NewTag);
    }
 
@@ -123,7 +123,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
    {
       public after_removing_a_tag_from_the_note_on_the_shown_tab_as_ctrl_shift_t_does() => ShownTab().RemoveATagFromTheShownNote(Picking(SourceTag));
 
-      [XF] public void the_sentence_no_longer_has_it() => _sentence.Tags.Must().Satisfy(it => !it.Contains(Tag.FromName(SourceTag)));
+      [XF] public void the_sentence_no_longer_has_it() => Sentence.Tags.Must().Satisfy(it => !it.Contains(Tag.FromName(SourceTag)));
    }
 
    /// <summary>
@@ -134,7 +134,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
    {
       public after_its_study_note_is_tagged_in_Anki_and_the_study_notes_are_read_again()
       {
-         GetService<PretendAnki>().Tag(_sentence, "leech");
+         GetService<PretendAnki>().Tag(Sentence, "leech");
          GetService<JPCollection>().ReadTheStudyNotesFromTheSRSAgain();
       }
 
@@ -149,7 +149,7 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
             WaitUntil(() => !TagsShownInTheEditor().Contains("anki::leech"));
          }
 
-         [XF] public void its_study_note_no_longer_has_it_in_Anki() => GetService<PretendAnki>().TagsOf(_sentence).Must().BeEmpty();
+         [XF] public void its_study_note_no_longer_has_it_in_Anki() => GetService<PretendAnki>().TagsOf(Sentence).Must().BeEmpty();
          [XF] public void the_editor_no_longer_shows_it() => TagsShownInTheEditor().Must().SequenceEqual([Label, Tags.Sentence.Uses.HiddenMatches.Name, SourceTag]);
       }
    }
@@ -162,8 +162,8 @@ public class When_editing_a_notes_tags_in_the_workspace : SpecificationUsingAWor
          WaitUntil(() => TagsShownInTheEditor().Contains("anki::flagged"));
       }
 
-      [XF] public void its_study_note_has_it_in_Anki() => GetService<PretendAnki>().TagsOf(_sentence).Must().SequenceEqual(["flagged"]);
-      [XF] public void it_is_not_one_of_the_notes_own_tags() => _sentence.Tags.Must().Satisfy(tags => !tags.Any(it => it.IsAnAnkiTag));
+      [XF] public void its_study_note_has_it_in_Anki() => GetService<PretendAnki>().TagsOf(Sentence).Must().SequenceEqual(["flagged"]);
+      [XF] public void it_is_not_one_of_the_notes_own_tags() => Sentence.Tags.Must().Satisfy(tags => !tags.Any(it => it.IsAnAnkiTag));
    }
 
    /// <summary>A change to an Anki tag is made in the background: waits until <paramref name="itIsMade"/> says it's shown.</summary>

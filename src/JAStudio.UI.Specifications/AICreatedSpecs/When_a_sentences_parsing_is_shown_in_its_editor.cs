@@ -20,13 +20,13 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 public class When_a_sentences_parsing_is_shown_in_its_editor : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
    readonly INoteReference<SentenceNote> _sentenceReference;
-   SentenceNote _sentence => _sentenceReference.Current;
+   SentenceNote Sentence => _sentenceReference.Current;
 
    public When_a_sentences_parsing_is_shown_in_its_editor()
    {
       CreateVocab("不浄の", "unclean", "ふじょうの");
       _sentenceReference = CreateTestSentence("不浄のもの。", "An unclean thing.").Reference();
-      Workspace.OpenNote(_sentence);
+      Workspace.OpenNote(Sentence);
    }
 
    SentenceParsingViewModel Parsing =>

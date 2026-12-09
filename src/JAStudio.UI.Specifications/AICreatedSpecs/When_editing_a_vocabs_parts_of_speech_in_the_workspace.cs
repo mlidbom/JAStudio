@@ -18,7 +18,7 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 public class When_editing_a_vocabs_parts_of_speech_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
    readonly VocabEditorSectionViewModel _editor;
 
    /// <summary>The vocab's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
@@ -27,8 +27,8 @@ public class When_editing_a_vocabs_parts_of_speech_in_the_workspace : Specificat
    public When_editing_a_vocabs_parts_of_speech_in_the_workspace()
    {
       _vocabReference = CreateVocab("走る", "to run", "はしる").Reference();
-      _vocab.Edit(it => it.PartsOfSpeech.Set([PartOfSpeech.GodanVerb, PartOfSpeech.Intransitive]));
-      _editor = Edit<VocabEditorSectionViewModel>(_vocab);
+      Vocab.Edit(it => it.PartsOfSpeech.Set([PartOfSpeech.GodanVerb, PartOfSpeech.Intransitive]));
+      _editor = Edit<VocabEditorSectionViewModel>(Vocab);
    }
 
    PartsOfSpeechEditorViewModel PartsOfSpeech => TheEditor.Text.PartsOfSpeech;
@@ -61,7 +61,7 @@ public class When_editing_a_vocabs_parts_of_speech_in_the_workspace : Specificat
          WaitForTheReparseToFinish();
       }
 
-      [XF] public void the_vocab_has_it() => _vocab.PartsOfSpeech.All().Must().SequenceEqual([PartOfSpeech.GodanVerb, PartOfSpeech.Intransitive, PartOfSpeech.Transitive]);
+      [XF] public void the_vocab_has_it() => Vocab.PartsOfSpeech.All().Must().SequenceEqual([PartOfSpeech.GodanVerb, PartOfSpeech.Intransitive, PartOfSpeech.Transitive]);
       [XF] public void the_editor_shows_it_as_a_chip() => PartsOfSpeech.Items.Select(it => it.Name).Must().SequenceEqual(["godan verb", "intransitive", "transitive"]);
       [XF] public void the_box_no_longer_offers_it() => PartsOfSpeech.Addable.Must().Satisfy(it => !it.Contains("transitive"));
       [XF] public void the_box_is_emptied() => PartsOfSpeech.NewPartOfSpeech.Must().Be("");
@@ -75,7 +75,7 @@ public class When_editing_a_vocabs_parts_of_speech_in_the_workspace : Specificat
          WaitForTheReparseToFinish();
       }
 
-      [XF] public void the_vocab_has_only_the_other() => _vocab.PartsOfSpeech.All().Must().SequenceEqual([PartOfSpeech.GodanVerb]);
+      [XF] public void the_vocab_has_only_the_other() => Vocab.PartsOfSpeech.All().Must().SequenceEqual([PartOfSpeech.GodanVerb]);
       [XF] public void the_box_offers_it_again() => PartsOfSpeech.Addable.Must().Contain("intransitive");
    }
 }

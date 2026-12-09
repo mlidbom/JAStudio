@@ -22,18 +22,18 @@ public class When_following_links_in_a_workspace_tab : SpecificationUsingAWorksp
    const string ThirdSentence = "駅で待つ";
 
    readonly INoteReference<SentenceNote> _firstReference;
-   SentenceNote _first => _firstReference.Current;
+   SentenceNote First => _firstReference.Current;
    readonly INoteReference<SentenceNote> _secondReference;
-   SentenceNote _second => _secondReference.Current;
+   SentenceNote Second => _secondReference.Current;
    readonly INoteReference<SentenceNote> _thirdReference;
-   SentenceNote _third => _thirdReference.Current;
+   SentenceNote Third => _thirdReference.Current;
 
    public When_following_links_in_a_workspace_tab()
    {
       _firstReference = CreateTestSentence(FirstSentence, "an answer").Reference();
       _secondReference = CreateTestSentence(SecondSentence, "an answer").Reference();
       _thirdReference = CreateTestSentence(ThirdSentence, "an answer").Reference();
-      Workspace.OpenNote(_first);
+      Workspace.OpenNote(First);
    }
 
    NoteTabViewModel Tab => Workspace.SelectedTab ?? throw new InvalidOperationException("The workspace shows no tab.");
@@ -57,7 +57,7 @@ public class When_following_links_in_a_workspace_tab : SpecificationUsingAWorksp
 
    public class after_following_a_link_to_the_second_sentence : When_following_links_in_a_workspace_tab
    {
-      public after_following_a_link_to_the_second_sentence() => FollowALinkTo(_second);
+      public after_following_a_link_to_the_second_sentence() => FollowALinkTo(Second);
 
       [XF] public void the_tab_shows_the_second_sentence_and_can_go_back() => TheTab().Must().Be((SecondSentence, true, false));
 
@@ -65,7 +65,7 @@ public class When_following_links_in_a_workspace_tab : SpecificationUsingAWorksp
       {
          public then_following_a_link_to_the_second_sentence_again_and_going_back()
          {
-            FollowALinkTo(_second);
+            FollowALinkTo(Second);
             Tab.GoBackCommand.Execute(null);
          }
 
@@ -87,7 +87,7 @@ public class When_following_links_in_a_workspace_tab : SpecificationUsingAWorksp
 
          public class then_following_a_link_to_the_third_sentence : and_going_back
          {
-            public then_following_a_link_to_the_third_sentence() => FollowALinkTo(_third);
+            public then_following_a_link_to_the_third_sentence() => FollowALinkTo(Third);
 
             [XF] public void the_tab_shows_the_third_sentence_and_the_second_is_no_longer_ahead() => TheTab().Must().Be((ThirdSentence, true, false));
 
@@ -102,21 +102,21 @@ public class When_following_links_in_a_workspace_tab : SpecificationUsingAWorksp
 
       public class and_the_page_then_shows_the_first_sentences_page_by_itself : after_following_a_link_to_the_second_sentence
       {
-         public and_the_page_then_shows_the_first_sentences_page_by_itself() => Tab.PageShown(CardServerUrl.NotePageUrl(_first));
+         public and_the_page_then_shows_the_first_sentences_page_by_itself() => Tab.PageShown(CardServerUrl.NotePageUrl(First));
 
          [XF] public void the_tab_shows_the_first_sentence_after_the_second() => TheTab().Must().Be((FirstSentence, true, false));
       }
 
       public class and_the_first_sentence_is_deleted : after_following_a_link_to_the_second_sentence
       {
-         public and_the_first_sentence_is_deleted() => Delete(_first);
+         public and_the_first_sentence_is_deleted() => Delete(First);
 
          [XF] public void the_tab_shows_the_second_sentence_and_can_no_longer_go_back() => TheTab().Must().Be((SecondSentence, false, false));
       }
 
       public class and_the_second_sentence_is_deleted : after_following_a_link_to_the_second_sentence
       {
-         public and_the_second_sentence_is_deleted() => Delete(_second);
+         public and_the_second_sentence_is_deleted() => Delete(Second);
 
          [XF] public void the_tab_closes() => Workspace.Tabs.Must().BeEmpty();
       }
@@ -125,8 +125,8 @@ public class When_following_links_in_a_workspace_tab : SpecificationUsingAWorksp
       {
          public then_following_a_link_back_to_the_first_sentence_and_deleting_the_second()
          {
-            FollowALinkTo(_first);
-            Delete(_second);
+            FollowALinkTo(First);
+            Delete(Second);
          }
 
          [XF] public void the_tab_shows_the_first_sentence_and_cannot_go_back_to_it_again() => TheTab().Must().Be((FirstSentence, false, false));

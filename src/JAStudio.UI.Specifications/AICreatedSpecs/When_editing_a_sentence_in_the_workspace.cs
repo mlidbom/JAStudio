@@ -14,9 +14,9 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 public class When_editing_a_sentence_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
    readonly INoteReference<SentenceNote> _sentenceReference;
-   SentenceNote _sentence => _sentenceReference.Current;
+   SentenceNote Sentence => _sentenceReference.Current;
    readonly SentenceEditorSectionViewModel _editor;
 
    /// <summary>The sentence's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
@@ -26,21 +26,21 @@ public class When_editing_a_sentence_in_the_workspace : SpecificationUsingAWorks
    {
       _vocabReference = CreateVocab("走る", "to run", "はしる").Reference();
       _sentenceReference = CreateSentence("毎日歩く。").Reference();
-      _editor = Edit<SentenceEditorSectionViewModel>(_sentence);
+      _editor = Edit<SentenceEditorSectionViewModel>(Sentence);
    }
 
    TextFieldEditorViewModel CorpusQuestion => TheEditor.CorpusFields.Single(it => it.Label == "Question");
 
    public class before_its_question_is_changed : When_editing_a_sentence_in_the_workspace
    {
-      [XF] public void the_sentence_does_not_match_the_vocab() => _vocab.Sentences.All().Select(it => it.Id).Must().Satisfy(it => !it.Contains(_sentence.Id));
+      [XF] public void the_sentence_does_not_match_the_vocab() => Vocab.Sentences.All().Select(it => it.Id).Must().Satisfy(it => !it.Contains(Sentence.Id));
    }
 
    public class after_typing_a_question_containing_the_vocab : When_editing_a_sentence_in_the_workspace
    {
       public after_typing_a_question_containing_the_vocab() => CorpusQuestion.Text = "毎日走る。";
 
-      [XF] public void the_question_is_written_to_the_sentence() => _sentence.GetQuestion().Must().Be("毎日走る。");
-      [XF] public void the_sentence_is_reparsed_and_matches_the_vocab() => _vocab.Sentences.All().Must().Contain(_sentence);
+      [XF] public void the_question_is_written_to_the_sentence() => Sentence.GetQuestion().Must().Be("毎日走る。");
+      [XF] public void the_sentence_is_reparsed_and_matches_the_vocab() => Vocab.Sentences.All().Must().Contain(Sentence);
    }
 }

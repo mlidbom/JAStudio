@@ -34,7 +34,8 @@ public class When_keeping_the_results_of_a_search_up_to_date : SpecificationUsin
    NoteSearchViewModel TheSearch => OnceCaughtUp(_search);
 
    readonly INoteReference<SentenceNote> _sentenceAboutHomeReference;
-   SentenceNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
+   /// <remarks>review-naming: TheSentenceAboutHome was _sentenceAboutHome (Claude, 2026-12-09): the constant <see cref="SentenceAboutHome"/> is its question. When_syncing_with_the_spaced_repetition_system calls its sentence about home TheSentenceAboutHome too.</remarks>
+   SentenceNote TheSentenceAboutHome => _sentenceAboutHomeReference.Current;
    readonly SentenceSearchResultViewModel _rowOfTheSentenceAboutHome;
 
    /// <summary>The row of the sentence about home, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
@@ -45,7 +46,7 @@ public class When_keeping_the_results_of_a_search_up_to_date : SpecificationUsin
    protected When_keeping_the_results_of_a_search_up_to_date()
    {
       _sentenceAboutHomeReference = WithAStudyNote(CreateTaggedSentence(SentenceAboutHome)).Reference();
-      _sentenceAboutHome.SetStudyingStatus(UnsuspendedReadingCard());
+      TheSentenceAboutHome.SetStudyingStatus(UnsuspendedReadingCard());
 
       _search = Workspace.Navigation.Search;
       TheSearch.AddCondition(NoteProperties.Tags.Include("source::anime"));
@@ -58,7 +59,7 @@ public class When_keeping_the_results_of_a_search_up_to_date : SpecificationUsin
    CardStudyingStatus UnsuspendedReadingCard() => ReadingCard(isSuspended: false);
 
    CardStudyingStatus ReadingCard(bool isSuspended) =>
-      new(GetService<StudyNoteIds>().RequiredStudyNoteIdOf(_sentenceAboutHome.Id), CardTypes.Reading, isSuspended, NoteTypes.Sentence);
+      new(GetService<StudyNoteIds>().RequiredStudyNoteIdOf(TheSentenceAboutHome.Id), CardTypes.Reading, isSuspended, NoteTypes.Sentence);
 
    /// <summary>Whether the row told the grid to read its values again, once every tevent published so far has been observed.</summary>
    bool TheRowToldTheGridToReadItsValuesAgain
@@ -105,7 +106,7 @@ public class When_keeping_the_results_of_a_search_up_to_date : SpecificationUsin
    {
       public after_reading_the_study_notes_from_Anki_again_finds_the_reading_card_of_a_found_sentence_suspended()
       {
-         GetService<PretendAnki>().SuspendTheCard(_sentenceAboutHome, CardTypes.Reading);
+         GetService<PretendAnki>().SuspendTheCard(TheSentenceAboutHome, CardTypes.Reading);
          GetService<JPCollection>().ReadTheStudyNotesFromTheSRSAgain();
       }
 
@@ -115,7 +116,7 @@ public class When_keeping_the_results_of_a_search_up_to_date : SpecificationUsin
 
    public class after_the_studying_status_of_a_found_sentence_changes_without_any_notification : When_keeping_the_results_of_a_search_up_to_date
    {
-      public after_the_studying_status_of_a_found_sentence_changes_without_any_notification() => _sentenceAboutHome.SetStudyingStatus(SuspendedReadingCard());
+      public after_the_studying_status_of_a_found_sentence_changes_without_any_notification() => TheSentenceAboutHome.SetStudyingStatus(SuspendedReadingCard());
 
       [XF] public void the_row_does_not_tell_the_grid_to_read_its_values_again() => TheRowToldTheGridToReadItsValuesAgain.Must().BeFalse();
 

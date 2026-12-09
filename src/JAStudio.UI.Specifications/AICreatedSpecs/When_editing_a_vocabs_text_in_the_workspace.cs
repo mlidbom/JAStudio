@@ -15,7 +15,7 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
    readonly VocabEditorSectionViewModel _editor;
 
    /// <summary>The vocab's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
@@ -24,14 +24,14 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
    protected When_editing_a_vocabs_text_in_the_workspace()
    {
       _vocabReference = CreateVocab("走る", "to run", "はしる").Reference();
-      _editor = Edit<VocabEditorSectionViewModel>(_vocab);
+      _editor = Edit<VocabEditorSectionViewModel>(Vocab);
    }
 
    VocabTextEditorViewModel Text => TheEditor.Text;
    TextFieldEditorViewModel CorpusAnswer => Text.CorpusFields.Single(it => it.Label == "Answer");
 
    /// <summary>A change to the vocab made elsewhere, as by Anki or a note menu, which makes the editor refresh.</summary>
-   void ChangeTheMnemonicElsewhere() => _vocab.Edit(it => it.SetMnemonic("changed elsewhere"));
+   void ChangeTheMnemonicElsewhere() => Vocab.Edit(it => it.SetMnemonic("changed elsewhere"));
 
    void WaitForTheReparseToFinish() => KeepRunningTheUIThreadUntil(() => !TheEditor.SentencesReparser.IsReparsingSentences, TimeSpan.FromMinutes(1)).Must().BeTrue();
 
@@ -39,8 +39,8 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
    {
       public after_typing_an_answer() => CorpusAnswer.Text = "to dash";
 
-      [XF] public void the_answer_is_written_to_the_vocabs_corpus_answer() => _vocab.CorpusAnswer.Must().Be("to dash");
-      [XF] public void the_answer_shown_is_it() => _vocab.GetAnswer().Must().Be("to dash");
+      [XF] public void the_answer_is_written_to_the_vocabs_corpus_answer() => Vocab.CorpusAnswer.Must().Be("to dash");
+      [XF] public void the_answer_shown_is_it() => Vocab.GetAnswer().Must().Be("to dash");
    }
 
    public class after_typing_an_answer_followed_by_a_space : When_editing_a_vocabs_text_in_the_workspace
@@ -51,7 +51,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
          CorpusAnswer.Text = "to dash ";
       }
 
-      [XF] public void the_vocab_stores_the_answer_trimmed() => _vocab.CorpusAnswer.Must().Be("to dash");
+      [XF] public void the_vocab_stores_the_answer_trimmed() => Vocab.CorpusAnswer.Must().Be("to dash");
 
       public class and_a_change_made_elsewhere : after_typing_an_answer_followed_by_a_space
       {
@@ -69,7 +69,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
          Text.Readings.Text = "はしる, かける, ";
       }
 
-      [XF] public void the_vocab_has_both_readings() => string.Join(", ", _vocab.GetReadings()).Must().Be("はしる, かける");
+      [XF] public void the_vocab_has_both_readings() => string.Join(", ", Vocab.GetReadings()).Must().Be("はしる, かける");
       [XF] public void the_readings_text_keeps_the_comma() => Text.Readings.Text.Must().Be("はしる, かける, ");
 
       public class and_a_change_made_elsewhere : after_typing_another_reading_followed_by_a_comma
@@ -85,7 +85,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
       public after_typing_a_new_question_without_committing_it() => Text.Question.Text = "駆ける";
 
       [XF] public void the_question_has_uncommitted_text() => Text.Question.HasUncommittedText.Must().BeTrue();
-      [XF] public void the_vocabs_question_is_unchanged() => _vocab.GetQuestion().Must().Be("走る");
+      [XF] public void the_vocabs_question_is_unchanged() => Vocab.GetQuestion().Must().Be("走る");
 
       public class and_a_change_made_elsewhere : after_typing_a_new_question_without_committing_it
       {
@@ -102,7 +102,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
             WaitForTheReparseToFinish();
          }
 
-         [XF] public void the_vocabs_question_is_the_new_one() => _vocab.GetQuestion().Must().Be("駆ける");
+         [XF] public void the_vocabs_question_is_the_new_one() => Vocab.GetQuestion().Must().Be("駆ける");
          [XF] public void the_question_no_longer_has_uncommitted_text() => Text.Question.HasUncommittedText.Must().BeFalse();
       }
    }
@@ -110,11 +110,11 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
    public class with_a_sentence_containing_another_form_of_it : When_editing_a_vocabs_text_in_the_workspace
    {
       readonly INoteReference<SentenceNote> _sentenceReference;
-      SentenceNote _sentence => _sentenceReference.Current;
+      SentenceNote Sentence => _sentenceReference.Current;
 
       public with_a_sentence_containing_another_form_of_it() => _sentenceReference = CreateSentence("毎日駆ける。").Reference();
 
-      [XF] public void the_sentence_does_not_match_the_vocab() => _vocab.Sentences.All().Select(it => it.Id).Must().Satisfy(it => !it.Contains(_sentence.Id));
+      [XF] public void the_sentence_does_not_match_the_vocab() => Vocab.Sentences.All().Select(it => it.Id).Must().Satisfy(it => !it.Contains(Sentence.Id));
 
       public class after_adding_that_form : with_a_sentence_containing_another_form_of_it
       {
@@ -127,10 +127,10 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
 
          EnteredFormChipViewModel TheFormsChip => Text.Forms.Items.Single(it => it.Text == "駆ける");
 
-         [XF] public void the_form_is_among_the_vocabs_entered_forms() => _vocab.Forms.EnteredFormsSet().Must().Contain("駆ける");
-         [XF] public void the_vocab_does_not_own_the_form() => _vocab.Forms.IsOwnedForm("駆ける").Must().BeFalse();
+         [XF] public void the_form_is_among_the_vocabs_entered_forms() => Vocab.Forms.EnteredFormsSet().Must().Contain("駆ける");
+         [XF] public void the_vocab_does_not_own_the_form() => Vocab.Forms.IsOwnedForm("駆ける").Must().BeFalse();
          [XF] public void the_forms_chip_shows_it_as_not_owned() => TheFormsChip.IsOwned.Must().BeFalse();
-         [XF] public void the_sentence_is_reparsed_and_matches_the_vocab() => _vocab.Sentences.All().Must().Contain(_sentence);
+         [XF] public void the_sentence_is_reparsed_and_matches_the_vocab() => Vocab.Sentences.All().Must().Contain(Sentence);
 
          public class and_checking_owned_on_its_chip : after_adding_that_form
          {
@@ -140,9 +140,9 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
                WaitForTheReparseToFinish();
             }
 
-            [XF] public void the_vocab_owns_the_form() => _vocab.Forms.IsOwnedForm("駆ける").Must().BeTrue();
+            [XF] public void the_vocab_owns_the_form() => Vocab.Forms.IsOwnedForm("駆ける").Must().BeTrue();
             [XF] public void the_forms_chip_shows_it_as_owned() => TheFormsChip.IsOwned.Must().BeTrue();
-            [XF] public void the_sentence_still_matches_the_vocab() => _vocab.Sentences.All().Must().Contain(_sentence);
+            [XF] public void the_sentence_still_matches_the_vocab() => Vocab.Sentences.All().Must().Contain(Sentence);
          }
       }
    }

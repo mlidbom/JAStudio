@@ -28,11 +28,13 @@ public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsin
    ParsingCasesViewModel TheParsingCases => OnceCaughtUp(_parsingCases);
 
    readonly INoteReference<SentenceNote> _theProgressiveReference;
-   SentenceNote _theProgressive => _theProgressiveReference.Current;
+   /// <remarks>review-naming: TheProgressiveCase was _theProgressive (Claude, 2026-12-09): the constant <see cref="TheProgressive"/> is its question.</remarks>
+   SentenceNote TheProgressiveCase => _theProgressiveReference.Current;
    readonly INoteReference<SentenceNote> _thePastTenseReference;
-   SentenceNote _thePastTense => _thePastTenseReference.Current;
+   /// <remarks>review-naming: ThePastTenseCase was _thePastTense (Claude, 2026-12-09): the constant <see cref="ThePastTense"/> is its question.</remarks>
+   SentenceNote ThePastTenseCase => _thePastTenseReference.Current;
    readonly INoteReference<SentenceNote> _theOrdinarySentenceReference;
-   SentenceNote _theOrdinarySentence => _theOrdinarySentenceReference.Current;
+   SentenceNote TheOrdinarySentence => _theOrdinarySentenceReference.Current;
 
    protected When_listing_the_parsing_cases_in_the_workspace()
    {
@@ -40,7 +42,7 @@ public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsin
       CreateVocab("ている", "is-doing", "ている");
       _theProgressiveReference = AParsingCase(TheProgressive, "the progressive").Reference();
       _thePastTenseReference = AParsingCase(ThePastTense, "the past tense").Reference();
-      _thePastTense.Edit(it => it.SetTheVerdictOnTheDisplayedVocab(Verdict.Verified));
+      ThePastTenseCase.Edit(it => it.SetTheVerdictOnTheDisplayedVocab(Verdict.Verified));
       _theOrdinarySentenceReference = CreateSentence("毎日走る").Reference();
 
       _parsingCases = Workspace.Navigation.ParsingCases;
@@ -110,7 +112,7 @@ public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsin
 
       public class after_the_listed_cases_displayed_vocab_are_verified : with_the_filter_for_the_unverified_on
       {
-         public after_the_listed_cases_displayed_vocab_are_verified() => _theProgressive.Edit(it => it.SetTheVerdictOnTheDisplayedVocab(Verdict.Verified));
+         public after_the_listed_cases_displayed_vocab_are_verified() => TheProgressiveCase.Edit(it => it.SetTheVerdictOnTheDisplayedVocab(Verdict.Verified));
 
          [XF] public void the_case_stays_listed() => SentencesListed.Must().SequenceEqual([TheProgressive]);
          [XF] public void its_row_shows_it_as_verified() => RowOf(TheProgressive).VerdictText.Must().Be("verified");
@@ -154,7 +156,7 @@ public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsin
 
       public class and_what_the_case_parses_to_is_accepted : after_a_vocab_is_added_that_the_breakdown_of_the_unverified_case_displays_and_the_list_is_refreshed
       {
-         public and_what_the_case_parses_to_is_accepted() => _theProgressive.Edit(it => it.AcceptWhatItParsesToAsAParsingCase());
+         public and_what_the_case_parses_to_is_accepted() => TheProgressiveCase.Edit(it => it.AcceptWhatItParsesToAsAParsingCase());
 
          [XF] public void the_case_is_listed_as_parsing_as_expected_at_once() => RowOf(TheProgressive).OutcomeText.Must().Be("as expected");
          [XF] public void the_filter_for_those_to_review_counts_none() => Filter("to review").Text.Must().Be("to review (0)");
@@ -163,7 +165,7 @@ public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsin
 
    public class after_the_ordinary_sentence_is_marked_as_a_parsing_case : When_listing_the_parsing_cases_in_the_workspace
    {
-      public after_the_ordinary_sentence_is_marked_as_a_parsing_case() => _theOrdinarySentence.Edit(it => it.MarkAsAParsingCase());
+      public after_the_ordinary_sentence_is_marked_as_a_parsing_case() => TheOrdinarySentence.Edit(it => it.MarkAsAParsingCase());
 
       [XF] public void it_is_listed_too() => SentencesListed.Must().SequenceEqual([TheProgressive, "毎日走る", ThePastTense]);
       [XF] public void the_status_counts_it() => TheParsingCases.StatusText.Must().Be("3 parsing cases");
@@ -171,7 +173,7 @@ public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsin
 
    public class after_a_case_stops_being_a_parsing_case : When_listing_the_parsing_cases_in_the_workspace
    {
-      public after_a_case_stops_being_a_parsing_case() => _thePastTense.Edit(it => it.StopBeingAParsingCase());
+      public after_a_case_stops_being_a_parsing_case() => ThePastTenseCase.Edit(it => it.StopBeingAParsingCase());
 
       [XF] public void it_is_no_longer_listed() => SentencesListed.Must().SequenceEqual([TheProgressive]);
       [XF] public void the_status_no_longer_counts_it() => TheParsingCases.StatusText.Must().Be("1 parsing case");
@@ -181,6 +183,6 @@ public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsin
    {
       public opening_a_listed_case() => TheParsingCases.Open(RowOf(ThePastTense));
 
-      [XF] public void the_workspace_shows_the_cases_sentence() => Workspace.SelectedTab!.ShownNoteId.Must().Be(_thePastTense.Id);
+      [XF] public void the_workspace_shows_the_cases_sentence() => Workspace.SelectedTab!.ShownNoteId.Must().Be(ThePastTenseCase.Id);
    }
 }

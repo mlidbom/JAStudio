@@ -26,16 +26,17 @@ public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGener
    const string SentenceAboutSchool = "学校に行く";
 
    readonly INoteReference<SentenceNote> _sentenceAboutHomeReference;
-   SentenceNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
+   /// <remarks>review-naming: TheSentenceAboutHome was _sentenceAboutHome (Claude, 2026-12-09): the constant <see cref="SentenceAboutHome"/> is its question. When_syncing_with_the_spaced_repetition_system calls its sentence about home TheSentenceAboutHome too.</remarks>
+   SentenceNote TheSentenceAboutHome => _sentenceAboutHomeReference.Current;
 
    public When_the_workspace_is_left()
    {
       _sentenceAboutHomeReference = CreateTaggedSentence(SentenceAboutHome).Reference();
       var sentenceAboutSchool = CreateTaggedSentence(SentenceAboutSchool);
-      Workspace.OpenNote(_sentenceAboutHome);
+      Workspace.OpenNote(TheSentenceAboutHome);
       Workspace.OpenNote(sentenceAboutSchool);
       Workspace.Navigation.Search.AddCondition(NoteProperties.Tags.Include("source::anime"));
-      Workspace.Navigation.ShowNoteList(new NoteList("Sentences about going", [_sentenceAboutHome, sentenceAboutSchool]));
+      Workspace.Navigation.ShowNoteList(new NoteList("Sentences about going", [TheSentenceAboutHome, sentenceAboutSchool]));
       Workspace.IsEditorSectionOpen = true;
       Workspace.EditorSectionWidth = 600;
       Workspace.Navigation.Width = 350;
@@ -80,7 +81,7 @@ public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGener
 
       public and_a_note_in_a_tab_is_deleted_before_it_is_opened_again_after_a_restart()
       {
-         GetService<JPCollection>().Delete(_sentenceAboutHome, ItsStudyNote.IsDeleted);
+         GetService<JPCollection>().Delete(TheSentenceAboutHome, ItsStudyNote.IsDeleted);
          _openedAgain = OpenedAgainAfterARestart();
       }
 

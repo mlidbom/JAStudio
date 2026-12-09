@@ -30,7 +30,7 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 public class When_editing_a_vocabs_match_condition_in_its_window : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
    readonly VocabEditorSectionViewModel _editor;
 
    /// <summary>The vocab's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
@@ -42,8 +42,8 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
    protected When_editing_a_vocabs_match_condition_in_its_window()
    {
       _vocabReference = CreateVocab("てよろしい", "may", "てよろしい").Reference();
-      _editor = Edit<VocabEditorSectionViewModel>(_vocab);
-      _window = new MatchConditionWindowViewModel(GetService<TemporaryServiceLocator>(), _vocab, _ => {}, vocab => _vocabWhoseSentencesWereReparsed.AddRange(vocab.Select(it => it.GetQuestion())));
+      _editor = Edit<VocabEditorSectionViewModel>(Vocab);
+      _window = new MatchConditionWindowViewModel(GetService<TemporaryServiceLocator>(), Vocab, _ => {}, vocab => _vocabWhoseSentencesWereReparsed.AddRange(vocab.Select(it => it.GetQuestion())));
    }
 
    ConditionTreeEditorViewModel Tree => _window.MatchConditionEditor;
@@ -102,7 +102,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
       }
 
       [XF] public void the_vocabs_match_condition_is_that_the_preceding_token_is_a_godan_verb() =>
-         _vocab.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb)));
+         Vocab.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb)));
 
       [XF] public void the_tree_shows_it_as_code_under_the_root() => Lines().Must().SequenceEqual(["// A word matches the vocab when each of these holds:", "PrecedingToken.IsAGodanVerb"]);
       [XF] public void the_new_line_is_selected() => SelectedLine().Must().Be("PrecedingToken.IsAGodanVerb");
@@ -134,7 +134,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
             }
 
             [XF] public void the_negation_is_gone_from_the_vocab() =>
-               _vocab.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb)));
+               Vocab.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb)));
          }
       }
 
@@ -146,7 +146,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
             WaitForTheReparseToFinish();
          }
 
-         [XF] public void the_vocab_has_no_match_condition() => _vocab.MatchingConfiguration.MatchCondition.IsEmpty.Must().BeTrue();
+         [XF] public void the_vocab_has_no_match_condition() => Vocab.MatchingConfiguration.MatchCondition.IsEmpty.Must().BeTrue();
          [XF] public void the_root_is_selected() => SelectedLine().Must().Be("// A word matches the vocab when each of these holds:");
       }
    }
@@ -172,7 +172,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
          }
 
          [XF] public void the_condition_goes_into_the_group_as_a_condition_on_a_token() =>
-            _vocab.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf(FollowingToken.Meets(ConditionGroup.AnyOf(TokenConditions.PartOfSpeech.Is("名詞")))));
+            Vocab.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf(FollowingToken.Meets(ConditionGroup.AnyOf(TokenConditions.PartOfSpeech.Is("名詞")))));
 
          [XF] public void the_editor_was_titled_with_the_condition_test_alone_since_the_group_shows_its_subject() => EditorOpenedByTheMenu.Title.Must().Be("PartOfSpeech.Is");
       }
@@ -230,7 +230,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
       const string Sentence = "食べてよろしい。見てよろしい。";
 
       public after_checking_it_against_the_vocabs_second_word_in_a_sentence() =>
-         _window.WordToCheckAgainst.CheckAgainst(TextAnalysis.FromText(GetService<AnalysisServices>(), Sentence).MatchesOf(_vocab)[1].Variant);
+         _window.WordToCheckAgainst.CheckAgainst(TextAnalysis.FromText(GetService<AnalysisServices>(), Sentence).MatchesOf(Vocab)[1].Variant);
 
       [XF] public void the_sentence_is_typed_in() => _window.WordToCheckAgainst.Sentence.Must().Be(Sentence);
       [XF] public void the_second_word_is_picked() => _window.WordToCheckAgainst.Picked?.Text.Must().Be("てよろしい, at 9: matches the vocab");
@@ -239,7 +239,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
    public class after_the_match_condition_is_changed_elsewhere : When_editing_a_vocabs_match_condition_in_its_window
    {
       public after_the_match_condition_is_changed_elsewhere() =>
-         _vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb))));
+         Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb))));
 
       [XF] public void the_tree_shows_it_only_once_the_window_is_activated() => Lines().Must().SequenceEqual(["// A word matches the vocab when each of these holds:"]);
 
@@ -259,7 +259,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
             WaitForTheReparseToFinish();
          }
 
-         [XF] public void the_vocab_has_no_match_condition_again() => _vocab.MatchingConfiguration.MatchCondition.IsEmpty.Must().BeTrue();
+         [XF] public void the_vocab_has_no_match_condition_again() => Vocab.MatchingConfiguration.MatchCondition.IsEmpty.Must().BeTrue();
          [XF] public void the_Matching_tab_shows_the_comment_heading_alone() => TheMatchingTabsCode().Must().SequenceEqual(["// A word matches the vocab when each of these holds:"]);
       }
    }
