@@ -118,6 +118,9 @@ public static class Conjugator
             return oneCharacterMapping.Select(end => word.Substring(0, word.Length - 1) + end).ToList();
          }
       }
+      //refactor: catches its own lookups' failures, an ending with no mapping or a word too short, logs them and goes on with the
+      //   word as it is. A failure that is expected of the input should be a TryGetValue or a length check, and anything else a bug
+      //   that propagates: the code standard on defensive coding. Its warnings say it returns an empty list; it returns [word].
       catch(KeyNotFoundException)
       {
          Log.Warning($"GetWordStems failed to handle {word}, returning empty list");
@@ -168,6 +171,9 @@ public static class Conjugator
             return word.Substring(0, word.Length - 1) + characterMapping[stemIndex];
          }
       }
+      //refactor: catches its own lookups' failures, an ending with no mapping or a word too short, logs them and goes on with the
+      //   word as it is. A failure that is expected of the input should be a TryGetValue or a length check, and anything else a bug
+      //   that propagates: the code standard on defensive coding.
       catch(KeyNotFoundException)
       {
          Log.Warning($"GetStem failed to handle {word}, returning word as-is");
