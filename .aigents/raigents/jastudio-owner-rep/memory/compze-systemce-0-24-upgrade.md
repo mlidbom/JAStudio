@@ -1,6 +1,6 @@
 ---
 name: compze-systemce-0-24-upgrade
-description: "Haigent jastudio-compze-systemce-0-24 at work since 2026-12-09 23:26 (aigent:c010c7ef0f844ad497601bee3c984193): upgrade to SystemCE 0.24 and its patch set, resolve 5 todo:compze: StringCE, GetHashCodeOrdinal rename; brief in C:/Dev/AgentTMP/a43b85ab/brief-compze-systemce-0-24.md"
+description: "Haigent jastudio-compze-systemce-0-24 (aigent:c010c7ef0f844ad497601bee3c984193) done on its branch b6ce0ffa5, unmerged, holding for Magnus on 193db455 (corpus to LF) and 0fa6459b (Defender): upgrade to SystemCE 0.24 and its patch set, resolve 5 todo:compze: StringCE, GetHashCodeOrdinal rename; brief in C:/Dev/AgentTMP/a43b85ab/brief-compze-systemce-0-24.md"
 metadata:
   node_type: memory
   type: project
@@ -23,3 +23,15 @@ from 8ea387fb6 ([[lf-line-endings-for-jastudio]]).
 
 **On its report:** tell Magnus on 23accbf9 (the StringCE methods used) with the restart his JAStudio needs, and tell
 machine-manager it ended.
+
+**23:40, done on its branch, unmerged:** `5620ef027` (SystemCE 0.25, Serialization.SystemTextJson 0.7.0, TypeIdentifiers
+0.9.0, Must 0.15.0 and the patch set; the rename; the specifications' corpus `!eol` exception dropped) and `b6ce0ffa5`
+(the 5 StringCE places). Definition of Done green. It holds on two of Magnus's answers:
+- **193db4554392418b8cba2a24a614b697, the corpus to LF:** with LF writes, `git status` lists every saved note as
+  modified with an empty diff (autocrlf on, no `.gitattributes`). On his yes: he closes JAStudio, I commit
+  `* text=auto eol=lf` in the corpus, run `~/.claude/src/give-the-checkouts-the-line-endings-git-checks-out.ps1` on his
+  corpus checkout, merge the branch, record the pointer, tell him to start JAStudio.
+- **0fa6459bb47e45969729c8445ff8ed46, Defender:** removes the headless runtime's Discovery dll on every copy
+  ([[defender-flags-the-discovery-dll]]), so `save_every_note` and `full_rebuild` haven't run. Its worktree's corpus is at
+  0cec9d291 with LF files and a refreshed index, ready for them; machine-manager's go stands.
+- Asked it what Serialization 0.7.0 changes in what it writes.
