@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T07:35:34.972Z
+  modified: 2026-12-09T07:47:13.006Z
 ---
 
 **Where it stands (2026-12-09 05:50):** JAStudio builds at `latest-all`, and `full-build.ps1` refuses any warning (main
@@ -44,8 +44,14 @@ file for 1 and 2 and on each class for 4, as he chose; 5 is off for good. Two fl
 **3 and 6, "yes to both" at 07:21:**
 - **3, the specifications' fields become properties,** with the rule on everywhere: the haigent
   `specification-fields-to-properties`, brief `C:\Dev\AgentTMP\a43b85ab\specification-fields-to-properties-brief.md`.
-  Started at 08:35 on machine-manager's go, at `aigent:5109d472679d4339b6678fdc8a0c93fd`. Waiting for its report;
-  then report to Magnus on 48b0b8be3ab64039aaa34625eb1c9f58 in plain words, and tell machine-manager it ended.
+  Done, main a3edf12f2 (08:46), reported to Magnus, machine-manager told. Its new snames wait for his naming pass. It
+  left 135 private properties in the specifications named like fields (`_vocab => _vocabReference.Current`): a rename
+  sweep for a haigent of its own, after the warnings haigent below. Its grep:
+  `grep -rnE "^\s+(private )?[A-Z][A-Za-z0-9]*(<[^>]*>)?\?? _[a-zA-Z0-9]+ =>" src --include=*.cs`.
+- **Next, CA1002, lists handed out (244):** the haigent `generic-list-warnings`, brief
+  `C:\Dev\AgentTMP\a43b85ab\generic-list-warnings-brief.md`. machine-manager has it second in line (08:47, ~09:00)
+  and messages when it may start; then `start_aigent` with topic 48b0b8be3ab64039aaa34625eb1c9f58 and the brief
+  verbatim.
 - **6, GitHub's check refuses any warning:** done, main 56bac9519. A last step in `ci.yml` runs
   `the-warnings-of-every-sproj.ps1`; its first run passed with 0 warnings on Linux. Not warnings as errors: he wants those nowhere, as they drive developers and aigents to silence a warning
   without thought just to compile.
