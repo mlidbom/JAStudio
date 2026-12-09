@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T17:38:16.520Z
+  modified: 2026-12-09T17:46:56.617Z
 ---
 
 **How it works:** JAStudio builds at `latest-all`, and `full-build.ps1` and CI's last step refuse any warning; nothing
@@ -16,7 +16,7 @@ its line is gone. The cross-fproj strategy is tooling-with-magnus's topic af736f
 
 **Topics:** 48b0b8be3ab64039aaa34625eb1c9f58 held Magnus's six calls, all done, and he tagged it closed at 08:57.
 f500bc6e8d41449f8dcb13da8a8daca8 (opened 09:28) he closed at 09:36 too. Each new report or call opens a new topic,
-linked from the last; the latest is 4bf3f2593fad47b4a147d28488cbeaaf.
+linked from the last; the latest is fd679fab703346d3a7c6fcd33a611a0d.
 
 **Done (2026-12-09):** disposal rules (56c685e3d); CA2007 via `caf()` (142b13708); his six calls (79c1b7730,
 dac2adfe1, 56bac9519); CA1051, the specifications' fields to properties (a3edf12f2); CA1002, read-only lists
@@ -47,19 +47,21 @@ f2ead9722b56493d99d7a6c7d0d9c87f; machine-manager told.
 4bf3f2593fad47b4a147d28488cbeaaf, with an option for Magnus: CA2225 off for good instead of its one suppression at
 `Condition`'s `operator !`. My calls on it: `ConditionGroup`'s two members public, marked `review:matching:`.
 
-**At work, both on machine-manager's go:**
-1. `last-warnings`, `aigent:ed66ad3b70f04336ad92185dda53adb8`, started 18:32: the last 13 rules, about 44, brief
-   `C:\Dev\AgentTMP\a43b85ab\last-warnings-brief.md`; also seals `KanjiNote`. It merges with CA1826 (9 left,
-   `.FirstOrDefault()` on lists) and CA1031 (5 left, boundary catches) still in the list; both put to Magnus at 18:38
-   on 9f2330840e9d44539dec4f5e5525403b, recommending off for good. On his answer I edit `.editorconfig` myself: move
-   each line to the off-for-good section with its reason (CA1826 for CA1860's reason).
-2. `heap-census-flake`, `aigent:f576c202101a4dc7ae4dd35cb5c06524`, started 18:19: the MCP's
-   `When_describing_what_the_heap_holds` undercounts under load (6+ failures, 3 on 2026-12-09); find the cause, fix it
-   in `HeapCensus` if the tool undercounts too. Brief `C:\Dev\AgentTMP\a43b85ab\heap-census-flake-brief.md`. Its looped
-   runs ask machine-manager each time; machine-manager arranges the load.
-Wait for each one's report; report each to Magnus on a new topic linked from the last; tell machine-manager when each
-ends. The account's five-hour limit was forecast at 18:32 to run out at 21:19, resetting 22:39: if one stops, bring it
-back then with Peers' `resume_aigent`.
+**Done 18:46:** `last-warnings`, 11 more rules (main 299bb8274), reported on fd679fab703346d3a7c6fcd33a611a0d, with a
+question for Magnus: PrioritySpec's frequency sets miss nf10, nf20 and nf40 (a `review:` there). machine-manager told.
+
+**The list now holds only two lines, waiting on Magnus** on 9f2330840e9d44539dec4f5e5525403b (asked 18:38,
+recommending off for good): CA1826 (9, `.FirstOrDefault()` on lists) and CA1031 (5, boundary catches the code standard
+asks for). On his answer I edit `.editorconfig` myself: move each line to the off-for-good section with its reason
+(CA1826 for CA1860's reason). Then the list is empty, and this memory can shrink to how it works.
+
+**At work, on machine-manager's go:** `heap-census-flake`, `aigent:f576c202101a4dc7ae4dd35cb5c06524`, started 18:19:
+the MCP's `When_describing_what_the_heap_holds` undercounts under load (6+ failures, 3 on 2026-12-09); find the cause,
+fix it in `HeapCensus` if the tool undercounts too. Brief `C:\Dev\AgentTMP\a43b85ab\heap-census-flake-brief.md`. Its
+looped runs ask machine-manager each time; machine-manager arranges the load. last-warnings put CA1823 pragmas around
+its two static fields, so its rebase may conflict there. Report it on a new topic linked from fd679fab; tell
+machine-manager when it ends. The account's five-hour limit was forecast at 18:32 to run out at 21:19, resetting
+22:39: if it stops, bring it back then with Peers' `resume_aigent`.
 
 **Left at the code:** a `bug:` at `CoreAppHost.StartedWith`, a host whose start fails is never disposed.
 
