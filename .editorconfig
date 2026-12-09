@@ -89,7 +89,6 @@ dotnet_diagnostic.CA1036.severity = none # 1 warning: Override methods on compar
 dotnet_diagnostic.CA1055.severity = none # 1 warning: URI-like return values should not be strings
 dotnet_diagnostic.CA1065.severity = none # 1 warning: Do not raise exceptions in unexpected locations
 dotnet_diagnostic.CA1507.severity = none # 1 warning: Use nameof to express symbol names
-dotnet_diagnostic.CA1814.severity = none # 1 warning: Prefer jagged arrays over multidimensional
 dotnet_diagnostic.CA1875.severity = none # 1 warning: Use 'Regex.Count'
 dotnet_diagnostic.CA2025.severity = none # 1 warning: Do not pass 'IDisposable' instances into unawaited tasks
 dotnet_diagnostic.CA2225.severity = none # 1 warning: Operator overloads have named alternates

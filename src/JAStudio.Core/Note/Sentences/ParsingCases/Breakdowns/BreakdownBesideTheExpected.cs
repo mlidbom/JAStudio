@@ -59,7 +59,9 @@ public sealed partial record BreakdownBesideTheExpected(IReadOnlyList<BreakdownB
       // The longest run of words, in order, that both breakdowns display: for each, where it is in the displayed words and in the expected ones.
       List<(int Displayed, int Expected)> TheWordsBothDisplayInOrder()
       {
+#pragma warning disable CA1814 // The table is rectangular and every cell of it is used, so a jagged array would save no space: the rule's own condition for suppressing it.
          var lengthFrom = new int[displayedWords.Count + 1, expectedWords.Count + 1];
+#pragma warning restore CA1814
          for(var displayedIndex = displayedWords.Count - 1; displayedIndex >= 0; displayedIndex--)
          for(var expectedIndex = expectedWords.Count - 1; expectedIndex >= 0; expectedIndex--)
             lengthFrom[displayedIndex, expectedIndex] = IsTheSameWordAt(displayedIndex, expectedIndex)
