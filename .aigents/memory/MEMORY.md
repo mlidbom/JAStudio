@@ -1,0 +1,23 @@
+- [This raigent is jastudio-owner-rep](jastudio-owner-rep-standing-role.md) — Magnus's primary aigent in JAStudio, and the one other fprojs' aigents message about JAStudio; answer each in one message
+- [Starting a haigent](which-harness-a-new-haigent-starts-on.md) — on Claude, start_aigent's default; for now (2026-12-09) ask machine-manager for a place first: six at work machine-wide, four while gates flake; tell it when one ends
+- [Incremental, not waterfall](incremental-not-waterfall.md) — ask only what the next increment needs; defer every other decision until the work reaches it
+- [Keep vocab/kanji study features](keep-vocab-kanji-study-features.md) — only the complex kanji TTS goes; removal ideas welcome but parked, never derailing the data-model goal
+- [UI specs only for real risk](ui-specs-only-for-real-risk.md) — spec UI code only where a bug is risky; no rewriting old specs unprompted
+- [Avalonia static resources](avalonia-static-resources.md) — a missing StaticResource on a non-control crashes Anki on open, on a control silently does nothing; shared ones live in App.axaml
+- [Minimum screen 1920×1080](minimum-screen-1920x1080.md) — JAStudio may require at least 1920×1080; size windows for that, not for laptops
+- [Approved suppression at Anki's boundary](approved-suppressions-for-python-boundary.md) — pyright ignore on Anki hooks with unresolvable types; nothing in C# is called from Python since 2026-12-02
+- [Matching configuration will become a tree](matching-configuration-will-become-a-tree.md) — increments 1-3 built (tree model, matching through it, corpus migrated); goal: sentences parse right without sentence corrections
+- [review:matching: comments instead of waiting](review-matching-comments-instead-of-waiting.md) — in the matching redesign, make the calls myself and mark each for Magnus's final pass: //review-naming:matching: for a name, //review:matching: for the rest
+- [A worktree for each separate piece of work](a-worktree-for-each-separate-piece-of-work.md) — meaningful separate work goes on a worktree and branch of its own, not on the main checkout (Magnus, 2026-12-02)
+- [Reservoir imports need a mind in the loop](reservoir-imports-need-a-mind-in-the-loop.md) — every deck reviewed with tooling, problem decks set aside; never a fully automatic bulk import
+- [Shared-condition names say what it is for](shared-condition-names-say-what-it-is-for.md) — a name gives the Japanese-grammar meaning, never what it tests; research the vocab and sentences first
+- [Split uncertain meanings into disambiguated vocab](split-uncertain-meanings-into-disambiguated-vocab.md) — when conditions cannot tell meanings apart, a vocab per meaning, likeliest first; parsing rules before tokenizer changes
+- [Keep the tokenizer's output visible](keep-the-tokenizers-output-visible.md) — JNTokenizer only translates MeCab; every correction is a pre-processing step with its own token type
+- [Anki add-on drops .NET for HTTP](anki-addon-will-drop-dotnet-for-http.md) — done 2026-12-02 (f588a0b2f), trial passed, pythonnet deleted the same day; try the add-on in an Anki of its own
+- [Frequent actions get a direct control](frequent-actions-get-a-direct-control.md) — a one-click control in the workspace window, the detail UI behind a right-click or a separate item
+- [Commit by path with a pathspec](commit-by-path-with-a-pathspec.md) — a plain git commit takes everything staged along, a git mv included; end it with -- <paths>
+- [Fix every instance of a cause](fix-every-instance-of-a-cause.md) — when a failure's cause is general, grep for every place it applies before reporting the fix
+- [Write scripts holding prose with the Write tool](write-scripts-holding-prose-with-the-write-tool.md) — a Bash heredoc of Python with apostrophes in prose can fail before it runs; write the script file and run it
+- [Backslashes halve in Python heredocs](backslashes-halve-in-python-heredocs.md) — a doubled backslash arrives single through the Bash tool; forward slashes in paths, no escapes, Edit/Write for text with backslashes
+- [Build on instead of waiting for Magnus to look](build-on-instead-of-waiting-for-magnus-to-look.md) — a structure that can change later: report it, ask the peer agent, carry on; refactor at the end
+- [Machine load test kit](machine-load-test-kit.md) — JAStudio's part of the coordinated machine load test is in C:\Dev\machine-load-test\jastudio; its README says how to arm and report
