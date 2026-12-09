@@ -16,6 +16,7 @@ namespace JAStudio.UI.Utils;
 static class NativeKeyboardFocus
 {
    [DllImport("user32.dll", SetLastError = true)]
+   [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
    static extern IntPtr SetFocus(IntPtr hWnd);
 
    /// <summary>Gives the Windows keyboard focus to <paramref name="window"/>'s own native window, so that Avalonia's focus decides where the keys go.</summary>
