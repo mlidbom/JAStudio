@@ -27,3 +27,6 @@ and the move to TEMP are withdrawn.
 that they have bugs." He thought it was a universal rule already. It wasn't; at 23:49 he gave the text, and I wrote it as the
 catalog's `rules/universal/008-no-problem-reports-to-big-corporations.md` (86f0bea). tooling-with-magnus wrote it at the
 same time; I left the duplicate and the telling of running aigents to it.
+
+**Settled 2026-12-10 00:17:** main's build after the merge scanned clean, and the headless JAStudio started on it three
+times without a detection.
