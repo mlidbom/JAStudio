@@ -1,3 +1,4 @@
+using System;
 using System.Net.Http;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -30,8 +31,8 @@ public class When_a_card_page_is_served : IAsyncLifetime
    public async ValueTask InitializeAsync()
    {
       _server.StartOnAPortTheSystemPicks();
-      _page = await _http.GetStringAsync($"{_server.BaseUrl}/", TestContext.Current.CancellationToken);
-      _script = await _http.GetStringAsync($"{_server.BaseUrl}{VersionedPathOfTheScript.Match(_page).Value}", TestContext.Current.CancellationToken);
+      _page = await _http.GetStringAsync(_server.BaseUrl, TestContext.Current.CancellationToken);
+      _script = await _http.GetStringAsync(new Uri(_server.BaseUrl, VersionedPathOfTheScript.Match(_page).Value), TestContext.Current.CancellationToken);
    }
 
    public async ValueTask DisposeAsync()

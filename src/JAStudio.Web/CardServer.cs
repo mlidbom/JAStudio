@@ -53,7 +53,7 @@ public class CardServer
    /// <see cref="System.Net.Http.HttpClient"/> waits about 2 seconds for that connection to be refused before trying the IPv4 one: 2 seconds<br/>
    /// for every connection, which the CardServer's specifications spent in each of them.
    /// </remarks>
-   public string BaseUrl => $"http://127.0.0.1:{Port}";
+   public Uri BaseUrl => new($"http://127.0.0.1:{Port}");
 
    /// <summary>
    /// Starts the Kestrel web server on a port the system picks, which <see cref="Port"/> then gives: whoever calls the server is told the port, as<br/>
@@ -169,8 +169,10 @@ public class CardServer
       // Called by card.js on Shift+Click on a NoteLink.
       app.MapGet("/api/open-in-browser/{noteType}/{noteId}", (string noteType, string noteId) =>
       {
-         var url = $"{BaseUrl}/card/{noteType}/back?NoteId={noteId}";
-         Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+         //refactor: the note page's path is CardServerUrl.NotePagePath's, written out again here because this endpoint has the note's type and id,
+         //   not the note. One method in CardServerUrl, given the type and the id, should build the path for both.
+         var url = new Uri(BaseUrl, $"/card/{noteType}/back?NoteId={noteId}");
+         Process.Start(new ProcessStartInfo(url.AbsoluteUri) { UseShellExecute = true });
          return Results.Ok();
       });
    }

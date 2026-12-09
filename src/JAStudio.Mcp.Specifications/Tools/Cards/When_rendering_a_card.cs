@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
@@ -19,7 +20,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Cards;
 [Collection<SpecificationsUsingTheSharedHeadlessUI>]
 public class When_rendering_a_card : McpServerSpecification
 {
-   const string AddressOfACardServerThatIsNotRunning = "http://localhost";
+   static readonly Uri AddressOfACardServerThatIsNotRunning = new("http://localhost");
 
    protected INoteReference<VocabNote> VocabReference { get; }
    protected VocabNote Vocab => VocabReference.Current;
@@ -44,7 +45,7 @@ public class When_rendering_a_card : McpServerSpecification
       [XF] public void the_tool_call_succeeds() => _result.IsError.Must().NotBe(true);
 
       [XF] public void the_page_rendered_is_the_back_of_the_reading_card_as_the_reviewer_shows_it() =>
-         TheLastPageAsked.Page.ToString().Must().Be($"{AddressOfACardServerThatIsNotRunning}/card/vocab/back?NoteId={Vocab.Id}&CardType=Reading&DisplayContext=review");
+         TheLastPageAsked.Page.Must().Be(new Uri(AddressOfACardServerThatIsNotRunning, $"/card/vocab/back?NoteId={Vocab.Id}&CardType=Reading&DisplayContext=review"));
 
       [XF] public void the_whole_page_is_rendered() => TheLastPageAsked.WholePage.Must().BeTrue();
       [XF] public void it_is_laid_out_1000_pixels_wide() => TheLastPageAsked.Viewport.Width.Must().Be(1000);
@@ -57,7 +58,7 @@ public class When_rendering_a_card : McpServerSpecification
       public given_the_front_of_the_listening_card_in_lower_case() => RenderCard(new Dictionary<string, object?> { ["cardType"] = "listening", ["side"] = "front" });
 
       [XF] public void the_page_rendered_is_the_front_of_the_listening_card() =>
-         TheLastPageAsked.Page.ToString().Must().Be($"{AddressOfACardServerThatIsNotRunning}/card/vocab/front?NoteId={Vocab.Id}&CardType=Listening&DisplayContext=review");
+         TheLastPageAsked.Page.Must().Be(new Uri(AddressOfACardServerThatIsNotRunning, $"/card/vocab/front?NoteId={Vocab.Id}&CardType=Listening&DisplayContext=review"));
    }
 
    public class given_a_card_type_there_is_not : When_rendering_a_card

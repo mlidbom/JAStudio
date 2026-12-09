@@ -51,7 +51,7 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
 
    HttpResponseMessage Sent(HttpMethod method, string path)
    {
-      using var request = new HttpRequestMessage(method, $"{_server.BaseUrl}{path}");
+      using var request = new HttpRequestMessage(method, new Uri(_server.BaseUrl, path));
       return _http.Send(request);
    }
    static JsonElement TheJsonOf(HttpResponseMessage response) => JsonDocument.Parse(response.Content.ReadAsStringAsync().GetAwaiter().GetResult()).RootElement;

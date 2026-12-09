@@ -1,3 +1,4 @@
+using System;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using Compze.Must;
@@ -23,7 +24,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.Workspace;
 public class When_the_navigation_pane_is_shown_in_a_window : SpecificationOpeningWindows, IAIGeneratedSpec
 {
    /// <summary>The CardServer doesn't run in these specifications. The workspace needs its address only to build the URLs of the note pages.</summary>
-   const string AddressOfACardServerThatIsNotRunning = "http://localhost";
+   static readonly Uri AddressOfACardServerThatIsNotRunning = new("http://localhost");
 
    readonly NavigationPaneViewModel _navigation;
    readonly Window _window;

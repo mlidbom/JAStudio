@@ -19,7 +19,7 @@ public static class CardServerUrl
    /// The base URL of the running CardServer, e.g. "http://127.0.0.1:54321".
    /// Null if the server has not been started.
    /// </summary>
-   public static string? BaseUrl { get; set; }
+   public static Uri? BaseUrl { get; set; }
 
    public static string MediaUrl(string fileName) => $"/media?name={Uri.EscapeDataString(fileName)}";
 
@@ -30,7 +30,7 @@ public static class CardServerUrl
    public static string NotePagePath(JPNote note) => $"/card/{CardPageNoteType(note)}/back?{NoteIdQueryParameter}={note.Id}";
 
    /// <summary>The absolute URL of <see cref="NotePagePath"/> on the running CardServer.</summary>
-   public static Uri NotePageUrl(JPNote note) => new($"{RunningServersBaseUrl}{NotePagePath(note)}");
+   public static Uri NotePageUrl(JPNote note) => new(RunningServersBaseUrl, NotePagePath(note));
 
    /// <summary>
    /// The server-relative path of the page that shows a side of one of <paramref name="note"/>'s cards, as Anki shows it in an iframe.
@@ -44,9 +44,9 @@ public static class CardServerUrl
 
    /// <summary>The absolute URL of <see cref="CardPagePath"/> on the running CardServer.</summary>
    public static Uri CardPageUrl(JPNote note, string cardType, string side, string displayContext) =>
-      new($"{RunningServersBaseUrl}{CardPagePath(note, cardType, side, displayContext)}");
+      new(RunningServersBaseUrl, CardPagePath(note, cardType, side, displayContext));
 
-   static string RunningServersBaseUrl => BaseUrl ?? throw new InvalidOperationException("The CardServer has not been started.");
+   static Uri RunningServersBaseUrl => BaseUrl ?? throw new InvalidOperationException("The CardServer has not been started.");
 
    /// <summary>
    /// The id of the note a card page shows, read from the page's URL.<br/>

@@ -32,7 +32,7 @@ public class CardServerTests : IAsyncLifetime
    [Fact]
    public async Task Home_page_returns_200()
    {
-      var response = await _http.GetAsync($"{_server.BaseUrl}/");
+      var response = await _http.GetAsync(_server.BaseUrl);
       response.EnsureSuccessStatusCode();
 
       var html = await response.Content.ReadAsStringAsync();
@@ -46,7 +46,7 @@ public class CardServerTests : IAsyncLifetime
       var kanjiNote = collection.Kanji.WithKanji("病")!;
       var noteId = kanjiNote.Id;
 
-      var response = await _http.GetAsync($"{_server.BaseUrl}/card/kanji/back?NoteId={noteId}");
+      var response = await _http.GetAsync(new Uri(_server.BaseUrl, $"/card/kanji/back?NoteId={noteId}"));
       response.EnsureSuccessStatusCode();
 
       var html = await response.Content.ReadAsStringAsync();
@@ -62,7 +62,7 @@ public class CardServerTests : IAsyncLifetime
       var kanjiNote = collection.Kanji.WithKanji("病")!;
       var noteId = kanjiNote.Id;
 
-      var response = await _http.GetAsync($"{_server.BaseUrl}/card/kanji/front?NoteId={noteId}");
+      var response = await _http.GetAsync(new Uri(_server.BaseUrl, $"/card/kanji/front?NoteId={noteId}"));
       response.EnsureSuccessStatusCode();
 
       var html = await response.Content.ReadAsStringAsync();
@@ -77,7 +77,7 @@ public class CardServerTests : IAsyncLifetime
    [Fact]
    public async Task Blazor_web_js_is_served()
    {
-      var response = await _http.GetAsync($"{_server.BaseUrl}/_framework/blazor.web.js");
+      var response = await _http.GetAsync(new Uri(_server.BaseUrl, "/_framework/blazor.web.js"));
       response.EnsureSuccessStatusCode();
 
       var content = await response.Content.ReadAsStringAsync();
@@ -91,7 +91,7 @@ public class CardServerTests : IAsyncLifetime
       var vocabNote = collection.Vocab.WithQuestion("入れる")[0];
       var noteId = vocabNote.Id;
 
-      var response = await _http.GetAsync($"{_server.BaseUrl}/card/vocab/front?NoteId={noteId}");
+      var response = await _http.GetAsync(new Uri(_server.BaseUrl, $"/card/vocab/front?NoteId={noteId}"));
       response.EnsureSuccessStatusCode();
 
       var html = await response.Content.ReadAsStringAsync();

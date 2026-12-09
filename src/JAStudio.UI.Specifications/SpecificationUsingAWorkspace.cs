@@ -20,7 +20,7 @@ namespace JAStudio.UI.Specifications;
 public abstract class SpecificationUsingAWorkspace : SpecificationStartingWithAnEmptyCollection
 {
    /// <summary>The CardServer doesn't run in these specifications. The workspace needs its address only to build the URLs of the note pages.</summary>
-   const string AddressOfACardServerThatIsNotRunning = "http://localhost";
+   static readonly Uri AddressOfACardServerThatIsNotRunning = new("http://localhost");
 
    protected SpecificationUsingAWorkspace()
    {

@@ -29,7 +29,7 @@ public class When_a_card_page_asks_the_CardServer_to_open_a_note : IAsyncDisposa
 
    void RequestAsACardPage(string path)
    {
-      using var request = new HttpRequestMessage(HttpMethod.Get, $"{_server.BaseUrl}{path}");
+      using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(_server.BaseUrl, path));
       using var response = _http.Send(request);
       response.EnsureSuccessStatusCode();
    }
