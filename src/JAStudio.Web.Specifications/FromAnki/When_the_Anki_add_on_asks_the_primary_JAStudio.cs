@@ -42,9 +42,9 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
    readonly CardServer _server;
    readonly BeingThePrimaryJAStudio _beingThePrimaryJAStudio;
    readonly INoteReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   VocabNote Vocab => _vocabReference.Current;
    readonly INoteReference<KanjiNote> _kanjiReference;
-   KanjiNote _kanji => _kanjiReference.Current;
+   KanjiNote Kanji => _kanjiReference.Current;
 
    public When_the_Anki_add_on_asks_the_primary_JAStudio()
    {
@@ -92,7 +92,7 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
 
       public for_the_address_of_a_cards_page()
       {
-         var address = TheAddOnsAnswerTo("the_address_of_a_cards_page", new { note_id = _vocab.Id.ToString(), card_type = CardTypes.Reading, side = "back", display_context = "preview" })
+         var address = TheAddOnsAnswerTo("the_address_of_a_cards_page", new { note_id = Vocab.Id.ToString(), card_type = CardTypes.Reading, side = "back", display_context = "preview" })
                       .GetProperty("answer").GetString()!;
          using var handler = new HttpClientHandler();
          handler.AllowAutoRedirect = false;
@@ -102,7 +102,7 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
       }
 
       [XF] public void JAStudio_sends_the_iframe_on_to_the_page_of_that_side_of_that_card_as_Anki_shows_it() =>
-         _theAddressAnswered.Headers.Location!.OriginalString.Must().Be(CardServerUrl.CardPagePath(_vocab, CardTypes.Reading, "back", "preview"));
+         _theAddressAnswered.Headers.Location!.OriginalString.Must().Be(CardServerUrl.CardPagePath(Vocab, CardTypes.Reading, "back", "preview"));
    }
 
    public class for_the_address_of_the_stylesheet_for_Ankis_page : When_the_Anki_add_on_asks_the_primary_JAStudio
@@ -138,9 +138,9 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
    {
       public class which_JAStudio_has : to_show_a_note_in_the_workspace
       {
-         public which_JAStudio_has() => TheAddOnsAnswerTo("show_the_note_in_the_workspace", new { note_id = _vocab.Id.ToString() });
+         public which_JAStudio_has() => TheAddOnsAnswerTo("show_the_note_in_the_workspace", new { note_id = Vocab.Id.ToString() });
 
-         [XF] public void that_note_is_opened_in_the_workspace() => _noteLinkOpener.NotesOpenedInWorkspace.Must().SequenceEqual([_vocab.Id]);
+         [XF] public void that_note_is_opened_in_the_workspace() => _noteLinkOpener.NotesOpenedInWorkspace.Must().SequenceEqual([Vocab.Id]);
       }
 
       public class which_JAStudio_has_not : to_show_a_note_in_the_workspace
@@ -167,11 +167,11 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
       {
          public that_acts_on_the_note_Anki_shows()
          {
-            _vocab.Edit(it => it.SetMnemonic("a mnemonic to remove"));
-            TheAddOnsAnswerTo("run_the_note_view_shortcut", new { key = "0", note_id = _vocab.Id.ToString() });
+            Vocab.Edit(it => it.SetMnemonic("a mnemonic to remove"));
+            TheAddOnsAnswerTo("run_the_note_view_shortcut", new { key = "0", note_id = Vocab.Id.ToString() });
          }
 
-         [XF] public void it_acts_on_that_note() => _vocab.Mnemonic.Must().Be("");
+         [XF] public void it_acts_on_that_note() => Vocab.Mnemonic.Must().Be("");
       }
 
       public class whose_key_has_modifiers_while_Anki_shows_no_note : to_run_a_note_view_shortcut
@@ -195,10 +195,10 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
            .GetProperty("answer").GetDouble();
 
       [XF] public void of_a_vocab_it_answers_with_the_time_JAStudio_gives_its_question() =>
-         SecondsAnswered(_vocab, secondsTheDeckGives: 5.5, againAnswersInARowToday: 1).Must().Be(Resolve<HowLongToShowTheQuestion>().Seconds(_vocab, 5.5, 1));
+         SecondsAnswered(Vocab, secondsTheDeckGives: 5.5, againAnswersInARowToday: 1).Must().Be(Resolve<HowLongToShowTheQuestion>().Seconds(Vocab, 5.5, 1));
 
       [XF] public void of_a_kanji_it_answers_with_the_time_the_deck_gives_boosted_for_its_failure() =>
-         SecondsAnswered(_kanji, secondsTheDeckGives: 5.5, againAnswersInARowToday: 1).Must().Be(5.5 * Config.BoostFailedCardAllowedTimeByFactor.Value);
+         SecondsAnswered(Kanji, secondsTheDeckGives: 5.5, againAnswersInARowToday: 1).Must().Be(5.5 * Config.BoostFailedCardAllowedTimeByFactor.Value);
    }
 
    public class for_the_length_of_a_timebox : When_the_Anki_add_on_asks_the_primary_JAStudio
