@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T12:39:33.801Z
+  modified: 2026-12-09T12:45:06.377Z
 ---
 
 **How it works:** JAStudio builds at `latest-all`, and `full-build.ps1` and CI's last step refuse any warning; nothing
@@ -30,7 +30,9 @@ lowercase file extensions, HTML names, romaji, key gestures and the stored voice
 2e5acf5e82244915aeeaab7d1735ae07 (rename `GetHashcodeOrdinal`); on his go, they go to compze-owner-rep. Its idea on
 interpolated strings' decimal commas is in `dev_docs/new_ideas_to_discuss.md`.
 
-**Next, after [[lf-line-endings-for-jastudio]]:** a rename sweep of 135 private properties in the specifications named like fields (`_vocab =>
+**Queued with machine-manager at 13:47:** `field-like-property-renames`, brief
+`C:\Dev\AgentTMP\a43b85ab\field-like-property-renames-brief.md` (129 properties in 68 files at 13:47). Start it with
+the brief verbatim and no topic when machine-manager says; tell it when it ends. The sweep: of 135 private properties in the specifications named like fields (`_vocab =>
 _vocabReference.Current`), grep `grep -rnE "^\s+(private )?[A-Z][A-Za-z0-9]*(<[^>]*>)?\?? _[a-zA-Z0-9]+ =>" src
 --include=*.cs`. Then the list's next largest.
 
