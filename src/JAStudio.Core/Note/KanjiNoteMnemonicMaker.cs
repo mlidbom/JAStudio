@@ -21,7 +21,7 @@ public class KanjiNoteMnemonicMaker
 
          if(readingsMappings.TryGetValue(reading, out var mappedRead))
          {
-            var readTagCount = System.Text.RegularExpressions.Regex.Matches(mappedRead, "<read>").Count;
+            var readTagCount = System.Text.RegularExpressions.Regex.Count(mappedRead, "<read>");
             return readTagCount <= 1
                       ? mappedRead
                       : $"<compound-reading>{mappedRead}</compound-reading>";

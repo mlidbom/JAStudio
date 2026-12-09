@@ -71,7 +71,6 @@ dotnet_diagnostic.CA1508.severity = none # 2 warnings: Avoid dead conditional co
 dotnet_diagnostic.CA1823.severity = none # 2 warnings: Avoid unused private fields
 dotnet_diagnostic.CA5394.severity = none # 2 warnings: Do not use insecure randomness
 dotnet_diagnostic.CA1507.severity = none # 1 warning: Use nameof to express symbol names
-dotnet_diagnostic.CA1875.severity = none # 1 warning: Use 'Regex.Count'
 dotnet_diagnostic.CA2025.severity = none # 1 warning: Do not pass 'IDisposable' instances into unawaited tasks
 
 
