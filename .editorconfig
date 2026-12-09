@@ -66,7 +66,6 @@ dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase: JAStu
 dotnet_diagnostic.CA1826.severity = none # 7 warnings: Do not use Enumerable methods on indexable collections
 dotnet_diagnostic.CA1031.severity = none # 5 warnings: Do not catch general exception types. Each is a boundary where failures are surfaced, put to Magnus on 2026-12-09.
 dotnet_diagnostic.CA2100.severity = none # 6 warnings: Review SQL queries for security vulnerabilities
-dotnet_diagnostic.CA1812.severity = none # 5 warnings: Avoid uninstantiated internal classes
 dotnet_diagnostic.CA1810.severity = none # 4 warnings: Initialize reference type static fields inline
 dotnet_diagnostic.CA1854.severity = none # 3 warnings: Prefer the 'IDictionary.TryGetValue(TKey, out TValue)' method
 dotnet_diagnostic.CA5392.severity = none # 3 warnings: Use DefaultDllImportSearchPaths attribute for P/Invokes

@@ -11,7 +11,9 @@ namespace JAStudio.Anki;
 public static partial class StudyNotesInAnkisDatabase
 {
    /// <summary>A study-note as it's read: the id of its Anki note and of its note type, and its fields and its tags as Anki stores them.</summary>
+#pragma warning disable CA1812 // A false positive: AnkiCollectionDatabase.Read creates it, deserializing the rows the SELECT returns as JSON.
    sealed record StudyNoteRow(long AnkiNoteId, long NoteTypeId, string Fields, string Tags)
+#pragma warning restore CA1812
    {
       /// <summary>Every study-note of the note types with <paramref name="noteTypeIds"/>: JAStudio's own.</summary>
       public static string SelectEveryOf(IEnumerable<long> noteTypeIds) =>
