@@ -10,7 +10,6 @@ using JAStudio.Core.Specifications;
 using JAStudio.Core.TestUtils;
 using JAStudio.Mcp.Gateway.Connections;
 using JAStudio.Mcp.UI;
-using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
 
 namespace JAStudio.Mcp.Specifications;
@@ -26,7 +25,7 @@ public abstract class McpServerSpecification : SpecificationStartingWithAnEmptyC
    static readonly JsonSerializerOptions ToolResultJsonOptions = new(JsonSerializerDefaults.Web) { Converters = { new JsonStringEnumConverter() } };
 
    readonly JAStudioMcpServer _server;
-   readonly McpClient _client;
+   readonly McpClientOverHttp _clientOverHttp;
 
    /// <summary>Whether the specification's JAStudio has loaded its collection when its server starts.</summary>
    protected enum TheCollection
@@ -53,17 +52,17 @@ public abstract class McpServerSpecification : SpecificationStartingWithAnEmptyC
    {
       if(collection == TheCollection.Loaded) GetService<JPCollection>().ReloadFromBackend();
       _server = startTheServer(GetService<IRootResolver>());
-      _client = ConnectionToTheMcpServer.ClientConnectedTo(_server.Url, CancellationToken.None).GetAwaiter().GetResult();
+      _clientOverHttp = McpClientOverHttp.ConnectedToAsync(_server.Url, CancellationToken.None).GetAwaiter().GetResult();
    }
 
    /// <summary>The address the server listens at.</summary>
    protected Uri ServerUrl => _server.Url;
 
    /// <summary>The tools the server offers, as the gateway lists them.</summary>
-   protected IReadOnlyList<Tool> ListTools() => [.. _client.ListToolsAsync().AsTask().GetAwaiter().GetResult().Select(it => it.ProtocolTool)];
+   protected IReadOnlyList<Tool> ListTools() => [.. _clientOverHttp.Client.ListToolsAsync().AsTask().GetAwaiter().GetResult().Select(it => it.ProtocolTool)];
 
    protected CallToolResult CallTool(string toolName, Dictionary<string, object?> arguments) =>
-      _client.CallToolAsync(toolName, arguments).AsTask().GetAwaiter().GetResult();
+      _clientOverHttp.Client.CallToolAsync(toolName, arguments).AsTask().GetAwaiter().GetResult();
 
    /// <summary>The text a tool answered with: every tool here answers with a single text.</summary>
    protected static string TextOf(CallToolResult result) => result.Content.OfType<TextContentBlock>().Single().Text;
@@ -81,7 +80,7 @@ public abstract class McpServerSpecification : SpecificationStartingWithAnEmptyC
 
    public override void Dispose()
    {
-      _client.DisposeAsync().AsTask().GetAwaiter().GetResult();
+      _clientOverHttp.DisposeAsync().AsTask().GetAwaiter().GetResult();
       _server.StopAsync().GetAwaiter().GetResult();
       base.Dispose();
       GC.SuppressFinalize(this);

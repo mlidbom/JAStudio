@@ -14,7 +14,9 @@ sealed class HeadlessJAStudioLog : IAsyncDisposable
    HeadlessJAStudioLog(FileInfo file)
    {
       File = file;
+#pragma warning disable CA2000 //review: The synchronized writer TextWriter.Synchronized returns owns the writer it wraps, and disposes it with itself.
       _writer = TextWriter.Synchronized(new StreamWriter(file.FullName, append: false, Encoding.UTF8) { AutoFlush = true });
+#pragma warning restore CA2000
    }
 
    /// <summary>A new log, in a file of its own named by when it started: see <see cref="HeadlessJAStudioFolders.NewLogFile"/>.</summary>

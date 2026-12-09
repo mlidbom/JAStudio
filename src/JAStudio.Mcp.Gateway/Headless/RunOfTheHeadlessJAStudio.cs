@@ -35,16 +35,24 @@ sealed class RunOfTheHeadlessJAStudio : IAsyncDisposable
    /// </remarks>
    public static async Task<RunOfTheHeadlessJAStudio> StartAsync(DirectoryInfo runtimeFolder, HeadlessJAStudioSetup setup, RunningJAStudios runningJAStudios, CancellationToken cancellationToken)
    {
+#pragma warning disable CA2000 //review: The run made with it owns it, and stops it as the run is disposed. Should the run fail to start, the catch stops it.
       var process = await HeadlessJAStudioProcess.StartAsync(runtimeFolder, setup, cancellationToken);
-      if(runningJAStudios.All.SingleOrDefault(it => it.ProcessId == process.Id) is {} announced) return new RunOfTheHeadlessJAStudio(setup, process, announced);
-
-      await process.DisposeAsync();
-      throw new McpException("""
-                             The headless JAStudio started, but didn't announce itself among the running JAStudios this gateway reads, so it was stopped.
-                             This gateway was built from older code of the checkout than the headless JAStudio, before a change to where JAStudios announce
-                             themselves, such as a Compze upgrade that changed the format of the announcements' file. Reconnect the jastudio MCP server
-                             (/mcp), which builds the gateway again.
-                             """);
+#pragma warning restore CA2000
+      try
+      {
+         var announced = runningJAStudios.All.SingleOrDefault(it => it.ProcessId == process.Id) ?? throw new McpException("""
+            The headless JAStudio started, but didn't announce itself among the running JAStudios this gateway reads, so it was stopped.
+            This gateway was built from older code of the checkout than the headless JAStudio, before a change to where JAStudios announce
+            themselves, such as a Compze upgrade that changed the format of the announcements' file. Reconnect the jastudio MCP server
+            (/mcp), which builds the gateway again.
+            """);
+         return new RunOfTheHeadlessJAStudio(setup, process, announced);
+      }
+      catch
+      {
+         await process.DisposeAsync();
+         throw;
+      }
    }
 
    /// <summary>What <see cref="HeadlessJAStudioTools.StartHeadlessJAStudio"/> answers once the run has started: what it runs, and on what.</summary>
