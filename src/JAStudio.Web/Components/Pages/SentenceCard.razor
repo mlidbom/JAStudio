@@ -36,7 +36,7 @@
                             <div class="image">
                                 @foreach(var screenshot in _note.AllScreenshots)
                                 {
-                                    <img src="@CardServerUrl.MediaUrl(screenshot.FileName)" />
+                                    <img src="@CardServerUrl.MediaPath(screenshot.FileName)" />
                                 }
                             </div>
                         }

@@ -5,7 +5,7 @@
 @* The audio of a note, with a ▶ button that plays it: card.js plays the <audio> just before the button. *@
 @if(Audio?.OriginalFileName is {} fileName)
 {
-    <audio @ref="_audioElement" src="@CardServerUrl.MediaUrl(fileName)"></audio><span class="play-button @(IsAudioOfTheShownNote ? "shown-note-audio" : "")">▶</span>
+    <audio @ref="_audioElement" src="@CardServerUrl.MediaPath(fileName)"></audio><span class="play-button @(IsAudioOfTheShownNote ? "shown-note-audio" : "")">▶</span>
 }
 
 @code {

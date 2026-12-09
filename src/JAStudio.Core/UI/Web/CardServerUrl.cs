@@ -21,7 +21,8 @@ public static class CardServerUrl
    /// </summary>
    public static Uri? BaseUrl { get; set; }
 
-   public static string MediaUrl(string fileName) => $"/media?name={Uri.EscapeDataString(fileName)}";
+   /// <summary>The server-relative path of the media file <paramref name="fileName"/>, which the CardServer serves.</summary>
+   public static string MediaPath(string fileName) => $"/media?name={Uri.EscapeDataString(fileName)}";
 
    /// <summary>
    /// The server-relative path of the page that shows the whole of <paramref name="note"/>: its card's answer side,
