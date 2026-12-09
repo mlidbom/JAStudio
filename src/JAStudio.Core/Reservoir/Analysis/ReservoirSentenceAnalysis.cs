@@ -15,7 +15,7 @@ namespace JAStudio.Core.Reservoir.Analysis;
 /// </summary>
 /// <remarks>What it says of its sentence is told by methods, not properties, so that MemoryPack keeps only its words and rejections.</remarks>
 [MemoryPackable]
-public sealed partial record ReservoirSentenceAnalysis(ReservoirWord[] Words, RejectedVocabMatch[] RejectedVocabMatches)
+public sealed partial record ReservoirSentenceAnalysis(IReadOnlyList<ReservoirWord> Words, IReadOnlyList<RejectedVocabMatch> RejectedVocabMatches)
 {
    /// <summary>What <paramref name="analysis"/> made of its sentence, its vocab and failure reasons numbered by <paramref name="numbers"/>.</summary>
    public static ReservoirSentenceAnalysis Of(TextAnalysis analysis, ReservoirAnalysisNumbers numbers)

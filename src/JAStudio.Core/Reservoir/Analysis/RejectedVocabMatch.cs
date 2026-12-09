@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using JAStudio.Core.Reservoir.Analysis.Numbering;
 using MemoryPack;
 
@@ -11,4 +12,4 @@ namespace JAStudio.Core.Reservoir.Analysis;
 /// <param name="VocabNumber">The vocab's number in the reservoir (<see cref="ReservoirAnalysisNumbers"/>).</param>
 /// <param name="ReasonNumbers">The numbers of the match's failure reasons in the reservoir (<see cref="ReservoirAnalysisNumbers"/>).</param>
 [MemoryPackable]
-public sealed partial record RejectedVocabMatch(short StartIndex, int VocabNumber, int[] ReasonNumbers);
+public sealed partial record RejectedVocabMatch(short StartIndex, int VocabNumber, IReadOnlyList<int> ReasonNumbers);
