@@ -1,6 +1,6 @@
 ---
 name: compze-systemce-0-24-upgrade
-description: "Done 2026-12-10 00:17: Compze SystemCE 0.25 and its set on main (1a2f2afe0..80e553a3e), corpus to LF (corpus 575601d34ad, source 3b80d2236); next: Compze.Teventive 0.21's tevent analyzers"
+description: "Done 2026-12-10 00:17: Compze SystemCE 0.25 and its set on main (1a2f2afe0..80e553a3e), corpus to LF (corpus 575601d34ad, source 3b80d2236); Teventive 0.21 since done too (8d40f8ae5, fb68b74a1)"
 metadata:
   node_type: memory
   type: project
@@ -21,7 +21,6 @@ by me) and on the three wish topics. Magnus was told to start JAStudio again.
 `JsonElement.ArrayEnumerator`, and 2 in `When_describing_what_the_heap_holds` for `Must().Be` comparing a long and an
 int as boxed objects.
 
-**Next, not started:** tevent-analyzers (Compze) said at 00:13 that Compze.Teventive 0.21.0-alpha adds analyzers
-CompzeTeventive0001-0008 on the tevent hierarchies (INoteTevent, IVocabTevent, IKanjiTevent, ISentenceTevent), and that
-the `#pragma warning disable CA1715` lines in those four files can go. It needs an upgrade and fixes for whatever the
-analyzers flag, as full-build refuses warnings: a haigent's work, with machine-manager's place.
+**Teventive 0.21, done 2026-12-10 00:50:** it came with the SystemCE 0.26 upgrade (`8d40f8ae5`); its analyzers
+CompzeTeventive0001-0008 flag nothing in JAStudio, and the four tevent files' `#pragma warning disable CA1715` went in
+`fb68b74a1`. See [[lower-case-on-purpose-haigent]].
