@@ -97,5 +97,5 @@ public class VocabNotePartsOfSpeech
 
    public override string ToString() => string.Join(", ", _partsOfSpeech);
 
-   static IReadOnlyList<PartOfSpeech> DistinctInAlphabeticalOrder(IEnumerable<PartOfSpeech> partsOfSpeech) => [.. partsOfSpeech.Distinct().Order()];
+   static IReadOnlyList<PartOfSpeech> DistinctInAlphabeticalOrder(IEnumerable<PartOfSpeech> partsOfSpeech) => [.. partsOfSpeech.Distinct().Order(PartOfSpeech.AlphabeticalOrder)];
 }
