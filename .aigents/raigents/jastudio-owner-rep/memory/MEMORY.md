@@ -5,4 +5,4 @@
 - [Word length in the sentence: the 食べる card bug](word-length-in-the-sentence-haigent.md) — fixed and his corpus migrated 2026-12-09 (fe0fa3c5b); open: touching words counted as covering, asked on 2f4ecd2ce3f24c758aea9372b6ad5fa7
 - [The Compze 0.40 upgrade](jastudio-compze-upgrade-haigent.md) — done 2026-12-09 (6ebc8f15c), reported on 64b58379d782442a9aef0b1211038bc5; what it left waiting on Compze
 - [The unidic worktree is parked](the-unidic-worktree-is-parked.md) — worktree_1, 59 commits off main, idle since 2026-12-03, owner unknown; ask Magnus before touching it
-- [LF line endings for JAStudio](lf-line-endings-for-jastudio.md) — Magnus's go via tooling-with-magnus, topic 8d41e0460d294da8a7ee1f1c35083a03; settings on main (90110c0e0); the rewrite waits for machine-manager's go after a script fix
+- [LF line endings for JAStudio](lf-line-endings-for-jastudio.md) — done 2026-12-09 (90110c0e0, 8ea387fb6); the specifications' corpus and the corpus repository keep the machine's line endings
