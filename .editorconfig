@@ -74,7 +74,6 @@ dotnet_diagnostic.CA1024.severity = none # 3 warnings: Use properties where appr
 dotnet_diagnostic.CA1721.severity = none # 3 warnings: Property names should not match get methods
 dotnet_diagnostic.CA1854.severity = none # 3 warnings: Prefer the 'IDictionary.TryGetValue(TKey, out TValue)' method
 dotnet_diagnostic.CA5392.severity = none # 3 warnings: Use DefaultDllImportSearchPaths attribute for P/Invokes
-dotnet_diagnostic.CA1052.severity = none # 2 warnings: Static holder types should be Static or NotInheritable. Off for good in the specifications: the section at the end.
 dotnet_diagnostic.CA1508.severity = none # 2 warnings: Avoid dead conditional code
 dotnet_diagnostic.CA1823.severity = none # 2 warnings: Avoid unused private fields
 dotnet_diagnostic.CA5394.severity = none # 2 warnings: Do not use insecure randomness
