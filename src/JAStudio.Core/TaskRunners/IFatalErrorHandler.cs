@@ -21,7 +21,9 @@ public interface IFatalErrorHandler
       {
          action();
       }
+#pragma warning disable CA1031 // Where failures are surfaced: the caller, such as an Avalonia binding, would swallow every exception, so Handle shows it to the user instead.
       catch(Exception exception)
+#pragma warning restore CA1031
       {
          Handle(exception);
       }
@@ -38,7 +40,9 @@ public interface IFatalErrorHandler
       {
          await asyncWork().caf();
       }
+#pragma warning disable CA1031 // Where failures are surfaced: nothing awaits this work, so Handle shows every exception it throws to the user.
       catch(Exception exception)
+#pragma warning restore CA1031
       {
          Handle(exception);
       }

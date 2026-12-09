@@ -29,7 +29,5 @@ public abstract record Condition<TSubject> : Condition where TSubject : class
    public override Condition Negated() => ConditionGroup.Not(this);
 
    /// <summary>The negation of <paramref name="condition"/>, written in C# as its code reads: <c>!PrecedingToken.IsAGodanVerb</c> (<see cref="ConditionGroup.Not{TSubject}"/>).</summary>
-#pragma warning disable CA2225 // A false positive: Negated is the operator's named alternate, under the domain's word, and does what the operator does.
    public static Condition<TSubject> operator !(Condition<TSubject> condition) => ConditionGroup.Not(condition);
-#pragma warning restore CA2225
 }

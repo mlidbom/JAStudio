@@ -58,13 +58,17 @@ dotnet_diagnostic.CA1845.severity = none # Use span-based string.Concat: a nano-
 #Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic f500bc6e8d41449f8dcb13da8a8daca8)
 dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase: JAStudio lowercases file extensions, HTML names, romaji, key gestures and the voice gender it stores, none in a script that loses letters to lowercasing.
 
+#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic 9f2330840e9d44539dec4f5e5525403b)
+dotnet_diagnostic.CA1826.severity = none # Do not use Enumerable methods on indexable collections: FirstOrDefault() reads better than indexing a list after checking its count, and the difference is a nano-optimization, off for the reason CA1860 is.
 
-#OFF ONLY UNTIL FIXED. Each rule below still has warnings in JAStudio, counted on 2026-12-09, and is off only so that
-#full-build.ps1, which refuses any warning, lets work go on. A haigent at a time fixes one rule's warnings and deletes its line:
-#.\dev_scripts\the-warnings-of-every-sproj.ps1 -Rule <rule> tells them, once the line is gone. A rule that should stay off
-#instead is Magnus's decision, with its reason, in a section above.
-dotnet_diagnostic.CA1826.severity = none # 9 warnings: Do not use Enumerable methods on indexable collections. Each is a FirstOrDefault() whose fix reads worse, put to Magnus on 2026-12-09.
-dotnet_diagnostic.CA1031.severity = none # 5 warnings: Do not catch general exception types. Each is a boundary where failures are surfaced, put to Magnus on 2026-12-09.
+#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic 4bf3f2593fad47b4a147d28488cbeaaf)
+dotnet_diagnostic.CA2225.severity = none # Operator overloads have named alternates: for languages with no operator overloading, and only C# consumes JAStudio's code.
+
+
+#OFF ONLY UNTIL FIXED. A rule that still has warnings in JAStudio goes here, with its count, only so that full-build.ps1,
+#which refuses any warning, lets work go on, as a newly raised analysis level's rules may. A haigent at a time fixes one
+#rule's warnings and deletes its line: .\dev_scripts\the-warnings-of-every-sproj.ps1 -Rule <rule> tells them, once the line
+#is gone. A rule that should stay off instead is Magnus's decision, with its reason, in a section above. None now (2026-12-09).
 
 
 [**.Specifications/**.cs]

@@ -28,7 +28,9 @@ public sealed class BackgroundTaskManager : IDisposable
          {
             action();
          }
+#pragma warning disable CA1031 // A background task's entry point, where failures are surfaced: HandleException shows every exception to the user, as the code standard on defensive coding asks.
          catch(Exception ex)
+#pragma warning restore CA1031
          {
             HandleException(ex);
          }
@@ -46,7 +48,9 @@ public sealed class BackgroundTaskManager : IDisposable
          {
             await action().caf();
          }
+#pragma warning disable CA1031 // A background task's entry point, where failures are surfaced: HandleException shows every exception to the user, as the code standard on defensive coding asks.
          catch(Exception ex)
+#pragma warning restore CA1031
          {
             HandleException(ex);
          }
