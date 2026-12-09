@@ -7,4 +7,4 @@
 - [The unidic worktree is parked](the-unidic-worktree-is-parked.md) — worktree_1, 59 commits off main, idle since 2026-12-03, owner unknown; ask Magnus before touching it
 - [LF line endings for JAStudio](lf-line-endings-for-jastudio.md) — done 2026-12-09 (90110c0e0, 8ea387fb6); the specifications' corpus and the corpus repository keep the machine's line endings
 - [Compze SystemCE 0.24 upgrade](compze-systemce-0-24-upgrade.md) — branch done, unmerged; holds for Magnus on 193db455 (corpus to LF) and 0fa6459b (Defender)
-- [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — a chance byte match in the upgrade build; fix at merge: build on main, scan with MpCmdRun; rule against suggesting vendor reports proposed on 0fa6459b
+- [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — a chance byte match in the upgrade build; fix at merge: build on main, scan with MpCmdRun; the rule against suggesting vendor reports is tooling-with-magnus's

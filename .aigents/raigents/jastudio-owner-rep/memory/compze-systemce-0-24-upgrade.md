@@ -38,3 +38,9 @@ machine-manager it ended.
   in JAStudio), as the haigent read its changelog.
 - Defender also removes the gateway's own build copy of the branch's bytes (23:38:57); main's build isn't flagged. So
   merging before Magnus chooses would break every aigent's JAStudio MCP tools.
+- 23:44: Must 0.15.0 (on the branch) has `ContainExactlyInAnyOrder`, the wish on f81c27583df74153bfa382b6d139576b
+  (utilities-must-in-any-order told me). The haigent switches the two sorting specifications' `todo:compze:` to it.
+  Report it on f81c2758 too, at merge.
+- Defender: the merge plan is build on main and scan ([[defender-flags-the-discovery-dll]]). The corpus check needs a
+  headless JAStudio not built in the haigent's worktree (its bytes are the flagged ones): mine to arrange after
+  Magnus's answer on 193db455, perhaps from the `headless-corpus` worktree or a fresh one.
