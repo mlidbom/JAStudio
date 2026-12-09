@@ -12,6 +12,11 @@
 # Shell scripts stay LF, or bash chokes on the CR: pinned whatever the line above says.
 *.sh text eol=lf
 
+# The specifications' corpus is checked out with the machine's own line endings, as JAStudio writes a note's file:
+# Compze's serializer ends its lines with the platform's newline, and a specification holds each file to exactly what
+# JAStudio writes of it. The corpus repository keeps the machine's own line endings too.
+/src/JAStudio.Core.Specifications/LanguageServices/ParsingCases/Corpus/** text=auto !eol
+
 *.db filter=lfs diff=lfs merge=lfs -text
 
 # Symlinks into the .claude-shared catalog. Directory links need the symlink=dir hint so Git for Windows
