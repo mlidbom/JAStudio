@@ -68,7 +68,6 @@ dotnet_diagnostic.CA1031.severity = none # 6 warnings: Do not catch general exce
 dotnet_diagnostic.CA1033.severity = none # 6 warnings: Interface methods should be callable by child types
 dotnet_diagnostic.CA2100.severity = none # 6 warnings: Review SQL queries for security vulnerabilities
 dotnet_diagnostic.CA1812.severity = none # 5 warnings: Avoid uninstantiated internal classes
-dotnet_diagnostic.CA2227.severity = none # 5 warnings: Collection properties should be read only
 dotnet_diagnostic.CA1810.severity = none # 4 warnings: Initialize reference type static fields inline
 dotnet_diagnostic.CA1024.severity = none # 3 warnings: Use properties where appropriate
 dotnet_diagnostic.CA1721.severity = none # 3 warnings: Property names should not match get methods
