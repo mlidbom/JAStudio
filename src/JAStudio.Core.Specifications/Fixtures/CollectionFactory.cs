@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Concurrent;
 using Compze.Contracts;
-using Compze.DependencyInjection;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 using JAStudio.Core.TestUtils;
 
@@ -36,19 +35,19 @@ public static class CollectionFactory
    }
 
    /// <summary>A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, with no notes.</summary>
-   internal static AppScope StartAnApp(NotesKept notesKept)
-   {
-      var coreAppHost = AppBootstrapper.StartForTests(notesKept);
-      return new AppScope(coreAppHost, coreAppHost.Root.Resolve<TestEnvironmentPaths>());
-   }
+   internal static AppScope StartAnApp(NotesKept notesKept) => new(notesKept);
 
    static TheSpecificationsCorpus TheCorpusWith(DataNeeded data) =>
       Corpora.GetOrAdd(data, it => new Lazy<TheSpecificationsCorpus>(() => TheSpecificationsCorpus.With(it))).Value;
 
-   public sealed class AppScope(CoreAppHost coreAppHost, TestEnvironmentPaths paths) : IDisposable
+   /// <summary>A JAStudio of the specifications, started in folders of its own, which it owns.</summary>
+   public sealed class AppScope : IDisposable
    {
-      readonly CoreAppHost _coreAppHost = coreAppHost;
-      readonly TestEnvironmentPaths _paths = paths;
+      readonly TestEnvironmentPaths _paths = new();
+      readonly CoreAppHost _coreAppHost;
+
+      internal AppScope(NotesKept notesKept) => _coreAppHost = AppBootstrapper.StartForTests(_paths, notesKept);
+
       public CoreApp CoreApp => _coreAppHost.CoreApp;
 
       /// <summary>

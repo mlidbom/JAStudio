@@ -29,6 +29,10 @@ public sealed class CoreAppHost : IDisposable
       var host = Host.CreateDefaultBuilder()
                      .UseServiceProviderFactory(new MicrosoftServiceProviderFactory(services))
                      .Build();
+      //bug: a start that fails leaves the host undisposed, with the container and what its services hold, such as the memory image state
+      //   store's lock file in the corpus folder. So a specification whose JAStudio fails to start leaves its folders behind too: the
+      //   specifications' CollectionFactory.AppScope could delete them only once the host is disposed. Disposing it here needs care not to hide
+      //   the start's exception behind one its disposal throws.
       host.StartAsync().GetAwaiter().GetResult();
       return new CoreAppHost(host);
    }

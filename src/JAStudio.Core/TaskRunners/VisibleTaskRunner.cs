@@ -8,10 +8,10 @@ using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 
 namespace JAStudio.Core.TaskRunners;
 
-/// <summary>Task progress runner that shows live progress in the UI.</summary>
-class VisibleTaskRunner(ScopeProgressPresenter presenter, bool allowCancel) : ITaskProgressRunner
+/// <summary>Task progress runner that shows live progress in the UI: in the panel of its <paramref name="scope"/> in the progress dialog.</summary>
+class VisibleTaskRunner(DialogProgressPresenter dialog, TaskProgressScopeViewModel scope, bool allowCancel) : ITaskProgressRunner
 {
-   readonly ScopeProgressPresenter _presenter = presenter;
+   readonly ScopeProgressPresenter _presenter = dialog.CreateScopePresenter(scope, allowCancel);
    readonly bool _allowCancel = allowCancel;
 
    public TResult RunIndeterminate<TResult>(string message, Func<TResult> action)

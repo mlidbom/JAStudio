@@ -5,8 +5,8 @@ using JAStudio.Core.SysUtils.IO;
 namespace JAStudio.Core.TestUtils;
 
 /// <summary>
-/// Creates an isolated temporary directory tree for each test instance, which disposing it deletes: the specifications do, once the JAStudio's<br/>
-/// container is disposed.
+/// Creates an isolated temporary directory tree for each test instance, which disposing it deletes: the specifications' JAStudio does, once its<br/>
+/// services have stopped (<c>CollectionFactory.AppScope</c>).
 /// </summary>
 public class TestEnvironmentPaths : IEnvironmentPaths, IDisposable
 {

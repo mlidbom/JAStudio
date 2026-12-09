@@ -13,15 +13,15 @@ using JAStudio.Core.TestUtils;
 
 namespace JAStudio.Core;
 
-/// <summary>The specifications' environment, with its notes kept as <see cref="NotesKept"/> says.</summary>
-class TestEnvironmentSpecificDependenciesRegistrar(NotesKept notesKept) : IEnvironmentSpecificDependenciesRegistrar
+/// <summary>The specifications' environment, in the folders <see cref="TestEnvironmentPaths"/> made, with its notes kept as <see cref="NotesKept"/> says.</summary>
+class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, NotesKept notesKept) : IEnvironmentSpecificDependenciesRegistrar
 {
    readonly TeventsObserved _teventsObserved = new();
+   readonly TestEnvironmentPaths _paths = paths;
    readonly NotesKept _notesKept = notesKept;
 
    public void WireEnvironmentSpecificServices(IComponentRegistrar registrar)
    {
-      var paths = new TestEnvironmentPaths();
       var ankiRawNotes = new InMemoryAnkiRawNotes();
       var pretendAnki = new PretendAnki();
       var fatalErrorHandler = new RethrowingFatalErrorHandler();
@@ -29,8 +29,8 @@ class TestEnvironmentSpecificDependenciesRegistrar(NotesKept notesKept) : IEnvir
       registrar.Register(
          Singleton.For<InMemoryAnkiRawNotes>().Instance(ankiRawNotes),
          Singleton.For<IAnkiRawNotes>().Instance(ankiRawNotes),
-         Singleton.For<IEnvironmentPaths>().Instance(paths),
-         Singleton.For<TestEnvironmentPaths>().Instance(paths),
+         Singleton.For<IEnvironmentPaths>().Instance(_paths),
+         Singleton.For<TestEnvironmentPaths>().Instance(_paths),
          Singleton.For<PretendAnki>().Instance(pretendAnki),
          Singleton.For<ISRSStudyNotes>().Instance(pretendAnki),
          Singleton.For<ISRSTagOperations>().Instance(pretendAnki),

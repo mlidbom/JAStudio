@@ -37,9 +37,8 @@ sealed class DecodedMp3
    /// </summary>
    public static DecodedMp3? DecodedOrNone(byte[] mp3Frames)
    {
-      if(DecoderOrNone(mp3Frames) is not {} decoder) return null;
-
-      using(decoder) return DecodedBy(decoder);
+      using var decoder = DecoderOrNone(mp3Frames);
+      return decoder is null ? null : DecodedBy(decoder);
    }
 
    static DecodedMp3 DecodedBy(StreamDataProvider decoder)

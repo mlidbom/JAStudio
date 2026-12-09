@@ -41,11 +41,14 @@ public static class AppBootstrapper
    /// <summary>Starts JAStudio's services, as a host program runs them, with what <paramref name="environment"/> registers.</summary>
    public static CoreAppHost StartProduction(IEnvironmentSpecificDependenciesRegistrar environment) => CoreAppHost.StartedWith(Prepare(environment));
 
-   /// <summary>Starts JAStudio's services as the specifications run them, with their notes kept as <paramref name="notesKept"/> says.</summary>
-   public static CoreAppHost StartForTests(NotesKept notesKept = NotesKept.InMemory)
+   /// <summary>
+   /// Starts JAStudio's services as the specifications run them, in the folders <paramref name="paths"/> made, with their notes kept as<br/>
+   /// <paramref name="notesKept"/> says. The caller owns the folders, and deletes them once the services have stopped.
+   /// </summary>
+   public static CoreAppHost StartForTests(TestEnvironmentPaths paths, NotesKept notesKept = NotesKept.InMemory)
    {
       Contract.State.Assert(CoreApp.IsTesting);
-      return CoreAppHost.StartedWith(Prepare(new TestEnvironmentSpecificDependenciesRegistrar(notesKept)));
+      return CoreAppHost.StartedWith(Prepare(new TestEnvironmentSpecificDependenciesRegistrar(paths, notesKept)));
    }
 
    /// <summary>The builder of the container of JAStudio's services, with each of them registered, and what <paramref name="environmentSpecificDependenciesRegistrar"/> registers.</summary>

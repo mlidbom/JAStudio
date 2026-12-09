@@ -38,11 +38,13 @@ sealed class AnkisHttpServer : IDisposable
    public AnkisHttpServer(AnkisHttpServerAccess access)
    {
       Access = access;
-      _http = new HttpClient(new SocketsHttpHandler { ConnectTimeout = HowLongTheServerHasToTakeTheConnection })
+#pragma warning disable CA2000 //review: The HttpClient owns its handler, and disposes it with itself, as disposeHandler says.
+      _http = new HttpClient(new SocketsHttpHandler { ConnectTimeout = HowLongTheServerHasToTakeTheConnection }, disposeHandler: true)
               {
                  BaseAddress = new Uri($"http://127.0.0.1:{access.Port}/"),
                  Timeout = Timeout.InfiniteTimeSpan
               };
+#pragma warning restore CA2000
       _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", access.Token);
       _contractVersionOfTheAddOn = new Lazy<int>(AskTheAddOnForItsContractVersion, LazyThreadSafetyMode.PublicationOnly);
    }
