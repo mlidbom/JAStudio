@@ -28,6 +28,9 @@ public sealed class CollectionsHeldOff : IDisposable
    /// <summary>Lets the garbage collector collect again, unless a collection that ran has already ended the hold.</summary>
    public void Dispose()
    {
+      //review: a collection another thread calls for between this check and GC.EndNoGCRegion ends the hold first, and EndNoGCRegion then
+      //   throws InvalidOperationException, failing the heap census loudly rather than miscounting. .NET has no call that ends a no GC region
+      //   only if it's still on. Not seen; it takes a collection called for in that instant.
       if(NoCollectionHasRun) GC.EndNoGCRegion();
    }
 }
