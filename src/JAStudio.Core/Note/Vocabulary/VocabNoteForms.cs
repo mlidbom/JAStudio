@@ -113,13 +113,13 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    /// And when an owning vocab is among the matches for a text, only the vocab matches decide whether the text is a word there:<br/>
    /// the dictionary is not used as a fallback even if none of them is valid.
    /// </remarks>
-   public HashSet<string> OwnedForms() => _ownedForms.Value;
+   public IReadOnlySet<string> OwnedForms() => _ownedForms.Value;
 
    /// <summary>The texts of the <see cref="EnteredForms"/>: the forms besides the question, owned or not.</summary>
    public IReadOnlyList<string> EnteredFormsList() => _enteredFormsList.Value;
 
    /// <inheritdoc cref="EnteredFormsList"/>
-   public HashSet<string> EnteredFormsSet() => _enteredFormsSet.Value;
+   public IReadOnlySet<string> EnteredFormsSet() => _enteredFormsSet.Value;
 
    /// <summary>The forms besides the question, each with whether the vocab owns it.</summary>
    public IReadOnlyList<EnteredForm> EnteredForms() => [.. _enteredForms];
@@ -134,7 +134,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    public IReadOnlyList<string> MatchedFormsList() => _matchedFormsList.Value;
 
    /// <inheritdoc cref="MatchedFormsList"/>
-   public HashSet<string> MatchedFormsSet() => _matchedFormsSet.Value;
+   public IReadOnlySet<string> MatchedFormsSet() => _matchedFormsSet.Value;
 
    /// <summary>The <see cref="MatchedFormsList"/> with the vocab prefix/suffix marker removed.</summary>
    public IReadOnlyList<string> MatchedFormsWithoutNoiseCharacters() => [.. MatchedFormsList().Select(StripNoiseCharacters)];

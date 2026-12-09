@@ -22,7 +22,7 @@ public class PrioritySpec
       FrequencyLow = Enumerable.Range(41, 19).Select(num => $"nf{num}").ToHashSet();
    }
 
-   public HashSet<string> Tags { get; }
+   public IReadOnlySet<string> Tags { get; }
    public string PriorityString { get; }
    public int Priority { get; }
 

@@ -46,8 +46,8 @@ class DictionaryProvider
    public IReadOnlyList<DictEntry> LookupName(string word) =>
       _db.LookupName(word).Select(DictEntry.FromName).ToList();
 
-   public HashSet<string> AllWordForms { get; private set; } = null!;
-   public HashSet<string> AllNameForms { get; private set; } = null!;
+   public IReadOnlySet<string> AllWordForms { get; private set; } = null!;
+   public IReadOnlySet<string> AllNameForms { get; private set; } = null!;
 
    /// <summary><see cref="AllWordForms"/> in order, for telling whether any word form starts with a text.</summary>
    public FormsInOrder WordFormsInOrder { get; private set; } = null!;
