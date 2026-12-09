@@ -79,7 +79,6 @@ dotnet_diagnostic.CA5394.severity = none # 2 warnings: Do not use insecure rando
 dotnet_diagnostic.CA1507.severity = none # 1 warning: Use nameof to express symbol names
 dotnet_diagnostic.CA1875.severity = none # 1 warning: Use 'Regex.Count'
 dotnet_diagnostic.CA2025.severity = none # 1 warning: Do not pass 'IDisposable' instances into unawaited tasks
-dotnet_diagnostic.CA2225.severity = none # 1 warning: Operator overloads have named alternates
 
 
 [**.Specifications/**.cs]
