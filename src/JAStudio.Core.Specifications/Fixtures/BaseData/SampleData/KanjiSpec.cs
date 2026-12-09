@@ -30,7 +30,7 @@ public class KanjiSpec : IEquatable<KanjiSpec>
    && other.KunReadings == KunReadings
    && other.OnReadings == OnReadings;
 
-   public override int GetHashCode() => Question.GetHashcodeOrdinal();
+   public override int GetHashCode() => Question.GetHashCodeOrdinal();
 
    public static readonly IReadOnlyList<KanjiSpec> TestKanjiList =
    [

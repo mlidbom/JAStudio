@@ -39,7 +39,7 @@ public sealed class SourceTag : IEquatable<SourceTag>
 
    public bool Equals(SourceTag? other) => other is not null && _value == other._value;
    public override bool Equals(object? obj) => Equals(obj as SourceTag);
-   public override int GetHashCode() => _value.GetHashcodeOrdinal();
+   public override int GetHashCode() => _value.GetHashCodeOrdinal();
 
    public static bool operator ==(SourceTag? left, SourceTag? right) => Equals(left, right);
    public static bool operator !=(SourceTag? left, SourceTag? right) => !Equals(left, right);

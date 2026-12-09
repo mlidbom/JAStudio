@@ -37,7 +37,7 @@ public class InflectionType
       return false;
    }
 
-   public override int GetHashCode() => Name.GetHashcodeOrdinal();
+   public override int GetHashCode() => Name.GetHashCodeOrdinal();
 }
 
 public static class InflectionTypes

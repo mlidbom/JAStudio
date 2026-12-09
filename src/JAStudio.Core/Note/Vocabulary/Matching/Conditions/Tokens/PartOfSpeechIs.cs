@@ -94,5 +94,5 @@ public sealed record PartOfSpeechIs : Condition<IAnalysisToken>
 
    public bool Equals(PartOfSpeechIs? other) => other is not null && JapaneseLevels == other.JapaneseLevels;
 
-   public override int GetHashCode() => JapaneseLevels.GetHashcodeOrdinal();
+   public override int GetHashCode() => JapaneseLevels.GetHashCodeOrdinal();
 }

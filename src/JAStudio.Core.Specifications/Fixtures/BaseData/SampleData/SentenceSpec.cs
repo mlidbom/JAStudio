@@ -24,7 +24,7 @@ public class SentenceSpec : IEquatable<SentenceSpec>
    && other.Question == Question
    && other.Answer == Answer;
 
-   public override int GetHashCode() => Question.GetHashcodeOrdinal();
+   public override int GetHashCode() => Question.GetHashCodeOrdinal();
 
    public static readonly IReadOnlyList<SentenceSpec> TestSentenceList =
    [

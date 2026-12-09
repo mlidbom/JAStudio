@@ -31,7 +31,7 @@ public sealed record TextMatchesWildcards : TextMatch
    /// <summary>Equal when the patterns are, whatever the compiled <see cref="Regex"/> objects are.</summary>
    public bool Equals(TextMatchesWildcards? other) => other is not null && Pattern == other.Pattern;
 
-   public override int GetHashCode() => Pattern.GetHashcodeOrdinal();
+   public override int GetHashCode() => Pattern.GetHashCodeOrdinal();
 
    static string RegexMatchingTheWholeTextLike(string pattern) => $"^{string.Concat(pattern.Select(RegexFor))}$";
 

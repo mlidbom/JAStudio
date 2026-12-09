@@ -27,7 +27,7 @@ public class InflectionForm(string name, string description)
       return false;
    }
 
-   public override int GetHashCode() => Name.GetHashcodeOrdinal();
+   public override int GetHashCode() => Name.GetHashCodeOrdinal();
 }
 
 public static class InflectionForms

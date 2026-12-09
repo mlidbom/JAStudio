@@ -49,5 +49,5 @@ public sealed record Fact<TSubject> : Condition<TSubject> where TSubject : class
    /// <summary>Each fact is defined once, so two are the same fact when their names are.</summary>
    public bool Equals(Fact<TSubject>? other) => other is not null && JsonName == other.JsonName;
 
-   public override int GetHashCode() => JsonName.GetHashcodeOrdinal();
+   public override int GetHashCode() => JsonName.GetHashCodeOrdinal();
 }

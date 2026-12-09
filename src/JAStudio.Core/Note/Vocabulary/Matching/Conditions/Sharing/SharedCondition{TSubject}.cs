@@ -98,5 +98,5 @@ public sealed record SharedCondition<TSubject> : Condition<TSubject>, ISharedCon
    /// <summary>Each name is defined once on each kind of subject, so two are the same shared-condition when their names are.</summary>
    public bool Equals(SharedCondition<TSubject>? other) => other is not null && Name == other.Name;
 
-   public override int GetHashCode() => Name.GetHashcodeOrdinal();
+   public override int GetHashCode() => Name.GetHashCodeOrdinal();
 }

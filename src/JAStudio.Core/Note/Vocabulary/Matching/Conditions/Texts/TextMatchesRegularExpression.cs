@@ -56,5 +56,5 @@ public sealed record TextMatchesRegularExpression : Condition<string>
    /// <summary>Equal when the patterns are, whatever the compiled <see cref="Regex"/> objects are.</summary>
    public bool Equals(TextMatchesRegularExpression? other) => other is not null && Pattern == other.Pattern;
 
-   public override int GetHashCode() => Pattern.GetHashcodeOrdinal();
+   public override int GetHashCode() => Pattern.GetHashCodeOrdinal();
 }
