@@ -116,6 +116,7 @@ public sealed class PartOfSpeech
    /// Orders parts of speech alphabetically by their <see cref="Name"/>s, ordinally. Declared before <see cref="All"/>, which is ordered by it, since static<br/>
    /// fields are initialized in the order declared.
    /// </summary>
+   /// <remarks>review-naming: AlphabeticalOrder is Claude's (2026-12-09), in place of IComparable, so that CA1036 could be on.</remarks>
    public static IComparer<PartOfSpeech> AlphabeticalOrder { get; } = Comparer<PartOfSpeech>.Create(static (one, other) => string.CompareOrdinal(one.Name, other.Name));
 
    /// <summary>Every part of speech there is, in alphabetical order of <see cref="Name"/>.</summary>
