@@ -15,9 +15,6 @@
       <None Update="UserFiles\**\*">
          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
-      <None Update="LanguageServices\EnglishDictionary\data\**\*">
-         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </None>
    </ItemGroup>
 
    <ItemGroup>

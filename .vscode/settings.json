@@ -13,7 +13,6 @@
     "python.terminal.activateEnvironment": true,
     "python.terminal.activateEnvInCurrentTerminal": true,
     "search.exclude": {
-        "**/language_services/english_dictionary/**": true,
         "corpus/**": true
     },
     "files.exclude": {
