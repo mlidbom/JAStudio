@@ -1,4 +1,4 @@
-using System;
+using System.Text.Json.Serialization;
 using Compze.Abstractions;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.SysUtils;
@@ -21,12 +21,14 @@ namespace JAStudio.Core.Note.Sentences;
 /// <param name="VocabId">The id of the vocab the word is matched to. Null when it's matched to no vocab, but only to the dictionary.</param>
 public record ParsedWordReported(string Form, int StartIndex, string Variant, bool IsDisplayed, string? Vocab, string? VocabId)
 {
-   const string SurfaceVariant = "surface";
-   const string BaseVariant = "base";
+   /// <summary>The <see cref="Variant"/> of a word matched by its form as the sentence has it.</summary>
+   public const string SurfaceVariant = "surface";
+
+   /// <summary>The <see cref="Variant"/> of a word matched by its dictionary form.</summary>
+   public const string BaseVariant = "base";
 
    /// <summary><paramref name="word"/> written out to read, naming the vocab it's matched to by its question in <paramref name="collection"/>.</summary>
-   public static ParsedWordReported Of(ParsedMatch word, JPCollection collection) =>
-      NotNamingItsVocab(word) with { Vocab = word.VocabId is {} vocabId ? collection.NoteFromNoteId(vocabId)?.GetQuestion() : null };
+   public static ParsedWordReported Of(ParsedMatch word, JPCollection collection) => NotNamingItsVocab(word).NamingItsVocabIn(collection);
 
    /// <summary><paramref name="word"/> written out with the vocab it's matched to by its id alone, as a result the corpus stores has it.</summary>
    public static ParsedWordReported NotNamingItsVocab(ParsedMatch word) =>
@@ -37,18 +39,12 @@ public record ParsedWordReported(string Form, int StartIndex, string Variant, bo
           Vocab: null,
           word.VocabId?.ToString());
 
-   /// <summary>The parsed word this reports, without the question of its vocab, which a parsed word doesn't hold.</summary>
-   public ParsedMatch ToParsedMatch() =>
-      new(Variant switch
-          {
-             SurfaceVariant => ParsedMatch.SurfaceVariant,
-             BaseVariant => ParsedMatch.BaseVariant,
-             _ => throw new InvalidOperationException($"The parsed word {this} has the variant \"{Variant}\": a parsed word's is \"{SurfaceVariant}\" or \"{BaseVariant}\".")
-          },
-          StartIndex,
-          IsDisplayed,
-          Form,
-          VocabId != null ? EntityId.Parse(VocabId) : null);
+   /// <summary>This word, naming the vocab it's matched to by the question it has in <paramref name="collection"/>.</summary>
+   public ParsedWordReported NamingItsVocabIn(JPCollection collection) =>
+      this with { Vocab = VocabId != null ? collection.NoteFromNoteId(EntityId.Parse(VocabId))?.GetQuestion() : null };
+
+   /// <summary>Whether the word is matched by its form as the sentence has it, not by its dictionary form.</summary>
+   [JsonIgnore] public bool IsMatchedByItsSurface => Variant == SurfaceVariant;
 
    /// <summary>The word on one line, such as <c>いただけない at 7, surface, displayed, vocab いただけない (460bb083-0019-4dc6-8591-0bdfcaec4ce8)</c>.</summary>
    public override string ToString() => $"{Form} at {StartIndex}, {Variant}, {(IsDisplayed ? "displayed" : "not displayed")}, {VocabMatched}";

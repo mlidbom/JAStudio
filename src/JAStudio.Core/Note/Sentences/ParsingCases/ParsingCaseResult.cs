@@ -9,10 +9,10 @@ using JAStudio.Core.SysUtils;
 namespace JAStudio.Core.Note.Sentences.ParsingCases;
 
 /// <summary>
-/// What a sentence parses to, as a parsing case records it (<see cref="ParsingCase"/>): its parsing result as the corpus stores it, and its sentence<br/>
-/// breakdown under every combination of the options that change it. A parsing case expects one exactly.
+/// What a sentence parses to, as a parsing case records it (<see cref="ParsingCase"/>): the words of its parsing result, and its sentence breakdown<br/>
+/// under every combination of the options that change it. A parsing case expects one exactly.
 /// </summary>
-/// <param name="ParsedWords">The stored parsing result: every valid match, displayed or not.</param>
+/// <param name="ParsedWords">The words of the stored parsing result: every valid match, displayed or not, each as <see cref="ParsedWordReported"/> has it.</param>
 /// <param name="Breakdowns">The breakdown under each combination of the options that change it: one, under any options, when none does.</param>
 public sealed record ParsingCaseResult(IReadOnlyList<ParsedWordReported> ParsedWords, IReadOnlyList<BreakdownUnderOptions> Breakdowns)
 {
@@ -51,7 +51,7 @@ public sealed record ParsingCaseResult(IReadOnlyList<ParsedWordReported> ParsedW
 
       IEnumerable<string> HowTheParsedWordsDiffer()
       {
-         var change = ParsedWordsChange.Between([.. expected.ParsedWords.Select(it => it.ToParsedMatch())], [.. parsed.ParsedWords.Select(it => it.ToParsedMatch())], collection);
+         var change = ParsedWordsChange.Between(expected.ParsedWords, parsed.ParsedWords);
          return [.. change.Added.Select(it => $"parsed, but not expected: {it}"),
                  .. change.Removed.Select(it => $"expected, but not parsed: {it}"),
                  .. change.NowDisplayed.Select(it => $"displayed, but expected not displayed: {it}"),
@@ -74,7 +74,7 @@ public sealed record ParsingCaseResult(IReadOnlyList<ParsedWordReported> ParsedW
    /// <summary>This result, naming each vocab by the question it has in <paramref name="collection"/>: a result the corpus stores holds only the vocab's ids.</summary>
    public ParsingCaseResult NamingTheVocabIn(JPCollection collection)
    {
-      return new ParsingCaseResult([.. ParsedWords.Select(it => ParsedWordReported.Of(it.ToParsedMatch(), collection))],
+      return new ParsingCaseResult([.. ParsedWords.Select(it => it.NamingItsVocabIn(collection))],
                                    [.. Breakdowns.Select(breakdown => breakdown with { DisplayedWords = [.. breakdown.DisplayedWords.Select(it => it with { Vocab = QuestionOf(it.VocabId) })] })]);
 
       string? QuestionOf(string? vocabId) => vocabId != null ? collection.NoteFromNoteId(EntityId.Parse(vocabId))?.GetQuestion() : null;
