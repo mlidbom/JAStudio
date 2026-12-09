@@ -27,8 +27,12 @@ public class When_a_card_page_asks_the_CardServer_to_open_a_note : IAsyncDisposa
       _noteId = _appScope.CoreApp.Collection.Vocab.WithQuestion("入れる")[0].Id;
    }
 
-   void RequestAsACardPage(string path) =>
-      _http.Send(new HttpRequestMessage(HttpMethod.Get, $"{_server.BaseUrl}{path}")).EnsureSuccessStatusCode();
+   void RequestAsACardPage(string path)
+   {
+      using var request = new HttpRequestMessage(HttpMethod.Get, $"{_server.BaseUrl}{path}");
+      using var response = _http.Send(request);
+      response.EnsureSuccessStatusCode();
+   }
 
    public async ValueTask DisposeAsync()
    {

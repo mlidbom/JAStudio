@@ -15,7 +15,7 @@ using static Compze.Must.MustActions;
 namespace JAStudio.TextToSpeech.Specifications.AICreatedSpecs;
 
 /// <summary>Azure Speech as a tts-provider, with a key for the <c>swedencentral</c> region, against a fake of its web service.</summary>
-public class When_using_azure_speech : IAIGeneratedSpec
+public class When_using_azure_speech : IAIGeneratedSpec, IDisposable
 {
    const string Key = "the-key";
    static readonly XNamespace Ssml = "http://www.w3.org/2001/10/synthesis";
@@ -24,6 +24,8 @@ public class When_using_azure_speech : IAIGeneratedSpec
    readonly AzureSpeechProvider _azure;
 
    public When_using_azure_speech() => _azure = new AzureSpeechProvider(new AzureSpeechSettings { Key = Key, Region = "swedencentral" }, _service.Client);
+
+   public void Dispose() => _service.Dispose();
 
    public class listing_the_japanese_voices : When_using_azure_speech
    {

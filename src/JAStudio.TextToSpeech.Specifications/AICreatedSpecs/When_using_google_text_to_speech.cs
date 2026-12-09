@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -14,7 +15,7 @@ using static Compze.Must.MustActions;
 namespace JAStudio.TextToSpeech.Specifications.AICreatedSpecs;
 
 /// <summary>Google Cloud Text-to-Speech as a tts-provider, with an API key, against a fake of its web service.</summary>
-public class When_using_google_text_to_speech : IAIGeneratedSpec
+public class When_using_google_text_to_speech : IAIGeneratedSpec, IDisposable
 {
    const string ApiKey = "the-api-key";
 
@@ -24,6 +25,8 @@ public class When_using_google_text_to_speech : IAIGeneratedSpec
    public When_using_google_text_to_speech() => _google = new GoogleTextToSpeechProvider(new GoogleTextToSpeechSettings { ApiKey = ApiKey }, _service.Client);
 
    IReadOnlyList<TextToSpeechVoice> TheJapaneseVoices() => _google.JapaneseVoicesAsync(CancellationToken.None).GetAwaiter().GetResult();
+
+   public void Dispose() => _service.Dispose();
 
    public class listing_the_japanese_voices : When_using_google_text_to_speech
    {

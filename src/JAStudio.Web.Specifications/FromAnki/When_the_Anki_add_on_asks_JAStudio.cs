@@ -46,8 +46,14 @@ public class When_the_Anki_add_on_asks_JAStudio : IAsyncDisposable
    JapaneseConfig Config => _appScope.CoreApp.Config;
    T Resolve<T>() where T : class => _appScope.CoreApp.Services.Resolve<T>();
 
-   HttpResponseMessage Get(string path) => _http.Send(new HttpRequestMessage(HttpMethod.Get, $"{_server.BaseUrl}{path}"));
-   HttpResponseMessage Post(string path) => _http.Send(new HttpRequestMessage(HttpMethod.Post, $"{_server.BaseUrl}{path}"));
+   HttpResponseMessage Get(string path) => Sent(HttpMethod.Get, path);
+   HttpResponseMessage Post(string path) => Sent(HttpMethod.Post, path);
+
+   HttpResponseMessage Sent(HttpMethod method, string path)
+   {
+      using var request = new HttpRequestMessage(method, $"{_server.BaseUrl}{path}");
+      return _http.Send(request);
+   }
    static JsonElement TheJsonOf(HttpResponseMessage response) => JsonDocument.Parse(response.Content.ReadAsStringAsync().GetAwaiter().GetResult()).RootElement;
 
    public async ValueTask DisposeAsync()

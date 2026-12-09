@@ -129,6 +129,7 @@ public class When_a_JAStudio_announces_itself : IDisposable
 
    public virtual void Dispose()
    {
+      _itsAnnouncement.Dispose();
       _runningJAStudios.Dispose();
       _folder.Delete(recursive: true);
       GC.SuppressFinalize(this);

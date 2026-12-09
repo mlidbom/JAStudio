@@ -94,8 +94,11 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
       {
          var address = TheAddOnsAnswerTo("the_address_of_a_cards_page", new { note_id = _vocab.Id.ToString(), card_type = CardTypes.Reading, side = "back", display_context = "preview" })
                       .GetProperty("answer").GetString()!;
-         using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
-         _theAddressAnswered = http.Send(new HttpRequestMessage(HttpMethod.Get, address));
+         using var handler = new HttpClientHandler();
+         handler.AllowAutoRedirect = false;
+         using var http = new HttpClient(handler);
+         using var request = new HttpRequestMessage(HttpMethod.Get, address);
+         _theAddressAnswered = http.Send(request);
       }
 
       [XF] public void JAStudio_sends_the_iframe_on_to_the_page_of_that_side_of_that_card_as_Anki_shows_it() =>
@@ -110,7 +113,8 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
       {
          var address = TheAddOnsAnswerTo("the_address_of_the_stylesheet_for_ankis_page").GetProperty("answer").GetString()!;
          using var http = new HttpClient();
-         _theAddressAnswered = http.Send(new HttpRequestMessage(HttpMethod.Get, address));
+         using var request = new HttpRequestMessage(HttpMethod.Get, address);
+         _theAddressAnswered = http.Send(request);
       }
 
       [XF] public void the_card_server_serves_a_stylesheet_there() => _theAddressAnswered.Content.Headers.ContentType!.MediaType.Must().Be("text/css");
@@ -270,11 +274,9 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
 
       static int APortNothingListensOn()
       {
-         var listener = new TcpListener(IPAddress.Loopback, 0);
+         using var listener = new TcpListener(IPAddress.Loopback, 0);
          listener.Start();
-         var port = ((IPEndPoint)listener.LocalEndpoint).Port;
-         listener.Stop();
-         return port;
+         return ((IPEndPoint)listener.LocalEndpoint).Port;
       }
    }
 

@@ -48,6 +48,12 @@ public class When_a_page_shows_a_sentence_with_a_study_note : SpecificationStart
       ThePagesObservationOfTheChanges = GetService<ChangesThatOutdateNotePages>().Observe(TheShownSentence.Id, () => Interlocked.Increment(ref _timesThePageWasOutdated));
    }
 
+   public override void Dispose()
+   {
+      ThePagesObservationOfTheChanges.Dispose();
+      base.Dispose();
+   }
+
    public class and_nothing_changes : When_a_page_shows_a_sentence_with_a_study_note
    {
       [XF] public void the_page_is_not_outdated() => TimesThePageWasOutdated.Must().Be(0);
