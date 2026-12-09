@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T17:32:49.467Z
+  modified: 2026-12-09T17:38:16.520Z
 ---
 
 **How it works:** JAStudio builds at `latest-all`, and `full-build.ps1` and CI's last step refuse any warning; nothing
@@ -49,8 +49,10 @@ f2ead9722b56493d99d7a6c7d0d9c87f; machine-manager told.
 
 **At work, both on machine-manager's go:**
 1. `last-warnings`, `aigent:ed66ad3b70f04336ad92185dda53adb8`, started 18:32: the last 13 rules, about 44, brief
-   `C:\Dev\AgentTMP\a43b85ab\last-warnings-brief.md`; also seals `KanjiNote`. Boundary catch-alls (CA1031) it leaves
-   and lists, for me to put to Magnus: turn CA1031 off for good there.
+   `C:\Dev\AgentTMP\a43b85ab\last-warnings-brief.md`; also seals `KanjiNote`. It merges with CA1826 (9 left,
+   `.FirstOrDefault()` on lists) and CA1031 (5 left, boundary catches) still in the list; both put to Magnus at 18:38
+   on 9f2330840e9d44539dec4f5e5525403b, recommending off for good. On his answer I edit `.editorconfig` myself: move
+   each line to the off-for-good section with its reason (CA1826 for CA1860's reason).
 2. `heap-census-flake`, `aigent:f576c202101a4dc7ae4dd35cb5c06524`, started 18:19: the MCP's
    `When_describing_what_the_heap_holds` undercounts under load (6+ failures, 3 on 2026-12-09); find the cause, fix it
    in `HeapCensus` if the tool undercounts too. Brief `C:\Dev\AgentTMP\a43b85ab\heap-census-flake-brief.md`. Its looped
