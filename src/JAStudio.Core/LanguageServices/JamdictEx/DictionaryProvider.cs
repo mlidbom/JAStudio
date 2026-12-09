@@ -20,9 +20,7 @@ class DictionaryProvider
    {
       var old = _instance;
       _instance = null;
-      //refactor: this catch swallows every exception Dispose throws, with no evidence of one that isn't a bug. Delete it, and catch only an
-      //   exception seen in real use, if one turns up.
-      try { old?._db.Dispose(); } catch { /* Connection may already be closed */ }
+      old?._db.Dispose();
    });
 
    readonly JMDictDatabase _db;
