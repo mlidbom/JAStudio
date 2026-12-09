@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T17:20:15.666Z
+  modified: 2026-12-09T17:32:49.467Z
 ---
 
 **How it works:** JAStudio builds at `latest-all`, and `full-build.ps1` and CI's last step refuse any warning; nothing
@@ -16,7 +16,7 @@ its line is gone. The cross-fproj strategy is tooling-with-magnus's topic af736f
 
 **Topics:** 48b0b8be3ab64039aaa34625eb1c9f58 held Magnus's six calls, all done, and he tagged it closed at 08:57.
 f500bc6e8d41449f8dcb13da8a8daca8 (opened 09:28) he closed at 09:36 too. Each new report or call opens a new topic,
-linked from the last; the latest is f2ead9722b56493d99d7a6c7d0d9c87f.
+linked from the last; the latest is 4bf3f2593fad47b4a147d28488cbeaaf.
 
 **Done (2026-12-09):** disposal rules (56c685e3d); CA2007 via `caf()` (142b13708); his six calls (79c1b7730,
 dac2adfe1, 56bac9519); CA1051, the specifications' fields to properties (a3edf12f2); CA1002, read-only lists
@@ -43,22 +43,21 @@ compze-owner-rep.
 **Done 18:13:** `json-uri-and-http-warnings`, CA2026, CA2234, CA1056, CA1055 and CA5399 (main 4ddc3e375), reported on
 f2ead9722b56493d99d7a6c7d0d9c87f; machine-manager told.
 
+**Done 18:31:** `type-and-member-design-warnings`, 11 rules (main 357c3856b), reported on
+4bf3f2593fad47b4a147d28488cbeaaf, with an option for Magnus: CA2225 off for good instead of its one suppression at
+`Condition`'s `operator !`. My calls on it: `ConditionGroup`'s two members public, marked `review:matching:`.
+
 **At work, both on machine-manager's go:**
-1. `type-and-member-design-warnings`, `aigent:5a4b29016c7c4a4db32e9507149f6fad`, started 18:15: CA1725, CA1033,
-   CA2227, CA1024, CA1721, CA1052 (outside the specifications), CA1003, CA1028, CA1036, CA2225, CA1065 (about 37),
-   brief `C:\Dev\AgentTMP\a43b85ab\type-and-member-design-warnings-brief.md`.
+1. `last-warnings`, `aigent:ed66ad3b70f04336ad92185dda53adb8`, started 18:32: the last 13 rules, about 44, brief
+   `C:\Dev\AgentTMP\a43b85ab\last-warnings-brief.md`; also seals `KanjiNote`. Boundary catch-alls (CA1031) it leaves
+   and lists, for me to put to Magnus: turn CA1031 off for good there.
 2. `heap-census-flake`, `aigent:f576c202101a4dc7ae4dd35cb5c06524`, started 18:19: the MCP's
    `When_describing_what_the_heap_holds` undercounts under load (6+ failures, 3 on 2026-12-09); find the cause, fix it
    in `HeapCensus` if the tool undercounts too. Brief `C:\Dev\AgentTMP\a43b85ab\heap-census-flake-brief.md`. Its looped
    runs ask machine-manager each time; machine-manager arranges the load.
 Wait for each one's report; report each to Magnus on a new topic linked from the last; tell machine-manager when each
-ends. The account's five-hour limit was forecast at 18:19 to run out at 22:08, resetting 22:39: if one stops, bring it
+ends. The account's five-hour limit was forecast at 18:32 to run out at 21:19, resetting 22:39: if one stops, bring it
 back then with Peers' `resume_aigent`.
-
-**Then the last group, about 44, which empties the list:** CA1826, CA1031, CA2100, CA1812, CA1810, CA1854, CA5392,
-CA1508, CA1823, CA5394, CA1507, CA1875, CA2025. CA1031 (catching every exception) clashes with the code standard that
-boundaries catch everything: a brief must say those are for Magnus to turn off for good where the standard asks for
-the catch, and CA2100 (SQL) needs a look at what the queries take.
 
 **Left at the code:** a `bug:` at `CoreAppHost.StartedWith`, a host whose start fails is never disposed.
 
