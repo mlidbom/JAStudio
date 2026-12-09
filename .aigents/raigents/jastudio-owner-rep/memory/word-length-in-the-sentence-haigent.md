@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T07:58:50.398Z
+  modified: 2026-12-09T08:01:46.752Z
 ---
 
 **The bug:** `ParsedMatch.EndIndex` is start + the stored form's length, and a base-form match stores the dictionary
@@ -25,5 +25,7 @@ there.
 
 **After it merges, mine to do:** the corpus change on `main`, by the skill `changing-what-the-corpus-stores`'s last
 section: full rebuild in the headless JAStudio's corpus worktree, check against the haigent's report, commit corpus and
-pointer, fast-forward Magnus's checkout. If the old code can't read the new files, he closes JAStudio for it: ask him on
-the topic, and end with the restart notice.
+pointer, fast-forward Magnus's checkout. Magnus, 09:01 on the topic: he isn't using JAStudio now and will say if he
+starts; "If it is not running when this starts, just go ahead and do the migration". So check that no JAStudio of his
+runs (`list_the_running_jastudios`), and if none, go ahead without asking; if one runs, ask him on the topic. End with
+the restart notice either way.
