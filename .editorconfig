@@ -7,6 +7,111 @@ insert_final_newline = true
 charset = utf-8
 
 [*.cs]
+# JAStudio builds at the strictest analysis level, latest-all, and full-build.ps1 refuses any warning (src/Directory.Build.props).
+# The rules below are those turned off: for good, each with its reason on its line, and those off only until they are fixed.
+
 # A string comparison without a StringComparison compares culture-sensitively, which is slow and the wrong semantics for
 # Japanese text and for identifiers such as tag names: use Compze's StringCE.StartsWithOrdinal, EndsWithOrdinal and the like.
 dotnet_diagnostic.CA1310.severity = warning
+
+
+#Off by Magnus's decisions for Compze, which hold here too: the same rules off, with Compze's reasons (C:\Dev\Compze\.editorconfig)
+dotnet_diagnostic.CA1008.severity = none # Enums should have a Zero value. No because for many enums there IS no sane default, Zero is as bad as null, so intentionally avoiding 0 is the correct domain design. It is clear that it is invalid instead of mysterious
+dotnet_diagnostic.CA1840.severity = none # The thread class is the natural and logical place for ManagedThreadId. Being told to go looking for that in environment feels exceedingly strange to us.
+dotnet_diagnostic.CA1852.severity = none # making every single class that could theoretically be sealed sealed as a nano optimization... NO thanks. sealed has an actual semantic meaning and we only seal classes where it applies.
+dotnet_diagnostic.CA1515.severity = none # There are many good reasons for classes to be public. Such as frameworks not working if they are not.
+dotnet_diagnostic.CA1859.severity = none # Use concrete types when possible for improved performance || We want the proper types, not whatever achives an utterly useless nano optimization at the cost of exposing something that should NOT be exposed.
+dotnet_diagnostic.CA1860.severity = none # Prefer comparing Count to 0 over using Any() || Well we think Any() is more readable and shorter and unless a profiler tells us we have an issue with this nano optimization we don't care. (And that will never happen).
+dotnet_diagnostic.CA1805.severity = none # We do sometimes initialize members to their default values. It makes it clear that we have not forgotten, that this is the indended value.
+dotnet_diagnostic.CA2201.severity = none # Do not raise reserved exception types: in principle one should create a new specific Exception every place where one throws one. But unless there is reason to believe that catching that specific exception is meaningful, it isn't worth the effort.
+dotnet_diagnostic.CA1707.severity = none # We use underscores in test names and other places for readability in long names.
+dotnet_diagnostic.CA1063.severity = none # We do NOT use unmanaged resources, nor use finalizers, nor are we willing to add a ton of complexity to every Disposable class just on the off chance that an inheritors does so.
+dotnet_diagnostic.CA1816.severity = none # We do NOT use unmanaged resources, nor use finalizers, nor are we willing to add a ton of complexity to every Disposable class just on the off chance that an inheritors does so.
+dotnet_diagnostic.CA1064.severity = none # We create a lot of specific exceptions to help debugging, they are not for public consumption. We decide which to make part of our public API
+
+dotnet_diagnostic.IDE0055.severity = none # I don't want visual studio to give thousands of warnings about formatting
+dotnet_diagnostic.IDE0058.severity = none # In countless cases it is perfectly valid not to use the return value of an expression
+dotnet_diagnostic.IDE0046.severity = none # Not using the ternary operator in every case it is theoretically possible is not a warning level offense. It's small judgment call about what is more readable in every case.
+dotnet_diagnostic.IDE0007.severity = none # I like var, but not using it is valid in many cases. It's not a warning level offence.
+dotnet_diagnostic.IDE0011.severity = none # Sometimes braces are not needed for simple if statements. This is not a warning level thing to us.
+
+#Off by Magnus's decision for the tooling, which holds here too (2026-12-09, Cloyd topic af736f0aad084f69a4f84bfacd553e37)
+dotnet_diagnostic.CA1034.severity = none # Nested types should not be visible: our code standards nest types, such as a taggregate's tevents and the contexts of a specification.
+dotnet_diagnostic.CA1062.severity = none # Validate arguments of public methods: nullable reference types already do that job.
+dotnet_diagnostic.CA1032.severity = none # Implement standard exception constructors: for the same reason as CA1064, our exceptions are made to help debugging, and each has the constructors it is thrown with.
+dotnet_diagnostic.CA1822.severity = none # Mark members as static: static is a design statement, not an optimization.
+dotnet_diagnostic.CA1716.severity = none # Identifiers should not match keywords of other languages: only C# consumes JAStudio's code.
+dotnet_diagnostic.CA1303.severity = none # Do not pass literals as localized parameters: nothing in JAStudio is localized.
+
+
+#OFF ONLY UNTIL FIXED. Each rule below still has warnings in JAStudio, counted on 2026-12-09, and is off only so that
+#full-build.ps1, which refuses any warning, lets work go on. A haigent at a time fixes one rule's warnings and deletes its line:
+#.\dev_scripts\the-warnings-of-every-sproj.ps1 -Rule <rule> tells them, once the line is gone. A rule that should stay off
+#instead is Magnus's decision, with its reason, in a section above.
+dotnet_diagnostic.CA2000.severity = none # 28 warnings: Dispose objects before losing scope
+dotnet_diagnostic.CA2213.severity = none # 5 warnings: Disposable fields should be disposed
+dotnet_diagnostic.CA1001.severity = none # 5 warnings: Types that own disposable fields should be disposable
+dotnet_diagnostic.CA1002.severity = none # 244 warnings: Do not expose generic lists
+dotnet_diagnostic.CA1715.severity = none # 139 warnings: Identifiers should have correct prefix
+dotnet_diagnostic.CA1307.severity = none # 109 warnings: Specify StringComparison for clarity
+dotnet_diagnostic.CA2007.severity = none # 102 warnings: Consider calling ConfigureAwait on the awaited task. Fixed with Compze.Threading's caf(), not ConfigureAwait(false). Off for good where code must come back to its thread: the sections at the end.
+dotnet_diagnostic.CA1051.severity = none # 99 warnings: Do not declare visible instance fields
+dotnet_diagnostic.CA1820.severity = none # 45 warnings: Test for empty strings using string length
+dotnet_diagnostic.CA1305.severity = none # 26 warnings: Specify IFormatProvider
+dotnet_diagnostic.CA1308.severity = none # 24 warnings: Normalize strings to uppercase
+dotnet_diagnostic.CA1724.severity = none # 20 warnings: Type names should not match namespaces
+dotnet_diagnostic.CA1861.severity = none # 20 warnings: Avoid constant arrays as arguments
+dotnet_diagnostic.CA1845.severity = none # 19 warnings: Use span-based 'string.Concat'
+dotnet_diagnostic.CA2026.severity = none # 18 warnings: Prefer JsonElement.Parse over JsonDocument.Parse().RootElement
+dotnet_diagnostic.CA1725.severity = none # 13 warnings: Parameter names should match base declaration
+dotnet_diagnostic.CA1711.severity = none # 11 warnings: Identifiers should not have incorrect suffix
+dotnet_diagnostic.CA1819.severity = none # 9 warnings: Properties should not return arrays
+dotnet_diagnostic.CA1826.severity = none # 7 warnings: Do not use Enumerable methods on indexable collections
+dotnet_diagnostic.CA2234.severity = none # 7 warnings: Pass System.Uri objects instead of strings
+dotnet_diagnostic.CA1031.severity = none # 6 warnings: Do not catch general exception types
+dotnet_diagnostic.CA1033.severity = none # 6 warnings: Interface methods should be callable by child types
+dotnet_diagnostic.CA2100.severity = none # 6 warnings: Review SQL queries for security vulnerabilities
+dotnet_diagnostic.CA1812.severity = none # 5 warnings: Avoid uninstantiated internal classes
+dotnet_diagnostic.CA2227.severity = none # 5 warnings: Collection properties should be read only
+dotnet_diagnostic.CA1810.severity = none # 4 warnings: Initialize reference type static fields inline
+dotnet_diagnostic.CA1024.severity = none # 3 warnings: Use properties where appropriate
+dotnet_diagnostic.CA1721.severity = none # 3 warnings: Property names should not match get methods
+dotnet_diagnostic.CA1854.severity = none # 3 warnings: Prefer the 'IDictionary.TryGetValue(TKey, out TValue)' method
+dotnet_diagnostic.CA5392.severity = none # 3 warnings: Use DefaultDllImportSearchPaths attribute for P/Invokes
+dotnet_diagnostic.CA1052.severity = none # 2 warnings: Static holder types should be Static or NotInheritable. Off for good in the specifications: the section at the end.
+dotnet_diagnostic.CA1056.severity = none # 2 warnings: URI-like properties should not be strings
+dotnet_diagnostic.CA1508.severity = none # 2 warnings: Avoid dead conditional code
+dotnet_diagnostic.CA1823.severity = none # 2 warnings: Avoid unused private fields
+dotnet_diagnostic.CA1847.severity = none # 2 warnings: Use char literal for a single character lookup
+dotnet_diagnostic.CA5394.severity = none # 2 warnings: Do not use insecure randomness
+dotnet_diagnostic.CA5399.severity = none # 2 warnings: Enable HttpClient certificate revocation list check
+dotnet_diagnostic.CA1003.severity = none # 1 warning: Use generic event handler instances
+dotnet_diagnostic.CA1028.severity = none # 1 warning: Enum Storage should be Int32
+dotnet_diagnostic.CA1036.severity = none # 1 warning: Override methods on comparable types
+dotnet_diagnostic.CA1055.severity = none # 1 warning: URI-like return values should not be strings
+dotnet_diagnostic.CA1065.severity = none # 1 warning: Do not raise exceptions in unexpected locations
+dotnet_diagnostic.CA1304.severity = none # 1 warning: Specify CultureInfo
+dotnet_diagnostic.CA1507.severity = none # 1 warning: Use nameof to express symbol names
+dotnet_diagnostic.CA1814.severity = none # 1 warning: Prefer jagged arrays over multidimensional
+dotnet_diagnostic.CA1862.severity = none # 1 warning: Use the 'StringComparison' method overloads to perform case-insensitive string comparisons
+dotnet_diagnostic.CA1875.severity = none # 1 warning: Use 'Regex.Count'
+dotnet_diagnostic.CA2025.severity = none # 1 warning: Do not pass 'IDisposable' instances into unawaited tasks
+dotnet_diagnostic.CA2225.severity = none # 1 warning: Operator overloads have named alternates
+
+
+[**.Specifications/**.cs]
+dotnet_diagnostic.CA2007.severity = none # A specification needs no ConfigureAwait on its awaits, as Compze's tests don't: its only caller is the test framework, which awaits it (Magnus, 2026-12-08).
+dotnet_diagnostic.CA1052.severity = none # BDD-style nested specification classes cannot be static in xUnit
+
+
+#UI code: code that runs on a thread with a synchronization context, and must come back to it after an await, which
+#ConfigureAwait(false) and caf() would leave (Magnus, 2026-12-08). Avalonia's windows, controls and view models, the
+#standalone JAStudio that runs them, and the card server's Blazor components, which run on their renderer's context.
+[src/JAStudio.UI/**.cs]
+dotnet_diagnostic.CA2007.severity = none # UI code must come back to its thread after an await: the comment above the section.
+
+[src/JAStudio.StandaloneHost/**.cs]
+dotnet_diagnostic.CA2007.severity = none # UI code must come back to its thread after an await: the comment above the section.
+
+[src/JAStudio.Web/Components/**.cs]
+dotnet_diagnostic.CA2007.severity = none # UI code must come back to its thread after an await: the comment above the section.
