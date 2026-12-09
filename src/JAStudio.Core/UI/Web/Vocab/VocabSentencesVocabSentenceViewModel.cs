@@ -96,6 +96,8 @@ public class VocabSentenceViewModel
          //bug: on 2026-11-13, 食べる's vocab card page failed to render in the headless JAStudio's corpus: one sentence's stored parsing result
          //   had a match whose index ran past the end of the sentence's text, so these Substring calls threw and took the whole page with them.
          //   Probably a stale parsing result in that checkout. Not investigated, nor checked against Magnus's own corpus.
+         //   On 2026-12-09 it failed the same way on a corpus checked out fresh at the commit main records, 8f74b683, so it isn't only a
+         //   stale checkout: the stored parsing results in the corpus have it.
          var head = result.Sentence.Substring(0, match.StartIndex);
          var matchRange = result.Sentence.Substring(match.StartIndex, match.EndIndex - match.StartIndex);
          var tail = result.Sentence.Substring(match.EndIndex);
