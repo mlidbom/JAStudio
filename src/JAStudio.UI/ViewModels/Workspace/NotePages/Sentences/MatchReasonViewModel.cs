@@ -1,4 +1,5 @@
 using Compze.Internals.SystemCE;
+
 namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
 
 /// <summary>

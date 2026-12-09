@@ -1,4 +1,5 @@
 using Compze.Internals.SystemCE;
+
 namespace JAStudio.Core.Note.NoteFields;
 
 public class StripHtmlOnReadFallbackStringField
