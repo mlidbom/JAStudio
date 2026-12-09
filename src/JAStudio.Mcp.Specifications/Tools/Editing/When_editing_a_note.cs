@@ -107,20 +107,20 @@ public class When_editing_a_note : McpServerSpecification
    public class of_a_kanji_writing_its_on_readings_in_katakana : When_editing_a_note
    {
       readonly INoteReference<KanjiNote> _kanjiReference;
-      KanjiNote _kanji => _kanjiReference.Current;
+      KanjiNote Kanji => _kanjiReference.Current;
       readonly NoteEdit _edit;
 
       public of_a_kanji_writing_its_on_readings_in_katakana()
       {
          _kanjiReference = CreateKanji("行", "go", "コウ", "い").Reference();
-         _edit = ResultOf<NoteEdit>(Edit(_kanji, new JsonObject
+         _edit = ResultOf<NoteEdit>(Edit(Kanji, new JsonObject
          {
             ["Readings.On"] = new JsonArray(new JsonObject { ["kana"] = "ギョウ", ["isPrimary"] = true }, new JsonObject { ["kana"] = "コウ", ["isPrimary"] = false })
          }));
       }
 
       [XF] public void the_edit_names_the_kanji() => _edit.Note.Must().Be("行");
-      [XF] public void the_kanji_has_the_on_readings_in_hiragana_in_the_order_given_each_primary_or_not() => _kanji.Readings.On.All().Must().SequenceEqual([new KanjiReading("ぎょう", true), new KanjiReading("こう", false)]);
+      [XF] public void the_kanji_has_the_on_readings_in_hiragana_in_the_order_given_each_primary_or_not() => Kanji.Readings.On.All().Must().SequenceEqual([new KanjiReading("ぎょう", true), new KanjiReading("こう", false)]);
       [XF] public void no_sentences_are_reparsed() => _edit.SentencesReparsed.Must().BeFalse();
    }
 
@@ -138,7 +138,7 @@ public class When_editing_a_note : McpServerSpecification
    public class of_a_vocab_writing_its_synonyms : When_editing_a_note
    {
       readonly INoteReference<VocabNote> _synonymReference;
-      VocabNote _synonym => _synonymReference.Current;
+      VocabNote Synonym => _synonymReference.Current;
       readonly NoteEdit _edit;
 
       public of_a_vocab_writing_its_synonyms()
@@ -148,7 +148,7 @@ public class When_editing_a_note : McpServerSpecification
       }
 
       [XF] public void the_vocab_has_the_synonym() => Vocab.RelatedNotes.Synonyms.Words.Must().SequenceEqual([new WordReference("行く")]);
-      [XF] public void the_synonym_has_the_vocab_as_its_synonym_too_as_when_a_person_adds_it() => _synonym.RelatedNotes.Synonyms.Words.Must().SequenceEqual([new WordReference("行った")]);
+      [XF] public void the_synonym_has_the_vocab_as_its_synonym_too_as_when_a_person_adds_it() => Synonym.RelatedNotes.Synonyms.Words.Must().SequenceEqual([new WordReference("行った")]);
 
       [XF] public void the_edit_reports_the_synonyms_after_by_their_names() =>
          _edit.Changes.Single().After.Must().Satisfy(it => JsonNode.DeepEquals(it, new JsonArray("行く")));
@@ -158,7 +158,7 @@ public class When_editing_a_note : McpServerSpecification
    public class of_a_vocab_writing_its_perfect_synonyms : When_editing_a_note
    {
       readonly INoteReference<VocabNote> _perfectSynonymReference;
-      VocabNote _perfectSynonym => _perfectSynonymReference.Current;
+      VocabNote PerfectSynonym => _perfectSynonymReference.Current;
       readonly NoteEdit _edit;
 
       public of_a_vocab_writing_its_perfect_synonyms()
@@ -167,7 +167,7 @@ public class When_editing_a_note : McpServerSpecification
          _edit = ResultOf<NoteEdit>(Edit(new JsonObject { ["RelatedVocab.PerfectSynonyms"] = new JsonArray("往った") }));
       }
 
-      [XF] public void the_perfect_synonym_gets_the_vocabs_answer() => _perfectSynonym.GetAnswer().Must().Be("went");
+      [XF] public void the_perfect_synonym_gets_the_vocabs_answer() => PerfectSynonym.GetAnswer().Must().Be("went");
       [XF] public void the_edit_reports_the_synonyms_too_since_adding_a_perfect_synonym_adds_a_synonym() => _edit.Changes.Select(it => it.Field).Must().SequenceEqual(["RelatedVocab.Synonyms", "RelatedVocab.PerfectSynonyms"]);
    }
 

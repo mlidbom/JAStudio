@@ -117,25 +117,25 @@ public class When_running_a_command_on_a_note : McpServerSpecification
    public class marking_a_sentence_as_a_parsing_case : When_running_a_command_on_a_note
    {
       readonly INoteReference<SentenceNote> _sentenceReference;
-      SentenceNote _sentence => _sentenceReference.Current;
+      SentenceNote Sentence => _sentenceReference.Current;
       readonly NoteCommandRun _run;
 
       public marking_a_sentence_as_a_parsing_case()
       {
          _sentenceReference = CreateSentence("会いに行った").Reference();
-         _run = ResultOf<NoteCommandRun>(Run(_sentence, "markAsAParsingCase"));
+         _run = ResultOf<NoteCommandRun>(Run(Sentence, "markAsAParsingCase"));
       }
 
-      [XF] public void the_sentence_is_a_parsing_case() => _sentence.ParsingCase.Must().NotBeNull();
+      [XF] public void the_sentence_is_a_parsing_case() => Sentence.ParsingCase.Must().NotBeNull();
       [XF] public void the_run_reports_that_its_parsing_case_went_from_none_to_one_that_parses_as_expected() =>
          ChangesReportedBy(_run).Must().SequenceEqual(["""ParsingCase: null -> {"outcome":"parsesAsExpected","differences":0}"""]);
 
       public class and_then_making_it_an_ordinary_sentence_again : marking_a_sentence_as_a_parsing_case
       {
          readonly NoteCommandRun _runMakingItOrdinary;
-         public and_then_making_it_an_ordinary_sentence_again() => _runMakingItOrdinary = ResultOf<NoteCommandRun>(Run(_sentence, "stopBeingAParsingCase"));
+         public and_then_making_it_an_ordinary_sentence_again() => _runMakingItOrdinary = ResultOf<NoteCommandRun>(Run(Sentence, "stopBeingAParsingCase"));
 
-         [XF] public void the_sentence_is_no_parsing_case() => _sentence.ParsingCase.Must().BeNull();
+         [XF] public void the_sentence_is_no_parsing_case() => Sentence.ParsingCase.Must().BeNull();
          [XF] public void the_run_reports_that_its_parsing_case_went_to_none() =>
             ChangesReportedBy(_runMakingItOrdinary).Must().SequenceEqual(["""ParsingCase: {"outcome":"parsesAsExpected","differences":0} -> null"""]);
       }
