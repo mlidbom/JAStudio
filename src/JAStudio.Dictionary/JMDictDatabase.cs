@@ -46,14 +46,14 @@ public sealed class JMDictDatabase : IDisposable
 
    JMDictDb OpenDb() => JMDictDb.Open(_readOnlyOptions);
 
-   public List<WordEntry> LookupWord(string text)
+   public IReadOnlyList<WordEntry> LookupWord(string text)
    {
       using var db = OpenDb();
       var entryIds = LookupWordEntryIds(db, text);
       return entryIds.Count == 0 ? [] : LoadWordEntries(db, entryIds);
    }
 
-   public List<NameEntry> LookupName(string text)
+   public IReadOnlyList<NameEntry> LookupName(string text)
    {
       using var db = OpenDb();
       var entryIds = LookupNameEntryIds(db, text);
@@ -90,7 +90,7 @@ public sealed class JMDictDatabase : IDisposable
         .Union(db.NameReadings.Where(r => r.Text == text).Select(r => r.EntryId))
         .ToList();
 
-   static List<WordEntry> LoadWordEntries(JMDictDb db, List<long> entryIds)
+   static IReadOnlyList<WordEntry> LoadWordEntries(JMDictDb db, IReadOnlyList<long> entryIds)
    {
       var kanjis = db.WordKanjis
                      .Where(k => entryIds.Contains(k.EntryId))
@@ -117,7 +117,7 @@ public sealed class JMDictDatabase : IDisposable
          senses[id].Select(r => new WordSense(r)).ToList())).ToList();
    }
 
-   static List<NameEntry> LoadNameEntries(JMDictDb db, List<long> entryIds)
+   static IReadOnlyList<NameEntry> LoadNameEntries(JMDictDb db, IReadOnlyList<long> entryIds)
    {
       var kanjis = db.NameKanjis
                      .Where(k => entryIds.Contains(k.EntryId))

@@ -50,7 +50,7 @@ public class JapaneseConfig
    public ConfigurationValue<bool> HideCompositionallyTransparentCompounds { get; }
    public ConfigurationValue<bool> HideAllCompounds { get; }
 
-   public List<ConfigurationValue<bool>> SentenceViewToggles { get; }
+   public IReadOnlyList<ConfigurationValue<bool>> SentenceViewToggles { get; }
 
    /// <summary>
    /// Whether a sentence's page in the workspace shows the breakdown its parsing case expects beside the one the sentence displays, when the two<br/>

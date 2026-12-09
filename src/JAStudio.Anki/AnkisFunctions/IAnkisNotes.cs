@@ -17,7 +17,7 @@ namespace JAStudio.Anki.AnkisFunctions;
 public interface IAnkisNotes
 {
    /// <summary>The ids of the notes that the Anki search <paramref name="search"/> finds. The add-on's <c>notes_find</c>.</summary>
-   List<long> Find(string search);
+   IReadOnlyList<long> Find(string search);
 
    /// <summary>Gives the notes <paramref name="noteIds"/> the tag <paramref name="tag"/>. The add-on's <c>notes_add_tag</c>.</summary>
    void AddTag(IReadOnlyList<long> noteIds, string tag);

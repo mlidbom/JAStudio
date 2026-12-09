@@ -40,10 +40,10 @@ class DictionaryProvider
       LoadAllForms();
    }
 
-   public List<DictEntry> LookupWord(string word) =>
+   public IReadOnlyList<DictEntry> LookupWord(string word) =>
       _db.LookupWord(word).Select(DictEntry.FromWord).ToList();
 
-   public List<DictEntry> LookupName(string word) =>
+   public IReadOnlyList<DictEntry> LookupName(string word) =>
       _db.LookupName(word).Select(DictEntry.FromName).ToList();
 
    public HashSet<string> AllWordForms { get; private set; } = null!;

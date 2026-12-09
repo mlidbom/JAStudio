@@ -19,7 +19,7 @@ public static class StringExtensions
       return HtmlTagRegex.Replace(input.Replace("&nbsp;", " "), string.Empty);
    }
 
-   public static List<string> ExtractCommaSeparatedValues(string input)
+   public static IReadOnlyList<string> ExtractCommaSeparatedValues(string input)
    {
       if(string.IsNullOrWhiteSpace(input))
       {

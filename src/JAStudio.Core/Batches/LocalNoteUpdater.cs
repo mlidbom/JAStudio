@@ -191,7 +191,7 @@ public class LocalNoteUpdater
    {
       using(_taskRunner.Current("Reparse all sentences"))
       {
-         ReparseSentences([.. _sentences.All()]);
+         ReparseSentences(_sentences.All());
       }
    }
 
@@ -216,16 +216,16 @@ public class LocalNoteUpdater
                 : kanjiReading == "";
    }
 
-   public void ReparseSentences(List<SentenceNote> sentences)
+   public void ReparseSentences(IEnumerable<SentenceNote> sentences)
    {
       void ReparseSentence(SentenceNote sentence) => sentence.Edit(it => it.UpdateParsedWords(force: true));
 
       // Shuffle to get accurate time estimations
       var random = new Random();
-      sentences = [.. sentences.OrderBy(_ => random.Next())];
+      IReadOnlyList<SentenceNote> shuffled = [.. sentences.OrderBy(_ => random.Next())];
 
       using var runner = _taskRunner.Current("Reparse Sentences");
-      runner.RunBatch(sentences,
+      runner.RunBatch(shuffled,
                       ReparseSentence,
                       "Reanalysing sentences.",
                       threads: TheReanalysisThreads);
@@ -248,7 +248,7 @@ public class LocalNoteUpdater
       using var scope = _taskRunner.Current("Reanalysing sentences for vocab");
 
       var sentences = scope.RunIndeterminate("Fetching sentences to reparse", () => SentencesToReparseAfterAChangeTo(vocab));
-      ReparseSentences([.. sentences]);
+      ReparseSentences(sentences);
       UpdateTheGeneratedDataOfTheVocab();
       return;
 
@@ -289,7 +289,7 @@ public class LocalNoteUpdater
    public void ReparseMatchingSentences(string questionSubstring)
    {
       var sentencesToUpdate = _sentences.SentencesWithSubstring(questionSubstring);
-      ReparseSentences([.. sentencesToUpdate]);
+      ReparseSentences(sentencesToUpdate);
    }
 
    /// <summary>

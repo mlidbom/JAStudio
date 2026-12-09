@@ -8,7 +8,7 @@ public sealed partial class AnkiOverHttp
    {
       readonly AnkiOverHttp _anki = anki;
 
-      public List<long> Find(string search) => _anki.Call<List<long>>("notes_find", ("search", search));
+      public IReadOnlyList<long> Find(string search) => _anki.Call<List<long>>("notes_find", ("search", search));
 
       public void AddTag(IReadOnlyList<long> noteIds, string tag) => _anki.Call("notes_add_tag", ("note_ids", noteIds), ("tag", tag));
 
