@@ -28,10 +28,12 @@ public class When_describing_what_the_heap_holds : McpServerSpecification
    static readonly string TheRepeatedString = "a string the heap holds a hundred copies of " + new string('x', 300);
 
    /// <summary>Static, so the heap holds them once however many instances of this class xUnit has alive while one calls the tool.</summary>
+#pragma warning disable CA1823 // A false positive: no code reads these fields, but they are used, holding on the heap what the tool is to count.
    static readonly List<ObjectCountedOnTheHeap> TheObjectsCounted = [.. Enumerable.Range(0, ObjectsCounted).Select(_ => new ObjectCountedOnTheHeap())];
 
    /// <summary>Static, as <see cref="TheObjectsCounted"/>.</summary>
    static readonly List<string> TheCopiesOfTheString = [.. Enumerable.Range(0, CopiesOfTheString).Select(_ => new string(TheRepeatedString.AsSpan()))];
+#pragma warning restore CA1823
 
    readonly WhatTheHeapHolds _description;
 
