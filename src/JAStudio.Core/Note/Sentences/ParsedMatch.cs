@@ -2,7 +2,6 @@ using System;
 using System.Collections.Concurrent;
 using Compze.Abstractions;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches;
-using JAStudio.Core.Note.Sentences.Serialization;
 
 namespace JAStudio.Core.Note.Sentences;
 
@@ -70,7 +69,9 @@ public sealed record ParsedMatch
          match is VocabMatch vocabMatch ? vocabMatch.Vocab.Id : null
       );
 
-   public override string ToString() => ParsedWordSerializer.ToRow(this);
+   /// <summary>The match on one line, such as <c>食べる at 9, 2 long, B, displayed, vocab 5118b117-8c7a-4921-a78b-2b4717227e32</c>.</summary>
+   public override string ToString() =>
+      $"{ParsedForm} at {StartIndex}, {LengthInTheSentence} long, {Variant}, {(IsDisplayed ? "displayed" : "not displayed")}, {(VocabId != null ? $"vocab {VocabId}" : "no vocab")}";
 
    static string TheConstantFor(string variant) => variant switch
    {
