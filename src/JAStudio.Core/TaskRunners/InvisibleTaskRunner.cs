@@ -14,7 +14,7 @@ class InvisibleTaskRunner : ITaskProgressRunner
       this.Log().Debug($"##--InvisibleTaskRunner--## Created for {labelText}");
    }
 
-   public List<TOutput> RunBatch<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
+   public IReadOnlyList<TOutput> RunBatch<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
    {
       var watch = Stopwatch.StartNew();
 
@@ -42,7 +42,7 @@ class InvisibleTaskRunner : ITaskProgressRunner
       }
    }
 
-   public Task<List<TOutput>> RunBatchAsync<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
+   public Task<IReadOnlyList<TOutput>> RunBatchAsync<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
       TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads));
 
    public TResult RunIndeterminate<TResult>(string message, Func<TResult> action)

@@ -28,14 +28,14 @@ class VocabNoteMenus(Core.TemporaryServiceLocator services)
    JPCollection Collection => _services.CoreApp.Collection;
 
    /// <summary>The vocab and kanji <paramref name="vocab"/> is built from: the vocab for each word its question parses into, and the kanji in its question.</summary>
-   List<JPNote> Dependencies(VocabNote vocab)
+   IReadOnlyList<JPNote> Dependencies(VocabNote vocab)
    {
       var words = TextAnalysis.FromText(_services.Resolve<AnalysisServices>(), vocab.GetQuestion()).AllWordsStrings();
       return [..Collection.Vocab.WithAnyFormIn(words), ..KanjiIn(vocab.GetQuestion())];
    }
 
    /// <summary>The kanji notes for the characters of <paramref name="text"/> that are kanji with a note.</summary>
-   List<KanjiNote> KanjiIn(string text) => Collection.Kanji.WithAnyKanjiIn([..text.Select(character => character.ToString())]);
+   IReadOnlyList<KanjiNote> KanjiIn(string text) => Collection.Kanji.WithAnyKanjiIn([..text.Select(character => character.ToString())]);
 
    public SpecMenuItem BuildNoteActionsMenuSpec(string title, VocabNote vocab)
    {

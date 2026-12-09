@@ -158,7 +158,7 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
    /// then those whose question starts with this vocab or one of its stems, then the rest. Alphabetical within each group.
    /// </summary>
    /// <remarks>See <see cref="VocabCollection.CompoundsContaining"/> for which compounds count as containing this vocab.</remarks>
-   public List<VocabNote> InCompounds()
+   public IReadOnlyList<VocabNote> InCompounds()
    {
       var thisVocabAndItsStems = Conjugator.GetVocabStems(_vocab).Append(_vocab.Question.Text).ToList();
 

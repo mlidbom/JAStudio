@@ -85,7 +85,7 @@ public class MutualKanjiRelationship
    internal void Apply(IReadOnlyList<string> kanji) => _kanji.Apply(kanji);
 
    /// <summary>The notes of the <see cref="Kanji"/> that the collection has.</summary>
-   public List<KanjiNote> Notes() => [.. Kanji.Select(Collection.WithKanji).OfType<KanjiNote>()];
+   public IReadOnlyList<KanjiNote> Notes() => [.. Kanji.Select(Collection.WithKanji).OfType<KanjiNote>()];
 
    /// <summary>
    /// Adds <paramref name="kanji"/>, and so this kanji to the same relationship of <paramref name="kanji"/>'s note (<see cref="MirrorTheAdding"/>). A kanji<br/>

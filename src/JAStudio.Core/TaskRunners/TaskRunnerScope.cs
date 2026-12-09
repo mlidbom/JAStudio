@@ -46,7 +46,7 @@ class TaskRunnerScope : ITaskProgressRunner
       ScopeViewModel = scopeViewModel;
    }
 
-   public List<TOutput> RunBatch<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
+   public IReadOnlyList<TOutput> RunBatch<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
    {
       var taskLogEntry = new TaskLogEntry(message);
       LogEntry.AddChild(taskLogEntry);
@@ -66,7 +66,7 @@ class TaskRunnerScope : ITaskProgressRunner
       return result;
    }
 
-   public async Task<List<TOutput>> RunBatchAsync<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threadCount)
+   public async Task<IReadOnlyList<TOutput>> RunBatchAsync<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threadCount)
    {
       var taskLogEntry = new TaskLogEntry($"(async) {message}");
       LogEntry.AddChild(taskLogEntry);

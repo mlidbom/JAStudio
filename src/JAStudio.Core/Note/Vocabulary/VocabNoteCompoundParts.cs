@@ -43,7 +43,7 @@ public class VocabNoteCompoundParts : TeventiveComponent<VocabNote, INoteTevent,
    JPCollection Collection => Vocab.Collection;
 
    /// <summary>The vocab split into the words it's built from, in order. A word can occur more than once, as in <c>どいつもこいつも</c>.</summary>
-   public List<WordReference> Primary() => [.. _primary];
+   public IReadOnlyList<WordReference> Primary() => [.. _primary];
 
    /// <summary>
    /// The words from other ways of understanding the vocab: a set, in a fixed order.<br/>
@@ -53,7 +53,7 @@ public class VocabNoteCompoundParts : TeventiveComponent<VocabNote, INoteTevent,
    /// That rule is applied here rather than when the alternatives are set, so that typing the primary parts in the editor can't drop an alternative<br/>
    /// part on the way: typing <c>よう</c> passes through <c>よ</c>.
    /// </remarks>
-   public List<WordReference> Alternative() => [.. WordReference.InAFixedOrder(_enteredAlternatives.Except(_primary))];
+   public IReadOnlyList<WordReference> Alternative() => [.. WordReference.InAFixedOrder(_enteredAlternatives.Except(_primary))];
 
    /// <summary>
    /// The alternative parts as entered, in the fixed order, those that are also <see cref="Primary"/> parts included: what the vocab stores, so that<br/>
@@ -62,7 +62,7 @@ public class VocabNoteCompoundParts : TeventiveComponent<VocabNote, INoteTevent,
    internal List<WordReference> EnteredAlternatives() => [.. WordReference.InAFixedOrder(_enteredAlternatives.Distinct())];
 
    /// <summary>Every compound part: the <see cref="Primary"/> parts, followed by the <see cref="Alternative"/> ones.</summary>
-   public List<WordReference> All() => [.. _primary, .. Alternative()];
+   public IReadOnlyList<WordReference> All() => [.. _primary, .. Alternative()];
 
    /// <summary>
    /// Whether the last of the <see cref="Primary"/> parts is one of <paramref name="words"/>, without a disambiguation (<see cref="WordReference.IsAPlainWordAmong"/>),<br/>
@@ -96,7 +96,7 @@ public class VocabNoteCompoundParts : TeventiveComponent<VocabNote, INoteTevent,
    internal bool HasEnteredThePart(WordReference part) => _primary.Contains(part) || _enteredAlternatives.Contains(part);
 
    /// <summary>The vocab notes the primary compound parts refer to, in the order of the parts.</summary>
-   public List<VocabNote> PrimaryPartsNotes() =>
+   public IReadOnlyList<VocabNote> PrimaryPartsNotes() =>
    [
       .. Primary()
         .SelectMany(NotesThePartRefersTo)
@@ -115,7 +115,7 @@ public class VocabNoteCompoundParts : TeventiveComponent<VocabNote, INoteTevent,
    /// </summary>
    public bool AnyPartNamesExactly(VocabNote vocab) => All().Any(vocab.Question.IsNamedBy);
 
-   List<VocabNote> NotesThePartRefersTo(WordReference part) => Collection.Vocab.ReferredToBy(part);
+   IReadOnlyList<VocabNote> NotesThePartRefersTo(WordReference part) => Collection.Vocab.ReferredToBy(part);
 
    /// <summary>
    /// Replaces the <see cref="Primary"/> parts with the words the vocab's question splits into, creating a vocab from the dictionary for each word<br/>

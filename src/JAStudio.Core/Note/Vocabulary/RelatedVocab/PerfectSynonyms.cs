@@ -66,7 +66,7 @@ public class PerfectSynonyms
    public bool Accepts(WordReference word) => Collection.NamedExactlyBy(word).Any();
 
    /// <summary>The vocab notes the <see cref="Words"/> name exactly: the vocab's perfect synonyms.</summary>
-   public List<VocabNote> Notes() => Collection.NamedExactlyByAny(Words);
+   public IReadOnlyList<VocabNote> Notes() => Collection.NamedExactlyByAny(Words);
 
    /// <summary>
    /// Gives every perfect synonym this vocab's answer, each in an edit that joins the unit of work running. The answer shown is the vocab's<br/>

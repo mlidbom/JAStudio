@@ -207,7 +207,7 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
    /// <summary>Gives the sentence <paramref name="value"/> as its parsing result: a reparse that comes to the result it has changes nothing.</summary>
    public void SetParsingResult(ParsingResult value) => PublishIfChanged(_parsingResult, value, static it => new SentenceTevent.ParsingResultUpdated(it));
 
-   public List<string> GetWords()
+   public IReadOnlyList<string> GetWords()
    {
       var parsedWords = GetParsingResult().ParsedWordsStrings();
       var highlightedWords = Configuration.HighlightedWords;
@@ -239,7 +239,7 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
       SetParsingResult(ParsingResult.FromAnalysis(analysis));
    }
 
-   public List<string> ExtractKanji()
+   public IReadOnlyList<string> ExtractKanji()
    {
       var clean = StringExtensions.StripHtmlMarkup(Question.WithoutInvisibleSpace());
       return

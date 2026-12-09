@@ -119,7 +119,7 @@ public abstract class Match
    protected virtual IEnumerable<MatchRequirement?> CreateDynamicDisplayRequirements() => [];
 
    public abstract string Answer { get; }
-   public abstract List<string> Readings { get; }
+   public abstract IReadOnlyList<string> Readings { get; }
    public virtual string TokenizedForm => Variant.Form;
    public virtual string MatchForm => TokenizedForm;
    public virtual string ParsedForm => TokenizedForm;

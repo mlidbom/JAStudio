@@ -36,7 +36,7 @@ public class VocabNoteFactory
    }
 
    /// <summary>Creates a vocab in the collection, in a unit of work, whose answer, <paramref name="sourceAnswer"/>, is its source's, such as the dictionary's.</summary>
-   public VocabNote Create(string question, string sourceAnswer, List<string> readings, Action<VocabNote>? initializer = null) => _collection.InAUnitOfWork(unitOfWork =>
+   public VocabNote Create(string question, string sourceAnswer, IReadOnlyList<string> readings, Action<VocabNote>? initializer = null) => _collection.InAUnitOfWork(unitOfWork =>
    {
       var vocab = unitOfWork.Create<VocabNote>();
       vocab.CreateWithTheQuestion(question);
@@ -63,7 +63,7 @@ public class VocabNoteFactory
    /// Creates a vocab whose answer, <paramref name="corpusAnswer"/>, is the corpus's own: a vocab of our own, which came from no source,<br/>
    /// tagged <see cref="Tags.Source.Jastudio"/>.
    /// </summary>
-   public VocabNote CreateWithCorpusAnswer(string question, string corpusAnswer, List<string> readings, Action<VocabNote>? initializer = null)
+   public VocabNote CreateWithCorpusAnswer(string question, string corpusAnswer, IReadOnlyList<string> readings, Action<VocabNote>? initializer = null)
    {
       var note = Create(question, "", readings, initializer);
       note.Edit(it =>

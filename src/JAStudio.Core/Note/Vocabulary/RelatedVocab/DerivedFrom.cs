@@ -18,7 +18,7 @@ public class DerivedFrom
    public WordReference? Word { get; private set; }
 
    /// <summary>The vocab notes the <see cref="Word"/> refers to: none when there is no word.</summary>
-   public List<VocabNote> Notes() => Word is {} word ? _vocab.Services.Collection.Vocab.ReferredToBy(word) : [];
+   public IReadOnlyList<VocabNote> Notes() => Word is {} word ? _vocab.Services.Collection.Vocab.ReferredToBy(word) : [];
 
    /// <summary>Sets the word the vocab is derived from: null for none.</summary>
    public void Set(WordReference? word) => _vocab.PublishIfChanged(Word, word, static it => new VocabTevent.RelatedVocab.DerivedFromUpdated(it));

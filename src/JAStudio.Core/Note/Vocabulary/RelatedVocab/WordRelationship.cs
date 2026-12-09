@@ -33,7 +33,7 @@ public class WordRelationship
    public bool Contains(WordReference word) => _words.Contains(word);
 
    /// <summary>The vocab notes the <see cref="Words"/> refer to (<see cref="VocabCollection.ReferredToBy"/>).</summary>
-   public List<VocabNote> Notes() => Collection.ReferredToByAny(Words);
+   public IReadOnlyList<VocabNote> Notes() => Collection.ReferredToByAny(Words);
 
    /// <summary>Adds <paramref name="word"/>. A vocab has no relationship to itself, so adding its own word does nothing.</summary>
    public virtual void Add(WordReference word)

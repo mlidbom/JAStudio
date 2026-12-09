@@ -82,7 +82,7 @@ public class JPCollection
    /// The notes, of every type, that match <paramref name="search"/>, found by checking every note in memory.<br/>
    /// They come in no particular order: whoever shows them sorts them.
    /// </summary>
-   public List<JPNote> NotesMatching(NoteCondition search) => [..AllNotes().Where(search.Matches)];
+   public IReadOnlyList<JPNote> NotesMatching(NoteCondition search) => [..AllNotes().Where(search.Matches)];
 
    /// <summary>The tag paths in use in the collection right now, for the tag condition's editor to offer. See <see cref="Search.TagProperties.TagPathsInUse"/>.</summary>
    public TagPathsInUse TagPathsInUse() => new(AllNotes());
@@ -94,7 +94,7 @@ public class JPCollection
    /// The notes, of every type, with a tag in <paramref name="branch"/>, which renaming or deleting the branch changes: of their own, or below <c>anki::</c>,<br/>
    /// of their study-notes in Anki, where renaming or deleting changes every Anki note with one (<see cref="AnkiTagChanges"/>).
    /// </summary>
-   public List<JPNote> NotesWithATagIn(TagBranch branch) => [..AllNotes().Where(note => note.AllTags.Any(branch.Contains))];
+   public IReadOnlyList<JPNote> NotesWithATagIn(TagBranch branch) => [..AllNotes().Where(note => note.AllTags.Any(branch.Contains))];
 
    /// <summary>The tag tree of the tags in the collection right now, with the number of notes in each branch, for browsing the tags.</summary>
    public TagTree TagTree() => new(AllNotes());

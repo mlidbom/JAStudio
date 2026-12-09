@@ -116,31 +116,31 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    public HashSet<string> OwnedForms() => _ownedForms.Value;
 
    /// <summary>The texts of the <see cref="EnteredForms"/>: the forms besides the question, owned or not.</summary>
-   public List<string> EnteredFormsList() => _enteredFormsList.Value;
+   public IReadOnlyList<string> EnteredFormsList() => _enteredFormsList.Value;
 
    /// <inheritdoc cref="EnteredFormsList"/>
    public HashSet<string> EnteredFormsSet() => _enteredFormsSet.Value;
 
    /// <summary>The forms besides the question, each with whether the vocab owns it.</summary>
-   public List<EnteredForm> EnteredForms() => [.. _enteredForms];
+   public IReadOnlyList<EnteredForm> EnteredForms() => [.. _enteredForms];
 
    /// <summary>All the vocab's forms as entered: its question first, then the <see cref="EnteredFormsList"/>.</summary>
-   public List<string> QuestionAndEnteredFormsList() => _questionAndEnteredFormsList.Value;
+   public IReadOnlyList<string> QuestionAndEnteredFormsList() => _questionAndEnteredFormsList.Value;
 
    /// <summary>
    /// The forms this vocab matches in text: the <see cref="QuestionAndEnteredFormsList"/>, plus, for a vocab that requires the dictionary form start,<br/>
    /// what each of them starting with the <see cref="DictionaryFormEndingPlaceholder"/> expands to.
    /// </summary>
-   public List<string> MatchedFormsList() => _matchedFormsList.Value;
+   public IReadOnlyList<string> MatchedFormsList() => _matchedFormsList.Value;
 
    /// <inheritdoc cref="MatchedFormsList"/>
    public HashSet<string> MatchedFormsSet() => _matchedFormsSet.Value;
 
    /// <summary>The <see cref="MatchedFormsList"/> with the vocab prefix/suffix marker removed.</summary>
-   public List<string> MatchedFormsWithoutNoiseCharacters() => [.. MatchedFormsList().Select(StripNoiseCharacters)];
+   public IReadOnlyList<string> MatchedFormsWithoutNoiseCharacters() => [.. MatchedFormsList().Select(StripNoiseCharacters)];
 
    /// <summary>The vocab notes whose question is one of the <see cref="QuestionAndEnteredFormsList"/>, so this vocab among them.</summary>
-   public List<VocabNote> VocabForQuestionAndEnteredForms()
+   public IReadOnlyList<VocabNote> VocabForQuestionAndEnteredForms()
    {
       return
       [
@@ -150,7 +150,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    }
 
    /// <summary>The <see cref="VocabForQuestionAndEnteredForms"/>, the ones found in the most sentences first.</summary>
-   public List<VocabNote> VocabForQuestionAndEnteredFormsBySentenceCount()
+   public IReadOnlyList<VocabNote> VocabForQuestionAndEnteredFormsBySentenceCount()
    {
       return
       [

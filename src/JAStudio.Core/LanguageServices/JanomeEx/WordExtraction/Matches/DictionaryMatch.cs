@@ -22,7 +22,7 @@ public sealed class DictionaryMatch : Match
    internal DictionaryMatch(CandidateWordVariant wordVariant, DictEntry dictionaryEntry) : base(wordVariant) => DictionaryEntry = dictionaryEntry;
 
    public override string Answer => DictionaryEntry.FormatAnswer();
-   public override List<string> Readings => DictionaryEntry.KanaFormsText();
+   public override IReadOnlyList<string> Readings => DictionaryEntry.KanaFormsText();
 
    protected override bool IsPrimarilyValid() => NoneFail(CombinedRequirements, Inspector);
 

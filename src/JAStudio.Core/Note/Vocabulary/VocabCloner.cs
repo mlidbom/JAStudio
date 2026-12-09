@@ -254,9 +254,7 @@ public class VocabCloner
    /// <summary>Makes <paramref name="part"/> the last of <paramref name="vocab"/>'s primary compound parts, in place of the one there.</summary>
    static void ReplaceTheLastCompoundPart(VocabNote vocab, string part)
    {
-      var compoundParts = vocab.CompoundParts.Primary();
-      compoundParts[^1] = new WordReference(part);
-      vocab.CompoundParts.SetPrimary(compoundParts);
+      vocab.CompoundParts.SetPrimary([.. vocab.CompoundParts.Primary().SkipLast(1), new WordReference(part)]);
    }
 
    public CreatedOrExistingVocab CreateNaiForm() => SuffixToAStem("ない");

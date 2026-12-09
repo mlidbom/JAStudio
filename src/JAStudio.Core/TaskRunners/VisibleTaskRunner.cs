@@ -32,7 +32,7 @@ class VisibleTaskRunner(DialogProgressPresenter dialog, TaskProgressScopeViewMod
       return await TaskCE.RunAsync(action).caf();
    }
 
-   public List<TOutput> RunBatch<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
+   public IReadOnlyList<TOutput> RunBatch<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
    {
       var totalItems = items.Count;
       var results = new TOutput[totalItems];
@@ -78,7 +78,7 @@ class VisibleTaskRunner(DialogProgressPresenter dialog, TaskProgressScopeViewMod
       return [..results];
    }
 
-   public async Task<List<TOutput>> RunBatchAsync<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
+   public async Task<IReadOnlyList<TOutput>> RunBatchAsync<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
       await TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads)).caf();
 
    public void Dispose() => _presenter.Dispose();

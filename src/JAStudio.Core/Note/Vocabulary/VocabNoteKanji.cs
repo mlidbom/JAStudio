@@ -10,7 +10,7 @@ public class VocabNoteKanji
 
    VocabNote Vocab { get; }
 
-   public List<string> ExtractMainFormKanji()
+   public IReadOnlyList<string> ExtractMainFormKanji()
    {
       var clean = StripHtmlAndBracketMarkup(Vocab.GetQuestion());
       return clean.Where(c => IsKanji(c)).Select(c => c.ToString()).ToList();

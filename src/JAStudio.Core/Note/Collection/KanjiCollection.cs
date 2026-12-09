@@ -24,14 +24,11 @@ public class KanjiCollection
       _byReading = _notes.IndexBy<KanjiIndexes.Reading>();
    }
 
-   public List<KanjiNote> All() => _notes.All();
+   public IReadOnlyList<KanjiNote> All() => _notes.All();
 
    public KanjiNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
 
-   public List<KanjiNote> WithAnyKanjiIn(List<string> kanjiList)
-   {
-      return kanjiList.SelectMany(kanji => _byQuestion.NotesWith(new(kanji))).ToList();
-   }
+   public IReadOnlyList<KanjiNote> WithAnyKanjiIn(IEnumerable<string> kanjiList) => [.. kanjiList.SelectMany(kanji => _byQuestion.NotesWith(new(kanji)))];
 
    public KanjiNote? WithKanji(string kanji)
    {
@@ -39,7 +36,7 @@ public class KanjiCollection
       return results.Count == 1 ? results[0] : null;
    }
 
-   public List<KanjiNote> WithRadical(string radical) => _byRadical.NotesWith(new(radical));
+   public IReadOnlyList<KanjiNote> WithRadical(string radical) => _byRadical.NotesWith(new(radical));
 
    /// <summary>Renames the word-reference <paramref name="oldName"/> to <paramref name="newName"/> in every kanji's primary vocab, after the vocab that had the one name got the other.</summary>
    /// <remarks>Gets for update only the kanji that have <paramref name="oldName"/> as a primary vocab, rather than copying and locking every kanji.</remarks>

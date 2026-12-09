@@ -48,30 +48,30 @@ public class VocabCollection
    public LookupRecording<VocabNote> StartRecordingTheVocabLookedUp() => _notes.LookupRecorder.StartRecording();
 
    public bool IsWord(string form) => WithForm(form).Count > 0;
-   public List<VocabNote> All() => _notes.All();
+   public IReadOnlyList<VocabNote> All() => _notes.All();
 
    /// <summary>
    /// The vocab whose match-conditions depend on <paramref name="sharedCondition"/>'s definition (<see cref="Condition.DependsOnTheDefinitionOf"/>): those a<br/>
    /// change to it can make match other words, whose sentences it reparses.
    /// </summary>
-   public List<VocabNote> WhoseMatchConditionsDependOnTheDefinitionOf(ISharedCondition sharedCondition) =>
+   public IReadOnlyList<VocabNote> WhoseMatchConditionsDependOnTheDefinitionOf(ISharedCondition sharedCondition) =>
       [.. All().Where(it => it.MatchingConfiguration.MatchCondition.DependsOnTheDefinitionOf(sharedCondition))];
 
    /// <summary>
    /// The vocab whose match-conditions use <paramref name="sharedCondition"/> by name (<see cref="Condition.Uses"/>): those deleting it writes its definition<br/>
    /// out in.
    /// </summary>
-   public List<VocabNote> WhoseMatchConditionsUse(ISharedCondition sharedCondition) =>
+   public IReadOnlyList<VocabNote> WhoseMatchConditionsUse(ISharedCondition sharedCondition) =>
       [.. All().Where(it => it.MatchingConfiguration.MatchCondition.Uses(sharedCondition))];
 
    public VocabNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
-   public List<VocabNote> WithForm(string form) => _byForm.NotesWith(new(form));
+   public IReadOnlyList<VocabNote> WithForm(string form) => _byForm.NotesWith(new(form));
 
    /// <summary>Whether any vocab has a form that starts with <paramref name="text"/>, or is it.</summary>
    public bool HasAFormStartingWith(string text) => _byFormStart.HasNotesWith(new(text));
 
    /// <summary>The vocab <paramref name="reference"/> names exactly: whose question has its text and its disambiguation. At most one, as no two vocab share a question.</summary>
-   public List<VocabNote> NamedExactlyBy(WordReference reference) => _byReferenceNamingIt.NotesWith(new(reference));
+   public IReadOnlyList<VocabNote> NamedExactlyBy(WordReference reference) => _byReferenceNamingIt.NotesWith(new(reference));
 
    /// <summary>The vocab <paramref name="reference"/> names exactly (<see cref="NamedExactlyBy"/>), or null when no vocab has that question.</summary>
    public VocabNote? NamedExactlyByOrNone(WordReference reference) => NamedExactlyBy(reference).SingleOrDefault();
@@ -87,14 +87,14 @@ public class VocabCollection
    public bool AnotherVocabHasTheQuestion(VocabNote vocab, WordReference question) => NamedExactlyBy(question).Any(it => !it.Equals(vocab));
 
    /// <summary>The vocab any of <paramref name="references"/> names exactly (<see cref="NamedExactlyBy"/>).</summary>
-   public List<VocabNote> NamedExactlyByAny(IEnumerable<WordReference> references) => [.. references.SelectMany(NamedExactlyBy).Distinct()];
+   public IReadOnlyList<VocabNote> NamedExactlyByAny(IEnumerable<WordReference> references) => [.. references.SelectMany(NamedExactlyBy).Distinct()];
 
    /// <summary>
    /// The vocab <paramref name="reference"/> refers to: the vocab it names exactly (<see cref="NamedExactlyBy"/>). A reference without a disambiguation that names<br/>
    /// no vocab exactly refers to the vocab with its text as a form instead, only those whose question has that text if there are any, as <c>んじゃ</c> refers to<br/>
    /// <c>んじゃ:s.start</c> when there is no plain <c>んじゃ</c>.
    /// </summary>
-   public List<VocabNote> ReferredToBy(WordReference reference)
+   public IReadOnlyList<VocabNote> ReferredToBy(WordReference reference)
    {
       var namedExactly = NamedExactlyBy(reference);
       return namedExactly.Count > 0 || reference.IsDisambiguated
@@ -103,7 +103,7 @@ public class VocabCollection
    }
 
    /// <summary>The vocab any of <paramref name="references"/> refers to (<see cref="ReferredToBy"/>).</summary>
-   public List<VocabNote> ReferredToByAny(IEnumerable<WordReference> references) => [.. references.SelectMany(ReferredToBy).Distinct()];
+   public IReadOnlyList<VocabNote> ReferredToByAny(IEnumerable<WordReference> references) => [.. references.SelectMany(ReferredToBy).Distinct()];
 
    /// <summary>
    /// Renames every word-reference that names <paramref name="oldName"/> exactly to <paramref name="newName"/>, in every vocab's related vocab and compound<br/>
@@ -127,35 +127,35 @@ public class VocabCollection
    /// A compound part refers to <paramref name="vocab"/> as decided by <see cref="VocabNoteCompoundParts.AnyPartRefersTo"/>,<br/>
    /// the same lookup a compound uses to show its own parts, so the two directions of navigation always agree.
    /// </remarks>
-   public List<VocabNote> CompoundsContaining(VocabNote vocab) => IncludingTheCompoundsTheyArePartOf(CompoundsWithAPartReferringTo(vocab));
+   public IReadOnlyList<VocabNote> CompoundsContaining(VocabNote vocab) => IncludingTheCompoundsTheyArePartOf(CompoundsWithAPartReferringTo(vocab));
 
    /// <summary>
    /// The vocab notes with exactly <paramref name="compoundPart"/> as one of their compound parts,<br/>
    /// and, recursively, every vocab those in turn are part of. Alphabetical by question.
    /// </summary>
-   public List<VocabNote> CompoundsContainingCompoundPart(WordReference compoundPart) => IncludingTheCompoundsTheyArePartOf(WithCompoundPart(compoundPart));
+   public IReadOnlyList<VocabNote> CompoundsContainingCompoundPart(WordReference compoundPart) => IncludingTheCompoundsTheyArePartOf(WithCompoundPart(compoundPart));
 
    /// <summary>
    /// The vocab derived from <paramref name="vocab"/>: those whose <see cref="Vocabulary.RelatedVocab.RelatedVocab.DerivedFrom"/> refers to it, the same lookup<br/>
    /// a vocab uses to show what it's derived from, so the two directions agree.
    /// </summary>
-   public List<VocabNote> DerivedFrom(VocabNote vocab) =>
+   public IReadOnlyList<VocabNote> DerivedFrom(VocabNote vocab) =>
    [
       .. WordsThatCouldReferTo(vocab)
         .SelectMany(DerivedFromTheWord)
         .Distinct()
         .Where(it => it.RelatedNotes.DerivedFrom.Notes().Contains(vocab))
    ];
-   public List<VocabNote> WithKanjiInMainForm(KanjiNote kanji) => _byKanjiInTheMainForm.NotesWith(new(kanji.GetQuestion()));
-   public List<VocabNote> WithKanjiInAnyForm(KanjiNote kanji) => _byKanjiInAnyForm.NotesWith(new(kanji.GetQuestion()));
-   public List<VocabNote> WithQuestion(string question) => _byQuestion.NotesWith(new(question));
+   public IReadOnlyList<VocabNote> WithKanjiInMainForm(KanjiNote kanji) => _byKanjiInTheMainForm.NotesWith(new(kanji.GetQuestion()));
+   public IReadOnlyList<VocabNote> WithKanjiInAnyForm(KanjiNote kanji) => _byKanjiInAnyForm.NotesWith(new(kanji.GetQuestion()));
+   public IReadOnlyList<VocabNote> WithQuestion(string question) => _byQuestion.NotesWith(new(question));
 
    /// <summary>
    /// The vocab <paramref name="disambiguationName"/> names, as a person selects it in a note or types it: with a disambiguation, as <c>入る:masu</c>,<br/>
    /// the vocab it names exactly; without one, every vocab with it as its question's text, as <c>入る</c> for both <c>入る</c> and <c>入る:masu</c>.<br/>
    /// None when it names no word (<see cref="WordReference.FromDisambiguationNameOrNone"/>).
    /// </summary>
-   public List<VocabNote> WithQuestionOrNamedBy(string disambiguationName) =>
+   public IReadOnlyList<VocabNote> WithQuestionOrNamedBy(string disambiguationName) =>
       WordReference.FromDisambiguationNameOrNone(disambiguationName) switch
       {
          { IsDisambiguated: true } reference => NamedExactlyBy(reference),
@@ -163,12 +163,12 @@ public class VocabCollection
          null                                 => []
       };
 
-   public List<VocabNote> WithReading(string reading) => _byReading.NotesWith(new(reading));
-   public List<VocabNote> WithStem(string stem) => _byStem.NotesWith(new(stem));
+   public IReadOnlyList<VocabNote> WithReading(string reading) => _byReading.NotesWith(new(reading));
+   public IReadOnlyList<VocabNote> WithStem(string stem) => _byStem.NotesWith(new(stem));
 
-   public List<VocabNote> WithAnyFormIn(IEnumerable<string> forms) => [.. forms.SelectMany(WithForm).Distinct()];
+   public IReadOnlyList<VocabNote> WithAnyFormIn(IEnumerable<string> forms) => [.. forms.SelectMany(WithForm).Distinct()];
 
-   List<VocabNote> IncludingTheCompoundsTheyArePartOf(List<VocabNote> compounds)
+   IReadOnlyList<VocabNote> IncludingTheCompoundsTheyArePartOf(IEnumerable<VocabNote> compounds)
    {
       var result = new HashSet<VocabNote>();
       foreach(var compound in compounds)
@@ -196,7 +196,7 @@ public class VocabCollection
    /// The vocab with <paramref name="form"/> as a form, only those with it as their question's text if there are any: <c>掛ける</c> finds かける, which has it<br/>
    /// as a form, only while no vocab has <c>掛ける</c> as its question.
    /// </summary>
-   List<VocabNote> WithTheFormPreferringItsQuestion(string form)
+   IReadOnlyList<VocabNote> WithTheFormPreferringItsQuestion(string form)
    {
       var withTheForm = WithForm(form);
       var withItAsTheirQuestion = withTheForm.Where(it => it.Question.Text == form).ToList();
@@ -204,13 +204,13 @@ public class VocabCollection
    }
 
    /// <summary>The vocab with exactly <paramref name="compoundPart"/> among their compound parts.</summary>
-   List<VocabNote> WithCompoundPart(WordReference compoundPart) => _byCompoundPart.NotesWith(new(compoundPart));
+   IReadOnlyList<VocabNote> WithCompoundPart(WordReference compoundPart) => _byCompoundPart.NotesWith(new(compoundPart));
 
    /// <summary>The vocab whose derived-from word is exactly <paramref name="word"/>.</summary>
-   List<VocabNote> DerivedFromTheWord(WordReference word) => _byDerivedFrom.NotesWith(new(word));
+   IReadOnlyList<VocabNote> DerivedFromTheWord(WordReference word) => _byDerivedFrom.NotesWith(new(word));
 
    /// <summary>The vocab notes with a compound part that refers to <paramref name="vocab"/>, not following compounds of compounds.</summary>
-   List<VocabNote> CompoundsWithAPartReferringTo(VocabNote vocab) =>
+   IReadOnlyList<VocabNote> CompoundsWithAPartReferringTo(VocabNote vocab) =>
    [
       .. WordsThatCouldReferTo(vocab)
         .SelectMany(WithCompoundPart)

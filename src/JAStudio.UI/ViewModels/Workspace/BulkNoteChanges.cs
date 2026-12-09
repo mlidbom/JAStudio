@@ -24,16 +24,16 @@ class BulkNoteChanges(TemporaryServiceLocator services)
    /// Does <paramref name="changeANote"/> to each of <paramref name="notes"/>, in an edit of it (<see cref="EditingANote"/>), in the background, showing its<br/>
    /// progress as <paramref name="whatIsDone"/>.
    /// </summary>
-   public Task ChangeEachOf(List<JPNote> notes, string whatIsDone, Action<JPNote> changeANote) =>
+   public Task ChangeEachOf(IReadOnlyList<JPNote> notes, string whatIsDone, Action<JPNote> changeANote) =>
       ForEachOf(notes, whatIsDone, note => note.Edit(changeANote));
 
    /// <summary>
    /// Does <paramref name="changeTheCards"/> to the cards of each of <paramref name="notes"/> in Anki, such as suspending them, in the background, showing its<br/>
    /// progress as <paramref name="whatIsDone"/>. Not in an edit of the note: its cards are its study-note's, in Anki, and changing them changes no note.
    /// </summary>
-   public Task ChangeTheCardsOfEachOf(List<JPNote> notes, string whatIsDone, Action<JPNote> changeTheCards) => ForEachOf(notes, whatIsDone, changeTheCards);
+   public Task ChangeTheCardsOfEachOf(IReadOnlyList<JPNote> notes, string whatIsDone, Action<JPNote> changeTheCards) => ForEachOf(notes, whatIsDone, changeTheCards);
 
-   Task ForEachOf(List<JPNote> notes, string whatIsDone, Action<JPNote> doIt) =>
+   Task ForEachOf(IReadOnlyList<JPNote> notes, string whatIsDone, Action<JPNote> doIt) =>
       TaskCE.RunAsync(() =>
       {
          using var scope = _taskRunner.Current(whatIsDone);
@@ -56,7 +56,7 @@ class BulkNoteChanges(TemporaryServiceLocator services)
    /// Makes <paramref name="rename"/>: on each of <paramref name="notesWithATagInTheBranch"/>, or, for a branch below <c>anki::</c>, on every Anki note with a<br/>
    /// tag in it, in Anki.
    /// </summary>
-   public Task RenameTheBranch(TagBranchRename rename, List<JPNote> notesWithATagInTheBranch) =>
+   public Task RenameTheBranch(TagBranchRename rename, IReadOnlyList<JPNote> notesWithATagInTheBranch) =>
       rename.Branch.IsInTheAnkiBranch
          ? InAnki($"Renaming {rename.Branch.Path} to {rename.Renamed.Path}", () => _ankiTagChanges.Rename(rename))
          : ChangeEachOf(notesWithATagInTheBranch, $"Renaming {rename.Branch.Path} to {rename.Renamed.Path}", rename.ApplyTo);
@@ -65,7 +65,7 @@ class BulkNoteChanges(TemporaryServiceLocator services)
    /// Deletes <paramref name="branch"/>: from each of <paramref name="notesWithATagInTheBranch"/>, or, for a branch below <c>anki::</c>, from every Anki note with a<br/>
    /// tag in it, in Anki.
    /// </summary>
-   public Task DeleteTheBranch(TagBranch branch, List<JPNote> notesWithATagInTheBranch) =>
+   public Task DeleteTheBranch(TagBranch branch, IReadOnlyList<JPNote> notesWithATagInTheBranch) =>
       branch.IsInTheAnkiBranch
          ? InAnki($"Deleting {branch.Path}", () => _ankiTagChanges.Delete(branch))
          : ChangeEachOf(notesWithATagInTheBranch, $"Deleting {branch.Path}", it => it.Tags.RemoveTheBranch(branch));

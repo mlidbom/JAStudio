@@ -5,7 +5,7 @@ namespace JAStudio.Core.Note.Vocabulary;
 
 public static class VocabNoteSorting
 {
-   public static List<VocabNote> SortVocabListByStudyingStatus(
+   public static IReadOnlyList<VocabNote> SortVocabListByStudyingStatus(
       IEnumerable<VocabNote> vocabs,
       IReadOnlyList<VocabNote>? primaryVocab = null,
       string? preferredKanji = null)

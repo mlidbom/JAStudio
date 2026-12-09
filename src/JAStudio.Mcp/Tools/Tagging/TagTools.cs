@@ -123,7 +123,7 @@ public class TagTools
       return new DeletedTagBranch(branch, notesWithATagInIt.Count, ankiNotesWithATagInIt);
    }
 
-   List<JPNote> NotesFoundBy(JsonObject search) => _collection.NotesMatching(NoteConditionJson.ConditionFrom(search));
+   IReadOnlyList<JPNote> NotesFoundBy(JsonObject search) => _collection.NotesMatching(NoteConditionJson.ConditionFrom(search));
 
    /// <summary>
    /// The tag named <paramref name="tagName"/>, refusing one that can't be a tag a person manages (<see cref="Tags.WhyItCannotBeATagAPersonManages"/>),<br/>

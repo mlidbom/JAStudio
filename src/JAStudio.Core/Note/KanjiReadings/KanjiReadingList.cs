@@ -42,13 +42,13 @@ public class KanjiReadingList
    public KanjiReadingKind Kind { get; }
 
    /// <summary>The readings, in order, each with whether it's primary.</summary>
-   public List<KanjiReading> All() => [.. _readings];
+   public IReadOnlyList<KanjiReading> All() => [.. _readings];
 
    /// <summary>The kana of every reading, in order.</summary>
-   public List<string> AllKana() => [.. _readings.Select(it => it.Kana)];
+   public IReadOnlyList<string> AllKana() => [.. _readings.Select(it => it.Kana)];
 
    /// <summary>The kana of the primary readings, in order.</summary>
-   public List<string> PrimaryKana() => [.. _readings.Where(it => it.IsPrimary).Select(it => it.Kana)];
+   public IReadOnlyList<string> PrimaryKana() => [.. _readings.Where(it => it.IsPrimary).Select(it => it.Kana)];
 
    /// <summary>Whether <paramref name="kana"/> is one of the readings.</summary>
    public bool Contains(string kana) => IndexOf(kana) >= 0;
@@ -115,7 +115,7 @@ public class KanjiReadingList
       return index;
    }
 
-   int IndexOf(string kana) => AllKana().IndexOf(AsKept(kana));
+   int IndexOf(string kana) => _readings.Select(it => it.Kana).ToList().IndexOf(AsKept(kana));
 
    /// <summary><paramref name="kana"/> as the list keeps it: an on reading in hiragana, any other as it is.</summary>
    string AsKept(string kana) => Kind == KanjiReadingKind.On ? KanaUtils.KatakanaToHiragana(kana) : kana;

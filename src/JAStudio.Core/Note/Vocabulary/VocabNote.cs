@@ -114,7 +114,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    /// sentence's surface as written, the stems of all its forms, which its inflections start with. A sentence with none can't hold it, so<br/>
    /// only those with one need analyzing when the vocab changes.
    /// </summary>
-   public List<string> TextsASentenceItCanMatchInContainsOneOf() =>
+   public IReadOnlyList<string> TextsASentenceItCanMatchInContainsOneOf() =>
       MatchingConfiguration.MatchConditionRequires(MatchingRules.Surface)
          ? Forms.MatchedFormsList()
          : [.. Conjugator.GetStemsForAllForms().Concat(Forms.MatchedFormsList())];
@@ -301,7 +301,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    /// <summary>Whether the vocab holds <paramref name="word"/> as a word-reference, in its related vocab or its compound parts: whether <see cref="RenameTheReferences"/> renames it.</summary>
    internal bool HoldsTheWordReference(WordReference word) => RelatedNotes.HoldsTheWord(word) || CompoundParts.HasEnteredThePart(word);
 
-   public List<string> GetReadings() => [.. _readings];
+   public IReadOnlyList<string> GetReadings() => [.. _readings];
 
    /// <summary>Gives the vocab <paramref name="readings"/>, in their order, as its readings.</summary>
    public void SetReadings(IReadOnlyList<string> readings) => PublishIfTheListChanged(_readings, readings, static it => new VocabTevent.ReadingsUpdated(it));
@@ -322,7 +322,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    /// Creates a vocab in the collection, in a unit of work: with the question <paramref name="question"/>, the corpus's answer <paramref name="answer"/>,<br/>
    /// the readings <paramref name="readings"/> and, unless it's empty, the entered forms <paramref name="forms"/>, and with its generated data.
    /// </summary>
-   public static VocabNote Create(NoteServices services, string question, string answer, List<string> readings, List<string> forms) =>
+   public static VocabNote Create(NoteServices services, string question, string answer, IReadOnlyList<string> readings, IEnumerable<string> forms) =>
       services.Collection.InAUnitOfWork(unitOfWork =>
       {
          var vocab = unitOfWork.Create<VocabNote>();

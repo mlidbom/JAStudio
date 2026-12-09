@@ -5,7 +5,7 @@
 @code {
     [Parameter, EditorRequired] public VocabNote Note { get; set; } = null!;
 
-    List<VocabNote> _vocabs = [];
+    IReadOnlyList<VocabNote> _vocabs = [];
 
     protected override void OnParametersSet()
     {

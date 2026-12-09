@@ -33,7 +33,7 @@ public class KanjiPrimaryVocab
    public bool Contains(WordReference word) => Words.Contains(word);
 
    /// <summary>The vocab the <see cref="Words"/> refer to (<see cref="VocabCollection.ReferredToBy"/>), in the words' order.</summary>
-   public List<VocabNote> Notes() => _kanji.Services.Collection.Vocab.ReferredToByAny(Words);
+   public IReadOnlyList<VocabNote> Notes() => _kanji.Services.Collection.Vocab.ReferredToByAny(Words);
 
    /// <summary>Puts <paramref name="word"/> at <paramref name="index"/>, moving it there if the kanji has it already.</summary>
    public void PutAt(WordReference word, int index)

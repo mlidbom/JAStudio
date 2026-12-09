@@ -12,11 +12,11 @@ namespace JAStudio.Core.Note.Sentences;
 /// </summary>
 public sealed class ParsingResult : IEquatable<ParsingResult>
 {
-   public List<ParsedMatch> ParsedWords { get; }
+   public IReadOnlyList<ParsedMatch> ParsedWords { get; }
    public string Sentence { get; }
    public string ParserVersion { get; }
 
-   internal ParsingResult(List<ParsedMatch> words, string sentence, string parserVersion)
+   internal ParsingResult(IReadOnlyList<ParsedMatch> words, string sentence, string parserVersion)
    {
       ParsedWords = words;
       Sentence = sentence.Replace(StringExtensions.InvisibleSpace.ToString(), string.Empty);

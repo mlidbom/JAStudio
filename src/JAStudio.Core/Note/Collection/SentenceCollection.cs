@@ -33,7 +33,7 @@ public class SentenceCollection
    /// The sentences that may contain <paramref name="vocab"/>: those whose question contains one of its forms or their stems<br/>
    /// (<see cref="VocabNote.TextsASentenceItCanMatchInContainsOneOf"/>). A change to the vocab may change how they parse.
    /// </summary>
-   public List<SentenceNote> PotentiallyMatchingVocab(VocabNote vocab)
+   public IReadOnlyList<SentenceNote> PotentiallyMatchingVocab(VocabNote vocab)
    {
       var searchStrings = vocab.TextsASentenceItCanMatchInContainsOneOf();
       return [.. All().AsParallel().AsOrdered().Where(sentence => ContainsOneOf(sentence.GetQuestion()))];
@@ -41,27 +41,27 @@ public class SentenceCollection
       bool ContainsOneOf(string question) => searchStrings.Any(question.Contains);
    }
 
-   public List<SentenceNote> SentencesWithSubstring(string substring)
+   public IReadOnlyList<SentenceNote> SentencesWithSubstring(string substring)
    {
       return All().Where(s => s.GetQuestion().Contains(substring)).ToList();
    }
 
-   public List<SentenceNote> All() => _notes.All();
+   public IReadOnlyList<SentenceNote> All() => _notes.All();
 
    /// <summary>The sentences that are parsing cases (<see cref="SentenceNote.ParsingCase"/>), in no particular order.</summary>
-   public List<SentenceNote> ThatAreParsingCases() => [.. All().Where(it => it.ParsingCase != null)];
+   public IReadOnlyList<SentenceNote> ThatAreParsingCases() => [.. All().Where(it => it.ParsingCase != null)];
 
    /// <summary>
    /// Each sentence that is a parsing case, parsed now and compared with what its case expects, in no particular order. They're parsed in<br/>
    /// parallel: each is parsed under every combination of the breakdown's options, which takes a few seconds for some hundred cases one by one.
    /// </summary>
-   public List<ComparedParsingCase> ParsingCasesCompared() => [.. ThatAreParsingCases().AsParallel().Select(ComparedParsingCase.Of)];
+   public IReadOnlyList<ComparedParsingCase> ParsingCasesCompared() => [.. ThatAreParsingCases().AsParallel().Select(ComparedParsingCase.Of)];
 
    public SentenceNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
 
-   public List<SentenceNote> WithQuestion(string question) => _byQuestion.NotesWith(new(question));
+   public IReadOnlyList<SentenceNote> WithQuestion(string question) => _byQuestion.NotesWith(new(question));
 
-   public List<SentenceNote> WithVocab(VocabNote vocabNote)
+   public IReadOnlyList<SentenceNote> WithVocab(VocabNote vocabNote)
    {
       var matches = _byMatchedVocab.NotesWith(new(vocabNote.Id));
       var question = vocabNote.GetQuestion();
@@ -69,7 +69,7 @@ public class SentenceCollection
       return matches.Where(match => !match.Configuration.IncorrectMatches.Words().Contains(question)).ToList();
    }
 
-   public List<SentenceNote> WithVocabOwnedForm(VocabNote vocabNote)
+   public IReadOnlyList<SentenceNote> WithVocabOwnedForm(VocabNote vocabNote)
    {
       var question = vocabNote.GetQuestion();
       return vocabNote.Forms.NotOwnedByOtherVocab()
@@ -79,9 +79,9 @@ public class SentenceCollection
                       .ToList();
    }
 
-   public List<SentenceNote> WithVocabMarkedIncorrect(VocabNote vocabNote) => _byWordMarkedAsMatchedIncorrectly.NotesWith(new(vocabNote.Question.DisambiguationName));
+   public IReadOnlyList<SentenceNote> WithVocabMarkedIncorrect(VocabNote vocabNote) => _byWordMarkedAsMatchedIncorrectly.NotesWith(new(vocabNote.Question.DisambiguationName));
 
-   public List<SentenceNote> WithForm(string form) => _byWord.NotesWith(new(form));
+   public IReadOnlyList<SentenceNote> WithForm(string form) => _byWord.NotesWith(new(form));
 
-   public List<SentenceNote> WithHighlightedVocab(string form) => _byHighlightedWord.NotesWith(new(form));
+   public IReadOnlyList<SentenceNote> WithHighlightedVocab(string form) => _byHighlightedWord.NotesWith(new(form));
 }

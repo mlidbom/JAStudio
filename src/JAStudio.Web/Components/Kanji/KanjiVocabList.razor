@@ -26,7 +26,7 @@
 @code {
     [Parameter, EditorRequired] public KanjiNote Note { get; set; } = null!;
 
-    List<VocabNote> _vocabs = [];
+    IReadOnlyList<VocabNote> _vocabs = [];
     bool _hasPrimaryVocabOfItsOwn;
     HashSet<VocabNote> _primaryVocab = [];
 

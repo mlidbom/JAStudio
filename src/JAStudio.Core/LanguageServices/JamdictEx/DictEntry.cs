@@ -30,8 +30,8 @@ public sealed class DictEntry
           source.Kanjis.Select(k => new WordKanji(k.Text, k.Priorities)).ToList(),
           source.Translations.Select(t => new WordSense(t.Transcriptions, [], [])).ToList());
 
-   public List<string> KanaFormsText() => KanaForms.Select(it => it.Text).ToList();
-   public List<string> KanjiFormsText() => KanjiForms.Select(it => it.Text).ToList();
+   public IReadOnlyList<string> KanaFormsText() => KanaForms.Select(it => it.Text).ToList();
+   public IReadOnlyList<string> KanjiFormsText() => KanjiForms.Select(it => it.Text).ToList();
 
    public bool IsKanaOnly() =>
       KanjiForms.Count == 0 || Senses.Any(sense => sense.Miscellanea.Contains("word usually written using kana alone"));

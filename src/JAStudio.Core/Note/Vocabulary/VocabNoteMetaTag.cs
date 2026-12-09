@@ -29,7 +29,7 @@ static class VocabNoteMetaTagFormatter
       return sb.ToString();
    }
 
-   public static List<VocabMetaTag> GetMetaTags(VocabNote vocab, bool displayExtendedSentenceStatistics = true, bool noSentenceStatistics = false)
+   public static IReadOnlyList<VocabMetaTag> GetMetaTags(VocabNote vocab, bool displayExtendedSentenceStatistics = true, bool noSentenceStatistics = false)
    {
       var tags = vocab.Tags;
       var meta = new List<VocabMetaTag>();

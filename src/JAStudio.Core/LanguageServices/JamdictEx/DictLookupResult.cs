@@ -9,10 +9,10 @@ public class DictLookupResult
    static DictLookupResult? _failed;
 
    public string Word { get; }
-   public List<string> LookupReading { get; }
-   public List<DictEntry> Entries { get; }
+   public IReadOnlyList<string> LookupReading { get; }
+   public IReadOnlyList<DictEntry> Entries { get; }
 
-   public DictLookupResult(List<DictEntry> entries, string lookupWord, List<string> lookupReading)
+   public DictLookupResult(IReadOnlyList<DictEntry> entries, string lookupWord, IReadOnlyList<string> lookupReading)
    {
       Word = lookupWord;
       LookupReading = lookupReading;
@@ -29,7 +29,7 @@ public class DictLookupResult
       return Entries.SelectMany(entry => entry.ValidForms(forceAllowKanaOnly)).ToHashSet();
    }
 
-   public List<string> Readings()
+   public IReadOnlyList<string> Readings()
    {
       return Entries.SelectMany(entry => entry.KanaFormsText()).Distinct().ToList();
    }
@@ -66,7 +66,7 @@ public class DictLookupResult
          return Entries[0].FormatAnswer();
       }
 
-      string FormatReadings(List<string> readings)
+      string FormatReadings(IReadOnlyList<string> readings)
       {
          string FormatReading(string reading) => $"<read>{reading}</read>";
          return readings.Any()

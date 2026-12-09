@@ -181,7 +181,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    /// The vocab the kanji's page shows first, and marks as primary: its <see cref="PrimaryVocab"/>, or while it has none, by default, for each of its<br/>
    /// primary readings, of the vocab studied for reading whose reading has it where the kanji is, the one with the most studied sentences.
    /// </summary>
-   public List<VocabNote> PrimaryVocabOrDefaults => PrimaryVocab.Words.Count > 0 ? PrimaryVocab.Notes() : DefaultPrimaryVocab();
+   public IReadOnlyList<VocabNote> PrimaryVocabOrDefaults => PrimaryVocab.Words.Count > 0 ? PrimaryVocab.Notes() : DefaultPrimaryVocab();
 
    List<VocabNote> DefaultPrimaryVocab()
    {
@@ -240,7 +240,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       }
    }
 
-   public List<string> TagVocabReadings(VocabNote vocab)
+   public IReadOnlyList<string> TagVocabReadings(VocabNote vocab)
    {
       string PrimaryReading(string read) => $"<span class=\"kanjiReadingPrimary\">{read}</span>";
       string SecondaryReading(string read) => $"<span class=\"kanjiReadingSecondary\">{read}</span>";
@@ -323,11 +323,11 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    /// </summary>
    public string ShownMnemonic => Mnemonic is not "" ? Mnemonic : $"# {Services.KanjiNoteMnemonicMaker.CreateDefaultMnemonic(this)}";
 
-   public List<VocabNote> GetVocabNotes() => Services.Collection.Vocab.WithKanjiInAnyForm(this);
+   public IReadOnlyList<VocabNote> GetVocabNotes() => Services.Collection.Vocab.WithKanjiInAnyForm(this);
 
    public override IEnumerable<MediaReference> MediaReferences => Images.All;
 
-   public List<VocabNote> GetVocabNotesSorted() =>
+   public IReadOnlyList<VocabNote> GetVocabNotesSorted() =>
       VocabNoteSorting.SortVocabListByStudyingStatus(
          GetVocabNotes(),
          PrimaryVocabOrDefaults,

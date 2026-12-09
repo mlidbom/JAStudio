@@ -29,7 +29,7 @@
 }
 
 @code {
-    [Parameter, EditorRequired] public List<VocabNote> Vocabs { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<VocabNote> Vocabs { get; set; } = [];
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter, EditorRequired] public string CssClass { get; set; } = "";
     [Parameter] public bool ShowReadings { get; set; } = true;

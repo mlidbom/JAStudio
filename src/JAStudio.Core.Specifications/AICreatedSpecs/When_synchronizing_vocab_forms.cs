@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using Compze.Must;
 using Compze.xUnitBDD;

@@ -34,5 +34,5 @@ public class VocabNoteMetaData : TeventiveComponent<VocabNote, INoteTevent, Note
    public string MetaTagsHtml(bool displayExtendedSentenceStatistics = true, bool noSentenceStatistics = false) => VocabNoteMetaTagFormatter.GetMetaTagsHtml(_vocab, displayExtendedSentenceStatistics, noSentenceStatistics);
 
    /// <summary>The vocab's meta tags, as <see cref="MetaTagsHtml"/> shows them, for a page that isn't HTML.</summary>
-   public List<VocabMetaTag> MetaTags(bool displayExtendedSentenceStatistics = true, bool noSentenceStatistics = false) => VocabNoteMetaTagFormatter.GetMetaTags(_vocab, displayExtendedSentenceStatistics, noSentenceStatistics);
+   public IReadOnlyList<VocabMetaTag> MetaTags(bool displayExtendedSentenceStatistics = true, bool noSentenceStatistics = false) => VocabNoteMetaTagFormatter.GetMetaTags(_vocab, displayExtendedSentenceStatistics, noSentenceStatistics);
 }
