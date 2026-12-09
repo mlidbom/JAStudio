@@ -181,7 +181,7 @@ public class VocabCloner
       void FinishTheSuruVerb(VocabNote suruVerb)
       {
          var forms = suruVerb.Forms.QuestionAndEnteredFormsList()
-                             .Concat(suruVerb.Forms.QuestionAndEnteredFormsList().Select(form => form.Replace("する", "をする")))
+                             .Concat(suruVerb.Forms.QuestionAndEnteredFormsList().Select(form => form.ReplaceOrdinal("する", "をする")))
                              .ToList();
          suruVerb.Forms.SetEnteredForms(forms.Select(EnteredForm.NotOwned));
 

@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Text.Json;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -80,7 +81,7 @@ public class When_a_notes_media_is_saved_to_the_corpus : SpecificationStartingWi
       public class read_from_a_file_with_a_property_the_vocab_does_not_have : a_vocab_with_audio_and_images_from_its_source_and_of_the_corpuss_own
       {
          [XF] public void such_as_an_older_formats_audio_field_reading_it_fails_rather_than_reading_a_vocab_without_what_it_held() =>
-            Invoking(() => Serializer.DeserializeVocab(_json.Replace("\"Audio\": [", "\"AudioB\": \"[sound:文句_b.mp3]\",\n  \"Audio\": ["))).Must().Throw<JsonException>();
+            Invoking(() => Serializer.DeserializeVocab(_json.ReplaceOrdinal("\"Audio\": [", "\"AudioB\": \"[sound:文句_b.mp3]\",\n  \"Audio\": ["))).Must().Throw<JsonException>();
       }
    }
 

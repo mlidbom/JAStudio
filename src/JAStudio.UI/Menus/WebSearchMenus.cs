@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Web;
+using Compze.Internals.SystemCE;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 using JAStudio.UI.Utils;
 
@@ -108,5 +109,5 @@ public static class WebSearchMenuBuilder
       );
 
    static SpecMenuItem WebLookupItem(string header, string urlTemplate, Func<string> getSearchText) =>
-      SpecMenuItem.Command(header, () => BrowserLauncher.OpenUrlInDefaultBrowser(urlTemplate.Replace("%s", HttpUtility.UrlEncode(getSearchText()))));
+      SpecMenuItem.Command(header, () => BrowserLauncher.OpenUrlInDefaultBrowser(urlTemplate.ReplaceOrdinal("%s", HttpUtility.UrlEncode(getSearchText()))));
 }

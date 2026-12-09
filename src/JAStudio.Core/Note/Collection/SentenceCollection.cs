@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.DependencyInjection.Abstractions;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
 using JAStudio.Core.Note.Vocabulary;
@@ -43,7 +44,7 @@ public class SentenceCollection
 
    public IReadOnlyList<SentenceNote> SentencesWithSubstring(string substring)
    {
-      return All().Where(s => s.GetQuestion().Contains(substring)).ToList();
+      return All().Where(s => s.GetQuestion().ContainsOrdinal(substring)).ToList();
    }
 
    public IReadOnlyList<SentenceNote> All() => _notes.All();

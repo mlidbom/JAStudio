@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Contracts;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
@@ -97,5 +98,5 @@ public sealed record SharedCondition<TSubject> : Condition<TSubject>, ISharedCon
    /// <summary>Each name is defined once on each kind of subject, so two are the same shared-condition when their names are.</summary>
    public bool Equals(SharedCondition<TSubject>? other) => other is not null && Name == other.Name;
 
-   public override int GetHashCode() => Name.GetHashCode();
+   public override int GetHashCode() => Name.GetHashcodeOrdinal();
 }

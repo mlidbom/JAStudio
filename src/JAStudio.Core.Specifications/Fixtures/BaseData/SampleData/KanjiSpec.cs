@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Specifications.Fixtures.BaseData.SampleData;
 
@@ -29,7 +30,7 @@ public class KanjiSpec : IEquatable<KanjiSpec>
    && other.KunReadings == KunReadings
    && other.OnReadings == OnReadings;
 
-   public override int GetHashCode() => Question.GetHashCode();
+   public override int GetHashCode() => Question.GetHashcodeOrdinal();
 
    public static readonly IReadOnlyList<KanjiSpec> TestKanjiList =
    [

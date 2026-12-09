@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using HtmlAgilityPack;
 
 namespace JAStudio.Core.UI.Markup;
@@ -105,10 +107,11 @@ public sealed class StyledText
       {
          if(text.Length == 0) return;
 
-         if(_theNextTextStartsANewLine && _runs.Count > 0 && !_runs[^1].Text.EndsWith(LineBreak))
+         //todo:compze: StringCE has no EndsWithOrdinal(char): use it here once it has.
+         if(_theNextTextStartsANewLine && _runs.Count > 0 && !_runs[^1].Text.EndsWith(LineBreak, StringComparison.Ordinal))
             Append(LineBreak.ToString(), TextStyle.Plain);
          _theNextTextStartsANewLine = false;
-         Append(text.Replace("\r", ""), style);
+         Append(text.ReplaceOrdinal("\r", ""), style);
       }
 
       void Append(string text, TextStyle style)

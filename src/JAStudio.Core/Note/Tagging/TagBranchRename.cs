@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Note.Tagging;
 
@@ -87,7 +88,7 @@ public sealed class TagBranchRename
    }
 
    static string? WhyItCannotBeALevel(string typedLevel) =>
-      typedLevel.Contains(Tag.LevelSeparator)
+      typedLevel.ContainsOrdinal(Tag.LevelSeparator)
          ? $"A level can't contain {Tag.LevelSeparator}. Rename with parents moves a tag below other tags."
          : Tag.WhyItIsNotWellFormed(typedLevel);
 }

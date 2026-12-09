@@ -26,6 +26,7 @@
    <ItemGroup>
       <PackageReference Include="Compze.Must" />
       <PackageReference Include="Compze.xUnitBDD" />
+      <PackageReference Include="Compze.Internals.SystemCE" />
    </ItemGroup>
 
 </Project>

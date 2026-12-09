@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.LanguageServices.JanomeEx;
@@ -151,7 +152,7 @@ public class VocabNoteCompoundParts : TeventiveComponent<VocabNote, INoteTevent,
    {
       var question = Vocab.GetQuestion();
       var wordsWithin = EveryPartOf(question).Where(it => Vocab.Services.DictLookup.IsDictionaryOrCollectionWord(it)).ToList();
-      return [.. wordsWithin.Where(word => !wordsWithin.Any(longer => longer != word && longer.Contains(word)))];
+      return [.. wordsWithin.Where(word => !wordsWithin.Any(longer => longer != word && longer.ContainsOrdinal(word)))];
 
       static IEnumerable<string> EveryPartOf(string text) =>
          Enumerable.Range(0, text.Length)

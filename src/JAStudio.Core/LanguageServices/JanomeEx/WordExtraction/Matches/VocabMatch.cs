@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches.Requirements;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches.StateTests;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches.StateTests.Head;
@@ -153,7 +154,7 @@ public sealed class VocabMatch : Match
          //   form でください in 読んでください starts at ん, so a vocab card highlights んでください, but its form で下さい in 読んで下さい starts at で, so
          //   the card highlights で下さい: the same vocab, placed two ways. The same for えばいいものを's form ばよいものを in 断ればよいものを.
          //   Should the question's part before the form always be placed, or never?
-         if(lengthDiff != 0 && TokenizedForm != "" && Vocab.GetQuestion().Contains(TokenizedForm))
+         if(lengthDiff != 0 && TokenizedForm != "" && Vocab.GetQuestion().ContainsOrdinal(TokenizedForm))
          {
             return base.StartIndexInternal() - lengthDiff;
          }

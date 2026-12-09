@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Internals.Logging;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.UI.ViewModels;
 
@@ -59,7 +60,7 @@ partial class ReadingsMappingsDialogViewModel : ObservableObject
       var mappings = new Dictionary<string, string>();
       foreach(var line in lines)
       {
-         if(!line.Contains(':'))
+         if(!line.ContainsOrdinal(':'))
             continue;
 
          var parts = line.Split(':', 2);

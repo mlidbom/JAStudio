@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Configuration;
 
@@ -9,12 +10,12 @@ static class ReadingsMappingsParser
    {
       string ParseValuePart(string valuePart)
       {
-         if(valuePart.Contains("<read>"))
+         if(valuePart.ContainsOrdinal("<read>"))
          {
             return valuePart;
          }
 
-         if(valuePart.Contains(":"))
+         if(valuePart.ContainsOrdinal(':'))
          {
             var parts = valuePart.Split([':'], 2);
             return $"<read>{parts[0].Trim()}</read>{parts[1]}";
@@ -24,7 +25,7 @@ static class ReadingsMappingsParser
       }
 
       return mappingsString.Trim().Split('\n')
-                           .Where(line => line.Contains(":"))
+                           .Where(line => line.ContainsOrdinal(':'))
                            .Select(line => line.Split([':'], 2))
                            .ToDictionary(
                                parts => parts[0].Trim(),

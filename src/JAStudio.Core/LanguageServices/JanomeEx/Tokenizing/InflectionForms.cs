@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 
 // ReSharper disable UnusedMember.Global
 // ReSharper disable MemberCanBeInternal
@@ -26,7 +27,7 @@ public class InflectionForm(string name, string description)
       return false;
    }
 
-   public override int GetHashCode() => Name.GetHashCode();
+   public override int GetHashCode() => Name.GetHashcodeOrdinal();
 }
 
 public static class InflectionForms

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Specifications.Fixtures.BaseData.SampleData;
 
@@ -23,7 +24,7 @@ public class SentenceSpec : IEquatable<SentenceSpec>
    && other.Question == Question
    && other.Answer == Answer;
 
-   public override int GetHashCode() => Question.GetHashCode();
+   public override int GetHashCode() => Question.GetHashcodeOrdinal();
 
    public static readonly IReadOnlyList<SentenceSpec> TestSentenceList =
    [

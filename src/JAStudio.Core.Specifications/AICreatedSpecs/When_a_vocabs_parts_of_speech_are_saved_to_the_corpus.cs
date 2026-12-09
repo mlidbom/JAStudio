@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Text.Json;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -36,5 +37,5 @@ public class When_a_vocabs_parts_of_speech_are_saved_to_the_corpus : Specificati
       _serializer.DeserializeVocab(_json).PartsOfSpeech.All().Must().SequenceEqual([PartOfSpeech.GodanVerb, PartOfSpeech.Intransitive]);
 
    [XF] public void a_vocab_naming_a_part_of_speech_JAStudio_does_not_know_cannot_be_loaded() =>
-      Invoking(() => _serializer.DeserializeVocab(_json.Replace("\"intransitive\"", "\"intransitiv\""))).Must().Throw<ArgumentException>();
+      Invoking(() => _serializer.DeserializeVocab(_json.ReplaceOrdinal("\"intransitive\"", "\"intransitiv\""))).Must().Throw<ArgumentException>();
 }

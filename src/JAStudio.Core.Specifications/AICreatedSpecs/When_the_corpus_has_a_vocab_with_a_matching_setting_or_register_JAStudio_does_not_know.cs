@@ -1,5 +1,6 @@
 using System;
 using Compze.Contracts.Exceptions;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -36,7 +37,7 @@ public class When_the_corpus_has_a_vocab_with_a_matching_setting_or_register_JAS
       _json = _serializer.Serialize(vocabReference.Current);
    }
 
-   void ReadWith(string knownName, string unknownName) => _serializer.DeserializeVocab(_json.Replace($"\"{knownName}\"", $"\"{unknownName}\""));
+   void ReadWith(string knownName, string unknownName) => _serializer.DeserializeVocab(_json.ReplaceOrdinal($"\"{knownName}\"", $"\"{unknownName}\""));
 
    [XF] public void reading_it_with_an_unknown_require_forbid_rule_fails() => Invoking(() => ReadWith("dictionaryFormStart", "dictionaryFormStrat")).Must().Throw<ArgumentAssertionFailedException>();
    [XF] public void reading_it_with_an_unknown_fact_in_its_match_condition_fails() => Invoking(() => ReadWith("irrealis", "irealis")).Must().Throw<FormatException>();

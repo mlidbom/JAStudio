@@ -1,4 +1,5 @@
 using Compze.Contracts;
+using Compze.Internals.SystemCE;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
@@ -79,7 +80,7 @@ public class VocabNoteQuestion : TeventiveComponent<VocabNote, INoteTevent, Note
    /// <summary>Whether <paramref name="reference"/> names this vocab exactly, its <see cref="Disambiguation"/> included.</summary>
    public bool IsNamedBy(WordReference reference) => reference.Text == Text && reference.Disambiguation == Disambiguation;
 
-   public string WithoutNoiseCharacters => Text.Replace(Mine.VocabPrefixSuffixMarker, "");
+   public string WithoutNoiseCharacters => Text.ReplaceOrdinal(Mine.VocabPrefixSuffixMarker, "");
 
    public VocabStems Stems() => new(_vocab);
 
@@ -129,7 +130,7 @@ public class VocabNoteQuestion : TeventiveComponent<VocabNote, INoteTevent, Note
    internal VocabQuestionDto ToDto() => new() { Text = Text, Disambiguation = Disambiguation };
 
    static void AssertHasNoDisambiguationMarker(string text) =>
-      Contract.Argument.Assert(!text.Contains(DisambiguationMarker),
+      Contract.Argument.Assert(!text.ContainsOrdinal(DisambiguationMarker),
                                () => $"'{text}' contains '{DisambiguationMarker}', which separates a vocab's question from its disambiguation when other notes refer to it."
                                    + " The question and the disambiguation are set separately.");
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Storage.Dto;
 
 namespace JAStudio.Core.Note.Vocabulary;
@@ -89,7 +90,7 @@ public sealed record WordReference
    }
 
    static void AssertHasNoDisambiguationMarker(string text) =>
-      Contract.Argument.Assert(!text.Contains(VocabNoteQuestion.DisambiguationMarker),
+      Contract.Argument.Assert(!text.ContainsOrdinal(VocabNoteQuestion.DisambiguationMarker),
                                () => $"'{text}' contains '{VocabNoteQuestion.DisambiguationMarker}', which separates a word's text from its disambiguation."
                                    + " They are given separately.");
 

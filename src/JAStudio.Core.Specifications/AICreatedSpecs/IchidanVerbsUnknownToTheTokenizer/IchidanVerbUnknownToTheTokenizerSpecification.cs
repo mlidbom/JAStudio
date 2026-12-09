@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 
@@ -26,5 +27,5 @@ public abstract class IchidanVerbUnknownToTheTokenizerSpecification : IAIGenerat
    /// rewritten to be about the potential form unknown to it instead.
    /// </summary>
    protected static IReadOnlyList<string> AsIfAboutThePotentialFormUnknownToTheTokenizer(IEnumerable<string> descriptions) =>
-      [..descriptions.Select(it => it.Replace("泳", "磨"))];
+      [..descriptions.Select(it => it.ReplaceOrdinal("泳", "磨"))];
 }

@@ -1,4 +1,5 @@
 using System;
+using Compze.Internals.SystemCE;
 using Compze.Teventive;
 using JAStudio.Core.Note.Media;
 
@@ -35,5 +36,5 @@ public interface IHasTextToSpeechAudio : ITaggregate
    INoteReference<IHasTextToSpeechAudio> Reference();
 
    /// <summary><paramref name="question"/> as TTS should speak it, cleaned as HyperTTS cleaned it: without markup, and without <c>〜</c> and <c>|</c>.</summary>
-   static string SpeakableTextOf(string question) => StringExtensions.StripHtmlMarkup(question).Replace("〜", "").Replace("|", "").Trim();
+   static string SpeakableTextOf(string question) => StringExtensions.StripHtmlMarkup(question).ReplaceOrdinal("〜", "").ReplaceOrdinal("|", "").Trim();
 }

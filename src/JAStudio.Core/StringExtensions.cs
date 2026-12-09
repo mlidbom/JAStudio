@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core;
 
@@ -16,7 +17,7 @@ public static class StringExtensions
          return string.Empty;
       }
 
-      return HtmlTagRegex.Replace(input.Replace("&nbsp;", " "), string.Empty);
+      return HtmlTagRegex.Replace(input.ReplaceOrdinal("&nbsp;", " "), string.Empty);
    }
 
    public static IReadOnlyList<string> ExtractCommaSeparatedValues(string input)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json.Nodes;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using Compze.xUnitBDD;
@@ -50,14 +51,14 @@ public class When_the_collection_has_no_notes_to_use_yet() : McpServerSpecificat
       }
 
       [XF] public void reload_the_collection_runs_and_answers_with_the_failure_naming_the_file() =>
-         new { _theReload.IsError, Text = TextOf(_theReload) }.Must().Satisfy(it => it.IsError == true && it.Text.Contains(TheBrokenFile));
+         new { _theReload.IsError, Text = TextOf(_theReload) }.Must().Satisfy(it => it.IsError == true && it.Text.ContainsOrdinal(TheBrokenFile));
 
       [XF] public void search_notes_answers_with_an_error_saying_the_load_failed_naming_the_file() =>
          new { SearchEveryNote().IsError, Text = TextOf(SearchEveryNote()) }
-           .Must().Satisfy(it => it.IsError == true && it.Text.StartsWith("JAStudio's load of the collection failed", StringComparison.Ordinal) && it.Text.Contains(TheBrokenFile));
+           .Must().Satisfy(it => it.IsError == true && it.Text.StartsWith("JAStudio's load of the collection failed", StringComparison.Ordinal) && it.Text.ContainsOrdinal(TheBrokenFile));
 
       [XF] public void describe_collection_says_the_load_failed_naming_the_file() =>
-         DescribeTheCollection().WhyItHasNoNotesToUseYet.Must().Satisfy(it => it != null && it.Contains(TheBrokenFile));
+         DescribeTheCollection().WhyItHasNoNotesToUseYet.Must().Satisfy(it => it != null && it.ContainsOrdinal(TheBrokenFile));
    }
 
    public class once_a_load_has_succeeded : When_the_collection_has_no_notes_to_use_yet

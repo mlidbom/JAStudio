@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Compze.Internals.SystemCE;
 using JAStudio.UI.Menus;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 using System.Linq;
@@ -28,7 +29,7 @@ public class MenuSpecificationTests
       Assert.NotNull(menuSpec.Children);
       Assert.Equal(SpecMenuItemKind.Submenu, menuSpec.Kind);
 
-      var kanjiSubmenu = menuSpec.Children.FirstOrDefault(c => c.Name.Contains("Kanji"));
+      var kanjiSubmenu = menuSpec.Children.FirstOrDefault(c => c.Name.ContainsOrdinal("Kanji"));
       Assert.NotNull(kanjiSubmenu);
       Assert.Equal(SpecMenuItemKind.Submenu, kanjiSubmenu.Kind);
       Assert.Equal(3, kanjiSubmenu.Children.Count); // Kanji explosion, Kanshudo, Kanji map
@@ -43,7 +44,7 @@ public class MenuSpecificationTests
       // Act - Build menu and find the "Kanji explosion" action
       var menuSpec = WebSearchMenuBuilder.BuildWebSearchMenu(ShortcutFinger.Home3("Web"), () => searchText);
 
-      var kanjiSubmenu = menuSpec.Children.First(c => c.Name.Contains("Kanji"));
+      var kanjiSubmenu = menuSpec.Children.First(c => c.Name.ContainsOrdinal("Kanji"));
       var kanjiExplosionItem = kanjiSubmenu.Children.First();
 
       Assert.Equal("_u Kanji explosion", kanjiExplosionItem.Name); // ShortcutFinger.Home1("Kanji explosion")

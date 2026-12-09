@@ -33,6 +33,7 @@
       <PackageReference Include="Compze.xUnit" />
       <PackageReference Include="Compze.xUnitBDD" />
       <PackageReference Include="Compze.DependencyInjection.Microsoft" />
+      <PackageReference Include="Compze.Internals.SystemCE" />
    </ItemGroup>
 
 </Project>

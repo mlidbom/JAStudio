@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Unicode;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Reservoir.Sources.Subtitles;
 
@@ -37,7 +38,7 @@ public sealed partial class SubtitleFile
    SourceSentence? SentenceOrNone(ShownLine line) =>
       ReservoirSentenceText.CleanedFrom(line.Text) is {} text ? new SourceSentence(text, $"{Name} {line.StartTime}", Translation: null, AudioFile: null, ImageFile: null) : null;
 
-   IEnumerable<ShownLine> ShownLines() => Path.GetExtension(Name).ToLowerInvariant() == ".srt" ? SrtLines() : AssLines();
+   IEnumerable<ShownLine> ShownLines() => Path.GetExtension(Name).EqualsOrdinalIgnoreCase(".srt") ? SrtLines() : AssLines();
 
    /// <summary>An .srt file's blocks: a number, a row with the times, such as <c>00:01:02,345 --> 00:01:04,000</c>, and the rows of text.</summary>
    IEnumerable<ShownLine> SrtLines()

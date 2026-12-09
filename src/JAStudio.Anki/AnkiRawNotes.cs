@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using JAStudio.Anki.AnkisFunctions;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Importing;
@@ -46,7 +47,7 @@ public partial class AnkiRawNotes : IAnkiRawNotes
       var notesOfTheNoteType = $"\"{Builtin.Note}:{EscapedForAQuotedSearchTerm(profile.AnkiNoteType)}\"";
       return profile.AnkiSearch == "" ? notesOfTheNoteType : $"{notesOfTheNoteType} ({profile.AnkiSearch})";
 
-      static string EscapedForAQuotedSearchTerm(string text) => text.Replace(@"\", @"\\").Replace("\"", "\\\"").Replace("*", @"\*").Replace("_", @"\_");
+      static string EscapedForAQuotedSearchTerm(string text) => text.ReplaceOrdinal(@"\", @"\\").ReplaceOrdinal("\"", "\\\"").ReplaceOrdinal("*", @"\*").ReplaceOrdinal("_", @"\_");
    }
 
    static List<long> AnkiNoteIdsOf(IReadOnlyList<RawNote> rawNotes) => [.. rawNotes.Select(it => it.AnkiNoteId)];

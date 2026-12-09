@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 
 // ReSharper disable MemberHidesStaticFromOuterClass
 // ReSharper disable UnusedMember.Global
@@ -96,9 +97,9 @@ public class JNPartsOfSpeech
    public override string ToString() =>
       string.Concat(
          "1:" + KanaUtils.PadToLength(Level1.Japanese, 5),
-         "2:" + KanaUtils.PadToLength(Level2.Japanese.Replace("*", ""), 6),
-         "3:" + KanaUtils.PadToLength(Level3.Japanese.Replace("*", ""), 6),
-         "4:" + KanaUtils.PadToLength(Level4.Japanese.Replace("*", ""), 6)
+         "2:" + KanaUtils.PadToLength(Level2.Japanese.ReplaceOrdinal("*", ""), 6),
+         "3:" + KanaUtils.PadToLength(Level3.Japanese.ReplaceOrdinal("*", ""), 6),
+         "4:" + KanaUtils.PadToLength(Level4.Japanese.ReplaceOrdinal("*", ""), 6)
       );
 
    static void AddDescription(PartOfSpeechDescription desc)

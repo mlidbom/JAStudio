@@ -75,7 +75,7 @@ public sealed class DictEntry
       {
          var sense = Senses[senseIndex];
          var partsOfSpeech = _partsOfSpeechBySense[senseIndex];
-         var glosses = sense.Glosses.Select(g => g.Replace(" ", "-")).ToList();
+         var glosses = sense.Glosses.Select(g => g.ReplaceOrdinal(" ", "-")).ToList();
 
          if(partsOfSpeech.Any(it => it.IsAKindOfVerb))
          {
@@ -106,16 +106,16 @@ public sealed class DictEntry
       var defaultFormat = string.Join(" | ", Enumerable.Range(0, Senses.Count).Select(FormatSenseGlosses));
 
       if(IsToBeVerb())
-         return $"to-be: {defaultFormat.Replace("to-be:", "").Replace("{", "").Replace("}", "")}";
+         return $"to-be: {defaultFormat.ReplaceOrdinal("to-be:", "").ReplaceOrdinal("{", "").ReplaceOrdinal("}", "")}";
 
       if(IsTransitiveVerb())
-         return $"to{{}} {defaultFormat.Replace("to{}", "").Replace("{", "").Replace("}", "")}";
+         return $"to{{}} {defaultFormat.ReplaceOrdinal("to{}", "").ReplaceOrdinal("{", "").ReplaceOrdinal("}", "")}";
 
       if(IsIntransitiveVerb())
       {
-         if(defaultFormat.Contains("to-be:"))
-            return $"to: {defaultFormat.Replace("to-be:", "be-").Replace("to:", "")}";
-         return $"to: {defaultFormat.Replace("to:", "").Replace("{", "").Replace("}", "")}";
+         if(defaultFormat.ContainsOrdinal("to-be:"))
+            return $"to: {defaultFormat.ReplaceOrdinal("to-be:", "be-").ReplaceOrdinal("to:", "")}";
+         return $"to: {defaultFormat.ReplaceOrdinal("to:", "").ReplaceOrdinal("{", "").ReplaceOrdinal("}", "")}";
       }
 
       return defaultFormat;

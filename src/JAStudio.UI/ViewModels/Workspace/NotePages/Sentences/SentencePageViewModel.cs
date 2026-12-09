@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
+using Compze.Internals.SystemCE;
 using JAStudio.Core;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -78,7 +79,7 @@ sealed partial class SentencePageViewModel : NotePageViewModel
              row.IsTheSameWord);
 
       string QuestionAsShown(string question) =>
-         isInEditMode ? question.Replace(SentenceQuestionField.WordBreakTag, ShownWordBreakTag) : question;
+         isInEditMode ? question.ReplaceOrdinal(SentenceQuestionField.WordBreakTag, ShownWordBreakTag) : question;
    }
 
    /// <summary>A word break tag in the question, shown in edit mode, as the cards show it: in the bold colour.</summary>

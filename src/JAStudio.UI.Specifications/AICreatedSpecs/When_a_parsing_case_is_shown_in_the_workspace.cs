@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Batches;
@@ -59,7 +60,7 @@ public class When_a_parsing_case_is_shown_in_the_workspace : SpecificationUsingA
    string[] TheParsingCaseMenu =>
       [.. new SentenceNoteMenus(GetService<Core.TemporaryServiceLocator>()).BuildNoteActionsMenuSpec("Sentence", _sentence)
                                                                               .Children.Single(it => it.Name.EndsWith("Parsing case", StringComparison.Ordinal))
-                                                                              .Children.Select(it => it.Name[(it.Name.IndexOf(' ') + 1)..])];
+                                                                              .Children.Select(it => it.Name[(it.Name.IndexOfOrdinal(' ') + 1)..])];
 
    TextFieldEditorViewModel EditorField(string label) => TheEditor.ParsingCase.Fields.Single(it => it.Label == label);
 

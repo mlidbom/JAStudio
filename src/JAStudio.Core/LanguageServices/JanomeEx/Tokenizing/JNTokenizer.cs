@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using MeCab;
 
 namespace JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
@@ -37,11 +38,11 @@ public sealed class JNTokenizer
    {
       // The tokenizer does not fully understand that invisible spaces are word separators,
       // so we replace them with a sentinel token since they are not anything that should need to be parsed
-      var tokenizerInput = text.Replace(StringExtensions.InvisibleSpace.ToString(), JNToken.SplitterTokenText);
+      var tokenizerInput = text.ReplaceOrdinal(StringExtensions.InvisibleSpace.ToString(), JNToken.SplitterTokenText);
 
       foreach(var character in CharactersThatMayConfuseTokenizerSoWeReplaceThemWithOrdinaryFullWidthSpaces)
       {
-         tokenizerInput = tokenizerInput.Replace(character, "　");
+         tokenizerInput = tokenizerInput.ReplaceOrdinal(character, "　");
       }
 
       return tokenizerInput;
@@ -108,5 +109,5 @@ public sealed class JNTokenizer
       index < features.Length ? features[index] : "";
 
    static string Sanitize(string? value) =>
-      string.IsNullOrEmpty(value) ? "" : value.Replace("\n", " ").Replace("\r", " ");
+      string.IsNullOrEmpty(value) ? "" : value.ReplaceOrdinal("\n", " ").ReplaceOrdinal("\r", " ");
 }

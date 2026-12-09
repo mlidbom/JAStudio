@@ -237,8 +237,8 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
       {
          if(tag.Name.StartsWithOrdinal(Tagging.Tags.PriorityFolder))
          {
-            if(tag.Name.Contains("high")) tags.Add("high_priority");
-            if(tag.Name.Contains("low")) tags.Add("low_priority");
+            if(tag.Name.ContainsOrdinal("high")) tags.Add("high_priority");
+            if(tag.Name.ContainsOrdinal("low")) tags.Add("low_priority");
          }
       }
 

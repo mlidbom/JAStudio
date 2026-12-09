@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary;
 
@@ -23,7 +24,7 @@ public static class VocabNoteSorting
                   .ThenBy(it => it.GetQuestion())
       ];
 
-      int PreferVocabWithKanji(VocabNote vocab) => preferredKanji == null || vocab.GetQuestion().Contains(preferredKanji) ? 0 : 1;
+      int PreferVocabWithKanji(VocabNote vocab) => preferredKanji == null || vocab.GetQuestion().ContainsOrdinal(preferredKanji) ? 0 : 1;
 
       int PreferPrimaryVocabInOrder(VocabNote vocab)
       {

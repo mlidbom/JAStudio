@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note.Search;
@@ -25,5 +26,5 @@ public class When_listing_the_tools : McpServerSpecification
       PropertiesTheDescriptionOfSearchNotesDoesNotName(NoteProperties.EveryTrueOrFalseProperty).Must().BeEmpty();
 
    List<string> PropertiesTheDescriptionOfSearchNotesDoesNotName(IEnumerable<NoteProperty> properties) =>
-      [.. properties.Select(it => it.Name).Where(name => !DescriptionOf("search_notes").Contains($"\"{name}\""))];
+      [.. properties.Select(it => it.Name).Where(name => !DescriptionOf("search_notes").ContainsOrdinal($"\"{name}\""))];
 }

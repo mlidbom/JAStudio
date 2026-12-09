@@ -46,7 +46,8 @@ sealed class Mp3GainComparison
    static List<string> FilesFrom(string media, int filesPerFolder) =>
    [
       ..Directory.GetDirectories(media)
-                 .Where(repository => !Path.GetFileName(repository).StartsWith('.'))
+                 //todo:compze: StringCE has no StartsWithOrdinal(char): use it here once it has, and reference Compze.Internals.SystemCE.
+                 .Where(repository => !Path.GetFileName(repository).StartsWith('.', StringComparison.Ordinal))
                  .SelectMany(Directory.GetDirectories)
                  .Order(StringComparer.Ordinal)
                  .SelectMany(folder =>

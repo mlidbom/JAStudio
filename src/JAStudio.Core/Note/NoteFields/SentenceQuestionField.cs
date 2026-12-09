@@ -1,3 +1,4 @@
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Sentences;
 
 namespace JAStudio.Core.Note.NoteFields;
@@ -18,9 +19,9 @@ public class SentenceQuestionField
 
    public string WithInvisibleSpace() =>
       StringExtensions.StripHtmlMarkup(
-         SentenceQuestionFieldRawValue().Replace(WordBreakTag, StringExtensions.InvisibleSpace.ToString()));
+         SentenceQuestionFieldRawValue().ReplaceOrdinal(WordBreakTag, StringExtensions.InvisibleSpace.ToString()));
 
-   public string WithoutInvisibleSpace() => WithInvisibleSpace().Replace(StringExtensions.InvisibleSpace.ToString(), string.Empty);
+   public string WithoutInvisibleSpace() => WithInvisibleSpace().ReplaceOrdinal(StringExtensions.InvisibleSpace.ToString(), string.Empty);
 
    public void SplitTokenWithWordBreakTag(string section)
    {
@@ -31,7 +32,7 @@ public class SentenceQuestionField
 
       var rawValue = SentenceQuestionFieldRawValue();
       var newSection = $"{section[0]}{WordBreakTag}{section.Substring(1)}";
-      var newValue = rawValue.Replace(section, newSection);
+      var newValue = rawValue.ReplaceOrdinal(section, newSection);
 
       if(_sentence.CorpusQuestion is not "")
       {

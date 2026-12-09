@@ -212,7 +212,7 @@ public class LocalNoteUpdater
       }
 
       return vocabReading.Length >= 2
-                ? vocabReading.Substring(1, vocabReading.Length - 2).Contains(kanjiReading)
+                ? vocabReading.Substring(1, vocabReading.Length - 2).ContainsOrdinal(kanjiReading)
                 : kanjiReading == "";
    }
 

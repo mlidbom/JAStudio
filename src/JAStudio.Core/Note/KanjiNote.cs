@@ -154,17 +154,17 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       SetCorpusAnswer(WrittenAsTheCorpusWritesAKanjisAnswers(SourceData.Answer));
 
       static string WrittenAsTheCorpusWritesAKanjisAnswers(string sourceAnswer) =>
-         sourceAnswer.Replace("<", "|")
-                     .Replace(">", "|")
-                     .Replace("[", "|")
-                     .Replace("]", "|")
+         sourceAnswer.ReplaceOrdinal("<", "|")
+                     .ReplaceOrdinal(">", "|")
+                     .ReplaceOrdinal("[", "|")
+                     .ReplaceOrdinal("]", "|")
                      .ToLowerInvariant()
-                     .Replace("||", "|")
-                     .Replace("||", "|")
-                     .Replace("||", "|")
-                     .Replace(", ", "|")
-                     .Replace(" ", "-")
-                     .Replace("-|-", " | ")
+                     .ReplaceOrdinal("||", "|")
+                     .ReplaceOrdinal("||", "|")
+                     .ReplaceOrdinal("||", "|")
+                     .ReplaceOrdinal(", ", "|")
+                     .ReplaceOrdinal(" ", "-")
+                     .ReplaceOrdinal("-|-", " | ")
                      .Trim('|');
    }
 
@@ -218,7 +218,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    {
       get
       {
-         var radicalMeaningMatch = AnyWordPattern.Match(AnswerText.Replace("{", "").Replace("}", ""));
+         var radicalMeaningMatch = AnyWordPattern.Match(AnswerText.ReplaceOrdinal("{", "").ReplaceOrdinal("}", ""));
          return radicalMeaningMatch.Success ? radicalMeaningMatch.Groups[0].Value : "";
       }
    }
@@ -231,7 +231,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
          {
             var radicalMeaningMatch = ParenthesizedWordPattern.Match(AnswerText);
             return radicalMeaningMatch.Success
-                      ? radicalMeaningMatch.Groups[0].Value.Replace("(", "").Replace(")", "")
+                      ? radicalMeaningMatch.Groups[0].Value.ReplaceOrdinal("(", "").ReplaceOrdinal(")", "")
                       : "";
          }
 
@@ -261,7 +261,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
          {
             if(ReadingInVocabReading(kanjiReading, vocabReading, vocabForm))
             {
-               result.Add(vocabReading.Replace(kanjiReading, PrimaryReading(kanjiReading)));
+               result.Add(vocabReading.ReplaceOrdinal(kanjiReading, PrimaryReading(kanjiReading)));
                found = true;
                break;
             }
@@ -273,7 +273,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
             {
                if(ReadingInVocabReading(kanjiReading, vocabReading, vocabForm))
                {
-                  result.Add(vocabReading.Replace(kanjiReading, SecondaryReading(kanjiReading)));
+                  result.Add(vocabReading.ReplaceOrdinal(kanjiReading, SecondaryReading(kanjiReading)));
                   found = true;
                   break;
                }
@@ -294,7 +294,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       vocabForm = vocabForm.StripHtmlAndBracketMarkupAndNoiseCharacters();
 
       var coveringReadings = Readings.AllKana()
-                            .Where(r => kanjiReading != r && r.Contains(kanjiReading))
+                            .Where(r => kanjiReading != r && r.ContainsOrdinal(kanjiReading))
                             .ToList();
 
       if(coveringReadings.Any(coveringReading => ReadingInVocabReading(coveringReading, vocabReading, vocabForm)))
@@ -313,7 +313,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       }
 
       return vocabReading.Length >= 2
-                ? vocabReading.Substring(1, vocabReading.Length - 2).Contains(kanjiReading)
+                ? vocabReading.Substring(1, vocabReading.Length - 2).ContainsOrdinal(kanjiReading)
                 : kanjiReading == "";
    }
 

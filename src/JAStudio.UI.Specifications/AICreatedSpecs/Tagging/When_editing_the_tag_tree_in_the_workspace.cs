@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -182,7 +183,7 @@ public class When_editing_the_tag_tree_in_the_workspace : SpecificationUsingAWor
    }
 
    static List<bool> WhetherRenameRenameWithParentsAndDeleteAreEnabled(List<SpecMenuItem> menu) =>
-      [..menu.Where(it => it.Name.Contains("Rename") || it.Name.Contains("Delete")).Select(it => it.IsEnabled)];
+      [..menu.Where(it => it.Name.ContainsOrdinal("Rename") || it.Name.ContainsOrdinal("Delete")).Select(it => it.IsEnabled)];
 
    public class the_menu_of_the_line_of_a_branch_holding_a_tag_jastudio_maintains : When_editing_the_tag_tree_in_the_workspace
    {

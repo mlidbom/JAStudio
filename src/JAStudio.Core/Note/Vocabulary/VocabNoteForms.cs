@@ -184,7 +184,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
       }
    }
 
-   static string StripNoiseCharacters(string input) => input.Replace(Mine.VocabPrefixSuffixMarker, "");
+   static string StripNoiseCharacters(string input) => input.ReplaceOrdinal(Mine.VocabPrefixSuffixMarker, "");
 
    /// <summary>
    /// Replaces the entered forms with <paramref name="forms"/>, dropping the question, which is a form anyway,<br/>

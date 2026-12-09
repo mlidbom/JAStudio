@@ -1,3 +1,4 @@
+using System;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Compze.DependencyInjection.Abstractions;
@@ -35,7 +36,7 @@ public class CardServerTests : IAsyncLifetime
       response.EnsureSuccessStatusCode();
 
       var html = await response.Content.ReadAsStringAsync();
-      Assert.Contains("JAStudio", html);
+      Assert.Contains("JAStudio", html, StringComparison.Ordinal);
    }
 
    [Fact]

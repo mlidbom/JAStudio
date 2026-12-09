@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.Contracts.Exceptions;
 using Compze.xUnitBDD;
@@ -73,7 +74,7 @@ public class When_a_deck_is_imported_into_the_reservoir : IAIGeneratedSpec, IDis
    [XF] public void each_notes_line_has_an_id_of_its_own() => NoteLines().Select(it => it.GetProperty("id").GetGuid()).Distinct().Count().Must().Be(2);
 
    [XF] public void its_lines_end_with_a_line_feed_alone_on_every_platform() =>
-      new[] { "deck.json", "notes.jsonl" }.Must().Satisfy(files => !files.Any(it => File.ReadAllText(Path.Combine(_deckFolder.FullName, it)).Contains('\r')));
+      new[] { "deck.json", "notes.jsonl" }.Must().Satisfy(files => !files.Any(it => File.ReadAllText(Path.Combine(_deckFolder.FullName, it)).ContainsOrdinal('\r')));
 
    [XF] public void the_deck_is_imported_already_for_a_later_run() => ImporterInto("text").HasImported(_package).Must().BeTrue();
 

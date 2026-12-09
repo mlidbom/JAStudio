@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Contracts;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 
@@ -93,5 +94,5 @@ public sealed record PartOfSpeechIs : Condition<IAnalysisToken>
 
    public bool Equals(PartOfSpeechIs? other) => other is not null && JapaneseLevels == other.JapaneseLevels;
 
-   public override int GetHashCode() => JapaneseLevels.GetHashCode();
+   public override int GetHashCode() => JapaneseLevels.GetHashcodeOrdinal();
 }

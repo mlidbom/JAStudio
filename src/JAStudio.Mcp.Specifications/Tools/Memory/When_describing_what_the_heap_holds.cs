@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Mcp.Tools.Memory.Heap;
@@ -41,7 +42,7 @@ public class When_describing_what_the_heap_holds : McpServerSpecification
    public When_describing_what_the_heap_holds() =>
       _description = ResultOf<WhatTheHeapHolds>(CallTool("describe_what_the_heap_holds", new Dictionary<string, object?> { ["typesNamed"] = nameof(ObjectCountedOnTheHeap), ["maxRepeatedStringsListed"] = 1000 }));
 
-   [XF] public void it_lists_only_the_types_whose_name_contains_the_text_given() => _description.TypesTakingTheMost.Select(it => it.Type).Must().Satisfy(types => types.All(type => type.Contains(nameof(ObjectCountedOnTheHeap))));
+   [XF] public void it_lists_only_the_types_whose_name_contains_the_text_given() => _description.TypesTakingTheMost.Select(it => it.Type).Must().Satisfy(types => types.All(type => type.ContainsOrdinal(nameof(ObjectCountedOnTheHeap))));
    //bug: failed in one of three runs of the whole suite on 2026-11-16, and passed alone and in the next run of the whole suite. The quiet test
    //   output didn't say what it counted.
    /// <remarks>

@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Text.RegularExpressions;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Note.Search.TextProperties;
 
@@ -30,7 +31,7 @@ public sealed record TextMatchesWildcards : TextMatch
    /// <summary>Equal when the patterns are, whatever the compiled <see cref="Regex"/> objects are.</summary>
    public bool Equals(TextMatchesWildcards? other) => other is not null && Pattern == other.Pattern;
 
-   public override int GetHashCode() => Pattern.GetHashCode();
+   public override int GetHashCode() => Pattern.GetHashcodeOrdinal();
 
    static string RegexMatchingTheWholeTextLike(string pattern) => $"^{string.Concat(pattern.Select(RegexFor))}$";
 

@@ -45,7 +45,8 @@ public class GitCommandLine
             continue;
          }
 
-         var size = int.Parse(header[(header.LastIndexOf(' ') + 1)..], CultureInfo.InvariantCulture);
+         //todo:compze: StringCE has no LastIndexOfOrdinal(char): use it here once it has.
+         var size = int.Parse(header[(header.LastIndexOf(' ', StringComparison.Ordinal) + 1)..], CultureInfo.InvariantCulture);
          contents.Add(Utf8WithoutByteOrderMark.GetString(output, position, size));
          position += size + 1;
       }

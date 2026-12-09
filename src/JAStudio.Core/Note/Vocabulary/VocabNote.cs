@@ -4,6 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Contracts;
+using Compze.Internals.SystemCE;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
 using Compze.Teventive.Taggregates.BaseClasses;
@@ -265,9 +266,9 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
       SetCorpusAnswer(WrittenAsTheCorpusWritesAVocabsAnswers(SourceData.Answer));
 
       static string WrittenAsTheCorpusWritesAVocabsAnswers(string sourceAnswer) =>
-         sourceAnswer.Replace(" SOURCE", "")
-                     .Replace(", ", "/")
-                     .Replace(" ", "-")
+         sourceAnswer.ReplaceOrdinal(" SOURCE", "")
+                     .ReplaceOrdinal(", ", "/")
+                     .ReplaceOrdinal(" ", "-")
                      .ToLowerInvariant()
                      .StripHtmlAndBracketMarkupAndNoiseCharacters();
    }
