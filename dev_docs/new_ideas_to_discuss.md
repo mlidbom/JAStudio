@@ -92,3 +92,11 @@ piece of code, or that would otherwise be lost in a long response.
     is, or whether JAStudio's own vocab treats the ichidan verb as a word of its own.
   - **An ichidan verb's stem before 、 taken for a godan imperative:** 休日などを含め、 as 含む + え, and 仕事を終え、 and
     それを終え as 終う + え. Imperatives before 、 do occur (待て、), so it needs care.
+- **(Claude, 2026-12-09) Interpolated strings format numbers in the current culture, and no rule flags them.** CA1305
+  flags `int.ToString()` and `StringBuilder.Append($"…")` without a culture, but not `$"…"` itself. About 20
+  interpolations format a number, such as `{seconds:F1}` or `{count:N0}`, and on Magnus's machine, whose culture is
+  en-SE, they write `1,5` and `1 234` (a no-break space), also into logs, the MCP server's answers and the headless
+  JAStudio's console, where the invariant `1.5` and `1,234` are meant. Each could say its culture, as
+  `string.Create(CultureInfo.InvariantCulture, $"…")` or `FormattableString.Invariant($"…")` do, and an analyzer that
+  flags culture-sensitive interpolation, if one fits, would keep new ones from coming in. I haven't checked which
+  analyzer packages have such a rule.
