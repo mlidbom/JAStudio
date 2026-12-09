@@ -43,7 +43,7 @@ public sealed class JAStudioIdentity : IEquatable<JAStudioIdentity>
       {
          JAStudioHost.Standalone => "the standalone JAStudio",
          JAStudioHost.Headless => "a headless JAStudio",
-         _ => throw new ArgumentOutOfRangeException(nameof(Host), Host, "A host this build doesn't know.")
+         _ => $"a JAStudio in a host this build doesn't know, {Host},"
       }} on the corpus checkout {CorpusCheckout.FullName}";
 
    static string PathOf(DirectoryInfo folder) => Path.TrimEndingDirectorySeparator(folder.FullName);
