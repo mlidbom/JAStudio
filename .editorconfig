@@ -55,9 +55,6 @@ dotnet_diagnostic.CA1303.severity = none # Do not pass literals as localized par
 dotnet_diagnostic.CA1820.severity = none # Test for empty strings using string length: a nano-optimization, off for the reason CA1860 is.
 dotnet_diagnostic.CA1845.severity = none # Use span-based string.Concat: a nano-optimization, off for the reason CA1860 is.
 
-#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic f500bc6e8d41449f8dcb13da8a8daca8)
-dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase: JAStudio lowercases file extensions, HTML names, romaji, key gestures and the voice gender it stores, none in a script that loses letters to lowercasing.
-
 #Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic 9f2330840e9d44539dec4f5e5525403b)
 dotnet_diagnostic.CA1826.severity = none # Do not use Enumerable methods on indexable collections: FirstOrDefault() reads better than indexing a list after checking its count, and the difference is a nano-optimization, off for the reason CA1860 is.
 

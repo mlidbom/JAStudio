@@ -1,4 +1,5 @@
 using System;
+using Compze.Internals.SystemCE;
 using Mp3LoudnessNormalization;
 
 namespace JAStudio.TextToSpeech;
@@ -13,7 +14,7 @@ public sealed record SynthesizedSpeech(string Text, TextToSpeechVoice Voice, Rea
    /// A new file name for keeping this speech, unique in the media layer and in Anki's media folder, which recognize files by name alone,<br/>
    /// and naming the voice, such as <c>jastudio-tts-azure-daichi-dragonhdomnilatestneural-3f2a….mp3</c>.
    /// </summary>
-   public string UniqueFileName() => $"jastudio-tts-{Voice.Provider.Name}-{Voice.ShortName.Replace(':', '-')}-{Guid.NewGuid():N}.mp3".ToLowerInvariant();
+   public string UniqueFileName() => $"jastudio-tts-{Voice.Provider.Name}-{Voice.ShortName.Replace(':', '-')}-{Guid.NewGuid():N}.mp3".ToLowerInvariantIntentional();
 
    /// <summary>
    /// This speech brought to ReplayGain's reference loudness without re-encoding it, as <c>mp3gain /r /c</c> would bring it (<see cref="Mp3File.NormalizedToTheReplayGainReference"/>):<br/>

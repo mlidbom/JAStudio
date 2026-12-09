@@ -31,6 +31,14 @@ public class When_reading_a_notes_markup_into_styled_text : IAIGeneratedSpec
          _text.Runs.Must().SequenceEqual([new StyledRun("やっと", TextStyle.Plain), new StyledRun("会えた", TextStyle.Bold), new StyledRun("。", TextStyle.Plain)]);
    }
 
+   public class with_a_bold_word_whose_tag_is_written_in_upper_case : When_reading_a_notes_markup_into_styled_text
+   {
+      public with_a_bold_word_whose_tag_is_written_in_upper_case() => Read("やっと<B>会えた</B>。");
+
+      [XF] public void the_bold_word_is_a_run_of_its_own() =>
+         _text.Runs.Must().SequenceEqual([new StyledRun("やっと", TextStyle.Plain), new StyledRun("会えた", TextStyle.Bold), new StyledRun("。", TextStyle.Plain)]);
+   }
+
    public class with_a_kanji_tag_inside_a_bold_word : When_reading_a_notes_markup_into_styled_text
    {
       public with_a_kanji_tag_inside_a_bold_word() => Read("<b>the <kanji>山</kanji></b>");

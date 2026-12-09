@@ -1,4 +1,5 @@
 using Avalonia.Input;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.UI.Shortcuts;
 
 namespace JAStudio.UI.Views.Workspace;
@@ -15,6 +16,6 @@ static class NoteViewKeyGesture
          ? (keyPressed.KeyModifiers.HasFlag(KeyModifiers.Control) ? "Ctrl+" : "")
          + (keyPressed.KeyModifiers.HasFlag(KeyModifiers.Shift) ? "Shift+" : "")
          + (keyPressed.KeyModifiers.HasFlag(KeyModifiers.Alt) ? "Alt+" : "")
-         + keySymbol.ToLowerInvariant()
+         + keySymbol.ToLowerInvariantIntentional()
          : null;
 }

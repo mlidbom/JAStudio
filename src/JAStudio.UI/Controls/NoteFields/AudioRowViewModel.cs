@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
+using Compze.Internals.SystemCE;
 using JAStudio.Audio;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Storage.Media;
@@ -52,5 +53,5 @@ partial class AudioRowViewModel
    [RelayCommand] void Remove() => _remove(_audio);
 
    IEnumerable<string?> FactsAboutTheAudio() =>
-      [_audio.IsTextToSpeech ? "TTS" : "recording", _audio.TextToSpeechVoice, _audio.VoiceGender?.ToString().ToLowerInvariant(), _audio.IsOurs ? "ours" : null];
+      [_audio.IsTextToSpeech ? "TTS" : "recording", _audio.TextToSpeechVoice, _audio.VoiceGender?.ToString().ToLowerInvariantIntentional(), _audio.IsOurs ? "ours" : null];
 }

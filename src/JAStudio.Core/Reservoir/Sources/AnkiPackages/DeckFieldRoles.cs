@@ -115,7 +115,8 @@ public sealed class DeckFieldRoles
 
    /// <summary>The one of <paramref name="candidates"/> named first in <paramref name="knownNames"/>, whatever the case, or none when none is named so.</summary>
    static FieldContents? TheFirstOfTheKnownNames(IEnumerable<FieldContents> candidates, string[] knownNames) =>
-      candidates.Where(it => knownNames.Contains(it.Name.ToLowerInvariant())).MinBy(it => Array.IndexOf(knownNames, it.Name.ToLowerInvariant()));
+      candidates.Where(it => knownNames.Contains(it.Name, StringComparer.OrdinalIgnoreCase))
+                .MinBy(it => Array.FindIndex(knownNames, knownName => knownName.EqualsOrdinalIgnoreCase(it.Name)));
 
    /// <summary>The one of <paramref name="candidates"/> likeliest to hold the sentences: the more Japanese, and the longer up to a sentence's length, the likelier.</summary>
    static FieldContents? TheLikeliestToHoldTheSentences(IEnumerable<FieldContents> candidates) => candidates.MaxBy(it => it.JapaneseShare + Math.Min(it.AverageTextLength, 40) / 400.0);

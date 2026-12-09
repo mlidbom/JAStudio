@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.LanguageServices;
 
@@ -30,7 +31,7 @@ public static class HepburnRomajiToKana
    static string ConvertRomaji(string input, bool hiragana)
    {
       var result = new StringBuilder(input.Length);
-      var lower = input.ToLowerInvariant();
+      var lower = input.ToLowerInvariantIntentional();
       var i = 0;
 
       while(i < lower.Length)

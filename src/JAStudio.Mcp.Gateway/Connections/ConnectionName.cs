@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Internals.SystemCE;
 using Compze.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 
@@ -55,7 +56,7 @@ sealed partial record ConnectionName
    static bool IsAGitCheckout(DirectoryInfo folder) => Path.Exists(Path.Combine(folder.FullName, ".git"));
 
    /// <summary><paramref name="name"/> in lower case, with every run of characters a tool's name can't have, such as <c>/</c> in a branch's name, as one <c>-</c>.</summary>
-   static string AsPartOfAToolsName(string name) => CharactersAToolsNameCannotHave().Replace(name.ToLowerInvariant(), "-");
+   static string AsPartOfAToolsName(string name) => CharactersAToolsNameCannotHave().Replace(name.ToLowerInvariantIntentional(), "-");
 
    [GeneratedRegex("[^a-z0-9_-]+")]
    private static partial Regex CharactersAToolsNameCannotHave();

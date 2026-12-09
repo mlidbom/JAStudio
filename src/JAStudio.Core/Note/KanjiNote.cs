@@ -158,7 +158,7 @@ public sealed class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
                      .ReplaceOrdinal(">", "|")
                      .ReplaceOrdinal("[", "|")
                      .ReplaceOrdinal("]", "|")
-                     .ToLowerInvariant()
+                     .ToLowerInvariantIntentional()
                      .ReplaceOrdinal("||", "|")
                      .ReplaceOrdinal("||", "|")
                      .ReplaceOrdinal("||", "|")

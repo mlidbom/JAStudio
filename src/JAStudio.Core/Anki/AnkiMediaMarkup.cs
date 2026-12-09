@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -52,8 +53,8 @@ public static partial class AnkiMediaMarkup
    static ImageReference? ImageDescribedBy(string attributes)
    {
       var attributeValuesByName = Attribute().Matches(attributes)
-                                             .DistinctBy(it => it.Groups["name"].Value.ToLowerInvariant())
-                                             .ToDictionary(it => it.Groups["name"].Value.ToLowerInvariant(), it => WebUtility.HtmlDecode(it.Groups["value"].Value));
+                                             .DistinctBy(it => it.Groups["name"].Value, StringComparer.OrdinalIgnoreCase)
+                                             .ToDictionary(it => it.Groups["name"].Value, it => WebUtility.HtmlDecode(it.Groups["value"].Value), StringComparer.OrdinalIgnoreCase);
       return attributeValuesByName.GetValueOrDefault("src")?.Trim() is { Length: > 0 } fileName
                 ? new ImageReference(fileName) { AltText = attributeValuesByName.GetValueOrDefault("alt") }
                 : null;

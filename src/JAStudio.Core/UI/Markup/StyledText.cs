@@ -68,7 +68,7 @@ public sealed class StyledText
 
       void AddTheElement(HtmlNode element, TextStyle style)
       {
-         var name = element.Name.ToLowerInvariant();
+         var name = element.Name; // HtmlAgilityPack gives an element's name in lower case, however the markup writes it.
          if(ElementsShowingNoText.Contains(name)) return;
 
          if(name == "br")

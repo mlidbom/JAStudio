@@ -29,7 +29,7 @@ public sealed partial class SubtitleFile
    public string Name { get; }
 
    /// <summary>Whether <paramref name="fileName"/> names a subtitle file of a format this reads.</summary>
-   public static bool IsOne(string fileName) => Extensions.Contains(Path.GetExtension(fileName).ToLowerInvariant());
+   public static bool IsOne(string fileName) => Extensions.Contains(Path.GetExtension(fileName), StringComparer.OrdinalIgnoreCase);
 
    /// <summary>The sentences the file shows, each line that's Japanese, read as they're enumerated.</summary>
    public IEnumerable<SourceSentence> Sentences() => ShownLines().Select(SentenceOrNone).OfType<SourceSentence>();

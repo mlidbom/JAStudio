@@ -270,7 +270,7 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
          sourceAnswer.ReplaceOrdinal(" SOURCE", "")
                      .ReplaceOrdinal(", ", "/")
                      .ReplaceOrdinal(" ", "-")
-                     .ToLowerInvariant()
+                     .ToLowerInvariantIntentional()
                      .StripHtmlAndBracketMarkupAndNoiseCharacters();
    }
 

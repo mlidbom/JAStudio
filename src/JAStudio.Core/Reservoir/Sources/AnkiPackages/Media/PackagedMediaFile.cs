@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Reservoir.Sources.AnkiPackages.Media;
 
@@ -9,7 +10,7 @@ namespace JAStudio.Core.Reservoir.Sources.AnkiPackages.Media;
 public sealed record PackagedMediaFile(string Name, ReadOnlyMemory<byte> Content)
 {
    /// <summary>The extension of the file's name, lowercase, such as <c>.mp3</c>.</summary>
-   public string Extension => Path.GetExtension(Name).ToLowerInvariant();
+   public string Extension => Path.GetExtension(Name).ToLowerInvariantIntentional();
 
    /// <summary>Whether the file is an MP3, by its name's extension.</summary>
    public bool IsAnMp3 => Extension == ".mp3";

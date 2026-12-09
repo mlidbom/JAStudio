@@ -55,7 +55,10 @@ public class When_browsing_the_tag_tree : SpecificationStartingWithAnEmptyCollec
    static TagTreeNode TheOneNamed(string level, IReadOnlyList<TagTreeNode> nodes) =>
       nodes.SingleOrDefault(it => it.LastLevel.EqualsOrdinalIgnoreCase(level)) ?? throw new InvalidOperationException($"No node is named {level}.");
 
-   static List<string> LastLevelsOf(IReadOnlyList<TagTreeNode> nodes) => [..nodes.Select(it => it.LastLevel.ToLowerInvariant())];
+   static List<string> LastLevelsOf(IReadOnlyList<TagTreeNode> nodes) => [..nodes.Select(it => it.LastLevel)];
+
+   /// <summary>How the levels are compared: the tree spells paths that differ only in case, <c>source</c> and <c>Source</c>, as the first note found spells them.</summary>
+   static readonly StringComparer IgnoringCase = StringComparer.OrdinalIgnoreCase;
 
    public class as_computed_from_the_notes : When_browsing_the_tag_tree
    {
@@ -66,11 +69,11 @@ public class When_browsing_the_tag_tree : SpecificationStartingWithAnEmptyCollec
       TagTreeNode NodeAt(params string[] levels) => NodeAt(_tree.TopLevel, levels);
 
       [XF] public void the_top_level_holds_each_first_level_once_even_when_spelled_in_another_case() =>
-         LastLevelsOf(_tree.TopLevel).Order(StringComparer.Ordinal).Must().SequenceEqual(["-", "source"]);
+         LastLevelsOf(_tree.TopLevel).Order(StringComparer.Ordinal).Must().Satisfy(it => it.SequenceEqual(["-", "source"], IgnoringCase));
 
-      [XF] public void a_node_holds_the_paths_one_level_below_it() => LastLevelsOf(NodeAt("source").Children).Must().SequenceEqual(["anime", "kanken", "wani"]);
+      [XF] public void a_node_holds_the_paths_one_level_below_it() => LastLevelsOf(NodeAt("source").Children).Must().Satisfy(it => it.SequenceEqual(["anime", "kanken", "wani"], IgnoringCase));
       [XF] public void a_node_holds_its_whole_path() => NodeAt("source", "anime", "natsume").TagPath.Must().Be("source::anime::natsume");
-      [XF] public void the_numbers_in_the_levels_are_ordered_as_numbers() => LastLevelsOf(NodeAt("source", "anime", "natsume").Children).Must().SequenceEqual(["s3", "s10"]);
+      [XF] public void the_numbers_in_the_levels_are_ordered_as_numbers() => LastLevelsOf(NodeAt("source", "anime", "natsume").Children).Must().Satisfy(it => it.SequenceEqual(["s3", "s10"], IgnoringCase));
 
       [XF] public void a_tag_counts_its_notes() => NodeAt("source", "anime", "natsume", "s3", "01").NumberOfNotesInTheBranch.Must().Be(1);
       [XF] public void a_parent_counts_the_notes_in_its_whole_branch() => NodeAt("source", "anime", "natsume").NumberOfNotesInTheBranch.Must().Be(3);
@@ -81,12 +84,12 @@ public class When_browsing_the_tag_tree : SpecificationStartingWithAnEmptyCollec
       {
          TagTree Filtered(string typedParts) => _tree.WithOnlyThePathsMatching(new TypedTagPathParts(typedParts));
 
-         [XF] public void only_the_matching_paths_and_their_parents_are_left() => LastLevelsOf(NodeAt(Filtered("s10").TopLevel, "source", "anime", "natsume").Children).Must().SequenceEqual(["s10"]);
-         [XF] public void a_matching_path_keeps_everything_below_it() => LastLevelsOf(NodeAt(Filtered("s10").TopLevel, "source", "anime", "natsume", "s10").Children).Must().SequenceEqual(["01", "02"]);
+         [XF] public void only_the_matching_paths_and_their_parents_are_left() => LastLevelsOf(NodeAt(Filtered("s10").TopLevel, "source", "anime", "natsume").Children).Must().Satisfy(it => it.SequenceEqual(["s10"], IgnoringCase));
+         [XF] public void a_matching_path_keeps_everything_below_it() => LastLevelsOf(NodeAt(Filtered("s10").TopLevel, "source", "anime", "natsume", "s10").Children).Must().Satisfy(it => it.SequenceEqual(["01", "02"], IgnoringCase));
          [XF] public void a_parent_left_keeps_the_number_of_notes_in_its_whole_branch() => NodeAt(Filtered("s10").TopLevel, "source").NumberOfNotesInTheBranch.Must().Be(5);
-         [XF] public void a_top_level_with_no_matching_path_is_gone() => LastLevelsOf(Filtered("s10").TopLevel).Must().SequenceEqual(["source"]);
-         [XF] public void every_part_must_be_in_a_path() => LastLevelsOf(NodeAt(Filtered("nat 02").TopLevel, "source", "anime", "natsume", "s10").Children).Must().SequenceEqual(["02"]);
-         [XF] public void with_nothing_typed_every_path_is_left() => LastLevelsOf(Filtered(" ").TopLevel).Order(StringComparer.Ordinal).Must().SequenceEqual(["-", "source"]);
+         [XF] public void a_top_level_with_no_matching_path_is_gone() => LastLevelsOf(Filtered("s10").TopLevel).Must().Satisfy(it => it.SequenceEqual(["source"], IgnoringCase));
+         [XF] public void every_part_must_be_in_a_path() => LastLevelsOf(NodeAt(Filtered("nat 02").TopLevel, "source", "anime", "natsume", "s10").Children).Must().Satisfy(it => it.SequenceEqual(["02"], IgnoringCase));
+         [XF] public void with_nothing_typed_every_path_is_left() => LastLevelsOf(Filtered(" ").TopLevel).Order(StringComparer.Ordinal).Must().Satisfy(it => it.SequenceEqual(["-", "source"], IgnoringCase));
          [XF] public void with_no_matching_path_nothing_is_left() => Filtered("no-such-tag").TopLevel.Must().BeEmpty();
       }
    }

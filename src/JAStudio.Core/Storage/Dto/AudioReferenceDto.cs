@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Serialization;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Media;
 using MemoryPack;
 
@@ -34,7 +35,7 @@ public partial class AudioReferenceDto
          IsOurs = audio.IsOurs,
          IsTextToSpeech = audio.IsTextToSpeech,
          TextToSpeechVoice = audio.TextToSpeechVoice,
-         VoiceGender = audio.VoiceGender?.ToString().ToLowerInvariant(),
+         VoiceGender = audio.VoiceGender?.ToString().ToLowerInvariantIntentional(),
       };
 
    public AudioReference ToReference() =>

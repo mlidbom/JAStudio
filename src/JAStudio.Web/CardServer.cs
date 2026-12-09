@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Frozen;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -145,23 +147,25 @@ public class CardServer
          var attachment = index.TryGetByOriginalFileName(name)
                        ?? throw new InvalidOperationException($"No media file found for: {name}");
 
-         var contentType = Path.GetExtension(attachment.FilePath).ToLowerInvariant() switch
-         {
-            ".mp3" => "audio/mpeg",
-            ".ogg" => "audio/ogg",
-            ".wav" => "audio/wav",
-            ".m4a" => "audio/mp4",
-            ".jpg" or ".jpeg" => "image/jpeg",
-            ".png" => "image/png",
-            ".gif" => "image/gif",
-            ".webp" => "image/webp",
-            ".svg" => "image/svg+xml",
-            _ => "application/octet-stream"
-         };
-
+         var contentType = MediaContentTypesByExtension.GetValueOrDefault(Path.GetExtension(attachment.FilePath), "application/octet-stream");
          return Results.File(attachment.FilePath, contentType, enableRangeProcessing: true);
       });
    }
+
+   /// <summary>The content type the media endpoint serves a file with, by its name's extension, whatever its case. A file of any other extension is served as <c>application/octet-stream</c>.</summary>
+   static readonly FrozenDictionary<string, string> MediaContentTypesByExtension = new Dictionary<string, string>
+   {
+      [".mp3"] = "audio/mpeg",
+      [".ogg"] = "audio/ogg",
+      [".wav"] = "audio/wav",
+      [".m4a"] = "audio/mp4",
+      [".jpg"] = "image/jpeg",
+      [".jpeg"] = "image/jpeg",
+      [".png"] = "image/png",
+      [".gif"] = "image/gif",
+      [".webp"] = "image/webp",
+      [".svg"] = "image/svg+xml",
+   }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
    void ConfigureOpenInBrowserEndpoint(WebApplication app)
    {
