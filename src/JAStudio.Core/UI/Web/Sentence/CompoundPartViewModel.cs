@@ -27,8 +27,8 @@ public class CompoundPartViewModel
    {
       VocabNote = vocabNote;
       Depth = depth;
-      Question = vocabNote.GetQuestion();
-      Answer = vocabNote.GetAnswer();
+      Question = vocabNote.QuestionText;
+      Answer = vocabNote.AnswerText;
       Readings = string.Join(", ", vocabNote.Readings);
       MetaTagsHtml = vocabNote.MetaData.MetaTagsHtml(noSentenceStatistics: true);
       MetaTags = vocabNote.MetaData.MetaTags(noSentenceStatistics: true);

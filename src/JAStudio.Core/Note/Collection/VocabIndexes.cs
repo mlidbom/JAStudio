@@ -21,7 +21,7 @@ static class VocabIndexes
 {
    /// <summary>Declares the vocab's indexes for the memory image state store being composed.</summary>
    public static void DeclareIn(MemoryImageStateStoreBuilder store) => store
-     .Index<VocabNote, Question>(vocab => [new Question(vocab.GetQuestion())])
+     .Index<VocabNote, Question>(vocab => [new Question(vocab.QuestionText)])
      .Index<VocabNote, ReferenceNamingIt>(vocab => vocab.Question.HasText ? [new ReferenceNamingIt(vocab.Question.Reference)] : [])
      .Index<VocabNote, Form>(vocab => vocab.Forms.MatchedFormsList().Distinct().Select(form => new Form(form)))
      .Index<VocabNote, FormStart>(vocab => vocab.Forms.MatchedFormsList().SelectMany(StartsOf).Distinct().Select(start => new FormStart(start)))
@@ -35,7 +35,7 @@ static class VocabIndexes
    /// <summary>Every start of <paramref name="form"/>: its first character, its first two, and so on to the whole form. 行く gives 行 and 行く.</summary>
    static IEnumerable<string> StartsOf(string form) => Enumerable.Range(1, form.Length).Select(length => form[..length]);
 
-   /// <summary>The vocab's question (<see cref="JPNote.GetQuestion"/>).</summary>
+   /// <summary>The vocab's question (<see cref="JPNote.QuestionText"/>).</summary>
    public readonly record struct Question(string Text);
 
    /// <summary>The word-reference naming the vocab exactly (<see cref="VocabNoteQuestion.Reference"/>): none while it's being created, without a question yet.</summary>

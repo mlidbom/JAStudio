@@ -108,7 +108,7 @@ public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace
 
       [XF] public void the_edited_text_is_spoken() => _provider.Spoken.Last().Must().Be("Steady: いえにかえる");
       [XF] public void the_new_attempt_is_not_compared_with_one_of_another_text() => TheAttempts().Must().SequenceEqual(["#1 Fake Steady", "#2 Fake Steady"]);
-      [XF] public void the_notes_question_is_unchanged() => Sentence.GetQuestion().Must().Be("家に帰る");
+      [XF] public void the_notes_question_is_unchanged() => Sentence.QuestionText.Must().Be("家に帰る");
    }
 
    public class after_generating_with_a_voice_the_service_refuses : When_generating_tts_audio_for_a_note

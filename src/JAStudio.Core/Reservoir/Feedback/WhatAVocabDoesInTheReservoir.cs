@@ -68,7 +68,7 @@ public sealed partial class WhatAVocabDoesInTheReservoir
    public string Described()
    {
       var description = new StringBuilder()
-                       .AppendLine(CultureInfo.InvariantCulture, $"{Vocab.GetQuestion()}: {SentencesContainingItsTexts:N0} reservoir sentences contain one of {string.Join(", ", Vocab.TextsASentenceItCanMatchInContainsOneOf())}; {SentencesAnalyzed:N0} analyzed.")
+                       .AppendLine(CultureInfo.InvariantCulture, $"{Vocab.QuestionText}: {SentencesContainingItsTexts:N0} reservoir sentences contain one of {string.Join(", ", Vocab.TextsASentenceItCanMatchInContainsOneOf())}; {SentencesAnalyzed:N0} analyzed.")
                        .AppendLine(CultureInfo.InvariantCulture, $"Matches in {Matching.Count:N0}: {Examples(Matching)}")
                        .AppendLine(CultureInfo.InvariantCulture, $"Newly matches, since the bulk analysis, in {NewlyMatching.Count:N0}: {Examples(NewlyMatching)}")
                        .AppendLine(CultureInfo.InvariantCulture, $"No longer matches in {NoLongerMatching.Count:N0}: {Examples(NoLongerMatching)}");

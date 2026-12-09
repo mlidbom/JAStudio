@@ -16,9 +16,9 @@ public class by_having_audio : NoteSearchSpecification
    protected by_having_audio()
    {
       var collection = GetService<JPCollection>();
-      collection.Sentences.All().Single(it => it.GetQuestion() == SentenceAboutSchool)
+      collection.Sentences.All().Single(it => it.QuestionText == SentenceAboutSchool)
                 .Edit(it => it.Audio.ReplaceTheTextToSpeechAudioWith(new AudioReference("jastudio-tts-azure-daichineural-1.mp3") { IsTextToSpeech = true }));
-      collection.Vocab.All().Single(it => it.GetQuestion() == VocabToGo).Edit(it => it.Audio.Add(new AudioReference("行く_b.mp3")));
+      collection.Vocab.All().Single(it => it.QuestionText == VocabToGo).Edit(it => it.Audio.Add(new AudioReference("行く_b.mp3")));
    }
 
    public class for_notes_that_have_audio : by_having_audio

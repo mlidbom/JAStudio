@@ -43,7 +43,7 @@ partial class NoteListViewModel : ObservableObject
    {
       _shownList = noteList;
       Title = $"{noteList.Title} ({noteList.Notes.Count})";
-      Notes.Show(noteList.Notes.OrderBy(it => it.GetQuestion(), StringComparer.Ordinal));
+      Notes.Show(noteList.Notes.OrderBy(it => it.QuestionText, StringComparer.Ordinal));
       ShowInAnkisBrowserCommand.NotifyCanExecuteChanged();
    }
 

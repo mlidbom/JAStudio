@@ -8,5 +8,5 @@ namespace JAStudio.Mcp.Tools.Notes;
 public record NoteSummary(string Id, string NoteType, string Question, string Answer)
 {
    public static NoteSummary Of(JPNote note) =>
-      new(note.Id.ToString(), NoteConditionJson.NoteTypeNameOf(note.GetType()), note.GetQuestion(), note.GetAnswer());
+      new(note.Id.ToString(), NoteConditionJson.NoteTypeNameOf(note.GetType()), note.QuestionText, note.AnswerText);
 }

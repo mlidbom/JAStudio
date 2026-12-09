@@ -40,7 +40,7 @@ public class When_editing_a_sentence_in_the_workspace : SpecificationUsingAWorks
    {
       public after_typing_a_question_containing_the_vocab() => CorpusQuestion.Text = "毎日走る。";
 
-      [XF] public void the_question_is_written_to_the_sentence() => Sentence.GetQuestion().Must().Be("毎日走る。");
+      [XF] public void the_question_is_written_to_the_sentence() => Sentence.QuestionText.Must().Be("毎日走る。");
       [XF] public void the_sentence_is_reparsed_and_matches_the_vocab() => Vocab.Sentences.All().Must().Contain(Sentence);
    }
 }

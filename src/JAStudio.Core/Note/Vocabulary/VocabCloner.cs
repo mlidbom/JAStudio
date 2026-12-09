@@ -31,8 +31,8 @@ public class VocabCloner
 
    public CreatedOrExistingVocab PrefixToChopped(string prefix, int chopCharacters) => CreatePostfixPrefixVersion(prefix, [PartOfSpeech.Expression], isPrefix: true, chopOffCharacters: chopCharacters);
 
-   public string PrefixToChoppedPreview(string formPrefix, int chopCharacters) => Note.GetQuestion().Length > chopCharacters
-                                                                                     ? formPrefix + Note.GetQuestion().Substring(chopCharacters)
+   public string PrefixToChoppedPreview(string formPrefix, int chopCharacters) => Note.QuestionText.Length > chopCharacters
+                                                                                     ? formPrefix + Note.QuestionText.Substring(chopCharacters)
                                                                                      : "Vocab to short";
 
    public CreatedOrExistingVocab CreateSuffixVersion(string suffix) => CreatePostfixPrefixVersion(suffix, [PartOfSpeech.Expression]);
@@ -44,12 +44,12 @@ public class VocabCloner
    CreatedOrExistingVocab CreatePostfixPrefixVersion(string addendum, IEnumerable<PartOfSpeech> partsOfSpeech, bool isPrefix = false, bool setCompounds = true, int chopOffCharacters = 0,
                                         Action<VocabNote>? finish = null)
    {
-      return TheVocabNamedOrCreated(new WordReference(AppendPrependAddendum(Note.GetQuestion())), Create);
+      return TheVocabNamedOrCreated(new WordReference(AppendPrependAddendum(Note.QuestionText)), Create);
 
       VocabNote Create()
       {
          var newReadings = Note.Readings.Select(AppendPrependAddendum).ToList();
-         var newVocab = CreateNewVocabCopyingTagsRegisterAndMatchingConfiguration(AppendPrependAddendum(Note.GetQuestion()), Note.GetAnswer(), newReadings);
+         var newVocab = CreateNewVocabCopyingTagsRegisterAndMatchingConfiguration(AppendPrependAddendum(Note.QuestionText), Note.AnswerText, newReadings);
          newVocab.Edit(it =>
          {
             if(setCompounds)
@@ -202,11 +202,11 @@ public class VocabCloner
    /// </summary>
    CreatedOrExistingVocab CloneToDerivedForm(string formSuffix, Func<VocabNote, string, string> createFormRoot, Action<VocabNote>? finish = null)
    {
-      return TheVocabNamedOrCreated(new WordReference(CreateFullForm(Note.GetQuestion())), Create);
+      return TheVocabNamedOrCreated(new WordReference(CreateFullForm(Note.QuestionText)), Create);
 
       VocabNote Create()
       {
-         var clone = CreateNewVocabCopyingTagsRegisterAndMatchingConfiguration(CreateFullForm(Note.GetQuestion()), Note.GetAnswer(), []);
+         var clone = CreateNewVocabCopyingTagsRegisterAndMatchingConfiguration(CreateFullForm(Note.QuestionText), Note.AnswerText, []);
          clone.Edit(it =>
          {
             it.Forms.SetEnteredForms(Note.Forms.EnteredFormsList().Select(CreateFullForm).Select(EnteredForm.NotOwned));
@@ -221,7 +221,7 @@ public class VocabCloner
       string CreateFullForm(string form) => createFormRoot(Note, form) + formSuffix;
    }
 
-   string CreatePreviewForm(string formSuffix, Func<VocabNote, string, string> createFormRoot) => createFormRoot(Note, Note.GetQuestion()) + formSuffix;
+   string CreatePreviewForm(string formSuffix, Func<VocabNote, string, string> createFormRoot) => createFormRoot(Note, Note.QuestionText) + formSuffix;
 
    public CreatedOrExistingVocab SuffixToAStem(string formSuffix) => CloneToDerivedForm(formSuffix, Conjugator.GetAStemVocab);
    public string SuffixToAStemPreview(string formSuffix) => CreatePreviewForm(formSuffix, Conjugator.GetAStemVocab);
@@ -231,7 +231,7 @@ public class VocabCloner
       return CloneToDerivedForm(formSuffix, (_, form) => form.Substring(0, form.Length - chopCharacters));
    }
 
-   public string SuffixToChoppedPreview(string formSuffix, int chopCharacters) => Note.GetQuestion().Substring(0, Math.Max(0, Note.GetQuestion().Length - chopCharacters)) + formSuffix;
+   public string SuffixToChoppedPreview(string formSuffix, int chopCharacters) => Note.QuestionText.Substring(0, Math.Max(0, Note.QuestionText.Length - chopCharacters)) + formSuffix;
 
    public CreatedOrExistingVocab SuffixToIStem(string formSuffix) => CloneToDerivedForm(formSuffix, Conjugator.GetIStemVocab);
    public string SuffixToIStemPreview(string formSuffix) => CreatePreviewForm(formSuffix, Conjugator.GetIStemVocab);
@@ -261,11 +261,11 @@ public class VocabCloner
 
    public CreatedOrExistingVocab CreateImperative()
    {
-      return TheVocabNamedOrCreated(new WordReference(CreateImperativeForm(Note.GetQuestion())), Create);
+      return TheVocabNamedOrCreated(new WordReference(CreateImperativeForm(Note.QuestionText)), Create);
 
       VocabNote Create()
       {
-         var clone = CreateNewVocabCopyingTagsRegisterAndMatchingConfiguration(CreateImperativeForm(Note.GetQuestion()), Note.GetAnswer(), []);
+         var clone = CreateNewVocabCopyingTagsRegisterAndMatchingConfiguration(CreateImperativeForm(Note.QuestionText), Note.AnswerText, []);
          clone.Edit(it =>
          {
             it.Forms.SetEnteredForms(Note.Forms.EnteredFormsList().Select(CreateImperativeForm).Select(EnteredForm.NotOwned));

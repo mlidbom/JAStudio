@@ -17,8 +17,8 @@ sealed class PickableKanji
 
    PickableKanji(KanjiNote kanji)
    {
-      Kanji = kanji.GetQuestion();
-      Answer = kanji.AnswerText;
+      Kanji = kanji.QuestionText;
+      Answer = kanji.AnswerWithoutHtmlMarkup;
       _characterAndReadings = [Kanji, .. kanji.Readings.AllKana()];
    }
 

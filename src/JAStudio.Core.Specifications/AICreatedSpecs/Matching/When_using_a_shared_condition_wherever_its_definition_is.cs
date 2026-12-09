@@ -130,7 +130,7 @@ public abstract class When_using_a_shared_condition_wherever_its_definition_is :
       [XF] public void the_definition_of_IsAVerb_is_as_it_was() => IsAVerb.Definition.Must().Be(AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb));
 
       [XF] public void every_match_condition_means_the_same_as_before() =>
-         TheVocab.Where(it => !MatchConditionOf(it).MeansTheSameAs(_matchConditionsBefore[it])).Select(it => it.GetQuestion()).Must().BeEmpty();
+         TheVocab.Where(it => !MatchConditionOf(it).MeansTheSameAs(_matchConditionsBefore[it])).Select(it => it.QuestionText).Must().BeEmpty();
 
       [XF] public void every_vocab_weighs_what_it_did_before() =>
          TheVocab.Select(it => it.MatchingConfiguration.CustomRequirementsWeight).Must().SequenceEqual(TheVocab.Select(it => _weightsBefore[it]));

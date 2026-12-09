@@ -99,7 +99,7 @@ public class When_keeping_the_results_of_a_search_up_to_date : SpecificationUsin
          public and_refreshing_the_results() => Refresh();
 
          [XF] public void the_results_show_both_sentences() => FoundSentences().Select(it => it.Question).Order().Must().SequenceEqual(new[] { SentenceAboutHome, SentenceAboutSchool }.Order());
-         [XF] public void the_sentence_found_before_keeps_its_row() => FoundSentences().Select(it => new { Sentence = it.Note.GetQuestion(), IsTheRowFoundBefore = ReferenceEquals(it, TheRowOfTheSentenceAboutHome) }).Must().Satisfy(rows => rows.Any(it => it.IsTheRowFoundBefore));
+         [XF] public void the_sentence_found_before_keeps_its_row() => FoundSentences().Select(it => new { Sentence = it.Note.QuestionText, IsTheRowFoundBefore = ReferenceEquals(it, TheRowOfTheSentenceAboutHome) }).Must().Satisfy(rows => rows.Any(it => it.IsTheRowFoundBefore));
       }
    }
 

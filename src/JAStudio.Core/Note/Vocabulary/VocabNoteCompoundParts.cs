@@ -140,7 +140,7 @@ public class VocabNoteCompoundParts : TeventiveComponent<VocabNote, INoteTevent,
       var theVocabsForms = Vocab.Forms.MatchedFormsSet();
       var excludingTheVocabItself = SentenceConfiguration.FromIncorrectMatches([.. theVocabsForms.Select(WordExclusion.Global)]);
       var analysisServices = new AnalysisServices(Vocab.Services.Collection.Vocab, Vocab.Services.DictLookup, Vocab.Services.Settings);
-      var analysis = new TextAnalysis(analysisServices, Vocab.GetQuestion(), excludingTheVocabItself);
+      var analysis = new TextAnalysis(analysisServices, Vocab.QuestionText, excludingTheVocabItself);
       return [.. analysis.DisplayWordVariants.Select(it => it.Form).Where(it => !theVocabsForms.Contains(it))];
    }
 
@@ -150,7 +150,7 @@ public class VocabNoteCompoundParts : TeventiveComponent<VocabNote, INoteTevent,
    /// </summary>
    List<string> TheLongestWordsWithinTheQuestion()
    {
-      var question = Vocab.GetQuestion();
+      var question = Vocab.QuestionText;
       var wordsWithin = EveryPartOf(question).Where(it => Vocab.Services.DictLookup.IsDictionaryOrCollectionWord(it)).ToList();
       return [.. wordsWithin.Where(word => !wordsWithin.Any(longer => longer != word && longer.ContainsOrdinal(word)))];
 

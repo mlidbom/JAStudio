@@ -72,7 +72,7 @@ seconds.
   `OverwriteWith`.
 - **Four renames of a word-reference:** `WordSet.Rename`, `KanjiPrimaryVocab.Rename`, `VocabNoteCompoundParts.Rename`,
   `DerivedFrom.Rename`.
-- **"The corpus's value, else the source's", four times:** `VocabNote.GetAnswer`, `KanjiNote.GetAnswer`,
+- **"The corpus's value, else the source's", four times:** `VocabNote.AnswerText`, `KanjiNote.AnswerText`,
   `FallbackStringField.Get`, and `SentenceQuestionField`'s raw value.
 
 ## What the conversion must keep

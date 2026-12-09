@@ -40,7 +40,7 @@ public record ParsedWordReported(string Form, int StartIndex, string Variant, bo
 
    /// <summary>This word, naming the vocab it's matched to by the question it has in <paramref name="collection"/>.</summary>
    public ParsedWordReported NamingItsVocabIn(JPCollection collection) =>
-      this with { Vocab = VocabId != null ? collection.NoteFromNoteId(EntityId.Parse(VocabId))?.GetQuestion() : null };
+      this with { Vocab = VocabId != null ? collection.NoteFromNoteId(EntityId.Parse(VocabId))?.QuestionText : null };
 
    /// <summary>Whether the word is matched by its form as the sentence has it, not by its dictionary form.</summary>
    [JsonIgnore] public bool IsMatchedByItsSurface => Variant == SurfaceVariant;

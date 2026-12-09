@@ -92,14 +92,14 @@ public sealed partial class ParsingCaseFile
    public static string NameOfTheCaseOf(SentenceNote sentence)
    {
       var whatTheCaseIsAbout = TheParsingCaseOf(sentence).Name.Split(" - ", 2);
-      var theSentenceAsAFileNameCanHaveIt = new string([.. sentence.GetQuestion().Where(it => !CharactersAFileNameCannotHave.ContainsOrdinal(it) && !char.IsControl(it))]).Trim();
+      var theSentenceAsAFileNameCanHaveIt = new string([.. sentence.QuestionText.Where(it => !CharactersAFileNameCannotHave.ContainsOrdinal(it) && !char.IsControl(it))]).Trim();
       return string.Join(" - ", new[] { whatTheCaseIsAbout[0], theSentenceAsAFileNameCanHaveIt }.Concat(whatTheCaseIsAbout.Skip(1)).Where(it => it.Length > 0));
    }
 
    const string CharactersAFileNameCannotHave = "<>:\"/\\|?*";
 
    static ParsingCase TheParsingCaseOf(SentenceNote sentence) =>
-      sentence.ParsingCase ?? throw new InvalidOperationException($"The sentence {sentence.GetQuestion()} isn't a parsing case.");
+      sentence.ParsingCase ?? throw new InvalidOperationException($"The sentence {sentence.QuestionText} isn't a parsing case.");
 
    public override string ToString() => Name;
 }

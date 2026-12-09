@@ -12,8 +12,8 @@
             <NoteLink Note="radical">
                 <div class="dependency @(string.Join(" ", radical.GetMetaTags()))">
                     <div class="dependency_heading">
-                        <div class="dependency_character clipboard">@radical.GetQuestion()</div>
-                        <div class="dependency_name clipboard">@((MarkupString)radical.GetAnswer())</div>
+                        <div class="dependency_character clipboard">@radical.QuestionText</div>
+                        <div class="dependency_name clipboard">@((MarkupString)radical.AnswerText)</div>
                         <div class="dependency_readings">@((MarkupString)HighlightPrimaryReadingSources(FormatReadings(radical)))</div>
                     </div>
                     <div class="dependency_mnemonic">@((MarkupString)radical.ShownMnemonic)</div>

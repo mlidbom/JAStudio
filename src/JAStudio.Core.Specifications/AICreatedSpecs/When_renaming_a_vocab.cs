@@ -75,7 +75,7 @@ public class When_renaming_a_vocab : SpecificationStartingWithAnEmptyCollection,
                  }))
            .Must().Throw<InvalidOperationException>();
 
-      [XF] public void it_keeps_the_question_かける() => ToHang.GetQuestion().Must().Be("かける");
+      [XF] public void it_keeps_the_question_かける() => ToHang.QuestionText.Must().Be("かける");
       [XF] public void 掛かる_keeps_かける_as_its_ergative_twin() => ErgativeTwinsOf(ToBeHanging).Must().SequenceEqual(["かける"]);
       [XF] public void the_kanji_掛_keeps_かける_as_its_primary_vocab() => Hang.PrimaryVocab.Words.Must().SequenceEqual([new WordReference("かける")]);
    }

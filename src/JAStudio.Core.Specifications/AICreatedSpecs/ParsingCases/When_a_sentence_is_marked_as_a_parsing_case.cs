@@ -37,7 +37,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
 
    /// <summary>The forms of the words the case expects the breakdown to display under <paramref name="options"/>.</summary>
    /// <summary>Each parsing case the collection lists, compared: its sentence, then its outcome.</summary>
-   string[] TheParsingCasesComparedByTheCollection => [.. GetService<JPCollection>().Sentences.ParsingCasesCompared().Select(it => $"{it.Sentence.GetQuestion()}: {it.Comparison.Outcome}")];
+   string[] TheParsingCasesComparedByTheCollection => [.. GetService<JPCollection>().Sentences.ParsingCasesCompared().Select(it => $"{it.Sentence.QuestionText}: {it.Comparison.Outcome}")];
 
    /// <summary>
    /// The breakdown the sentence displays under the options as they're set, beside the one its case expects under them: a line for each row, the word<br/>
@@ -66,7 +66,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
       [XF] public void its_outcome_is_that_it_parses_as_expected() => Comparison.Outcome.Must().Be(ParsingCaseOutcome.ParsesAsExpected);
       [XF] public void its_breakdown_beside_the_expected_has_each_word_beside_itself() => TheBreakdownBesideTheExpected.Must().SequenceEqual(["毎日 | 毎日", "走る | 走る", "ている | ている"]);
       [XF] public void the_collection_compares_it_as_parsing_as_expected() => TheParsingCasesComparedByTheCollection.Must().SequenceEqual(["毎日走っている: ParsesAsExpected"]);
-      [XF] public void it_is_the_one_sentence_the_collection_lists_as_a_parsing_case() => GetService<JPCollection>().Sentences.ThatAreParsingCases().Select(it => it.GetQuestion()).Must().SequenceEqual(["毎日走っている"]);
+      [XF] public void it_is_the_one_sentence_the_collection_lists_as_a_parsing_case() => GetService<JPCollection>().Sentences.ThatAreParsingCases().Select(it => it.QuestionText).Must().SequenceEqual(["毎日走っている"]);
       [XF] public void it_expects_the_words_the_sentence_parses_to() => TheCase.Expected.ParsedWords.Must().NotBeEmpty();
       [XF] public void it_expects_a_breakdown_displaying_the_two_vocab() => TheCase.Expected.DisplayedVocab.Words.Count(it => it.VocabId != null).Must().Be(2);
       [XF] public void it_holds_each_vocab_by_its_id_alone() => TheCase.Expected.ParsedWords.Must().Satisfy(words => words.All(it => it.Vocab == null));
@@ -142,7 +142,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
       SentenceNote OrdinarySentence => _ordinarySentenceReference.Current;
       public a_sentence_that_is_not_one() => _ordinarySentenceReference = CreateSentence("毎日走る").Reference();
 
-      [XF] public void is_not_among_the_parsing_cases_the_collection_lists() => GetService<JPCollection>().Sentences.ThatAreParsingCases().Select(it => it.GetQuestion()).Must().SequenceEqual(["毎日走っている"]);
+      [XF] public void is_not_among_the_parsing_cases_the_collection_lists() => GetService<JPCollection>().Sentences.ThatAreParsingCases().Select(it => it.QuestionText).Must().SequenceEqual(["毎日走っている"]);
       [XF] public void has_an_empty_editable_name_field() => SentenceEditableFields.ParsingCaseName.Read(OrdinarySentence).Must().Be("");
       [XF] public void has_an_empty_editable_why_field() => SentenceEditableFields.ParsingCaseWhy.Read(OrdinarySentence).Must().Be("");
       [XF] public void reads_as_unverified_in_its_editable_verdict_field() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Read(OrdinarySentence).Must().Be(Verdict.Unverified);

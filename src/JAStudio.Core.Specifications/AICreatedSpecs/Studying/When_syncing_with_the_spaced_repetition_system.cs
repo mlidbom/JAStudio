@@ -43,7 +43,7 @@ public class When_syncing_with_the_spaced_repetition_system : SpecificationStart
 
    SentenceNote TheSentenceWith(EntityId id) => Collection.Sentences.WithIdOrNone(id) ?? throw new InvalidOperationException("The sentence is gone.");
 
-   protected static IEnumerable<string> QuestionsOf(IEnumerable<JPNote> notes) => notes.Select(it => it.GetQuestion()).Order(StringComparer.Ordinal);
+   protected static IEnumerable<string> QuestionsOf(IEnumerable<JPNote> notes) => notes.Select(it => it.QuestionText).Order(StringComparer.Ordinal);
 
    public class before_the_collection_has_loaded : When_syncing_with_the_spaced_repetition_system
    {

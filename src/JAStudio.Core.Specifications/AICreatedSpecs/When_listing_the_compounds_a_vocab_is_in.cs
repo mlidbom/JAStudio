@@ -19,7 +19,7 @@ public class When_listing_the_compounds_a_vocab_is_in : SpecificationStartingWit
       return compound.Reference().Current;
    }
 
-   static List<string> QuestionsOfTheCompoundsListedFor(VocabNote vocab) => vocab.RelatedNotes.InCompounds().Select(it => it.GetQuestion()).ToList();
+   static List<string> QuestionsOfTheCompoundsListedFor(VocabNote vocab) => vocab.RelatedNotes.InCompounds().Select(it => it.QuestionText).ToList();
 
    public class given_a_vocab_with_another_form : When_listing_the_compounds_a_vocab_is_in
    {

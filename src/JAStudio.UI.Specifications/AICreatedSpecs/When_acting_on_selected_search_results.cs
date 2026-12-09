@@ -61,7 +61,7 @@ public class When_acting_on_selected_search_results : SpecificationUsingAWorkspa
 
    /// <summary>Each row before acting, by its sentence, and whether it told the grid to read its values again: data a failure message shows.</summary>
    List<(string Sentence, bool ToldTheGrid)> RowsAndWhetherTheyToldTheGridToReadTheirValuesAgain() =>
-      [.. _rowsBeforeActing.Select(it => (it.Note.GetQuestion(), _rowsThatToldTheGridToReadTheirValuesAgain.ContainsKey(it)))];
+      [.. _rowsBeforeActing.Select(it => (it.Note.QuestionText, _rowsThatToldTheGridToReadTheirValuesAgain.ContainsKey(it)))];
 
    /// <remarks>
    /// The specifications have no UI thread, so a search's end runs on a thread of its own, at the same time as the next change.<br/>

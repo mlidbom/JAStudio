@@ -39,7 +39,7 @@ public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection
    {
       public in_an_edit_of_it() => Vocab.Edit(it => it.SetCorpusAnswer("to dash"));
 
-      [XF] public void the_change_is_made() => Vocab.GetAnswer().Must().Be("to dash");
+      [XF] public void the_change_is_made() => Vocab.AnswerText.Must().Be("to dash");
    }
 
    public class outside_any_edit : When_a_note_is_changed
@@ -50,7 +50,7 @@ public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection
       {
          public once_the_change_failed() => Invoking(ChangeTheVocabsAnswer).Must().Throw<StateAssertionFailedException>();
 
-         [XF] public void the_note_is_as_it_was() => Vocab.GetAnswer().Must().Be("to run");
+         [XF] public void the_note_is_as_it_was() => Vocab.AnswerText.Must().Be("to run");
       }
    }
 
@@ -72,6 +72,6 @@ public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection
             return beingCreated;
          }).Reference();
 
-      [XF] public void the_change_is_made_outside_any_edit() => _createdReference.Current.GetAnswer().Must().Be("to swim");
+      [XF] public void the_change_is_made_outside_any_edit() => _createdReference.Current.AnswerText.Must().Be("to swim");
    }
 }

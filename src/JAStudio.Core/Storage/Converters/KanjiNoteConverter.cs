@@ -10,7 +10,7 @@ static class KanjiNoteConverter
       new()
       {
          Id = note.Id.Value,
-         Kanji = note.GetQuestion(),
+         Kanji = note.QuestionText,
          CorpusAnswer = note.CorpusAnswer,
          Readings = note.Readings.ToDto(),
          Radicals = [.. note.Radicals.All],

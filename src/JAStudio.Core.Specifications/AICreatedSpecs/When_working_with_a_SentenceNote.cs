@@ -14,8 +14,8 @@ public class When_working_with_a_SentenceNote : SpecificationStartingWithAnEmpty
 
       public given_a_newly_created_sentence() => _sentence = CreateTestSentence("これは本です。", "This is a book.");
 
-      [XF] public void the_question_is_set() => _sentence.GetQuestion().Must().Be("これは本です。");
-      [XF] public void the_answer_is_set() => _sentence.GetAnswer().Must().Be("This is a book.");
+      [XF] public void the_question_is_set() => _sentence.QuestionText.Must().Be("これは本です。");
+      [XF] public void the_answer_is_set() => _sentence.AnswerText.Must().Be("This is a book.");
       [XF] public void it_has_an_id() => _sentence.Id.Must().NotBeNull();
    }
 
@@ -29,9 +29,9 @@ public class When_working_with_a_SentenceNote : SpecificationStartingWithAnEmpty
          _sentence.SourceData.SetAnswer("<b>This</b> is a <i>book</i>.");
       }
 
-      [XF] public void GetAnswer_strips_bold_tags() => _sentence.GetAnswer().Must().NotContain("<b>");
-      [XF] public void GetAnswer_strips_closing_bold_tags() => _sentence.GetAnswer().Must().NotContain("</b>");
-      [XF] public void GetAnswer_returns_plain_text() => _sentence.GetAnswer().Must().Be("This is a book.");
+      [XF] public void its_answer_text_has_no_bold_tags() => _sentence.AnswerText.Must().NotContain("<b>");
+      [XF] public void its_answer_text_has_no_closing_bold_tags() => _sentence.AnswerText.Must().NotContain("</b>");
+      [XF] public void its_answer_text_is_plain_text() => _sentence.AnswerText.Must().Be("This is a book.");
    }
 
    public class given_a_new_sentence_with_default_configuration : When_working_with_a_SentenceNote

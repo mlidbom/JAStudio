@@ -49,7 +49,7 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
           sharedCondition,
           it => _definitionsOpened.Add(it.FullName),
           Workspace.Navigation.ShowNoteList,
-          vocab => _vocabWhoseSentencesWereReparsed.AddRange(vocab.Select(it => it.GetQuestion())));
+          vocab => _vocabWhoseSentencesWereReparsed.AddRange(vocab.Select(it => it.QuestionText)));
 
    private protected IReadOnlyList<string> QuestionsOfTheNotesTheWorkspacesListTabLists() =>
       [.. Workspace.Navigation.NoteList.Notes.OfEachType.SelectMany(it => it.Notes).Select(it => it.Question)];

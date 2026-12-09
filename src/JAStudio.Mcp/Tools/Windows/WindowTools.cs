@@ -69,7 +69,7 @@ public class WindowTools
       [Description("The tab of the editor to show, by its header, such as \"Matching\" or \"Metadata\" for a vocab. The editor's first tab if none.")] string? editorTab = null)
    {
       var note = noteId == null ? null : NoteWithTheId(noteId);
-      return ImageResult.Of(note == null ? "The workspace" : $"The workspace showing {note.GetQuestion()}", _headlessUI.Render(() =>
+      return ImageResult.Of(note == null ? "The workspace" : $"The workspace showing {note.QuestionText}", _headlessUI.Render(() =>
       {
          if(note != null) ShowTheNote(note);
          return WorkspaceWindow.Shown();

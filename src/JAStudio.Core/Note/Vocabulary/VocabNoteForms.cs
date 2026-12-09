@@ -64,7 +64,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    {
       _enteredFormsList = new LazyCE<List<string>>(() => [.. _enteredForms.Select(it => it.Text)]);
       _enteredFormsSet = new LazyCE<HashSet<string>>(() => [.. _enteredFormsList.Value]);
-      _questionAndEnteredFormsList = new LazyCE<List<string>>(() => [_vocab.GetQuestion(), .. _enteredFormsList.Value]);
+      _questionAndEnteredFormsList = new LazyCE<List<string>>(() => [_vocab.QuestionText, .. _enteredFormsList.Value]);
       _matchedFormsList = new LazyCE<List<string>>(ComputeMatchedForms);
       _matchedFormsSet = new LazyCE<HashSet<string>>(() => [.. _matchedFormsList.Value]);
       _ownedForms = new LazyCE<HashSet<string>>(ComputeOwnedForms);
@@ -85,7 +85,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    /// <summary><paramref name="forms"/> without the question, owned or not: the question is a form by definition, so it's never stored as one.</summary>
    List<EnteredForm> WithoutTheQuestion(IEnumerable<EnteredForm> forms) => [.. forms.Where(form => !IsTheQuestion(form.Text))];
 
-   bool IsTheQuestion(string form) => form == _vocab.GetQuestion();
+   bool IsTheQuestion(string form) => form == _vocab.QuestionText;
 
    bool ExpandsDictionaryFormEndingPlaceholders => _vocab.MatchingConfiguration.RequiresForbids.DictionaryFormStart.IsRequired;
 
@@ -94,7 +94,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
       var questionAndOwnedEnteredForms = _enteredForms
                                         .Where(it => it.IsOwned)
                                         .Select(it => it.Text)
-                                        .Prepend(_vocab.GetQuestion());
+                                        .Prepend(_vocab.QuestionText);
 
       return ExpandsDictionaryFormEndingPlaceholders
                 ? [..questionAndOwnedEnteredForms.SelectMany(DictionaryFormEndingPlaceholder.FormAndItsExpansions)]
@@ -180,7 +180,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
          return !_vocab.Services.Collection.Vocab.WithQuestion(form)
                        .Any(formOwningVocab =>
                                !Equals(formOwningVocab, _vocab) &&
-                               formOwningVocab.Forms.MatchedFormsSet().Contains(_vocab.GetQuestion()));
+                               formOwningVocab.Forms.MatchedFormsSet().Contains(_vocab.QuestionText));
       }
    }
 
@@ -202,7 +202,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    {
       List<EnteredForm> enteredForms = [.. _enteredForms];
       var index = enteredForms.FindIndex(it => it.Text == form.Text);
-      Contract.Argument.Assert(index >= 0, () => $"{form.Text} isn't one of the entered forms of {_vocab.GetQuestion()}.");
+      Contract.Argument.Assert(index >= 0, () => $"{form.Text} isn't one of the entered forms of {_vocab.QuestionText}.");
       enteredForms[index] = form;
       SetTheEnteredForms(enteredForms);
    }
@@ -250,14 +250,14 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
 
    void AddTheQuestionToTheFormsOfEachVocabWhoseQuestionIs(string form)
    {
-      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => !it.Forms.EnteredFormsSet().Contains(_vocab.GetQuestion())))
-         vocab.Edit(it => it.Forms.Add(_vocab.GetQuestion()));
+      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => !it.Forms.EnteredFormsSet().Contains(_vocab.QuestionText)))
+         vocab.Edit(it => it.Forms.Add(_vocab.QuestionText));
    }
 
    void RemoveTheQuestionFromTheFormsOfEachVocabWhoseQuestionIs(string form)
    {
-      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => it.Forms.EnteredFormsSet().Contains(_vocab.GetQuestion())))
-         vocab.Edit(it => it.Forms.Remove(_vocab.GetQuestion()));
+      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => it.Forms.EnteredFormsSet().Contains(_vocab.QuestionText)))
+         vocab.Edit(it => it.Forms.Remove(_vocab.QuestionText));
    }
 
    /// <summary>

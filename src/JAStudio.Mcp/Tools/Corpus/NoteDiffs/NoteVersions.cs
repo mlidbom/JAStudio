@@ -77,13 +77,13 @@ public class NoteVersions
 
       var isTheSameNote = properties.ValuesChanged.Count == 0 && properties.ListsChanged.Count == 0 && parsedWords == null;
       return new NoteDiff(IdOfTheNote(),
-                          Latest.GetQuestion(),
+                          Latest.QuestionText,
                           isTheSameNote ? NoteChangeKind.ChangedOnlyInItsFile : NoteChangeKind.Changed,
                           properties.ValuesChanged,
                           properties.ListsChanged,
                           parsedWords);
 
-      NoteDiff WithNoPropertiesCompared(NoteChangeKind change) => new(IdOfTheNote(), Latest.GetQuestion(), change, [], [], null);
+      NoteDiff WithNoPropertiesCompared(NoteChangeKind change) => new(IdOfTheNote(), Latest.QuestionText, change, [], [], null);
       string IdOfTheNote() => Latest.Id.ToString();
    }
 

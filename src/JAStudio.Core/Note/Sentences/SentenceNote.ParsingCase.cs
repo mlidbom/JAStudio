@@ -37,7 +37,7 @@ public sealed partial class SentenceNote
    /// <summary>Makes the sentence a parsing case that expects what it parses to now, which nobody has named or judged yet.</summary>
    public void MarkAsAParsingCase()
    {
-      Contract.State.Assert(ParsingCase == null, () => $"The sentence {GetQuestion()} is a parsing case already.");
+      Contract.State.Assert(ParsingCase == null, () => $"The sentence {QuestionText} is a parsing case already.");
       SetTheParsingCase(ParsingCase.Expecting(CreateParsingCaseResult()));
    }
 
@@ -75,5 +75,5 @@ public sealed partial class SentenceNote
 
    void SetTheParsingCase(ParsingCase? parsingCase) => PublishIfChanged(ParsingCase, parsingCase, static it => new SentenceTevent.ParsingCaseUpdated(it));
 
-   void AssertIsAParsingCase() => Contract.State.Assert(ParsingCase != null, () => $"The sentence {GetQuestion()} isn't a parsing case.");
+   void AssertIsAParsingCase() => Contract.State.Assert(ParsingCase != null, () => $"The sentence {QuestionText} isn't a parsing case.");
 }

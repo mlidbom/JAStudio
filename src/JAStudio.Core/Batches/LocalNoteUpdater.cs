@@ -140,7 +140,7 @@ public class LocalNoteUpdater
          var vocabWithKanjiInMainForm = _vocab.WithKanjiInMainForm(kanji);
          var vocabWithKanjiInAnyForm = _vocab.WithKanjiInAnyForm(kanji);
 
-         var isRadical = _kanji.WithRadical(kanji.GetQuestion()).Any();
+         var isRadical = _kanji.WithRadical(kanji.QuestionText).Any();
          kanji.Tags.Toggle(Tags.Kanji.InVocabMainForm, vocabWithKanjiInMainForm.Any());
          kanji.Tags.Toggle(Tags.Kanji.InAnyVocabForm, vocabWithKanjiInAnyForm.Any());
 
@@ -158,7 +158,7 @@ public class LocalNoteUpdater
          {
             return vocabWithKanjiInMainForm.Any(voc =>
                                                    voc.Readings.Any(vocabReading =>
-                                                                            ReadingInVocabReading(kanji, kanjiReading, vocabReading, voc.GetQuestion())));
+                                                                            ReadingInVocabReading(kanji, kanjiReading, vocabReading, voc.QuestionText)));
          }
 
          kanji.Tags.Toggle(Tags.Kanji.WithVocabWithPrimaryOnReading,
@@ -173,7 +173,7 @@ public class LocalNoteUpdater
 
       void TagHasSingleKanjiVocabWithReadingDifferentFromKanjiPrimaryReading(KanjiNote kanji)
       {
-         var singleKanjiVocab = _vocab.WithKanjiInMainForm(kanji).Where(v => v.GetQuestion() == kanji.GetQuestion()).ToList();
+         var singleKanjiVocab = _vocab.WithKanjiInMainForm(kanji).Where(v => v.QuestionText == kanji.QuestionText).ToList();
          var primaryReadings = kanji.Readings.PrimaryKana();
 
          kanji.Tags.Toggle(Tags.Kanji.WithSingleKanjiVocab, singleKanjiVocab.Any());
@@ -201,12 +201,12 @@ public class LocalNoteUpdater
       //   readings covers, such as 生's い within its せい. The kanji's tagging should use KanjiNote's, if that rule is right for it too: then
       //   the tags of the kanji with such readings change, so it needs a full rebuild and a look at what changed.
       vocabForm = vocabForm.StripHtmlAndBracketMarkupAndNoiseCharacters();
-      if(vocabForm.StartsWithOrdinal(kanji.GetQuestion()))
+      if(vocabForm.StartsWithOrdinal(kanji.QuestionText))
       {
          return vocabReading.StartsWithOrdinal(kanjiReading);
       }
 
-      if(vocabForm.EndsWithOrdinal(kanji.GetQuestion()))
+      if(vocabForm.EndsWithOrdinal(kanji.QuestionText))
       {
          return vocabReading.EndsWithOrdinal(kanjiReading);
       }

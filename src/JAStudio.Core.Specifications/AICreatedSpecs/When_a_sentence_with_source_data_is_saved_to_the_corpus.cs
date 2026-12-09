@@ -47,8 +47,8 @@ public class When_a_sentence_with_source_data_is_saved_to_the_corpus : Specifica
    [XF] public void the_answer_shown_is_not_stored() => _json.Must().Satisfy(it => !it.TryGetProperty("ActiveAnswer", out _));
    [XF] public void the_question_shown_is_not_stored() => _json.Must().Satisfy(it => !it.TryGetProperty("ActiveQuestion", out _));
 
-   [XF] public void it_is_read_back_showing_the_corpus_answer() => SentenceReadBack.GetAnswer().Must().Be("go to the river");
+   [XF] public void it_is_read_back_showing_the_corpus_answer() => SentenceReadBack.AnswerText.Must().Be("go to the river");
    [XF] public void it_is_read_back_with_the_source_answer() => SentenceReadBack.SourceData.Answer.Must().Be("I go to the river");
-   [XF] public void it_is_read_back_showing_the_source_question() => SentenceReadBack.GetQuestion().Must().Be("川に行く");
+   [XF] public void it_is_read_back_showing_the_source_question() => SentenceReadBack.QuestionText.Must().Be("川に行く");
    [XF] public void it_is_read_back_with_its_external_id() => SentenceReadBack.SourceData.ExternalId.Must().Be("anime_the_garden_of_words_000000346");
 }

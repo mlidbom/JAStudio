@@ -13,7 +13,7 @@ static class WordInfo
       var withTheForm = vocab.WithForm(word);
       if(withTheForm.Count > 0)
       {
-         List<VocabNote> withItAsTheirQuestion = [.. withTheForm.Where(it => it.GetQuestion() == word)];
+         List<VocabNote> withItAsTheirQuestion = [.. withTheForm.Where(it => it.QuestionText == word)];
          return new VocabWordInfoEntry(word, withItAsTheirQuestion.Count > 0 ? withItAsTheirQuestion : withTheForm);
       }
 

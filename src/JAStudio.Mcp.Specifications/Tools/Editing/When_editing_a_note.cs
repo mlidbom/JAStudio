@@ -167,7 +167,7 @@ public class When_editing_a_note : McpServerSpecification
          _edit = ResultOf<NoteEdit>(Edit(new JsonObject { ["RelatedVocab.PerfectSynonyms"] = new JsonArray("往った") }));
       }
 
-      [XF] public void the_perfect_synonym_gets_the_vocabs_answer() => PerfectSynonym.GetAnswer().Must().Be("went");
+      [XF] public void the_perfect_synonym_gets_the_vocabs_answer() => PerfectSynonym.AnswerText.Must().Be("went");
       [XF] public void the_edit_reports_the_synonyms_too_since_adding_a_perfect_synonym_adds_a_synonym() => _edit.Changes.Select(it => it.Field).Must().SequenceEqual(["RelatedVocab.Synonyms", "RelatedVocab.PerfectSynonyms"]);
    }
 

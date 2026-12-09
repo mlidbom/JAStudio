@@ -18,7 +18,6 @@ public class for_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGenera
       public after_changing_its_question()
       {
          _vocabReference = CreateVocab("食べる", "to eat", "たべる").Reference();
-         Vocab.GetQuestion();
          Vocab.Edit(it =>
          {
             it.Question.SetText("飲む");

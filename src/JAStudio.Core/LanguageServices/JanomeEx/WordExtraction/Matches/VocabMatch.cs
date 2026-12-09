@@ -77,8 +77,8 @@ public sealed class VocabMatch : Match
    protected override bool IsInterdependentlyValid() => ForbidsAnotherMatchIsHigherPriority.ApplyTo(VocabInspector) == null;
 
    public VocabNoteMatchingConfiguration MatchingConfiguration => Vocab.MatchingConfiguration;
-   public override string MatchForm => Vocab.GetQuestion();
-   public override string Answer => Vocab.GetAnswer();
+   public override string MatchForm => Vocab.QuestionText;
+   public override string Answer => Vocab.AnswerText;
    public override IReadOnlyList<string> Readings => Vocab.Readings;
 
    public override string ParsedForm =>
@@ -149,12 +149,12 @@ public sealed class VocabMatch : Match
    {
       if(MatchingConfiguration.Flags.QuestionOverridesForm.IsSet())
       {
-         var lengthDiff = Vocab.GetQuestion().Length - TokenizedForm.Length;
+         var lengthDiff = Vocab.QuestionText.Length - TokenizedForm.Length;
          //review: the match starts back over the question's part before the form only when the question has the form as written. んでください's
          //   form でください in 読んでください starts at ん, so a vocab card highlights んでください, but its form で下さい in 読んで下さい starts at で, so
          //   the card highlights で下さい: the same vocab, placed two ways. The same for えばいいものを's form ばよいものを in 断ればよいものを.
          //   Should the question's part before the form always be placed, or never?
-         if(lengthDiff != 0 && TokenizedForm != "" && Vocab.GetQuestion().ContainsOrdinal(TokenizedForm))
+         if(lengthDiff != 0 && TokenizedForm != "" && Vocab.QuestionText.ContainsOrdinal(TokenizedForm))
          {
             return base.StartIndexInternal() - lengthDiff;
          }
@@ -164,7 +164,7 @@ public sealed class VocabMatch : Match
    }
 
    public override string ToString() =>
-      $"{Vocab.GetQuestion()}, {Vocab.GetAnswer()[..Math.Min(10, Vocab.GetAnswer().Length)]}: " +
+      $"{Vocab.QuestionText}, {Vocab.AnswerText[..Math.Min(10, Vocab.AnswerText.Length)]}: " +
       $"{MatchForm[..Math.Min(10, MatchForm.Length)]}: " +
       $"failure_reasons: {string.Join(" ", FailureReasons)} " +
       $"## hiding_reasons: {string.Join(" ", HidingReasons)}";

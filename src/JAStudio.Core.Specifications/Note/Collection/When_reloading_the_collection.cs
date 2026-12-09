@@ -37,11 +37,11 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
    protected ReloadObserved[] ReloadsObserved() =>
       [.. TeventsObservedSoFar().Skip(_teventsObservedInTheSetup).OfType<ICollectionReloaded>().Select(it => new ReloadObserved(QuestionsOf(it.Added), QuestionsOf(it.Changed), QuestionsOf(it.Removed)))];
 
-   ImmutableArray<string> QuestionsOf(IReadOnlyCollection<EntityId> notes) => [.. notes.Select(it => Collection.NoteFromNoteId(it)?.GetQuestion() ?? "<not in the collection>").Order(StringComparer.Ordinal)];
+   ImmutableArray<string> QuestionsOf(IReadOnlyCollection<EntityId> notes) => [.. notes.Select(it => Collection.NoteFromNoteId(it)?.QuestionText ?? "<not in the collection>").Order(StringComparer.Ordinal)];
 
    protected record ReloadObserved(ImmutableArray<string> Added, ImmutableArray<string> Changed, ImmutableArray<string> Removed);
 
-   protected IReadOnlyList<string> QuestionsOfTheVocabHeld() => [.. Collection.Vocab.All().Select(it => it.GetQuestion()).Order(StringComparer.Ordinal)];
+   protected IReadOnlyList<string> QuestionsOfTheVocabHeld() => [.. Collection.Vocab.All().Select(it => it.QuestionText).Order(StringComparer.Ordinal)];
 
    /// <summary>Behind the collection's back, as when the corpus checkout changes on disk, 行く's file is replaced by a copy's whose answer is "to walk".</summary>
    public class after_a_notes_file_changed_on_disk : When_reloading_the_collection
@@ -63,8 +63,8 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
          return copy;
       }
 
-      [XF] public void the_collection_holds_the_vocab_as_changed_on_disk() => Collection.Vocab.All().Single(it => it.Id == Vocab行く.Id).GetAnswer().Must().Be("to walk");
-      [XF] public void the_vocab_changed_on_disk_is_the_one_note_reported() => _notesChangedOnDisk.Select(it => it.GetQuestion()).Must().SequenceEqual(["行く"]);
+      [XF] public void the_collection_holds_the_vocab_as_changed_on_disk() => Collection.Vocab.All().Single(it => it.Id == Vocab行く.Id).AnswerText.Must().Be("to walk");
+      [XF] public void the_vocab_changed_on_disk_is_the_one_note_reported() => _notesChangedOnDisk.Select(it => it.QuestionText).Must().SequenceEqual(["行く"]);
 
       [XF] public void one_reload_is_observed_with_the_vocab_changed_on_disk_as_its_only_change() =>
          ReloadsObserved().Must().DeepEqual(new[] { new ReloadObserved([], ["行く"], []) });

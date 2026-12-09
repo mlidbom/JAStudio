@@ -173,7 +173,7 @@ public sealed partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnaps
 
    protected override Dictionary<string, string> StudyNoteFieldsBesidesTheId() => new()
    {
-      [AnkiFieldNames.Question] = GetQuestion(),
+      [AnkiFieldNames.Question] = QuestionText,
       [AnkiFieldNames.Sentence.Audio] = AnkiMediaMarkup.SoundTagsFor(AllAudio.InTheOrderPreferred.Take(1))
    };
 
@@ -185,14 +185,14 @@ public sealed partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnaps
 
    public override IEnumerable<MediaReference> MediaReferences => [..SourceData.Audio.All, ..SourceData.Screenshots.All, ..Audio.All, ..Screenshots.All];
 
-   public override string GetQuestion() => Question.WithoutInvisibleSpace();
+   public override string QuestionText => Question.WithoutInvisibleSpace();
 
-   public string TextToSpeak => IHasTextToSpeechAudio.SpeakableTextOf(GetQuestion());
+   public string TextToSpeak => IHasTextToSpeechAudio.SpeakableTextOf(QuestionText);
 
    void IHasTextToSpeechAudio.Edit(Action<IHasTextToSpeechAudio> edit) => this.Edit(it => edit(it));
    INoteReference<IHasTextToSpeechAudio> IHasTextToSpeechAudio.Reference() => this.Reference();
 
-   public override string GetAnswer() => Answer.Get();
+   public override string AnswerText => Answer.Get();
 
    public AnalysisServices AnalysisServices => new(Services.Collection.Vocab, Services.DictLookup, Services.Settings);
 

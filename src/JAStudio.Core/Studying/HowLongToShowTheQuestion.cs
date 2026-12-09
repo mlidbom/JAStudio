@@ -34,11 +34,11 @@ public sealed class HowLongToShowTheQuestion(JapaneseConfig config)
          SentenceNote sentence => new DifficultyCalculator(startingSeconds: _config.AutoadvanceSentenceStartingSeconds.Value,
                                                            hiraganaSeconds: _config.AutoadvanceSentenceHiraganaSeconds.Value,
                                                            katakataSeconds: _config.AutoadvanceSentenceKatakanaSeconds.Value,
-                                                           kanjiSeconds: _config.AutoadvanceSentenceKanjiSeconds.Value).AllowedSeconds(sentence.GetQuestion()),
+                                                           kanjiSeconds: _config.AutoadvanceSentenceKanjiSeconds.Value).AllowedSeconds(sentence.QuestionText),
          VocabNote vocab => new DifficultyCalculator(startingSeconds: _config.AutoadvanceVocabStartingSeconds.Value,
                                                      hiraganaSeconds: _config.AutoadvanceVocabHiraganaSeconds.Value,
                                                      katakataSeconds: _config.AutoadvanceVocabKatakanaSeconds.Value,
-                                                     kanjiSeconds: _config.AutoadvanceVocabKanjiSeconds.Value).AllowedSeconds(vocab.GetQuestion()),
+                                                     kanjiSeconds: _config.AutoadvanceVocabKanjiSeconds.Value).AllowedSeconds(vocab.QuestionText),
          KanjiNote => secondsTheDeckGives,
          _ => throw new ArgumentOutOfRangeException(nameof(note), note.GetType(), "Only vocab, kanji and sentences have cards.")
       };

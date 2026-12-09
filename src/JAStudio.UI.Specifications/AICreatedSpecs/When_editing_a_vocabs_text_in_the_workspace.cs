@@ -40,7 +40,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
       public after_typing_an_answer() => CorpusAnswer.Text = "to dash";
 
       [XF] public void the_answer_is_written_to_the_vocabs_corpus_answer() => Vocab.CorpusAnswer.Must().Be("to dash");
-      [XF] public void the_answer_shown_is_it() => Vocab.GetAnswer().Must().Be("to dash");
+      [XF] public void the_answer_shown_is_it() => Vocab.AnswerText.Must().Be("to dash");
    }
 
    public class after_typing_an_answer_followed_by_a_space : When_editing_a_vocabs_text_in_the_workspace
@@ -85,7 +85,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
       public after_typing_a_new_question_without_committing_it() => Text.Question.Text = "駆ける";
 
       [XF] public void the_question_has_uncommitted_text() => Text.Question.HasUncommittedText.Must().BeTrue();
-      [XF] public void the_vocabs_question_is_unchanged() => Vocab.GetQuestion().Must().Be("走る");
+      [XF] public void the_vocabs_question_is_unchanged() => Vocab.QuestionText.Must().Be("走る");
 
       public class and_a_change_made_elsewhere : after_typing_a_new_question_without_committing_it
       {
@@ -102,7 +102,7 @@ public class When_editing_a_vocabs_text_in_the_workspace : SpecificationUsingAWo
             WaitForTheReparseToFinish();
          }
 
-         [XF] public void the_vocabs_question_is_the_new_one() => Vocab.GetQuestion().Must().Be("駆ける");
+         [XF] public void the_vocabs_question_is_the_new_one() => Vocab.QuestionText.Must().Be("駆ける");
          [XF] public void the_question_no_longer_has_uncommitted_text() => Text.Question.HasUncommittedText.Must().BeFalse();
       }
    }

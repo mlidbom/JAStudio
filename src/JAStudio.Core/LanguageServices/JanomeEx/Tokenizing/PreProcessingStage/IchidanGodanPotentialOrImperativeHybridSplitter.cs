@@ -198,7 +198,7 @@ static class IchidanGodanPotentialOrImperativeHybridSplitter
    public static WordInfoEntry? TryGetGodanHiddenByIchidan(VocabNote vocab)
    {
       var services = vocab.Services;
-      var question = vocab.GetQuestion();
+      var question = vocab.QuestionText;
       if(BaseFormHasGodanPotentialEnding(question))
       {
          var possibleGodanForm = Conjugator.ConstructRootVerbForPossiblyPotentialGodanVerbDictionaryForm(question);

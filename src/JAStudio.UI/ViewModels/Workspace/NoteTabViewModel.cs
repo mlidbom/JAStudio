@@ -277,7 +277,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
 
    void ShowTheNoteNowShown()
    {
-      Header = TheShownNote().GetQuestion();
+      Header = TheShownNote().QuestionText;
       _workspace.TabHeaderChanged(this);
       CreateTheEditorSectionForTheShownNote();
       NotifyWhetherItCanGoBackAndForward();

@@ -33,7 +33,7 @@ public partial class CopyTools
                             .GroupBy(it => it.Field)
                             .Select(field => new AFieldACopyLoses(field.Key,
                                                                   field.Select(it => it.Note).Distinct().Count(),
-                                                                  $"{field.First().Note.GetQuestion()}: {field.First().Difference}"))
+                                                                  $"{field.First().Note.QuestionText}: {field.First().Difference}"))
                             .OrderByDescending(it => it.Notes)
                             .ToList();
 

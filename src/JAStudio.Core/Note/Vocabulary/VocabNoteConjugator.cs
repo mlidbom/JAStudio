@@ -18,7 +18,7 @@ public class VocabNoteConjugator
    }
 
    public IReadOnlyList<string> GetStemsForPrimaryForm() =>
-      GetStemsForForm(Vocab.GetQuestion())
+      GetStemsForForm(Vocab.QuestionText)
         .Distinct()
         .ToList();
 

@@ -29,7 +29,7 @@ class VocabStringMenus
             BuildRemoveMenuSpec(text, vocab),
             BuildSentenceMenuSpec(text, vocab),
             BuildCreateCombinedMenuSpec(text, vocab),
-            NoteCommandMenuItem.Creating(ShortcutFinger.Up2($"{VocabCommands.CloneWithDisambiguation.Label}: {vocab.GetQuestion()}{VocabNoteQuestion.DisambiguationMarker}{text}"),
+            NoteCommandMenuItem.Creating(ShortcutFinger.Up2($"{VocabCommands.CloneWithDisambiguation.Label}: {vocab.QuestionText}{VocabNoteQuestion.DisambiguationMarker}{text}"),
                                          VocabCommands.CloneWithDisambiguation, vocab, text)
          }
       );
@@ -155,7 +155,7 @@ class VocabStringMenus
 
       List<SpecMenuItem> BuildPrefixMenuItems() =>
       [
-         Creating(ShortcutFinger.Home1($"{VocabCommands.PrefixOntoDictionaryForm.Label}: {text}{vocab.GetQuestion()}"), VocabCommands.PrefixOntoDictionaryForm),
+         Creating(ShortcutFinger.Home1($"{VocabCommands.PrefixOntoDictionaryForm.Label}: {text}{vocab.QuestionText}"), VocabCommands.PrefixOntoDictionaryForm),
          Creating(ShortcutFinger.Home2($"{VocabCommands.PrefixOntoChopping1.Label}  {vocab.Cloner.PrefixToChoppedPreview(text, 1)}"), VocabCommands.PrefixOntoChopping1),
          Creating(ShortcutFinger.Home3($"{VocabCommands.PrefixOntoChopping2.Label}  {vocab.Cloner.PrefixToChoppedPreview(text, 2)}"), VocabCommands.PrefixOntoChopping2),
          Creating(ShortcutFinger.Home4($"{VocabCommands.PrefixOntoChopping3.Label}  {vocab.Cloner.PrefixToChoppedPreview(text, 3)}"), VocabCommands.PrefixOntoChopping3)

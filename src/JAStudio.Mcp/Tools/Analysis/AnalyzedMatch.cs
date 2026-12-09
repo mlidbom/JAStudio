@@ -28,7 +28,7 @@ public record AnalyzedMatch(
       new(MatchedToOf(match),
           match.ParsedForm,
           (match as VocabMatch)?.Vocab.Id.ToString(),
-          (match as VocabMatch)?.Vocab.GetQuestion(),
+          (match as VocabMatch)?.Vocab.QuestionText,
           match.Answer,
           match.IsValid,
           match.IsDisplayed,

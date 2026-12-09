@@ -80,7 +80,7 @@ public sealed record ParsingCaseResult(IReadOnlyList<ParsedWordReported> ParsedW
       return new ParsingCaseResult([.. ParsedWords.Select(it => it.NamingItsVocabIn(collection))],
                                    [.. Breakdowns.Select(breakdown => breakdown with { DisplayedWords = [.. breakdown.DisplayedWords.Select(it => it with { Vocab = QuestionOf(it.VocabId) })] })]);
 
-      string? QuestionOf(string? vocabId) => vocabId != null ? collection.NoteFromNoteId(EntityId.Parse(vocabId))?.GetQuestion() : null;
+      string? QuestionOf(string? vocabId) => vocabId != null ? collection.NoteFromNoteId(EntityId.Parse(vocabId))?.QuestionText : null;
    }
 
    /// <summary>This result without the questions of the vocab, as the corpus stores it.</summary>

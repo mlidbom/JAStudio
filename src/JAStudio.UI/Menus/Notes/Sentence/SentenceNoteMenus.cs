@@ -32,9 +32,9 @@ class SentenceNoteMenus
                                      SpecMenuItem.Submenu(ShortcutFinger.Home1("Open"),
                                                           new List<SpecMenuItem>
                                                           {
-                                                             NoteListMenuItem.Showing(ShortcutFinger.Home1("Highlighted Vocab"), $"Highlighted vocab in {sentence.GetQuestion()}", () => Collection.Vocab.WithAnyFormIn(sentence.Configuration.HighlightedWords)),
-                                                             NoteListMenuItem.Showing(ShortcutFinger.Home2("Kanji"), $"Kanji in {sentence.GetQuestion()}", () => Collection.Kanji.WithAnyKanjiIn(sentence.ExtractKanji())),
-                                                             NoteListMenuItem.Showing(ShortcutFinger.Home3("Parsed words"), $"Parsed words in {sentence.GetQuestion()}", () => ParsedWordsNotes(sentence))
+                                                             NoteListMenuItem.Showing(ShortcutFinger.Home1("Highlighted Vocab"), $"Highlighted vocab in {sentence.QuestionText}", () => Collection.Vocab.WithAnyFormIn(sentence.Configuration.HighlightedWords)),
+                                                             NoteListMenuItem.Showing(ShortcutFinger.Home2("Kanji"), $"Kanji in {sentence.QuestionText}", () => Collection.Kanji.WithAnyKanjiIn(sentence.ExtractKanji())),
+                                                             NoteListMenuItem.Showing(ShortcutFinger.Home3("Parsed words"), $"Parsed words in {sentence.QuestionText}", () => ParsedWordsNotes(sentence))
                                                           }),
                                      SpecMenuItem.Command(ShortcutFinger.Home2("Edit"), () => WorkspaceWindow.EditNote(sentence)),
                                      SpecMenuItem.Command(ShortcutFinger.Home5("Text-to-speech audio..."), () => Dispatcher.UIThread.Invoke(() => TextToSpeechDialog.OpenFor(sentence, _services))),

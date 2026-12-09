@@ -73,7 +73,7 @@ public class When_a_vocab_would_get_the_question_of_another_vocab : Specificatio
 
       [XF] public void the_clone_has_the_vocabs_question_text() => TheClone.Question.Text.Must().Be("食べる");
       [XF] public void the_clone_has_the_disambiguation() => TheClone.Question.Disambiguation.Must().Be("figurative");
-      [XF] public void the_clone_has_the_vocabs_answer() => TheClone.GetAnswer().Must().Be("to-eat");
+      [XF] public void the_clone_has_the_vocabs_answer() => TheClone.AnswerText.Must().Be("to-eat");
       [XF] public void the_vocab_keeps_its_question() => Vocab.Question.DisambiguationName.Must().Be("食べる");
 
       public class and_then_again_with_the_same_disambiguation : cloning_it_with_a_disambiguation

@@ -14,8 +14,8 @@ public class When_working_with_a_KanjiNote : SpecificationStartingWithAnEmptyCol
 
       public given_a_newly_created_kanji() => _kanji = CreateKanji("漢", "Chinese character", "カン", "");
 
-      [XF] public void the_question_is_set() => _kanji.GetQuestion().Must().Be("漢");
-      [XF] public void the_answer_is_set() => _kanji.GetAnswer().Must().Be("Chinese character");
+      [XF] public void the_question_is_set() => _kanji.QuestionText.Must().Be("漢");
+      [XF] public void the_answer_is_set() => _kanji.AnswerText.Must().Be("Chinese character");
       [XF] public void it_has_an_id() => _kanji.Id.Must().NotBeNull();
    }
 

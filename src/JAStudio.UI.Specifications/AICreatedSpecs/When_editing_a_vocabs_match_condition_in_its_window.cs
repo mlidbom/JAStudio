@@ -43,7 +43,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
    {
       _vocabReference = CreateVocab("てよろしい", "may", "てよろしい").Reference();
       _editor = Edit<VocabEditorSectionViewModel>(Vocab);
-      _window = new MatchConditionWindowViewModel(GetService<TemporaryServiceLocator>(), Vocab, _ => {}, vocab => _vocabWhoseSentencesWereReparsed.AddRange(vocab.Select(it => it.GetQuestion())));
+      _window = new MatchConditionWindowViewModel(GetService<TemporaryServiceLocator>(), Vocab, _ => {}, vocab => _vocabWhoseSentencesWereReparsed.AddRange(vocab.Select(it => it.QuestionText)));
    }
 
    ConditionTreeEditorViewModel Tree => _window.MatchConditionEditor;

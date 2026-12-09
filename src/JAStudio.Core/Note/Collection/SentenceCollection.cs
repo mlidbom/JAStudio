@@ -37,14 +37,14 @@ public class SentenceCollection
    public IReadOnlyList<SentenceNote> PotentiallyMatchingVocab(VocabNote vocab)
    {
       var searchStrings = vocab.TextsASentenceItCanMatchInContainsOneOf();
-      return [.. All().AsParallel().AsOrdered().Where(sentence => ContainsOneOf(sentence.GetQuestion()))];
+      return [.. All().AsParallel().AsOrdered().Where(sentence => ContainsOneOf(sentence.QuestionText))];
 
       bool ContainsOneOf(string question) => searchStrings.Any(question.Contains);
    }
 
    public IReadOnlyList<SentenceNote> SentencesWithSubstring(string substring)
    {
-      return All().Where(s => s.GetQuestion().ContainsOrdinal(substring)).ToList();
+      return All().Where(s => s.QuestionText.ContainsOrdinal(substring)).ToList();
    }
 
    public IReadOnlyList<SentenceNote> All() => _notes.All();
@@ -65,14 +65,14 @@ public class SentenceCollection
    public IReadOnlyList<SentenceNote> WithVocab(VocabNote vocabNote)
    {
       var matches = _byMatchedVocab.NotesWith(new(vocabNote.Id));
-      var question = vocabNote.GetQuestion();
+      var question = vocabNote.QuestionText;
       // TODO: isn't this check redundant, won't the match have been removed during indexing?
       return matches.Where(match => !match.Configuration.IncorrectMatches.Words().Contains(question)).ToList();
    }
 
    public IReadOnlyList<SentenceNote> WithVocabOwnedForm(VocabNote vocabNote)
    {
-      var question = vocabNote.GetQuestion();
+      var question = vocabNote.QuestionText;
       return vocabNote.Forms.NotOwnedByOtherVocab()
                       .SelectMany(form => _byWord.NotesWith(new(form)))
                       .Distinct()

@@ -15,5 +15,5 @@ public record StudyNotesThatDifferOfOneType(int Count, int OnlyInTheMarkupOfThei
    public static StudyNotesThatDifferOfOneType Of(IReadOnlyList<NoteWhoseStudyNoteDiffers> notes, int maxNotesListed, Func<NoteWhoseStudyNoteDiffers, bool> isLeftOutOfTheList) =>
       new(notes.Count,
           notes.Count(it => it.OnlyTheMarkupOfItsAudioDiffers),
-          [.. notes.Where(it => !isLeftOutOfTheList(it)).OrderBy(it => it.Note.GetQuestion(), StringComparer.Ordinal).Take(maxNotesListed).Select(StudyNoteThatDiffers.Of)]);
+          [.. notes.Where(it => !isLeftOutOfTheList(it)).OrderBy(it => it.Note.QuestionText, StringComparer.Ordinal).Take(maxNotesListed).Select(StudyNoteThatDiffers.Of)]);
 }

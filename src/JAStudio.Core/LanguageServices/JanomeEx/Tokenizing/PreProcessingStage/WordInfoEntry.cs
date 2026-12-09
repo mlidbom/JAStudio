@@ -45,7 +45,7 @@ class VocabWordInfoEntry : WordInfoEntry
 
    public override bool CanBeIntransitive => _lookedUpAmong.Any(it => it.PartsOfSpeech.IsIntransitive());
 
-   public override string Answer => _lookedUpAmong[0].GetAnswer();
+   public override string Answer => _lookedUpAmong[0].AnswerText;
 }
 
 /// <summary>A word looked up in the dictionary, with the parts of speech of all its entries.</summary>

@@ -35,7 +35,7 @@ public sealed class ReservoirAnalysisNumbers
 
    /// <summary>The number of <paramref name="vocab"/>, given now if it has none yet.</summary>
    public int VocabNumber(VocabNote vocab) =>
-      VocabNumberOrNone(vocab) ?? _givingANewNumber.Locked(() => VocabNumberOrNone(vocab) ?? Remember(new NumberedVocab(_lastVocabNumber + 1, NoteIdOf(vocab), vocab.GetQuestion())).Number);
+      VocabNumberOrNone(vocab) ?? _givingANewNumber.Locked(() => VocabNumberOrNone(vocab) ?? Remember(new NumberedVocab(_lastVocabNumber + 1, NoteIdOf(vocab), vocab.QuestionText)).Number);
 
    /// <summary>The number of the failure reason <paramref name="reason"/>, given now if it has none yet.</summary>
    public int ReasonNumber(string reason) =>

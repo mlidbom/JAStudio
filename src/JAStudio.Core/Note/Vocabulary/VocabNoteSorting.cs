@@ -21,10 +21,10 @@ public static class VocabNoteSorting
          .. vocabs.OrderBy(PreferVocabWithKanji)
                   .ThenBy(PreferPrimaryVocabInOrder)
                   .ThenBy(PreferMoreSentences)
-                  .ThenBy(it => it.GetQuestion())
+                  .ThenBy(it => it.QuestionText)
       ];
 
-      int PreferVocabWithKanji(VocabNote vocab) => preferredKanji == null || vocab.GetQuestion().ContainsOrdinal(preferredKanji) ? 0 : 1;
+      int PreferVocabWithKanji(VocabNote vocab) => preferredKanji == null || vocab.QuestionText.ContainsOrdinal(preferredKanji) ? 0 : 1;
 
       int PreferPrimaryVocabInOrder(VocabNote vocab)
       {

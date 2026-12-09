@@ -47,7 +47,7 @@ public class ParsingCaseTools
       var casesToList = cases.Where(it => includingThoseThatParseAsExpected || !it.Comparison.ParsesAsExpected)
                              .OrderBy(it => it.Comparison.Outcome)
                              .ThenBy(it => it.Case.Name, StringComparer.Ordinal)
-                             .ThenBy(it => it.Sentence.GetQuestion(), StringComparer.Ordinal);
+                             .ThenBy(it => it.Sentence.QuestionText, StringComparer.Ordinal);
 
       return new ParsingCasesListed(cases.Count,
                                     cases.Count(it => it.Comparison.Fails),

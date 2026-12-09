@@ -92,9 +92,9 @@ public class When_editing_a_shared_conditions_definition : When_sharing_a_condit
       }
 
       [XF] public void the_vocab_whose_match_condition_depends_on_IsAVerbs_definition_is_the_one_using_FollowsAVerb() =>
-         GetService<JPCollection>().Vocab.WhoseMatchConditionsDependOnTheDefinitionOf(IsAVerb).Select(it => it.GetQuestion()).Must().SequenceEqual(["ます"]);
+         GetService<JPCollection>().Vocab.WhoseMatchConditionsDependOnTheDefinitionOf(IsAVerb).Select(it => it.QuestionText).Must().SequenceEqual(["ます"]);
 
       [XF] public void no_vocabs_match_condition_depends_on_IsNotAVerbs_definition() =>
-         GetService<JPCollection>().Vocab.WhoseMatchConditionsDependOnTheDefinitionOf(IsNotAVerb).Select(it => it.GetQuestion()).Must().HaveCount(0);
+         GetService<JPCollection>().Vocab.WhoseMatchConditionsDependOnTheDefinitionOf(IsNotAVerb).Select(it => it.QuestionText).Must().HaveCount(0);
    }
 }

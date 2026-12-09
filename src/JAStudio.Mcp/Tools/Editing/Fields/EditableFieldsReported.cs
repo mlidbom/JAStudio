@@ -7,5 +7,5 @@ namespace JAStudio.Mcp.Tools.Editing.Fields;
 /// <param name="Note">The note's question, to recognize it by.</param>
 public record EditableFieldsReported(string Note, IReadOnlyList<EditableFieldReported> Fields)
 {
-   public static EditableFieldsReported Of(EditableNote note) => new(note.Note.GetQuestion(), [.. note.Fields.Select(EditableFieldReported.Of)]);
+   public static EditableFieldsReported Of(EditableNote note) => new(note.Note.QuestionText, [.. note.Fields.Select(EditableFieldReported.Of)]);
 }

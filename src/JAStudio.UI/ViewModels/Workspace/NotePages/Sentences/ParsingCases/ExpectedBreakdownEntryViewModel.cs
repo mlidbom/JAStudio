@@ -23,7 +23,7 @@ sealed class ExpectedBreakdownEntryViewModel
       WordLinkedToItsVocab = vocab is null ? null : new NoteLinkViewModel(expected.Form, vocab.Id);
       FormShownBesideTheWord = expected.ShownAs;
       Readings = vocab is null ? null : string.Join(", ", vocab.Readings);
-      Answer = vocab?.GetAnswer() ?? (expected.VocabId != null ? "(its vocab is no longer in the corpus)" : "");
+      Answer = vocab?.AnswerText ?? (expected.VocabId != null ? "(its vocab is no longer in the corpus)" : "");
    }
 
    /// <summary>The word as it's written in the sentence.</summary>

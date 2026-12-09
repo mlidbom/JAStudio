@@ -35,7 +35,7 @@ public class When_running_a_full_rebuild : SpecificationUsingACollection
       {
          var collection = GetService<JPCollection>();
          return [.. TeventsObservedSoFar().Skip(_teventsObservedBeforeTheSecond).OfType<INoteTevent>().Select(it => it.NoteId).Distinct()
-                                         .Select(it => collection.NoteFromNoteId(it) is {} note ? $"{note.GetType().Name} {note.GetQuestion()}" : "<not in the collection>")];
+                                         .Select(it => collection.NoteFromNoteId(it) is {} note ? $"{note.GetType().Name} {note.QuestionText}" : "<not in the collection>")];
       }
 
       [XF] public void the_second_changes_no_note() => NotesTheSecondRebuildChanged().Must().BeEmpty();

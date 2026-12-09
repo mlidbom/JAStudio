@@ -20,6 +20,6 @@ static class SavedNotesLog
          if(!collection.NoteServices.Settings.LogWhenFlushingNotes()) return;
 
          foreach(var noteId in tevents.Select(it => it.NoteId).Distinct())
-            Log.Info(collection.NoteFromNoteId(noteId) is {} note ? $"Saved the {note.GetType().Name} {note.GetQuestion()}" : $"Deleted the note {noteId}");
+            Log.Info(collection.NoteFromNoteId(noteId) is {} note ? $"Saved the {note.GetType().Name} {note.QuestionText}" : $"Deleted the note {noteId}");
       });
 }

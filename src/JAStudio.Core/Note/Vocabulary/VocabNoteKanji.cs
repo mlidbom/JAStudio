@@ -12,13 +12,13 @@ public class VocabNoteKanji
 
    public IReadOnlyList<string> ExtractMainFormKanji()
    {
-      var clean = StripHtmlAndBracketMarkup(Vocab.GetQuestion());
+      var clean = StripHtmlAndBracketMarkup(Vocab.QuestionText);
       return clean.Where(c => IsKanji(c)).Select(c => c.ToString()).ToList();
    }
 
    public HashSet<string> ExtractAllKanji()
    {
-      var combined = Vocab.GetQuestion() + string.Concat(Vocab.Forms.EnteredFormsList());
+      var combined = Vocab.QuestionText + string.Concat(Vocab.Forms.EnteredFormsList());
       var clean = StripHtmlAndBracketMarkup(combined);
       return clean.Where(c => IsKanji(c)).Select(c => c.ToString()).ToHashSet();
    }

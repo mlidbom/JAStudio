@@ -146,8 +146,8 @@ public class VocabCollection
         .Distinct()
         .Where(it => it.RelatedNotes.DerivedFrom.Notes().Contains(vocab))
    ];
-   public IReadOnlyList<VocabNote> WithKanjiInMainForm(KanjiNote kanji) => _byKanjiInTheMainForm.NotesWith(new(kanji.GetQuestion()));
-   public IReadOnlyList<VocabNote> WithKanjiInAnyForm(KanjiNote kanji) => _byKanjiInAnyForm.NotesWith(new(kanji.GetQuestion()));
+   public IReadOnlyList<VocabNote> WithKanjiInMainForm(KanjiNote kanji) => _byKanjiInTheMainForm.NotesWith(new(kanji.QuestionText));
+   public IReadOnlyList<VocabNote> WithKanjiInAnyForm(KanjiNote kanji) => _byKanjiInAnyForm.NotesWith(new(kanji.QuestionText));
    public IReadOnlyList<VocabNote> WithQuestion(string question) => _byQuestion.NotesWith(new(question));
 
    /// <summary>
@@ -179,7 +179,7 @@ public class VocabCollection
       //review: "alphabetical" here is the machine's current culture's order, so it can differ between machines. Ordinal would be the same
       //   everywhere, but isn't alphabetical: hiragana, katakana and kanji apart. Japanese order on every machine would be
       //   StringComparer.Create(CultureInfo.GetCultureInfo("ja-JP"), false). Which does Magnus want?
-      return [.. result.OrderBy(it => it.GetQuestion())];
+      return [.. result.OrderBy(it => it.QuestionText)];
 
       void Include(VocabNote compound)
       {

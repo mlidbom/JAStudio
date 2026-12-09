@@ -52,7 +52,7 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
    public VocabNoteQuestion Question { get; private set; }
 
    /// <summary>
-   /// The corpus's own answer for the vocab: the canonical one. While it's empty the source's answer is shown instead (<see cref="GetAnswer"/>).
+   /// The corpus's own answer for the vocab: the canonical one. While it's empty the source's answer is shown instead (<see cref="AnswerText"/>).
    /// </summary>
    public string CorpusAnswer { get; private set; }
 
@@ -242,9 +242,9 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
       [AnkiFieldNames.Vocab.AudioTTS] = AnkiMediaMarkup.SoundTagsFor(AllAudio.TextToSpeech)
    };
 
-   public override string GetQuestion() => Question.Text;
+   public override string QuestionText => Question.Text;
 
-   public string TextToSpeak => IHasTextToSpeechAudio.SpeakableTextOf(GetQuestion());
+   public string TextToSpeak => IHasTextToSpeechAudio.SpeakableTextOf(QuestionText);
 
    void IHasTextToSpeechAudio.Edit(Action<IHasTextToSpeechAudio> edit) => this.Edit(it => edit(it));
    INoteReference<IHasTextToSpeechAudio> IHasTextToSpeechAudio.Reference() => this.Reference();
@@ -255,7 +255,7 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
    public override IEnumerable<MediaReference> MediaReferences => [..SourceData.Audio.All, ..SourceData.Images.All, ..Audio.All, ..Images.All];
 
    /// <summary>The answer shown: the <see cref="CorpusAnswer"/>, or the source's answer while the corpus has none.</summary>
-   public override string GetAnswer() => CorpusAnswer is not "" ? CorpusAnswer : SourceData.Answer;
+   public override string AnswerText => CorpusAnswer is not "" ? CorpusAnswer : SourceData.Answer;
 
    /// <summary>
    /// Makes the source's answer the corpus's own (<see cref="CorpusAnswer"/>), written as the corpus writes a vocab's answers: in lower case, without<br/>
@@ -263,7 +263,7 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
    /// </summary>
    public void AcceptMeaning()
    {
-      Contract.State.Assert(CorpusAnswer is "", () => $"The vocab {GetQuestion()} has an answer of its own already: {CorpusAnswer}");
+      Contract.State.Assert(CorpusAnswer is "", () => $"The vocab {QuestionText} has an answer of its own already: {CorpusAnswer}");
       SetCorpusAnswer(WrittenAsTheCorpusWritesAVocabsAnswers(SourceData.Answer));
 
       static string WrittenAsTheCorpusWritesAVocabsAnswers(string sourceAnswer) =>

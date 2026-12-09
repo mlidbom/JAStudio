@@ -42,7 +42,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    protected override TeventRouting TeventAppliers => Appliers;
 
    /// <summary>
-   /// The corpus's own answer for the kanji: the canonical one. While it's empty the source's answer is shown instead (<see cref="GetAnswer"/>).
+   /// The corpus's own answer for the kanji: the canonical one. While it's empty the source's answer is shown instead (<see cref="AnswerText"/>).
    /// </summary>
    public string CorpusAnswer { get; private set; }
 
@@ -133,15 +133,15 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
 
    protected override Type WrapperTeventImplementation => typeof(KanjiTevent<IKanjiTevent>);
 
-   protected override Dictionary<string, string> StudyNoteFieldsBesidesTheId() => new() { [AnkiFieldNames.Question] = GetQuestion() };
+   protected override Dictionary<string, string> StudyNoteFieldsBesidesTheId() => new() { [AnkiFieldNames.Question] = QuestionText };
 
-   public override string GetQuestion() => _question;
+   public override string QuestionText => _question;
 
    /// <summary>Whether <paramref name="character"/> is the kanji's own character: the one other notes name it by, as its radicals and related kanji do.</summary>
-   public bool IsNamedBy(string character) => character == GetQuestion();
+   public bool IsNamedBy(string character) => character == QuestionText;
 
    /// <summary>The answer shown: the <see cref="CorpusAnswer"/>, or the source's answer while the corpus has none.</summary>
-   public override string GetAnswer() => CorpusAnswer is not "" ? CorpusAnswer : SourceData.Answer;
+   public override string AnswerText => CorpusAnswer is not "" ? CorpusAnswer : SourceData.Answer;
 
    /// <summary>
    /// Makes the source's answer the corpus's own (<see cref="CorpusAnswer"/>), written as the corpus writes a kanji's answers: in lower case, the<br/>
@@ -150,7 +150,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    /// </summary>
    public void AcceptMeaning()
    {
-      Contract.State.Assert(CorpusAnswer is "", () => $"The kanji {GetQuestion()} has an answer of its own already: {CorpusAnswer}");
+      Contract.State.Assert(CorpusAnswer is "", () => $"The kanji {QuestionText} has an answer of its own already: {CorpusAnswer}");
       SetCorpusAnswer(WrittenAsTheCorpusWritesAKanjisAnswers(SourceData.Answer));
 
       static string WrittenAsTheCorpusWritesAKanjisAnswers(string sourceAnswer) =>
@@ -168,7 +168,9 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
                      .Trim('|');
    }
 
-   public string AnswerText => StringExtensions.StripHtmlMarkup(GetAnswer());
+   /// <summary>The kanji's <see cref="AnswerText"/> without its HTML markup.</summary>
+   /// <remarks>review-naming: AnswerWithoutHtmlMarkup was AnswerText, which JPNote's answer took when it became a property (Claude, 2026-12-09).</remarks>
+   public string AnswerWithoutHtmlMarkup => StringExtensions.StripHtmlMarkup(AnswerText);
 
    /// <summary>The question and answer, and the readings in kana and in romaji.</summary>
    public override IEnumerable<string> SearchableTexts()
@@ -190,7 +192,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       var studyingReadingVocabInDescendingStudyingSentencesOrder = GetVocabNotes()
                                                                   .Where(v => v.IsStudying(CardTypes.Reading))
                                                                   .OrderByDescending(v => v.Sentences.Studying().Count)
-                                                                  .ThenBy(v => v.GetQuestion().Length)
+                                                                  .ThenBy(v => v.QuestionText.Length)
                                                                   .ToList();
 
       var primaryReadings = Readings.PrimaryKana().Distinct().ToList();
@@ -200,7 +202,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
          foreach(var vocab in studyingReadingVocabInDescendingStudyingSentencesOrder)
          {
             var readings = vocab.Readings;
-            if(readings.Count > 0 && ReadingInVocabReading(primaryReading, readings[0], vocab.GetQuestion()))
+            if(readings.Count > 0 && ReadingInVocabReading(primaryReading, readings[0], vocab.QuestionText))
             {
                result.Add(vocab);
                break;
@@ -218,7 +220,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    {
       get
       {
-         var radicalMeaningMatch = AnyWordPattern.Match(AnswerText.ReplaceOrdinal("{", "").ReplaceOrdinal("}", ""));
+         var radicalMeaningMatch = AnyWordPattern.Match(AnswerWithoutHtmlMarkup.ReplaceOrdinal("{", "").ReplaceOrdinal("}", ""));
          return radicalMeaningMatch.Success ? radicalMeaningMatch.Groups[0].Value : "";
       }
    }
@@ -229,7 +231,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       {
          string GetDedicatedRadicalPrimaryMeaning()
          {
-            var radicalMeaningMatch = ParenthesizedWordPattern.Match(AnswerText);
+            var radicalMeaningMatch = ParenthesizedWordPattern.Match(AnswerWithoutHtmlMarkup);
             return radicalMeaningMatch.Success
                       ? radicalMeaningMatch.Groups[0].Value.ReplaceOrdinal("(", "").ReplaceOrdinal(")", "")
                       : "";
@@ -251,7 +253,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
                              .ToList();
 
       var result = new List<string>();
-      var vocabForm = vocab.GetQuestion();
+      var vocabForm = vocab.QuestionText;
 
       foreach(var vocabReading in vocab.Readings)
       {
@@ -302,12 +304,12 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
          return false;
       }
 
-      if(vocabForm.StartsWithOrdinal(GetQuestion()))
+      if(vocabForm.StartsWithOrdinal(QuestionText))
       {
          return vocabReading.StartsWithOrdinal(kanjiReading);
       }
 
-      if(vocabForm.EndsWithOrdinal(GetQuestion()))
+      if(vocabForm.EndsWithOrdinal(QuestionText))
       {
          return vocabReading.EndsWithOrdinal(kanjiReading);
       }
@@ -331,7 +333,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       VocabNoteSorting.SortVocabListByStudyingStatus(
          GetVocabNotes(),
          PrimaryVocabOrDefaults,
-         preferredKanji: GetQuestion());
+         preferredKanji: QuestionText);
 
    public void BootstrapMnemonicFromRadicals()
    {

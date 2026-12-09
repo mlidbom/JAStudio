@@ -27,7 +27,7 @@ public sealed record VocabInTheReservoir(
    const int Examples = 10;
 
    public static VocabInTheReservoir Of(WhatAVocabDoesInTheReservoir whatItDoes) =>
-      new(whatItDoes.Vocab.GetQuestion(),
+      new(whatItDoes.Vocab.QuestionText,
           whatItDoes.Vocab.TextsASentenceItCanMatchInContainsOneOf(),
           whatItDoes.SentencesContainingItsTexts,
           whatItDoes.SentencesAnalyzed,

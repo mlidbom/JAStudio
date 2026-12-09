@@ -18,7 +18,7 @@ sealed class PickableVocab
    PickableVocab(VocabNote vocab)
    {
       Name = vocab.Question.DisambiguationName;
-      Answer = vocab.GetAnswer();
+      Answer = vocab.AnswerText;
       _textsItIsFoundBy = [Name, .. vocab.Forms.MatchedFormsList(), .. vocab.Readings];
    }
 

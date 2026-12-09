@@ -45,7 +45,7 @@ public abstract class NoteSearchSpecification : SpecificationStartingWithAnEmpty
 
    /// <summary>The questions of the notes <paramref name="search"/> finds, in ordinal order, so specs can compare them with a list.</summary>
    protected IReadOnlyList<string> QuestionsOfTheNotesFoundBy(NoteCondition search) =>
-      [..GetService<JPCollection>().NotesMatching(search).Select(it => it.GetQuestion()).Order(StringComparer.Ordinal)];
+      [..GetService<JPCollection>().NotesMatching(search).Select(it => it.QuestionText).Order(StringComparer.Ordinal)];
 
    /// <summary><paramref name="questions"/> in ordinal order, the order <see cref="QuestionsOfTheNotesFoundBy"/> returns.</summary>
    protected static IReadOnlyList<string> InOrdinalOrder(params string[] questions) => [..questions.Order(StringComparer.Ordinal)];

@@ -53,7 +53,7 @@ public class When_searching_notes : McpServerSpecification
          _found.Notes.Select(it => it.NoteType).Must().SequenceEqual(["kanji", "sentence", "vocab"]);
 
       [XF] public void each_is_listed_with_its_answer() =>
-         _found.Notes.Select(it => it.Answer).Must().SequenceEqual([_kanji行.GetAnswer(), "I'll go to school tomorrow", _vocab行く.GetAnswer()]);
+         _found.Notes.Select(it => it.Answer).Must().SequenceEqual([_kanji行.AnswerText, "I'll go to school tomorrow", _vocab行く.AnswerText]);
 
       [XF] public void each_is_listed_with_its_id_which_get_note_takes() =>
          _found.Notes.Select(it => EntityId.Parse(it.Id)).Must().SequenceEqual([_kanji行.Id, _sentence明日学校に行く.Id, _vocab行く.Id]);

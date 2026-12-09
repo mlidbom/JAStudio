@@ -67,7 +67,7 @@ public class NoteEditingTools
       var sentencesReparsed = ReparseTheSentencesWhenAWriteChangesHowTheyParse(note.Note, writes);
       note.Note.Edit(it => it.UpdateGeneratedData());
 
-      return new NoteEdit(note.Note.GetQuestion(), valuesBefore.ChangesTo(NoteFieldValues.Of(note)), sentencesReparsed);
+      return new NoteEdit(note.Note.QuestionText, valuesBefore.ChangesTo(NoteFieldValues.Of(note)), sentencesReparsed);
    }
 
    /// <summary>

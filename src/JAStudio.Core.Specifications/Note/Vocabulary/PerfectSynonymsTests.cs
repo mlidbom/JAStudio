@@ -17,7 +17,7 @@ public class PerfectSynonymsTests : SpecificationStartingWithAnEmptyCollection
       var secondReference = GetService<VocabNoteFactory>().Create("second", "second_answer", []).Reference();
 
       firstReference.Current.Edit(it => it.RelatedNotes.PerfectSynonyms.AddOverwritingTheAnswerOfTheAddedSynonym(secondReference.Current.Question.Reference));
-      Assert.Equal("first_answer", secondReference.Current.GetAnswer());
+      Assert.Equal("first_answer", secondReference.Current.AnswerText);
    }
 
    [Fact]
@@ -29,30 +29,30 @@ public class PerfectSynonymsTests : SpecificationStartingWithAnEmptyCollection
       firstReference.Current.Edit(it => it.RelatedNotes.PerfectSynonyms.AddOverwritingTheAnswerOfTheAddedSynonym(secondReference.Current.Question.Reference));
 
       firstReference.Current.Edit(it => it.SetCorpusAnswer("new answer"));
-      Assert.Equal("new answer", secondReference.Current.GetAnswer());
+      Assert.Equal("new answer", secondReference.Current.AnswerText);
 
       var thirdReference = GetService<VocabNoteFactory>().Create("third", "third_answer", []).Reference();
       thirdReference.Current.Edit(it => it.RelatedNotes.PerfectSynonyms.AddOverwritingTheAnswerOfTheAddedSynonym(firstReference.Current.Question.Reference));
-      Assert.Equal("third_answer", firstReference.Current.GetAnswer());
-      Assert.Equal("third_answer", secondReference.Current.GetAnswer());
+      Assert.Equal("third_answer", firstReference.Current.AnswerText);
+      Assert.Equal("third_answer", secondReference.Current.AnswerText);
 
       thirdReference.Current.Edit(it => it.SetCorpusAnswer("third_new"));
-      Assert.Equal("third_new", firstReference.Current.GetAnswer());
-      Assert.Equal("third_new", secondReference.Current.GetAnswer());
+      Assert.Equal("third_new", firstReference.Current.AnswerText);
+      Assert.Equal("third_new", secondReference.Current.AnswerText);
 
-      Assert.Equal([secondReference.Current.GetQuestion(), thirdReference.Current.GetQuestion()], SortedNamesOf(firstReference.Current.RelatedNotes.PerfectSynonyms.Words));
-      Assert.Equal([firstReference.Current.GetQuestion(), thirdReference.Current.GetQuestion()], SortedNamesOf(secondReference.Current.RelatedNotes.PerfectSynonyms.Words));
-      Assert.Equal([firstReference.Current.GetQuestion(), secondReference.Current.GetQuestion()], SortedNamesOf(thirdReference.Current.RelatedNotes.PerfectSynonyms.Words));
+      Assert.Equal([secondReference.Current.QuestionText, thirdReference.Current.QuestionText], SortedNamesOf(firstReference.Current.RelatedNotes.PerfectSynonyms.Words));
+      Assert.Equal([firstReference.Current.QuestionText, thirdReference.Current.QuestionText], SortedNamesOf(secondReference.Current.RelatedNotes.PerfectSynonyms.Words));
+      Assert.Equal([firstReference.Current.QuestionText, secondReference.Current.QuestionText], SortedNamesOf(thirdReference.Current.RelatedNotes.PerfectSynonyms.Words));
 
       firstReference.Current.Edit(it => it.RelatedNotes.PerfectSynonyms.Remove(thirdReference.Current.Question.Reference));
-      Assert.Equal([secondReference.Current.GetQuestion()], SortedNamesOf(firstReference.Current.RelatedNotes.PerfectSynonyms.Words));
-      Assert.Equal([firstReference.Current.GetQuestion()], SortedNamesOf(secondReference.Current.RelatedNotes.PerfectSynonyms.Words));
+      Assert.Equal([secondReference.Current.QuestionText], SortedNamesOf(firstReference.Current.RelatedNotes.PerfectSynonyms.Words));
+      Assert.Equal([firstReference.Current.QuestionText], SortedNamesOf(secondReference.Current.RelatedNotes.PerfectSynonyms.Words));
       Assert.Empty(SortedNamesOf(thirdReference.Current.RelatedNotes.PerfectSynonyms.Words));
 
       firstReference.Current.Edit(it => it.SetCorpusAnswer("first_latest"));
-      Assert.Equal("first_latest", firstReference.Current.GetAnswer());
-      Assert.Equal("first_latest", secondReference.Current.GetAnswer());
-      Assert.Equal("third_new", thirdReference.Current.GetAnswer());
+      Assert.Equal("first_latest", firstReference.Current.AnswerText);
+      Assert.Equal("first_latest", secondReference.Current.AnswerText);
+      Assert.Equal("third_new", thirdReference.Current.AnswerText);
    }
 
    [Fact]

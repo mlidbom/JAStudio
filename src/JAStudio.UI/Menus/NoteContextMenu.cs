@@ -243,11 +243,11 @@ public class NoteContextMenu(TemporaryServiceLocator services)
    static async Task<ItsStudyNote?> WhatToDoWithTheAnkiNoteOfTheDeleted(JPNote note)
    {
       if(!note.HasAStudyNote())
-         return await ConfirmDialog.ShowAsync("Delete Note", $"Permanently delete \"{note.GetQuestion()}\" from JAStudio?") ? ItsStudyNote.IsKept : null;
+         return await ConfirmDialog.ShowAsync("Delete Note", $"Permanently delete \"{note.QuestionText}\" from JAStudio?") ? ItsStudyNote.IsKept : null;
 
       return await ChoiceDialog<ItsStudyNote>.ShowAsync(
                 "Delete Note",
-                $"Permanently delete \"{note.GetQuestion()}\" from JAStudio?\n\n"
+                $"Permanently delete \"{note.QuestionText}\" from JAStudio?\n\n"
                 + "It has an Anki note, which holds its cards and their review history. Keeping the Anki note keeps the history, and its cards will "
                 + "show that the note no longer exists in JAStudio. Deleting the Anki note too deletes the history, which can't be undone.",
                 [("Delete, keep the Anki note", ItsStudyNote.IsKept), ("Delete with the Anki note and its history", ItsStudyNote.IsDeleted)]);

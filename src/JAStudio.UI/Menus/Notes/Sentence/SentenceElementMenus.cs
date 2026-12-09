@@ -83,7 +83,7 @@ sealed class SentenceElementMenus
    /// line shows whether the word meets its condition.
    /// </summary>
    SpecMenuItem CheckingTheMatchConditionAgainst(VocabMatch match) =>
-      SpecMenuItem.Command(ShortcutFinger.Home1($"Match-condition of {match.Vocab.GetQuestion()}, checked against this word"),
+      SpecMenuItem.Command(ShortcutFinger.Home1($"Match-condition of {match.Vocab.QuestionText}, checked against this word"),
                            () => MatchConditionWindow.OpenCheckingTheTreeAgainst(match, _services));
 
    /// <summary>The items that mark <paramref name="match"/> by hand in the sentence, or unmark it, those that apply to it as it is: incorrect, hidden and highlighted.</summary>
@@ -181,5 +181,5 @@ sealed class SentenceElementMenus
    SpecMenuItem TheSelectionsMenu(string selection) => _noteMenus.BuildSelectionMenuSpec(ShortcutFinger.Down3("Selection:"), selection, Sentence);
 
    /// <summary>A link to <paramref name="vocab"/>, by its question, which the items opening it and its menu are labelled with.</summary>
-   static NoteLinkViewModel TheLinkTo(VocabNote vocab) => new(vocab.GetQuestion(), vocab.Id);
+   static NoteLinkViewModel TheLinkTo(VocabNote vocab) => new(vocab.QuestionText, vocab.Id);
 }

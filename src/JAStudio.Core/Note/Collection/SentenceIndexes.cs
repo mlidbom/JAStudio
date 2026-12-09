@@ -18,7 +18,7 @@ static class SentenceIndexes
 {
    /// <summary>Declares the sentences' indexes for the memory image state store being composed.</summary>
    public static void DeclareIn(MemoryImageStateStoreBuilder store) => store
-     .Index<SentenceNote, Question>(sentence => [new Question(sentence.GetQuestion())])
+     .Index<SentenceNote, Question>(sentence => [new Question(sentence.QuestionText)])
      .Index<SentenceNote, Word>(sentence => sentence.GetWords().Distinct().Select(word => new Word(word)))
      .Index<SentenceNote, MatchedVocab>(sentence => sentence.ParsingResult.MatchedVocabIds.Distinct().Select(id => new MatchedVocab(id)))
      .Index<SentenceNote, HighlightedWord>(sentence => sentence.Configuration.HighlightedWords.Distinct().Select(word => new HighlightedWord(word)))

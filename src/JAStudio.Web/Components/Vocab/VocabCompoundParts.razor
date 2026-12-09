@@ -21,7 +21,7 @@
                                 <span class="clipboard vocabReading">@readings</span>
                             }
                             @((MarkupString)part.Vocab.MetaData.MetaTagsHtml(noSentenceStatistics: true))
-                            <span class="meaning"> @((MarkupString)part.Vocab.GetAnswer())</span>
+                            <span class="meaning"> @((MarkupString)part.Vocab.AnswerText)</span>
                         </NoteLink>
                     </div>
                 }

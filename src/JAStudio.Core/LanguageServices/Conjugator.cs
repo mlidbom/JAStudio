@@ -186,7 +186,7 @@ public static class Conjugator
       return word;
    }
 
-   public static IReadOnlyList<string> GetVocabStems(VocabNote vocab) => GetWordStems(vocab.GetQuestion(), vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
+   public static IReadOnlyList<string> GetVocabStems(VocabNote vocab) => GetWordStems(vocab.QuestionText, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
 
    public static string GetIStem(string word, bool isIchidan = false, bool isGodan = false) => GetStem(word, IStemIndex, isIchidan, isGodan);
 
@@ -206,25 +206,25 @@ public static class Conjugator
 
    public static string GetIStemVocab(VocabNote vocab, string form = "")
    {
-      var word = !string.IsNullOrEmpty(form) ? form : vocab.GetQuestion();
+      var word = !string.IsNullOrEmpty(form) ? form : vocab.QuestionText;
       return GetIStem(word, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
    }
 
    public static string GetEStemVocab(VocabNote vocab, string form = "")
    {
-      var word = !string.IsNullOrEmpty(form) ? form : vocab.GetQuestion();
+      var word = !string.IsNullOrEmpty(form) ? form : vocab.QuestionText;
       return GetEStem(word, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
    }
 
    public static string GetAStemVocab(VocabNote vocab, string form = "")
    {
-      var word = !string.IsNullOrEmpty(form) ? form : vocab.GetQuestion();
+      var word = !string.IsNullOrEmpty(form) ? form : vocab.QuestionText;
       return GetAStem(word, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
    }
 
    public static string GetTeStemVocab(VocabNote vocab, string form = "")
    {
-      var word = !string.IsNullOrEmpty(form) ? form : vocab.GetQuestion();
+      var word = !string.IsNullOrEmpty(form) ? form : vocab.QuestionText;
       return GetTeStem(word, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
    }
 

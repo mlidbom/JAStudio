@@ -81,7 +81,7 @@ public class VocabNoteSentences
 
    public IReadOnlyList<SentenceNote> WithOwnedForm() => Vocab.Services.Collection.Sentences.WithVocabOwnedForm(Vocab);
 
-   public IReadOnlyList<SentenceNote> WithPrimaryForm() => Vocab.Services.Collection.Sentences.WithForm(Vocab.GetQuestion());
+   public IReadOnlyList<SentenceNote> WithPrimaryForm() => Vocab.Services.Collection.Sentences.WithForm(Vocab.QuestionText);
 
-   public IReadOnlyList<SentenceNote> Highlighted() => Vocab.Services.Collection.Sentences.WithHighlightedVocab(Vocab.GetQuestion());
+   public IReadOnlyList<SentenceNote> Highlighted() => Vocab.Services.Collection.Sentences.WithHighlightedVocab(Vocab.QuestionText);
 }

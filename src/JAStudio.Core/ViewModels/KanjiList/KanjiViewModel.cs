@@ -9,9 +9,9 @@ public class KanjiViewModel
 
    public KanjiViewModel(KanjiNote kanji) => Kanji = kanji;
 
-   public string Question() => Kanji.GetQuestion();
+   public string Question() => Kanji.QuestionText;
 
-   public string Answer() => Kanji.GetAnswer();
+   public string Answer() => Kanji.AnswerText;
 
    public string Readings()
    {

@@ -70,13 +70,13 @@ public class PerfectSynonyms
 
    /// <summary>
    /// Gives every perfect synonym this vocab's answer, each in an edit that joins the unit of work running. The answer shown is the vocab's<br/>
-   /// <see cref="VocabNote.CorpusAnswer"/>, or its source's while it has none (<see cref="VocabNote.GetAnswer"/>), so a change to either pushes it<br/>
+   /// <see cref="VocabNote.CorpusAnswer"/>, or its source's while it has none (<see cref="VocabNote.AnswerText"/>), so a change to either pushes it<br/>
    /// (<see cref="ShareTheAnswerThrough"/>).
    /// </summary>
    void PushAnswerToOtherSynonyms()
    {
       foreach(var synonym in Notes())
-         synonym.Edit(it => it.SetCorpusAnswer(_vocab.GetAnswer()));
+         synonym.Edit(it => it.SetCorpusAnswer(_vocab.AnswerText));
    }
 
    /// <summary>

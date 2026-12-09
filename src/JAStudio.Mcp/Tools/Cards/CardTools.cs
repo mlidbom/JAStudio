@@ -54,7 +54,7 @@ public class CardTools
       var sideAsNamed = OneOf(SidesThereAre, side, nameof(side));
 
       var page = CardServerUrl.CardPageUrl(note, cardTypeAsNamed, sideAsNamed, "review");
-      return ImageResult.Of($"The {sideAsNamed} of the {cardTypeAsNamed} card of {note.GetQuestion()}",
+      return ImageResult.Of($"The {sideAsNamed} of the {cardTypeAsNamed} card of {note.QuestionText}",
                             _headlessUI.WebPageImages.OfTheWholePage(page, new ViewportSize(width, ViewportHeight)));
 
       static string OneOf(string[] valuesThereAre, string value, string parameterName) =>
