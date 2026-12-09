@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Collections.Immutable;
 using MemoryPack;
 
 namespace JAStudio.Core.Storage.Dto;
@@ -11,6 +11,6 @@ public partial class SentenceSourceDataDto
    public string Answer { get; init; } = string.Empty;
    public string Comments { get; init; } = string.Empty;
    public string ExternalId { get; init; } = string.Empty;
-   public List<AudioReferenceDto> Audio { get; init; } = [];
-   public List<ImageReferenceDto> Screenshots { get; init; } = [];
+   public ImmutableArray<AudioReferenceDto> Audio { get; init; } = [];
+   public ImmutableArray<ImageReferenceDto> Screenshots { get; init; } = [];
 }

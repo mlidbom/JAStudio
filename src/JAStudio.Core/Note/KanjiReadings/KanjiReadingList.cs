@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using Compze.Contracts;
 using JAStudio.Core.LanguageServices;
@@ -94,7 +95,7 @@ public class KanjiReadingList
    /// <summary>Makes <paramref name="readings"/> the readings: what the list's tevent's applier does.</summary>
    internal void Apply(IReadOnlyList<KanjiReading> readings) => _readings = readings;
 
-   internal List<KanjiReadingDto> ToDto() => [.. _readings.Select(it => new KanjiReadingDto { Kana = it.Kana, IsPrimary = it.IsPrimary })];
+   internal ImmutableArray<KanjiReadingDto> ToDto() => [.. _readings.Select(it => new KanjiReadingDto { Kana = it.Kana, IsPrimary = it.IsPrimary })];
 
    void SetWhetherPrimary(string kana, bool isPrimary)
    {

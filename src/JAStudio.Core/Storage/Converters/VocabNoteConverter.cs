@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Note.Vocabulary;
@@ -20,7 +21,7 @@ static class VocabNoteConverter
                 ExplanationLong = note.ExplanationLong,
                 Mnemonic = note.Mnemonic,
                 CompoundParts = new VocabCompoundPartsDto { Primary = ToDtos(note.CompoundParts.Primary()), Alternative = ToDtos(note.CompoundParts.EnteredAlternatives()) },
-                Readings = note.GetReadings(),
+                Readings = [.. note.GetReadings()],
                 PartsOfSpeech = note.PartsOfSpeech.ToDto(),
                 Register = note.Register.ToDto(),
                 UsuallyWrittenInKana = note.UsuallyWrittenInKana.ToDto(),
@@ -42,12 +43,12 @@ static class VocabNoteConverter
                                   SeeAlso = InAFixedOrder(related.SeeAlso.Words)
                                },
                 SourceData = note.SourceData.ToDto(),
-                Tags = note.Tags.ToStringList()
+                Tags = [.. note.Tags.ToStringList()]
              };
    }
 
-   static List<WordReferenceDto> ToDtos(IEnumerable<WordReference> references) => [.. references.Select(it => it.ToDto())];
+   static ImmutableArray<WordReferenceDto> ToDtos(IEnumerable<WordReference> references) => [.. references.Select(it => it.ToDto())];
 
    /// <summary>A set of references in a fixed order (<see cref="WordReference.InAFixedOrder"/>), so that the same set always writes the same file.</summary>
-   static List<WordReferenceDto> InAFixedOrder(IEnumerable<WordReference> references) => ToDtos(WordReference.InAFixedOrder(references));
+   static ImmutableArray<WordReferenceDto> InAFixedOrder(IEnumerable<WordReference> references) => ToDtos(WordReference.InAFixedOrder(references));
 }

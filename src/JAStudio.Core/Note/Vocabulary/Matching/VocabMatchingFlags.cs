@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using JAStudio.Core.Note.NoteFields;
 using JAStudio.Core.Note.Vocabulary.Tevents;
 
@@ -48,7 +49,7 @@ public class VocabMatchingFlags
    public FlagField IsCompositionallyTransparentCompound { get; }
 
    /// <summary>The flags as the corpus stores them: see <see cref="FlagFieldList.NamesOfTheSetFlags"/>.</summary>
-   internal List<string> ToDto() => [.. _all.NamesOfTheSetFlags];
+   internal ImmutableArray<string> ToDto() => [.. _all.NamesOfTheSetFlags];
 
    /// <summary>Sets each flag as <paramref name="other"/> has it.</summary>
    internal void OverwriteWith(VocabMatchingFlags other) => _all.OverwriteWith(other._all);

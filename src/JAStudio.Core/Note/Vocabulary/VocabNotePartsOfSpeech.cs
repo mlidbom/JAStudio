@@ -1,5 +1,6 @@
 using Compze.Internals.SystemCE;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note.Vocabulary.Tevents;
@@ -92,7 +93,7 @@ public class VocabNotePartsOfSpeech
 
    public bool IsCompleteNaAdjective() => Vocab.Question.Text.EndsWithOrdinal("な") && Contains(PartOfSpeech.NaAdjective);
 
-   internal List<string> ToDto() => [.. _partsOfSpeech.Select(it => it.Name)];
+   internal ImmutableArray<string> ToDto() => [.. _partsOfSpeech.Select(it => it.Name)];
 
    public override string ToString() => string.Join(", ", _partsOfSpeech);
 

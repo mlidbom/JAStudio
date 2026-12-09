@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Collections.Immutable;
 using MemoryPack;
 
 namespace JAStudio.Core.Storage.Dto;
@@ -10,15 +10,15 @@ public partial class KanjiDto : CorpusNoteDto
    public string Kanji { get; init; } = string.Empty;
    public string CorpusAnswer { get; init; } = string.Empty;
    public KanjiReadingsDto Readings { get; init; } = new();
-   public List<string> Radicals { get; init; } = [];
-   public List<WordReferenceDto> PrimaryVocab { get; init; } = [];
+   public ImmutableArray<string> Radicals { get; init; } = [];
+   public ImmutableArray<WordReferenceDto> PrimaryVocab { get; init; } = [];
    public string References { get; init; } = string.Empty;
    public string Mnemonic { get; init; } = string.Empty;
-   public List<string> SimilarMeaning { get; init; } = [];
-   public List<string> ConfusedWith { get; init; } = [];
+   public ImmutableArray<string> SimilarMeaning { get; init; } = [];
+   public ImmutableArray<string> ConfusedWith { get; init; } = [];
 
    /// <summary>The kanji's images, the corpus's own: see <see cref="Note.KanjiNote.Images"/>.</summary>
-   public List<ImageReferenceDto> Images { get; init; } = [];
+   public ImmutableArray<ImageReferenceDto> Images { get; init; } = [];
 
    public KanjiSourceDataDto SourceData { get; init; } = new();
 }

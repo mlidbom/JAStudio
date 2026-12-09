@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using System.Collections.Immutable;
 using MemoryPack;
 
 namespace JAStudio.Core.Storage.Dto;
@@ -19,5 +19,5 @@ namespace JAStudio.Core.Storage.Dto;
 public abstract partial class CorpusNoteDto
 {
    public Guid Id { get; init; }
-   public List<string> Tags { get; init; } = [];
+   public ImmutableArray<string> Tags { get; init; } = [];
 }

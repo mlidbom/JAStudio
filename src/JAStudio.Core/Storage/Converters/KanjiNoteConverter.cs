@@ -21,6 +21,6 @@ static class KanjiNoteConverter
          ConfusedWith = [.. note.ConfusedWith.Kanji],
          Images = [..note.Images.All.Select(ImageReferenceDto.From)],
          SourceData = note.SourceData.ToDto(),
-         Tags = note.Tags.ToStringList(),
+         Tags = [.. note.Tags.ToStringList()],
       };
 }

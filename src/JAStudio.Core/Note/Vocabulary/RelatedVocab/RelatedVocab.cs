@@ -96,7 +96,7 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
       ConfusedWith = new WordRelationship(vocab, WordsIn(data?.ConfusedWith), static it => new VocabTevent.RelatedVocab.ConfusedWithUpdated(it));
       return;
 
-      static IEnumerable<WordReference> WordsIn(List<WordReferenceDto>? stored) => stored?.Select(WordReference.FromDto) ?? [];
+      static IEnumerable<WordReference> WordsIn(IEnumerable<WordReferenceDto>? stored) => stored?.Select(WordReference.FromDto) ?? [];
    }
 
    /// <summary>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Note.NoteFields;
@@ -63,7 +64,7 @@ public class VocabNoteRegister : TeventiveComponent<VocabNote, INoteTevent, Note
    public FlagField Childish { get; }
 
    /// <summary>The register as the corpus stores it: see <see cref="FlagFieldList.NamesOfTheSetFlags"/>.</summary>
-   internal List<string> ToDto() => [.. _all.NamesOfTheSetFlags];
+   internal ImmutableArray<string> ToDto() => [.. _all.NamesOfTheSetFlags];
 
    /// <summary>Puts the vocab in the registers <paramref name="other"/> is in, and only those.</summary>
    internal void OverwriteWith(VocabNoteRegister other) => _all.OverwriteWith(other._all);

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using Compze.Abstractions;
 using JAStudio.Core.Note.Sentences;
@@ -11,8 +11,8 @@ namespace JAStudio.Core.Storage.Dto;
 [MemoryPackable]
 public partial class ParsingCaseResultDto
 {
-   public List<ParsedMatchDto> ParsedWords { get; init; } = [];
-   public List<BreakdownUnderOptionsDto> Breakdowns { get; init; } = [];
+   public ImmutableArray<ParsedMatchDto> ParsedWords { get; init; } = [];
+   public ImmutableArray<BreakdownUnderOptionsDto> Breakdowns { get; init; } = [];
 
    public static ParsingCaseResultDto From(ParsingCaseResult result) =>
       new()

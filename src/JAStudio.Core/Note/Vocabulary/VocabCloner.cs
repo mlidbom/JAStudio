@@ -1,6 +1,7 @@
 using Compze.Internals.SystemCE;
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using JAStudio.Core.LanguageServices;
 using JAStudio.Core.Storage.Dto;
@@ -105,7 +106,7 @@ public class VocabCloner
    /// its content comes from where the vocab's came from. A version derived from the vocab, such as its suffix version, is our own instead<br/>
    /// (<see cref="VocabNoteFactory.CreateWithCorpusAnswer"/>).
    /// </summary>
-   List<string> TheTagsACloneTakes() =>
+   ImmutableArray<string> TheTagsACloneTakes() =>
       [.. Note.Tags.Select(it => it.Name).Where(it => it.StartsWithOrdinal(Tags.Vocab.Root) || it.StartsWithOrdinal(Tags.Source.Folder))];
 
    /// <summary>

@@ -74,7 +74,7 @@ public sealed partial class ParsingCaseFile
                        SentenceId = sentence.Id.Value,
                        Sentence = sentence.Question.WithInvisibleSpace().Replace(StringExtensions.InvisibleSpace.ToString(), SentenceQuestionField.WordBreakTag),
                        Why = parsingCaseOfTheCorpus.Why,
-                       Configuration = configuration.HighlightedWords.Count + configuration.IncorrectMatches.Count + configuration.HiddenMatches.Count > 0 ? configuration : null,
+                       Configuration = configuration.HighlightedWords.Length + configuration.IncorrectMatches.Length + configuration.HiddenMatches.Length > 0 ? configuration : null,
                        ParsedWords = [.. expected.ParsedWords],
                        Breakdowns = [.. expected.Breakdowns]
                     };
