@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Nodes;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
 
@@ -8,7 +9,7 @@ public sealed record TextContainsOneOf : TextComparison
 {
    internal TextContainsOneOf(TextSet texts) : base(texts) {}
 
-   protected override bool Compares(string subject, string text) => subject.Contains(text, StringComparison.Ordinal);
+   protected override bool Compares(string subject, string text) => subject.ContainsOrdinal(text);
 
    protected override string Name => "ContainsOneOf";
 

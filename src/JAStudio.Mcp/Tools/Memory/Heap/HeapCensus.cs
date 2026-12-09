@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
+using Compze.Internals.SystemCE;
 using Compze.Threading;
 using Microsoft.Diagnostics.Runtime;
 
@@ -97,7 +98,7 @@ sealed class HeapCensus
       new(Megabytes(_everything.Bytes),
           _everything.Objects,
           _objectsThatCouldNotBeRead,
-          [.. _types.Where(it => typesNamed == null || it.Key.Contains(typesNamed, StringComparison.OrdinalIgnoreCase))
+          [.. _types.Where(it => typesNamed == null || it.Key.ContainsOrdinalIgnoreCase(typesNamed))
                     .OrderByDescending(it => it.Value.Bytes)
                     .Take(maxTypesListed)
                     .Select(it => new HeapType(it.Key, it.Value.Objects, Megabytes(it.Value.Bytes), Percent(it.Value.Bytes)))],

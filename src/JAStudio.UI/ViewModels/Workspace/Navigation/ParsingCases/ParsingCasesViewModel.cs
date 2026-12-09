@@ -4,6 +4,7 @@ using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Abstractions;
+using Compze.Internals.SystemCE;
 using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using JAStudio.Core;
 using JAStudio.Core.Note.Collection;
@@ -242,7 +243,7 @@ partial class ParsingCasesViewModel : ObservableObject
    {
       return TextFilter.Length == 0 || ContainsTheText(listedCase.Name) || ContainsTheText(listedCase.Question) || ContainsTheText(listedCase.Why);
 
-      bool ContainsTheText(string text) => text.Contains(TextFilter, StringComparison.OrdinalIgnoreCase);
+      bool ContainsTheText(string text) => text.ContainsOrdinalIgnoreCase(TextFilter);
    }
 
    void CountTheCasesEachFilterLetsThrough()

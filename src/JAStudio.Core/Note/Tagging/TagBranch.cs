@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Note.Tagging;
 
@@ -27,8 +28,8 @@ public sealed class TagBranch(string path)
 
    /// <summary>Whether the tag named <paramref name="tagName"/> is the tag at <see cref="Path"/> or a tag below it.</summary>
    public bool Contains(string tagName) =>
-      tagName.Equals(Path, StringComparison.OrdinalIgnoreCase)
-   || tagName.StartsWith(Path + Tag.LevelSeparator, StringComparison.OrdinalIgnoreCase);
+      tagName.EqualsOrdinalIgnoreCase(Path)
+   || tagName.StartsWithOrdinalIgnoreCase(Path + Tag.LevelSeparator);
 
    /// <summary>This branch with the last level of its path replaced by <paramref name="lastLevel"/>, such as <c>source::tv</c> for <c>source::anime</c> and <c>tv</c>.</summary>
    public TagBranch WithTheLastLevel(string lastLevel) => new(string.Join(Tag.LevelSeparator, [..PathsAboveIt.TakeLast(1), lastLevel]));
@@ -76,13 +77,13 @@ public sealed class TagBranch(string path)
    /// <summary>Whether this branch is in the source branch (<see cref="Tags.Source"/>), the source branch itself included: changing its tags changes notes' sources.</summary>
    public bool IsInTheSourceBranch => Tags.Source.Branch.Contains(Path);
 
-   bool IsTheSourceBranch => Path.Equals(Tags.Source.Branch.Path, StringComparison.OrdinalIgnoreCase);
+   bool IsTheSourceBranch => Path.EqualsOrdinalIgnoreCase(Tags.Source.Branch.Path);
 
    /// <summary>Whether this branch is in the anki branch (<see cref="Tags.Anki"/>), the anki branch itself included: its tags are the notes' tags in Anki, changed there.</summary>
    public bool IsInTheAnkiBranch => Tags.Anki.Branch.Contains(Path);
 
    /// <summary>Whether this branch is the anki branch itself, <c>anki</c> (<see cref="Tags.Anki"/>), which is never renamed or deleted, nor a tag.</summary>
-   public bool IsTheAnkiBranch => Path.Equals(Tags.Anki.Branch.Path, StringComparison.OrdinalIgnoreCase);
+   public bool IsTheAnkiBranch => Path.EqualsOrdinalIgnoreCase(Tags.Anki.Branch.Path);
 
    const string WhyTheSourceBranchIsNeverChanged = "source holds every note's source, so it's never renamed or deleted.";
 }

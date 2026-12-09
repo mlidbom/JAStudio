@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Storage.Media;
 
@@ -28,9 +29,9 @@ public sealed class SourceTag : IEquatable<SourceTag>
 
    public IReadOnlyList<string> Segments => _segments;
 
-   public bool IsContainedIn(SourceTag ancestor) => _value.StartsWith(ancestor._value, StringComparison.Ordinal)
+   public bool IsContainedIn(SourceTag ancestor) => _value.StartsWithOrdinal(ancestor._value)
                                                  && (_value.Length == ancestor._value.Length
-                                                  || _value[ancestor._value.Length..].StartsWith(Separator, StringComparison.Ordinal));
+                                                  || _value[ancestor._value.Length..].StartsWithOrdinal(Separator));
 
    public bool Contains(SourceTag descendant) => descendant.IsContainedIn(this);
 
@@ -38,7 +39,7 @@ public sealed class SourceTag : IEquatable<SourceTag>
 
    public bool Equals(SourceTag? other) => other is not null && _value == other._value;
    public override bool Equals(object? obj) => Equals(obj as SourceTag);
-   public override int GetHashCode() => _value.GetHashCode(StringComparison.Ordinal);
+   public override int GetHashCode() => _value.GetHashcodeOrdinal();
 
    public static bool operator ==(SourceTag? left, SourceTag? right) => Equals(left, right);
    public static bool operator !=(SourceTag? left, SourceTag? right) => !Equals(left, right);

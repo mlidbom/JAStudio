@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -52,7 +53,7 @@ public class When_browsing_the_tag_tree : SpecificationStartingWithAnEmptyCollec
       levels.Skip(1).Aggregate(TheOneNamed(levels[0], topLevel), (node, level) => TheOneNamed(level, node.Children));
 
    static TagTreeNode TheOneNamed(string level, IReadOnlyList<TagTreeNode> nodes) =>
-      nodes.SingleOrDefault(it => it.LastLevel.Equals(level, StringComparison.OrdinalIgnoreCase)) ?? throw new InvalidOperationException($"No node is named {level}.");
+      nodes.SingleOrDefault(it => it.LastLevel.EqualsOrdinalIgnoreCase(level)) ?? throw new InvalidOperationException($"No node is named {level}.");
 
    static List<string> LastLevelsOf(IReadOnlyList<TagTreeNode> nodes) => [..nodes.Select(it => it.LastLevel.ToLowerInvariant())];
 

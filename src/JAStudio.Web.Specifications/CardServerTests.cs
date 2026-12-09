@@ -52,7 +52,7 @@ public class CardServerTests : IAsyncLifetime
       var html = await response.Content.ReadAsStringAsync();
 
       // The response should contain the kanji readings rendered by Blazor SSR
-      Assert.Contains("ビョウ", html, System.StringComparison.Ordinal);
+      Assert.Contains("ビョウ", html, StringComparison.Ordinal);
    }
 
    [Fact]
@@ -68,10 +68,10 @@ public class CardServerTests : IAsyncLifetime
       var html = await response.Content.ReadAsStringAsync();
 
       // The front side should contain the kanji character (Blazor encodes CJK as HTML entities)
-      Assert.Contains("&#x75C5;", html, System.StringComparison.Ordinal);
-      Assert.Contains("clipboard", html, System.StringComparison.Ordinal);
+      Assert.Contains("&#x75C5;", html, StringComparison.Ordinal);
+      Assert.Contains("clipboard", html, StringComparison.Ordinal);
       // The front side should NOT contain back-side content like readings or mnemonics
-      Assert.DoesNotContain("mnemonic", html, System.StringComparison.Ordinal);
+      Assert.DoesNotContain("mnemonic", html, StringComparison.Ordinal);
    }
 
    [Fact]
@@ -97,6 +97,6 @@ public class CardServerTests : IAsyncLifetime
       var html = await response.Content.ReadAsStringAsync();
 
       // The front side should contain the question text
-      Assert.Contains("question", html, System.StringComparison.Ordinal);
+      Assert.Contains("question", html, StringComparison.Ordinal);
    }
 }

@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Internals.SystemCE;
 using Compze.Threading.Tasks;
 using ModelContextProtocol;
 
@@ -69,7 +70,7 @@ sealed class HeadlessJAStudioProcess : IAsyncDisposable
          if(written.Data is not {} line) return; // The stream it wrote to closed.
 
          Log.Write(line);
-         if(line.StartsWith(McpServerListensAt, StringComparison.Ordinal)) _mcpServerUrl.TrySetResult(new Uri(line[McpServerListensAt.Length..]));
+         if(line.StartsWithOrdinal(McpServerListensAt)) _mcpServerUrl.TrySetResult(new Uri(line[McpServerListensAt.Length..]));
       }
    }
 

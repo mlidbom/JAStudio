@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
 
@@ -28,7 +29,7 @@ sealed class PickableVocab
    public string Answer { get; }
 
    /// <summary>Whether <paramref name="typed"/> is part of the vocab's name, of one of its forms, or of one of its readings.</summary>
-   public bool IsFoundBy(string typed) => _textsItIsFoundBy.Any(it => it.Contains(typed, StringComparison.Ordinal));
+   public bool IsFoundBy(string typed) => _textsItIsFoundBy.Any(it => it.ContainsOrdinal(typed));
 
    /// <summary>Every vocab of <paramref name="collection"/>, in the order of their names.</summary>
    public static IReadOnlyList<PickableVocab> AllIn(VocabCollection collection) => [.. collection.All().Select(it => new PickableVocab(it)).OrderBy(it => it.Name, StringComparer.Ordinal)];

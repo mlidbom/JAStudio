@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Internals.SystemCE;
 using Compze.Threading.Tasks;
 
 namespace JAStudio.TextToSpeech;
@@ -14,7 +15,7 @@ public sealed record TextToSpeechVoice(ITextToSpeechProvider Provider, string Na
    const string JapanesePrefix = "ja-JP-";
 
    /// <summary>The <see cref="Name"/> without the <c>ja-JP-</c>, in any case, that Japanese voices' names start with, such as <c>DaichiNeural</c>, for showing in a list.</summary>
-   public string ShortName => Name.StartsWith(JapanesePrefix, StringComparison.OrdinalIgnoreCase) ? Name[JapanesePrefix.Length..] : Name;
+   public string ShortName => Name.StartsWithOrdinalIgnoreCase(JapanesePrefix) ? Name[JapanesePrefix.Length..] : Name;
 
    /// <summary>How long a voice waits before asking again, the first time its tts-provider refuses it for the rate of requests. Each wait after it is twice as long.</summary>
    static readonly TimeSpan FirstWaitAfterARefusalForTheRate = TimeSpan.FromSeconds(1);

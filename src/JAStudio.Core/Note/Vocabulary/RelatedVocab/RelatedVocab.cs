@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
+using Compze.Internals.SystemCE;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
@@ -172,7 +173,7 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
 
       bool HasAPartThatNamesThisVocab(VocabNote compound) => compound.CompoundParts.AnyPartNamesExactly(_vocab);
 
-      bool StartsWithThisVocab(VocabNote compound) => thisVocabAndItsStems.Any(it => compound.Question.Text.StartsWith(it, StringComparison.Ordinal));
+      bool StartsWithThisVocab(VocabNote compound) => thisVocabAndItsStems.Any(it => compound.Question.Text.StartsWithOrdinal(it));
    }
 
    public HashSet<VocabNote> HomophonesNotes() =>

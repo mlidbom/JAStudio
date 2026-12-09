@@ -55,7 +55,7 @@ public class When_the_collection_has_no_notes_to_use_yet() : McpServerSpecificat
 
       [XF] public void search_notes_answers_with_an_error_saying_the_load_failed_naming_the_file() =>
          new { SearchEveryNote().IsError, Text = TextOf(SearchEveryNote()) }
-           .Must().Satisfy(it => it.IsError == true && it.Text.StartsWith("JAStudio's load of the collection failed", StringComparison.Ordinal) && it.Text.ContainsOrdinal(TheBrokenFile));
+           .Must().Satisfy(it => it.IsError == true && it.Text.StartsWithOrdinal("JAStudio's load of the collection failed") && it.Text.ContainsOrdinal(TheBrokenFile));
 
       [XF] public void describe_collection_says_the_load_failed_naming_the_file() =>
          DescribeTheCollection().WhyItHasNoNotesToUseYet.Must().Satisfy(it => it != null && it.ContainsOrdinal(TheBrokenFile));

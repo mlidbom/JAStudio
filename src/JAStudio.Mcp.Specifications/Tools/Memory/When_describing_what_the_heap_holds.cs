@@ -49,12 +49,12 @@ public class When_describing_what_the_heap_holds : McpServerSpecification
    /// bug: flaky: it failed once in a full run of JAStudio.Mcp.Specifications (2026-11-17), and passed alone and in the next full run. It counts<br/>
    ///    objects on the heap the whole test process shares, so specifications running at the same time are the likely cause. The message wasn't kept.
    /// </remarks>
-   [XF] public void it_counts_every_object_of_the_type() => _description.TypesTakingTheMost.Single(it => it.Type.EndsWith("+" + nameof(ObjectCountedOnTheHeap), StringComparison.Ordinal)).Objects.Must().Be((long)ObjectsCounted); //todo:compze: Must().Be compares a long with an int as boxed objects, so 1001L and 1001 differ: "Expected 1001 but got 1001". Compare numerically, or refuse to compile; then drop the cast here
+   [XF] public void it_counts_every_object_of_the_type() => _description.TypesTakingTheMost.Single(it => it.Type.EndsWithOrdinal("+" + nameof(ObjectCountedOnTheHeap))).Objects.Must().Be((long)ObjectsCounted); //todo:compze: Must().Be compares a long with an int as boxed objects, so 1001L and 1001 differ: "Expected 1001 but got 1001". Compare numerically, or refuse to compile; then drop the cast here
    [XF] public void it_counts_the_whole_heap_whatever_types_it_lists() => _description.Objects.Must().BeGreaterThan(ObjectsCounted + CopiesOfTheString);
    [XF] public void it_counts_every_string_of_a_repeated_value_the_copies_and_the_original() => TheRepeatedStringAsDescribed().Copies.Must().Be(CopiesOfTheString + 1L); //todo:compze: Must().Be compares a long with an int as boxed objects, so 1001L and 1001 differ: "Expected 1001 but got 1001". Compare numerically, or refuse to compile; then drop the cast here
    [XF] public void it_shows_the_first_100_characters_of_a_longer_value() => TheRepeatedStringAsDescribed().Value.Must().Be(TheRepeatedString[..100] + "…");
 
-   RepeatedString TheRepeatedStringAsDescribed() => _description.Strings.RepeatedStringsTakingTheMost.Single(it => it.Value.StartsWith("a string the heap holds", StringComparison.Ordinal));
+   RepeatedString TheRepeatedStringAsDescribed() => _description.Strings.RepeatedStringsTakingTheMost.Single(it => it.Value.StartsWithOrdinal("a string the heap holds"));
 
    class ObjectCountedOnTheHeap;
 }

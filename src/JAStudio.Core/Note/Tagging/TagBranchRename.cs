@@ -35,7 +35,7 @@ public sealed class TagBranchRename
             return whyNot;
          if(renamedPath.Equals(branch.Path, StringComparison.Ordinal))
             return "Type the new name.";
-         if(renamedPath.Equals(branch.Path, StringComparison.OrdinalIgnoreCase))
+         if(renamedPath.EqualsOrdinalIgnoreCase(branch.Path))
             return "Only the case differs, and tags ignore case, so the tag can't be renamed this way.";
          if(branch.Contains(renamedPath))
             return "A tag can't be moved below itself.";

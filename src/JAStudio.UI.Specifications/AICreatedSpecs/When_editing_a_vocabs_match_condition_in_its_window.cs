@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core;
@@ -197,7 +198,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
             LinesWithTheirCheckMarks().Must().SequenceEqual(["✗ // A word matches the vocab when each of these holds:", "✗ PrecedingToken.IsAGodanVerb"]);
 
          [XF] public void the_word_is_listed_as_not_matching_the_vocab_once_its_sentences_were_reparsed() =>
-            TheWordsListedInTheSentence().Must().Satisfy(it => it.Single().StartsWith("てよろしい, at 2: doesn't match: ", StringComparison.Ordinal));
+            TheWordsListedInTheSentence().Must().Satisfy(it => it.Single().StartsWithOrdinal("てよろしい, at 2: doesn't match: "));
 
          public class and_negating_it : then_requiring_the_preceding_token_to_be_a_godan_verb
          {

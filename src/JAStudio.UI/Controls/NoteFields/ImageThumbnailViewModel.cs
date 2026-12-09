@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using CommunityToolkit.Mvvm.Input;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Storage.Media;
 
@@ -41,7 +42,7 @@ partial class ImageThumbnailViewModel
    public string? PathToShow => CanBeShown ? _file?.FilePath : null;
 
    /// <summary>Whether the image can be shown: the media layer has its file, and it's a picture, not an SVG drawing, which JAStudio doesn't draw.</summary>
-   public bool CanBeShown => _file is not null && !Path.GetExtension(FileName).Equals(".svg", StringComparison.OrdinalIgnoreCase);
+   public bool CanBeShown => _file is not null && !Path.GetExtension(FileName).EqualsOrdinalIgnoreCase(".svg");
 
    /// <summary>What the preview says when the image can't be shown.</summary>
    public string WhyItCannotBeShown => _file is null ? "The file isn't in JAStudio's media" : "JAStudio doesn't show SVG drawings";

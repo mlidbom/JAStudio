@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Reservoir.Sources.Subtitles;
 
@@ -84,7 +85,7 @@ public static partial class SubtitleCollection
       }
    }
 
-   static bool IsAZip(string fileName) => Path.GetExtension(fileName).Equals(".zip", StringComparison.OrdinalIgnoreCase);
+   static bool IsAZip(string fileName) => Path.GetExtension(fileName).EqualsOrdinalIgnoreCase(".zip");
 
    static byte[] BytesOf(Func<Stream> open)
    {

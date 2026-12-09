@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Compze.Internals.SystemCE;
 using static System.FormattableString;
 
 namespace JAStudio.Core.Reservoir.Reporting;
@@ -46,7 +47,7 @@ sealed class ReportFolder
    public void Table(string[] headings, IEnumerable<string[]> rows)
    {
       _markdown.AppendLine(Invariant($"| {string.Join(" | ", headings)} |")).AppendLine(Invariant($"|{string.Concat(headings.Select(_ => "---|"))}"));
-      foreach(var row in rows) _markdown.AppendLine(Invariant($"| {string.Join(" | ", row.Select(it => it.Replace("|", "\\|", System.StringComparison.Ordinal)))} |"));
+      foreach(var row in rows) _markdown.AppendLine(Invariant($"| {string.Join(" | ", row.Select(it => it.ReplaceOrdinal("|", "\\|")))} |"));
       _markdown.AppendLine();
    }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Importing.RawNotes;
 
 namespace JAStudio.Core.Reservoir.Sources.AnkiPackages;
@@ -85,7 +86,7 @@ public sealed class DeckFieldRoles
 
       // Several fields of one kind of media, such as a sentence's audio and a word's, are told apart by "sentence" in the name.
       FieldContents? TheMediaField(Func<FieldContents, double> share) =>
-         fields.Where(it => share(it) >= 0.5).OrderByDescending(it => it.Name.Contains("sentence", StringComparison.OrdinalIgnoreCase)).ThenByDescending(share).FirstOrDefault();
+         fields.Where(it => share(it) >= 0.5).OrderByDescending(it => it.Name.ContainsOrdinalIgnoreCase("sentence")).ThenByDescending(share).FirstOrDefault();
    }
 
    /// <summary>

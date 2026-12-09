@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Note.Tagging;
 
@@ -16,7 +17,7 @@ public sealed class TypedTagPathParts(string typed)
    /// <summary>Whether nothing but spaces is typed, so that every path matches.</summary>
    public bool AreNone => _parts.Length == 0;
 
-   public bool AreAllIn(string tagPath) => _parts.All(part => tagPath.Contains(part, StringComparison.OrdinalIgnoreCase));
+   public bool AreAllIn(string tagPath) => _parts.All(part => tagPath.ContainsOrdinalIgnoreCase(part));
 
    /// <summary>The paths among <paramref name="tagPaths"/> that contain every part, in the order they came in.</summary>
    public IReadOnlyList<string> Matching(IEnumerable<string> tagPaths) => [..tagPaths.Where(AreAllIn)];

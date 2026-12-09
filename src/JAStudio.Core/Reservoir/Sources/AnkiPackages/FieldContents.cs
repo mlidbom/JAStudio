@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Importing.RawNotes;
 
 namespace JAStudio.Core.Reservoir.Sources.AnkiPackages;
@@ -79,7 +80,7 @@ sealed class FieldContents
    public bool HoldsProse => SeveralWordsShare >= 0.5;
 
    /// <summary>Whether the field's name holds any of <paramref name="nameParts"/>, whatever the case.</summary>
-   public bool IsNamedWithAnyOf(IEnumerable<string> nameParts) => nameParts.Any(part => Name.Contains(part, StringComparison.OrdinalIgnoreCase));
+   public bool IsNamedWithAnyOf(IEnumerable<string> nameParts) => nameParts.Any(part => Name.ContainsOrdinalIgnoreCase(part));
 
    /// <summary>The Japanese text <paramref name="value"/>, a value of the field, holds, cleaned as the reservoir keeps it, its furigana gone when the field holds them.</summary>
    public ReservoirSentenceText? TextOf(string value) => ReservoirSentenceText.CleanedFrom(HoldsFurigana ? AnkiFieldMarkup.TextWithoutFurigana(value) : value);
@@ -90,5 +91,5 @@ sealed class FieldContents
    static bool IsLatinLettersRatherThanJapanese(string value) => value.Count(char.IsAsciiLetter) * 2 > value.Length && ReservoirSentenceText.CleanedFrom(value) is null;
 
    /// <summary>Whether <paramref name="value"/>'s text holds several words, with a space between them.</summary>
-   static bool HoldsSeveralWords(string value) => AnkiFieldMarkup.TextIn(value) is {} text && text.Contains(' ', StringComparison.Ordinal);
+   static bool HoldsSeveralWords(string value) => AnkiFieldMarkup.TextIn(value) is {} text && text.ContainsOrdinal(' ');
 }

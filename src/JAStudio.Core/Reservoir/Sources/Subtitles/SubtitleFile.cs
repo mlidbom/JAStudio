@@ -47,9 +47,9 @@ public sealed partial class SubtitleFile
       var rows = new List<string>();
       foreach(var row in _text.Split('\n').Select(it => it.Trim()).Append(""))
       {
-         if(row.Contains("-->", StringComparison.Ordinal))
+         if(row.ContainsOrdinal("-->"))
          {
-            startTime = row[..row.IndexOf("-->", StringComparison.Ordinal)].Trim();
+            startTime = row[..row.IndexOfOrdinal("-->")].Trim();
          } else if(row.Length == 0)
          {
             if(startTime is not null && rows.Count > 0) yield return new ShownLine(startTime, string.Join(" ", rows));
@@ -65,7 +65,7 @@ public sealed partial class SubtitleFile
    /// <summary>An .ass or .ssa file's <c>Dialogue:</c> rows, whose tenth comma-separated field, the last, is the text, and the second the start time.</summary>
    IEnumerable<ShownLine> AssLines() =>
       _text.Split('\n')
-           .Where(it => it.StartsWith("Dialogue:", StringComparison.Ordinal))
+           .Where(it => it.StartsWithOrdinal("Dialogue:"))
            .Select(it => it.Split(',', 10))
            .Where(it => it.Length == 10)
            .Select(it => new ShownLine(it[1].Trim(), it[9]));

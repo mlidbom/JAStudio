@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -95,7 +96,7 @@ sealed class TheSpecificationsCorpus
    sealed record FileInTheCorpus(string PathInTheCorpus, string Text)
    {
       /// <summary>Whether it's one of the memory image state store's own files, in its <c>.state-store</c> folder, such as the cache it starts from.</summary>
-      public bool IsTheMemoryImageStateStoresOwn => PathInTheCorpus.StartsWith(".state-store", StringComparison.OrdinalIgnoreCase);
+      public bool IsTheMemoryImageStateStoresOwn => PathInTheCorpus.StartsWithOrdinalIgnoreCase(".state-store");
 
       public string PathIn(DirectoryInfo corpusCheckout) => Path.Combine(corpusCheckout.FullName, PathInTheCorpus);
 

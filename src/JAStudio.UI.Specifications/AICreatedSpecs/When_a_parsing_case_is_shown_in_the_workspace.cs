@@ -59,7 +59,7 @@ public class When_a_parsing_case_is_shown_in_the_workspace : SpecificationUsingA
    /// <summary>The labels of the items of the "Parsing case" submenu of the sentence's menu, without their keys.</summary>
    string[] TheParsingCaseMenu =>
       [.. new SentenceNoteMenus(GetService<Core.TemporaryServiceLocator>()).BuildNoteActionsMenuSpec("Sentence", _sentence)
-                                                                              .Children.Single(it => it.Name.EndsWith("Parsing case", StringComparison.Ordinal))
+                                                                              .Children.Single(it => it.Name.EndsWithOrdinal("Parsing case"))
                                                                               .Children.Select(it => it.Name[(it.Name.IndexOfOrdinal(' ') + 1)..])];
 
    TextFieldEditorViewModel EditorField(string label) => TheEditor.ParsingCase.Fields.Single(it => it.Label == label);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Compze.Abstractions;
+using Compze.Internals.SystemCE;
 using Compze.Threading;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -124,7 +125,7 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
       ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => tags.Contains(tagInAnki, StringComparer.OrdinalIgnoreCase) ? tags : [..tags, tagInAnki]));
 
    public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInAnki) => _monitor.Locked(() =>
-      ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => [..tags.Where(it => !it.Equals(tagInAnki, StringComparison.OrdinalIgnoreCase))]));
+      ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => [..tags.Where(it => !it.EqualsOrdinalIgnoreCase(tagInAnki))]));
 
    public void RenameTheBranchOnEveryNoteInTheSRS(string pathInAnki, string renamedPathInAnki) => _monitor.Locked(() =>
    {

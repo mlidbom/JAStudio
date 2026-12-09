@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Importing.RawNotes;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Media;
@@ -190,5 +191,5 @@ class ImportCheck(ImportProfile profile, IReadOnlyList<AnkiNoteType> noteTypesFo
 
    string InAnkisMediaFolder(MediaReference file) => Path.Combine(_ankiMediaFolder, file.FileName);
 
-   static bool IsNotAnMp3File(MediaReference audio) => !audio.FileName.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase);
+   static bool IsNotAnMp3File(MediaReference audio) => !audio.FileName.EndsWithOrdinalIgnoreCase(".mp3");
 }

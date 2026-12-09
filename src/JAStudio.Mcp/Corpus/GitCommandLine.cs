@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Mcp.Corpus;
 
@@ -39,7 +40,7 @@ public class GitCommandLine
       {
          var header = LineAt(position);
          position += header.Length + 1;
-         if(header.EndsWith(" missing", StringComparison.Ordinal))
+         if(header.EndsWithOrdinal(" missing"))
          {
             contents.Add(null);
             continue;

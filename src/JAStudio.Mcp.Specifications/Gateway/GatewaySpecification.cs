@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using Compze.Internals.SystemCE;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Gateway;
 using JAStudio.Mcp.Gateway.Connections;
@@ -65,7 +66,7 @@ public abstract class GatewaySpecification : McpServerSpecification
 
    /// <summary>The names, as the JAStudio has them, of the tools the gateway offers under the connection <paramref name="connection"/>, in alphabetical order.</summary>
    protected IReadOnlyList<string> ToolsOfferedUnder(string connection) =>
-      [.. TheGatewaysTools.Select(it => it.ProtocolTool.Name).Where(it => it.StartsWith($"{connection}__", StringComparison.Ordinal)).Select(it => it[$"{connection}__".Length..]).Order(StringComparer.Ordinal)];
+      [.. TheGatewaysTools.Select(it => it.ProtocolTool.Name).Where(it => it.StartsWithOrdinal($"{connection}__")).Select(it => it[$"{connection}__".Length..]).Order(StringComparer.Ordinal)];
 
    /// <summary>The names of the JAStudio's tools, in alphabetical order.</summary>
    protected IReadOnlyList<string> TheJAStudiosTools() => [.. ListTools().Select(it => it.Name).Order(StringComparer.Ordinal)];

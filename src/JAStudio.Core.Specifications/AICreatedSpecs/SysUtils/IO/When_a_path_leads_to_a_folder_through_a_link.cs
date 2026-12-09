@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.SysUtils.IO;
@@ -34,7 +35,7 @@ public class When_a_path_leads_to_a_folder_through_a_link : IAIGeneratedSpec, ID
       _theLinkToTheSourceCheckout.TheFolderItself().FullName.Must().Be(_theSourceCheckout.TheFolderItself().FullName);
 
    [XF] public void the_folder_itself_is_not_the_link() =>
-      TheFolderItselfThrough(_theLinkToTheSourceCheckout, "corpus").Must().Satisfy(it => !it.StartsWith(_theLinkToTheSourceCheckout.FullName, StringComparison.Ordinal));
+      TheFolderItselfThrough(_theLinkToTheSourceCheckout, "corpus").Must().Satisfy(it => !it.StartsWithOrdinal(_theLinkToTheSourceCheckout.FullName));
 
    public void Dispose()
    {

@@ -1,5 +1,6 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 
 namespace JAStudio.UI.ViewModels.Workspace.Editors.Matching;
@@ -29,7 +30,7 @@ partial class PickableValueViewModel(TokenizerValue value, bool isPicked, Action
 
    /// <summary>Whether the editor's <paramref name="filter"/> finds this value: it's in the value's Japanese or English, whatever the case. Every value when it's empty.</summary>
    public bool IsFoundBy(string filter) =>
-      Value.Contains(filter, StringComparison.OrdinalIgnoreCase) || English.Contains(filter, StringComparison.OrdinalIgnoreCase);
+      Value.ContainsOrdinalIgnoreCase(filter) || English.ContainsOrdinalIgnoreCase(filter);
 
    partial void OnIsPickedChanged(bool value) => _pickedOrUnpicked(this, value);
 }

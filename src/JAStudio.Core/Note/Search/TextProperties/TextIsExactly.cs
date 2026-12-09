@@ -1,4 +1,5 @@
 using System;
+using Compze.Internals.SystemCE;
 
 namespace JAStudio.Core.Note.Search.TextProperties;
 
@@ -10,7 +11,7 @@ public sealed record TextIsExactly : TextMatch
    /// <summary>The text the whole property text must be.</summary>
    public string Text { get; }
 
-   internal override bool IsMatchedBy(string text) => text.Equals(Text, StringComparison.OrdinalIgnoreCase);
+   internal override bool IsMatchedBy(string text) => text.EqualsOrdinalIgnoreCase(Text);
 
    internal override string Description => $"is \"{Text}\"";
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
@@ -36,7 +37,7 @@ public class When_picking_the_tokenizers_values_for_a_condition : IAIGeneratedSp
 
          [XF] public void it_shows_the_values_whose_english_has_it_whatever_the_case() => _editor.ShownValues.Select(it => it.Value).Must().Contain("連用タ接続");
          [XF] public void it_shows_no_value_whose_english_lacks_it() =>
-            _editor.ShownValues.Select(it => it.English).Must().Satisfy(englishes => englishes.All(it => it.Contains("ta-connection", StringComparison.OrdinalIgnoreCase)));
+            _editor.ShownValues.Select(it => it.English).Must().Satisfy(englishes => englishes.All(it => it.ContainsOrdinalIgnoreCase("ta-connection")));
       }
 
       public class with_japanese_typed_to_find_them : of_inflected_forms
