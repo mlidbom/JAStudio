@@ -24,6 +24,8 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_keeping_the_results_of_a_search_up_to_date : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
+   /// <remarks>review-naming: SentenceAboutHome and SentenceAboutSchool are the sentences' questions, yet their snames claim to be the sentences,<br/>
+   /// so the note is <see cref="TheSentenceAboutHome"/>. TheQuestionOfTheSentenceAboutHome would tell the truth (Claude, 2026-12-09).</remarks>
    const string SentenceAboutHome = "家に帰る";
    const string SentenceAboutSchool = "学校に行く";
    static readonly TimeSpan TimeToWaitForTheSearch = TimeSpan.FromSeconds(10);

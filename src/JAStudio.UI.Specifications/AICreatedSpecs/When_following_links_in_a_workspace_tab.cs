@@ -17,6 +17,9 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_following_links_in_a_workspace_tab : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
+   /// <remarks>review-naming: FirstSentence, SecondSentence and ThirdSentence are the questions of the sentences <see cref="First"/>, <see cref="Second"/><br/>
+   /// and <see cref="Third"/>, yet their snames claim to be the sentences. FirstSentencesQuestion would tell the truth, and leave FirstSentence to<br/>
+   /// the note (Claude, 2026-12-09).</remarks>
    const string FirstSentence = "家に帰る";
    const string SecondSentence = "学校に行く";
    const string ThirdSentence = "駅で待つ";

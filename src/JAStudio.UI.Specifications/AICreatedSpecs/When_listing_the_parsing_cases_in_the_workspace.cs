@@ -18,6 +18,8 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_listing_the_parsing_cases_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
+   /// <remarks>review-naming: TheProgressive and ThePastTense are the questions of the parsing cases <see cref="TheProgressiveCase"/> and<br/>
+   /// <see cref="ThePastTenseCase"/>, yet their snames claim to be the cases. TheProgressivesQuestion would tell the truth (Claude, 2026-12-09).</remarks>
    const string TheProgressive = "毎日走っている";
    const string ThePastTense = "走った";
    static readonly TimeSpan TimeToWaitForTheComparison = TimeSpan.FromSeconds(10);

@@ -22,6 +22,8 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
+   /// <remarks>review-naming: SentenceAboutHome and SentenceAboutSchool are the sentences' questions, yet their snames claim to be the sentences,<br/>
+   /// so the note is <see cref="TheSentenceAboutHome"/>. TheQuestionOfTheSentenceAboutHome would tell the truth (Claude, 2026-12-09).</remarks>
    const string SentenceAboutHome = "家に帰る";
    const string SentenceAboutSchool = "学校に行く";
 
