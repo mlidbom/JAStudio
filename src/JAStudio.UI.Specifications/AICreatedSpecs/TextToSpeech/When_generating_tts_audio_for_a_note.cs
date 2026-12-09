@@ -21,6 +21,10 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs.TextToSpeech;
 /// The TTS dialog for a sentence, 家に帰る, offering the fake tts-provider's Steady voice, the default, and its Varying voice.<br/>
 /// It's opened as the TTS dialog opens: with the default voice speaking at once. Nothing plays: a recording player stands in.
 /// </summary>
+/// <remarks>
+/// refactor: Several specifications assert a tuple of bools, such as whether the attempt played is attempt 1, which fails saying only<br/>
+///    "was False". Assert the number of the attempt whose speech played instead, which a failure then shows.
+/// </remarks>
 public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
    readonly FakeTextToSpeechProvider _provider = new();
