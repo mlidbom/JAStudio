@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7c61c949-f698-4c1b-bbb3-5fb7f07ca178
-  modified: 2026-12-09T08:01:46.752Z
+  modified: 2026-12-09T08:28:25.469Z
 ---
 
 **The bug:** `ParsedMatch.EndIndex` is start + the stored form's length, and a base-form match stores the dictionary
@@ -18,10 +18,11 @@ form. A shortened word at a sentence's end (「…好きなだけ食べ」) then
 my recommendation: store each word's length in the sentence and highlight by it. Topic:
 2f4ecd2ce3f24c758aea9372b6ad5fa7, where I report.
 
-**The haigent `word-length-in-the-sentence`,** brief `C:\Dev\AgentTMP\a43b85ab\word-length-in-the-sentence-brief.md`:
-asked machine-manager at 09:00 for a place ahead of jastudio-compze-upgrade. Start it with topic
-2f4ecd2ce3f24c758aea9372b6ad5fa7 and the brief verbatim. It rebuilds only its worktree's corpus and commits nothing
-there.
+**The haigent `word-length-in-the-sentence`,** brief `C:\Dev\AgentTMP\a43b85ab\word-length-in-the-sentence-brief.md`
+(plus a note that its first rebuild checks fd1f2b1f7 changed no parsing): started 09:27 at
+`aigent:cb4b47060e30427584f97ef4904beb34`, with the topic. It rebuilds only its worktree's corpus, asking
+machine-manager before each rebuild, and commits nothing there. Waiting for its report; tell machine-manager when it
+ends.
 
 **After it merges, mine to do:** the corpus change on `main`, by the skill `changing-what-the-corpus-stores`'s last
 section: full rebuild in the headless JAStudio's corpus worktree, check against the haigent's report, commit corpus and
