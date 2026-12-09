@@ -34,4 +34,7 @@ machine-manager it ended.
 - **0fa6459bb47e45969729c8445ff8ed46, Defender:** removes the headless runtime's Discovery dll on every copy
   ([[defender-flags-the-discovery-dll]]), so `save_every_note` and `full_rebuild` haven't run. Its worktree's corpus is at
   0cec9d291 with LF files and a refreshed index, ready for them; machine-manager's go stands.
-- Asked it what Serialization 0.7.0 changes in what it writes.
+- Serialization 0.7.0 changes nothing else in what the notes are written as (its new `ListWithValueEquality` is unused
+  in JAStudio), as the haigent read its changelog.
+- Defender also removes the gateway's own build copy of the branch's bytes (23:38:57); main's build isn't flagged. So
+  merging before Magnus chooses would break every aigent's JAStudio MCP tools.
