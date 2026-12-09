@@ -87,18 +87,17 @@ public class KanjiNoteMnemonicMaker
 
                for(var currentPosition = 0; currentPosition < readingLength; currentPosition++)
                {
-                  if(!shortestPathsToPosition.ContainsKey(currentPosition))
+                  if(!shortestPathsToPosition.TryGetValue(currentPosition, out var shortestPathToCurrentPosition))
                      continue;
 
                   foreach(var currentSegment in segmentsWithMappedReadingsByStartIndex[currentPosition])
                   {
                      var positionAfterSegment = currentPosition + currentSegment.Length;
 
-                     if(!shortestPathsToPosition.ContainsKey(positionAfterSegment) ||
-                        shortestPathsToPosition[currentPosition].Count < shortestPathsToPosition[positionAfterSegment].Count)
+                     if(!shortestPathsToPosition.TryGetValue(positionAfterSegment, out var shortestPathToPositionAfterSegment) ||
+                        shortestPathToCurrentPosition.Count < shortestPathToPositionAfterSegment.Count)
                      {
-                        shortestPathsToPosition[positionAfterSegment] =
-                           shortestPathsToPosition[currentPosition].Concat([currentSegment]).ToList();
+                        shortestPathsToPosition[positionAfterSegment] = shortestPathToCurrentPosition.Concat([currentSegment]).ToList();
                      }
                   }
                }

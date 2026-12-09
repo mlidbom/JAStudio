@@ -102,20 +102,20 @@ public static class Conjugator
          }
 
          var lastTwoChars = word.Length >= 2 ? word.Substring(word.Length - 2) : "";
-         if(TwoCharacterMappings.ContainsKey(lastTwoChars))
+         if(TwoCharacterMappings.TryGetValue(lastTwoChars, out var twoCharacterMapping))
          {
-            return TwoCharacterMappings[lastTwoChars].Select(end => word.Substring(0, word.Length - 2) + end).ToList();
+            return twoCharacterMapping.Select(end => word.Substring(0, word.Length - 2) + end).ToList();
          }
 
          var lastOneChar = word.Substring(word.Length - 1);
-         if(OneCharacterMappings.ContainsKey(lastOneChar))
+         if(OneCharacterMappings.TryGetValue(lastOneChar, out var oneCharacterMapping))
          {
             if(lastOneChar == "る")
             {
                return GodanRuOrIchidanEndings.Select(end => word.Substring(0, word.Length - 1) + end).ToList();
             }
 
-            return OneCharacterMappings[lastOneChar].Select(end => word.Substring(0, word.Length - 1) + end).ToList();
+            return oneCharacterMapping.Select(end => word.Substring(0, word.Length - 1) + end).ToList();
          }
       }
       catch(KeyNotFoundException)
