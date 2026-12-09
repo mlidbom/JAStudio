@@ -7,7 +7,7 @@ static class AnalysisConstants
 {
    static readonly HashSet<char> RealQuoteCharacters = ['「', '」', '"'];
    public static readonly HashSet<string> PseudoQuoteCharacters = ["と", "って"];
-   public static readonly HashSet<string> AllQuoteCharacters;
+   public static readonly HashSet<string> AllQuoteCharacters = [.. RealQuoteCharacters.Select(it => it.ToString()), .. PseudoQuoteCharacters];
 
    public static readonly HashSet<char> SpaceCharacters = [' ', '　', '\t', StringExtensions.InvisibleSpace];
 
@@ -17,38 +17,14 @@ static class AnalysisConstants
    public static readonly HashSet<char> Tilde = ['～', '~'];
    public static readonly HashSet<char> Exclamations = ['!']; // TODO: Full-width exclamation mark?
 
-   public static readonly HashSet<char> AllPunctuationCharacters;
-   public static readonly HashSet<char> SentenceStartCharacters;
-   public static readonly HashSet<string> SentenceEndCharacters;
-   public static readonly HashSet<char> NoiseCharacters;
+   public static readonly HashSet<char> AllPunctuationCharacters = [.. RealQuoteCharacters, .. QuestionMarks, .. Periods, .. Commas, .. Exclamations, .. Tilde, ':', ';', '/', '|'];
+   public static readonly HashSet<char> SentenceStartCharacters = [.. RealQuoteCharacters, .. SpaceCharacters, .. QuestionMarks, .. Periods];
+
+   public static readonly HashSet<string> SentenceEndCharacters =
+      [.. AllQuoteCharacters, .. SpaceCharacters.Select(it => it.ToString()), .. QuestionMarks.Select(it => it.ToString()), .. Periods.Select(it => it.ToString())];
+
+   public static readonly HashSet<char> NoiseCharacters = [.. AllPunctuationCharacters, .. SpaceCharacters];
 
    public static readonly HashSet<string> PassiveVerbEndings = ["あれる", "られる", "される"];
    public static readonly HashSet<string> CausativeVerbEndings = ["あせる", "させる", "あす", "さす"];
-
-   static AnalysisConstants()
-   {
-      AllQuoteCharacters = new HashSet<string>(RealQuoteCharacters.Select(c => c.ToString()));
-      AllQuoteCharacters.UnionWith(PseudoQuoteCharacters);
-
-      AllPunctuationCharacters = new HashSet<char>(RealQuoteCharacters);
-      AllPunctuationCharacters.UnionWith(QuestionMarks);
-      AllPunctuationCharacters.UnionWith(Periods);
-      AllPunctuationCharacters.UnionWith(Commas);
-      AllPunctuationCharacters.UnionWith(Exclamations);
-      AllPunctuationCharacters.UnionWith(Tilde);
-      AllPunctuationCharacters.UnionWith([':', ';', '/', '|']);
-
-      SentenceStartCharacters = new HashSet<char>(RealQuoteCharacters);
-      SentenceStartCharacters.UnionWith(SpaceCharacters);
-      SentenceStartCharacters.UnionWith(QuestionMarks);
-      SentenceStartCharacters.UnionWith(Periods);
-
-      SentenceEndCharacters = new HashSet<string>(AllQuoteCharacters);
-      SentenceEndCharacters.UnionWith(SpaceCharacters.Select(c => c.ToString()));
-      SentenceEndCharacters.UnionWith(QuestionMarks.Select(c => c.ToString()));
-      SentenceEndCharacters.UnionWith(Periods.Select(c => c.ToString()));
-
-      NoiseCharacters = new HashSet<char>(AllPunctuationCharacters);
-      NoiseCharacters.UnionWith(SpaceCharacters);
-   }
 }

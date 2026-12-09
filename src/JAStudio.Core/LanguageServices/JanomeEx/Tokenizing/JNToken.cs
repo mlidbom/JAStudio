@@ -135,13 +135,7 @@ public class JNToken : IAnalysisToken
 
    static readonly HashSet<string> ProgressiveForms = ["でる", "どる", "てる", "とる", "とん"];
    static readonly HashSet<string> TeForms = ["て", "って", "で"];
-   static readonly HashSet<string> PossibleHasTeFormStemTokenSurfaces;
-
-   static JNToken()
-   {
-      PossibleHasTeFormStemTokenSurfaces = new HashSet<string>(["て", "って", "で", "てる", "てん", "とん"]);
-      PossibleHasTeFormStemTokenSurfaces.UnionWith(ProgressiveForms);
-   }
+   static readonly HashSet<string> PossibleHasTeFormStemTokenSurfaces = ["て", "って", "で", "てる", "てん", "とん", .. ProgressiveForms];
 
    public override bool HasTeFormStem
    {

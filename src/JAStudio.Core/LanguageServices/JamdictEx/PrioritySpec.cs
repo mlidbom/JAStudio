@@ -6,22 +6,16 @@ namespace JAStudio.Core.LanguageServices.JamdictEx;
 
 public class PrioritySpec
 {
-   static readonly HashSet<string> FrequencyMaximum;
-   static readonly HashSet<string> FrequencyHigh;
-   static readonly HashSet<string> FrequencyMedium;
-   static readonly HashSet<string> FrequencyLow;
+   //review: no set holds nf10, nf20 or nf40, though JMdict's frequency tags run from nf01 to nf48, so a word tagged with one of those three
+   //   gets no priority from its frequency. Intended, or ranges meant to meet?
+   static readonly HashSet<string> FrequencyMaximum = Enumerable.Range(1, 9).Select(num => $"nf{num:D2}").ToHashSet();
+   static readonly HashSet<string> FrequencyHigh = Enumerable.Range(11, 9).Select(num => $"nf{num}").ToHashSet();
+   static readonly HashSet<string> FrequencyMedium = Enumerable.Range(21, 19).Select(num => $"nf{num}").ToHashSet();
+   static readonly HashSet<string> FrequencyLow = Enumerable.Range(41, 19).Select(num => $"nf{num}").ToHashSet();
 
    static readonly HashSet<string> TagsMaximum = ["ichi1"];
    static readonly HashSet<string> TagsHigh = ["news1", "spec1"];
    static readonly HashSet<string> TagsMedium = ["news2", "spec2"];
-
-   static PrioritySpec()
-   {
-      FrequencyMaximum = Enumerable.Range(1, 9).Select(num => $"nf{num:D2}").ToHashSet();
-      FrequencyHigh = Enumerable.Range(11, 9).Select(num => $"nf{num}").ToHashSet();
-      FrequencyMedium = Enumerable.Range(21, 19).Select(num => $"nf{num}").ToHashSet();
-      FrequencyLow = Enumerable.Range(41, 19).Select(num => $"nf{num}").ToHashSet();
-   }
 
    public IReadOnlySet<string> Tags { get; }
    public string PriorityString { get; }

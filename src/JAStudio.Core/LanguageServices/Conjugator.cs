@@ -14,7 +14,7 @@ public static class Conjugator
    static readonly List<string> IchidanEndings = ["", "ろ", "な"];
 
    static readonly List<string> GodanRuEndings = ["り", "ら", "れ", "っ"];
-   static readonly List<string> GodanRuOrIchidanEndings;
+   static readonly List<string> GodanRuOrIchidanEndings = [.. GodanRuEndings, .. IchidanEndings];
 
    public static readonly Dictionary<string, string> GodanPotentialVerbEndingToDictionaryFormEndings = new()
                                                                                                        {
@@ -70,12 +70,6 @@ public static class Conjugator
                                                                      { "ざる", ["ざい", "ざら", "ざれ", "ざっ"] },
                                                                      { "ゃる", ["ゃい", "ゃら", "れば", "ゃっ"] }
                                                                   };
-
-   static Conjugator()
-   {
-      GodanRuOrIchidanEndings = new List<string>(GodanRuEndings);
-      GodanRuOrIchidanEndings.AddRange(IchidanEndings);
-   }
 
    public static string ConstructRootVerbForPossiblyPotentialGodanVerbDictionaryForm(string potentialVerbForm)
    {
