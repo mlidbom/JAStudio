@@ -14,4 +14,14 @@
            the quickest way of silencing them. -->
       <AnalysisLevel>latest-all</AnalysisLevel>
    </PropertyGroup>
+
+   <!-- Library code awaits through Compze.Threading's caf(), never through a ConfigureAwait that caf replaces
+        (BannedSymbols.ConfigureAwaitThatCafReplaces.txt, reported as RS0030): CA2007 flags an await that says nothing, but
+        accepts ConfigureAwait(false), which doesn't resume on the thread pool as caf does. Not in the sprojs whose awaits
+        .editorconfig leaves to themselves: the specifications, and the UI code, which must come back to its thread. -->
+   <ItemGroup Condition="!$(MSBuildProjectName.EndsWith('.Specifications')) And '$(MSBuildProjectName)' != 'JAStudio.UI'
+                         And '$(MSBuildProjectName)' != 'JAStudio.StandaloneHost'">
+      <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+      <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.ConfigureAwaitThatCafReplaces.txt" Link="BannedSymbols.ConfigureAwaitThatCafReplaces.txt" />
+   </ItemGroup>
 </Project>
