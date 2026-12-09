@@ -65,7 +65,6 @@ dotnet_diagnostic.CA1308.severity = none # Normalize strings to uppercase: JAStu
 #instead is Magnus's decision, with its reason, in a section above.
 dotnet_diagnostic.CA1826.severity = none # 7 warnings: Do not use Enumerable methods on indexable collections
 dotnet_diagnostic.CA1031.severity = none # 6 warnings: Do not catch general exception types
-dotnet_diagnostic.CA1033.severity = none # 6 warnings: Interface methods should be callable by child types
 dotnet_diagnostic.CA2100.severity = none # 6 warnings: Review SQL queries for security vulnerabilities
 dotnet_diagnostic.CA1812.severity = none # 5 warnings: Avoid uninstantiated internal classes
 dotnet_diagnostic.CA1810.severity = none # 4 warnings: Initialize reference type static fields inline

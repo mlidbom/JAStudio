@@ -9,7 +9,7 @@ using JAStudio.Core.UI.Web.Sentence;
 
 namespace JAStudio.Core.Note.Sentences;
 
-public partial class SentenceNote
+public sealed partial class SentenceNote
 {
    /// <summary>
    /// What makes the sentence a parsing case: the result it's expected to parse to, and a person's verdict on it. Null when the sentence isn't a<br/>
