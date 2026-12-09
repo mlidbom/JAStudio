@@ -27,7 +27,7 @@ partial class ImportRunWindow : Window
    public ImportRunWindow() => InitializeComponent();
 #pragma warning restore CS8618
 
-   ImportRunWindow(ImportProfile profile, TemporaryServiceCollection services)
+   ImportRunWindow(ImportProfile profile, TemporaryServiceLocator services)
    {
       _viewModel = new ImportRunWindowViewModel(profile, services, WorkspaceWindow.ShowNoteList, Close);
       DataContext = _viewModel;
@@ -47,7 +47,7 @@ partial class ImportRunWindow : Window
    /// Checks <paramref name="profile"/> in its import run window: in the one already open, brought to the front, or in a new one opened where the window was last.<br/>
    /// Returns the window.
    /// </summary>
-   internal static ImportRunWindow CheckInItsWindow(ImportProfile profile, TemporaryServiceCollection services)
+   internal static ImportRunWindow CheckInItsWindow(ImportProfile profile, TemporaryServiceLocator services)
    {
       if(!OpenWindowsByProfile.TryGetValue(profile, out var openWindow))
          return OpenWindowsByProfile[profile] = new ImportRunWindow(profile, services).ShowWhereItWasLast(services);

@@ -127,7 +127,7 @@ public sealed class HeadlessUI
    /// Creates the workspace window of the JAStudio whose services are <paramref name="services"/>, as the standalone JAStudio does as it starts,<br/>
    /// with its tabs showing their pages as images.
    /// </summary>
-   public void CreateTheWorkspaceWindow(TemporaryServiceCollection services) =>
+   public void CreateTheWorkspaceWindow(TemporaryServiceLocator services) =>
       OnTheUIThread(() => UIApp.InitializeWorkspaceWindowShowingPagesAsImages(services, WebPageImages));
 
    /// <summary>

@@ -25,7 +25,7 @@ public abstract class SpecificationUsingAWorkspace : SpecificationStartingWithAn
    protected SpecificationUsingAWorkspace()
    {
       CardServerUrl.BaseUrl = AddressOfACardServerThatIsNotRunning;
-      _workspace = new WorkspaceViewModel(GetService<TemporaryServiceCollection>());
+      _workspace = new WorkspaceViewModel(GetService<TemporaryServiceLocator>());
    }
 
    readonly WorkspaceViewModel _workspace;

@@ -18,9 +18,9 @@ namespace JAStudio.UI.Menus.Notes.Sentence;
 
 class SentenceNoteMenus
 {
-   readonly Core.TemporaryServiceCollection _services;
+   readonly Core.TemporaryServiceLocator _services;
 
-   public SentenceNoteMenus(Core.TemporaryServiceCollection services) => _services = services;
+   public SentenceNoteMenus(Core.TemporaryServiceLocator services) => _services = services;
 
    JPCollection Collection => _services.CoreApp.Collection;
 

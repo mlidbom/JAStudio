@@ -30,7 +30,7 @@ partial class NoteTagsEditorViewModel : ObservableObject
 
    /// <param name="services">The application's services.</param>
    /// <param name="currentNote">Finds the note being edited, as the collection holds it now.</param>
-   public NoteTagsEditorViewModel(TemporaryServiceCollection services, Func<JPNote> currentNote)
+   public NoteTagsEditorViewModel(TemporaryServiceLocator services, Func<JPNote> currentNote)
    {
       _currentNote = currentNote;
       _tagging = new OneNoteTagging(services);

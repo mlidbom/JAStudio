@@ -29,7 +29,7 @@ partial class StudyingWindowViewModel : ObservableObject, IDisposable
 #pragma warning restore CS8618
 
    /// <param name="services">The services the window resolves the sync from.</param>
-   public StudyingWindowViewModel(TemporaryServiceCollection services)
+   public StudyingWindowViewModel(TemporaryServiceLocator services)
    {
       var sync = services.Resolve<SRSSync>();
       _ankisWindows = services.SRSWindows;

@@ -10,9 +10,9 @@ using JAStudio.Core.TaskRunners;
 namespace JAStudio.Core;
 
 //TODO: We should redesign so that we have a sane dependency graph and just use normal dependency injection, but first we need to get rid of all the static classes and this will help us do that
-public class TemporaryServiceCollection
+public class TemporaryServiceLocator
 {
-   internal TemporaryServiceCollection(IRootResolver services) => Services = services;
+   internal TemporaryServiceLocator(IRootResolver services) => Services = services;
 
    public IRootResolver Services { get; }
 

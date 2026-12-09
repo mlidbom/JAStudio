@@ -23,7 +23,7 @@ public sealed partial class TeventsObservedOnTheUIThread : IDisposable
    volatile bool _disposed;
 
    /// <summary>Observes the tevents <paramref name="observe"/> declares observers of, through the observation <paramref name="services"/> has.</summary>
-   public TeventsObservedOnTheUIThread(TemporaryServiceCollection services, Action<Registrar> observe)
+   public TeventsObservedOnTheUIThread(TemporaryServiceLocator services, Action<Registrar> observe)
    {
       _uiThread = services.Resolve<IUIThreadDispatcher>();
       _observation = services.Resolve<IDynamicTeventObservers>().ObserveTevents(registrar => observe(new Registrar(this, registrar)));
@@ -35,7 +35,7 @@ public sealed partial class TeventsObservedOnTheUIThread : IDisposable
    /// only hides in the headless JAStudio and which ends the standalone JAStudio as it closes.
    /// </summary>
    /// <remarks>review-naming: AsLongAsTheJAStudioRuns is a name the disposal-warnings haigent chose (2026-12-09).</remarks>
-   public static void AsLongAsTheJAStudioRuns(TemporaryServiceCollection services, Action<Registrar> observe)
+   public static void AsLongAsTheJAStudioRuns(TemporaryServiceLocator services, Action<Registrar> observe)
    {
 #pragma warning disable CA2000 //review: It observes until the JAStudio stops, which ends every observation of its tevents.
       _ = new TeventsObservedOnTheUIThread(services, observe);

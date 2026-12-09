@@ -30,7 +30,7 @@ partial class WorkspaceViewModel : ObservableObject
 {
    const string AppTitle = "JAStudio";
 
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly IFatalErrorHandler _fatalErrorHandler;
    readonly SavedWorkspaceState _savedState;
 
@@ -40,7 +40,7 @@ partial class WorkspaceViewModel : ObservableObject
    /// </summary>
    bool _theSavedStateIsShown;
 
-   public WorkspaceViewModel(TemporaryServiceCollection services)
+   public WorkspaceViewModel(TemporaryServiceLocator services)
    {
       _services = services;
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();

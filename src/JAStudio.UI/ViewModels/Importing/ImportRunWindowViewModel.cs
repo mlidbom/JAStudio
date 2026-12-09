@@ -48,7 +48,7 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
    /// <param name="services">The services the window resolves the importer and the saved profiles from.</param>
    /// <param name="showInTheWorkspace">Shows a list of notes in the workspace's List tab, as the note menus' "Open" items do.</param>
    /// <param name="closeTheWindow">Closes the window, as it does when <paramref name="profile"/> is deleted.</param>
-   public ImportRunWindowViewModel(ImportProfile profile, TemporaryServiceCollection services, Action<NoteList> showInTheWorkspace, Action closeTheWindow)
+   public ImportRunWindowViewModel(ImportProfile profile, TemporaryServiceLocator services, Action<NoteList> showInTheWorkspace, Action closeTheWindow)
    {
       _profile = profile;
       _importer = services.Resolve<Importer>();

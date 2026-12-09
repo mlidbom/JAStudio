@@ -47,7 +47,7 @@ partial class BatchTextToSpeechDialogViewModel : ObservableObject
    /// <param name="chosenVoices">The voices to offer, in priority order. The first is the batch's voice at first.</param>
    /// <param name="player">Plays the notes' TTS audio and the attempts.</param>
    /// <param name="services">The application's services.</param>
-   public BatchTextToSpeechDialogViewModel(IReadOnlyList<IHasTextToSpeechAudio> notes, IReadOnlyList<TextToSpeechVoice> chosenVoices, IAudioPlayer player, TemporaryServiceCollection services)
+   public BatchTextToSpeechDialogViewModel(IReadOnlyList<IHasTextToSpeechAudio> notes, IReadOnlyList<TextToSpeechVoice> chosenVoices, IAudioPlayer player, TemporaryServiceLocator services)
    {
       _player = player;
       _usingASpeech = new UsingASpeech(services);

@@ -29,7 +29,7 @@ public class UIApp : Application
    }
 
    /// <summary>Creates JAStudio's workspace window, whose tabs show their pages in native web views (<see cref="NoteTabView"/>).</summary>
-   public static void InitializeWorkspaceWindow(TemporaryServiceCollection services) =>
+   public static void InitializeWorkspaceWindow(TemporaryServiceLocator services) =>
       WorkspaceWindow.CreateAndRegister(services, tab => new NoteTabView(tab, services.Resolve<IFatalErrorHandler>()));
 
    /// <summary>
@@ -37,7 +37,7 @@ public class UIApp : Application
    /// (<see cref="NoteTabImageView"/>), which <paramref name="webPageImages"/> renders. Its workspace plays no audio, since an agent drives it<br/>
    /// (<see cref="WorkspaceAudioPlayer.PlayNothingFromNowOn"/>).
    /// </summary>
-   public static void InitializeWorkspaceWindowShowingPagesAsImages(TemporaryServiceCollection services, IWebPageImages webPageImages)
+   public static void InitializeWorkspaceWindowShowingPagesAsImages(TemporaryServiceLocator services, IWebPageImages webPageImages)
    {
       WorkspaceAudioPlayer.PlayNothingFromNowOn();
       WorkspaceWindow.CreateAndRegister(services, tab => new NoteTabImageView(tab, webPageImages));

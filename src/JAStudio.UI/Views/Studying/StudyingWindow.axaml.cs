@@ -16,12 +16,12 @@ namespace JAStudio.UI.Views.Studying;
 partial class StudyingWindow : Window
 {
    /// <summary>The open window of each JAStudio, by its services: one in the application, and one for each specification that opens the window.</summary>
-   static readonly Dictionary<TemporaryServiceCollection, StudyingWindow> OpenWindowsByServices = [];
+   static readonly Dictionary<TemporaryServiceLocator, StudyingWindow> OpenWindowsByServices = [];
 
    [Obsolete("For the XAML designer/previewer only")]
    public StudyingWindow() => InitializeComponent();
 
-   StudyingWindow(TemporaryServiceCollection services)
+   StudyingWindow(TemporaryServiceLocator services)
    {
       var viewModel = new StudyingWindowViewModel(services);
       DataContext = viewModel;
@@ -34,7 +34,7 @@ partial class StudyingWindow : Window
    }
 
    /// <summary>Opens the window where it was last, as from the workspace's main menu, or brings the one already open to the front, and returns it.</summary>
-   internal static StudyingWindow Open(TemporaryServiceCollection services)
+   internal static StudyingWindow Open(TemporaryServiceLocator services)
    {
       if(!OpenWindowsByServices.TryGetValue(services, out var openWindow))
          return OpenWindowsByServices[services] = new StudyingWindow(services).ShowWhereItWasLast(services);

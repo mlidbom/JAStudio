@@ -18,7 +18,7 @@ namespace JAStudio.UI.ViewModels.TextToSpeech;
 /// The spaced repetition system gets its copy before the note changes, so that a study-note written from the note finds its file there.<br/>
 /// The file the note referenced before stays where it was, unreferenced, as the media layer does with any replaced audio (<c>media-storage-and-import.md</c>).
 /// </remarks>
-class UsingASpeech(TemporaryServiceCollection services)
+class UsingASpeech(TemporaryServiceLocator services)
 {
    readonly MediaStorageService _mediaStorage = services.Resolve<MediaStorageService>();
    readonly ISRSMedia _srsMedia = services.Resolve<ISRSMedia>();

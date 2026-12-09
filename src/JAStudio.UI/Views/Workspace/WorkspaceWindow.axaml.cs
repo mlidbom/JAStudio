@@ -66,7 +66,7 @@ public partial class WorkspaceWindow : Window
 
    /// <param name="services">The services of the JAStudio the workspace shows the notes of.</param>
    /// <param name="viewOfATab">Creates the view of a tab: <see cref="NoteTabView"/>, or <see cref="NoteTabImageView"/> where there is no screen.</param>
-   WorkspaceWindow(TemporaryServiceCollection services, Func<NoteTabViewModel, Control> viewOfATab)
+   WorkspaceWindow(TemporaryServiceLocator services, Func<NoteTabViewModel, Control> viewOfATab)
    {
       InitializeComponent();
       _placeKeeper = WindowPlaceKeeper.KeepThePlaceOf(this, services);
@@ -128,7 +128,7 @@ public partial class WorkspaceWindow : Window
    static WorkspaceWindow Instance => _instance ?? throw new InvalidOperationException("The workspace window has not been created yet.");
 
    /// <summary>Creates the workspace window, with <paramref name="viewOfATab"/> creating its tabs' views, as JAStudio's one workspace.</summary>
-   internal static void CreateAndRegister(TemporaryServiceCollection services, Func<NoteTabViewModel, Control> viewOfATab)
+   internal static void CreateAndRegister(TemporaryServiceLocator services, Func<NoteTabViewModel, Control> viewOfATab)
    {
       _instance = new WorkspaceWindow(services, viewOfATab);
       if(Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
@@ -228,7 +228,7 @@ public partial class WorkspaceWindow : Window
    void RemoveATagFromTheShownNote() => _viewModel.SelectedTab?.RemoveATagFromTheShownNote(PickATagInADialogOverTheWindow);
 
    /// <summary>Ctrl+M: opens the match-condition window of the vocab the shown tab shows, where its match-condition is edited as a tree.</summary>
-   void OpenTheMatchConditionWindowOfTheShownVocab(TemporaryServiceCollection services) =>
+   void OpenTheMatchConditionWindowOfTheShownVocab(TemporaryServiceLocator services) =>
       _viewModel.SelectedTab?.OpenTheMatchConditionWindowOfTheShownVocab(vocab => MatchConditionWindow.Open(vocab, services));
 
    Task<string?> PickATagInADialogOverTheWindow(TagPickerDialogViewModel dialog) => TagPickerDialog.ShowCenteredOverAsync(this, dialog);

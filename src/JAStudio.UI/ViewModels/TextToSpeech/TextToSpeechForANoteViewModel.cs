@@ -44,7 +44,7 @@ partial class TextToSpeechForANoteViewModel : ObservableObject
    /// <param name="chosenVoices">The voices to offer, in priority order. The first is the default.</param>
    /// <param name="player">Plays the attempts and the note's current audio.</param>
    /// <param name="services">The application's services.</param>
-   public TextToSpeechForANoteViewModel(IHasTextToSpeechAudio note, IReadOnlyList<TextToSpeechVoice> chosenVoices, IAudioPlayer player, TemporaryServiceCollection services)
+   public TextToSpeechForANoteViewModel(IHasTextToSpeechAudio note, IReadOnlyList<TextToSpeechVoice> chosenVoices, IAudioPlayer player, TemporaryServiceLocator services)
    {
       _note = note.Reference();
       _player = player;

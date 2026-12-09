@@ -33,9 +33,9 @@ class ActionsOnSelectedResults
    readonly JPCollection _collection;
    readonly BulkNoteChanges _bulkNoteChanges;
    readonly IFatalErrorHandler _fatalErrorHandler;
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
 
-   public ActionsOnSelectedResults(TemporaryServiceCollection services)
+   public ActionsOnSelectedResults(TemporaryServiceLocator services)
    {
       _services = services;
       _collection = services.CoreApp.Collection;

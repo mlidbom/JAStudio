@@ -9,9 +9,9 @@ namespace JAStudio.UI.Menus.Notes.Kanji;
 
 class KanjiNoteMenus
 {
-   readonly Core.TemporaryServiceCollection _services;
+   readonly Core.TemporaryServiceLocator _services;
 
-   public KanjiNoteMenus(Core.TemporaryServiceCollection services) => _services = services;
+   public KanjiNoteMenus(Core.TemporaryServiceLocator services) => _services = services;
 
    JPCollection Collection => _services.CoreApp.Collection;
 

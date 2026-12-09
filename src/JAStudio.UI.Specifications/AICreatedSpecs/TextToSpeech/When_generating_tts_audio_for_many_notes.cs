@@ -27,7 +27,7 @@ public class When_generating_tts_audio_for_many_notes : SpecificationUsingAWorks
    public When_generating_tts_audio_for_many_notes()
    {
       _sentenceReferences = [CreateTestSentence("家に帰る", "Go home").Reference(), CreateTestSentence("明日学校に行く", "I'll go to school tomorrow").Reference(), CreateTestSentence("何でもない", "It's nothing").Reference()];
-      _dialog = new BatchTextToSpeechDialogViewModel(_sentences, [_provider.Steady, _provider.Varying], _player, GetService<TemporaryServiceCollection>());
+      _dialog = new BatchTextToSpeechDialogViewModel(_sentences, [_provider.Steady, _provider.Varying], _player, GetService<TemporaryServiceLocator>());
    }
 
    NoteInTheBatchViewModel Note(int index) => _dialog.Notes[index];
@@ -139,7 +139,7 @@ public class When_generating_tts_audio_for_many_notes : SpecificationUsingAWorks
 
             public and_running_the_batch_again_in_a_dialog_opened_again()
             {
-               _dialogOpenedAgain = new BatchTextToSpeechDialogViewModel(_sentences, [_provider.Steady, _provider.Varying], _player, GetService<TemporaryServiceCollection>());
+               _dialogOpenedAgain = new BatchTextToSpeechDialogViewModel(_sentences, [_provider.Steady, _provider.Varying], _player, GetService<TemporaryServiceLocator>());
                _dialogOpenedAgain.RunTheBatchAsync().GetAwaiter().GetResult();
             }
 

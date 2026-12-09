@@ -45,7 +45,7 @@ partial class TagManagementViewModel : ObservableObject
    /// <summary>The tree as computed last. It's computed when the tab is first shown, which is before anything can use it.</summary>
    TagTree? _tree;
 
-   public TagManagementViewModel(NavigationPaneViewModel navigationPane, TemporaryServiceCollection services)
+   public TagManagementViewModel(NavigationPaneViewModel navigationPane, TemporaryServiceLocator services)
    {
       _navigationPane = navigationPane;
       _collection = services.CoreApp.Collection;

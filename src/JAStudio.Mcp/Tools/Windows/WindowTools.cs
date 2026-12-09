@@ -32,10 +32,10 @@ public class WindowTools
    static readonly MainMenuWindow[] WindowsRendered = [MainMenuWindows.Options, MainMenuWindows.ReadingsMappings, MainMenuWindows.ImportProfiles, MainMenuWindows.SharedConditions, MainMenuWindows.Studying];
 
    readonly HeadlessUI _headlessUI;
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly JPCollection _collection;
 
-   public WindowTools(HeadlessUI headlessUI, TemporaryServiceCollection services, JPCollection collection)
+   public WindowTools(HeadlessUI headlessUI, TemporaryServiceLocator services, JPCollection collection)
    {
       _headlessUI = headlessUI;
       _services = services;

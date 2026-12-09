@@ -41,7 +41,7 @@ static class Program
    {
       using var loaded = LoadedHeadlessJAStudio.From(arguments.Setup);
       var jastudio = loaded.Root;
-      var services = jastudio.Resolve<TemporaryServiceCollection>();
+      var services = jastudio.Resolve<TemporaryServiceLocator>();
 
       var cardServer = new CardServer(jastudio, new NoteLinkOpener(services), new WorkspaceWindowToggles());
       cardServer.StartOnAPortTheSystemPicks();

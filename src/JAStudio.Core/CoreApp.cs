@@ -13,10 +13,10 @@ public class CoreApp : IDisposable
    readonly CorpusCheckoutLock _corpusCheckoutLock;
    readonly BackgroundTaskManager _backgroundTasks;
 
-   public TemporaryServiceCollection Services { get; }
+   public TemporaryServiceLocator Services { get; }
    public IEnvironmentPaths Paths { get; }
 
-   internal CoreApp(TemporaryServiceCollection services, IEnvironmentPaths paths, BackgroundTaskManager backgroundTasks)
+   internal CoreApp(TemporaryServiceLocator services, IEnvironmentPaths paths, BackgroundTaskManager backgroundTasks)
    {
       Services = services;
       Paths = paths;

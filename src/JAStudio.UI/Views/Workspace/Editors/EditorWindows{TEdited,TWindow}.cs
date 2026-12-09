@@ -24,7 +24,7 @@ sealed class EditorWindows<TEdited, TWindow>(IEqualityComparer<TEdited>? whatIsE
    /// Opens the window of <paramref name="edited"/>, made by <paramref name="newWindow"/>, where it was last, or brings it to the front when it's open<br/>
    /// already, and returns it.
    /// </summary>
-   internal TWindow Open(TEdited edited, Func<TWindow> newWindow, TemporaryServiceCollection services)
+   internal TWindow Open(TEdited edited, Func<TWindow> newWindow, TemporaryServiceLocator services)
    {
       if(_openWindows.TryGetValue(edited, out var open))
       {

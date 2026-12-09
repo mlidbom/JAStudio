@@ -15,12 +15,12 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors.Matching;
 /// </summary>
 partial class SharedConditionsWindowViewModel : ObservableObject
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly Action<NoteList> _showInTheWorkspace;
 
    /// <param name="services">The application's services.</param>
    /// <param name="showInTheWorkspace">Lists notes in the workspace's "List" tab, as the note menus' "Open" items do: the vocab depending on one.</param>
-   public SharedConditionsWindowViewModel(TemporaryServiceCollection services, Action<NoteList> showInTheWorkspace)
+   public SharedConditionsWindowViewModel(TemporaryServiceLocator services, Action<NoteList> showInTheWorkspace)
    {
       _services = services;
       _showInTheWorkspace = showInTheWorkspace;

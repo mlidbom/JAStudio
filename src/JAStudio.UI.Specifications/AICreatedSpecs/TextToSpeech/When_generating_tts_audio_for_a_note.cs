@@ -36,7 +36,7 @@ public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace
       _dialog.GenerateWithTheDefaultVoice();
    }
 
-   TextToSpeechForANoteViewModel DialogOffering(params TextToSpeechVoice[] voices) => new(_sentence, voices, _player, GetService<TemporaryServiceCollection>());
+   TextToSpeechForANoteViewModel DialogOffering(params TextToSpeechVoice[] voices) => new(_sentence, voices, _player, GetService<TemporaryServiceLocator>());
 
    SpeechAttemptViewModel Attempt(int number) => _dialog.Attempts.Single(it => it.Number == number);
 

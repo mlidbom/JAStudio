@@ -39,7 +39,7 @@ public class When_making_a_shared_condition_of_a_line_of_a_vocabs_tree : Specifi
       だの.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(!FollowsASurfaceEndingWithん, PrecedingToken.Meets(TokenConditions.IsAGodanVerb))));
       _んだReference = CreateVocab("んだ", "it is that", "んだ").Reference();
       _んだ.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(FollowsASurfaceEndingWithん)));
-      _window = new MatchConditionWindowViewModel(GetService<TemporaryServiceCollection>(), だの, _ => {}, _ => {});
+      _window = new MatchConditionWindowViewModel(GetService<TemporaryServiceLocator>(), だの, _ => {}, _ => {});
       Tree.SelectedLine = Tree.Lines[0].Children[0];
       _dialog = Tree.DialogMakingASharedConditionOfTheSelectedLine() ?? throw new InvalidOperationException("The first line offers no condition to make a shared-condition of.");
    }

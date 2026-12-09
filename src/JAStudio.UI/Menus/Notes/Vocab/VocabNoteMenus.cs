@@ -21,9 +21,9 @@ namespace JAStudio.UI.Menus.Notes.Vocab;
 /// Vocab note-specific menu builders.
 /// Corresponds to notes/vocab/main.py in Python.
 /// </summary>
-class VocabNoteMenus(Core.TemporaryServiceCollection services)
+class VocabNoteMenus(Core.TemporaryServiceLocator services)
 {
-   readonly Core.TemporaryServiceCollection _services = services;
+   readonly Core.TemporaryServiceLocator _services = services;
 
    JPCollection Collection => _services.CoreApp.Collection;
 

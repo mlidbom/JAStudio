@@ -30,7 +30,7 @@ partial class MatchConditionWindow : Window
    public MatchConditionWindow() => InitializeComponent();
 #pragma warning restore CS8618
 
-   MatchConditionWindow(VocabNote vocab, TemporaryServiceCollection services)
+   MatchConditionWindow(VocabNote vocab, TemporaryServiceLocator services)
    {
       _viewModel = new MatchConditionWindowViewModel(services,
                                                      vocab,
@@ -42,13 +42,13 @@ partial class MatchConditionWindow : Window
    }
 
    /// <summary>Opens <paramref name="vocab"/>'s match-condition window where it was last, or brings it to the front when it's open already, and returns it.</summary>
-   internal static MatchConditionWindow Open(VocabNote vocab, TemporaryServiceCollection services) =>
+   internal static MatchConditionWindow Open(VocabNote vocab, TemporaryServiceLocator services) =>
       OpenWindows.Open(vocab.Id, () => new MatchConditionWindow(vocab, services), services);
 
    /// <summary>
    /// Opens the match-condition window of <paramref name="match"/>'s vocab, as <see cref="Open"/> does, checking the tree against the word matched, in its<br/>
    /// sentence: a word right-clicked in a sentence's breakdown.
    /// </summary>
-   internal static void OpenCheckingTheTreeAgainst(VocabMatch match, TemporaryServiceCollection services) =>
+   internal static void OpenCheckingTheTreeAgainst(VocabMatch match, TemporaryServiceLocator services) =>
       Open(match.Vocab, services)._viewModel.WordToCheckAgainst.CheckAgainst(match.Variant);
 }

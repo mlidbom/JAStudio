@@ -46,7 +46,7 @@ partial class NoteSearchViewModel : ObservableObject
    readonly EditableSearch _search = new();
    int _searchesStarted;
 
-   public NoteSearchViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services)
+   public NoteSearchViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services)
    {
       _collection = services.CoreApp.Collection;
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();

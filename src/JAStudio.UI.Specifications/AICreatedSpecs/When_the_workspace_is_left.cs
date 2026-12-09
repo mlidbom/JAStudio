@@ -52,7 +52,7 @@ public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGener
    /// <summary>A new workspace, as after a restart, and then the notes loaded, as when Anki opens its profile, once the workspace has observed the load.</summary>
    private protected WorkspaceViewModel OpenedAgainAfterARestart()
    {
-      var openedAgain = new WorkspaceViewModel(GetService<TemporaryServiceCollection>());
+      var openedAgain = new WorkspaceViewModel(GetService<TemporaryServiceLocator>());
       GetService<JPCollection>().ReloadFromBackend();
       WaitUntilEveryTeventPublishedHasBeenObserved();
       return openedAgain;

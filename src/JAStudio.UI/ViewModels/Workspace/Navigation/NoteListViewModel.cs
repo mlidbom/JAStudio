@@ -19,11 +19,11 @@ namespace JAStudio.UI.ViewModels.Workspace.Navigation;
 /// </remarks>
 partial class NoteListViewModel : ObservableObject
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
 
    NoteList _shownList = new("No list shown yet", []);
 
-   public NoteListViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services)
+   public NoteListViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services)
    {
       _services = services;
       Notes = new ListedNotesViewModel(workspace);

@@ -17,9 +17,9 @@ using JAStudio.UI.Views.Workspace;
 
 namespace JAStudio.UI.Menus;
 
-public class NoteContextMenu(TemporaryServiceCollection services)
+public class NoteContextMenu(TemporaryServiceLocator services)
 {
-   readonly TemporaryServiceCollection _services = services;
+   readonly TemporaryServiceLocator _services = services;
    readonly VocabNoteMenus _vocabNoteMenus = new(services);
    readonly KanjiNoteMenus _kanjiNoteMenus = new(services);
    readonly SentenceNoteMenus _sentenceNoteMenus = new(services);

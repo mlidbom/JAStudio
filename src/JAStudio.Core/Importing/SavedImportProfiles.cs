@@ -46,7 +46,7 @@ public class SavedImportProfiles
    public bool Contains(ImportProfile profile) => _monitor.Locked(() => _profiles.Contains(profile));
 
    /// <summary>Adds a new, empty profile and saves the profiles.</summary>
-   public ImportProfile AddNew()
+   public ImportProfile AddAnEmptyProfile()
    {
       var profile = new ImportProfile { Name = "New import profile" };
       Add(profile);

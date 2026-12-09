@@ -26,7 +26,7 @@ namespace JAStudio.UI.ViewModels.Studying;
 /// </remarks>
 partial class SyncButtonViewModel : ObservableObject, IDisposable
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly SRSSync _sync;
    readonly BackgroundTaskManager _backgroundTaskManager;
    readonly IDisposable _followingTheSyncsThatFinish;
@@ -38,7 +38,7 @@ partial class SyncButtonViewModel : ObservableObject, IDisposable
 #pragma warning restore CS8618
 
    /// <param name="services">The services the button resolves the sync from, and opens the Studying window with.</param>
-   public SyncButtonViewModel(TemporaryServiceCollection services)
+   public SyncButtonViewModel(TemporaryServiceLocator services)
    {
       _services = services;
       _sync = services.Resolve<SRSSync>();

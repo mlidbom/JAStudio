@@ -60,10 +60,10 @@ public static class AppBootstrapper
       environmentSpecificDependenciesRegistrar.WireEnvironmentSpecificServices(registrar);
 
       registrar.Register(
-         Singleton.For<CoreApp>().CreatedBy((TemporaryServiceCollection services, IEnvironmentPaths paths, BackgroundTaskManager backgroundTasks) => new CoreApp(services, paths, backgroundTasks)),
+         Singleton.For<CoreApp>().CreatedBy((TemporaryServiceLocator services, IEnvironmentPaths paths, BackgroundTaskManager backgroundTasks) => new CoreApp(services, paths, backgroundTasks)),
          Singleton.For<ConfigurationStore>().CreatedBy((IReadingsMappingsSource readingsMappingsSource, IConfigDictSource configDictSource, IIndependentTeventPublisher tevents) =>
                                                           new ConfigurationStore(readingsMappingsSource, configDictSource, tevents)),
-         Singleton.For<TemporaryServiceCollection>().CreatedBy((IRootResolver resolver) => new TemporaryServiceCollection(resolver)),
+         Singleton.For<TemporaryServiceLocator>().CreatedBy((IRootResolver resolver) => new TemporaryServiceLocator(resolver)),
          Singleton.For<JapaneseConfig>().CreatedBy((ConfigurationStore store) => store.Config()),
          Singleton.For<JPCollection>().CreatedBy((NoteServices noteServices, IRootResolver resolver, MediaFileIndex mediaFileIndex, MediaStorageService mediaStorage, ISRSStudyNotes studyNotesInTheSRS) =>
                                                     new JPCollection(noteServices, resolver, mediaFileIndex, mediaStorage, studyNotesInTheSRS)),

@@ -44,7 +44,7 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
    }
 
    private protected SharedConditionWindowViewModel WindowOf(ISharedCondition sharedCondition) =>
-      new(GetService<TemporaryServiceCollection>(),
+      new(GetService<TemporaryServiceLocator>(),
           sharedCondition,
           it => _definitionsOpened.Add(it.FullName),
           Workspace.Navigation.ShowNoteList,

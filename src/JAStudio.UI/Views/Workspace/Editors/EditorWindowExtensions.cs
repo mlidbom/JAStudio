@@ -20,7 +20,7 @@ static class EditorWindowExtensions
       /// The window also closes when the collection is loaded anew, as after a sync: what it edits is then loaded anew too, such as the shared-conditions,<br/>
       /// and the window would hold what was loaded before.
       /// </remarks>
-      internal void KeepShowingWhatItEditsAsItIsNow(IEditorWindowViewModel viewModel, TemporaryServiceCollection services)
+      internal void KeepShowingWhatItEditsAsItIsNow(IEditorWindowViewModel viewModel, TemporaryServiceLocator services)
       {
          window.Activated += (_, _) => ShowItAsItIsNowOrCloseIfItIsGone();
 

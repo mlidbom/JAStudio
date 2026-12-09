@@ -43,7 +43,7 @@ namespace JAStudio.UI.ViewModels.Workspace;
 partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
 {
    readonly WorkspaceViewModel _workspace;
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly IUIThreadDispatcher _uiThread;
    readonly NoteViewShortcuts _noteViewShortcuts;
    readonly NoteTabHistory _history;
@@ -77,7 +77,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    /// <summary>Whether the shown note's page is its card's page, in the view's web view, rather than a page in Avalonia (<see cref="NotePage"/>).</summary>
    public bool ShowsTheCardPage => NotePage is null;
 
-   public NoteTabViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services, EntityId firstNote)
+   public NoteTabViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services, EntityId firstNote)
    {
       _workspace = workspace;
       _services = services;

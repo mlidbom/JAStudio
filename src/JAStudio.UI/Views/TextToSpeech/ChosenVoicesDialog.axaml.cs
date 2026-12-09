@@ -26,7 +26,7 @@ partial class ChosenVoicesDialog : Window
    public ChosenVoicesDialog() => InitializeComponent();
 #pragma warning restore CS8618
 
-   ChosenVoicesDialog(TemporaryServiceCollection services)
+   ChosenVoicesDialog(TemporaryServiceLocator services)
    {
       _settingsFile = services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile;
       var settings = TextToSpeechSettings.ReadFrom(_settingsFile);
@@ -41,10 +41,10 @@ partial class ChosenVoicesDialog : Window
    }
 
    /// <summary>Opens the dialog where it was last, as from the workspace's Config menu, and returns it.</summary>
-   internal static ChosenVoicesDialog Open(TemporaryServiceCollection services) => new ChosenVoicesDialog(services).ShowWhereItWasLast(services);
+   internal static ChosenVoicesDialog Open(TemporaryServiceLocator services) => new ChosenVoicesDialog(services).ShowWhereItWasLast(services);
 
    /// <summary>Shows the dialog modally over <paramref name="owner"/>, and returns the settings saved, or null when it was cancelled.</summary>
-   internal static Task<TextToSpeechSettings?> ShowOverAsync(Window owner, TemporaryServiceCollection services) =>
+   internal static Task<TextToSpeechSettings?> ShowOverAsync(Window owner, TemporaryServiceLocator services) =>
       new ChosenVoicesDialog(services) { WindowStartupLocation = WindowStartupLocation.CenterOwner }.ShowDialog<TextToSpeechSettings?>(owner);
 
    void OnPlayTheSample(object? sender, RoutedEventArgs e)

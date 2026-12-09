@@ -33,7 +33,7 @@ sealed partial class SentenceParsingCaseViewModel
    /// <param name="sentence">The sentence, a parsing case.</param>
    /// <param name="comparison">How <paramref name="sentence"/> parses now, compared with what its parsing case expects.</param>
    /// <param name="services">The application's services.</param>
-   public SentenceParsingCaseViewModel(SentenceNote sentence, ParsingCaseComparison comparison, TemporaryServiceCollection services)
+   public SentenceParsingCaseViewModel(SentenceNote sentence, ParsingCaseComparison comparison, TemporaryServiceLocator services)
    {
       _sentence = sentence.Reference();
       _config = services.CoreApp.Config;

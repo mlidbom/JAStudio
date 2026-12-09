@@ -27,7 +27,7 @@ partial class ImportProfilesWindowViewModel : ObservableObject
 
    /// <param name="services">The services the window resolves the saved profiles and the note types for raw notes from.</param>
    /// <param name="checkInItsImportRunWindow">Checks a profile in its import run window, which it opens unless it's open.</param>
-   public ImportProfilesWindowViewModel(TemporaryServiceCollection services, Action<ImportProfile> checkInItsImportRunWindow)
+   public ImportProfilesWindowViewModel(TemporaryServiceLocator services, Action<ImportProfile> checkInItsImportRunWindow)
    {
       _savedImportProfiles = services.Resolve<SavedImportProfiles>();
       _noteTypesForRawNotes = services.Resolve<Importer>().NoteTypesForRawNotes();
@@ -51,7 +51,7 @@ partial class ImportProfilesWindowViewModel : ObservableObject
    [RelayCommand]
    void AddProfile()
    {
-      var profile = EditorFor(_savedImportProfiles.AddNew());
+      var profile = EditorFor(_savedImportProfiles.AddAnEmptyProfile());
       Profiles.Add(profile);
       SelectedProfile = profile;
    }

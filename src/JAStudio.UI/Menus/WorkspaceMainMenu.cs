@@ -16,9 +16,9 @@ namespace JAStudio.UI.Menus;
 /// </remarks>
 public class WorkspaceMainMenu
 {
-   readonly Core.TemporaryServiceCollection _services;
+   readonly Core.TemporaryServiceLocator _services;
 
-   public WorkspaceMainMenu(Core.TemporaryServiceCollection services) => _services = services;
+   public WorkspaceMainMenu(Core.TemporaryServiceLocator services) => _services = services;
 
    public List<SpecMenuItem> BuildMenuSpec(Func<string> getClipboardContent) =>
    [

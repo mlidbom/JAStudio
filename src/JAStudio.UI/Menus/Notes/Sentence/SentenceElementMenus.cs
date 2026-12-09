@@ -28,7 +28,7 @@ namespace JAStudio.UI.Menus.Notes.Sentence;
 /// </remarks>
 sealed class SentenceElementMenus
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly INoteReference<SentenceNote> _sentence;
    readonly INotePageHost _host;
    readonly NoteContextMenu _noteMenus;
@@ -39,7 +39,7 @@ sealed class SentenceElementMenus
    /// <param name="services">The application's services.</param>
    /// <param name="sentence">The sentence the elements show a part of.</param>
    /// <param name="host">The workspace tab showing the sentence, which shows the notes the menus open.</param>
-   public SentenceElementMenus(TemporaryServiceCollection services, SentenceNote sentence, INotePageHost host)
+   public SentenceElementMenus(TemporaryServiceLocator services, SentenceNote sentence, INotePageHost host)
    {
       _services = services;
       _sentence = sentence.Reference();

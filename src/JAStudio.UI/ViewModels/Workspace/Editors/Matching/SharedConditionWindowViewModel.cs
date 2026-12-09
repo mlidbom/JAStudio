@@ -21,7 +21,7 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors.Matching;
 /// </summary>
 partial class SharedConditionWindowViewModel : ObservableObject, IEditorWindowViewModel
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly Action<NoteList> _showInTheWorkspace;
 
    /// <param name="services">The application's services.</param>
@@ -32,7 +32,7 @@ partial class SharedConditionWindowViewModel : ObservableObject, IEditorWindowVi
    /// Called on the UI thread after the sentences of the vocab depending on it were reparsed for a change, with those vocab, so their pages can show what<br/>
    /// they now match.
    /// </param>
-   public SharedConditionWindowViewModel(TemporaryServiceCollection services,
+   public SharedConditionWindowViewModel(TemporaryServiceLocator services,
                                          ISharedCondition sharedCondition,
                                          Action<ISharedCondition> openTheDefinitionOf,
                                          Action<NoteList> showInTheWorkspace,

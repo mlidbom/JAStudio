@@ -34,7 +34,7 @@ sealed partial class SentencePageViewModel : NotePageViewModel
    /// <summary>The sentence as it is now.</summary>
    SentenceNote Sentence => _sentence.Current;
 
-   public SentencePageViewModel(SentenceNote sentence, TemporaryServiceCollection services, INotePageHost host) : base(host)
+   public SentencePageViewModel(SentenceNote sentence, TemporaryServiceLocator services, INotePageHost host) : base(host)
    {
       _elementMenus = new SentenceElementMenus(services, sentence, host);
       _sentence = sentence.Reference();

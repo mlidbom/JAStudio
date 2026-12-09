@@ -15,9 +15,9 @@ namespace JAStudio.UI.Menus.Notes.Vocab;
 /// </summary>
 class VocabStringMenus
 {
-   readonly Core.TemporaryServiceCollection _services;
+   readonly Core.TemporaryServiceLocator _services;
 
-   public VocabStringMenus(Core.TemporaryServiceCollection services) => _services = services;
+   public VocabStringMenus(Core.TemporaryServiceLocator services) => _services = services;
 
    public SpecMenuItem BuildStringMenuSpec(string title, string text, VocabNote vocab) =>
       SpecMenuItem.Submenu(

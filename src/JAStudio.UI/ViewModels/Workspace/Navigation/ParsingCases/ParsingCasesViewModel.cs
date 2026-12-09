@@ -47,7 +47,7 @@ partial class ParsingCasesViewModel : ObservableObject
    /// <summary>Whether a change to a sentence arrived while every case was being compared: the comparison may have read the sentence as it was before, so it runs once more.</summary>
    bool _compareAgainWhenCompared;
 
-   public ParsingCasesViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services)
+   public ParsingCasesViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services)
    {
       _workspace = workspace;
       _collection = services.CoreApp.Collection;
@@ -136,7 +136,7 @@ partial class ParsingCasesViewModel : ObservableObject
    /// Keeps the rows showing their cases as they are now, on the UI thread: when a unit of work changed a sentence, its case is compared again;<br/>
    /// when one is deleted, its row goes; and after the collection is reloaded, which replaces every note object, every case is compared again.
    /// </summary>
-   void FollowTheChangesToTheSentencesIn(TemporaryServiceCollection services) =>
+   void FollowTheChangesToTheSentencesIn(TemporaryServiceLocator services) =>
       TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(services, observe => observe
                                                                                .ForTeventsOfEachUnitOfWork<ISentenceTevent>(ShowTheChangesOfAUnitOfWork)
                                                                                .ForTevent<ICollectionReloaded>(_ =>

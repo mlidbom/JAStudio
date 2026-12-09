@@ -56,7 +56,7 @@ sealed class WindowPlaceKeeper
    }
 
    /// <summary>Keeps <paramref name="window"/>'s place from now on, which must be before it's first shown.</summary>
-   internal static WindowPlaceKeeper KeepThePlaceOf(Window window, TemporaryServiceCollection services) =>
+   internal static WindowPlaceKeeper KeepThePlaceOf(Window window, TemporaryServiceLocator services) =>
       new(window, new RememberedWindowPlaces(services.Resolve<IEnvironmentPaths>()));
 
    /// <summary>

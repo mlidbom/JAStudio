@@ -11,7 +11,7 @@ namespace JAStudio.UI.ViewModels;
 partial class ReadingsMappingsDialogViewModel : ObservableObject
 {
    readonly Window _window;
-   readonly Core.TemporaryServiceCollection _services;
+   readonly Core.TemporaryServiceLocator _services;
 
    [ObservableProperty] public partial string MappingsText { get; set; }
 
@@ -20,7 +20,7 @@ partial class ReadingsMappingsDialogViewModel : ObservableObject
    public RelayCommand SaveCommand { get; }
    public RelayCommand CancelCommand { get; }
 
-   public ReadingsMappingsDialogViewModel(Window window, Core.TemporaryServiceCollection services)
+   public ReadingsMappingsDialogViewModel(Window window, Core.TemporaryServiceLocator services)
    {
       _window = window;
       _services = services;

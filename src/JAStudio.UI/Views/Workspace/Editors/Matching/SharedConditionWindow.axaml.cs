@@ -32,7 +32,7 @@ partial class SharedConditionWindow : Window
    public SharedConditionWindow() => InitializeComponent();
 #pragma warning restore CS8618
 
-   SharedConditionWindow(ISharedCondition sharedCondition, TemporaryServiceCollection services)
+   SharedConditionWindow(ISharedCondition sharedCondition, TemporaryServiceLocator services)
    {
       var viewModel = new SharedConditionWindowViewModel(services, sharedCondition, it => Open(it, services), WorkspaceWindow.ShowNoteList, WorkspaceWindow.ShowTheSentencesReparsedFor);
       viewModel.RenameCommand = new AsyncRelayCommand(() => RenameAsync(viewModel), () => viewModel.CanBeRenamedOrDeleted);
@@ -57,6 +57,6 @@ partial class SharedConditionWindow : Window
    }
 
    /// <summary>Opens <paramref name="sharedCondition"/>'s window where it was last, or brings it to the front when it's open already, and returns it.</summary>
-   internal static SharedConditionWindow Open(ISharedCondition sharedCondition, TemporaryServiceCollection services) =>
+   internal static SharedConditionWindow Open(ISharedCondition sharedCondition, TemporaryServiceLocator services) =>
       OpenWindows.Open(sharedCondition, () => new SharedConditionWindow(sharedCondition, services), services);
 }

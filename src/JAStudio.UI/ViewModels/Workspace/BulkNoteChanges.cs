@@ -15,7 +15,7 @@ namespace JAStudio.UI.ViewModels.Workspace;
 /// or deleting a branch of the tag tree. A change to the notes' own tags, or to their cards, is made a note at a time. A change to their Anki tags,<br/>
 /// below <c>anki::</c>, is made in Anki, as one Anki operation (<see cref="AnkiTagChanges"/>).
 /// </summary>
-class BulkNoteChanges(TemporaryServiceCollection services)
+class BulkNoteChanges(TemporaryServiceLocator services)
 {
    readonly TaskRunner _taskRunner = services.TaskRunner;
    readonly AnkiTagChanges _ankiTagChanges = services.Resolve<AnkiTagChanges>();
