@@ -25,46 +25,46 @@ public class When_JAStudio_creates_a_vocab : SpecificationStartingWithAnEmptyCol
    public class without_parts_of_speech_for_a_verb_the_dictionary_has : When_JAStudio_creates_a_vocab
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
       public without_parts_of_speech_for_a_verb_the_dictionary_has() => _vocabReference = Create("書く", "to write", "かく").Reference();
 
-      [XF] public void it_gets_the_dictionarys_parts_of_speech() => NamesOfThePartsOfSpeechOf(_vocab).Must().SequenceEqual(["godan verb", "transitive"]);
-      [XF] public void it_stays_undecided_whether_it_is_usually_written_in_kana() => _vocab.UsuallyWrittenInKana.Decision.Must().Be(UsuallyWrittenInKanaDecision.Undecided);
+      [XF] public void it_gets_the_dictionarys_parts_of_speech() => NamesOfThePartsOfSpeechOf(Vocab).Must().SequenceEqual(["godan verb", "transitive"]);
+      [XF] public void it_stays_undecided_whether_it_is_usually_written_in_kana() => Vocab.UsuallyWrittenInKana.Decision.Must().Be(UsuallyWrittenInKanaDecision.Undecided);
 
       public class after_its_parts_of_speech_are_removed_and_its_data_is_generated_again : without_parts_of_speech_for_a_verb_the_dictionary_has
       {
          public after_its_parts_of_speech_are_removed_and_its_data_is_generated_again()
          {
-            _vocab.Edit(it =>
+            Vocab.Edit(it =>
             {
                it.PartsOfSpeech.Set([]);
                it.UpdateGeneratedData();
             });
          }
 
-         [XF] public void it_has_no_parts_of_speech() => _vocab.PartsOfSpeech.All().Must().BeEmpty();
+         [XF] public void it_has_no_parts_of_speech() => Vocab.PartsOfSpeech.All().Must().BeEmpty();
       }
    }
 
    public class without_parts_of_speech_for_a_word_the_dictionary_says_is_usually_written_in_kana : When_JAStudio_creates_a_vocab
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
       public without_parts_of_speech_for_a_word_the_dictionary_says_is_usually_written_in_kana() => _vocabReference = Create("為る", "to do", "する").Reference();
 
-      [XF] public void it_is_decided_as_usually_written_in_kana() => _vocab.UsuallyWrittenInKana.Decision.Must().Be(UsuallyWrittenInKanaDecision.Yes);
-      [XF] public void it_gets_the_dictionarys_parts_of_speech() => _vocab.PartsOfSpeech.All().Must().NotBeEmpty();
+      [XF] public void it_is_decided_as_usually_written_in_kana() => Vocab.UsuallyWrittenInKana.Decision.Must().Be(UsuallyWrittenInKanaDecision.Yes);
+      [XF] public void it_gets_the_dictionarys_parts_of_speech() => Vocab.PartsOfSpeech.All().Must().NotBeEmpty();
    }
 
    public class with_parts_of_speech_given : When_JAStudio_creates_a_vocab
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
 
       public with_parts_of_speech_given() =>
          _vocabReference = (GetService<VocabNoteFactory>().Create("書く", "to write", ["かく"], it => it.PartsOfSpeech.Set([PartOfSpeech.Noun]))).Reference();
 
-      [XF] public void it_keeps_them() => NamesOfThePartsOfSpeechOf(_vocab).Must().SequenceEqual(["noun"]);
+      [XF] public void it_keeps_them() => NamesOfThePartsOfSpeechOf(Vocab).Must().SequenceEqual(["noun"]);
    }
 
    public class from_the_dictionary_for_a_word_it_has : When_JAStudio_creates_a_vocab
@@ -79,31 +79,31 @@ public class When_JAStudio_creates_a_vocab : SpecificationStartingWithAnEmptyCol
       public class and_then_cloned_with_a_disambiguation : from_the_dictionary_for_a_word_it_has
       {
          readonly INoteReference<VocabNote> _cloneReference;
-         VocabNote _clone => _cloneReference.Current;
+         VocabNote Clone => _cloneReference.Current;
          public and_then_cloned_with_a_disambiguation() => _cloneReference = Vocab.Cloner.CloneWithDisambiguation("clone").Vocab.Reference();
 
-         [XF] public void the_clone_is_tagged_as_the_dictionarys_as_the_original_is() => _clone.Tags.Must().Contain(Tags.Source.Jamdict);
-         [XF] public void the_clone_is_not_tagged_as_our_own() => _clone.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jastudio));
+         [XF] public void the_clone_is_tagged_as_the_dictionarys_as_the_original_is() => Clone.Tags.Must().Contain(Tags.Source.Jamdict);
+         [XF] public void the_clone_is_not_tagged_as_our_own() => Clone.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jastudio));
       }
 
       public class and_then_its_suffix_version_created : from_the_dictionary_for_a_word_it_has
       {
          readonly INoteReference<VocabNote> _suffixVersionReference;
-         VocabNote _suffixVersion => _suffixVersionReference.Current;
+         VocabNote SuffixVersion => _suffixVersionReference.Current;
          public and_then_its_suffix_version_created() => _suffixVersionReference = Vocab.Cloner.CreateSuffixVersion("ば").Vocab.Reference();
 
-         [XF] public void the_suffix_version_is_tagged_as_our_own() => _suffixVersion.Tags.Must().Contain(Tags.Source.Jastudio);
-         [XF] public void the_suffix_version_is_not_tagged_as_the_dictionarys() => _suffixVersion.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jamdict));
+         [XF] public void the_suffix_version_is_tagged_as_our_own() => SuffixVersion.Tags.Must().Contain(Tags.Source.Jastudio);
+         [XF] public void the_suffix_version_is_not_tagged_as_the_dictionarys() => SuffixVersion.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jamdict));
       }
    }
 
    public class from_the_dictionary_for_a_word_it_has_no_entry_for : When_JAStudio_creates_a_vocab
    {
       readonly INoteReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      VocabNote Vocab => _vocabReference.Current;
       public from_the_dictionary_for_a_word_it_has_no_entry_for() => _vocabReference = (GetService<VocabNoteFactory>().CreateWithDictionary("ぺぺぺぺ")).Reference();
 
-      [XF] public void it_is_tagged_as_our_own() => _vocab.Tags.Must().Contain(Tags.Source.Jastudio);
-      [XF] public void it_is_not_tagged_as_the_dictionarys() => _vocab.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jamdict));
+      [XF] public void it_is_tagged_as_our_own() => Vocab.Tags.Must().Contain(Tags.Source.Jastudio);
+      [XF] public void it_is_not_tagged_as_the_dictionarys() => Vocab.Tags.Must().Satisfy(it => !it.Contains(Tags.Source.Jamdict));
    }
 }
