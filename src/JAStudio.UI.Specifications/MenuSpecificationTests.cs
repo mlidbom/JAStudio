@@ -45,7 +45,7 @@ public class MenuSpecificationTests
       var menuSpec = WebSearchMenuBuilder.BuildWebSearchMenu(ShortcutFinger.Home3("Web"), () => searchText);
 
       var kanjiSubmenu = menuSpec.Children.First(c => c.Name.ContainsOrdinal("Kanji"));
-      var kanjiExplosionItem = kanjiSubmenu.Children.First();
+      var kanjiExplosionItem = kanjiSubmenu.Children[0];
 
       Assert.Equal("_u Kanji explosion", kanjiExplosionItem.Name); // ShortcutFinger.Home1("Kanji explosion")
       // Note: Can't test execution since it opens the URL in a web browser

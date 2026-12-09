@@ -81,8 +81,8 @@ public class CompoundPartViewModel
          {
             return
             [
-               new CompoundPartViewModel(godan.First(), depth, config),
-               new CompoundPartViewModel(godanPotential.First(), depth, config)
+               new CompoundPartViewModel(godan[0], depth, config),
+               new CompoundPartViewModel(godanPotential[0], depth, config)
             ];
          }
 
