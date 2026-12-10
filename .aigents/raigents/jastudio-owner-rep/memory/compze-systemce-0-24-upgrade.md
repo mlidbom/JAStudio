@@ -46,3 +46,7 @@ through a publisher now throws; JAStudio's three `IIndependentTeventPublisher` p
 stable half, now referenced; Internals.SystemCE 0.29 kept only in Core, Core.Specifications, Mcp.Discovery and UI (TaskCE,
 DiagnosticsCE, ProcessIdentity). Done myself on a worktree, removed after; the worktree had no venv, so the add-on's specifications
 ran only in the main checkout. The rebuilt Mcp.Discovery.dll scanned clean with MpCmdRun.
+
+**Threading 0.26, done 2026-12-10 11:20** (`63ba1f19a`): TaskCE.RunAsync is Task.RunOnThreadPoolAsync; Core and UI dropped
+Internals.SystemCE, which only Core.Specifications and Mcp.Discovery still use. `b39e979bc` sorted the usings the split had
+left out of order. Done in the main checkout, nothing of Magnus's running.
