@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Compze.SystemCE;
 using JAStudio.UI.Menus;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
-using System.Linq;
 using JAStudio.UI.Utils;
-using Compze.SystemCE;
 
 namespace JAStudio.UI.Specifications;
 

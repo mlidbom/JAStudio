@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
+using Compze.SystemCE;
 using JAStudio.Audio;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Storage.Media;
-using Compze.SystemCE;
 
 namespace JAStudio.UI.Controls.NoteFields;
 

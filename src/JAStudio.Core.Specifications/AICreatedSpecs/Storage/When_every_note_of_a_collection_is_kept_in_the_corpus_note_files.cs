@@ -4,13 +4,13 @@ using System.IO;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Must;
+using Compze.SystemCE;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
-using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

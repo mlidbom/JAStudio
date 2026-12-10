@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
-using Compze.SystemCE;
 
 namespace JAStudio.Core.Specifications.AICreatedSpecs.IchidanVerbsUnknownToTheTokenizer;
 

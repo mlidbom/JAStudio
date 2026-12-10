@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.Importing.RawNotes;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Storage.Media;
-using Compze.SystemCE;
 using Mp3LoudnessNormalization;
 
 namespace JAStudio.Core.Importing.Checking;

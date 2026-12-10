@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Internals.Logging;
-using JAStudio.Core.Note.Vocabulary;
 using Compze.SystemCE;
+using JAStudio.Core.Note.Vocabulary;
 
 namespace JAStudio.Core.LanguageServices;
 

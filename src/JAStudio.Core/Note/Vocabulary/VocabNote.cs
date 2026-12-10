@@ -4,6 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Contracts;
+using Compze.SystemCE;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
 using Compze.Teventive.Taggregates.BaseClasses;
@@ -19,7 +20,6 @@ using JAStudio.Core.Storage.Converters;
 using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.SysUtils;
-using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary;
 

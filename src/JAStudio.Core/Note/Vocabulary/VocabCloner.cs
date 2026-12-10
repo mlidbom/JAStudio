@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.LanguageServices;
-using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Note.Tagging;
 using JAStudio.Core.Storage.Converters;
-using Compze.SystemCE;
+using JAStudio.Core.Storage.Dto;
 
 namespace JAStudio.Core.Note.Vocabulary;
 

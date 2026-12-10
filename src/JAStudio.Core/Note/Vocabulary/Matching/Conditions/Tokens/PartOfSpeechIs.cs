@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Contracts;
+using Compze.SystemCE;
 using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
-using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
 

@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.KanjiReadings;
-using Compze.SystemCE;
 
 namespace JAStudio.Core.Specifications.Fixtures;
 

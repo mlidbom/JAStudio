@@ -1,9 +1,9 @@
-using Compze.Internals.SystemCE.DiagnosticsCE;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Compze.Internals.SystemCE.DiagnosticsCE;
 
 namespace JAStudio.Mcp.Discovery;
 

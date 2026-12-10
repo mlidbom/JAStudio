@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Compze.Abstractions;
+using Compze.SystemCE;
 using Compze.Threading;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -11,7 +12,6 @@ using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;
-using Compze.SystemCE;
 
 namespace JAStudio.Core.TestUtils;
 

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
-using Compze.SystemCE;
 
 namespace JAStudio.UI.Controls.NoteFields.RelatedWords;
 

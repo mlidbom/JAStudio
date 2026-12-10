@@ -1,8 +1,8 @@
 using System.Collections.Generic;
+using Compze.SystemCE.CollectionsCE.GenericCE;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Reservoir.Analysis;
 using JAStudio.Core.Reservoir.Analysis.Numbering;
-using Compze.SystemCE.CollectionsCE.GenericCE;
 
 namespace JAStudio.Core.Reservoir.Measures;
 

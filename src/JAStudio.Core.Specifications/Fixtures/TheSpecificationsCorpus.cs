@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Compze.SystemCE;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -9,7 +10,6 @@ using JAStudio.Core.Specifications.Fixtures.BaseData.SampleData;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 using JAStudio.Core.SysUtils.IO;
 using JAStudio.Core.TestUtils;
-using Compze.SystemCE;
 
 namespace JAStudio.Core.Specifications.Fixtures;
 

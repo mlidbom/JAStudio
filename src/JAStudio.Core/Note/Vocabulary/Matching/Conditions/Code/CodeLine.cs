@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
-using JAStudio.Core.Note.ConditionTrees;
 using Compze.SystemCE;
+using JAStudio.Core.Note.ConditionTrees;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 

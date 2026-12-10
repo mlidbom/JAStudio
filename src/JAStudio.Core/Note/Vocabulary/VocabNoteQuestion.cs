@@ -1,4 +1,5 @@
 using Compze.Contracts;
+using Compze.SystemCE;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
@@ -6,7 +7,6 @@ using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary.Tevents;
 using JAStudio.Core.Storage.Dto;
-using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary;
 

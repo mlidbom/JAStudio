@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
+using Compze.SystemCE;
 using Compze.xUnitBDD;
 using JAStudio.Mcp.UI;
 using ModelContextProtocol.Protocol;
 using Xunit;
-using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

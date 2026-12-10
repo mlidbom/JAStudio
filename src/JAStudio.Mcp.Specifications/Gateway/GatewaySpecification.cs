@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using Compze.SystemCE;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Gateway;
 using JAStudio.Mcp.Gateway.Connections;
@@ -12,7 +13,6 @@ using JAStudio.SourceCheckouts;
 using Microsoft.Extensions.DependencyInjection;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
-using Compze.SystemCE;
 
 namespace JAStudio.Mcp.Specifications.Gateway;
 

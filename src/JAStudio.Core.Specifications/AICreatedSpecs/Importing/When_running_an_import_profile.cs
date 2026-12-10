@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using Compze.Must;
+using Compze.SystemCE;
 using Compze.xUnitBDD;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.Checking;
@@ -9,7 +10,6 @@ using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Sentences;
-using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

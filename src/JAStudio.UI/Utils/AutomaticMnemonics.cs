@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 using Compze.SystemCE;
+using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 
 namespace JAStudio.UI.Utils;
 

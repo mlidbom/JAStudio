@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using JAStudio.Core.Note.Sentences.ParsingCases;
-using JAStudio.Core.Note.Collection;
-using JAStudio.Core.Storage.Dto;
 using System.Linq;
+using Compze.SystemCE;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.NoteFields;
 using JAStudio.Core.Note.Sentences;
-using Compze.SystemCE;
+using JAStudio.Core.Note.Sentences.ParsingCases;
+using JAStudio.Core.Storage.Dto;
 
 namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 

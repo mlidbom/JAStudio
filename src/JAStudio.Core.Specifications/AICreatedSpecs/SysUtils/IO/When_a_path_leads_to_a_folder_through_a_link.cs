@@ -1,9 +1,9 @@
 using System;
 using System.IO;
 using Compze.Must;
+using Compze.SystemCE;
 using Compze.xUnitBDD;
 using JAStudio.Core.SysUtils.IO;
-using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 
