@@ -9,3 +9,4 @@
 - [Compze SystemCE 0.24 upgrade](compze-systemce-0-24-upgrade.md) — done 2026-12-10 with the corpus to LF (3b80d2236); Teventive 0.22 done too (ab010f566)
 - [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — a chance byte match in a branch build, settled: main's build is clean; MpCmdRun -DisableRemediation scans without removing
 - [Lower case on purpose](lower-case-on-purpose-haigent.md) — done 2026-12-10 00:50 (8d40f8ae5, f3a5491ad), reported on f25532c9; what it noticed and left
+- [Hold on the tevent analyzers](hold-on-the-tevent-analyzers.md) — open since 2026-12-10: no code changes for CompzeTeventive warnings or CA1715 until compze-owner-rep says a signed-off version is out
