@@ -23,3 +23,6 @@ For JAStudio:
 
 This is a hold for now, not a standing rule: it ends when compze-owner-rep says so. Related:
 [[compze-systemce-0-24-upgrade]].
+
+**Since Teventive 0.22.1 (`6e6f1513b`, 2026-12-10 01:45)** CompzeTeventive0001-0008 are off by default, until Magnus
+signs off on their rules. JAStudio has no `.editorconfig` lines for them. The hold still stands.

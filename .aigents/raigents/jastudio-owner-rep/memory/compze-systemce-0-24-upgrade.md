@@ -28,3 +28,8 @@ CompzeTeventive0001-0008 flag nothing in JAStudio, and the four tevent files' `#
 **Teventive 0.22, done 2026-12-10 01:05** (`ab010f566`), on tevent-analyzers' note: with Tessaging.Abstractions 0.18,
 Tessaging 0.40.2, Serialization.SystemTextJson 0.7.2, MemoryImageStateStore 0.20.3, MemoryPack 0.4.13. The analyzers now
 reach every sproj that reaches Teventive: they flag nothing. full-build 0 warnings, every specification passed.
+
+**Teventive 0.22.1 and Threading 0.25, done 2026-12-10 01:45** (`6e6f1513b`), on teventive-warnings-off-by-default's note:
+the tevent-structure warnings are off by default, the analyzers reach a sproj once. Threading 0.25 adds
+`task.TryWaitAsync(waitTimeout)`; `HeadlessJAStudioProcess.WaitUntilTheMcpServerListensAsync` races a `Task.Delay`,
+left as is since TryWaitAsync throws on cancellation where that method disposes the process first.
