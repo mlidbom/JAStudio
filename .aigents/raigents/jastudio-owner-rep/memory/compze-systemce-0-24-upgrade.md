@@ -38,3 +38,6 @@ left as is since TryWaitAsync throws on cancellation where that method disposes 
 signed off on are out, on by default: they find nothing in JAStudio. With it Tessaging 0.43.1, Tessaging.Abstractions 0.19,
 Serialization.SystemTextJson 0.8.4, SystemCE 0.28, TypeIdentifiers 0.10, DependencyInjection 0.20. The hold on the
 analyzers (Magnus, forwarded 01:09) ended with that word.
+
+**Tessaging 0.44, done 2026-12-10 08:05** (`369ae735b`), on compze-owner-rep's note: publishing a taggregate's tevent
+through a publisher now throws; JAStudio's three `IIndependentTeventPublisher` publishes are plain tevents, unaffected.
