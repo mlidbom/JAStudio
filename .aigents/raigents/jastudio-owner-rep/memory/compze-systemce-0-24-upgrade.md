@@ -24,3 +24,7 @@ int as boxed objects.
 **Teventive 0.21, done 2026-12-10 00:50:** it came with the SystemCE 0.26 upgrade (`8d40f8ae5`); its analyzers
 CompzeTeventive0001-0008 flag nothing in JAStudio, and the four tevent files' `#pragma warning disable CA1715` went in
 `fb68b74a1`. See [[lower-case-on-purpose-haigent]].
+
+**Teventive 0.22, done 2026-12-10 01:05** (`ab010f566`), on tevent-analyzers' note: with Tessaging.Abstractions 0.18,
+Tessaging 0.40.2, Serialization.SystemTextJson 0.7.2, MemoryImageStateStore 0.20.3, MemoryPack 0.4.13. The analyzers now
+reach every sproj that reaches Teventive: they flag nothing. full-build 0 warnings, every specification passed.
