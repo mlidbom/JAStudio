@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Batches;
@@ -14,6 +13,7 @@ using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 using JAStudio.UI.ViewModels.Workspace.Editors;
 using JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
 using JAStudio.UI.ViewModels.Workspace.NotePages.Sentences.ParsingCases;
+using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

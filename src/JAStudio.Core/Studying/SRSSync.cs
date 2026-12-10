@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE.ReactiveCE;
 using Compze.Threading;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Note;
@@ -9,6 +8,7 @@ using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Studying.StudyNotes;
 using JAStudio.Core.SysUtils.Threading;
 using JAStudio.Core.TaskRunners;
+using Compze.SystemCE.ReactiveCE;
 
 namespace JAStudio.Core.Studying;
 

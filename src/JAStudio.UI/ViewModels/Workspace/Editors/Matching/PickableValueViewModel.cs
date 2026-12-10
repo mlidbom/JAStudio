@@ -1,7 +1,7 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
+using Compze.SystemCE;
 
 namespace JAStudio.UI.ViewModels.Workspace.Editors.Matching;
 

@@ -1,11 +1,11 @@
 using System;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
 using JAStudio.UI.ViewModels.Workspace.Editors.Matching;
+using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

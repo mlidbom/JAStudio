@@ -1,9 +1,9 @@
+using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Compze.Internals.Logging;
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 
 namespace JAStudio.Core.TaskRunners;
 

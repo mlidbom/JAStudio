@@ -1,5 +1,5 @@
 using System;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 using Mp3LoudnessNormalization;
 
 namespace JAStudio.TextToSpeech;

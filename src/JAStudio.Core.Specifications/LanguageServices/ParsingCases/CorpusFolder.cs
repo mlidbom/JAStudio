@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
@@ -9,6 +8,7 @@ using JAStudio.Core.SysUtils.IO;
 using System;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.SourceCheckouts;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 

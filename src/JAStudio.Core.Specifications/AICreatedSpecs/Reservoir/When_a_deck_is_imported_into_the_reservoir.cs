@@ -5,7 +5,6 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.Contracts.Exceptions;
 using Compze.xUnitBDD;
@@ -13,6 +12,7 @@ using JAStudio.Core.Reservoir.Importing;
 using JAStudio.Core.Reservoir.Storage.Format;
 using JAStudio.Core.Reservoir.Storage.Media;
 using Microsoft.Data.Sqlite;
+using Compze.SystemCE;
 
 using static Compze.Must.MustActions;
 

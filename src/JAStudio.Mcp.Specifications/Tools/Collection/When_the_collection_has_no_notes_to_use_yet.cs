@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json.Nodes;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using Compze.xUnitBDD;
 using JAStudio.Core.Storage;
 using JAStudio.Mcp.Tools.Collection;
 using ModelContextProtocol.Protocol;
+using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

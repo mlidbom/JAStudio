@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
-using Compze.Internals.SystemCE;
 using JAStudio.Core;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -15,6 +14,7 @@ using JAStudio.Core.ViewModels.KanjiList;
 using JAStudio.UI.Menus.Notes.Sentence;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 using JAStudio.UI.ViewModels.Workspace.NotePages.Sentences.ParsingCases;
+using Compze.SystemCE;
 
 namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
 

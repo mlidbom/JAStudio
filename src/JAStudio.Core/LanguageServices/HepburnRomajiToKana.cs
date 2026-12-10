@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.LanguageServices;
 

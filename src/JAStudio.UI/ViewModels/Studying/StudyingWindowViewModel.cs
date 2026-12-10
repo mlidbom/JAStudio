@@ -4,7 +4,7 @@ using System.Linq;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.SystemCE.ReactiveCE;
 using JAStudio.Core;
 using JAStudio.Core.Studying;
 

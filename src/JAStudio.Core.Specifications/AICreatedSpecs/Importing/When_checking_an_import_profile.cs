@@ -1,11 +1,11 @@
 using System.Linq;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.Checking;
 using JAStudio.Core.Importing.RawNotes;
 using JAStudio.Core.Note;
+using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

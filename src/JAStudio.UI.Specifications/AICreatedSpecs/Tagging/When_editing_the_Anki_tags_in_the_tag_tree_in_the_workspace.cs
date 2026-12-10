@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -11,6 +10,7 @@ using JAStudio.Core.Note.Tagging;
 using JAStudio.Core.TestUtils;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 using JAStudio.UI.ViewModels.Workspace.Navigation.TagManagement;
+using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

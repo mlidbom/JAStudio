@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
-using Compze.Internals.SystemCE;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.LanguageServices.JamdictEx;
 using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing.PreProcessingStage;
@@ -14,6 +13,7 @@ using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 using JAStudio.Core.SysUtils;
 using JAStudio.Core.TaskRunners;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Batches;
 

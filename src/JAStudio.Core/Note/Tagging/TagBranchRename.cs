@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Tagging;
 

@@ -2,9 +2,9 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Collection;
 using ModelContextProtocol.Server;
+using Compze.SystemCE;
 
 namespace JAStudio.Mcp.Tools.Copies;
 

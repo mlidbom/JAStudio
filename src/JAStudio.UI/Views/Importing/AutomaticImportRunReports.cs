@@ -1,6 +1,6 @@
 using System;
 using Avalonia.Threading;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.SystemCE.ReactiveCE;
 using JAStudio.Core;
 using JAStudio.Core.Importing;
 

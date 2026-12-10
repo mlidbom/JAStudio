@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 using static System.FormattableString;
 
 namespace JAStudio.Core.Reservoir.Reporting;

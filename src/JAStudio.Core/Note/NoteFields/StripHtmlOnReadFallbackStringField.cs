@@ -1,4 +1,4 @@
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.NoteFields;
 

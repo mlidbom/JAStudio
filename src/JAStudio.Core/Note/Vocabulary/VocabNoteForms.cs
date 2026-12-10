@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Compze.Contracts;
-using Compze.Internals.SystemCE;
 using Compze.Threading;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;
@@ -11,6 +10,7 @@ using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary.Tevents;
 using JAStudio.Core.Storage.Dto;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary;
 

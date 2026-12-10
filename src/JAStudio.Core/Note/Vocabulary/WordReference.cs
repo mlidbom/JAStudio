@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
-using Compze.Internals.SystemCE;
 using JAStudio.Core.Storage.Dto;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary;
 

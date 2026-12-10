@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Specifications.Fixtures.BaseData.SampleData;
 

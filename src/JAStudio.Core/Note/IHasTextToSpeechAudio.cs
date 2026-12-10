@@ -1,7 +1,7 @@
 using System;
-using Compze.Internals.SystemCE;
 using Compze.Teventive;
 using JAStudio.Core.Note.Media;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note;
 

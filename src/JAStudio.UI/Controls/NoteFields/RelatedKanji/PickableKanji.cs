@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
+using Compze.SystemCE;
 
 namespace JAStudio.UI.Controls.NoteFields.RelatedKanji;
 

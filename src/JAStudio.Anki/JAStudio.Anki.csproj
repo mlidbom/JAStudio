@@ -11,7 +11,7 @@
 
    <ItemGroup>
       <PackageReference Include="Microsoft.Data.Sqlite" />
-      <PackageReference Include="Compze.Internals.SystemCE" />
+      <PackageReference Include="Compze.SystemCE" />
    </ItemGroup>
 
 

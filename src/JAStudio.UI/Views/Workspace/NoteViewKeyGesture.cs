@@ -1,6 +1,6 @@
 using Avalonia.Input;
-using Compze.Internals.SystemCE;
 using JAStudio.Core.UI.Shortcuts;
+using Compze.SystemCE;
 
 namespace JAStudio.UI.Views.Workspace;
 

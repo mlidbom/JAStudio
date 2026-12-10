@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Anki;
@@ -12,6 +11,7 @@ using JAStudio.Anki.AnkisFunctions.OverHttp;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Anki;
 using JAStudio.Core.Studying.StudyNotes;
+using Compze.SystemCE;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming

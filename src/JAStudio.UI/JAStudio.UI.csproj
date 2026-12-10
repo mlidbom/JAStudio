@@ -41,6 +41,7 @@
       <PackageReference Include="Compze.Underscore" />
       <PackageReference Include="Compze.Internals.Logging" />
       <PackageReference Include="Compze.Internals.SystemCE" />
+      <PackageReference Include="Compze.SystemCE" />
    </ItemGroup>
 
 </Project>

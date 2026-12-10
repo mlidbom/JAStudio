@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
@@ -9,6 +8,7 @@ using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Mcp.Tools.Analysis;
 using ModelContextProtocol.Protocol;
+using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

@@ -1,7 +1,7 @@
-using Compze.Internals.SystemCE;
 using System;
 using System.Collections.Generic;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 

@@ -34,6 +34,7 @@
       <PackageReference Include="Compze.xUnitBDD" />
       <PackageReference Include="Compze.DependencyInjection.Microsoft" />
       <PackageReference Include="Compze.Internals.SystemCE" />
+      <PackageReference Include="Compze.SystemCE" />
    </ItemGroup>
 
 </Project>

@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.SystemCE.ReactiveCE;
 using Compze.Tessaging.TessageBus;
 
 namespace JAStudio.Core.Configuration;

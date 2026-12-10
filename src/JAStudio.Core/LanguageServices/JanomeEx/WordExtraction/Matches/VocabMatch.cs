@@ -2,7 +2,6 @@ using System.Collections.Immutable;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches.Requirements;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches.StateTests;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches.StateTests.Head;
@@ -10,6 +9,7 @@ using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches.StateTests.
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches;
 

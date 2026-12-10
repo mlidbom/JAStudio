@@ -1,4 +1,3 @@
-using Compze.Internals.SystemCE;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -7,6 +6,7 @@ using JAStudio.Core.LanguageServices;
 using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Note.Tagging;
 using JAStudio.Core.Storage.Converters;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary;
 

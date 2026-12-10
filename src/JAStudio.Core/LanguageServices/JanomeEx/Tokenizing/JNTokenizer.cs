@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using MeCab;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 

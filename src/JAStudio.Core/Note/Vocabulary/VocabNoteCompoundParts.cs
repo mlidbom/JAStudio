@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.LanguageServices.JanomeEx;
@@ -10,6 +9,7 @@ using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary.Tevents;
 using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Note.Sentences;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary;
 

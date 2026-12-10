@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using Compze.Internals.SystemCE;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
 

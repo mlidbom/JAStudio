@@ -1,7 +1,7 @@
 using System;
 using System.Net;
 using System.Text.RegularExpressions;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Reservoir.Sources.AnkiPackages;
 

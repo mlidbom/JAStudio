@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Web;
-using Compze.Internals.SystemCE;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 using JAStudio.UI.Utils;
+using Compze.SystemCE;
 
 namespace JAStudio.UI.Menus;
 

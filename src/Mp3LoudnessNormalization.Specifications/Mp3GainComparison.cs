@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using JAStudio.SourceCheckouts;
 using Xunit;
+using Compze.SystemCE;
 
 namespace Mp3LoudnessNormalization.Specifications;
 

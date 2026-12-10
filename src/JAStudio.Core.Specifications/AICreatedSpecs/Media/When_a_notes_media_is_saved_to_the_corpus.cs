@@ -1,6 +1,5 @@
 using System.Linq;
 using System.Text.Json;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -8,6 +7,7 @@ using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
+using Compze.SystemCE;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming

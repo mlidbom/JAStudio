@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
-using Compze.Internals.SystemCE;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Anki;
@@ -13,6 +12,7 @@ using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.Studying;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note;
 

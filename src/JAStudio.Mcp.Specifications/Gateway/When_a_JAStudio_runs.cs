@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Mcp.Discovery;
 using ModelContextProtocol;
+using Compze.SystemCE;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming

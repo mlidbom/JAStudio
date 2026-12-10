@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
 using JAStudio.Mcp.Tools.ParsingCases;
+using Compze.SystemCE;
 
 // ReSharper disable InconsistentNaming
 

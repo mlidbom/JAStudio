@@ -1,8 +1,8 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Compze.Internals.SystemCE;
 using Compze.Threading.Tasks;
+using Compze.SystemCE;
 
 namespace JAStudio.TextToSpeech;
 

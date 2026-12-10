@@ -3,9 +3,9 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using Compze.Internals.SystemCE;
 using Compze.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
+using Compze.SystemCE;
 
 namespace JAStudio.Mcp.Gateway.Connections;
 

@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.SystemCE.ReactiveCE;
 
 namespace JAStudio.Core.Configuration;
 

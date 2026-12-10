@@ -5,7 +5,7 @@ using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Internals.Logging;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 
 namespace JAStudio.UI.ViewModels;
 

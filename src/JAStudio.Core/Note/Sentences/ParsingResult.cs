@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Contracts;
-using Compze.Internals.SystemCE;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Sentences;
 

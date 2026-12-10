@@ -1,9 +1,9 @@
-using Compze.Internals.SystemCE;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Dictionary;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.LanguageServices.JamdictEx;
 
