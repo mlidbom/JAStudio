@@ -41,3 +41,8 @@ analyzers (Magnus, forwarded 01:09) ended with that word.
 
 **Tessaging 0.44, done 2026-12-10 08:05** (`369ae735b`), on compze-owner-rep's note: publishing a taggregate's tevent
 through a publisher now throws; JAStudio's three `IIndependentTeventPublisher` publishes are plain tevents, unaffected.
+
+**The SystemCE split, done 2026-12-10 10:10** (`5043f76fb`), on compze-owner-rep's note: Compze.SystemCE 0.1.0-beta, the
+stable half, now referenced; Internals.SystemCE 0.29 kept only in Core, Core.Specifications, Mcp.Discovery and UI (TaskCE,
+DiagnosticsCE, ProcessIdentity). Done myself on a worktree, removed after; the worktree had no venv, so the add-on's specifications
+ran only in the main checkout. The rebuilt Mcp.Discovery.dll scanned clean with MpCmdRun.
