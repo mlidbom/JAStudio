@@ -23,7 +23,7 @@ a minute.
 word right after a hidden vocab is greyed as the word it "gave way to": 68,101 of 244,819 shaded sentence entries on
 vocab cards, such as に after 返事 in 「…お返事に満足…」. `ShadedBy` has the same comparison but changes nothing in the
 corpus (I first told him wrongly that it did, and corrected it). Script:
-`C:\Dev\AgentTMP\a43b85ab\touching-words-on-the-cards.py <corpus>`. A haigent on his yes; no corpus change.
+`C:\Dev\AgentTMP\a43b85ab\touching-words-on-the-cards.py <corpus>`. A haigent on his yes; no corpus change. **2026-12-10 01:30 he tagged the topic bug and todo;** at 01:31 I asked whether that is a go now, offering to do it myself on a worktree (two comparisons, a specification each).
 
 **Left at the code for him:** a `review:` at `VocabMatch.StartIndexInternal`: a vocab whose question is longer than
 its form (んでください) is placed with the extra part for でください and without for で下さい. And
