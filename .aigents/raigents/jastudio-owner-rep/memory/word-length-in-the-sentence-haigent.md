@@ -1,6 +1,6 @@
 ---
 name: word-length-in-the-sentence-haigent
-description: "The 食べる card bug, fixed and migrated 2026-12-09 (main 50bd21b24, corpus a130af788d6, pointer fe0fa3c5b); one question open for Magnus on topic 2f4ecd2ce3f24c758aea9372b6ad5fa7: touching words counted as covering"
+description: "The 食べる card bug, fixed and migrated 2026-12-09 (main 50bd21b24, corpus a130af788d6, pointer fe0fa3c5b); topic 2f4ecd2ce3f24c758aea9372b6ad5fa7 closed 2026-12-10 without a go on touching words counted as covering: parked at the code"
 metadata:
   node_type: memory
   type: project
@@ -23,7 +23,7 @@ a minute.
 word right after a hidden vocab is greyed as the word it "gave way to": 68,101 of 244,819 shaded sentence entries on
 vocab cards, such as に after 返事 in 「…お返事に満足…」. `ShadedBy` has the same comparison but changes nothing in the
 corpus (I first told him wrongly that it did, and corrected it). Script:
-`C:\Dev\AgentTMP\a43b85ab\touching-words-on-the-cards.py <corpus>`. A haigent on his yes; no corpus change. **2026-12-10 01:30 he tagged the topic bug and todo;** at 01:31 I asked whether that is a go now, offering to do it myself on a worktree (two comparisons, a specification each).
+`C:\Dev\AgentTMP\a43b85ab\touching-words-on-the-cards.py <corpus>`. A haigent on his yes; no corpus change. **2026-12-10 01:30 he tagged the topic bug and todo;** at 01:30 I asked whether that is a go now, offering to do it myself on a worktree (two comparisons, a specification each). **The same minute he removed todo and closed the topic, without answering:** no go. Parked; the `review:` comment in `VocabSentencesVocabSentenceViewModel.ShadedBy` holds it at the code. Raise it again only if he does.
 
 **Left at the code for him:** a `review:` at `VocabMatch.StartIndexInternal`: a vocab whose question is longer than
 its form (んでください) is placed with the extra part for でください and without for で下さい. And
