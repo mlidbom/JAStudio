@@ -1,10 +1,10 @@
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Compze.Threading.Tasks;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -258,7 +258,7 @@ partial class NoteSearchViewModel : ObservableObject
 
       IsSearching = true;
       StatusText = "Searching...";
-      var found = await TaskCE.RunAsync(() => NotesFoundBy(search));
+      var found = await Task.RunOnThreadPoolAsync(() => NotesFoundBy(search));
       if(ALaterSearchHasStarted(thisSearch)) return;
 
       showTheNotesFound(found);

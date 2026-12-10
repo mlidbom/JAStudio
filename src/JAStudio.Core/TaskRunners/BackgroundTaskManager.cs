@@ -1,4 +1,3 @@
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +21,7 @@ public sealed class BackgroundTaskManager : IDisposable
    /// <summary> Run an action on a background thread and guarantee that exceptions will be surfaced. </summary>
    public void Run(Action action)
    {
-      var task = TaskCE.RunAsync(() =>
+      var task = Task.RunOnThreadPoolAsync(() =>
       {
          try
          {
@@ -42,7 +41,7 @@ public sealed class BackgroundTaskManager : IDisposable
    /// <summary> Run an async action on a background thread and guarantee that exceptions will be surfaced. </summary>
    public void RunAsync(Func<Task> action)
    {
-      var task = TaskCE.RunAsync(async () =>
+      var task = Task.RunOnThreadPoolAsync(async () =>
       {
          try
          {

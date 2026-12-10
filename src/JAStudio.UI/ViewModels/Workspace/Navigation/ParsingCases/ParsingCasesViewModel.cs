@@ -1,11 +1,12 @@
-using Compze.Internals.SystemCE;
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Abstractions;
+using Compze.SystemCE;
+using Compze.Threading.Tasks;
 using JAStudio.Core;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
@@ -16,7 +17,6 @@ using JAStudio.Core.TaskRunners;
 using JAStudio.UI.Utils;
 using JAStudio.UI.ViewModels.Workspace.ParsingCases;
 using JAStudio.UI.Views.Workspace.Navigation.ParsingCases;
-using Compze.SystemCE;
 
 namespace JAStudio.UI.ViewModels.Workspace.Navigation.ParsingCases;
 
@@ -106,7 +106,7 @@ partial class ParsingCasesViewModel : ObservableObject
          do
          {
             _compareAgainWhenCompared = false;
-            Show(await TaskCE.RunAsync(() => _collection.Sentences.ParsingCasesCompared()));
+            Show(await Task.RunOnThreadPoolAsync(() => _collection.Sentences.ParsingCasesCompared()));
          } while(_compareAgainWhenCompared);
 
          IsComparing = false;

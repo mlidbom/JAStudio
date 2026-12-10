@@ -1,4 +1,3 @@
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -20,7 +19,7 @@ class VisibleTaskRunner(DialogProgressPresenter dialog, TaskProgressScopeViewMod
       using var _ = this.Log().Info().ExecutionTime(message);
       _presenter.ShowSpinnerForTaskNamed(message);
 
-      var task = TaskCE.RunAsync(action);
+      var task = Task.RunOnThreadPoolAsync(action);
       _presenter.KeepUIResponsiveUntilTaskIsDone(task);
       return task.Result;
    }
@@ -29,7 +28,7 @@ class VisibleTaskRunner(DialogProgressPresenter dialog, TaskProgressScopeViewMod
    {
       using var _ = this.Log().Info().ExecutionTime(message);
       _presenter.ShowSpinnerForTaskNamed(message);
-      return await TaskCE.RunAsync(action).caf();
+      return await Task.RunOnThreadPoolAsync(action).caf();
    }
 
    public IReadOnlyList<TOutput> RunBatch<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
@@ -79,7 +78,7 @@ class VisibleTaskRunner(DialogProgressPresenter dialog, TaskProgressScopeViewMod
    }
 
    public async Task<IReadOnlyList<TOutput>> RunBatchAsync<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
-      await TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads)).caf();
+      await Task.RunOnThreadPoolAsync(() => RunBatch(items, processItem, message, threads)).caf();
 
    public void Dispose() => _presenter.Dispose();
 }

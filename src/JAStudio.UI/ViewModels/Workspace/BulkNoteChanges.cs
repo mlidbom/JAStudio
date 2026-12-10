@@ -1,8 +1,8 @@
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Tagging;
@@ -34,7 +34,7 @@ class BulkNoteChanges(TemporaryServiceLocator services)
    public Task ChangeTheCardsOfEachOf(IReadOnlyList<JPNote> notes, string whatIsDone, Action<JPNote> changeTheCards) => ForEachOf(notes, whatIsDone, changeTheCards);
 
    Task ForEachOf(IReadOnlyList<JPNote> notes, string whatIsDone, Action<JPNote> doIt) =>
-      TaskCE.RunAsync(() =>
+      Task.RunOnThreadPoolAsync(() =>
       {
          using var scope = _taskRunner.Current(whatIsDone);
          scope.RunBatch(notes, doIt, whatIsDone);
@@ -72,7 +72,7 @@ class BulkNoteChanges(TemporaryServiceLocator services)
 
    /// <summary>Makes <paramref name="change"/>, a change in Anki, in the background, showing its progress as <paramref name="whatIsDone"/>. Anki's windows show it as they show any Anki operation.</summary>
    Task InAnki(string whatIsDone, Action change) =>
-      TaskCE.RunAsync(() =>
+      Task.RunOnThreadPoolAsync(() =>
       {
          using var scope = _taskRunner.Current(whatIsDone);
          scope.RunIndeterminate(whatIsDone, change);

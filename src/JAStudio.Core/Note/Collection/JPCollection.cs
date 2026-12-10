@@ -1,14 +1,14 @@
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Compze.Abstractions;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Internals.Logging;
-using Compze.Abstractions;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive.MemoryImageStateStore;
+using Compze.Threading.Tasks;
 using JAStudio.Core.LanguageServices.JamdictEx;
 using JAStudio.Core.Note.Search;
 using JAStudio.Core.Note.Search.TagProperties;
@@ -314,22 +314,22 @@ public class JPCollection
    {
       using var runner = NoteServices.TaskRunner.Current("=== Populating JAStudio data from file system ===");
 
-      var dictionaryLoad = TaskCE.RunAsync(() => runner.RunIndeterminate("Loading the dictionary", DictLookup.LoadTheDictionary));
+      var dictionaryLoad = Task.RunOnThreadPoolAsync(() => runner.RunIndeterminate("Loading the dictionary", DictLookup.LoadTheDictionary));
       var studyNoteIdsHeldWhenTheReadBegan = NoteServices.StudyNoteIds.Snapshot();
-      var studyNotesRead = TaskCE.RunAsync(() => runner.RunIndeterminate("Reading the study-notes from Anki", _studyNotesInTheSRS.ReadAll));
+      var studyNotesRead = Task.RunOnThreadPoolAsync(() => runner.RunIndeterminate("Reading the study-notes from Anki", _studyNotesInTheSRS.ReadAll));
       Task? mediaIndexBuild = null;
       try
       {
          return runner.RunIndeterminate("Loading the notes", () => _store.Value.LoadFromStorage(() =>
          {
             changeToTheCorpusCheckout();
-            mediaIndexBuild = TaskCE.RunAsync(() => _mediaFileIndex.Build());
+            mediaIndexBuild = Task.RunOnThreadPoolAsync(() => _mediaFileIndex.Build());
             runner.RunIndeterminate("Loading the shared-conditions", NoteServices.SharedConditions.Load);
          }));
       }
       finally
       {
-         Task.WaitAll(mediaIndexBuild ?? TaskCE.RunAsync(() => _mediaFileIndex.Build()), studyNotesRead, dictionaryLoad);
+         Task.WaitAll(mediaIndexBuild ?? Task.RunOnThreadPoolAsync(() => _mediaFileIndex.Build()), studyNotesRead, dictionaryLoad);
 
          runner.RunIndeterminate("Giving each note what Anki holds of its study-note", () => GiveEachNoteItsStudyNoteFrom(studyNotesRead.Result, studyNoteIdsHeldWhenTheReadBegan));
 

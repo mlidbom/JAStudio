@@ -1,9 +1,9 @@
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Compze.Internals.Logging;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
@@ -43,7 +43,7 @@ class InvisibleTaskRunner : ITaskProgressRunner
    }
 
    public Task<IReadOnlyList<TOutput>> RunBatchAsync<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
-      TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads));
+      Task.RunOnThreadPoolAsync(() => RunBatch(items, processItem, message, threads));
 
    public TResult RunIndeterminate<TResult>(string message, Func<TResult> action)
    {
@@ -55,7 +55,7 @@ class InvisibleTaskRunner : ITaskProgressRunner
    }
 
    public Task<TResult> RunIndeterminateAsync<TResult>(string message, Func<TResult> action) =>
-      TaskCE.RunAsync(() => RunIndeterminate(message, action));
+      Task.RunOnThreadPoolAsync(() => RunIndeterminate(message, action));
 
    public void Dispose() {}
 }
