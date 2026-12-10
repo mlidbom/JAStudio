@@ -33,3 +33,8 @@ reach every sproj that reaches Teventive: they flag nothing. full-build 0 warnin
 the tevent-structure warnings are off by default, the analyzers reach a sproj once. Threading 0.25 adds
 `task.TryWaitAsync(waitTimeout)`; `HeadlessJAStudioProcess.WaitUntilTheMcpServerListensAsync` races a `Task.Delay`,
 left as is since TryWaitAsync throws on cancellation where that method disposes the process first.
+
+**Teventive 0.23, done 2026-12-10 07:00** (`b10d0122e`), on compze-owner-rep's word that the tevent analyzers Magnus
+signed off on are out, on by default: they find nothing in JAStudio. With it Tessaging 0.43.1, Tessaging.Abstractions 0.19,
+Serialization.SystemTextJson 0.8.4, SystemCE 0.28, TypeIdentifiers 0.10, DependencyInjection 0.20. The hold on the
+analyzers (Magnus, forwarded 01:09) ended with that word.
