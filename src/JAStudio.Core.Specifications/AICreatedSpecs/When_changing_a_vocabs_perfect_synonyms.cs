@@ -117,7 +117,7 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
 
    public class deleting_ていい : When_changing_a_vocabs_perfect_synonyms
    {
-      public deleting_ていい() => GetService<JPCollection>().Delete(Teii, ItsStudyNote.IsDeleted);
+      public deleting_ていい() => GetService<JPCollection>().Delete(Teii);
 
       [XF] public void てよろしい_has_only_んでいい_as_a_perfect_synonym() => PerfectSynonymsOf(Teyoroshii).Must().SequenceEqual(["んでいい"]);
       [XF] public void んでいい_has_only_てよろしい_as_a_perfect_synonym() => PerfectSynonymsOf(Ndeii).Must().SequenceEqual(["てよろしい"]);
@@ -130,7 +130,7 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
       public deleting_ていい_in_a_unit_of_work_that_then_fails() =>
          Invoking(() => GetService<JPCollection>().InAUnitOfWork(_ =>
                  {
-                    GetService<JPCollection>().Delete(Teii, ItsStudyNote.IsDeleted);
+                    GetService<JPCollection>().Delete(Teii);
                     throw new InvalidOperationException("The unit of work fails.");
                  }))
            .Must().Throw<InvalidOperationException>();

@@ -146,20 +146,44 @@ public class When_syncing_with_the_spaced_repetition_system : SpecificationStart
          [XF] public void no_note_is_made_of_it() => Collection.Sentences.All().Count.Must().Be(2);
       }
 
-      public class after_the_sentence_about_the_station_was_deleted_in_JAStudio_and_its_study_note_kept : in_a_collection_loaded_as_at_startup
+      public class after_the_sentence_about_the_station_was_deleted_in_JAStudio : in_a_collection_loaded_as_at_startup
       {
-         readonly SRSSyncReport _report;
+         protected SRSSyncReport Report { get; }
 
-         public after_the_sentence_about_the_station_was_deleted_in_JAStudio_and_its_study_note_kept()
+         public after_the_sentence_about_the_station_was_deleted_in_JAStudio()
          {
-            Collection.Delete(TheSentenceAboutTheStation, ItsStudyNote.IsKept);
-            _report = Sync.Run();
+            Collection.Delete(TheSentenceAboutTheStation);
+            Report = Sync.Run();
          }
 
-         [XF] public void it_reports_its_study_note_as_one_of_a_note_the_collection_has_not() =>
-            _report.StudyNotesWhoseNoteTheCollectionHasNot.Select(it => it.Fields[AnkiFieldNames.Question]).Must().SequenceEqual(["駅に行く"]);
-         [XF] public void it_does_not_report_it_as_a_study_note_that_holds_no_notes_id() => _report.StudyNotesThatHoldNoNotesId.Count.Must().Be(0);
-         [XF] public void the_study_note_stays_in_Anki() => _report.StudyNotesRead.Must().Be(2);
+         [XF] public void itReports_its_study_note_as_one_of_a_note_the_collection_has_not() =>
+            Report.StudyNotesWhoseNoteTheCollectionHasNot.Select(it => it.Fields[AnkiFieldNames.Question]).Must().SequenceEqual(["駅に行く"]);
+         [XF] public void it_does_notReport_it_as_a_study_note_that_holds_no_notes_id() => Report.StudyNotesThatHoldNoNotesId.Count.Must().Be(0);
+         [XF] public void the_study_note_stays_in_Anki() => Report.StudyNotesRead.Must().Be(2);
+
+         /// <summary>As a person does in the Studying window, with the study-note of a note the collection has given too, which isn't deleted.</summary>
+         public class and_then_deleting_the_study_notes_of_no_note_given_the_one_listed_and_that_of_the_sentence_about_home : after_the_sentence_about_the_station_was_deleted_in_JAStudio
+         {
+            readonly int _deleted;
+
+            public and_then_deleting_the_study_notes_of_no_note_given_the_one_listed_and_that_of_the_sentence_about_home() =>
+               _deleted = Sync.DeleteTheStudyNotesOfNoNote([.. Report.StudyNotesWhoseNoteTheCollectionHasNot.Select(it => it.StudyNoteId),
+                                                           NoteServices.StudyNoteIds.RequiredStudyNoteIdOf(TheSentenceAboutHome.Id)]);
+
+            [XF] public void it_deletes_one() => _deleted.Must().Be(1);
+            [XF] public void only_the_study_note_of_the_sentence_about_home_is_left_in_Anki() =>
+               Anki.ReadAll().Select(it => it.Fields[AnkiFieldNames.Question]).Must().SequenceEqual(["家に帰る"]);
+            [XF] public void the_last_sync_lists_no_study_note_of_no_note_any_more() => Sync.LastReport!.StudyNotesWhoseNoteTheCollectionHasNot.Count.Must().Be(0);
+         }
+
+         public class and_then_deleting_the_study_notes_of_no_note_while_Anki_is_not_running : after_the_sentence_about_the_station_was_deleted_in_JAStudio
+         {
+            public and_then_deleting_the_study_notes_of_no_note_while_Anki_is_not_running() => Anki.Close();
+
+            [XF] public void it_fails_saying_that_Anki_is_not_running() =>
+               Invoking(() => Sync.DeleteTheStudyNotesOfNoNote([.. Report.StudyNotesWhoseNoteTheCollectionHasNot.Select(it => it.StudyNoteId)]))
+                 .Must().Throw<SRSCannotBeUsedNowException>().Which.Why.Must().Be("Anki isn't running, or has no profile open.");
+         }
       }
 
       public class while_Ankis_own_sync_is_under_way : in_a_collection_loaded_as_at_startup

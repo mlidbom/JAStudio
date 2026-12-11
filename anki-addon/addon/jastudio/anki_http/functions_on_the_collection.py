@@ -66,8 +66,9 @@ class FunctionsOnTheCollection:
         self._collection.tags.bulk_add(_note_ids(note_ids), tag)
 
     def notes_remove(self, note_ids: list[int]) -> None:
-        """Permanently deletes the notes from Anki, with their cards and their review history."""
-        self._collection.remove_notes(_note_ids(note_ids))
+        """Permanently deletes the notes from Anki, with their cards and their review history, as an Anki operation that Anki's windows are told
+        of: its browser then no longer shows them, rather than failing on them as it refreshes."""
+        self._anki.windows().tell_of(self._collection.remove_notes(_note_ids(note_ids)))
 
     # ── Tags ──
     # Each change runs as an Anki operation, as the browser runs its own: Anki's Edit > Undo undoes it, and Anki's windows are told of it.

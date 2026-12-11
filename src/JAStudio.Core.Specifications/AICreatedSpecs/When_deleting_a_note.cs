@@ -53,9 +53,9 @@ public class When_deleting_a_note : SpecificationStartingWithAnEmptyCollection, 
    {
       public after_deleting_the_vocab_then_the_kanji_then_the_sentence()
       {
-         GetService<JPCollection>().Delete(Vocab, ItsStudyNote.IsDeleted);
-         GetService<JPCollection>().Delete(Kanji, ItsStudyNote.IsDeleted);
-         GetService<JPCollection>().Delete(Sentence, ItsStudyNote.IsDeleted);
+         GetService<JPCollection>().Delete(Vocab);
+         GetService<JPCollection>().Delete(Kanji);
+         GetService<JPCollection>().Delete(Sentence);
       }
 
       [XF] public void the_deleted_tevent_of_each_notes_class_is_observed_with_its_id_in_the_order_deleted() =>
@@ -67,7 +67,7 @@ public class When_deleting_a_note : SpecificationStartingWithAnEmptyCollection, 
       public in_a_unit_of_work_that_then_fails() =>
          Invoking(() => GetService<JPCollection>().InAUnitOfWork(_ =>
                  {
-                    GetService<JPCollection>().Delete(Vocab, ItsStudyNote.IsDeleted);
+                    GetService<JPCollection>().Delete(Vocab);
                     throw new InvalidOperationException("The unit of work fails.");
                  }))
            .Must().Throw<InvalidOperationException>();

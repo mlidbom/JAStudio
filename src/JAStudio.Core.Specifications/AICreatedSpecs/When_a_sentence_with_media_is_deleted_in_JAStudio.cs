@@ -40,7 +40,7 @@ public class When_a_sentence_with_media_is_deleted_in_JAStudio : SpecificationSt
       });
       CreateTestSentence("部屋が狭い。", "The room is small.").Edit(it => it.SourceData.Screenshots.Add(new ImageReference("shared-screenshot.jpg")));
 
-      GetService<JPCollection>().Delete(_deleted, ItsStudyNote.IsDeleted);
+      GetService<JPCollection>().Delete(_deleted);
    }
 
    [XF] public void its_audio_file_that_no_other_note_uses_is_deleted_from_the_media_layer() => _ownAudioPath.Must().Satisfy(it => !File.Exists(it));

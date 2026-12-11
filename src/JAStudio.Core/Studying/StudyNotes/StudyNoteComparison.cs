@@ -53,8 +53,8 @@ public sealed class StudyNoteComparison
    public IReadOnlyList<StudyNoteInTheSRS> StudyNotesThatHoldNoNotesId => _studyNotesThatHoldNoNotesId;
 
    /// <summary>
-   /// The study-notes in the spaced repetition system that hold the id of a note the collection hasn't, such as one whose note was deleted with<br/>
-   /// its study-note kept. Nothing compares them.
+   /// The study-notes in the spaced repetition system that hold the id of a note the collection hasn't, such as one whose note was deleted in<br/>
+   /// JAStudio, which leaves the study-note as it is. Nothing compares them.
    /// </summary>
    public IReadOnlyList<StudyNoteInTheSRS> StudyNotesWhoseNoteTheCollectionHasNot => _studyNotesWhoseNoteTheCollectionHasNot;
 

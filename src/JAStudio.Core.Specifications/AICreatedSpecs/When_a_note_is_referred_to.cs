@@ -37,7 +37,7 @@ public class When_a_note_is_referred_to : SpecificationStartingWithAnEmptyCollec
 
    public class once_the_note_was_deleted : When_a_note_is_referred_to
    {
-      public once_the_note_was_deleted() => GetService<JPCollection>().Delete(Vocab, ItsStudyNote.IsDeleted);
+      public once_the_note_was_deleted() => GetService<JPCollection>().Delete(Vocab);
 
       [XF] public void reading_the_note_fails() => Invoking(() => _ = Reference.Current).Must().Throw<InvalidOperationException>();
    }

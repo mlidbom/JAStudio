@@ -50,7 +50,7 @@ sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependencies
          Singleton.For<ISRSMedia>().CreatedBy(ISRSMedia (AnkiOverHttp anki) => new AnkisMediaFolder(anki.Media)),
          Singleton.For<ISRSTagOperations>().CreatedBy(ISRSTagOperations (StudyNoteIds studyNoteIds, AnkiOverHttp anki) => new AnkiTagOperations(studyNoteIds, anki.Tags)),
          Singleton.For<ISRSStudyNotes>().CreatedBy(ISRSStudyNotes (StudyNotesInAnkisDatabase inTheDatabase, StudyNoteIds studyNoteIds, AnkiOverHttp anki) =>
-                                                      new AnkiStudyNotes(inTheDatabase, studyNoteIds, anki.Notes, anki.Windows)),
+                                                      new AnkiStudyNotes(inTheDatabase, studyNoteIds, anki.Notes)),
          Singleton.For<IAnkiRawNotes>().CreatedBy(IAnkiRawNotes (AnkiCollectionDatabase database, AnkiOverHttp anki) => new AnkiRawNotes(database, anki.Notes)),
          Singleton.For<IAudioOutput>().Instance(new SoundFlowAudioOutput()),
          Singleton.For<ITextToSpeechProviderFactory>().Instance(new TextToSpeechProviderFactory())

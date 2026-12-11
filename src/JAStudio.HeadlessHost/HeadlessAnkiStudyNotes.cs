@@ -24,7 +24,7 @@ class HeadlessAnkiStudyNotes : ISRSStudyNotes
    public void Write(JPNote note) => throw new NotSupportedException("The headless JAStudio has no Anki to write a study-note in.");
    public void SuspendAllCardsForNote(EntityId noteId) => throw NoAnkiToChangeCardsIn();
    public void UnsuspendAllCardsForNote(EntityId noteId) => throw NoAnkiToChangeCardsIn();
-   public void DeleteTheStudyNoteOf(EntityId noteId) => throw new NotSupportedException("The headless JAStudio has no Anki to delete a study-note in.");
+   public void Delete(IReadOnlyCollection<long> studyNoteIds) => throw new NotSupportedException("The headless JAStudio has no Anki to delete a study-note in.");
 
    static NotSupportedException NoAnkiToChangeCardsIn() => new("The headless JAStudio has no Anki to change a note's cards in.");
 }

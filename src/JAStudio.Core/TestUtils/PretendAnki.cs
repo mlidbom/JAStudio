@@ -80,9 +80,9 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
    /// <summary>Changes nothing: a study-note here has no cards but those specifications suspended (<see cref="SuspendTheCard"/>).</summary>
    public void UnsuspendAllCardsForNote(EntityId noteId) => WhileItCanBeUsed(() => {});
 
-   public void DeleteTheStudyNoteOf(EntityId noteId) => WhileItCanBeUsed(() =>
+   public void Delete(IReadOnlyCollection<long> studyNoteIds) => WhileItCanBeUsed(() =>
    {
-      if(TheStudyNoteOrNoneOf(noteId) is {} studyNote) _studyNotesByAnkiNoteId.Remove(studyNote.AnkiNoteId);
+      foreach(var studyNoteId in studyNoteIds) _studyNotesByAnkiNoteId.Remove(studyNoteId);
    });
 
    /// <summary>
@@ -194,7 +194,6 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
 
    StudyNote TheStudyNoteOf(EntityId note) => _studyNotesByAnkiNoteId.Values.Single(it => note.Equals(it.CorpusNoteId));
 
-   StudyNote? TheStudyNoteOrNoneOf(EntityId note) => _studyNotesByAnkiNoteId.Values.SingleOrDefault(it => note.Equals(it.CorpusNoteId));
 
    static string NoteTypeNameOf(JPNote note) => note switch
    {

@@ -16,14 +16,12 @@ public class AnkiStudyNotes : ISRSStudyNotes
    readonly StudyNotesInAnkisDatabase _inTheDatabase;
    readonly StudyNoteIds _studyNoteIds;
    readonly IAnkisNotes _ankisNotes;
-   readonly IAnkisWindows _ankisWindows;
 
-   public AnkiStudyNotes(StudyNotesInAnkisDatabase inTheDatabase, StudyNoteIds studyNoteIds, IAnkisNotes ankisNotes, IAnkisWindows ankisWindows)
+   public AnkiStudyNotes(StudyNotesInAnkisDatabase inTheDatabase, StudyNoteIds studyNoteIds, IAnkisNotes ankisNotes)
    {
       _inTheDatabase = inTheDatabase;
       _studyNoteIds = studyNoteIds;
       _ankisNotes = ankisNotes;
-      _ankisWindows = ankisWindows;
    }
 
    public IReadOnlyList<StudyNoteInTheSRS> ReadAll() => _inTheDatabase.ReadAll();
@@ -34,16 +32,6 @@ public class AnkiStudyNotes : ISRSStudyNotes
 
    public void UnsuspendAllCardsForNote(EntityId noteId) => _ankisNotes.UnsuspendAllCardsOf(_studyNoteIds.RequiredStudyNoteIdOf(noteId));
 
-   /// <summary>
-   /// Removes the note's Anki note, if it has one, then resets the search of Anki's browser, which would otherwise fail when it refreshes the note<br/>
-   /// that no longer exists.
-   /// </summary>
-   public void DeleteTheStudyNoteOf(EntityId noteId)
-   {
-      var studyNoteId = _studyNoteIds.StudyNoteIdOf(noteId);
-      if(!studyNoteId.HasValue) return;
-
-      _ankisNotes.Delete(studyNoteId.Value);
-      _ankisWindows.OpenTheBrowserOn("");
-   }
+   /// <summary>Deletes the Anki notes, as one Anki operation, which Anki's windows are told of, as of any of Anki's own.</summary>
+   public void Delete(IReadOnlyCollection<long> studyNoteIds) => _ankisNotes.Delete([.. studyNoteIds]);
 }

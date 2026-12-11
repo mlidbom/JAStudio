@@ -151,10 +151,11 @@ def test_note_suspend_all_cards_suspends_them_and_note_unsuspend_all_cards_unsus
     assert len(anki.collection().find_cards(suspended_cards_of_the_vocab)) == 0
 
 
-def test_notes_remove_deletes_the_notes(jastudio: JAStudioCallingAnki) -> None:
+def test_notes_remove_deletes_the_notes_and_tells_ankis_windows(anki: AnkiWithoutItsWindow, jastudio: JAStudioCallingAnki) -> None:
     three_vocab = cast("list[int]", jastudio.result_of("notes_find", search="note:_Vocab"))[:3]
     jastudio.result_of("notes_remove", note_ids=three_vocab)
     assert len(cast("list[int]", jastudio.result_of("notes_find", search="note:_Vocab"))) == 250
+    assert len(anki.its_windows.changes_told_of) == 1
 
 
 def test_media_add_file_copies_the_file_into_ankis_media_folder_and_answers_with_its_name_there(tmp_path: Path, jastudio: JAStudioCallingAnki) -> None:

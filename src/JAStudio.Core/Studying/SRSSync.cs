@@ -132,6 +132,26 @@ public sealed class SRSSync
    });
 
    /// <summary>
+   /// Deletes from the spaced repetition system those of the study-notes with the ids <paramref name="studyNoteIds"/> that belong to no note of the<br/>
+   /// collection, with their cards and their review history: those the last sync listed as of no note (<see cref="SRSSyncReport"/>), which a person<br/>
+   /// saw before choosing to delete them. It reads the study-notes again first, and deletes only those that still belong to no note, so that a<br/>
+   /// study-note whose note the collection has gained since stays. Answers how many it deleted, and leaves them out of <see cref="LastReport"/>.<br/>
+   /// Once the sync under way, if any, has finished. It blocks until they're deleted, so it's for the background.
+   /// </summary>
+   /// <remarks>
+   /// Magnus, 2026-12-11: "Only the main branch corpus is ever used with my production Anki profile, and if an anki note is missing in the corpus,<br/>
+   /// that is a case for deletion", and "Maybe make deleting orphans a manual step". Nothing is kept for another JAStudio's corpus.
+   /// </remarks>
+   public int DeleteTheStudyNotesOfNoNote(IReadOnlyCollection<long> studyNoteIds) => _oneSyncAtATime.Do(() =>
+   {
+      var (_, comparison) = _collection.ReadTheStudyNotesFromTheSRSAgainAndCompareThem();
+      List<long> toDelete = [.. comparison.StudyNotesOfNoNote.Select(it => it.StudyNoteId).Where(studyNoteIds.Contains)];
+      if(toDelete.Count > 0) _studyNotes.Delete(toDelete);
+      _monitor.Locked(() => _lastReport = _lastReport?.WithoutTheStudyNotes(toDelete));
+      return toDelete.Count;
+   });
+
+   /// <summary>
    /// Writes the study-note of each of <paramref name="notes"/>, as a sync writes those that differ: first gives the spaced repetition system a copy<br/>
    /// of each audio file they reference that it lacks, so that each study-note finds its files there. Once the sync under way, if any, has<br/>
    /// finished. For writing the study-notes without the rest of a sync, as JAStudio's MCP server does.

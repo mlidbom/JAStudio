@@ -191,24 +191,25 @@ public class JPCollection
 
    /// <summary>
    /// Permanently deletes <paramref name="note"/> from JAStudio: its corpus data, the note in this collection, and its media files in the media layer<br/>
-   /// that no other note uses. Their copies in Anki's media folder are left to Anki's "Check Media". Its study-note, if it has one, is kept or<br/>
-   /// deleted as <paramref name="itsStudyNote"/> says. A deleted vocab leaves its web of perfect synonyms, whose other vocab keep it as a synonym<br/>
-   /// (<see cref="Vocabulary.Tevents.IVocabTevent.Deleted"/>). Deleting a note's study-note in Anki instead leaves<br/>
-   /// the note in the corpus and in JAStudio: the next read of the study-notes finds it gone, and the note is then no longer studied.
+   /// that no other note uses. Their copies in Anki's media folder are left to Anki's "Check Media". A deleted vocab leaves its web of perfect<br/>
+   /// synonyms, whose other vocab keep it as a synonym (<see cref="Vocabulary.Tevents.IVocabTevent.Deleted"/>). Deleting a note's study-note in<br/>
+   /// Anki instead leaves the note in the corpus and in JAStudio: the next read of the study-notes finds it gone, and the note is then no longer<br/>
+   /// studied.
    /// </summary>
    /// <remarks>
-   /// The note is deleted as it is when the deletion begins, whatever instance of it <paramref name="note"/> is, in a unit of work, which deletes its<br/>
-   /// study-note and its media files once it has committed.
+   /// It touches only JAStudio: the note's study-note, if it has one, stays in the spaced repetition system, with its cards and their review<br/>
+   /// history, until a person deletes it with the other study-notes of no note that a sync lists (<see cref="SRSSync.DeleteTheStudyNotesOfNoNote"/>).<br/>
+   /// Magnus, 2026-12-11: "if an anki note is missing in the corpus, that is a case for deletion", as a manual step.
    /// </remarks>
-   public void Delete(JPNote note, ItsStudyNote itsStudyNote) => InAUnitOfWork(unitOfWork =>
+   /// <remarks>
+   /// The note is deleted as it is when the deletion begins, whatever instance of it <paramref name="note"/> is, in a unit of work, which deletes its<br/>
+   /// media files once it has committed.
+   /// </remarks>
+   public void Delete(JPNote note) => InAUnitOfWork(unitOfWork =>
    {
       var theNoteAsItIs = unitOfWork.ForUpdate(note);
       theNoteAsItIs.Delete();
-      unitOfWork.OnceCommitted(() =>
-      {
-         if(itsStudyNote == ItsStudyNote.IsDeleted) _studyNotesInTheSRS.DeleteTheStudyNoteOf(theNoteAsItIs.Id);
-         DeleteTheMediaFilesNoNoteUses(theNoteAsItIs.MediaReferences.Select(it => it.FileName));
-      });
+      unitOfWork.OnceCommitted(() => DeleteTheMediaFilesNoNoteUses(theNoteAsItIs.MediaReferences.Select(it => it.FileName)));
    });
 
    /// <summary>
