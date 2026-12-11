@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Compze.Abstractions;
 using JAStudio.Anki.AnkisFunctions;
-using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Note;
 using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;

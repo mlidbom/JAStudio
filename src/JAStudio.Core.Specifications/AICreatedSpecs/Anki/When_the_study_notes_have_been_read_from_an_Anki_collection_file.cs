@@ -3,7 +3,6 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Specifications.Anki;
-using JAStudio.Core.Specifications.Anki.BulkLoaderTests;
 
 // ReSharper disable InconsistentNaming
 
@@ -34,7 +33,7 @@ public sealed class When_the_study_notes_have_been_read_from_an_Anki_collection_
    /// <summary>The file of the collection the specification reads, in <paramref name="folder"/>, a folder of its own, which it deletes as it ends.</summary>
    static FileInfo TheCollectionIn(DirectoryInfo folder) => new(Path.Combine(folder.FullName, "collection.anki2"));
 
-   static FileInfo ACopyOfTheTestCollectionIn(DirectoryInfo folder) => new FileInfo(AnkiTestDb.Path).CopyTo(TheCollectionIn(folder).FullName);
+   static FileInfo ACopyOfTheTestCollectionIn(DirectoryInfo folder) => TheTestCollection.File.CopyTo(TheCollectionIn(folder).FullName);
 
    [XF] public void no_connection_holds_the_file_open() => _collection.FullName.Must().Satisfy(it => !File.Exists(it));
 

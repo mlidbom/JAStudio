@@ -6,10 +6,10 @@ using JAStudio.Core.Studying.StudyNotes;
 namespace JAStudio.Anki;
 
 /// <summary>
-/// Reads the study-notes, the Anki notes of JAStudio's note types, from an Anki collection's database (<see cref="AnkiCollectionDatabase"/>), each<br/>
-/// with the corpus note it is, its fields, its tags and the studying statuses of its cards: the standalone JAStudio reads the collection Anki has<br/>
-/// open, through Anki's own connection, and the headless JAStudio the collection file of an Anki profile. Each host gets it from the container, over<br/>
-/// the database it registers (<see cref="ReadingAnkisCollectionDatabase"/>).
+/// The study-notes, the Anki notes of JAStudio's note types, in an Anki collection's database (<see cref="AnkiCollectionDatabase"/>), read each with<br/>
+/// the corpus note it is, its fields, its tags and the studying statuses of its cards. The standalone JAStudio reads the collection Anki has open,<br/>
+/// through Anki's own connection, and the headless JAStudio the collection file of an Anki profile. Each host gets it from the container, over the<br/>
+/// database it registers (<see cref="ReadingAnkisCollectionDatabase"/>).
 /// </summary>
 public sealed partial class StudyNotesInAnkisDatabase
 {

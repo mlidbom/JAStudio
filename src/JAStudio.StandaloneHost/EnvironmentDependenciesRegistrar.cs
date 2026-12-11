@@ -1,4 +1,3 @@
-using System.IO;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using JAStudio.Anki;

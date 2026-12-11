@@ -3,7 +3,6 @@ using System.IO;
 using Compze.DependencyInjection;
 using JAStudio.Anki;
 using JAStudio.Anki.CollectionDatabase;
-using JAStudio.Core.Specifications.Anki.BulkLoaderTests;
 using JAStudio.Core.Studying.StudyNotes;
 
 namespace JAStudio.Core.Specifications.Anki;
@@ -24,8 +23,8 @@ public abstract class SpecificationReadingAnAnkiCollectionFile(FileInfo collecti
       ReadingAnkisCollectionDatabase.RegisterIn(registrar);
    })
 {
-   /// <summary>A specification reading the test collection's file (<see cref="AnkiTestDb"/>).</summary>
-   protected SpecificationReadingAnAnkiCollectionFile() : this(new FileInfo(AnkiTestDb.Path)) {}
+   /// <summary>A specification reading the test collection's file (<see cref="TheTestCollection"/>).</summary>
+   protected SpecificationReadingAnAnkiCollectionFile() : this(TheTestCollection.File) {}
 
    /// <summary>The study-notes in the collection's file, as JAStudio reads them (<see cref="StudyNotesInAnkisDatabase"/>).</summary>
    protected IReadOnlyList<StudyNoteInTheSRS> TheStudyNotes() => GetService<StudyNotesInAnkisDatabase>().ReadAll();

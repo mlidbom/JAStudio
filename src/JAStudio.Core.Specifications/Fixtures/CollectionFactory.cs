@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using Compze.Contracts;
 using Compze.DependencyInjection.Abstractions;
+using JAStudio.Core.Specifications.Anki;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 using JAStudio.Core.TaskRunners;
 using JAStudio.Core.TestUtils;
@@ -30,12 +31,10 @@ public static class CollectionFactory
 
    /// <summary>
    /// A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, holding the notes <paramref name="data"/> says, and<br/>
-   /// posting to <paramref name="uiThread"/> as its UI thread (<see cref="AppBootstrapper.StartForTests"/>).
+   /// posting to <paramref name="uiThread"/> as its UI thread (<see cref="AppBootstrapper.StartForTests"/>).<br/>
+   /// <paramref name="registerTheSpecificationsOwnServices"/> registers services of the specification's own, besides the specifications'<br/>
+   /// environment's, such as the file of an Anki collection to read (<see cref="SpecificationReadingAnAnkiCollectionFile"/>). None by default.
    /// </summary>
-   /// <param name="registerTheSpecificationsOwnServices">
-   /// Registers services of the specification's own, besides the specifications' environment's, such as the file of an Anki collection to read<br/>
-   /// (<c>SpecificationReadingAnAnkiCollectionFile</c>). None by default.
-   /// </param>
    public static AppScope InjectCollectionWithSelectData(DataNeeded data, NotesKept notesKept = NotesKept.InMemory, IUIThreadDispatcher? uiThread = null,
                                                          Action<IComponentRegistrar>? registerTheSpecificationsOwnServices = null)
    {
@@ -44,7 +43,6 @@ public static class CollectionFactory
       if(data != DataNeeded.None) TheCorpusWith(data).LoadInto(jastudio.CoreApp);
       return jastudio;
    }
-
 
    /// <summary>A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, with no notes (<see cref="AppBootstrapper.StartForTests"/>).</summary>
    internal static AppScope StartAnApp(NotesKept notesKept) => new(notesKept, uiThread: null, registerTheSpecificationsOwnServices: null);
