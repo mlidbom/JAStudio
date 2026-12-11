@@ -17,3 +17,4 @@
 - [Write scripts holding prose with the Write tool](write-scripts-holding-prose-with-the-write-tool.md) — a Bash heredoc of Python with apostrophes in prose can fail before it runs; write the script file and run it
 - [Backslashes halve in Python heredocs](backslashes-halve-in-python-heredocs.md) — a doubled backslash arrives single through the Bash tool; forward slashes in paths, no escapes, Edit/Write for text with backslashes
 - [Build on instead of waiting for Magnus to look](build-on-instead-of-waiting-for-magnus-to-look.md) — a structure that can change later: report it, ask the peer agent, carry on; refactor at the end
+- [Limit the headless JAStudio's cores through the gateway](limit-the-headless-jastudios-cores-through-the-gateway.md) — set your MCP gateway's processor affinity; the headless JAStudio it starts inherits it
