@@ -2,7 +2,7 @@
 
 @if(Note.CorpusAnswer is not "")
 {
-    <div class="meaning user">@((MarkupString)Note.GetAnswer())</div>
+    <div class="meaning user">@((MarkupString)Note.AnswerText)</div>
 } else
 {
     <div class="meaning"> @((MarkupString)Note.SourceData.Answer)</div>

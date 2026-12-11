@@ -21,7 +21,7 @@ public class KanjiNoteMnemonicMaker
 
          if(readingsMappings.TryGetValue(reading, out var mappedRead))
          {
-            var readTagCount = System.Text.RegularExpressions.Regex.Matches(mappedRead, "<read>").Count;
+            var readTagCount = System.Text.RegularExpressions.Regex.Count(mappedRead, "<read>");
             return readTagCount <= 1
                       ? mappedRead
                       : $"<compound-reading>{mappedRead}</compound-reading>";
@@ -87,18 +87,17 @@ public class KanjiNoteMnemonicMaker
 
                for(var currentPosition = 0; currentPosition < readingLength; currentPosition++)
                {
-                  if(!shortestPathsToPosition.ContainsKey(currentPosition))
+                  if(!shortestPathsToPosition.TryGetValue(currentPosition, out var shortestPathToCurrentPosition))
                      continue;
 
                   foreach(var currentSegment in segmentsWithMappedReadingsByStartIndex[currentPosition])
                   {
                      var positionAfterSegment = currentPosition + currentSegment.Length;
 
-                     if(!shortestPathsToPosition.ContainsKey(positionAfterSegment) ||
-                        shortestPathsToPosition[currentPosition].Count < shortestPathsToPosition[positionAfterSegment].Count)
+                     if(!shortestPathsToPosition.TryGetValue(positionAfterSegment, out var shortestPathToPositionAfterSegment) ||
+                        shortestPathToCurrentPosition.Count < shortestPathToPositionAfterSegment.Count)
                      {
-                        shortestPathsToPosition[positionAfterSegment] =
-                           shortestPathsToPosition[currentPosition].Concat([currentSegment]).ToList();
+                        shortestPathsToPosition[positionAfterSegment] = shortestPathToCurrentPosition.Concat([currentSegment]).ToList();
                      }
                   }
                }
@@ -120,7 +119,7 @@ public class KanjiNoteMnemonicMaker
          if(!string.IsNullOrEmpty(combined))
             return combined;
 
-         return $"<read>{char.ToUpper(reading[0]) + reading.Substring(1)}</read>";
+         return $"<read>{char.ToUpperInvariant(reading[0]) + reading.Substring(1)}</read>";
       }
 
       var radicalNames = kanjiNote.Radicals.Notes()

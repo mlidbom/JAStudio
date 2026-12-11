@@ -15,12 +15,17 @@ namespace JAStudio.TextToSpeech.Specifications.AICreatedSpecs;
 public class When_reading_the_text_to_speech_settings : IAIGeneratedSpec, IDisposable
 {
    readonly string _folder = Directory.CreateTempSubdirectory("JAStudio_text_to_speech_settings_").FullName;
+   readonly HttpClient _http = new();
 
    string SettingsFile => Path.Combine(_folder, "text-to-speech.json");
 
-   string[] NamesOfTheProvidersWithKeys() => [..TextToSpeechSettings.ReadFrom(SettingsFile).ProvidersWithKeys(new HttpClient()).Select(it => it.Name)];
+   string[] NamesOfTheProvidersWithKeys() => [..TextToSpeechSettings.ReadFrom(SettingsFile).ProvidersWithKeys(_http).Select(it => it.Name)];
 
-   public void Dispose() => Directory.Delete(_folder, recursive: true);
+   public void Dispose()
+   {
+      _http.Dispose();
+      Directory.Delete(_folder, recursive: true);
+   }
 
    public class from_a_file_with_keys_for_both_providers : When_reading_the_text_to_speech_settings
    {

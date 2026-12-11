@@ -30,7 +30,7 @@ public static class VocabEditableFields
       new("Question.Disambiguation", "Disambiguation", TextFieldFormat.Line, it => it.Question.Disambiguation, (it, disambiguation) => it.Question.SetDisambiguation(disambiguation.Trim()), changesHowSentencesParse: true);
 
    /// <summary>The vocab's readings, in kana, the primary one first.</summary>
-   public static readonly EditableTextListField<VocabNote> Readings = new("Readings", "Readings", it => it.GetReadings(), (it, readings) => it.SetReadings(readings));
+   public static readonly EditableTextListField<VocabNote> Readings = new("Readings", "Readings", it => it.Readings, (it, readings) => it.SetReadings(readings));
 
    public static readonly EditableFormsField Forms = new();
    public static readonly EditablePartsOfSpeechField PartsOfSpeech = new();

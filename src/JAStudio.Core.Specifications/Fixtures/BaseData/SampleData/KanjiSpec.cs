@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Specifications.Fixtures.BaseData.SampleData;
 
@@ -29,9 +30,9 @@ public class KanjiSpec : IEquatable<KanjiSpec>
    && other.KunReadings == KunReadings
    && other.OnReadings == OnReadings;
 
-   public override int GetHashCode() => Question.GetHashCode();
+   public override int GetHashCode() => Question.GetHashCodeOrdinal();
 
-   public static readonly List<KanjiSpec> TestKanjiList =
+   public static readonly IReadOnlyList<KanjiSpec> TestKanjiList =
    [
       new("病", "illness", "<primary>びょう</primary>", "<primary>や</primary>, <primary>やまい</primary>"),
       new("品", "goods | elegance", "<primary>ひん</primary>", "<primary>しな</primary>"),

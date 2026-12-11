@@ -20,8 +20,8 @@ abstract class SearchResultViewModel(JPNote note) : ObservableObject
 {
    public JPNote Note { get; private set; } = note;
 
-   public string Question => Note.GetQuestion().StripHtmlAndBracketMarkupAndNoiseCharacters();
-   public string Answer => Note.GetAnswer().StripHtmlAndBracketMarkupAndNoiseCharacters();
+   public string Question => Note.QuestionText.StripHtmlAndBracketMarkupAndNoiseCharacters();
+   public string Answer => Note.AnswerText.StripHtmlAndBracketMarkupAndNoiseCharacters();
 
    /// <summary>Whether the note's reading is being studied, as the search's "Studying reading" property says.</summary>
    public bool IsStudyingReading => Note.IsStudyingRead();

@@ -12,7 +12,7 @@ static class WindowPlaceExtensions
    extension<TWindow>(TWindow window) where TWindow : Window
    {
       /// <summary>Shows the window where it was last left, keeps its place from now on, and returns it.</summary>
-      internal TWindow ShowWhereItWasLast(TemporaryServiceCollection services)
+      internal TWindow ShowWhereItWasLast(TemporaryServiceLocator services)
       {
          WindowPlaceKeeper.KeepThePlaceOf(window, services);
          window.Show();

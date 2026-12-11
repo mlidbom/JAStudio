@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
+using Compze.SystemCE;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
@@ -48,5 +49,5 @@ public sealed record Fact<TSubject> : Condition<TSubject> where TSubject : class
    /// <summary>Each fact is defined once, so two are the same fact when their names are.</summary>
    public bool Equals(Fact<TSubject>? other) => other is not null && JsonName == other.JsonName;
 
-   public override int GetHashCode() => JsonName.GetHashCode();
+   public override int GetHashCode() => JsonName.GetHashCodeOrdinal();
 }

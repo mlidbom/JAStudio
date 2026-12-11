@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Tagging;
@@ -16,7 +15,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Rebuilding;
 /// </summary>
 public class When_running_a_full_rebuild : CorpusRepositorySpecification
 {
-   readonly ITaggregateReference<KanjiNote> _kanji行Reference;
+   readonly INoteReference<KanjiNote> _kanji行Reference;
    KanjiNote _kanji行 => _kanji行Reference.Current;
    readonly List<Tag> _theKanjisTagsBefore;
    readonly FullRebuildResult _result;

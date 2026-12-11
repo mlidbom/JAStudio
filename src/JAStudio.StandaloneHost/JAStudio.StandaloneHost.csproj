@@ -27,7 +27,6 @@
       <PackageReference Include="Avalonia.Desktop" />
       <PackageReference Include="Compze.DependencyInjection" />
       <PackageReference Include="Compze.DependencyInjection.Microsoft" />
-      <PackageReference Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" />
    </ItemGroup>
 
 </Project>

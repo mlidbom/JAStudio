@@ -22,7 +22,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Tagging;
 public class When_a_note_has_tags_in_Anki : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly EntityId _sentenceId;
-   protected readonly JPCollection Collection;
+   protected JPCollection Collection { get; }
 
    public When_a_note_has_tags_in_Anki()
    {

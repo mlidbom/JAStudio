@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing.PreProcessingStage;
 using JAStudio.Core.Note.Tagging;
@@ -21,7 +22,7 @@ static class VocabNoteMetaTagFormatter
       var sb = new StringBuilder("<ol class=\"vocab_tag_list\">");
       foreach(var tag in GetMetaTags(vocab, displayExtendedSentenceStatistics, noSentenceStatistics))
       {
-         sb.Append($"<li class=\"vocab_tag vocab_tag_{tag.Name}\" title=\"{tag.Tooltip}\">{tag.Display}</li>");
+         sb.Append(CultureInfo.CurrentCulture, $"<li class=\"vocab_tag vocab_tag_{tag.Name}\" title=\"{tag.Tooltip}\">{tag.Display}</li>");
       }
 
       sb.Append("</ol>");
@@ -29,7 +30,7 @@ static class VocabNoteMetaTagFormatter
       return sb.ToString();
    }
 
-   public static List<VocabMetaTag> GetMetaTags(VocabNote vocab, bool displayExtendedSentenceStatistics = true, bool noSentenceStatistics = false)
+   public static IReadOnlyList<VocabMetaTag> GetMetaTags(VocabNote vocab, bool displayExtendedSentenceStatistics = true, bool noSentenceStatistics = false)
    {
       var tags = vocab.Tags;
       var meta = new List<VocabMetaTag>();
@@ -37,7 +38,7 @@ static class VocabNoteMetaTagFormatter
 
       if(!noSentenceStatistics)
       {
-         string MaxNineNumber(int value) => value < 10 ? value.ToString() : "+";
+         string MaxNineNumber(int value) => value < 10 ? value.ToString(CultureInfo.CurrentCulture) : "+";
 
          var highlightedIn = vocab.Sentences.Highlighted();
          meta.Add(new VocabMetaTag("highlighted_in_sentences", MaxNineNumber(highlightedIn.Count), $"highlighted in {highlightedIn.Count} sentences"));
@@ -64,11 +65,11 @@ static class VocabNoteMetaTagFormatter
                }
             } else
             {
-               meta.Add(new VocabMetaTag("in_sentences", counts.Total.ToString(), tooltipText));
+               meta.Add(new VocabMetaTag("in_sentences", counts.Total.ToString(CultureInfo.CurrentCulture), tooltipText));
             }
          } else
          {
-            meta.Add(new VocabMetaTag("in_no_sentences", counts.Total.ToString(), $"in {counts.Total} sentences"));
+            meta.Add(new VocabMetaTag("in_no_sentences", counts.Total.ToString(CultureInfo.CurrentCulture), $"in {counts.Total} sentences"));
          }
       }
 

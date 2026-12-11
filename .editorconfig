@@ -1,5 +1,13 @@
 root = true
 
+# Text files are written with LF, as git checks them out (.gitattributes); batch files with CRLF, which Windows' command
+# interpreter needs.
+[*]
+end_of_line = lf
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
 [*.{cs,csproj,axaml,slnx,xml,json,props,targets}]
 indent_style = space
 indent_size = 3
@@ -7,6 +15,72 @@ insert_final_newline = true
 charset = utf-8
 
 [*.cs]
+# JAStudio builds at the strictest analysis level, latest-all, and full-build.ps1 refuses any warning (src/Directory.Build.props).
+# The rules below are those turned off: for good, each with its reason on its line, and those off only until they are fixed.
+
 # A string comparison without a StringComparison compares culture-sensitively, which is slow and the wrong semantics for
 # Japanese text and for identifiers such as tag names: use Compze's StringCE.StartsWithOrdinal, EndsWithOrdinal and the like.
 dotnet_diagnostic.CA1310.severity = warning
+
+
+#Off by Magnus's decisions for Compze, which hold here too: the same rules off, with Compze's reasons (C:\Dev\Compze\.editorconfig)
+dotnet_diagnostic.CA1008.severity = none # Enums should have a Zero value. No because for many enums there IS no sane default, Zero is as bad as null, so intentionally avoiding 0 is the correct domain design. It is clear that it is invalid instead of mysterious
+dotnet_diagnostic.CA1840.severity = none # The thread class is the natural and logical place for ManagedThreadId. Being told to go looking for that in environment feels exceedingly strange to us.
+dotnet_diagnostic.CA1852.severity = none # making every single class that could theoretically be sealed sealed as a nano optimization... NO thanks. sealed has an actual semantic meaning and we only seal classes where it applies.
+dotnet_diagnostic.CA1515.severity = none # There are many good reasons for classes to be public. Such as frameworks not working if they are not.
+dotnet_diagnostic.CA1859.severity = none # Use concrete types when possible for improved performance || We want the proper types, not whatever achives an utterly useless nano optimization at the cost of exposing something that should NOT be exposed.
+dotnet_diagnostic.CA1860.severity = none # Prefer comparing Count to 0 over using Any() || Well we think Any() is more readable and shorter and unless a profiler tells us we have an issue with this nano optimization we don't care. (And that will never happen).
+dotnet_diagnostic.CA1805.severity = none # We do sometimes initialize members to their default values. It makes it clear that we have not forgotten, that this is the indended value.
+dotnet_diagnostic.CA2201.severity = none # Do not raise reserved exception types: in principle one should create a new specific Exception every place where one throws one. But unless there is reason to believe that catching that specific exception is meaningful, it isn't worth the effort.
+dotnet_diagnostic.CA1707.severity = none # We use underscores in test names and other places for readability in long names.
+dotnet_diagnostic.CA1063.severity = none # We do NOT use unmanaged resources, nor use finalizers, nor are we willing to add a ton of complexity to every Disposable class just on the off chance that an inheritors does so.
+dotnet_diagnostic.CA1816.severity = none # We do NOT use unmanaged resources, nor use finalizers, nor are we willing to add a ton of complexity to every Disposable class just on the off chance that an inheritors does so.
+dotnet_diagnostic.CA1064.severity = none # We create a lot of specific exceptions to help debugging, they are not for public consumption. We decide which to make part of our public API
+
+dotnet_diagnostic.IDE0055.severity = none # I don't want visual studio to give thousands of warnings about formatting
+dotnet_diagnostic.IDE0058.severity = none # In countless cases it is perfectly valid not to use the return value of an expression
+dotnet_diagnostic.IDE0046.severity = none # Not using the ternary operator in every case it is theoretically possible is not a warning level offense. It's small judgment call about what is more readable in every case.
+dotnet_diagnostic.IDE0007.severity = none # I like var, but not using it is valid in many cases. It's not a warning level offence.
+dotnet_diagnostic.IDE0011.severity = none # Sometimes braces are not needed for simple if statements. This is not a warning level thing to us.
+
+#Off by Magnus's decision for the tooling, which holds here too (2026-12-09, Cloyd topic af736f0aad084f69a4f84bfacd553e37)
+dotnet_diagnostic.CA1034.severity = none # Nested types should not be visible: our code standards nest types, such as a taggregate's tevents and the contexts of a specification.
+dotnet_diagnostic.CA1062.severity = none # Validate arguments of public methods: nullable reference types already do that job.
+dotnet_diagnostic.CA1032.severity = none # Implement standard exception constructors: for the same reason as CA1064, our exceptions are made to help debugging, and each has the constructors it is thrown with.
+dotnet_diagnostic.CA1822.severity = none # Mark members as static: static is a design statement, not an optimization.
+dotnet_diagnostic.CA1716.severity = none # Identifiers should not match keywords of other languages: only C# consumes JAStudio's code.
+dotnet_diagnostic.CA1303.severity = none # Do not pass literals as localized parameters: nothing in JAStudio is localized.
+
+#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic 48b0b8be3ab64039aaa34625eb1c9f58)
+dotnet_diagnostic.CA1820.severity = none # Test for empty strings using string length: a nano-optimization, off for the reason CA1860 is.
+dotnet_diagnostic.CA1845.severity = none # Use span-based string.Concat: a nano-optimization, off for the reason CA1860 is.
+
+#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic 9f2330840e9d44539dec4f5e5525403b)
+dotnet_diagnostic.CA1826.severity = none # Do not use Enumerable methods on indexable collections: FirstOrDefault() reads better than indexing a list after checking its count, and the difference is a nano-optimization, off for the reason CA1860 is.
+
+#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic 4bf3f2593fad47b4a147d28488cbeaaf)
+dotnet_diagnostic.CA2225.severity = none # Operator overloads have named alternates: for languages with no operator overloading, and only C# consumes JAStudio's code.
+
+
+#OFF ONLY UNTIL FIXED. A rule that still has warnings in JAStudio goes here, with its count, only so that full-build.ps1,
+#which refuses any warning, lets work go on, as a newly raised analysis level's rules may. A haigent at a time fixes one
+#rule's warnings and deletes its line: .\dev_scripts\the-warnings-of-every-sproj.ps1 -Rule <rule> tells them, once the line
+#is gone. A rule that should stay off instead is Magnus's decision, with its reason, in a section above. None now (2026-12-09).
+
+
+[**.Specifications/**.cs]
+dotnet_diagnostic.CA2007.severity = none # A specification needs no ConfigureAwait on its awaits, as Compze's tests don't: its only caller is the test framework, which awaits it (Magnus, 2026-12-08).
+dotnet_diagnostic.CA1052.severity = none # BDD-style nested specification classes cannot be static in xUnit
+
+
+#UI code: code that runs on a thread with a synchronization context, and must come back to it after an await, which
+#ConfigureAwait(false) and caf() would leave (Magnus, 2026-12-08). Avalonia's windows, controls and view models, the
+#standalone JAStudio that runs them, and the card server's Blazor components, which run on their renderer's context.
+[src/JAStudio.UI/**.cs]
+dotnet_diagnostic.CA2007.severity = none # UI code must come back to its thread after an await: the comment above the section.
+
+[src/JAStudio.StandaloneHost/**.cs]
+dotnet_diagnostic.CA2007.severity = none # UI code must come back to its thread after an await: the comment above the section.
+
+[src/JAStudio.Web/Components/**.cs]
+dotnet_diagnostic.CA2007.severity = none # UI code must come back to its thread after an await: the comment above the section.

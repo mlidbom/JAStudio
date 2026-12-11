@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Gateway.Connections;
 using JAStudio.Mcp.Gateway.Headless;
@@ -39,7 +40,7 @@ static class Program
       builder.Services.AddTheGateway(TheSourceCheckoutIn(builder.Configuration), RunningJAStudios.OfThisUser)
              .WithStdioServerTransport();
 
-      await builder.Build().RunAsync();
+      await builder.Build().RunAsync().caf();
    }
 
    /// <summary>

@@ -8,15 +8,15 @@ namespace JAStudio.UI.ViewModels;
 public sealed partial class TeventsObservedOnTheUIThread
 {
    /// <summary>
-   /// Declares the observers of <see cref="TeventsObservedOnTheUIThread"/>, as Compze's <see cref="TeventObservationRegistrar"/> does, each called<br/>
+   /// Declares the observers of <see cref="TeventsObservedOnTheUIThread"/>, as Compze's <see cref="ITeventObservationRegistrar"/> does, each called<br/>
    /// on the UI thread. It exists only inside the callback it is handed to, as Compze's does.
    /// </summary>
    public sealed class Registrar
    {
       readonly TeventsObservedOnTheUIThread _observed;
-      readonly TeventObservationRegistrar _registrar;
+      readonly ITeventObservationRegistrar _registrar;
 
-      internal Registrar(TeventsObservedOnTheUIThread observed, TeventObservationRegistrar registrar)
+      internal Registrar(TeventsObservedOnTheUIThread observed, ITeventObservationRegistrar registrar)
       {
          _observed = observed;
          _registrar = registrar;
@@ -31,7 +31,7 @@ public sealed partial class TeventsObservedOnTheUIThread
 
       /// <summary>
       /// Observes each committed unit of work's tevents compatible with <typeparamref name="TTevent"/>, as one list in the order they were published,<br/>
-      /// with <paramref name="observer"/>, on the UI thread (<see cref="TeventObservationRegistrar.ForTeventsOfEachUnitOfWork{TTevent}(Action{IReadOnlyList{TTevent}, Compze.DependencyInjection.Abstractions.IScopeResolver})"/>).
+      /// with <paramref name="observer"/>, on the UI thread (<see cref="ITeventObservationRegistrar.ForTeventsOfEachUnitOfWork{TTevent}(Action{IReadOnlyList{TTevent}, Compze.DependencyInjection.Abstractions.IScopeResolver})"/>).
       /// </summary>
       public Registrar ForTeventsOfEachUnitOfWork<TTevent>(Action<IReadOnlyList<TTevent>> observer) where TTevent : ITevent
       {

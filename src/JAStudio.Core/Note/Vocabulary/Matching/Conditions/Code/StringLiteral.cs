@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.Linq;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 
@@ -30,5 +31,5 @@ static class StringLiteral
       char.GetUnicodeCategory(character) is UnicodeCategory.Control or UnicodeCategory.Format or UnicodeCategory.LineSeparator or UnicodeCategory.ParagraphSeparator;
 
    /// <summary><paramref name="text"/> as a C# verbatim string literal, such as <c>@"^よ.$"</c>, as a regular expression is written: only its quotes are doubled.</summary>
-   internal static string VerbatimOf(string text) => $"@\"{text.Replace("\"", "\"\"", StringComparison.Ordinal)}\"";
+   internal static string VerbatimOf(string text) => $"@\"{text.ReplaceOrdinal("\"", "\"\"")}\"";
 }

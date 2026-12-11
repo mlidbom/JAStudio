@@ -10,7 +10,7 @@ static class SentenceNoteConverter
    public static SentenceDto ToDto(SentenceNote note)
    {
       var config = note.Configuration.Configuration;
-      var parsingResult = note.GetParsingResult();
+      var parsingResult = note.ParsingResult;
 
       return new SentenceDto
              {
@@ -26,14 +26,14 @@ static class SentenceNoteConverter
                 SourceName = note.SourceName,
                 SourceData = note.SourceData.ToDto(),
                 ParsingCase = note.ParsingCase is {} parsingCase ? ParsingCaseDto.From(parsingCase) : null,
-                Tags = note.Tags.ToStringList(),
+                Tags = [.. note.Tags.ToStringList()],
              };
    }
 
    static SentenceConfigDto ToConfigurationDto(SentenceConfiguration config) =>
       new()
       {
-         HighlightedWords = config.HighlightedWords.ToList(),
+         HighlightedWords = [.. config.HighlightedWords],
          IncorrectMatches = [.. WordExclusion.InAFixedOrder(config.IncorrectMatches.Get()).Select(ToWordExclusionDto)],
          HiddenMatches = [.. WordExclusion.InAFixedOrder(config.HiddenMatches.Get()).Select(ToWordExclusionDto)],
       };
@@ -54,17 +54,7 @@ static class SentenceNoteConverter
              {
                 Sentence = result.Sentence,
                 ParserVersion = result.ParserVersion,
-                ParsedWords = result.ParsedWords.Select(ToParsedMatchDto).ToList(),
+                ParsedWords = [.. result.ParsedWords.Select(ParsedMatchDto.From)],
              };
    }
-
-   static ParsedMatchDto ToParsedMatchDto(ParsedMatch match) =>
-      new()
-      {
-         Variant = match.Variant,
-         StartIndex = match.StartIndex,
-         IsDisplayed = match.IsDisplayed,
-         ParsedForm = match.ParsedForm,
-         VocabId = match.VocabId?.Value,
-      };
 }

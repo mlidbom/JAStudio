@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Compze.Abstractions;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Internals.Logging;
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
-using Compze.Abstractions;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive.MemoryImageStateStore;
+using Compze.Threading.Tasks;
 using JAStudio.Core.LanguageServices.JamdictEx;
 using JAStudio.Core.Note.Search;
 using JAStudio.Core.Note.Search.TagProperties;
@@ -21,7 +21,9 @@ using JAStudio.Core.SysUtils.Threading;
 
 namespace JAStudio.Core.Note.Collection;
 
+#pragma warning disable CA1711 // "Collection" is the domain's word here: JAStudio's collection of notes, as Anki has its own, not a .NET collection (Magnus, 2026-12-09).
 public class JPCollection
+#pragma warning restore CA1711
 {
    public VocabCollection Vocab { get; }
    public KanjiCollection Kanji { get; }
@@ -45,6 +47,10 @@ public class JPCollection
    /// (<see cref="IDynamicTeventObservers"/>).
    /// </summary>
    public void InAUnitOfWork(Action<NoteUnitOfWork> work) => _unitsOfWork.Run(work);
+
+   /// <inheritdoc cref="InAUnitOfWork(Action{NoteUnitOfWork})"/>
+   /// <returns>What <paramref name="work"/> returned, such as a note it created.</returns>
+   public TResult InAUnitOfWork<TResult>(Func<NoteUnitOfWork, TResult> work) => _unitsOfWork.Run(work);
 
    /// <summary>The unit of work running on this thread (<see cref="InAUnitOfWork"/>). Fails when none is.</summary>
    internal NoteUnitOfWork TheRunningUnitOfWork => _unitsOfWork.Running;
@@ -76,7 +82,7 @@ public class JPCollection
    /// The notes, of every type, that match <paramref name="search"/>, found by checking every note in memory.<br/>
    /// They come in no particular order: whoever shows them sorts them.
    /// </summary>
-   public List<JPNote> NotesMatching(NoteCondition search) => [..AllNotes().Where(search.Matches)];
+   public IReadOnlyList<JPNote> NotesMatching(NoteCondition search) => [..AllNotes().Where(search.Matches)];
 
    /// <summary>The tag paths in use in the collection right now, for the tag condition's editor to offer. See <see cref="Search.TagProperties.TagPathsInUse"/>.</summary>
    public TagPathsInUse TagPathsInUse() => new(AllNotes());
@@ -88,7 +94,7 @@ public class JPCollection
    /// The notes, of every type, with a tag in <paramref name="branch"/>, which renaming or deleting the branch changes: of their own, or below <c>anki::</c>,<br/>
    /// of their study-notes in Anki, where renaming or deleting changes every Anki note with one (<see cref="AnkiTagChanges"/>).
    /// </summary>
-   public List<JPNote> NotesWithATagIn(TagBranch branch) => [..AllNotes().Where(note => note.AllTags.Any(branch.Contains))];
+   public IReadOnlyList<JPNote> NotesWithATagIn(TagBranch branch) => [..AllNotes().Where(note => note.AllTags.Any(branch.Contains))];
 
    /// <summary>The tag tree of the tags in the collection right now, with the number of notes in each branch, for browsing the tags.</summary>
    public TagTree TagTree() => new(AllNotes());
@@ -164,11 +170,11 @@ public class JPCollection
       _unitsOfWork = new NoteUnitsOfWork(resolver);
       DictLookup = new DictLookup(this);
       VocabNoteGeneratedData = new VocabNoteGeneratedData();
-      VocabNoteFactory = new VocabNoteFactory(DictLookup, this, noteServices);
+      VocabNoteFactory = new VocabNoteFactory(DictLookup, this);
 
-      Vocab = new VocabCollection(NoteServices, resolver, _unitsOfWork);
-      Kanji = new KanjiCollection(NoteServices, resolver, _unitsOfWork);
-      Sentences = new SentenceCollection(NoteServices, resolver, _unitsOfWork);
+      Vocab = new VocabCollection(resolver);
+      Kanji = new KanjiCollection(resolver);
+      Sentences = new SentenceCollection(resolver);
    }
 
    readonly Lazy<IMemoryImageStateStore> _store;
@@ -308,22 +314,22 @@ public class JPCollection
    {
       using var runner = NoteServices.TaskRunner.Current("=== Populating JAStudio data from file system ===");
 
-      var dictionaryLoad = TaskCE.RunAsync(() => runner.RunIndeterminate("Loading the dictionary", DictLookup.LoadTheDictionary));
+      var dictionaryLoad = Task.RunOnThreadPoolAsync(() => runner.RunIndeterminate("Loading the dictionary", DictLookup.LoadTheDictionary));
       var studyNoteIdsHeldWhenTheReadBegan = NoteServices.StudyNoteIds.Snapshot();
-      var studyNotesRead = TaskCE.RunAsync(() => runner.RunIndeterminate("Reading the study-notes from Anki", _studyNotesInTheSRS.ReadAll));
+      var studyNotesRead = Task.RunOnThreadPoolAsync(() => runner.RunIndeterminate("Reading the study-notes from Anki", _studyNotesInTheSRS.ReadAll));
       Task? mediaIndexBuild = null;
       try
       {
          return runner.RunIndeterminate("Loading the notes", () => _store.Value.LoadFromStorage(() =>
          {
             changeToTheCorpusCheckout();
-            mediaIndexBuild = TaskCE.RunAsync(() => _mediaFileIndex.Build());
+            mediaIndexBuild = Task.RunOnThreadPoolAsync(() => _mediaFileIndex.Build());
             runner.RunIndeterminate("Loading the shared-conditions", NoteServices.SharedConditions.Load);
          }));
       }
       finally
       {
-         Task.WaitAll(mediaIndexBuild ?? TaskCE.RunAsync(() => _mediaFileIndex.Build()), studyNotesRead, dictionaryLoad);
+         Task.WaitAll(mediaIndexBuild ?? Task.RunOnThreadPoolAsync(() => _mediaFileIndex.Build()), studyNotesRead, dictionaryLoad);
 
          runner.RunIndeterminate("Giving each note what Anki holds of its study-note", () => GiveEachNoteItsStudyNoteFrom(studyNotesRead.Result, studyNoteIdsHeldWhenTheReadBegan));
 

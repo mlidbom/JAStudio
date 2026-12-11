@@ -17,9 +17,9 @@ using JAStudio.UI.Views.Workspace;
 
 namespace JAStudio.UI.Menus;
 
-public class NoteContextMenu(TemporaryServiceCollection services)
+public class NoteContextMenu(TemporaryServiceLocator services)
 {
-   readonly TemporaryServiceCollection _services = services;
+   readonly TemporaryServiceLocator _services = services;
    readonly VocabNoteMenus _vocabNoteMenus = new(services);
    readonly KanjiNoteMenus _kanjiNoteMenus = new(services);
    readonly SentenceNoteMenus _sentenceNoteMenus = new(services);
@@ -29,7 +29,7 @@ public class NoteContextMenu(TemporaryServiceCollection services)
    /// The right-click menu for <paramref name="note"/>, the note being shown.<br/>
    /// With no note shown, it holds only the actions on the selected text and the clipboard text.
    /// </summary>
-   public List<SpecMenuItem> BuildContextMenuSpec(JPNote? note, string selection, string clipboard) =>
+   public IReadOnlyList<SpecMenuItem> BuildContextMenuSpec(JPNote? note, string selection, string clipboard) =>
       note switch
       {
          VocabNote vocab => BuildVocabContextMenuSpec(vocab.Id, selection, clipboard),
@@ -38,7 +38,7 @@ public class NoteContextMenu(TemporaryServiceCollection services)
          _ => BuildGenericContextMenuSpec(selection, clipboard)
       };
 
-   public List<SpecMenuItem> BuildVocabContextMenuSpec(EntityId vocabId, string selection, string clipboard)
+   public IReadOnlyList<SpecMenuItem> BuildVocabContextMenuSpec(EntityId vocabId, string selection, string clipboard)
    {
       var vocab = _services.CoreApp.Collection.Vocab.WithIdOrNone(vocabId);
       if(vocab == null)
@@ -59,7 +59,7 @@ public class NoteContextMenu(TemporaryServiceCollection services)
       return menuItems;
    }
 
-   public List<SpecMenuItem> BuildKanjiContextMenuSpec(EntityId kanjiId, string selection, string clipboard)
+   public IReadOnlyList<SpecMenuItem> BuildKanjiContextMenuSpec(EntityId kanjiId, string selection, string clipboard)
    {
       var kanji = _services.CoreApp.Collection.Kanji.WithIdOrNone(kanjiId);
       if(kanji == null)
@@ -80,7 +80,7 @@ public class NoteContextMenu(TemporaryServiceCollection services)
       return menuItems;
    }
 
-   public List<SpecMenuItem> BuildSentenceContextMenuSpec(EntityId sentenceId, string selection, string clipboard)
+   public IReadOnlyList<SpecMenuItem> BuildSentenceContextMenuSpec(EntityId sentenceId, string selection, string clipboard)
    {
       var sentence = _services.CoreApp.Collection.Sentences.WithIdOrNone(sentenceId);
       if(sentence == null)
@@ -101,7 +101,7 @@ public class NoteContextMenu(TemporaryServiceCollection services)
       return menuItems;
    }
 
-   public List<SpecMenuItem> BuildGenericContextMenuSpec(string selection, string clipboard)
+   public IReadOnlyList<SpecMenuItem> BuildGenericContextMenuSpec(string selection, string clipboard)
    {
       var menuItems = new List<SpecMenuItem>();
 
@@ -243,11 +243,11 @@ public class NoteContextMenu(TemporaryServiceCollection services)
    static async Task<ItsStudyNote?> WhatToDoWithTheAnkiNoteOfTheDeleted(JPNote note)
    {
       if(!note.HasAStudyNote())
-         return await ConfirmDialog.ShowAsync("Delete Note", $"Permanently delete \"{note.GetQuestion()}\" from JAStudio?") ? ItsStudyNote.IsKept : null;
+         return await ConfirmDialog.ShowAsync("Delete Note", $"Permanently delete \"{note.QuestionText}\" from JAStudio?") ? ItsStudyNote.IsKept : null;
 
       return await ChoiceDialog<ItsStudyNote>.ShowAsync(
                 "Delete Note",
-                $"Permanently delete \"{note.GetQuestion()}\" from JAStudio?\n\n"
+                $"Permanently delete \"{note.QuestionText}\" from JAStudio?\n\n"
                 + "It has an Anki note, which holds its cards and their review history. Keeping the Anki note keeps the history, and its cards will "
                 + "show that the note no longer exists in JAStudio. Deleting the Anki note too deletes the history, which can't be undone.",
                 [("Delete, keep the Anki note", ItsStudyNote.IsKept), ("Delete with the Anki note and its history", ItsStudyNote.IsDeleted)]);

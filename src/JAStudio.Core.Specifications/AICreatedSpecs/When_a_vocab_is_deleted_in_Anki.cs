@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -19,29 +18,30 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_vocab_is_deleted_in_Anki : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly VocabCollection _vocab;
-   readonly ITaggregateReference<VocabNote> _deletedInAnkiReference;
-   VocabNote _deletedInAnki => _deletedInAnkiReference.Current;
+   readonly VocabCollection _vocabCollection;
+   readonly INoteReference<VocabNote> _deletedInAnkiReference;
+   /// <remarks>review-naming: VocabDeletedInAnki was _deletedInAnki (Claude, 2026-12-09): DeletedInAnki alone does not say it is a vocab.</remarks>
+   VocabNote VocabDeletedInAnki => _deletedInAnkiReference.Current;
 
    public When_a_vocab_is_deleted_in_Anki()
    {
-      _vocab = GetService<VocabCollection>();
+      _vocabCollection = GetService<VocabCollection>();
       var idOfTheVocab = WithAStudyNote(CreateVocab("部屋", "room", "へや")).Id;
       GetService<JPCollection>().ReloadFromBackend();
-      _deletedInAnkiReference = (_vocab.WithIdOrNone(idOfTheVocab) ?? throw new InvalidOperationException("The vocab is gone.")).Reference();
-      _deletedInAnki.SetStudyingStatus(new CardStudyingStatus(GetService<StudyNoteIds>().RequiredStudyNoteIdOf(idOfTheVocab), CardTypes.Reading, isSuspended: false, NoteTypes.Vocab));
+      _deletedInAnkiReference = (_vocabCollection.WithIdOrNone(idOfTheVocab) ?? throw new InvalidOperationException("The vocab is gone.")).Reference();
+      VocabDeletedInAnki.SetStudyingStatus(new CardStudyingStatus(GetService<StudyNoteIds>().RequiredStudyNoteIdOf(idOfTheVocab), CardTypes.Reading, isSuspended: false, NoteTypes.Vocab));
 
-      GetService<PretendAnki>().DeleteTheStudyNoteOf(_deletedInAnki);
+      GetService<PretendAnki>().DeleteTheStudyNoteOf(VocabDeletedInAnki);
    }
 
-   [XF] public void until_the_next_sync_JAStudio_still_has_it_as_studied() => _deletedInAnki.IsStudying().Must().BeTrue();
+   [XF] public void until_the_next_sync_JAStudio_still_has_it_as_studied() => VocabDeletedInAnki.IsStudying().Must().BeTrue();
 
    public class after_the_next_sync : When_a_vocab_is_deleted_in_Anki
    {
       public after_the_next_sync() => GetService<SRSSync>().Run();
 
-      [XF] public void JAStudio_still_has_it() => _vocab.WithQuestion("部屋").Must().Contain(_deletedInAnki);
-      [XF] public void it_is_no_longer_studied() => _deletedInAnki.IsStudying().Must().BeFalse();
-      [XF] public void its_Anki_note_is_forgotten() => GetService<StudyNoteIds>().StudyNoteIdOf(_deletedInAnki.Id).HasValue.Must().BeFalse();
+      [XF] public void JAStudio_still_has_it() => _vocabCollection.WithQuestion("部屋").Must().Contain(VocabDeletedInAnki);
+      [XF] public void it_is_no_longer_studied() => VocabDeletedInAnki.IsStudying().Must().BeFalse();
+      [XF] public void its_Anki_note_is_forgotten() => GetService<StudyNoteIds>().StudyNoteIdOf(VocabDeletedInAnki.Id).HasValue.Must().BeFalse();
    }
 }

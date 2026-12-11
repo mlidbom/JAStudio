@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 using Compze.Abstractions;
+using Compze.Contracts;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Sentences;
 
@@ -12,15 +14,17 @@ namespace JAStudio.Core.Note.Sentences;
 /// </summary>
 public sealed class ParsingResult : IEquatable<ParsingResult>
 {
-   public List<ParsedMatch> ParsedWords { get; }
+   public IReadOnlyList<ParsedMatch> ParsedWords { get; }
    public string Sentence { get; }
    public string ParserVersion { get; }
 
-   internal ParsingResult(List<ParsedMatch> words, string sentence, string parserVersion)
+   internal ParsingResult(IReadOnlyList<ParsedMatch> words, string sentence, string parserVersion)
    {
       ParsedWords = words;
-      Sentence = sentence.Replace(StringExtensions.InvisibleSpace.ToString(), string.Empty);
+      Sentence = sentence.ReplaceOrdinal(StringExtensions.InvisibleSpace.ToString(), string.Empty);
       ParserVersion = parserVersion;
+      Contract.Argument.Assert(ParsedWords.All(it => it.LiesWithin(Sentence)),
+                               () => $"Every word of a parsing result lies within its sentence, {Sentence}, and these don't: {string.Join("; ", ParsedWords.Where(it => !it.LiesWithin(Sentence)))}");
    }
 
    internal HashSet<EntityId> MatchedVocabIds

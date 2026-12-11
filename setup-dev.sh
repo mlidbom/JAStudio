@@ -47,5 +47,5 @@ if [ "$SKIP_BUILD" = false ]; then
 fi
 
 echo "=== Setup complete ==="
-echo "To run .NET tests:    dotnet test JAStudio.slnx --verbosity quiet"
+echo "To run .NET tests:    pwsh ./dev_scripts/run-the-specifications.ps1"
 echo "To run Python tests:  source venv/bin/activate && pytest anki-addon/tests"

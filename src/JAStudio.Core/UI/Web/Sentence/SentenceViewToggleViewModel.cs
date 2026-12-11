@@ -44,7 +44,7 @@ public sealed class SentenceViewToggleViewModel
    SentenceViewToggleViewModel(ConfigurationValue<bool> toggle) => _toggle = toggle;
 
    /// <summary>The toggles that are on, in the order the configuration lists them.</summary>
-   public static List<SentenceViewToggleViewModel> TheOnesOnIn(JapaneseConfig config) =>
+   public static IReadOnlyList<SentenceViewToggleViewModel> TheOnesOnIn(JapaneseConfig config) =>
       [.. config.SentenceViewToggles.Where(it => it.Value).Select(it => new SentenceViewToggleViewModel(it))];
 
    /// <summary>The toggle's name in the configuration, such as <c>show_kanji_in_sentence_breakdown</c>, which the cards' styles colour it by.</summary>

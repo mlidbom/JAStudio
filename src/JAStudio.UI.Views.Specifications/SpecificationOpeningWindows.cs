@@ -35,7 +35,7 @@ public abstract class SpecificationOpeningWindows : SpecificationStartingWithAnE
 
    readonly List<Window> _openedWindows = [];
 
-   protected TemporaryServiceCollection Services => GetService<TemporaryServiceCollection>();
+   protected TemporaryServiceLocator Services => GetService<TemporaryServiceLocator>();
 
    /// <summary>Opens a window on the UI thread with <paramref name="open"/>, as the application does, and closes it when the specification ends.</summary>
    protected TWindow Open<TWindow>(Func<TWindow> open) where TWindow : Window

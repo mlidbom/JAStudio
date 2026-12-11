@@ -33,7 +33,7 @@ public class When_opening_the_vocab_depending_on_a_listed_shared_condition : Spe
       CreateVocab("ます", "polite ending", "ます").Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(followsAVerb)));
       CreateVocab("です", "polite copula", "です").Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(followsAVerb)));
 
-      _list = new SharedConditionsWindowViewModel(GetService<TemporaryServiceCollection>(), Workspace.Navigation.ShowNoteList);
+      _list = new SharedConditionsWindowViewModel(GetService<TemporaryServiceLocator>(), Workspace.Navigation.ShowNoteList);
    }
 
    private protected ListedSharedConditionViewModel Listed(string fullName) => _list.SharedConditions.Single(it => it.SharedCondition.FullName == fullName);

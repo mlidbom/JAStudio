@@ -13,6 +13,8 @@ using ModelContextProtocol.Protocol;
 
 // ReSharper disable InconsistentNaming
 
+#pragma warning disable CA1724 // A type may share its sname with a namespace, even another library's: a word already in use is no collision (Magnus, 2026-12-09).
+
 namespace JAStudio.Mcp.Specifications.Tools.Notes;
 
 /// <summary>Searches a collection of the kanji 行, the vocab 行く, and the sentences 明日学校に行く and 家に帰る.</summary>
@@ -51,7 +53,7 @@ public class When_searching_notes : McpServerSpecification
          _found.Notes.Select(it => it.NoteType).Must().SequenceEqual(["kanji", "sentence", "vocab"]);
 
       [XF] public void each_is_listed_with_its_answer() =>
-         _found.Notes.Select(it => it.Answer).Must().SequenceEqual([_kanji行.GetAnswer(), "I'll go to school tomorrow", _vocab行く.GetAnswer()]);
+         _found.Notes.Select(it => it.Answer).Must().SequenceEqual([_kanji行.AnswerText, "I'll go to school tomorrow", _vocab行く.AnswerText]);
 
       [XF] public void each_is_listed_with_its_id_which_get_note_takes() =>
          _found.Notes.Select(it => EntityId.Parse(it.Id)).Must().SequenceEqual([_kanji行.Id, _sentence明日学校に行く.Id, _vocab行く.Id]);

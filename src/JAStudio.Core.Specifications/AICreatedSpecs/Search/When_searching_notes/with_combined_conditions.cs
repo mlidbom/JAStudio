@@ -15,7 +15,7 @@ public class with_combined_conditions : NoteSearchSpecification
 {
    public class that_is_an_empty_search : with_combined_conditions
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public that_is_an_empty_search() => _found = QuestionsOfTheNotesFoundBy(ConditionGroup.AllOf());
 
       [XF] public void every_note_is_found() => _found.Must().SequenceEqual(InOrdinalOrder(SentenceAboutSchool, SentenceAboutHome, VocabToGo, KanjiGo));
@@ -23,7 +23,7 @@ public class with_combined_conditions : NoteSearchSpecification
 
    public class that_must_all_match : with_combined_conditions
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public that_must_all_match() => _found = QuestionsOfTheNotesFoundBy(
                                                   ConditionGroup.AllOf(
                                                      NoteProperties.Tags.Include("source::anime"),
@@ -34,7 +34,7 @@ public class with_combined_conditions : NoteSearchSpecification
 
    public class of_which_any_may_match : with_combined_conditions
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public of_which_any_may_match() => _found = QuestionsOfTheNotesFoundBy(
                                                      ConditionGroup.AnyOf(
                                                         NoteProperties.NoteType.Is<KanjiNote>(),
@@ -45,7 +45,7 @@ public class with_combined_conditions : NoteSearchSpecification
 
    public class with_a_negated_condition : with_combined_conditions
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public with_a_negated_condition() => _found = QuestionsOfTheNotesFoundBy(ConditionGroup.Not(NoteProperties.Tags.Include("source::anime")));
 
       [XF] public void the_notes_not_matching_it_are_found() => _found.Must().SequenceEqual(InOrdinalOrder(VocabToGo, KanjiGo));
@@ -53,7 +53,7 @@ public class with_combined_conditions : NoteSearchSpecification
 
    public class with_groups_nested_in_groups : with_combined_conditions
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public with_groups_nested_in_groups() => _found = QuestionsOfTheNotesFoundBy(
                                                            ConditionGroup.AllOf(
                                                               NoteProperties.Tags.Include("source"),
@@ -67,7 +67,7 @@ public class with_combined_conditions : NoteSearchSpecification
 
    public class with_an_empty_group_among_conditions_of_which_any_may_match : with_combined_conditions
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public with_an_empty_group_among_conditions_of_which_any_may_match() => _found = QuestionsOfTheNotesFoundBy(
                                                                                           ConditionGroup.AnyOf(
                                                                                              NoteProperties.NoteType.Is<KanjiNote>(),
@@ -78,7 +78,7 @@ public class with_combined_conditions : NoteSearchSpecification
 
    public class with_the_negation_of_an_empty_group : with_combined_conditions
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public with_the_negation_of_an_empty_group() => _found = QuestionsOfTheNotesFoundBy(
                                                                   ConditionGroup.AllOf(
                                                                      NoteProperties.NoteType.Is<SentenceNote>(),

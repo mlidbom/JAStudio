@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Compze.Internals.Logging;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
@@ -45,7 +46,7 @@ class TaskRunnerScope : ITaskProgressRunner
       ScopeViewModel = scopeViewModel;
    }
 
-   public List<TOutput> RunBatch<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
+   public IReadOnlyList<TOutput> RunBatch<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
    {
       var taskLogEntry = new TaskLogEntry(message);
       LogEntry.AddChild(taskLogEntry);
@@ -65,12 +66,12 @@ class TaskRunnerScope : ITaskProgressRunner
       return result;
    }
 
-   public async Task<List<TOutput>> RunBatchAsync<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threadCount)
+   public async Task<IReadOnlyList<TOutput>> RunBatchAsync<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threadCount)
    {
       var taskLogEntry = new TaskLogEntry($"(async) {message}");
       LogEntry.AddChild(taskLogEntry);
       using var runner = _taskRunner.CreateRunner(ScopeViewModel, message, _visible, _allowCancel);
-      var result = await runner.RunBatchAsync(items, processItem, message, threadCount);
+      var result = await runner.RunBatchAsync(items, processItem, message, threadCount).caf();
       taskLogEntry.MarkCompleted();
       return result;
    }
@@ -80,7 +81,7 @@ class TaskRunnerScope : ITaskProgressRunner
       var taskLogEntry = new TaskLogEntry($"(async) {message}");
       LogEntry.AddChild(taskLogEntry);
       using var runner = _taskRunner.CreateRunner(ScopeViewModel, message, _visible, _allowCancel);
-      var result = await runner.RunIndeterminateAsync(message, action);
+      var result = await runner.RunIndeterminateAsync(message, action).caf();
       taskLogEntry.MarkCompleted();
       return result;
    }

@@ -1,7 +1,6 @@
 using System;
 using System.Threading;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -20,12 +19,17 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.UI.Web;
 /// </summary>
 public class When_a_page_shows_a_sentence_with_a_study_note : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly JPCollection Collection;
-   protected readonly ITaggregateReference<SentenceNote> TheShownSentenceReference;
+   protected JPCollection Collection { get; }
+   protected INoteReference<SentenceNote> TheShownSentenceReference { get; }
    protected SentenceNote TheShownSentence => TheShownSentenceReference.Current;
-   protected readonly ITaggregateReference<SentenceNote> TheOtherSentenceReference;
+   protected INoteReference<SentenceNote> TheOtherSentenceReference { get; }
    protected SentenceNote TheOtherSentence => TheOtherSentenceReference.Current;
-   protected readonly IDisposable ThePagesObservationOfTheChanges;
+   /// <summary>
+   /// The page's observation of the changes that outdate it, which <see cref="Dispose"/> ends. A field behind <see cref="ThePagesObservationOfTheChanges"/>,<br/>
+   /// not an auto-property, since the analyzer's check that a class disposes what it owns (CA2213) sees only fields.
+   /// </summary>
+   readonly IDisposable _thePagesObservationOfTheChanges;
+   protected IDisposable ThePagesObservationOfTheChanges => _thePagesObservationOfTheChanges;
    int _timesThePageWasOutdated;
 
    /// <summary>How many times the page was outdated, once every tevent published so far has been observed.</summary>
@@ -46,7 +50,13 @@ public class When_a_page_shows_a_sentence_with_a_study_note : SpecificationStart
       Collection.ReloadFromBackend();
       TheShownSentenceReference = (Collection.Sentences.WithIdOrNone(shownSentenceId) ?? throw new InvalidOperationException("The shown sentence is gone.")).Reference();
       TheOtherSentenceReference = (Collection.Sentences.WithIdOrNone(otherSentenceId) ?? throw new InvalidOperationException("The other sentence is gone.")).Reference();
-      ThePagesObservationOfTheChanges = GetService<ChangesThatOutdateNotePages>().Observe(TheShownSentence.Id, () => Interlocked.Increment(ref _timesThePageWasOutdated));
+      _thePagesObservationOfTheChanges = GetService<ChangesThatOutdateNotePages>().Observe(TheShownSentence.Id, () => Interlocked.Increment(ref _timesThePageWasOutdated));
+   }
+
+   public override void Dispose()
+   {
+      _thePagesObservationOfTheChanges.Dispose();
+      base.Dispose();
    }
 
    public class and_nothing_changes : When_a_page_shows_a_sentence_with_a_study_note

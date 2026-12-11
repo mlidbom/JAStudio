@@ -1,4 +1,4 @@
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 using System.Collections.Generic;
 
 namespace JAStudio.Core.LanguageServices.Parsing.Tokenizing.PreProcessingStage;

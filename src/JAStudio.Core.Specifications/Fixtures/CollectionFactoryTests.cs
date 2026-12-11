@@ -18,8 +18,8 @@ public class CollectionFactoryTests : SpecificationUsingACollection
       var kanjiAll = GetService<KanjiCollection>().All();
       var savedKanji = kanjiAll.Select(kanji =>
                                           new KanjiSpec(
-                                             kanji.GetQuestion(),
-                                             kanji.GetAnswer(),
+                                             kanji.QuestionText,
+                                             kanji.AnswerText,
                                              KanjiReadingsNotation.Of(kanji.Readings.On),
                                              KanjiReadingsNotation.Of(kanji.Readings.Kun)
                                           )
@@ -31,8 +31,8 @@ public class CollectionFactoryTests : SpecificationUsingACollection
    [Fact]
    public void VocabAddedCorrectly()
    {
-      var expectedVocab = ParsingCasesFolder.Corpus.ReadTheVocab(GetService<NoteSerializer>()).Select(it => (it.Id, it.GetQuestion())).ToHashSet();
-      var savedVocab = GetService<VocabCollection>().All().Select(it => (it.Id, it.GetQuestion())).ToHashSet();
+      var expectedVocab = ParsingCasesFolder.Corpus.ReadTheVocab(GetService<NoteSerializer>()).Select(it => (it.Id, it.QuestionText)).ToHashSet();
+      var savedVocab = GetService<VocabCollection>().All().Select(it => (it.Id, it.QuestionText)).ToHashSet();
 
       Assert.Equal(expectedVocab, savedVocab);
    }
@@ -47,7 +47,7 @@ public class CollectionFactoryTests : SpecificationUsingACollection
       var savedSentences = sentencesAll
                           .Select(sentence => new SentenceSpec(
                                      sentence.Question.WithoutInvisibleSpace(),
-                                     sentence.GetAnswer()
+                                     sentence.AnswerText
                                   ))
                           .ToList();
 

@@ -11,7 +11,7 @@ partial class ReadingsMappingsDialog : Window
    // ReSharper disable once UnusedMember.Global
    public ReadingsMappingsDialog() {}
 
-   public ReadingsMappingsDialog(Core.TemporaryServiceCollection services)
+   public ReadingsMappingsDialog(Core.TemporaryServiceLocator services)
    {
       InitializeComponent();
       DataContext = new ReadingsMappingsDialogViewModel(this, services);

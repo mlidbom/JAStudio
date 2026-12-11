@@ -84,7 +84,7 @@ public sealed class ReservoirReport
                       Invariant($"{lacking.Count:N0} vocab have fewer than {SentencesWantedForAVocab} sentences in the corpus and some in the reservoir."));
       _folder.TableWithTheRestInAFile("vocab-the-corpus-lacks-sentences-for",
                                       ["Vocab", "Corpus", "Reservoir", "Works", "Examples"],
-                                      [.. lacking.Select(it => new[] { it.Vocab.GetQuestion(), Invariant($"{it.Corpus}"), Invariant($"{it.Reservoir.Count:N0}"), Invariant($"{it.Reservoir.Works}"), Examples(it.Reservoir) })]);
+                                      [.. lacking.Select(it => new[] { it.Vocab.QuestionText, Invariant($"{it.Corpus}"), Invariant($"{it.Reservoir.Count:N0}"), Invariant($"{it.Reservoir.Works}"), Examples(it.Reservoir) })]);
    }
 
    void WriteTheRejectionsOnlyTheReservoirHas()
@@ -119,10 +119,10 @@ public sealed class ReservoirReport
                       Invariant($"{decidingNothing.Count:N0} reject nothing, in the corpus or the reservoir: they decide nothing yet. All conditions, with their counts, are in `match-conditions-at-work.tsv`."));
       _folder.Table(["Vocab", "Condition that rejects nothing", "Corpus sentences matching", "Reservoir sentences matching"],
                     decidingNothing.Take(ReportFolder.RowsInTheMarkdown)
-                                   .Select(it => new[] { it.Vocab.GetQuestion(), Invariant($"{it.Condition}").ReplaceLineEndings(" "), Invariant($"{_corpus.SentencesMatching(NoteIdOf(it.Vocab))}"), Invariant($"{_measures.SentencesMatching(it.Vocab).Count}") }));
+                                   .Select(it => new[] { it.Vocab.QuestionText, Invariant($"{it.Condition}").ReplaceLineEndings(" "), Invariant($"{_corpus.SentencesMatching(NoteIdOf(it.Vocab))}"), Invariant($"{_measures.SentencesMatching(it.Vocab).Count}") }));
       _folder.TabSeparatedFile("match-conditions-at-work",
                                ["Vocab", "Condition", "Rejections in the corpus", "Rejections in the reservoir", "Examples"],
-                               conditions.Select(it => new[] { it.Vocab.GetQuestion(), it.Reason.ReplaceLineEndings(" "), Invariant($"{it.Corpus}"), Invariant($"{it.Reservoir.Count}"), Examples(it.Reservoir) }));
+                               conditions.Select(it => new[] { it.Vocab.QuestionText, it.Reason.ReplaceLineEndings(" "), Invariant($"{it.Corpus}"), Invariant($"{it.Reservoir.Count}"), Examples(it.Reservoir) }));
    }
 
    /// <summary>

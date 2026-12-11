@@ -47,10 +47,10 @@ public class KanjiNoteReadings : TeventiveComponent<KanjiNote, INoteTevent, Note
    };
 
    /// <summary>The kana of every reading: the on readings, then the kun readings, then the nanori readings.</summary>
-   public List<string> AllKana() => [.. On.AllKana(), .. Kun.AllKana(), .. Nanori.AllKana()];
+   public IReadOnlyList<string> AllKana() => [.. On.AllKana(), .. Kun.AllKana(), .. Nanori.AllKana()];
 
    /// <summary>The kana of the primary readings: the on readings', then the kun readings', then the nanori readings'.</summary>
-   public List<string> PrimaryKana() => [.. On.PrimaryKana(), .. Kun.PrimaryKana(), .. Nanori.PrimaryKana()];
+   public IReadOnlyList<string> PrimaryKana() => [.. On.PrimaryKana(), .. Kun.PrimaryKana(), .. Nanori.PrimaryKana()];
 
    internal KanjiReadingsDto ToDto() => new() { On = On.ToDto(), Kun = Kun.ToDto(), Nanori = Nanori.ToDto() };
 }

@@ -40,6 +40,7 @@ snapshot_vocab.json
 # the hold a running JAStudio has on the corpus checkout
 /user-files/
 /corpus.lock
+/corpus.lock.holder
 
 /.idea/.idea.JAStudio/.idea/.name
 

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Internals.Logging;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.SystemCE.ReactiveCE;
 using JAStudio.Core.SysUtils.Threading;
 using JAStudio.Core.TaskRunners;
 

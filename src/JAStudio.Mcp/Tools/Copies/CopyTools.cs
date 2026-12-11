@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Compze.SystemCE;
 using JAStudio.Core.Note.Collection;
 using ModelContextProtocol.Server;
 
@@ -32,7 +33,7 @@ public partial class CopyTools
                             .GroupBy(it => it.Field)
                             .Select(field => new AFieldACopyLoses(field.Key,
                                                                   field.Select(it => it.Note).Distinct().Count(),
-                                                                  $"{field.First().Note.GetQuestion()}: {field.First().Difference}"))
+                                                                  $"{field.First().Note.QuestionText}: {field.First().Difference}"))
                             .OrderByDescending(it => it.Notes)
                             .ToList();
 
@@ -42,7 +43,7 @@ public partial class CopyTools
    /// <summary>The path of the field a difference names, the text before its first <c>": "</c>, with each position in a list left out, as <c>[]</c>.</summary>
    static string TheFieldOf(string difference)
    {
-      var endOfThePath = difference.IndexOf(": ", System.StringComparison.Ordinal);
+      var endOfThePath = difference.IndexOfOrdinal(": ");
       return APositionInAList().Replace(endOfThePath < 0 ? difference : difference[..endOfThePath], "[]");
    }
 

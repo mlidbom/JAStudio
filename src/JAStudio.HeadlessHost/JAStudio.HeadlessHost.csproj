@@ -25,7 +25,7 @@
    <ItemGroup>
       <PackageReference Include="Compze.DependencyInjection" />
       <PackageReference Include="Compze.DependencyInjection.Microsoft" />
-      <PackageReference Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" />
+      <PackageReference Include="Compze.SystemCE" />
       <PackageReference Include="Microsoft.Playwright" />
    </ItemGroup>
 

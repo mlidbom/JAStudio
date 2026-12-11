@@ -147,10 +147,16 @@ public abstract record ConditionGroup<TSubject> : Condition<TSubject>, IConditio
             : [condition.WithTheDefinitionWrittenOutOf(sharedCondition).AsAConditionOn<TSubject>()];
    }
 
-   bool IConditionGroup.HoldsTheConditionsOf(Condition condition) =>
+   /// <inheritdoc/>
+   /// <remarks>review:matching: public, though internal in <see cref="IConditionGroup"/>, so that CA1033 could be on: only a public member implements an<br/>
+   /// interface member implicitly, and the group can't be sealed (Claude, 2026-12-09).</remarks>
+   public bool HoldsTheConditionsOf(Condition condition) =>
       condition is ConditionGroup<TSubject> group && IsOfTheSameKindAs(group) && Conditions.IndexesOfConditionsMeaningTheSameAsEachOf(group.Conditions) is not null;
 
-   IEnumerable<Condition> IConditionGroup.CombinationsOfSomeOfItsConditions()
+   /// <inheritdoc/>
+   /// <remarks>review:matching: public, though internal in <see cref="IConditionGroup"/>, so that CA1033 could be on: only a public member implements an<br/>
+   /// interface member implicitly, and the group can't be sealed (Claude, 2026-12-09).</remarks>
+   public IEnumerable<Condition> CombinationsOfSomeOfItsConditions()
    {
       //review:matching: the combinations were made in SharedConditionCandidates, each from a bit mask, by removing the group's conditions the mask left
       //   out one at a time with WithoutConditionAt. A group makes the groups of its kind, so it makes these too, from its conditions' subsets.

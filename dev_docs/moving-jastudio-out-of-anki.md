@@ -196,8 +196,9 @@ is for would be data on the tommand, and its handler talks to the right one. Mag
 has distinct advantages, and dogfooding it is good practice and and testing and real world API form drivers, but is not
 set in stone in any way."
 
-JAStudio doesn't reference Compze.Tessaging today. Claude's view: the move out of Anki doesn't depend on the choice,
-since the renamed seam works as interfaces first.
+JAStudio.Core uses Compze.Tessaging's in-process tessage bus, for the tevents of the notes and the configuration, and
+none of its transports (2026-12-05). Claude's view: the move out of Anki doesn't depend on the choice, since the renamed
+seam works as interfaces first.
 
 **For the move out of Anki it's interfaces** (Magnus, 2026-11-15, on Claude's recommendation: "Interfaces should work
 fine for this."). Tommands can replace them later, one group of functions at a time.
@@ -898,7 +899,8 @@ the code, as below. The add-on's hooks don't use it yet: they still ask JAStudio
    - *Correction: no token.* The card server takes none: its pages, and its requests for card pages' links, are open to
      any process on this computer. A token on the new requests alone would guard nothing the pages don't show.
    - *Which JAStudio is the primary one is a hold on a file,* which the system lets go of however the process ends
-     (`ExclusiveHoldOnAFile`, as `CorpusCheckoutLock` holds a corpus checkout). A JAStudio stopped in the debugger
+     (`ExclusiveHoldOnAFile` then, Compze's `IProcessLock` since 2026-12-09, as `CorpusCheckoutLock` holds a corpus
+     checkout). A JAStudio stopped in the debugger
      is then never taken for one that runs.
 2. **The requests are endpoints on the card server, under `/anki/`, naming notes by JAStudio's ids:** the id
    `jas_note_id` holds, never Anki's. So they work for a JAStudio that hasn't read the study-notes, and with several.

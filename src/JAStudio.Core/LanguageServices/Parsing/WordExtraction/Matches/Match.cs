@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ namespace JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches;
 public abstract class Match
 {
    /// <summary>The requirements every match must meet to be valid, whether to a vocab or to a dictionary entry.</summary>
-   protected static readonly List<Func<MatchInspector, FailedMatchRequirement?>> MatchPrimaryValidityRequirements =
+   protected static readonly ImmutableArray<Func<MatchInspector, FailedMatchRequirement?>> MatchPrimaryValidityRequirements =
    [
       ForbidsIsConfiguredIncorrect.ApplyTo,
       ForbidsDictionaryInflectionSurfaceWithBase.ApplyTo,
@@ -23,7 +24,7 @@ public abstract class Match
    ];
 
    /// <summary>The requirements every valid match must meet to be displayed that don't depend on which other matches are displayed.</summary>
-   protected static readonly List<Func<MatchInspector, FailedMatchRequirement?>> MatchStaticDisplayRequirements =
+   protected static readonly ImmutableArray<Func<MatchInspector, FailedMatchRequirement?>> MatchStaticDisplayRequirements =
    [
       ForbidsIsConfiguredHidden.ApplyTo,
       ForbidsConfiguredToHideAllCompounds.ApplyTo
@@ -37,7 +38,7 @@ public abstract class Match
    bool? _isValidCache;
    int? _startIndexCache;
    bool? _staticDisplayRequirementsFulfilledCache;
-   List<MatchRequirement>? _displayRequirementsCache;
+   IReadOnlyList<MatchRequirement>? _displayRequirementsCache;
 
    protected Match(CandidateWordVariant wordVariant)
    {
@@ -45,7 +46,7 @@ public abstract class Match
       Inspector = new MatchInspector(this);
    }
 
-   protected virtual List<MatchRequirement> DynamicDisplayRequirements
+   protected virtual IReadOnlyList<MatchRequirement> DynamicDisplayRequirements
    {
       get
       {
@@ -63,7 +64,7 @@ public abstract class Match
       }
    }
 
-   protected virtual List<FailedMatchRequirement> CreatePrimaryValidityFailures()
+   protected virtual IReadOnlyList<FailedMatchRequirement> CreatePrimaryValidityFailures()
    {
       return MatchPrimaryValidityRequirements
             .Select(requirement => requirement(Inspector))
@@ -78,7 +79,7 @@ public abstract class Match
    /// Whether none of <paramref name="requirements"/> fails for the match <paramref name="inspector"/> inspects. Allocates nothing: parsing checks<br/>
    /// requirements millions of times a pass, and a LINQ chain allocated a delegate and an iterator for each check (2026-11-12).
    /// </summary>
-   protected static bool NoneFail<TInspector>(List<Func<TInspector, FailedMatchRequirement?>> requirements, TInspector inspector)
+   protected static bool NoneFail<TInspector>(ImmutableArray<Func<TInspector, FailedMatchRequirement?>> requirements, TInspector inspector)
    {
       foreach(var requirement in requirements)
       {
@@ -90,9 +91,9 @@ public abstract class Match
 
    protected virtual bool IsInterdependentlyValid() => true;
 
-   protected virtual List<FailedMatchRequirement> CreateInterdependentValidityFailures() => [];
+   protected virtual IReadOnlyList<FailedMatchRequirement> CreateInterdependentValidityFailures() => [];
 
-   protected virtual List<FailedMatchRequirement> CreateStaticDisplayRequirementFailures()
+   protected virtual IReadOnlyList<FailedMatchRequirement> CreateStaticDisplayRequirementFailures()
    {
       return MatchStaticDisplayRequirements
             .Select(requirement => requirement(Inspector))
@@ -119,7 +120,7 @@ public abstract class Match
    protected virtual IEnumerable<MatchRequirement?> CreateDynamicDisplayRequirements() => [];
 
    public abstract string Answer { get; }
-   public abstract List<string> Readings { get; }
+   public abstract IReadOnlyList<string> Readings { get; }
    public virtual string TokenizedForm => Variant.Form;
    public virtual string MatchForm => TokenizedForm;
    public virtual string ParsedForm => TokenizedForm;
@@ -186,6 +187,13 @@ public abstract class Match
 
    protected virtual int StartIndexInternal() => Variant.StartIndex;
 
+   /// <summary>
+   /// Where the match ends in the sentence: where its <see cref="Word"/> does (<see cref="CandidateWord.EndIndex"/>). Not where <see cref="ParsedForm"/><br/>
+   /// would end, from <see cref="StartIndex"/>: the parsed form isn't what the sentence has when the word is matched by its dictionary form, as 食べ<br/>
+   /// is by 食べる, or shown as its vocab's question, as で下さい is as んでください.
+   /// </summary>
+   public int EndIndex => Word.EndIndex;
+
    public bool IsValidForDisplay =>
       IsValid &&
       StaticDisplayRequirementsFulfilled &&
@@ -206,13 +214,13 @@ public abstract class Match
    bool SurfaceIsSeeminglyValidSingleToken => Word.HasSeeminglyValidSingleToken;
    public bool IsShadowed => Word.IsShadowed;
 
-   public virtual List<string> FailureReasons =>
+   public virtual IReadOnlyList<string> FailureReasons =>
       !IsValid
          ? CreatePrimaryValidityFailures().Select(r => r.FailureReason).Concat(
             CreateInterdependentValidityFailures().Select(r => r.FailureReason)).ToList()
          : [];
 
-   public List<string> HidingReasons =>
+   public IReadOnlyList<string> HidingReasons =>
       DynamicDisplayRequirements
         .Where(requirement => !requirement.IsFulfilled)
         .Select(requirement => requirement.FailureReason)

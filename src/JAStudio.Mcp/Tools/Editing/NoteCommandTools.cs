@@ -53,7 +53,7 @@ public class NoteCommandTools
 
       commandOfTheNote.Run(text);
 
-      return new NoteCommandRun(note.Note.GetQuestion(),
+      return new NoteCommandRun(note.Note.QuestionText,
                                 commandOfTheNote.Name,
                                 valuesBefore.ChangesTo(NoteFieldValues.Of(note)),
                                 [.. _collection.Vocab.All().Where(it => !vocabBefore.Contains(it)).Select(NoteSummary.Of)]);

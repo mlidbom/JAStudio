@@ -25,7 +25,7 @@ public class When_the_tokenizer_gives_a_word_of_any_inflection_type_its_dictiona
    /// </summary>
    static readonly IReadOnlyList<string[]> FeaturesOfEveryWord = ReadTheFeaturesOfEveryWord();
 
-   readonly MeCabTokenizer _tokenizer = MeCabTokenizer.GetInstance();
+   readonly MeCabTokenizer _tokenizer = MeCabTokenizer.Instance;
 
    [XF] public void JAStudio_knows_every_inflection_type_in_the_dictionary() =>
       FeaturesOfEveryWord.Select(it => it[4]).Distinct().Where(it => !UniDicInflectionTypes.IsKnown(it)).Must().BeEmpty();

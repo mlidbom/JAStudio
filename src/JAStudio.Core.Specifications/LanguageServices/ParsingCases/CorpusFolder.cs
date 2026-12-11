@@ -1,12 +1,13 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Compze.SystemCE;
 using Compze.Teventive.MemoryImageStateStore.Testing;
+using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
 using JAStudio.Core.SysUtils.IO;
-using System;
-using JAStudio.Core.Note.Sentences;
 using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
@@ -61,7 +62,7 @@ public sealed class CorpusFolder(DirectoryInfo folder)
    [
       .. SentencesFolder.TheFilesInPathOrder("*.json")
                         .Select(file => File.ReadAllText(file.FullName))
-                        .Where(json => json.Contains("\"ParsingCase\"", StringComparison.Ordinal))
+                        .Where(json => json.ContainsOrdinal("\"ParsingCase\""))
                         .Select(serializer.DeserializeSentence)
                         .Where(it => it.ParsingCase != null)
    ];

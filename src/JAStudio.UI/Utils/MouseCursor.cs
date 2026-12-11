@@ -12,6 +12,7 @@ namespace JAStudio.UI.Utils;
 static class MouseCursor
 {
    [DllImport("user32.dll", SetLastError = true)]
+   [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
    [return: MarshalAs(UnmanagedType.Bool)]
    static extern bool GetCursorPos(out Point lpPoint);
 

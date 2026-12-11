@@ -1,6 +1,5 @@
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core;
 using JAStudio.Core.Note;
@@ -23,20 +22,23 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
+   /// <remarks>review-naming: SentenceAboutHome and SentenceAboutSchool are the sentences' questions, yet their snames claim to be the sentences,<br/>
+   /// so the note is <see cref="TheSentenceAboutHome"/>. TheQuestionOfTheSentenceAboutHome would tell the truth (Claude, 2026-12-09).</remarks>
    const string SentenceAboutHome = "家に帰る";
    const string SentenceAboutSchool = "学校に行く";
 
-   readonly ITaggregateReference<SentenceNote> _sentenceAboutHomeReference;
-   SentenceNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
+   readonly INoteReference<SentenceNote> _sentenceAboutHomeReference;
+   /// <remarks>review-naming: TheSentenceAboutHome was _sentenceAboutHome (Claude, 2026-12-09): the constant <see cref="SentenceAboutHome"/> is its question. When_syncing_with_the_spaced_repetition_system calls its sentence about home TheSentenceAboutHome too.</remarks>
+   SentenceNote TheSentenceAboutHome => _sentenceAboutHomeReference.Current;
 
    public When_the_workspace_is_left()
    {
       _sentenceAboutHomeReference = CreateTaggedSentence(SentenceAboutHome).Reference();
       var sentenceAboutSchool = CreateTaggedSentence(SentenceAboutSchool);
-      Workspace.OpenNote(_sentenceAboutHome);
+      Workspace.OpenNote(TheSentenceAboutHome);
       Workspace.OpenNote(sentenceAboutSchool);
       Workspace.Navigation.Search.AddCondition(NoteProperties.Tags.Include("source::anime"));
-      Workspace.Navigation.ShowNoteList(new NoteList("Sentences about going", [_sentenceAboutHome, sentenceAboutSchool]));
+      Workspace.Navigation.ShowNoteList(new NoteList("Sentences about going", [TheSentenceAboutHome, sentenceAboutSchool]));
       Workspace.IsEditorSectionOpen = true;
       Workspace.EditorSectionWidth = 600;
       Workspace.Navigation.Width = 350;
@@ -53,7 +55,7 @@ public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGener
    /// <summary>A new workspace, as after a restart, and then the notes loaded, as when Anki opens its profile, once the workspace has observed the load.</summary>
    private protected WorkspaceViewModel OpenedAgainAfterARestart()
    {
-      var openedAgain = new WorkspaceViewModel(GetService<TemporaryServiceCollection>());
+      var openedAgain = new WorkspaceViewModel(GetService<TemporaryServiceLocator>());
       GetService<JPCollection>().ReloadFromBackend();
       WaitUntilEveryTeventPublishedHasBeenObserved();
       return openedAgain;
@@ -81,7 +83,7 @@ public class When_the_workspace_is_left : SpecificationUsingAWorkspace, IAIGener
 
       public and_a_note_in_a_tab_is_deleted_before_it_is_opened_again_after_a_restart()
       {
-         GetService<JPCollection>().Delete(_sentenceAboutHome, ItsStudyNote.IsDeleted);
+         GetService<JPCollection>().Delete(TheSentenceAboutHome, ItsStudyNote.IsDeleted);
          _openedAgain = OpenedAgainAfterARestart();
       }
 

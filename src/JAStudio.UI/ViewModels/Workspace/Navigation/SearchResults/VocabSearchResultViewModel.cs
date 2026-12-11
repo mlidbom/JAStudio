@@ -9,5 +9,5 @@ sealed class VocabSearchResultViewModel(VocabNote vocab) : SearchResultViewModel
    VocabNote Vocab => (VocabNote)Note;
 
    /// <summary>The vocab's readings, separated by commas.</summary>
-   public string Readings => string.Join(", ", Vocab.GetReadings());
+   public string Readings => string.Join(", ", Vocab.Readings);
 }

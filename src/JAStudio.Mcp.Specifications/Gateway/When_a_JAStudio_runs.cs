@@ -3,6 +3,7 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Mcp.Discovery;
 using ModelContextProtocol;
+using Compze.SystemCE;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming
@@ -57,7 +58,7 @@ public class When_a_JAStudio_runs : GatewaySpecification
          [XF] public void its_tools_are_withdrawn() => ToolsOfferedUnder(ItsName).Must().BeEmpty();
 
          [XF] public void it_is_listed_as_connected_to_but_not_running() =>
-            ReportOfTheRunningJAStudios().Must().Satisfy(it => it.Contains("Connected to, but not running now:") && it.Contains($"- {ItsName}: the standalone JAStudio"));
+            ReportOfTheRunningJAStudios().Must().Satisfy(it => it.ContainsOrdinal("Connected to, but not running now:") && it.ContainsOrdinal($"- {ItsName}: the standalone JAStudio"));
 
          public class and_runs_again : and_the_JAStudio_stops
          {

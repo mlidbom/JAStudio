@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using JAStudio.Core.Note.Collection;
@@ -24,15 +23,15 @@ public record ParsedWordsChange(
 
    /// <summary>Compares the parsed words of <paramref name="before"/> with those of <paramref name="after"/>, naming each vocab by its question in <paramref name="collection"/>.</summary>
    public static ParsedWordsChange Between(ParsingResult before, ParsingResult after, JPCollection collection) =>
-      Between(before.ParsedWords, after.ParsedWords, collection);
+      Between([.. before.ParsedWords.Select(it => ParsedWordReported.Of(it, collection))], [.. after.ParsedWords.Select(it => ParsedWordReported.Of(it, collection))]);
 
-   /// <summary>Compares the parsed words <paramref name="before"/> with those <paramref name="after"/>, naming each vocab by its question in <paramref name="collection"/>.</summary>
-   public static ParsedWordsChange Between(IReadOnlyList<ParsedMatch> before, IReadOnlyList<ParsedMatch> after, JPCollection collection)
+   /// <summary>Compares the parsed words <paramref name="before"/> with those <paramref name="after"/>.</summary>
+   public static ParsedWordsChange Between(IReadOnlyList<ParsedWordReported> before, IReadOnlyList<ParsedWordReported> after)
    {
       var wordsOnlyAfter = WordsWithoutAnEqualWordIn(after, before);
       var wordsOnlyBefore = WordsWithoutAnEqualWordIn(before, after);
 
-      var displayChanges = new List<ParsedMatch>();
+      var displayChanges = new List<ParsedWordReported>();
       foreach(var word in wordsOnlyAfter.ToList())
       {
          var sameWordDisplayedOtherwise = wordsOnlyBefore.FirstOrDefault(it => SameWord(it) == SameWord(word));
@@ -48,14 +47,14 @@ public record ParsedWordsChange(
                                    Reported(displayChanges.Where(it => it.IsDisplayed)),
                                    Reported(displayChanges.Where(it => !it.IsDisplayed)));
 
-      List<ParsedWordReported> Reported(IEnumerable<ParsedMatch> words) => [.. words.OrderBy(it => it.StartIndex).Select(it => ParsedWordReported.Of(it, collection))];
+      static List<ParsedWordReported> Reported(IEnumerable<ParsedWordReported> words) => [.. words.OrderBy(it => it.StartIndex)];
    }
 
    /// <summary>The words of <paramref name="words"/> that no word of <paramref name="otherWords"/> equals, displayed or not alike, each word of <paramref name="otherWords"/> equaling at most one.</summary>
-   static List<ParsedMatch> WordsWithoutAnEqualWordIn(IEnumerable<ParsedMatch> words, IEnumerable<ParsedMatch> otherWords)
+   static List<ParsedWordReported> WordsWithoutAnEqualWordIn(IEnumerable<ParsedWordReported> words, IEnumerable<ParsedWordReported> otherWords)
    {
       var otherWordsNotYetEqualed = otherWords.ToList();
-      var wordsWithoutAnEqual = new List<ParsedMatch>();
+      var wordsWithoutAnEqual = new List<ParsedWordReported>();
       foreach(var word in words)
       {
          var indexOfAnEqualWord = otherWordsNotYetEqualed.FindIndex(it => SameWord(it) == SameWord(word) && it.IsDisplayed == word.IsDisplayed);
@@ -66,5 +65,5 @@ public record ParsedWordsChange(
       return wordsWithoutAnEqual;
    }
 
-   static (string Form, int StartIndex, string Variant, Guid? VocabId) SameWord(ParsedMatch word) => (word.ParsedForm, word.StartIndex, word.Variant, word.VocabId?.Value);
+   static (string Form, int StartIndex, string Variant, string? VocabId) SameWord(ParsedWordReported word) => (word.Form, word.StartIndex, word.Variant, word.VocabId);
 }

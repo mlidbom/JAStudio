@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using JAStudio.Core.SysUtils.IO;
+using Compze.Threading.Interprocess;
 
 namespace JAStudio.Anki.ThePrimaryJAStudio;
 
@@ -14,10 +14,10 @@ namespace JAStudio.Anki.ThePrimaryJAStudio;
 /// </remarks>
 public sealed class BeingThePrimaryJAStudio : IDisposable
 {
-   readonly ExclusiveHoldOnAFile _hold;
+   readonly IProcessLockHold _hold;
    readonly FileInfo _accessFile;
 
-   internal BeingThePrimaryJAStudio(ExclusiveHoldOnAFile hold, FileInfo accessFile)
+   internal BeingThePrimaryJAStudio(IProcessLockHold hold, FileInfo accessFile)
    {
       _hold = hold;
       _accessFile = accessFile;

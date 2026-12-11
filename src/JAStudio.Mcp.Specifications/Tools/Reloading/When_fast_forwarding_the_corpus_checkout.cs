@@ -21,19 +21,19 @@ namespace JAStudio.Mcp.Specifications.Tools.Reloading;
 public abstract class When_fast_forwarding_the_corpus_checkout : CorpusRepositorySpecification
 {
    const string BranchAhead = "ahead";
-   protected readonly string _commitBefore;
-   protected readonly string _commitAhead;
-   protected readonly VocabNote _vocab来る;
+   protected string CommitBefore { get; }
+   protected string CommitOfTheBranchAhead { get; }
+   protected VocabNote Vocab来る { get; }
 
    protected When_fast_forwarding_the_corpus_checkout()
    {
       var vocab行く = CreateVocab("行く", "to go", "いく");
-      _vocab来る = CreateVocab("来る", "to come", "くる");
-      _commitBefore = CommitEverything();
+      Vocab来る = CreateVocab("来る", "to come", "くる");
+      CommitBefore = CommitEverything();
 
       Git("checkout", "--quiet", "-b", BranchAhead);
       Write(FileOf(vocab行く), TheFileOf(vocab行く, withTheAnswer: "to walk"));
-      _commitAhead = CommitEverything("行く changed");
+      CommitOfTheBranchAhead = CommitEverything("行く changed");
       Git("checkout", "--quiet", "-");
    }
 
@@ -58,9 +58,9 @@ public abstract class When_fast_forwarding_the_corpus_checkout : CorpusRepositor
 
       public to_a_branch_ahead_of_the_checkouts_head() => _result = ResultOf<FastForwardResult>(FastForwardTo(BranchAhead));
 
-      [XF] public void the_checkout_is_at_the_commit_of_the_branch() => HeadCommit().Must().Be(_commitAhead);
-      [XF] public void the_commit_before_is_reported() => _result.CommitBefore.Must().Be(_commitBefore);
-      [XF] public void the_commit_after_is_reported() => _result.CommitAfter.Must().Be(_commitAhead);
+      [XF] public void the_checkout_is_at_the_commit_of_the_branch() => HeadCommit().Must().Be(CommitOfTheBranchAhead);
+      [XF] public void the_commit_before_is_reported() => _result.CommitBefore.Must().Be(CommitBefore);
+      [XF] public void the_commit_after_is_reported() => _result.CommitAfter.Must().Be(CommitOfTheBranchAhead);
       [XF] public void the_vocab_whose_file_changed_is_the_one_note_listed() => _result.ChangedNotes.Vocab.Notes.Select(it => it.Question).Must().SequenceEqual(["行く"]);
    }
 
@@ -75,7 +75,7 @@ public abstract class When_fast_forwarding_the_corpus_checkout : CorpusRepositor
          var otherClone = new DirectoryInfo(Path.Combine(GetService<IEnvironmentPaths>().SourceCheckoutDir, "another-corpus-clone"));
          Git("clone", "--quiet", ".", otherClone.FullName);
          Git("-C", otherClone.FullName, "checkout", "--quiet", "--detach");
-         File.WriteAllText(Path.Combine(otherClone.FullName, Path.GetRelativePath(GetService<IEnvironmentPaths>().CorpusCheckoutDir, FileOf(_vocab来る).FullName)), TheFileOf(_vocab来る, withTheAnswer: "to arrive"));
+         File.WriteAllText(Path.Combine(otherClone.FullName, Path.GetRelativePath(GetService<IEnvironmentPaths>().CorpusCheckoutDir, FileOf(Vocab来る).FullName)), TheFileOf(Vocab来る, withTheAnswer: "to arrive"));
          Git("-C", otherClone.FullName, "-c", "user.name=Specification", "-c", "user.email=specification@localhost", "commit", "--quiet", "--all", "--message", "来る changed");
          _commitInTheOtherClone = Git("-C", otherClone.FullName, "rev-parse", "HEAD").Trim();
 
@@ -94,7 +94,7 @@ public abstract class When_fast_forwarding_the_corpus_checkout : CorpusRepositor
 
       public to_a_branch_that_is_not_ahead_of_the_checkouts_head()
       {
-         Write(FileOf(_vocab来る), TheFileOf(_vocab来る, withTheAnswer: "to arrive"));
+         Write(FileOf(Vocab来る), TheFileOf(Vocab来る, withTheAnswer: "to arrive"));
          _commitOfTheCheckout = CommitEverything("来る changed");
 
          _result = FastForwardTo(BranchAhead);

@@ -20,9 +20,7 @@ class DictionaryProvider
    {
       var old = _instance;
       _instance = null;
-      //refactor: this catch swallows every exception Dispose throws, with no evidence of one that isn't a bug. Delete it, and catch only an
-      //   exception seen in real use, if one turns up.
-      try { old?._db.Dispose(); } catch { /* Connection may already be closed */ }
+      old?._db.Dispose();
    });
 
    readonly JMDictDatabase _db;
@@ -40,14 +38,14 @@ class DictionaryProvider
       LoadAllForms();
    }
 
-   public List<DictEntry> LookupWord(string word) =>
+   public IReadOnlyList<DictEntry> LookupWord(string word) =>
       _db.LookupWord(word).Select(DictEntry.FromWord).ToList();
 
-   public List<DictEntry> LookupName(string word) =>
+   public IReadOnlyList<DictEntry> LookupName(string word) =>
       _db.LookupName(word).Select(DictEntry.FromName).ToList();
 
-   public HashSet<string> AllWordForms { get; private set; } = null!;
-   public HashSet<string> AllNameForms { get; private set; } = null!;
+   public IReadOnlySet<string> AllWordForms { get; private set; } = null!;
+   public IReadOnlySet<string> AllNameForms { get; private set; } = null!;
 
    /// <summary><see cref="AllWordForms"/> in order, for telling whether any word form starts with a text.</summary>
    public FormsInOrder WordFormsInOrder { get; private set; } = null!;

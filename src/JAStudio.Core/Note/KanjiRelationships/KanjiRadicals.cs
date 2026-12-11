@@ -31,7 +31,7 @@ public class KanjiRadicals
    public bool Contains(string radical) => All.Contains(radical);
 
    /// <summary>The notes of the radicals that the collection has, in the radicals' order, each as often as the kanji has it.</summary>
-   public List<KanjiNote> Notes() => [.. All.Select(_kanji.Services.Collection.Kanji.WithKanji).OfType<KanjiNote>()];
+   public IReadOnlyList<KanjiNote> Notes() => [.. All.Select(_kanji.Services.Collection.Kanji.WithKanji).OfType<KanjiNote>()];
 
    /// <summary>Adds <paramref name="radical"/> after the others, even when the kanji has it already, unless it's the kanji itself.</summary>
    public void Add(string radical)

@@ -14,7 +14,7 @@ static class KanjiIndexes
 {
    /// <summary>Declares the kanji's indexes for the memory image state store being composed.</summary>
    public static void DeclareIn(MemoryImageStateStoreBuilder store) => store
-     .Index<KanjiNote, Question>(kanji => [new Question(kanji.GetQuestion())])
+     .Index<KanjiNote, Question>(kanji => [new Question(kanji.QuestionText)])
      .Index<KanjiNote, Radical>(kanji => kanji.Radicals.All.Distinct().Select(radical => new Radical(radical)))
      .Index<KanjiNote, Reading>(kanji => kanji.Readings.AllKana().Distinct().Select(reading => new Reading(reading)));
 

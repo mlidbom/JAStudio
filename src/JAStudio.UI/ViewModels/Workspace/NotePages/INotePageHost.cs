@@ -14,7 +14,7 @@ interface INotePageHost
    void OpenNoteInBackgroundTab(EntityId note);
 
    /// <summary>The right-click menu for the page's note, for the <paramref name="selection"/> right-clicked: the same one Anki shows for it.</summary>
-   List<SpecMenuItem> NoteContextMenuSpec(string selection, string clipboard);
+   IReadOnlyList<SpecMenuItem> NoteContextMenuSpec(string selection, string clipboard);
 
    /// <summary>
    /// Does what <paramref name="keyGesture"/>, pressed on the page, does: r plays the page's note's audio again, and any other key runs the note view<br/>

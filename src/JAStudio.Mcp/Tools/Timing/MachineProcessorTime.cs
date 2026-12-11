@@ -32,6 +32,7 @@ static class MachineProcessorTime
    /// in the kernel (the idle time included), and in user mode.
    /// </summary>
    [DllImport("kernel32.dll", SetLastError = true)]
+   [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
    [return: MarshalAs(UnmanagedType.Bool)]
    static extern bool GetSystemTimes(out long idleTime, out long kernelTime, out long userTime);
 }

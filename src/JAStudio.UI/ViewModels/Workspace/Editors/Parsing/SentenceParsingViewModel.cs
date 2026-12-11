@@ -21,14 +21,14 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors.Parsing;
 /// <remarks>It reads the sentence and the settings as they are when it's made and whenever it's refreshed.</remarks>
 sealed partial class SentenceParsingViewModel : ObservableObject
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly Func<SentenceNote> _currentSentence;
    readonly INotePageHost _tab;
 
    /// <param name="services">The application's services.</param>
    /// <param name="currentSentence">Finds the sentence, as the collection holds it now.</param>
    /// <param name="tab">The workspace tab showing the sentence, which shows the notes the menus open.</param>
-   public SentenceParsingViewModel(TemporaryServiceCollection services, Func<SentenceNote> currentSentence, INotePageHost tab)
+   public SentenceParsingViewModel(TemporaryServiceLocator services, Func<SentenceNote> currentSentence, INotePageHost tab)
    {
       _services = services;
       _currentSentence = currentSentence;

@@ -13,13 +13,13 @@
                         <AudioPlayButton Audio="vocab.PreferredAudio" />
                         <NoteLink Note="vocab">
                             <span class="question clipboard">@vocab.Question.DisambiguationName</span>
-                            @{ var readings = string.Join(", ", vocab.GetReadings()); }
-                            @if(ShowReadings && readings != vocab.GetQuestion())
+                            @{ var readings = string.Join(", ", vocab.Readings); }
+                            @if(ShowReadings && readings != vocab.QuestionText)
                             {
                                 <span class="clipboard vocabReading">@readings</span>
                             }
                             @((MarkupString)vocab.MetaData.MetaTagsHtml(noSentenceStatistics: NoSentenceStatistics))
-                            <span class="meaning"> @((MarkupString)vocab.GetAnswer())</span>
+                            <span class="meaning"> @((MarkupString)vocab.AnswerText)</span>
                         </NoteLink>
                     </div>
                 }
@@ -29,7 +29,7 @@
 }
 
 @code {
-    [Parameter, EditorRequired] public List<VocabNote> Vocabs { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<VocabNote> Vocabs { get; set; } = [];
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter, EditorRequired] public string CssClass { get; set; } = "";
     [Parameter] public bool ShowReadings { get; set; } = true;

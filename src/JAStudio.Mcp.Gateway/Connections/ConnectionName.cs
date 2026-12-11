@@ -3,6 +3,8 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.SystemCE;
+using Compze.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 
 namespace JAStudio.Mcp.Gateway.Connections;
@@ -24,7 +26,7 @@ sealed partial record ConnectionName
    /// of its folder instead of the branch's.
    /// </summary>
    public static async Task<ConnectionName> ForAsync(RunningJAStudio jastudio, CancellationToken cancellationToken) =>
-      new(AsPartOfAToolsName($"{jastudio.Host}-{await WhatTheCodeIsCalledAsync(jastudio.SourceCheckout, cancellationToken)}"));
+      new(AsPartOfAToolsName($"{jastudio.Host}-{await WhatTheCodeIsCalledAsync(jastudio.SourceCheckout, cancellationToken).caf()}"));
 
    /// <summary>Parses <paramref name="name"/>, a name Claude gave, such as <c>standalone-main</c>.</summary>
    public static ConnectionName Parse(string name) =>
@@ -46,7 +48,7 @@ sealed partial record ConnectionName
    {
       if(!IsAGitCheckout(sourceCheckout)) return sourceCheckout.Name;
 
-      var branch = (await ChildProcesses.RunToCompletionAsync(new CommandLine("git", ["branch", "--show-current"]), sourceCheckout, cancellationToken)).Trim();
+      var branch = (await ChildProcesses.RunToCompletionAsync(new CommandLine("git", ["branch", "--show-current"]), sourceCheckout, cancellationToken).caf()).Trim();
       return branch.Length > 0 ? branch : sourceCheckout.Name;
    }
 
@@ -54,7 +56,7 @@ sealed partial record ConnectionName
    static bool IsAGitCheckout(DirectoryInfo folder) => Path.Exists(Path.Combine(folder.FullName, ".git"));
 
    /// <summary><paramref name="name"/> in lower case, with every run of characters a tool's name can't have, such as <c>/</c> in a branch's name, as one <c>-</c>.</summary>
-   static string AsPartOfAToolsName(string name) => CharactersAToolsNameCannotHave().Replace(name.ToLowerInvariant(), "-");
+   static string AsPartOfAToolsName(string name) => CharactersAToolsNameCannotHave().Replace(name.ToLowerInvariantIntentional(), "-");
 
    [GeneratedRegex("[^a-z0-9_-]+")]
    private static partial Regex CharactersAToolsNameCannotHave();

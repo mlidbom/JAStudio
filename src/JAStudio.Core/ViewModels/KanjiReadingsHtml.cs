@@ -12,7 +12,7 @@ namespace JAStudio.Core.ViewModels;
 public static class KanjiReadingsHtml
 {
    /// <summary>Each of the <paramref name="readings"/> as HTML, in order.</summary>
-   public static List<string> Of(KanjiReadingList readings) => [.. readings.All().Select(it => Of(it, readings.Kind))];
+   public static IReadOnlyList<string> Of(KanjiReadingList readings) => [.. readings.All().Select(it => Of(it, readings.Kind))];
 
    /// <summary>All of the <paramref name="readings"/> as HTML, separated by commas.</summary>
    public static string Listed(KanjiReadingList readings) => string.Join(", ", Of(readings));

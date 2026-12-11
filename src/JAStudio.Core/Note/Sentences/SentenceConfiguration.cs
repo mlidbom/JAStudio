@@ -24,12 +24,12 @@ public class SentenceConfiguration
    /// </summary>
    public bool Highlights(Match match) => HighlightedWords.Contains(match.ExclusionForm);
 
-   public static SentenceConfiguration FromIncorrectMatches(List<WordExclusion> incorrectMatches) => FromValues([], incorrectMatches, []);
+   public static SentenceConfiguration FromIncorrectMatches(IEnumerable<WordExclusion> incorrectMatches) => FromValues([], incorrectMatches, []);
 
    public static SentenceConfiguration FromValues(
-      List<string> highlighted,
-      List<WordExclusion> incorrectMatches,
-      List<WordExclusion> hiddenMatches)
+      IReadOnlyList<string> highlighted,
+      IEnumerable<WordExclusion> incorrectMatches,
+      IEnumerable<WordExclusion> hiddenMatches)
    {
       return new SentenceConfiguration(
          highlighted,

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Must;
+using Compze.SystemCE;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -41,12 +42,12 @@ public class When_every_note_of_a_collection_is_kept_in_the_corpus_note_files : 
       _notes.Select(it => it.GetType().Name).Distinct().Order().Must().SequenceEqual([nameof(KanjiNote), nameof(SentenceNote), nameof(VocabNote)]);
 
    [XF] public void each_notes_file_holds_exactly_what_JAStudio_writes_of_it() =>
-      _notes.Where(it => TheStoredFileOf(it) != _serializer.Serialize(it)).Select(it => it.GetQuestion()).Must().BeEmpty();
+      _notes.Where(it => TheStoredFileOf(it) != _serializer.Serialize(it)).Select(it => it.QuestionText).Must().BeEmpty();
 
    [XF] public void the_notes_folders_hold_a_file_for_each_note_and_no_other() =>
       GetService<IFileSystemInMemory>().Paths.Count(IsInAFolderOfNotes).Must().Be(_notes.Count);
 
-   bool IsInAFolderOfNotes(string path) => CorpusNoteFiles.NoteFolders.Any(it => path.StartsWith(Path.Combine(_noteFiles.CorpusCheckout.FullName, it) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase));
+   bool IsInAFolderOfNotes(string path) => CorpusNoteFiles.NoteFolders.Any(it => path.StartsWithOrdinalIgnoreCase(Path.Combine(_noteFiles.CorpusCheckout.FullName, it) + Path.DirectorySeparatorChar));
 
    public class loading_the_collection_again_from_the_files : When_every_note_of_a_collection_is_kept_in_the_corpus_note_files
    {

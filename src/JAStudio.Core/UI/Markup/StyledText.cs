@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 using HtmlAgilityPack;
 
 namespace JAStudio.Core.UI.Markup;
@@ -67,7 +68,7 @@ public sealed class StyledText
 
       void AddTheElement(HtmlNode element, TextStyle style)
       {
-         var name = element.Name.ToLowerInvariant();
+         var name = element.Name; // HtmlAgilityPack gives an element's name in lower case, however the markup writes it.
          if(ElementsShowingNoText.Contains(name)) return;
 
          if(name == "br")
@@ -105,10 +106,10 @@ public sealed class StyledText
       {
          if(text.Length == 0) return;
 
-         if(_theNextTextStartsANewLine && _runs.Count > 0 && !_runs[^1].Text.EndsWith(LineBreak))
+         if(_theNextTextStartsANewLine && _runs.Count > 0 && !_runs[^1].Text.EndsWithOrdinal(LineBreak))
             Append(LineBreak.ToString(), TextStyle.Plain);
          _theNextTextStartsANewLine = false;
-         Append(text.Replace("\r", ""), style);
+         Append(text.ReplaceOrdinal("\r", ""), style);
       }
 
       void Append(string text, TextStyle style)

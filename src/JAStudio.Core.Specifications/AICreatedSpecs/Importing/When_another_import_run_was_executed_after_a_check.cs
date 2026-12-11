@@ -15,7 +15,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Importing;
 public class When_another_import_run_was_executed_after_a_check : ImportingSpecification, IAIGeneratedSpec
 {
    readonly RawNote _sentenceCard;
-   protected readonly ImportRun SecondRun;
+   protected ImportRun SecondRun { get; }
 
    public When_another_import_run_was_executed_after_a_check()
    {

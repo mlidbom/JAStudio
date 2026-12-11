@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using JAStudio.Core.Note.Vocabulary.Tevents;
 
@@ -43,7 +44,7 @@ public class VocabYieldToSurface
    internal void Apply(IReadOnlyList<string> surfaces) => Surfaces = surfaces;
 
    /// <summary>The surfaces as the corpus stores them.</summary>
-   internal List<string> ToDto() => [.. Surfaces];
+   internal ImmutableArray<string> ToDto() => [.. Surfaces];
 
    void SetTheSurfaces(IEnumerable<string> surfaces) =>
       _vocab.PublishIfTheListChanged(Surfaces, InTheOrderTheCorpusStoresThem(surfaces), static it => new VocabTevent.MatchingConfiguration.YieldToSurfaceUpdated(it));

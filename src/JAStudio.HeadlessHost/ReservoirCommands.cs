@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using Compze.DependencyInjection;
@@ -173,7 +174,7 @@ static class ReservoirCommands
       Console.WriteLine("Measuring the reservoir...");
       var measures = ReservoirMeasures.Of(reservoir);
       var sentencesInTheCorpus = collection.Sentences.All().Count;
-      foreach(var sentencesForEachWord in values.Value("sentences-for-each-word").Split(',').Select(it => int.Parse(it.Trim())))
+      foreach(var sentencesForEachWord in values.Value("sentences-for-each-word").Split(',').Select(it => int.Parse(it.Trim(), CultureInfo.InvariantCulture)))
       {
          var watch = Stopwatch.StartNew();
          var picks = SentencesWorthTakingIn.PickedFrom(reservoir, measures, corpus, wantedForEach(sentencesForEachWord), int.MaxValue);

@@ -30,7 +30,7 @@ class PreProcessingStage
    }
 
    /// <summary>The tokens JAStudio's analysis works with, made from the tokenizer's <paramref name="tokens"/>, which stay as they are.</summary>
-   public List<AnalysisToken> PreProcess(List<MeCabToken> tokens) => tokens.SelectMany(PreProcessToken).ToList();
+   public IReadOnlyList<AnalysisToken> PreProcess(IEnumerable<MeCabToken> tokens) => tokens.SelectMany(PreProcessToken).ToList();
 
    List<AnalysisToken> PreProcessToken(MeCabToken token)
    {

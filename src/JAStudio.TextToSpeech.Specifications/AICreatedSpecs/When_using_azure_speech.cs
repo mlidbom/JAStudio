@@ -15,7 +15,7 @@ using static Compze.Must.MustActions;
 namespace JAStudio.TextToSpeech.Specifications.AICreatedSpecs;
 
 /// <summary>Azure Speech as a tts-provider, with a key for the <c>swedencentral</c> region, against a fake of its web service.</summary>
-public class When_using_azure_speech : IAIGeneratedSpec
+public class When_using_azure_speech : IAIGeneratedSpec, IDisposable
 {
    const string Key = "the-key";
    static readonly XNamespace Ssml = "http://www.w3.org/2001/10/synthesis";
@@ -24,6 +24,8 @@ public class When_using_azure_speech : IAIGeneratedSpec
    readonly AzureSpeechProvider _azure;
 
    public When_using_azure_speech() => _azure = new AzureSpeechProvider(new AzureSpeechSettings { Key = Key, Region = "swedencentral" }, _service.Client);
+
+   public void Dispose() => _service.Dispose();
 
    public class listing_the_japanese_voices : When_using_azure_speech
    {
@@ -81,7 +83,7 @@ public class When_using_azure_speech : IAIGeneratedSpec
       [XF] public void the_ssml_names_the_voice() =>
          (TheVoiceInTheSsmlSent().Attribute("name") ?? throw new InvalidOperationException("The SSML's voice has no name.")).Value.Must().Be("ja-JP-DaichiNeural");
       [XF] public void the_ssml_holds_the_text_as_text_rather_than_as_markup() => TheVoiceInTheSsmlSent().Value.Must().Be(Text);
-      [XF] public void the_speech_is_the_audio_the_service_answered_with() => _speech.Mp3.Must().SequenceEqual(TheAudio);
+      [XF] public void the_speech_is_the_audio_the_service_answered_with() => _speech.Mp3.ToArray().Must().SequenceEqual(TheAudio);
       [XF] public void the_speech_knows_its_text_and_voice() => (_speech.Text, _speech.Voice.Name).Must().Be((Text, "ja-JP-DaichiNeural"));
    }
 

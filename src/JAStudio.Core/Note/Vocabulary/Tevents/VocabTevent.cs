@@ -7,6 +7,8 @@ using JAStudio.Core.Note.Vocabulary.Matching;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Storage.Dto;
 
+#pragma warning disable CA1724 // A type may share its sname with a namespace, even another library's: a word already in use is no collision (Magnus, 2026-12-09).
+
 namespace JAStudio.Core.Note.Vocabulary.Tevents;
 
 public abstract class VocabTevent : NoteTevent, IVocabTevent

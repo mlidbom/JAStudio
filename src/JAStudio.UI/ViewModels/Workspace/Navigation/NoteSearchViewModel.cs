@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
+using Compze.Threading.Tasks;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -46,7 +46,7 @@ partial class NoteSearchViewModel : ObservableObject
    readonly EditableSearch _search = new();
    int _searchesStarted;
 
-   public NoteSearchViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services)
+   public NoteSearchViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services)
    {
       _collection = services.CoreApp.Collection;
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
@@ -258,7 +258,7 @@ partial class NoteSearchViewModel : ObservableObject
 
       IsSearching = true;
       StatusText = "Searching...";
-      var found = await TaskCE.RunAsync(() => NotesFoundBy(search));
+      var found = await Task.RunOnThreadPoolAsync(() => NotesFoundBy(search));
       if(ALaterSearchHasStarted(thisSearch)) return;
 
       showTheNotesFound(found);

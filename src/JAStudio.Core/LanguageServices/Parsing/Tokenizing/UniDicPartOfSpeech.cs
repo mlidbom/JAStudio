@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 
 // ReSharper disable MemberHidesStaticFromOuterClass
 // ReSharper disable UnusedMember.Global
@@ -98,9 +99,9 @@ public class UniDicPartOfSpeech
    public override string ToString() =>
       string.Concat(
          "1:" + KanaUtils.PadToLength(Level1.Japanese, 5),
-         "2:" + KanaUtils.PadToLength(Level2.Japanese.Replace("*", ""), 6),
-         "3:" + KanaUtils.PadToLength(Level3.Japanese.Replace("*", ""), 6),
-         "4:" + KanaUtils.PadToLength(Level4.Japanese.Replace("*", ""), 6)
+         "2:" + KanaUtils.PadToLength(Level2.Japanese.ReplaceOrdinal("*", ""), 6),
+         "3:" + KanaUtils.PadToLength(Level3.Japanese.ReplaceOrdinal("*", ""), 6),
+         "4:" + KanaUtils.PadToLength(Level4.Japanese.ReplaceOrdinal("*", ""), 6)
       );
 
    static void AddDescription(PartOfSpeechDescription desc)
@@ -202,7 +203,9 @@ public static class UniDicPartsOfSpeech
       public static readonly UniDicPartOfSpeech Numeral = UniDicPartOfSpeech.AddFullPartOfSpeech("名詞", "数詞");
       public static readonly UniDicPartOfSpeech AuxiliaryVerbStem = UniDicPartOfSpeech.AddFullPartOfSpeech("名詞", "助動詞語幹");
 
+#pragma warning disable CA1724 // A type may share its sname with a namespace, even another library's: a word already in use is no collision (Magnus, 2026-12-09).
       public static class Common
+#pragma warning restore CA1724
       {
          public static readonly UniDicPartOfSpeech General = UniDicPartOfSpeech.AddFullPartOfSpeech("名詞", "普通名詞", "一般");
          public static readonly UniDicPartOfSpeech SuruVerb = UniDicPartOfSpeech.AddFullPartOfSpeech("名詞", "普通名詞", "サ変可能");

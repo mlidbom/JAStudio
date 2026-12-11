@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Tagging;
 
@@ -34,7 +35,7 @@ public sealed class TagBranchRename
             return whyNot;
          if(renamedPath.Equals(branch.Path, StringComparison.Ordinal))
             return "Type the new name.";
-         if(renamedPath.Equals(branch.Path, StringComparison.OrdinalIgnoreCase))
+         if(renamedPath.EqualsOrdinalIgnoreCase(branch.Path))
             return "Only the case differs, and tags ignore case, so the tag can't be renamed this way.";
          if(branch.Contains(renamedPath))
             return "A tag can't be moved below itself.";
@@ -87,7 +88,7 @@ public sealed class TagBranchRename
    }
 
    static string? WhyItCannotBeALevel(string typedLevel) =>
-      typedLevel.Contains(Tag.LevelSeparator)
+      typedLevel.ContainsOrdinal(Tag.LevelSeparator)
          ? $"A level can't contain {Tag.LevelSeparator}. Rename with parents moves a tag below other tags."
          : Tag.WhyItIsNotWellFormed(typedLevel);
 }

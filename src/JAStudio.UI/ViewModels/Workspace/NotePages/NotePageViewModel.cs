@@ -29,7 +29,7 @@ abstract class NotePageViewModel
    /// the same one Anki shows for it, for the <paramref name="selection"/> right-clicked, the text selected there or else the whole text, and the<br/>
    /// <paramref name="clipboard"/>'s text.
    /// </summary>
-   public List<SpecMenuItem> NoteContextMenuSpec(string selection, string clipboard) => _host.NoteContextMenuSpec(selection, clipboard);
+   public IReadOnlyList<SpecMenuItem> NoteContextMenuSpec(string selection, string clipboard) => _host.NoteContextMenuSpec(selection, clipboard);
 
    /// <summary>
    /// The right-click menu of <paramref name="element"/>, an element of the page, such as a sentence's breakdown entry: its own items, then its note's<br/>

@@ -1,7 +1,7 @@
-using Compze.Internals.SystemCE;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Dictionary;
 
@@ -30,8 +30,8 @@ public sealed class DictEntry
           source.Kanjis.Select(k => new WordKanji(k.Text, k.Priorities)).ToList(),
           source.Translations.Select(t => new WordSense(t.Transcriptions, [], [])).ToList());
 
-   public List<string> KanaFormsText() => KanaForms.Select(it => it.Text).ToList();
-   public List<string> KanjiFormsText() => KanjiForms.Select(it => it.Text).ToList();
+   public IReadOnlyList<string> KanaFormsText() => KanaForms.Select(it => it.Text).ToList();
+   public IReadOnlyList<string> KanjiFormsText() => KanjiForms.Select(it => it.Text).ToList();
 
    public bool IsKanaOnly() =>
       KanjiForms.Count == 0 || Senses.Any(sense => sense.Miscellanea.Contains("word usually written using kana alone"));
@@ -75,7 +75,7 @@ public sealed class DictEntry
       {
          var sense = Senses[senseIndex];
          var partsOfSpeech = _partsOfSpeechBySense[senseIndex];
-         var glosses = sense.Glosses.Select(g => g.Replace(" ", "-")).ToList();
+         var glosses = sense.Glosses.Select(g => g.ReplaceOrdinal(" ", "-")).ToList();
 
          if(partsOfSpeech.Any(it => it.IsAKindOfVerb))
          {
@@ -106,16 +106,16 @@ public sealed class DictEntry
       var defaultFormat = string.Join(" | ", Enumerable.Range(0, Senses.Count).Select(FormatSenseGlosses));
 
       if(IsToBeVerb())
-         return $"to-be: {defaultFormat.Replace("to-be:", "").Replace("{", "").Replace("}", "")}";
+         return $"to-be: {defaultFormat.ReplaceOrdinal("to-be:", "").ReplaceOrdinal("{", "").ReplaceOrdinal("}", "")}";
 
       if(IsTransitiveVerb())
-         return $"to{{}} {defaultFormat.Replace("to{}", "").Replace("{", "").Replace("}", "")}";
+         return $"to{{}} {defaultFormat.ReplaceOrdinal("to{}", "").ReplaceOrdinal("{", "").ReplaceOrdinal("}", "")}";
 
       if(IsIntransitiveVerb())
       {
-         if(defaultFormat.Contains("to-be:"))
-            return $"to: {defaultFormat.Replace("to-be:", "be-").Replace("to:", "")}";
-         return $"to: {defaultFormat.Replace("to:", "").Replace("{", "").Replace("}", "")}";
+         if(defaultFormat.ContainsOrdinal("to-be:"))
+            return $"to: {defaultFormat.ReplaceOrdinal("to-be:", "be-").ReplaceOrdinal("to:", "")}";
+         return $"to: {defaultFormat.ReplaceOrdinal("to:", "").ReplaceOrdinal("{", "").ReplaceOrdinal("}", "")}";
       }
 
       return defaultFormat;

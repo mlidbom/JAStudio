@@ -13,7 +13,7 @@ public record NotesOfOneType(int Count, IReadOnlyList<NoteSummary> Notes)
 {
    public static NotesOfOneType Of(IEnumerable<JPNote> notes, int maxNotesListed)
    {
-      var notesByQuestion = notes.OrderBy(it => it.GetQuestion(), StringComparer.Ordinal).ToList();
+      var notesByQuestion = notes.OrderBy(it => it.QuestionText, StringComparer.Ordinal).ToList();
       return new NotesOfOneType(notesByQuestion.Count, [.. notesByQuestion.Take(maxNotesListed).Select(NoteSummary.Of)]);
    }
 }

@@ -25,6 +25,7 @@ static class Program
    public static int Main(string[] args)
    {
       Console.OutputEncoding = Encoding.UTF8;
+      WriteTheLogToStandardOutput();
       CompzeLogger.LogLevel = LogLevel.Info;
       EndAtOnceOnAnExceptionNothingHandled();
 
@@ -35,6 +36,12 @@ static class Program
       jastudio.Stop();
       return exitCode;
    }
+
+   /// <summary>
+   /// Writes every log line, Compze's and JAStudio's, to the standard output rather than Compze's default, the standard error, where Rider's run<br/>
+   /// console shows each line as an error (Magnus, 2026-12-07).
+   /// </summary>
+   static void WriteTheLogToStandardOutput() => CompzeLogger.Backend = ILogBackend.StandardOutput;
 
    /// <summary>
    /// Ends JAStudio at once on an exception nothing handled, as any program ends, writing the exception to the standard error and Windows' event log.

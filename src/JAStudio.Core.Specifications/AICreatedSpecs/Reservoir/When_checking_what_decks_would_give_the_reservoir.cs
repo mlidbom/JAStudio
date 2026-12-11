@@ -81,7 +81,9 @@ public class When_checking_what_decks_would_give_the_reservoir : IAIGeneratedSpe
       void Execute(string sql)
       {
          using var command = connection.CreateCommand();
+#pragma warning disable CA2100 // A false positive: every statement is the specification's own text, which makes the collection it reads.
          command.CommandText = sql;
+#pragma warning restore CA2100
          command.ExecuteNonQuery();
       }
    }

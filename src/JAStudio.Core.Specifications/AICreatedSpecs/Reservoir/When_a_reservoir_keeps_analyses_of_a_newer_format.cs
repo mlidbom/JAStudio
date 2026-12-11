@@ -51,7 +51,9 @@ public class When_a_reservoir_keeps_analyses_of_a_newer_format : IAIGeneratedSpe
       using var connection = new SqliteConnection($"Data Source={file.FullName};Pooling=False");
       connection.Open();
       using var command = connection.CreateCommand();
+#pragma warning disable CA2100 // A false positive: the statement is the specification's own text, with a constant number in it.
       command.CommandText = $"pragma user_version = {AFormatNewerThanAnyYet}";
+#pragma warning restore CA2100
       command.ExecuteNonQuery();
    }
 }

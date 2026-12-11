@@ -25,7 +25,7 @@ public class PerfectSynonyms
    /// <see cref="VocabNote.CorpusAnswer"/>, or to its source's (<see cref="VocabSourceData.Answer"/>), gives each of its perfect synonyms the answer the<br/>
    /// vocab then shows, in the unit of work that changed it (<see cref="PushAnswerToOtherSynonyms"/>).
    /// </summary>
-   internal static void ShareTheAnswerThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void ShareTheAnswerThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.PropertyUpdated.CorpusAnswer it, JPCollection collection) => PushTheAnswerOfTheVocabThatPublished(it, collection))
      .ForTevent(static (IVocabTevent.SourceData.PropertyUpdated.Answer it, JPCollection collection) => PushTheAnswerOfTheVocabThatPublished(it, collection));
 
@@ -38,7 +38,7 @@ public class PerfectSynonyms
    /// one removed leaves the web, staying a synonym of each vocab in it (<see cref="TakeOutOfTheWeb"/>), and a vocab deleted leaves its web the same<br/>
    /// way (<see cref="TakeTheDeletedVocabOutOfItsWeb"/>).
    /// </summary>
-   internal static void KeepTheWebWholeThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void KeepTheWebWholeThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.PerfectSynonyms.Added it, JPCollection collection) => PerfectSynonymsOfTheVocabThatPublished(it, collection).JoinTheWebs())
      .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.PerfectSynonyms.Removed it, JPCollection collection) => PerfectSynonymsOfTheVocabThatPublished(it, collection).TakeOutOfTheWeb(it.Word))
      .ForTevent(static (IVocabTevent.Deleted it, JPCollection collection) => TakeTheDeletedVocabOutOfItsWeb(it.Word, collection.Vocab));
@@ -66,17 +66,17 @@ public class PerfectSynonyms
    public bool Accepts(WordReference word) => Collection.NamedExactlyBy(word).Any();
 
    /// <summary>The vocab notes the <see cref="Words"/> name exactly: the vocab's perfect synonyms.</summary>
-   public List<VocabNote> Notes() => Collection.NamedExactlyByAny(Words);
+   public IReadOnlyList<VocabNote> Notes() => Collection.NamedExactlyByAny(Words);
 
    /// <summary>
    /// Gives every perfect synonym this vocab's answer, each in an edit that joins the unit of work running. The answer shown is the vocab's<br/>
-   /// <see cref="VocabNote.CorpusAnswer"/>, or its source's while it has none (<see cref="VocabNote.GetAnswer"/>), so a change to either pushes it<br/>
+   /// <see cref="VocabNote.CorpusAnswer"/>, or its source's while it has none (<see cref="VocabNote.AnswerText"/>), so a change to either pushes it<br/>
    /// (<see cref="ShareTheAnswerThrough"/>).
    /// </summary>
    void PushAnswerToOtherSynonyms()
    {
       foreach(var synonym in Notes())
-         synonym.Edit(it => it.SetCorpusAnswer(_vocab.GetAnswer()));
+         synonym.Edit(it => it.SetCorpusAnswer(_vocab.AnswerText));
    }
 
    /// <summary>

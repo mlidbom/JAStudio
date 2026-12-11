@@ -2,6 +2,8 @@ name: CI
 
 on:
   push:
+    # A commit of nothing but the memory its aigents share runs no CI (~/.claude/dev_docs/raigents.md).
+    paths-ignore: ['.aigents/**']
     #branches: [ main, master ]
   pull_request:
   workflow_dispatch:
@@ -38,14 +40,27 @@ jobs:
       - name: Setup dev environment
         run: ./setup-dev.sh
 
-      - name: Run .NET tests
-        run: >
-          dotnet test JAStudio.slnx
-          --verbosity quiet
-          --logger "console;verbosity=minimal"
-          --filter "FullyQualifiedName!~BulkLoaderTests"
+      # Each specification project runs in a dotnet test of its own: dotnet test of the solution never ran the projects that reference a
+      # project whose specifications failed, so one failure in Core's hid whether those of UI, UI.Views, Web and Mcp passed.
+      - name: Run the .NET specifications
+        shell: pwsh
+        run: ./dev_scripts/run-the-specifications.ps1 -NoBuild -Filter "FullyQualifiedName!~BulkLoaderTests"
+
+      # The report gives each failing specification's message and stack trace, which dotnet test's console output leaves out.
+      - name: Show the specifications' report
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f .spec-runs/latest-report.md ]; then cat .spec-runs/latest-report.md >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Run Python tests
         run: |
           source venv/bin/activate
           pytest -v
+
+      # The build may have no warning, as full-build.ps1 says: this tells of one that reached a branch without it. No warning
+      # is an error, so everything still compiles; this fails the run once it has compiled every sproj again, as only a build
+      # that compiles a sproj reports its warnings (Magnus, 2026-12-09, Cloyd topic 48b0b8be3ab64039aaa34625eb1c9f58).
+      - name: Refuse any warning
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: ./dev_scripts/the-warnings-of-every-sproj.ps1

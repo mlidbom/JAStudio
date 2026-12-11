@@ -32,20 +32,22 @@ partial class BatchTextToSpeechDialog : Window
    readonly BatchTextToSpeechDialogViewModel _dialog;
    readonly IReadOnlyList<ITextToSpeechProvider> _providers;
    readonly IFatalErrorHandler _fatalErrorHandler;
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
 
 #pragma warning disable CS8618 // For the XAML designer, which needs no view model.
    [Obsolete("For the XAML designer/previewer only")]
    public BatchTextToSpeechDialog() => InitializeComponent();
 #pragma warning restore CS8618
 
-   BatchTextToSpeechDialog(IReadOnlyList<IHasTextToSpeechAudio> notes, TemporaryServiceCollection services)
+   BatchTextToSpeechDialog(IReadOnlyList<IHasTextToSpeechAudio> notes, TemporaryServiceLocator services)
    {
       _services = services;
       var settings = TextToSpeechSettings.ReadFrom(services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile);
       _providers = settings.ProvidersWithKeys();
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+#pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
       var player = new SoundFlowAudioPlayer();
+#pragma warning restore CA2000
       _dialog = new BatchTextToSpeechDialogViewModel(notes, settings.ChosenVoicesOf(_providers), player, services);
       DataContext = _dialog;
       InitializeComponent();
@@ -60,7 +62,7 @@ partial class BatchTextToSpeechDialog : Window
    }
 
    /// <summary>Opens the batch TTS dialog for <paramref name="notes"/>, where the dialog was last, and returns it.</summary>
-   internal static BatchTextToSpeechDialog OpenFor(IReadOnlyList<IHasTextToSpeechAudio> notes, TemporaryServiceCollection services) => new BatchTextToSpeechDialog(notes, services).ShowWhereItWasLast(services);
+   internal static BatchTextToSpeechDialog OpenFor(IReadOnlyList<IHasTextToSpeechAudio> notes, TemporaryServiceLocator services) => new BatchTextToSpeechDialog(notes, services).ShowWhereItWasLast(services);
 
    void OnKeyDown(object? sender, KeyEventArgs e)
    {

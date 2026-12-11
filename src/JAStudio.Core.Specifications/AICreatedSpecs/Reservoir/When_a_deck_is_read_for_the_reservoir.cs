@@ -36,11 +36,18 @@ public abstract class When_a_deck_is_read_for_the_reservoir : IAIGeneratedSpec, 
          var entry = archive.CreateEntry(collectionFileName);
          using var stream = entry.Open();
          var bytes = File.ReadAllBytes(collection.FullName);
-         stream.Write(collectionFileName == "collection.anki21b" ? new Compressor().Wrap(bytes).ToArray() : bytes);
+         stream.Write(collectionFileName == "collection.anki21b" ? CompressedWithZstandard(bytes) : bytes);
       }
 
       _database = AnkiPackageDatabase.InPackage(package);
       _deck = new AnkiDeck(_database);
+      return;
+
+      static byte[] CompressedWithZstandard(byte[] bytes)
+      {
+         using var compressor = new Compressor();
+         return compressor.Wrap(bytes).ToArray();
+      }
    }
 
    /// <summary>Its note type, read with its fields in their order.</summary>
@@ -107,7 +114,9 @@ public abstract class When_a_deck_is_read_for_the_reservoir : IAIGeneratedSpec, 
       void Execute(string sql)
       {
          using var command = connection.CreateCommand();
+#pragma warning disable CA2100 // A false positive: every statement is the specification's own text, which makes the collection it reads.
          command.CommandText = sql;
+#pragma warning restore CA2100
          command.ExecuteNonQuery();
       }
    }

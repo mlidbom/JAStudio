@@ -23,16 +23,19 @@ namespace JAStudio.Mcp.Discovery;
 /// </remarks>
 public sealed partial class RunningJAStudios : IDisposable
 {
-   /// <summary>The name of the shared object, and so of its files in the folder it's in.</summary>
-   const string Name = "running-jastudios";
-
    /// <summary>The most bytes the announcements may take serialized: one takes about 400.</summary>
    const int MaxBytes = 64 * 1024;
 
    readonly IInterprocessObject<List<RunningJAStudio>> _announcements;
 
    RunningJAStudios(DirectoryInfo folder) =>
-      _announcements = IInterprocessObject.NewLocal(Name, new AnnouncementsAsJson(), createDefault: () => [], CorruptionAction.ReplaceContentWithDefaultAndThrow, MaxBytes, folder);
+      _announcements = IInterprocessObject.NewGlobal(TheFileOfTheAnnouncementsIn(folder), new AnnouncementsAsJson(), createDefault: () => [], MaxBytes);
+
+   /// <summary>
+   /// The file of the shared object in <paramref name="folder"/>, named by the format Compze keeps it in (<see cref="IInterprocessObject.FileFormatVersion"/>):<br/>
+   /// a build of JAStudio on a version of Compze that keeps another format refuses the file, so the builds of each format share a file of their own.
+   /// </summary>
+   static FileInfo TheFileOfTheAnnouncementsIn(DirectoryInfo folder) => new(Path.Combine(folder.FullName, $"running-jastudios_f{IInterprocessObject.FileFormatVersion}.mmf"));
 
    /// <summary>The JAStudios running for this user, announced in JAStudio's folder of the local application data: <c>%LOCALAPPDATA%\JAStudio</c> on Windows.</summary>
    public static RunningJAStudios OfThisUser() =>

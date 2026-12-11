@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary;
 
@@ -29,7 +30,7 @@ static class DictionaryFormEndingPlaceholder
    public static IEnumerable<string> FormAndItsExpansions(string form)
    {
       yield return form;
-      if(!form.StartsWith(Placeholder)) yield break;
+      if(!form.StartsWithOrdinal(Placeholder)) yield break;
 
       var formAfterThePlaceholder = form[1..];
       foreach(var ending in TheOtherDictionaryFormEndings)

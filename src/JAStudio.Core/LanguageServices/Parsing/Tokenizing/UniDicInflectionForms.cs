@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 
@@ -16,7 +17,7 @@ public class UniDicInflectionForm(string name, string description)
 
    public override bool Equals(object? obj) => obj is UniDicInflectionForm other && Name == other.Name;
 
-   public override int GetHashCode() => Name.GetHashCode();
+   public override int GetHashCode() => Name.GetHashCodeOrdinal();
 }
 
 /// <summary>Every inflection form the tokenizer's dictionary, UniDic, gives (<see cref="UniDicInflectionForm"/>), and the groups of them JAStudio's analysis asks about.</summary>

@@ -52,7 +52,7 @@ public class When_finding_the_conditions_vocab_share : SpecificationStartingWith
 
    IReadOnlyList<string> Codes => [.. _found.Select(it => it.Code)];
 
-   static IReadOnlyList<string> QuestionsOf(SharedConditionCandidate candidate) => [.. candidate.Vocab.Select(it => it.GetQuestion()).Order(StringComparer.Ordinal)];
+   static IReadOnlyList<string> QuestionsOf(SharedConditionCandidate candidate) => [.. candidate.Vocab.Select(it => it.QuestionText).Order(StringComparer.Ordinal)];
 
    [XF] public void two_conditions_are_found_neither_a_name_alone_nor_a_negation_nor_a_part_of_the_first() => Codes.Must().HaveCount(2);
 

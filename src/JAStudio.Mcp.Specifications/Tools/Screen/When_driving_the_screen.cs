@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
+using Compze.SystemCE;
 using Compze.xUnitBDD;
 using JAStudio.Mcp.UI;
 using ModelContextProtocol.Protocol;
@@ -18,7 +19,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Screen;
 [Collection<SpecificationsUsingTheSharedHeadlessUI>]
 public class When_driving_the_screen : McpServerSpecification
 {
-   protected readonly WindowToDrive Window;
+   protected WindowToDrive Window { get; }
 
    protected When_driving_the_screen() : base(HeadlessUIOfTheSpecifications.Started) => Window = TheHeadlessUI.Do(() =>
    {
@@ -40,7 +41,7 @@ public class When_driving_the_screen : McpServerSpecification
    protected string RefOfTheControl(string kindAndText)
    {
       var description = DescribeTheScreen();
-      var lines = description.Split('\n').Where(it => it.Contains(kindAndText)).ToList();
+      var lines = description.Split('\n').Where(it => it.ContainsOrdinal(kindAndText)).ToList();
       return lines.Count == 1
                 ? lines[0].Trim().Split(' ')[0]
                 : throw new InvalidOperationException($"{lines.Count} lines of the screen's description hold {kindAndText}, not one. The description:\n{description}");
@@ -184,7 +185,7 @@ public class When_driving_the_screen : McpServerSpecification
    public class with_a_second_window_opened_over_it : When_driving_the_screen
    {
       protected const string TheSecondTitle = "A second window to drive";
-      protected readonly WindowToDrive SecondWindow;
+      protected WindowToDrive SecondWindow { get; }
 
       public with_a_second_window_opened_over_it() => SecondWindow = TheHeadlessUI.Do(() => WindowToDrive.Shown(TheSecondTitle));
 

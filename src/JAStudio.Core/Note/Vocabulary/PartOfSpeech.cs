@@ -13,9 +13,9 @@ namespace JAStudio.Core.Note.Vocabulary;
 /// <remarks>
 /// A vocab's parts of speech decide how it's matched in sentences, such as whether it inflects as a godan or an ichidan verb,<br/>
 /// and the markers its page shows. The corpus stores each by its <see cref="Name"/>.<br/>
-/// Parts of speech are in alphabetical order of their <see cref="Name"/>s (<see cref="CompareTo"/>), wherever a list of them is shown or stored.
+/// Parts of speech are in alphabetical order of their <see cref="Name"/>s (<see cref="AlphabeticalOrder"/>), wherever a list of them is shown or stored.
 /// </remarks>
-public sealed class PartOfSpeech : IComparable<PartOfSpeech>
+public sealed class PartOfSpeech
 {
    /// <summary>Every part of speech, in the order declared. Declared before them, since each adds itself, and static fields are initialized in the order declared.</summary>
    static readonly List<PartOfSpeech> Declared = [];
@@ -112,8 +112,15 @@ public sealed class PartOfSpeech : IComparable<PartOfSpeech>
       Declared.Add(this);
    }
 
+   /// <summary>
+   /// Orders parts of speech alphabetically by their <see cref="Name"/>s, ordinally. Declared before <see cref="All"/>, which is ordered by it, since static<br/>
+   /// fields are initialized in the order declared.
+   /// </summary>
+   /// <remarks>review-naming: AlphabeticalOrder is Claude's (2026-12-09), in place of IComparable, so that CA1036 could be on.</remarks>
+   public static IComparer<PartOfSpeech> AlphabeticalOrder { get; } = Comparer<PartOfSpeech>.Create(static (one, other) => string.CompareOrdinal(one.Name, other.Name));
+
    /// <summary>Every part of speech there is, in alphabetical order of <see cref="Name"/>.</summary>
-   public static IReadOnlyList<PartOfSpeech> All { get; } = [.. Declared.Order()];
+   public static IReadOnlyList<PartOfSpeech> All { get; } = [.. Declared.Order(AlphabeticalOrder)];
 
    /// <summary>The part of speech's name, as the corpus stores it and the vocab's editor shows it, such as "godan verb".</summary>
    public string Name { get; }
@@ -127,9 +134,6 @@ public sealed class PartOfSpeech : IComparable<PartOfSpeech>
 
    /// <summary>Whether there is a part of speech named <paramref name="name"/>.</summary>
    public static bool Exists(string name) => All.Any(it => it.Name == name);
-
-   /// <summary>Orders parts of speech alphabetically by their <see cref="Name"/>s.</summary>
-   public int CompareTo(PartOfSpeech? other) => string.CompareOrdinal(Name, other?.Name);
 
    public override string ToString() => Name;
 }

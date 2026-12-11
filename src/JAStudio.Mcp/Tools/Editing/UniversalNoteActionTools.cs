@@ -78,7 +78,7 @@ public class UniversalNoteActionTools
       "delete"                       => ItsStudyNote.IsDeleted,
       null when !note.HasAStudyNote() => ItsStudyNote.IsKept,
       null => throw new ArgumentException($"""
-                                            "{note.GetQuestion()}" has an Anki note, which holds its cards and their review history. Say what to do with it: ankiNote "keep" keeps it,
+                                            "{note.QuestionText}" has an Anki note, which holds its cards and their review history. Say what to do with it: ankiNote "keep" keeps it,
                                             with its history, and "delete" deletes it from Anki too, with its history, which can't be undone.
                                             """, nameof(ankiNote)),
       _ => throw new ArgumentException($"""ankiNote is "keep" or "delete", not "{ankiNote}".""", nameof(ankiNote))

@@ -1,6 +1,7 @@
-using Compze.Internals.SystemCE;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 using JAStudio.Core.Note.Vocabulary.Tevents;
 using JAStudio.Core.Storage.Dto;
@@ -80,7 +81,7 @@ public class VocabNotePartsOfSpeech
       {
          var question = Vocab.Question.WithoutNoiseCharacters;
          question = question[..^2];
-         var readings = Vocab.GetReadings().Select(it => it[..^2]).ToList();
+         var readings = Vocab.Readings.Select(it => it[..^2]).ToList();
          lookup = Vocab.Services.DictLookup.LookupWordOrNameWithMatchingReading(question, readings);
          Set([PartOfSpeech.SuruVerb, .. lookup.PartsOfSpeech().Intersect([PartOfSpeech.Transitive, PartOfSpeech.Intransitive])]);
       }
@@ -92,9 +93,9 @@ public class VocabNotePartsOfSpeech
 
    public bool IsCompleteNaAdjective() => Vocab.Question.Text.EndsWithOrdinal("な") && Contains(PartOfSpeech.NaAdjective);
 
-   internal List<string> ToDto() => [.. _partsOfSpeech.Select(it => it.Name)];
+   internal ImmutableArray<string> ToDto() => [.. _partsOfSpeech.Select(it => it.Name)];
 
    public override string ToString() => string.Join(", ", _partsOfSpeech);
 
-   static IReadOnlyList<PartOfSpeech> DistinctInAlphabeticalOrder(IEnumerable<PartOfSpeech> partsOfSpeech) => [.. partsOfSpeech.Distinct().Order()];
+   static IReadOnlyList<PartOfSpeech> DistinctInAlphabeticalOrder(IEnumerable<PartOfSpeech> partsOfSpeech) => [.. partsOfSpeech.Distinct().Order(PartOfSpeech.AlphabeticalOrder)];
 }

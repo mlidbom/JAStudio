@@ -1,7 +1,7 @@
-using Compze.Internals.SystemCE;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Internals.Logging;
+using Compze.SystemCE;
 using JAStudio.Core.Note.Vocabulary;
 
 namespace JAStudio.Core.LanguageServices;
@@ -14,7 +14,7 @@ public static class Conjugator
    static readonly List<string> IchidanEndings = ["", "ろ", "な"];
 
    static readonly List<string> GodanRuEndings = ["り", "ら", "れ", "っ"];
-   static readonly List<string> GodanRuOrIchidanEndings;
+   static readonly List<string> GodanRuOrIchidanEndings = [.. GodanRuEndings, .. IchidanEndings];
 
    public static readonly Dictionary<string, string> GodanPotentialVerbEndingToDictionaryFormEndings = new()
                                                                                                        {
@@ -71,12 +71,6 @@ public static class Conjugator
                                                                      { "ゃる", ["ゃい", "ゃら", "れば", "ゃっ"] }
                                                                   };
 
-   static Conjugator()
-   {
-      GodanRuOrIchidanEndings = new List<string>(GodanRuEndings);
-      GodanRuOrIchidanEndings.AddRange(IchidanEndings);
-   }
-
    public static string ConstructRootVerbForPossiblyPotentialGodanVerbDictionaryForm(string potentialVerbForm)
    {
       var ending = potentialVerbForm.Substring(potentialVerbForm.Length - 2);
@@ -86,7 +80,7 @@ public static class Conjugator
 
    static bool IsAruVerb(string word) => AruVerbs.Any(word.EndsWith);
 
-   public static List<string> GetWordStems(string word, bool isIchidanVerb = false, bool isGodan = false)
+   public static IReadOnlyList<string> GetWordStems(string word, bool isIchidanVerb = false, bool isGodan = false)
    {
       try
       {
@@ -108,22 +102,25 @@ public static class Conjugator
          }
 
          var lastTwoChars = word.Length >= 2 ? word.Substring(word.Length - 2) : "";
-         if(TwoCharacterMappings.ContainsKey(lastTwoChars))
+         if(TwoCharacterMappings.TryGetValue(lastTwoChars, out var twoCharacterMapping))
          {
-            return TwoCharacterMappings[lastTwoChars].Select(end => word.Substring(0, word.Length - 2) + end).ToList();
+            return twoCharacterMapping.Select(end => word.Substring(0, word.Length - 2) + end).ToList();
          }
 
          var lastOneChar = word.Substring(word.Length - 1);
-         if(OneCharacterMappings.ContainsKey(lastOneChar))
+         if(OneCharacterMappings.TryGetValue(lastOneChar, out var oneCharacterMapping))
          {
             if(lastOneChar == "る")
             {
                return GodanRuOrIchidanEndings.Select(end => word.Substring(0, word.Length - 1) + end).ToList();
             }
 
-            return OneCharacterMappings[lastOneChar].Select(end => word.Substring(0, word.Length - 1) + end).ToList();
+            return oneCharacterMapping.Select(end => word.Substring(0, word.Length - 1) + end).ToList();
          }
       }
+      //refactor: catches its own lookups' failures, an ending with no mapping or a word too short, logs them and goes on with the
+      //   word as it is. A failure that is expected of the input should be a TryGetValue or a length check, and anything else a bug
+      //   that propagates: the code standard on defensive coding. Its warnings say it returns an empty list; it returns [word].
       catch(KeyNotFoundException)
       {
          Log.Warning($"GetWordStems failed to handle {word}, returning empty list");
@@ -174,6 +171,9 @@ public static class Conjugator
             return word.Substring(0, word.Length - 1) + characterMapping[stemIndex];
          }
       }
+      //refactor: catches its own lookups' failures, an ending with no mapping or a word too short, logs them and goes on with the
+      //   word as it is. A failure that is expected of the input should be a TryGetValue or a length check, and anything else a bug
+      //   that propagates: the code standard on defensive coding.
       catch(KeyNotFoundException)
       {
          Log.Warning($"GetStem failed to handle {word}, returning word as-is");
@@ -186,7 +186,7 @@ public static class Conjugator
       return word;
    }
 
-   public static List<string> GetVocabStems(VocabNote vocab) => GetWordStems(vocab.GetQuestion(), vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
+   public static IReadOnlyList<string> GetVocabStems(VocabNote vocab) => GetWordStems(vocab.QuestionText, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
 
    public static string GetIStem(string word, bool isIchidan = false, bool isGodan = false) => GetStem(word, IStemIndex, isIchidan, isGodan);
 
@@ -206,25 +206,25 @@ public static class Conjugator
 
    public static string GetIStemVocab(VocabNote vocab, string form = "")
    {
-      var word = !string.IsNullOrEmpty(form) ? form : vocab.GetQuestion();
+      var word = !string.IsNullOrEmpty(form) ? form : vocab.QuestionText;
       return GetIStem(word, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
    }
 
    public static string GetEStemVocab(VocabNote vocab, string form = "")
    {
-      var word = !string.IsNullOrEmpty(form) ? form : vocab.GetQuestion();
+      var word = !string.IsNullOrEmpty(form) ? form : vocab.QuestionText;
       return GetEStem(word, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
    }
 
    public static string GetAStemVocab(VocabNote vocab, string form = "")
    {
-      var word = !string.IsNullOrEmpty(form) ? form : vocab.GetQuestion();
+      var word = !string.IsNullOrEmpty(form) ? form : vocab.QuestionText;
       return GetAStem(word, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
    }
 
    public static string GetTeStemVocab(VocabNote vocab, string form = "")
    {
-      var word = !string.IsNullOrEmpty(form) ? form : vocab.GetQuestion();
+      var word = !string.IsNullOrEmpty(form) ? form : vocab.QuestionText;
       return GetTeStem(word, vocab.PartsOfSpeech.IsIchidan(), vocab.PartsOfSpeech.IsGodan());
    }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Compze.Abstractions;
+using Compze.SystemCE;
 using Compze.Threading;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -120,23 +121,23 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
    /// <summary>The fields <paramref name="note"/>'s study-note has, by their names in Anki.</summary>
    public IReadOnlyDictionary<string, string> FieldsOfTheStudyNoteOf(JPNote note) => _monitor.Locked(() => TheStudyNoteOf(note.Id).Fields);
 
-   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInAnki) => _monitor.Locked(() =>
-      ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => tags.Contains(tagInAnki, StringComparer.OrdinalIgnoreCase) ? tags : [..tags, tagInAnki]));
+   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS) => _monitor.Locked(() =>
+      ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => tags.Contains(tagInTheSRS, StringComparer.OrdinalIgnoreCase) ? tags : [..tags, tagInTheSRS]));
 
-   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInAnki) => _monitor.Locked(() =>
-      ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => [..tags.Where(it => !it.Equals(tagInAnki, StringComparison.OrdinalIgnoreCase))]));
+   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS) => _monitor.Locked(() =>
+      ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => [..tags.Where(it => !it.EqualsOrdinalIgnoreCase(tagInTheSRS))]));
 
-   public void RenameTheBranchOnEveryNoteInTheSRS(string pathInAnki, string renamedPathInAnki) => _monitor.Locked(() =>
+   public void RenameTheBranchOnEveryNoteInTheSRS(string pathInTheSRS, string renamedPathInTheSRS) => _monitor.Locked(() =>
    {
-      var branch = new TagBranch(pathInAnki);
-      var renamed = new TagBranch(renamedPathInAnki);
+      var branch = new TagBranch(pathInTheSRS);
+      var renamed = new TagBranch(renamedPathInTheSRS);
       ChangeTheTagsOf(_studyNotesByAnkiNoteId.Values, tags => [..tags.Select(it => branch.Contains(it) ? branch.TheNameRenamedTo(renamed, it) : it).Distinct(StringComparer.OrdinalIgnoreCase)]);
    });
 
-   public void DeleteTheBranchFromEveryNoteInTheSRS(string pathInAnki) => _monitor.Locked(() =>
-      ChangeTheTagsOf(_studyNotesByAnkiNoteId.Values, tags => [..tags.Where(it => !new TagBranch(pathInAnki).Contains(it))]));
+   public void DeleteTheBranchFromEveryNoteInTheSRS(string pathInTheSRS) => _monitor.Locked(() =>
+      ChangeTheTagsOf(_studyNotesByAnkiNoteId.Values, tags => [..tags.Where(it => !new TagBranch(pathInTheSRS).Contains(it))]));
 
-   public int NumberOfNotesInTheSRSWithATagIn(string pathInAnki) => _monitor.Locked(() => _studyNotesByAnkiNoteId.Values.Count(it => it.Tags.Any(new TagBranch(pathInAnki).Contains)));
+   public int NumberOfNotesInTheSRSWithATagIn(string pathInTheSRS) => _monitor.Locked(() => _studyNotesByAnkiNoteId.Values.Count(it => it.Tags.Any(new TagBranch(pathInTheSRS).Contains)));
 
    public void Add(AudioAttachment audio) => _monitor.Locked(() =>
       _mediaFilesByName.Add(audio.OriginalFileName ?? throw new ArgumentException("The audio has no file name.", nameof(audio)), File.ReadAllBytes(audio.FilePath)));

@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -19,17 +18,17 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_renaming_a_vocab : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly ITaggregateReference<VocabNote> ToHangReference;
+   protected INoteReference<VocabNote> ToHangReference { get; }
    protected VocabNote ToHang => ToHangReference.Current;
-   protected readonly ITaggregateReference<VocabNote> ToBeHangingReference;
+   protected INoteReference<VocabNote> ToBeHangingReference { get; }
    protected VocabNote ToBeHanging => ToBeHangingReference.Current;
-   protected readonly ITaggregateReference<VocabNote> ToStartTalkingToReference;
+   protected INoteReference<VocabNote> ToStartTalkingToReference { get; }
    protected VocabNote ToStartTalkingTo => ToStartTalkingToReference.Current;
-   protected readonly ITaggregateReference<VocabNote> MultiplicationReference;
+   protected INoteReference<VocabNote> MultiplicationReference { get; }
    protected VocabNote Multiplication => MultiplicationReference.Current;
-   protected readonly ITaggregateReference<VocabNote> ToHookReference;
+   protected INoteReference<VocabNote> ToHookReference { get; }
    protected VocabNote ToHook => ToHookReference.Current;
-   protected readonly ITaggregateReference<KanjiNote> HangReference;
+   protected INoteReference<KanjiNote> HangReference { get; }
    protected KanjiNote Hang => HangReference.Current;
 
    public When_renaming_a_vocab()
@@ -76,7 +75,7 @@ public class When_renaming_a_vocab : SpecificationStartingWithAnEmptyCollection,
                  }))
            .Must().Throw<InvalidOperationException>();
 
-      [XF] public void it_keeps_the_question_かける() => ToHang.GetQuestion().Must().Be("かける");
+      [XF] public void it_keeps_the_question_かける() => ToHang.QuestionText.Must().Be("かける");
       [XF] public void 掛かる_keeps_かける_as_its_ergative_twin() => ErgativeTwinsOf(ToBeHanging).Must().SequenceEqual(["かける"]);
       [XF] public void the_kanji_掛_keeps_かける_as_its_primary_vocab() => Hang.PrimaryVocab.Words.Must().SequenceEqual([new WordReference("かける")]);
    }
@@ -87,11 +86,11 @@ public class When_renaming_a_vocab : SpecificationStartingWithAnEmptyCollection,
    /// </summary>
    public class and_five_more_vocab_have_it_each_in_one_other_relationship_to_words : When_renaming_a_vocab
    {
-      readonly ITaggregateReference<VocabNote> _synonymReference;
-      readonly ITaggregateReference<VocabNote> _antonymReference;
-      readonly ITaggregateReference<VocabNote> _seeAlsoReference;
-      readonly ITaggregateReference<VocabNote> _confusedWithReference;
-      readonly ITaggregateReference<VocabNote> _perfectSynonymReference;
+      readonly INoteReference<VocabNote> _synonymReference;
+      readonly INoteReference<VocabNote> _antonymReference;
+      readonly INoteReference<VocabNote> _seeAlsoReference;
+      readonly INoteReference<VocabNote> _confusedWithReference;
+      readonly INoteReference<VocabNote> _perfectSynonymReference;
 
       public and_five_more_vocab_have_it_each_in_one_other_relationship_to_words()
       {
@@ -111,21 +110,19 @@ public class When_renaming_a_vocab : SpecificationStartingWithAnEmptyCollection,
       }
 
       [XF] public void after_changing_its_question_to_懸ける_each_has_懸ける_instead() =>
-         new
-         {
-            SynonymsOf吊るす = SortedNamesOf(_synonymReference.Current.RelatedNotes.Synonyms.Words),
-            AntonymsOf外す = SortedNamesOf(_antonymReference.Current.RelatedNotes.Antonyms.Words),
-            SeeAlsoOf掛け軸 = SortedNamesOf(_seeAlsoReference.Current.RelatedNotes.SeeAlso.Words),
-            ConfusedWithOf賭ける = SortedNamesOf(_confusedWithReference.Current.RelatedNotes.ConfusedWith.Words),
-            PerfectSynonymsOfぶら下げる = SortedNamesOf(_perfectSynonymReference.Current.RelatedNotes.PerfectSynonyms.Words)
-         }.Must().DeepEqual(new
-         {
-            SynonymsOf吊るす = new[] { "懸ける" },
-            AntonymsOf外す = new[] { "懸ける" },
-            SeeAlsoOf掛け軸 = new[] { "懸ける" },
-            ConfusedWithOf賭ける = new[] { "懸ける" },
-            PerfectSynonymsOfぶら下げる = new[] { "懸ける" }
-         });
+         (
+            SynonymsOf吊るす: SortedNamesOf(_synonymReference.Current.RelatedNotes.Synonyms.Words),
+            AntonymsOf外す: SortedNamesOf(_antonymReference.Current.RelatedNotes.Antonyms.Words),
+            SeeAlsoOf掛け軸: SortedNamesOf(_seeAlsoReference.Current.RelatedNotes.SeeAlso.Words),
+            ConfusedWithOf賭ける: SortedNamesOf(_confusedWithReference.Current.RelatedNotes.ConfusedWith.Words),
+            PerfectSynonymsOfぶら下げる: SortedNamesOf(_perfectSynonymReference.Current.RelatedNotes.PerfectSynonyms.Words)
+         ).Must().DeepEqual((
+            SynonymsOf吊るす: ["懸ける"],
+            AntonymsOf外す: ["懸ける"],
+            SeeAlsoOf掛け軸: ["懸ける"],
+            ConfusedWithOf賭ける: ["懸ける"],
+            PerfectSynonymsOfぶら下げる: ["懸ける"]
+         ));
    }
 
    public class after_giving_it_the_disambiguation_hang : When_renaming_a_vocab

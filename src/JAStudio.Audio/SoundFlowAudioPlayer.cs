@@ -21,7 +21,7 @@ public sealed class SoundFlowAudioPlayer : IAudioPlayer, IDisposable
 {
    FilePlaying? _playing;
 
-   public void Play(byte[] audioFile)
+   public void Play(ReadOnlyMemory<byte> audioFile)
    {
       _playing?.Dispose();
       _playing = new FilePlaying(audioFile);
@@ -36,10 +36,10 @@ public sealed class SoundFlowAudioPlayer : IAudioPlayer, IDisposable
       readonly AudioPlaybackDevice _device;
       readonly SoundPlayer _player;
 
-      public FilePlaying(byte[] audioFile)
+      public FilePlaying(ReadOnlyMemory<byte> audioFile)
       {
          var engine = SharedAudioEngine.Instance;
-         _decoder = new StreamDataProvider(engine, new MemoryStream(audioFile));
+         _decoder = new StreamDataProvider(engine, new ReadOnlyMemoryStream(audioFile));
          var format = new AudioFormat
                       {
                          Format = SampleFormat.F32,

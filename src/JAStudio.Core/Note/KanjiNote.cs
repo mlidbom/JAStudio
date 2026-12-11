@@ -5,11 +5,13 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Compze.Abstractions;
 using Compze.Contracts;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Anki;
 using JAStudio.Core.LanguageServices;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.KanjiReadings;
 using JAStudio.Core.Note.KanjiRelationships;
 using JAStudio.Core.Note.KanjiTevents;
@@ -22,7 +24,7 @@ using JAStudio.Core.SysUtils;
 
 namespace JAStudio.Core.Note;
 
-public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
+public sealed class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
 {
    static readonly TeventRouting<KanjiNote, INoteTevent> Appliers = NoteAppliers.Extend<KanjiNote>(it => it
      .For<IKanjiTevent.Created>(static (kanji, tevent) => kanji._question = tevent.Question)
@@ -40,7 +42,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    protected override TeventRouting TeventAppliers => Appliers;
 
    /// <summary>
-   /// The corpus's own answer for the kanji: the canonical one. While it's empty the source's answer is shown instead (<see cref="GetAnswer"/>).
+   /// The corpus's own answer for the kanji: the canonical one. While it's empty the source's answer is shown instead (<see cref="AnswerText"/>).
    /// </summary>
    public string CorpusAnswer { get; private set; }
 
@@ -87,11 +89,16 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    /// <summary>The kanji's character: what the note is about, so it never changes. A kanji with another character is another kanji.</summary>
    string _question;
 
-   /// <summary>An empty kanji, which is no kanji yet: <see cref="RestoreFrom"/> makes it a stored one, and <see cref="KanjiTevent.Created"/> a new one.</summary>
-   internal KanjiNote(NoteServices services) : base(services) => BuildThePartsFrom(null);
+   /// <summary>
+   /// An empty kanji, which is no kanji yet: <see cref="RestoreFrom"/> makes it a stored one, and <see cref="CreateWithTheQuestion"/> a new one.
+   /// </summary>
+   internal KanjiNote(TaggregateDependencies dependencies, NoteServices services) : base(dependencies, services) => BuildThePartsFrom(null);
 
-   /// <summary>A new kanji, for the character <paramref name="question"/>.</summary>
-   public KanjiNote(NoteServices services, string question) : this(services) => Publish(new KanjiTevent.Created(EntityId.New(), question));
+   /// <summary>
+   /// Makes this empty kanji, such as one a unit of work created (<see cref="NoteUnitOfWork.Create{TNote}"/>), a new kanji for the character<br/>
+   /// <paramref name="question"/>, by publishing <see cref="KanjiTevent.Created"/>, which gives it its id.
+   /// </summary>
+   public void CreateWithTheQuestion(string question) => Publish(new KanjiTevent.Created(EntityId.New(), question));
 
    public KanjiDto TakeSnapshot() => KanjiNoteConverter.ToDto(this);
 
@@ -126,15 +133,15 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
 
    protected override Type WrapperTeventImplementation => typeof(KanjiTevent<IKanjiTevent>);
 
-   protected override Dictionary<string, string> StudyNoteFieldsBesidesTheId() => new() { [AnkiFieldNames.Question] = GetQuestion() };
+   protected override Dictionary<string, string> StudyNoteFieldsBesidesTheId() => new() { [AnkiFieldNames.Question] = QuestionText };
 
-   public override string GetQuestion() => _question;
+   public override string QuestionText => _question;
 
    /// <summary>Whether <paramref name="character"/> is the kanji's own character: the one other notes name it by, as its radicals and related kanji do.</summary>
-   public bool IsNamedBy(string character) => character == GetQuestion();
+   public bool IsNamedBy(string character) => character == QuestionText;
 
    /// <summary>The answer shown: the <see cref="CorpusAnswer"/>, or the source's answer while the corpus has none.</summary>
-   public override string GetAnswer() => CorpusAnswer is not "" ? CorpusAnswer : SourceData.Answer;
+   public override string AnswerText => CorpusAnswer is not "" ? CorpusAnswer : SourceData.Answer;
 
    /// <summary>
    /// Makes the source's answer the corpus's own (<see cref="CorpusAnswer"/>), written as the corpus writes a kanji's answers: in lower case, the<br/>
@@ -143,25 +150,27 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    /// </summary>
    public void AcceptMeaning()
    {
-      Contract.State.Assert(CorpusAnswer is "", () => $"The kanji {GetQuestion()} has an answer of its own already: {CorpusAnswer}");
+      Contract.State.Assert(CorpusAnswer is "", () => $"The kanji {QuestionText} has an answer of its own already: {CorpusAnswer}");
       SetCorpusAnswer(WrittenAsTheCorpusWritesAKanjisAnswers(SourceData.Answer));
 
       static string WrittenAsTheCorpusWritesAKanjisAnswers(string sourceAnswer) =>
-         sourceAnswer.Replace("<", "|")
-                     .Replace(">", "|")
-                     .Replace("[", "|")
-                     .Replace("]", "|")
-                     .ToLowerInvariant()
-                     .Replace("||", "|")
-                     .Replace("||", "|")
-                     .Replace("||", "|")
-                     .Replace(", ", "|")
-                     .Replace(" ", "-")
-                     .Replace("-|-", " | ")
+         sourceAnswer.ReplaceOrdinal("<", "|")
+                     .ReplaceOrdinal(">", "|")
+                     .ReplaceOrdinal("[", "|")
+                     .ReplaceOrdinal("]", "|")
+                     .ToLowerInvariantIntentional()
+                     .ReplaceOrdinal("||", "|")
+                     .ReplaceOrdinal("||", "|")
+                     .ReplaceOrdinal("||", "|")
+                     .ReplaceOrdinal(", ", "|")
+                     .ReplaceOrdinal(" ", "-")
+                     .ReplaceOrdinal("-|-", " | ")
                      .Trim('|');
    }
 
-   public string AnswerText => StringExtensions.StripHtmlMarkup(GetAnswer());
+   /// <summary>The kanji's <see cref="AnswerText"/> without its HTML markup.</summary>
+   /// <remarks>review-naming: AnswerWithoutHtmlMarkup was AnswerText, which JPNote's answer took when it became a property (Claude, 2026-12-09).</remarks>
+   public string AnswerWithoutHtmlMarkup => StringExtensions.StripHtmlMarkup(AnswerText);
 
    /// <summary>The question and answer, and the readings in kana and in romaji.</summary>
    public override IEnumerable<string> SearchableTexts()
@@ -174,7 +183,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    /// The vocab the kanji's page shows first, and marks as primary: its <see cref="PrimaryVocab"/>, or while it has none, by default, for each of its<br/>
    /// primary readings, of the vocab studied for reading whose reading has it where the kanji is, the one with the most studied sentences.
    /// </summary>
-   public List<VocabNote> PrimaryVocabOrDefaults => PrimaryVocab.Words.Count > 0 ? PrimaryVocab.Notes() : DefaultPrimaryVocab();
+   public IReadOnlyList<VocabNote> PrimaryVocabOrDefaults => PrimaryVocab.Words.Count > 0 ? PrimaryVocab.Notes() : DefaultPrimaryVocab();
 
    List<VocabNote> DefaultPrimaryVocab()
    {
@@ -183,7 +192,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       var studyingReadingVocabInDescendingStudyingSentencesOrder = GetVocabNotes()
                                                                   .Where(v => v.IsStudying(CardTypes.Reading))
                                                                   .OrderByDescending(v => v.Sentences.Studying().Count)
-                                                                  .ThenBy(v => v.GetQuestion().Length)
+                                                                  .ThenBy(v => v.QuestionText.Length)
                                                                   .ToList();
 
       var primaryReadings = Readings.PrimaryKana().Distinct().ToList();
@@ -192,8 +201,8 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       {
          foreach(var vocab in studyingReadingVocabInDescendingStudyingSentencesOrder)
          {
-            var readings = vocab.GetReadings();
-            if(readings.Count > 0 && ReadingInVocabReading(primaryReading, readings[0], vocab.GetQuestion()))
+            var readings = vocab.Readings;
+            if(readings.Count > 0 && ReadingInVocabReading(primaryReading, readings[0], vocab.QuestionText))
             {
                result.Add(vocab);
                break;
@@ -211,7 +220,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    {
       get
       {
-         var radicalMeaningMatch = AnyWordPattern.Match(AnswerText.Replace("{", "").Replace("}", ""));
+         var radicalMeaningMatch = AnyWordPattern.Match(AnswerWithoutHtmlMarkup.ReplaceOrdinal("{", "").ReplaceOrdinal("}", ""));
          return radicalMeaningMatch.Success ? radicalMeaningMatch.Groups[0].Value : "";
       }
    }
@@ -222,9 +231,9 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       {
          string GetDedicatedRadicalPrimaryMeaning()
          {
-            var radicalMeaningMatch = ParenthesizedWordPattern.Match(AnswerText);
+            var radicalMeaningMatch = ParenthesizedWordPattern.Match(AnswerWithoutHtmlMarkup);
             return radicalMeaningMatch.Success
-                      ? radicalMeaningMatch.Groups[0].Value.Replace("(", "").Replace(")", "")
+                      ? radicalMeaningMatch.Groups[0].Value.ReplaceOrdinal("(", "").ReplaceOrdinal(")", "")
                       : "";
          }
 
@@ -233,7 +242,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       }
    }
 
-   public List<string> TagVocabReadings(VocabNote vocab)
+   public IReadOnlyList<string> TagVocabReadings(VocabNote vocab)
    {
       string PrimaryReading(string read) => $"<span class=\"kanjiReadingPrimary\">{read}</span>";
       string SecondaryReading(string read) => $"<span class=\"kanjiReadingSecondary\">{read}</span>";
@@ -244,9 +253,9 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
                              .ToList();
 
       var result = new List<string>();
-      var vocabForm = vocab.GetQuestion();
+      var vocabForm = vocab.QuestionText;
 
-      foreach(var vocabReading in vocab.GetReadings())
+      foreach(var vocabReading in vocab.Readings)
       {
          var found = false;
 
@@ -254,7 +263,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
          {
             if(ReadingInVocabReading(kanjiReading, vocabReading, vocabForm))
             {
-               result.Add(vocabReading.Replace(kanjiReading, PrimaryReading(kanjiReading)));
+               result.Add(vocabReading.ReplaceOrdinal(kanjiReading, PrimaryReading(kanjiReading)));
                found = true;
                break;
             }
@@ -266,7 +275,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
             {
                if(ReadingInVocabReading(kanjiReading, vocabReading, vocabForm))
                {
-                  result.Add(vocabReading.Replace(kanjiReading, SecondaryReading(kanjiReading)));
+                  result.Add(vocabReading.ReplaceOrdinal(kanjiReading, SecondaryReading(kanjiReading)));
                   found = true;
                   break;
                }
@@ -287,7 +296,7 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
       vocabForm = vocabForm.StripHtmlAndBracketMarkupAndNoiseCharacters();
 
       var coveringReadings = Readings.AllKana()
-                            .Where(r => kanjiReading != r && r.Contains(kanjiReading))
+                            .Where(r => kanjiReading != r && r.ContainsOrdinal(kanjiReading))
                             .ToList();
 
       if(coveringReadings.Any(coveringReading => ReadingInVocabReading(coveringReading, vocabReading, vocabForm)))
@@ -295,18 +304,18 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
          return false;
       }
 
-      if(vocabForm.StartsWithOrdinal(GetQuestion()))
+      if(vocabForm.StartsWithOrdinal(QuestionText))
       {
          return vocabReading.StartsWithOrdinal(kanjiReading);
       }
 
-      if(vocabForm.EndsWithOrdinal(GetQuestion()))
+      if(vocabForm.EndsWithOrdinal(QuestionText))
       {
          return vocabReading.EndsWithOrdinal(kanjiReading);
       }
 
       return vocabReading.Length >= 2
-                ? vocabReading.Substring(1, vocabReading.Length - 2).Contains(kanjiReading)
+                ? vocabReading.Substring(1, vocabReading.Length - 2).ContainsOrdinal(kanjiReading)
                 : kanjiReading == "";
    }
 
@@ -316,29 +325,29 @@ public class KanjiNote : JPNote, ISnapshotable<KanjiNote, KanjiDto>
    /// </summary>
    public string ShownMnemonic => Mnemonic is not "" ? Mnemonic : $"# {Services.KanjiNoteMnemonicMaker.CreateDefaultMnemonic(this)}";
 
-   public List<VocabNote> GetVocabNotes() => Services.Collection.Vocab.WithKanjiInAnyForm(this);
+   public IReadOnlyList<VocabNote> GetVocabNotes() => Services.Collection.Vocab.WithKanjiInAnyForm(this);
 
    public override IEnumerable<MediaReference> MediaReferences => Images.All;
 
-   public List<VocabNote> GetVocabNotesSorted() =>
+   public IReadOnlyList<VocabNote> GetVocabNotesSorted() =>
       VocabNoteSorting.SortVocabListByStudyingStatus(
          GetVocabNotes(),
          PrimaryVocabOrDefaults,
-         preferredKanji: GetQuestion());
+         preferredKanji: QuestionText);
 
    public void BootstrapMnemonicFromRadicals()
    {
       SetMnemonic(Services.KanjiNoteMnemonicMaker.CreateDefaultMnemonic(this));
    }
 
-   /// <summary>Creates a kanji with no readings and adds it to the collection.</summary>
-   public static KanjiNote Create(NoteServices services, string question, string answer)
+   /// <summary>Creates a kanji with no readings in the collection, in a unit of work.</summary>
+   public static KanjiNote Create(NoteServices services, string question, string answer) => services.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var note = new KanjiNote(services, question);
-      note.SetCorpusAnswer(answer);
-      services.Collection.Kanji.Add(note);
-      return note;
-   }
+      var kanji = unitOfWork.Create<KanjiNote>();
+      kanji.CreateWithTheQuestion(question);
+      kanji.SetCorpusAnswer(answer);
+      return kanji;
+   });
 
    /// <summary>
    /// Creates a kanji by hand, as the note menus' "Create" does: one of our own, such as a radical or a component, tagged<br/>

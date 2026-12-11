@@ -10,7 +10,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// <summary>Setting the configuration value autoadvance_vocab_starting_seconds, while the configuration's changes are being recorded.</summary>
 public class When_setting_a_configuration_value : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly JapaneseConfig Config;
+   protected JapaneseConfig Config { get; }
    readonly int _teventsObservedInTheSetup;
 
    protected When_setting_a_configuration_value()

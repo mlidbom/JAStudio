@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Compze.Internals.SystemCE.CollectionsCE.GenericCE;
+using Compze.SystemCE.CollectionsCE.GenericCE;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Reservoir.Analysis;
 using JAStudio.Core.Reservoir.Analysis.Numbering;

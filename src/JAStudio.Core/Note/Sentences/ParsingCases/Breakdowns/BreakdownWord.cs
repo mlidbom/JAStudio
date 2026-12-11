@@ -38,7 +38,7 @@ public sealed record BreakdownWord(string Form, int StartIndex, string Variant, 
           displayedMatch.Match.Variant.IsSurface ? SurfaceVariant : BaseVariant,
           displayedMatch.FormShownBesideTheWordOutsideEditMode,
           displayedMatch.Match.IsEmergencyDisplayed,
-          displayedMatch.VocabMatch?.Vocab.GetQuestion(),
+          displayedMatch.VocabMatch?.Vocab.QuestionText,
           displayedMatch.VocabMatch?.Vocab.Id.ToString());
 
    /// <summary>Whether this is the same word as <paramref name="other"/>, displayed the same way, whatever the question of its vocab.</summary>

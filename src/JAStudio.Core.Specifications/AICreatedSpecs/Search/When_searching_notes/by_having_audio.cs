@@ -16,14 +16,14 @@ public class by_having_audio : NoteSearchSpecification
    protected by_having_audio()
    {
       var collection = GetService<JPCollection>();
-      collection.Sentences.All().Single(it => it.GetQuestion() == SentenceAboutSchool)
+      collection.Sentences.All().Single(it => it.QuestionText == SentenceAboutSchool)
                 .Edit(it => it.Audio.ReplaceTheTextToSpeechAudioWith(new AudioReference("jastudio-tts-azure-daichineural-1.mp3") { IsTextToSpeech = true }));
-      collection.Vocab.All().Single(it => it.GetQuestion() == VocabToGo).Edit(it => it.Audio.Add(new AudioReference("行く_b.mp3")));
+      collection.Vocab.All().Single(it => it.QuestionText == VocabToGo).Edit(it => it.Audio.Add(new AudioReference("行く_b.mp3")));
    }
 
    public class for_notes_that_have_audio : by_having_audio
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public for_notes_that_have_audio() => _found = QuestionsOfTheNotesFoundBy(NoteProperties.HasAudio.Is(true));
 
       [XF] public void the_sentence_with_tts_audio_and_the_vocab_with_a_recording_are_found() => _found.Must().SequenceEqual(InOrdinalOrder(SentenceAboutSchool, VocabToGo));
@@ -31,7 +31,7 @@ public class by_having_audio : NoteSearchSpecification
 
    public class for_notes_that_have_no_audio : by_having_audio
    {
-      readonly List<string> _found;
+      readonly IReadOnlyList<string> _found;
       public for_notes_that_have_no_audio() => _found = QuestionsOfTheNotesFoundBy(NoteProperties.HasAudio.Is(false));
 
       [XF] public void the_sentence_without_audio_and_the_kanji_are_found() => _found.Must().SequenceEqual(InOrdinalOrder(SentenceAboutHome, KanjiGo));

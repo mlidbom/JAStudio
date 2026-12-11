@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -17,8 +16,8 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_note_is_referred_to : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly VocabNote Vocab;
-   protected readonly ITaggregateReference<VocabNote> Reference;
+   protected VocabNote Vocab { get; }
+   protected INoteReference<VocabNote> Reference { get; }
 
    public When_a_note_is_referred_to()
    {
@@ -33,7 +32,7 @@ public class When_a_note_is_referred_to : SpecificationStartingWithAnEmptyCollec
    {
       public once_the_note_was_edited() => Vocab.Edit(it => it.SetCorpusAnswer("to dash"));
 
-      [XF] public void the_reference_gives_the_note_as_it_is_now() => Reference.Current.GetAnswer().Must().Be("to dash");
+      [XF] public void the_reference_gives_the_note_as_it_is_now() => Reference.Current.AnswerText.Must().Be("to dash");
    }
 
    public class once_the_note_was_deleted : When_a_note_is_referred_to

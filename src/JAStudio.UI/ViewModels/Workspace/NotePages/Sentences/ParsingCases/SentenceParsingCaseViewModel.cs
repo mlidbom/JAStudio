@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Core;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -24,7 +23,7 @@ namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences.ParsingCases;
 /// </remarks>
 sealed partial class SentenceParsingCaseViewModel
 {
-   readonly ITaggregateReference<SentenceNote> _sentence;
+   readonly INoteReference<SentenceNote> _sentence;
    readonly JapaneseConfig _config;
    readonly IFatalErrorHandler _fatalErrorHandler;
 
@@ -34,7 +33,7 @@ sealed partial class SentenceParsingCaseViewModel
    /// <param name="sentence">The sentence, a parsing case.</param>
    /// <param name="comparison">How <paramref name="sentence"/> parses now, compared with what its parsing case expects.</param>
    /// <param name="services">The application's services.</param>
-   public SentenceParsingCaseViewModel(SentenceNote sentence, ParsingCaseComparison comparison, TemporaryServiceCollection services)
+   public SentenceParsingCaseViewModel(SentenceNote sentence, ParsingCaseComparison comparison, TemporaryServiceLocator services)
    {
       _sentence = sentence.Reference();
       _config = services.CoreApp.Config;

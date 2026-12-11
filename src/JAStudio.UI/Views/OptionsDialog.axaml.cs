@@ -11,7 +11,7 @@ partial class OptionsDialog : Window
    // ReSharper disable once UnusedMember.Global
    public OptionsDialog() {}
 
-   public OptionsDialog(Core.TemporaryServiceCollection services)
+   public OptionsDialog(Core.TemporaryServiceLocator services)
    {
       this.Log().Info("OptionsDialog constructor: calling InitializeComponent()...");
       InitializeComponent();

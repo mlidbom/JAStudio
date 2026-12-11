@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Text.Json;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -15,8 +14,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_vocab_with_an_owned_form_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly string _json;
-   readonly ITaggregateReference<VocabNote> _readBackReference;
-   VocabNote _readBack => _readBackReference.Current;
+   readonly INoteReference<VocabNote> _readBackReference;
+   /// <remarks>review-naming: VocabReadBack was _readBack (Claude, 2026-12-09): ReadBack alone reads as a verb. It is the vocab as read back from the corpus.</remarks>
+   VocabNote VocabReadBack => _readBackReference.Current;
 
    public When_a_vocab_with_an_owned_form_is_saved_to_the_corpus()
    {
@@ -33,14 +33,14 @@ public class When_a_vocab_with_an_owned_form_is_saved_to_the_corpus : Specificat
    }
 
    [XF] public void it_is_read_back_with_both_entered_forms_owned_as_they_were() =>
-      _readBack.Forms.EnteredForms().Must().SequenceEqual([EnteredForm.Owned("駆ける"), EnteredForm.NotOwned("奔る")]);
+      VocabReadBack.Forms.EnteredForms().Must().SequenceEqual([EnteredForm.Owned("駆ける"), EnteredForm.NotOwned("奔る")]);
 
    [XF] public void the_corpus_json_stores_each_form_as_its_text_and_whether_it_is_owned() =>
       FormsInTheJson().Must().SequenceEqual(["駆ける:True", "奔る:False"]);
 
    string[] FormsInTheJson() =>
    [
-      .. JsonDocument.Parse(_json).RootElement.GetProperty("Forms").EnumerateArray()
+      .. JsonElement.Parse(_json).GetProperty("Forms").EnumerateArray()
                      .Select(it => $"{it.GetProperty("Text").GetString()}:{it.GetProperty("IsOwned").GetBoolean()}")
    ];
 }

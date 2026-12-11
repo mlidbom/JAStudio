@@ -1,6 +1,6 @@
-using Compze.Internals.SystemCE;
 using System;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.KanjiReadings;
 
@@ -28,7 +28,7 @@ static class KanjiReadingsNotation
    {
       foreach(var written in notation.Split([',', '、'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
       {
-         var kana = written.Replace(PrimaryStart, "").Replace(PrimaryEnd, "");
+         var kana = written.ReplaceOrdinal(PrimaryStart, "").ReplaceOrdinal(PrimaryEnd, "");
          readings.Add(kana);
          if(written.StartsWithOrdinal(PrimaryStart)) readings.MakePrimary(kana);
       }

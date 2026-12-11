@@ -18,9 +18,9 @@ namespace JAStudio.UI.Menus.Notes.Sentence;
 
 class SentenceNoteMenus
 {
-   readonly Core.TemporaryServiceCollection _services;
+   readonly Core.TemporaryServiceLocator _services;
 
-   public SentenceNoteMenus(Core.TemporaryServiceCollection services) => _services = services;
+   public SentenceNoteMenus(Core.TemporaryServiceLocator services) => _services = services;
 
    JPCollection Collection => _services.CoreApp.Collection;
 
@@ -32,9 +32,9 @@ class SentenceNoteMenus
                                      SpecMenuItem.Submenu(ShortcutFinger.Home1("Open"),
                                                           new List<SpecMenuItem>
                                                           {
-                                                             NoteListMenuItem.Showing(ShortcutFinger.Home1("Highlighted Vocab"), $"Highlighted vocab in {sentence.GetQuestion()}", () => Collection.Vocab.WithAnyFormIn(sentence.Configuration.HighlightedWords)),
-                                                             NoteListMenuItem.Showing(ShortcutFinger.Home2("Kanji"), $"Kanji in {sentence.GetQuestion()}", () => Collection.Kanji.WithAnyKanjiIn(sentence.ExtractKanji())),
-                                                             NoteListMenuItem.Showing(ShortcutFinger.Home3("Parsed words"), $"Parsed words in {sentence.GetQuestion()}", () => ParsedWordsNotes(sentence))
+                                                             NoteListMenuItem.Showing(ShortcutFinger.Home1("Highlighted Vocab"), $"Highlighted vocab in {sentence.QuestionText}", () => Collection.Vocab.WithAnyFormIn(sentence.Configuration.HighlightedWords)),
+                                                             NoteListMenuItem.Showing(ShortcutFinger.Home2("Kanji"), $"Kanji in {sentence.QuestionText}", () => Collection.Kanji.WithAnyKanjiIn(sentence.ExtractKanji())),
+                                                             NoteListMenuItem.Showing(ShortcutFinger.Home3("Parsed words"), $"Parsed words in {sentence.QuestionText}", () => ParsedWordsNotes(sentence))
                                                           }),
                                      SpecMenuItem.Command(ShortcutFinger.Home2("Edit"), () => WorkspaceWindow.EditNote(sentence)),
                                      SpecMenuItem.Command(ShortcutFinger.Home5("Text-to-speech audio..."), () => Dispatcher.UIThread.Invoke(() => TextToSpeechDialog.OpenFor(sentence, _services))),
@@ -109,7 +109,7 @@ class SentenceNoteMenus
    /// was parsed: such a vocab has no note to list.
    /// </summary>
    IEnumerable<VocabNote> ParsedWordsNotes(SentenceNote sentence) =>
-      sentence.GetParsingResult().ParsedWords
+      sentence.ParsingResult.ParsedWords
               .Select(it => it.VocabId)
               .OfType<EntityId>()
               .Distinct()

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Reservoir.Sources.Subtitles;
 
@@ -15,7 +16,9 @@ namespace JAStudio.Core.Reservoir.Sources.Subtitles;
 /// A zip in a show's folder that can't be read, as a corrupt one, is left out, and told of through the <c>tellOfAnUnreadableArchive</c> each<br/>
 /// method takes; the show's other subtitles are read as usual.
 /// </remarks>
+#pragma warning disable CA1711 // "Collection" is the domain's word here: a collection of subtitle files, as the kitsunekko backup is, not a .NET collection (Magnus, 2026-12-09).
 public static partial class SubtitleCollection
+#pragma warning restore CA1711
 {
    const string NoShowsFolder = "(no show's folder)";
 
@@ -82,7 +85,7 @@ public static partial class SubtitleCollection
       }
    }
 
-   static bool IsAZip(string fileName) => Path.GetExtension(fileName).Equals(".zip", StringComparison.OrdinalIgnoreCase);
+   static bool IsAZip(string fileName) => Path.GetExtension(fileName).EqualsOrdinalIgnoreCase(".zip");
 
    static byte[] BytesOf(Func<Stream> open)
    {

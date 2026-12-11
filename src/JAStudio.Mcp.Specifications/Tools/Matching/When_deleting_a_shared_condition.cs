@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -19,7 +18,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Matching;
 /// </summary>
 public class When_deleting_a_shared_condition : McpServerSpecification
 {
-   readonly ITaggregateReference<VocabNote> _ますReference;
+   readonly INoteReference<VocabNote> _ますReference;
    VocabNote _ます => _ますReference.Current;
    readonly ListedSharedCondition _deleted;
 

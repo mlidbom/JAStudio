@@ -21,7 +21,7 @@ public abstract class ImportWindowsSpecification : SpecificationOpeningWindows
       AnkiRawNotes.AddNoteType(new AnkiNoteType(ImmersionKitNoteType, ["Expression", "English", "Audio Sentence", "ID"]));
 
       var savedImportProfiles = GetService<SavedImportProfiles>();
-      Profile = savedImportProfiles.AddNew();
+      Profile = savedImportProfiles.AddAnEmptyProfile();
       Profile.Name = "Immersion Kit";
       Profile.AnkiNoteType = ImmersionKitNoteType;
       Profile.FieldMapping = new SentenceFieldMapping { SourceQuestion = "Expression", SourceAnswer = "English", ExternalId = "ID", Audio = "Audio Sentence" };

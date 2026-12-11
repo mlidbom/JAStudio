@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -14,7 +15,7 @@ using static Compze.Must.MustActions;
 namespace JAStudio.TextToSpeech.Specifications.AICreatedSpecs;
 
 /// <summary>Google Cloud Text-to-Speech as a tts-provider, with an API key, against a fake of its web service.</summary>
-public class When_using_google_text_to_speech : IAIGeneratedSpec
+public class When_using_google_text_to_speech : IAIGeneratedSpec, IDisposable
 {
    const string ApiKey = "the-api-key";
 
@@ -24,6 +25,8 @@ public class When_using_google_text_to_speech : IAIGeneratedSpec
    public When_using_google_text_to_speech() => _google = new GoogleTextToSpeechProvider(new GoogleTextToSpeechSettings { ApiKey = ApiKey }, _service.Client);
 
    IReadOnlyList<TextToSpeechVoice> TheJapaneseVoices() => _google.JapaneseVoicesAsync(CancellationToken.None).GetAwaiter().GetResult();
+
+   public void Dispose() => _service.Dispose();
 
    public class listing_the_japanese_voices : When_using_google_text_to_speech
    {
@@ -69,7 +72,7 @@ public class When_using_google_text_to_speech : IAIGeneratedSpec
          _speech = _google.SpeakAsync(Text, new TextToSpeechVoice(_google, "ja-JP-Neural2-B", TextToSpeechVoiceGender.Female), CancellationToken.None).GetAwaiter().GetResult();
       }
 
-      JsonElement TheRequestSent() => JsonDocument.Parse(_service.Request.Body).RootElement;
+      JsonElement TheRequestSent() => JsonElement.Parse(_service.Request.Body);
 
       string ValueSentAt(params string[] path) =>
          path.Aggregate(TheRequestSent(), (element, name) => element.GetProperty(name)).GetString() ?? throw new KeyNotFoundException(string.Join(".", path));
@@ -79,7 +82,7 @@ public class When_using_google_text_to_speech : IAIGeneratedSpec
       [XF] public void it_sends_the_text_as_plain_text() => ValueSentAt("input", "text").Must().Be(Text);
       [XF] public void it_names_the_voice_and_the_language() => (ValueSentAt("voice", "name"), ValueSentAt("voice", "languageCode")).Must().Be(("ja-JP-Neural2-B", "ja-JP"));
       [XF] public void it_asks_for_mp3() => ValueSentAt("audioConfig", "audioEncoding").Must().Be("MP3");
-      [XF] public void the_speech_is_the_audio_decoded_from_the_answers_base64() => _speech.Mp3.Must().SequenceEqual((byte[])[1, 2, 3]);
+      [XF] public void the_speech_is_the_audio_decoded_from_the_answers_base64() => _speech.Mp3.ToArray().Must().SequenceEqual((byte[])[1, 2, 3]);
    }
 
    public class when_the_service_refuses_the_request : When_using_google_text_to_speech

@@ -136,8 +136,10 @@ Four projects, plus each host's part, and the specifications of the tools, of th
   - **What a JAStudio announces** (`RunningJAStudio`): what hosts it (`JAStudioHost`), its MCP server's address, its
     corpus checkout and the source checkout it was started on, links followed, and its process: id and start time.
   - **They're an object shared between processes,** Compze's `IInterprocessObject`: a memory-mapped file in
-    `%LOCALAPPDATA%\JAStudio`, `running-jastudios.mmf`, which each process sees every change to at once, and whose every
-    change wakes the processes waiting for one, holding no thread (`AwaitAChangeFromAsync`).
+    `%LOCALAPPDATA%\JAStudio`, `running-jastudios_f3.mmf`, which each process sees every change to at once, and whose every
+    change wakes the processes waiting for one, holding no thread (`AwaitAChangeFromAsync`). Its name ends in the format
+    Compze keeps it in (`IInterprocessObject.FileFormatVersion`): builds on a Compze of another format share a file of
+    their own, since each refuses the other's.
   - **A JAStudio that crashed never withdrew its announcement,** so an announcement whose process no longer runs isn't
     listed, and the next announcement removes it. Compze.Hosting's `InterprocessEndpointRegistry` does the same for
     endpoints; JAStudio keeps its own, as Magnus decided: not general enough for a public Compze API.
@@ -345,7 +347,10 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
   the most. It's how to find what the notes take in memory, and to measure what a change saves: before it, a heap dump of
   1.4 GB and minutes of `dotnet-dump`. The snapshot can catch memory being made into objects, which reads as objects that
   aren't, such as strings of length -1 at the end of a region of the heap: only objects that end within their region, and
-  strings of a length that isn't negative, are counted. See `dev_docs/memory-use.md`.
+  strings of a length that isn't negative, are counted. The snapshot is taken with garbage collections held off
+  (`CollectionsHeldOff`), and taken again when one runs anyway: one running as it was taken left the heap in it part-way
+  changed, and the census counted too few objects, as the specification did now and then on a busy machine (2026-12-09).
+  See `dev_docs/memory-use.md`.
 - **What holds a type's objects, built (2026-11-12):** `describe_what_holds_the_objects_of_a_type` counts, for one type,
   the types of the objects that reference its objects (`HolderCensus`): how many of them do, how many of the type's
   objects they reference, and those objects' megabytes; and how many only a root holds. Built to tell what holds the

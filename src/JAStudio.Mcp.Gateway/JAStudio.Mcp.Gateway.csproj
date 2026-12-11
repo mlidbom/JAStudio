@@ -9,6 +9,7 @@
    <ItemGroup>
       <PackageReference Include="ModelContextProtocol" />
       <PackageReference Include="Microsoft.Extensions.Hosting" />
+      <PackageReference Include="Compze.SystemCE" />
    </ItemGroup>
 
    <ItemGroup>

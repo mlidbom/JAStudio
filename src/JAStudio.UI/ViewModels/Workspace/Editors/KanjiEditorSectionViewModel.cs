@@ -24,13 +24,13 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors;
 /// </remarks>
 class KanjiEditorSectionViewModel : INoteEditorSectionViewModel
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly IFatalErrorHandler _fatalErrorHandler;
    readonly EntityId _kanjiId;
 
    /// <param name="services">The application's services.</param>
    /// <param name="kanjiId">The kanji to edit.</param>
-   public KanjiEditorSectionViewModel(TemporaryServiceCollection services, EntityId kanjiId)
+   public KanjiEditorSectionViewModel(TemporaryServiceLocator services, EntityId kanjiId)
    {
       _services = services;
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();

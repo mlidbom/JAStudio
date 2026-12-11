@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -18,32 +17,32 @@ public class When_getting_a_note : McpServerSpecification
 
    public class by_the_id_of_a_vocab : When_getting_a_note
    {
-      readonly ITaggregateReference<VocabNote> _vocabReference;
-      VocabNote _vocab => _vocabReference.Current;
+      readonly INoteReference<VocabNote> _vocabReference;
+      VocabNote Vocab => _vocabReference.Current;
       readonly CallToolResult _result;
 
       public by_the_id_of_a_vocab()
       {
          _vocabReference = CreateVocab("行く", "to go", "いく").Reference();
-         _result = GetNote(_vocab.Id.ToString());
+         _result = GetNote(Vocab.Id.ToString());
       }
 
-      [XF] public void the_answer_is_the_vocabs_json_as_the_corpus_stores_it() => TextOf(_result).Must().Be(GetService<NoteSerializer>().Serialize(_vocab));
+      [XF] public void the_answer_is_the_vocabs_json_as_the_corpus_stores_it() => TextOf(_result).Must().Be(GetService<NoteSerializer>().Serialize(Vocab));
    }
 
    public class by_the_id_of_a_kanji : When_getting_a_note
    {
-      readonly ITaggregateReference<KanjiNote> _kanjiReference;
-      KanjiNote _kanji => _kanjiReference.Current;
+      readonly INoteReference<KanjiNote> _kanjiReference;
+      KanjiNote Kanji => _kanjiReference.Current;
       readonly CallToolResult _result;
 
       public by_the_id_of_a_kanji()
       {
          _kanjiReference = CreateKanji("行", "go", "コウ", "い").Reference();
-         _result = GetNote(_kanji.Id.ToString());
+         _result = GetNote(Kanji.Id.ToString());
       }
 
-      [XF] public void the_answer_is_the_kanjis_json_as_the_corpus_stores_it() => TextOf(_result).Must().Be(GetService<NoteSerializer>().Serialize(_kanji));
+      [XF] public void the_answer_is_the_kanjis_json_as_the_corpus_stores_it() => TextOf(_result).Must().Be(GetService<NoteSerializer>().Serialize(Kanji));
    }
 
    public class by_an_id_no_note_has : When_getting_a_note

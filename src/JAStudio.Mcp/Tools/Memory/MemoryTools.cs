@@ -8,7 +8,7 @@ namespace JAStudio.Mcp.Tools.Memory;
 /// <summary>The tools about the memory of the JAStudio process, for telling what a change, such as to the garbage collector's mode, costs in memory.</summary>
 [McpServerToolType]
 [WorksWithoutTheNotes]
-public class MemoryTools
+public sealed class MemoryTools
 {
    [McpServerTool(Name = "describe_memory", Idempotent = false)]
    [Description("""
@@ -36,9 +36,9 @@ public class MemoryTools
                 strings, with how many distinct values they have, the megabytes their copies take, strings of the same value that could be
                 one string, and the values whose copies take the most. An object's megabytes are its own, not what it references. For telling
                 what the notes take in memory, and what a change to them saves: compare a call before and after. Takes about half a minute
-                on the whole corpus, as the process goes on. A snapshot can catch parts of the heap that can't be read, as
-                objectsThatCouldNotBeRead tells: with thousands, the counts may be off by up to 1%. On the headless JAStudio, it read every
-                object.
+                on the whole corpus, as the process goes on. The snapshot is taken while no garbage collection runs, since one running as it's
+                taken would leave the heap in it part-way changed; objectsThatCouldNotBeRead counts the objects it still couldn't read, such
+                as one another thread was making as it was taken.
                 """)]
    public static WhatTheHeapHolds DescribeWhatTheHeapHolds(
       [Description("The most types to list, the one whose objects take the most first.")] int maxTypesListed = 40,

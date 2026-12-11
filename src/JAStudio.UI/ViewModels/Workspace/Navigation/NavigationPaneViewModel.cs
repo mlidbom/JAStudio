@@ -14,7 +14,7 @@ namespace JAStudio.UI.ViewModels.Workspace.Navigation;
 /// </summary>
 partial class NavigationPaneViewModel : ObservableObject
 {
-   public NavigationPaneViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services)
+   public NavigationPaneViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services)
    {
       Search = new NoteSearchViewModel(workspace, services);
       NoteList = new NoteListViewModel(workspace, services);

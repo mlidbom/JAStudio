@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.EditableFields;
 
@@ -28,7 +27,7 @@ public sealed class EditableFieldOfANote
    }
 
    /// <summary>Each of <paramref name="fields"/> on <paramref name="note"/>.</summary>
-   public static IReadOnlyList<EditableFieldOfANote> EachOf<TNote>(IEnumerable<IEditableField<TNote>> fields, ITaggregateReference<TNote> note) where TNote : JPNote =>
+   public static IReadOnlyList<EditableFieldOfANote> EachOf<TNote>(IEnumerable<IEditableField<TNote>> fields, INoteReference<TNote> note) where TNote : JPNote =>
       [.. fields.Select(it => new EditableFieldOfANote(it.Name, it.Label, it.ChangesHowSentencesParse, it.ValueType, WhatItTakes(it), () => it.ReadValue(note.Current), value => it.WriteValue(note.Current, value)))];
 
    /// <summary>What <paramref name="field"/> takes, in JSON: what its text holds, for a text that holds more than text, or else what its value's type is.</summary>

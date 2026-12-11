@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.SourceCheckouts;
 using Xunit;
 
@@ -46,7 +47,7 @@ sealed class Mp3GainComparison
    static List<string> FilesFrom(string media, int filesPerFolder) =>
    [
       ..Directory.GetDirectories(media)
-                 .Where(repository => !Path.GetFileName(repository).StartsWith('.'))
+                 .Where(repository => !Path.GetFileName(repository).StartsWithOrdinal('.'))
                  .SelectMany(Directory.GetDirectories)
                  .Order(StringComparer.Ordinal)
                  .SelectMany(folder =>

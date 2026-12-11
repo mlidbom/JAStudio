@@ -4,11 +4,13 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Contracts;
+using Compze.SystemCE;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
-using Compze.Teventive.TaggregateStores;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Anki;
 using JAStudio.Core.LanguageServices;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary.Matching;
@@ -21,7 +23,7 @@ using JAStudio.Core.SysUtils;
 
 namespace JAStudio.Core.Note.Vocabulary;
 
-public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote, VocabDto>
+public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote, VocabDto>
 {
    static readonly TeventRouting<VocabNote, INoteTevent> Appliers = NoteAppliers.Extend<VocabNote>(it => it
      .For<IVocabTevent.Cloned>(static (vocab, tevent) => vocab.BecomeTheClone(tevent))
@@ -31,7 +33,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
      .For<IVocabTevent.PropertyUpdated.Mnemonic>(static (vocab, tevent) => vocab.Mnemonic = tevent.Mnemonic)
      .For<IVocabTevent.PropertyUpdated.TechnicalNotes>(static (vocab, tevent) => vocab.TechnicalNotes = tevent.TechnicalNotes)
      .For<IVocabTevent.PropertyUpdated.References>(static (vocab, tevent) => vocab.References = tevent.References)
-     .For<IVocabTevent.PropertyUpdated.Readings>(static (vocab, tevent) => vocab._readings = tevent.Readings)
+     .For<IVocabTevent.PropertyUpdated.Readings>(static (vocab, tevent) => vocab.Readings = tevent.Readings)
      .For<IVocabTevent.PropertyUpdated.Audio>(static (vocab, tevent) => vocab.Audio.Apply(tevent.Audio))
      .For<IVocabTevent.PropertyUpdated.Images>(static (vocab, tevent) => vocab.Images.Apply(tevent.Images))
      .For<IVocabTevent.PropertyUpdated.PartsOfSpeech>(static (vocab, tevent) => vocab.PartsOfSpeech.Apply(tevent.PartsOfSpeech))
@@ -50,7 +52,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    public VocabNoteQuestion Question { get; private set; }
 
    /// <summary>
-   /// The corpus's own answer for the vocab: the canonical one. While it's empty the source's answer is shown instead (<see cref="GetAnswer"/>).
+   /// The corpus's own answer for the vocab: the canonical one. While it's empty the source's answer is shown instead (<see cref="AnswerText"/>).
    /// </summary>
    public string CorpusAnswer { get; private set; }
 
@@ -113,7 +115,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    /// sentence's surface as written, the stems of all its forms, which its inflections start with. A sentence with none can't hold it, so<br/>
    /// only those with one need analyzing when the vocab changes.
    /// </summary>
-   public List<string> TextsASentenceItCanMatchInContainsOneOf() =>
+   public IReadOnlyList<string> TextsASentenceItCanMatchInContainsOneOf() =>
       MatchingConfiguration.MatchConditionRequires(MatchingRules.Surface)
          ? Forms.MatchedFormsList()
          : [.. Conjugator.GetStemsForAllForms().Concat(Forms.MatchedFormsList())];
@@ -133,10 +135,14 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    /// <summary>Gives the vocab <paramref name="references"/>, trimmed, as its <see cref="References"/>.</summary>
    public void SetReferences(string references) => PublishIfChanged(References, references.Trim(), static it => new VocabTevent.ReferencesUpdated(it));
 
-   IReadOnlyList<string> _readings;
+   /// <summary>The vocab's readings, in kana, in their order.</summary>
+   public IReadOnlyList<string> Readings { get; private set; }
 
-   /// <summary>An empty vocab, which is no vocab yet: <see cref="RestoreFrom"/> makes it a stored one, and <see cref="VocabTevent.Created"/> a new one.</summary>
-   internal VocabNote(NoteServices services) : base(services)
+   /// <summary>
+   /// An empty vocab, which is no vocab yet: <see cref="RestoreFrom"/> makes it a stored one, <see cref="CreateWithTheQuestion"/> a new one, and<br/>
+   /// <see cref="Clone"/> a clone.
+   /// </summary>
+   internal VocabNote(TaggregateDependencies dependencies, NoteServices services) : base(dependencies, services)
    {
       Kanji = new VocabNoteKanji(this);
       Conjugator = new VocabNoteConjugator(this);
@@ -145,29 +151,37 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
       BuildThePartsFrom(null);
    }
 
-   /// <summary>A new vocab, whose question is <paramref name="question"/>. No other vocab may have it.</summary>
-   public VocabNote(NoteServices services, string question) : this(services)
+   /// <summary>
+   /// Makes this empty vocab, such as one a unit of work created (<see cref="NoteUnitOfWork.Create{TNote}"/>), a new vocab whose question is<br/>
+   /// <paramref name="question"/>, by publishing <see cref="VocabTevent.Created"/>, which gives it its id. No other vocab may have the question.
+   /// </summary>
+   /// <remarks>review-naming: CreateWithTheQuestion, the one name of the three classes of note for publishing their created tevent (Claude, 2026-12-08).</remarks>
+   public void CreateWithTheQuestion(string question)
    {
       Question.AssertCanBeTheText(question);
       Publish(new VocabTevent.Created(EntityId.New(), question));
    }
 
-   /// <summary>The vocab <paramref name="data"/> holds, as it was stored.</summary>
-   public VocabNote(NoteServices services, VocabDto data) : this(services) => RestoreFrom(data);
-
    /// <summary>
-   /// Clones <paramref name="original"/> into the collection: a new vocab holding <paramref name="state"/>, the original's data under a question no<br/>
-   /// other vocab has, with the clone's id, created by <see cref="VocabTevent.Cloned"/>. Each of its synonyms gets the clone as a synonym too.
+   /// Clones <paramref name="original"/> into the collection, in a unit of work: a new vocab holding <paramref name="state"/>, the original's data under a<br/>
+   /// question no other vocab has, with the clone's id, created by <see cref="VocabTevent.Cloned"/>. Each of its synonyms gets the clone as a synonym too.
    /// </summary>
-   internal static VocabNote Clone(VocabNote original, VocabDto state)
+   internal static VocabNote Clone(VocabNote original, VocabDto state) => original.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var clone = new VocabNote(original.Services);
-      clone.Publish(new VocabTevent.Cloned(original.Id, state));
+      var clone = unitOfWork.Create<VocabNote>();
+      clone.CreateAsACloneOf(original, state);
       //refactor: a participation handler of IVocabTevent.Cloned could give each of the clone's synonyms the clone, as the one of
       //   IVocabTevent.RelatedVocab.PropertyUpdated.Synonyms.Added does for an added synonym, instead of the synonyms being added again here.
       foreach(var synonym in clone.RelatedNotes.Synonyms.Words.ToList()) clone.RelatedNotes.Synonyms.Add(synonym);
-      original.Services.Collection.Vocab.Add(clone);
       return clone;
+   });
+
+   /// <summary>Makes this empty vocab the clone of <paramref name="original"/> that holds <paramref name="state"/>, by publishing <see cref="VocabTevent.Cloned"/>.</summary>
+   void CreateAsACloneOf(VocabNote original, VocabDto state)
+   {
+      var question = new WordReference(state.Question.Text, state.Question.Disambiguation);
+      Contract.Argument.Assert(Collection.Vocab.NamedExactlyBy(question).Count == 0, () => $"A vocab named {question.DisambiguationName} exists already, and no two vocab may share a question.");
+      Publish(new VocabTevent.Cloned(original.Id, state));
    }
 
    /// <summary>Makes this empty vocab the clone <paramref name="cloned"/> creates: its tags and its parts, from the state the tevent carries.</summary>
@@ -187,7 +201,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
 
    /// <summary>Builds the parts that hold the vocab's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(CorpusAnswer), nameof(Explanation), nameof(ExplanationLong), nameof(Mnemonic), nameof(SourceData), nameof(Audio), nameof(Images),
-                  nameof(AllAudio), nameof(TechnicalNotes), nameof(References), nameof(_readings), nameof(Question), nameof(Forms), nameof(PartsOfSpeech),
+                  nameof(AllAudio), nameof(TechnicalNotes), nameof(References), nameof(Readings), nameof(Question), nameof(Forms), nameof(PartsOfSpeech),
                   nameof(CompoundParts), nameof(RelatedNotes), nameof(MetaData), nameof(Register), nameof(UsuallyWrittenInKana), nameof(MatchingConfiguration))]
    void BuildThePartsFrom(VocabDto? data)
    {
@@ -201,7 +215,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
       AllAudio = new AllAudioOfANote(SourceData.Audio, Audio);
       TechnicalNotes = data?.TechnicalNotes ?? string.Empty;
       References = data?.References ?? string.Empty;
-      _readings = data?.Readings != null ? [..data.Readings] : [];
+      Readings = data?.Readings != null ? [..data.Readings] : [];
 
       Question = new VocabNoteQuestion(this, data);
       Forms = new VocabNoteForms(this, data);
@@ -228,12 +242,12 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
       [AnkiFieldNames.Vocab.AudioTTS] = AnkiMediaMarkup.SoundTagsFor(AllAudio.TextToSpeech)
    };
 
-   public override string GetQuestion() => Question.Text;
+   public override string QuestionText => Question.Text;
 
-   public string TextToSpeak => IHasTextToSpeechAudio.SpeakableTextOf(GetQuestion());
+   public string TextToSpeak => IHasTextToSpeechAudio.SpeakableTextOf(QuestionText);
 
    void IHasTextToSpeechAudio.Edit(Action<IHasTextToSpeechAudio> edit) => this.Edit(it => edit(it));
-   ITaggregateReference<IHasTextToSpeechAudio> IHasTextToSpeechAudio.Reference() => this.Reference();
+   INoteReference<IHasTextToSpeechAudio> IHasTextToSpeechAudio.Reference() => this.Reference();
 
    /// <summary>The file of the vocab's <see cref="AllAudioOfANote.Preferred"/> audio in the media layer, or null when it has no audio, or the media layer hasn't its file.</summary>
    public AudioAttachment? PreferredAudio => AllAudio.PreferredFileIn(Services.MediaFileIndex);
@@ -241,7 +255,7 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    public override IEnumerable<MediaReference> MediaReferences => [..SourceData.Audio.All, ..SourceData.Images.All, ..Audio.All, ..Images.All];
 
    /// <summary>The answer shown: the <see cref="CorpusAnswer"/>, or the source's answer while the corpus has none.</summary>
-   public override string GetAnswer() => CorpusAnswer is not "" ? CorpusAnswer : SourceData.Answer;
+   public override string AnswerText => CorpusAnswer is not "" ? CorpusAnswer : SourceData.Answer;
 
    /// <summary>
    /// Makes the source's answer the corpus's own (<see cref="CorpusAnswer"/>), written as the corpus writes a vocab's answers: in lower case, without<br/>
@@ -249,14 +263,14 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    /// </summary>
    public void AcceptMeaning()
    {
-      Contract.State.Assert(CorpusAnswer is "", () => $"The vocab {GetQuestion()} has an answer of its own already: {CorpusAnswer}");
+      Contract.State.Assert(CorpusAnswer is "", () => $"The vocab {QuestionText} has an answer of its own already: {CorpusAnswer}");
       SetCorpusAnswer(WrittenAsTheCorpusWritesAVocabsAnswers(SourceData.Answer));
 
       static string WrittenAsTheCorpusWritesAVocabsAnswers(string sourceAnswer) =>
-         sourceAnswer.Replace(" SOURCE", "")
-                     .Replace(", ", "/")
-                     .Replace(" ", "-")
-                     .ToLowerInvariant()
+         sourceAnswer.ReplaceOrdinal(" SOURCE", "")
+                     .ReplaceOrdinal(", ", "/")
+                     .ReplaceOrdinal(" ", "-")
+                     .ToLowerInvariantIntentional()
                      .StripHtmlAndBracketMarkupAndNoiseCharacters();
    }
 
@@ -264,8 +278,8 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    public override IEnumerable<string> SearchableTexts() =>
    [
       ..base.SearchableTexts(),
-      .._readings,
-      .._readings.Select(KanaUtils.Romanize),
+      ..Readings,
+      ..Readings.Select(KanaUtils.Romanize),
       ..Forms.MatchedFormsWithoutNoiseCharacters()
    ];
 
@@ -289,10 +303,8 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
    /// <summary>Whether the vocab holds <paramref name="word"/> as a word-reference, in its related vocab or its compound parts: whether <see cref="RenameTheReferences"/> renames it.</summary>
    internal bool HoldsTheWordReference(WordReference word) => RelatedNotes.HoldsTheWord(word) || CompoundParts.HasEnteredThePart(word);
 
-   public List<string> GetReadings() => [.. _readings];
-
    /// <summary>Gives the vocab <paramref name="readings"/>, in their order, as its readings.</summary>
-   public void SetReadings(IReadOnlyList<string> readings) => PublishIfTheListChanged(_readings, readings, static it => new VocabTevent.ReadingsUpdated(it));
+   public void SetReadings(IReadOnlyList<string> readings) => PublishIfTheListChanged(Readings, readings, static it => new VocabTevent.ReadingsUpdated(it));
 
    public void GenerateAndSetAnswer()
    {
@@ -306,21 +318,21 @@ public class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<VocabNote,
       UpdateGeneratedData();
    }
 
-   public static VocabNote Create(NoteServices services, string question, string answer, List<string> readings, List<string> forms)
-   {
-      var note = new VocabNote(services, question);
-      note.SetCorpusAnswer(answer);
-      note.SetReadings(readings);
-
-      if(forms.Any())
+   /// <summary>
+   /// Creates a vocab in the collection, in a unit of work: with the question <paramref name="question"/>, the corpus's answer <paramref name="answer"/>,<br/>
+   /// the readings <paramref name="readings"/> and, unless it's empty, the entered forms <paramref name="forms"/>, and with its generated data.
+   /// </summary>
+   public static VocabNote Create(NoteServices services, string question, string answer, IReadOnlyList<string> readings, IEnumerable<string> forms) =>
+      services.Collection.InAUnitOfWork(unitOfWork =>
       {
-         note.Forms.SetEnteredForms(forms.Select(EnteredForm.NotOwned));
-      }
-
-      note.UpdateGeneratedData();
-      services.Collection.Vocab.Add(note);
-      return note;
-   }
+         var vocab = unitOfWork.Create<VocabNote>();
+         vocab.CreateWithTheQuestion(question);
+         vocab.SetCorpusAnswer(answer);
+         vocab.SetReadings(readings);
+         if(forms.Any()) vocab.Forms.SetEnteredForms(forms.Select(EnteredForm.NotOwned));
+         vocab.UpdateGeneratedData();
+         return vocab;
+      });
 
    public static VocabNote Create(NoteServices services, string question, string answer, params string[] readings) =>
       Create(services, question, answer, [.. readings], []);

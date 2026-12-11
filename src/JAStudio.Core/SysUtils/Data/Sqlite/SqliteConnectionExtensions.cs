@@ -39,8 +39,8 @@ static class SqliteConnectionExtensions
          while(reader.Read()) yield return row(reader);
       }
 
-      /// <summary>The value in the first column of every row <paramref name="select"/> gives.</summary>
-      internal List<T> Column<T>(string select) => @this.Rows(select, reader => reader.GetFieldValue<T>(0));
+      /// <summary>The value in the first column of every row <paramref name="select"/> gives, with the values of <paramref name="parameters"/>.</summary>
+      internal List<T> Column<T>(string select, params (string Name, object Value)[] parameters) => @this.Rows(select, reader => reader.GetFieldValue<T>(0), parameters);
 
       /// <summary><paramref name="statement"/>, prepared to be run many times with different values for <paramref name="parameterNames"/>.</summary>
       internal PreparedSqliteStatement Prepared(string statement, params string[] parameterNames) => new(@this, statement, parameterNames);
@@ -49,7 +49,9 @@ static class SqliteConnectionExtensions
    static SqliteCommand CommandWith(SqliteConnection connection, string sql, (string Name, object Value)[] parameters)
    {
       var command = connection.CreateCommand();
+#pragma warning disable CA2100 // A false positive: every caller's SQL is the code's own text, with its values as parameters, or as numbers, which can't hold SQL.
       command.CommandText = sql;
+#pragma warning restore CA2100
       foreach(var (name, value) in parameters) command.Parameters.AddWithValue(name, value);
       return command;
    }

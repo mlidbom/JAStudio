@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing;
@@ -15,6 +14,7 @@ using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
 using JAStudio.UI.ViewModels.Workspace.Editors;
 using JAStudio.UI.ViewModels.Workspace.Editors.Matching;
 using JAStudio.UI.ViewModels.Workspace.Navigation;
+using Compze.SystemCE;
 using static JAStudio.Core.Note.Vocabulary.Matching.Conditions.Words.WordConditions;
 
 // ReSharper disable InconsistentNaming
@@ -30,7 +30,7 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
 {
    readonly SharedCondition<AnalysisToken> _isAVerb;
    readonly SharedCondition<CandidateWordVariant> _followsAVerb;
-   readonly ITaggregateReference<VocabNote> _ますReference;
+   readonly INoteReference<VocabNote> _ますReference;
    VocabNote _ます => _ますReference.Current;
    readonly List<string> _definitionsOpened = [];
    readonly List<string> _vocabWhoseSentencesWereReparsed = [];
@@ -45,11 +45,11 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
    }
 
    private protected SharedConditionWindowViewModel WindowOf(ISharedCondition sharedCondition) =>
-      new(GetService<TemporaryServiceCollection>(),
+      new(GetService<TemporaryServiceLocator>(),
           sharedCondition,
           it => _definitionsOpened.Add(it.FullName),
           Workspace.Navigation.ShowNoteList,
-          vocab => _vocabWhoseSentencesWereReparsed.AddRange(vocab.Select(it => it.GetQuestion())));
+          vocab => _vocabWhoseSentencesWereReparsed.AddRange(vocab.Select(it => it.QuestionText)));
 
    private protected IReadOnlyList<string> QuestionsOfTheNotesTheWorkspacesListTabLists() =>
       [.. Workspace.Navigation.NoteList.Notes.OfEachType.SelectMany(it => it.Notes).Select(it => it.Question)];
@@ -182,7 +182,7 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
          _window.WhoDependsOnIt.Must().Be("The match-conditions of 1 vocab depend on it: a change to its definition reparses their sentences.");
 
       [XF] public void its_add_menu_offers_no_shared_condition_since_the_only_one_on_a_token_is_itself() =>
-         _window.DefinitionEditor.AddConditionMenu(_ => {}).Select(it => it.Name).Must().Satisfy(names => !names.Any(it => it.Contains("Shared")));
+         _window.DefinitionEditor.AddConditionMenu(_ => {}).Select(it => it.Name).Must().Satisfy(names => !names.Any(it => it.ContainsOrdinal("Shared")));
 
       [XF] public void the_vocab_depending_on_it_can_be_opened() => _window.OpenTheVocabDependingOnItCommand.CanExecute(null).Must().BeTrue();
 

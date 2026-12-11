@@ -9,7 +9,7 @@ public class SentenceViewModel
 {
    public SentenceNote Sentence { get; }
    public TextAnalysisViewModel Analysis { get; }
-   public List<MatchViewModel> DisplayedMatches { get; }
+   public IReadOnlyList<MatchViewModel> DisplayedMatches { get; }
 
    public SentenceViewModel(SentenceNote sentence, Settings settings, VocabCollection vocab)
    {

@@ -21,9 +21,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_deleting_a_note : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly JPNote Vocab;
-   protected readonly JPNote Kanji;
-   protected readonly JPNote Sentence;
+   protected JPNote Vocab { get; }
+   protected JPNote Kanji { get; }
+   protected JPNote Sentence { get; }
 
    public When_deleting_a_note()
    {

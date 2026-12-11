@@ -43,7 +43,7 @@ namespace JAStudio.UI.ViewModels.Workspace;
 partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
 {
    readonly WorkspaceViewModel _workspace;
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly IUIThreadDispatcher _uiThread;
    readonly NoteViewShortcuts _noteViewShortcuts;
    readonly NoteTabHistory _history;
@@ -77,7 +77,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    /// <summary>Whether the shown note's page is its card's page, in the view's web view, rather than a page in Avalonia (<see cref="NotePage"/>).</summary>
    public bool ShowsTheCardPage => NotePage is null;
 
-   public NoteTabViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services, EntityId firstNote)
+   public NoteTabViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services, EntityId firstNote)
    {
       _workspace = workspace;
       _services = services;
@@ -197,7 +197,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    }
 
    /// <summary>The right-click menu for the note on the page: the same one Anki shows for it.</summary>
-   public List<SpecMenuItem> NoteContextMenuSpec(string selection, string clipboard) =>
+   public IReadOnlyList<SpecMenuItem> NoteContextMenuSpec(string selection, string clipboard) =>
       new NoteContextMenu(_services).BuildContextMenuSpec(TheShownNote(), selection, clipboard);
 
    /// <summary>Ctrl+T: picks a tag through <paramref name="pickATagInADialog"/> and adds it to the note on the page.</summary>
@@ -277,7 +277,7 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
 
    void ShowTheNoteNowShown()
    {
-      Header = TheShownNote().GetQuestion();
+      Header = TheShownNote().QuestionText;
       _workspace.TabHeaderChanged(this);
       CreateTheEditorSectionForTheShownNote();
       NotifyWhetherItCanGoBackAndForward();

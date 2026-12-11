@@ -1,3 +1,5 @@
+using Compze.SystemCE;
+
 namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
 
 /// <summary>
@@ -9,5 +11,5 @@ namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
 sealed record MatchReasonViewModel(string Text, bool MakesTheMatchIncorrect)
 {
    /// <summary>Whether it's the result of configuration, such as a vocab configured to be hidden in a sentence, rather than of the matching rules.</summary>
-   public bool IsConfigured => Text.Contains("configured");
+   public bool IsConfigured => Text.ContainsOrdinal("configured");
 }

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using Compze.Threading;
 using JAStudio.Core.LanguageServices.JamdictEx;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches;
@@ -15,12 +14,13 @@ public sealed class CandidateWordVariant
    bool _completedValidityAnalysis;
    bool _isValid;
    IEnumerable<Match> _validMatches;
-   List<Match> _displayMatches;
+   List<Match> _matches;
+   IReadOnlyList<Match> _displayMatches;
 
    public CandidateWord Word { get; }
    public string Form { get; }
-   public List<VocabMatch> VocabMatches { get; }
-   public List<Match> Matches { get; private set; }
+   public IReadOnlyList<VocabMatch> VocabMatches { get; }
+   public IReadOnlyList<Match> Matches => _matches;
 
    public CandidateWordVariant(CandidateWord word, string form)
    {
@@ -29,11 +29,9 @@ public sealed class CandidateWordVariant
 
       var services = word.Analysis.Services;
       _dictLookup = new LazyCE<DictLookupResult>(() => services.DictLookup.LookupWord(form));
-      VocabMatches = services.Vocab.WithForm(form)
-                             .Select(vocab => new VocabMatch(this, vocab))
-                             .ToList();
+      VocabMatches = [.. services.Vocab.WithForm(form).Select(vocab => new VocabMatch(this, vocab))];
 
-      Matches = [];
+      _matches = [];
       _validMatches = [];
       _displayMatches = [];
    }
@@ -50,8 +48,8 @@ public sealed class CandidateWordVariant
 
       if(VocabMatches.Any())
       {
-         Matches = VocabMatches.Cast<Match>().ToList();
-         ValidVocabMatches = VocabMatches.FindAll(vm => vm.IsValid);
+         _matches = [.. VocabMatches];
+         ValidVocabMatches = [.. VocabMatches.Where(vm => vm.IsValid)];
       }
 
       if(ValidVocabMatches.Any() || VocabsControlMatchStatus)
@@ -61,13 +59,13 @@ public sealed class CandidateWordVariant
       {
          if(_dictLookup.Value.FoundWords())
          {
-            Matches.Add(new DictionaryMatch(this, _dictLookup.Value.Entries[0]));
+            _matches.Add(new DictionaryMatch(this, _dictLookup.Value.Entries[0]));
          } else if(!Word.IsCompound)
          {
-            Matches.Add(new MissingMatch(this));
+            _matches.Add(new MissingMatch(this));
          }
 
-         _validMatches = Matches.Where(match => match.IsValid);
+         _validMatches = _matches.Where(match => match.IsValid);
       }
 
       _isValid = _validMatches.Any();
@@ -76,10 +74,10 @@ public sealed class CandidateWordVariant
 
    public void RunVisibilityAnalysis()
    {
-      _displayMatches = OnceValidityAnalyzed.Matches.FindAll(match => match.IsDisplayed);
+      _displayMatches = [.. OnceValidityAnalyzed._matches.Where(match => match.IsDisplayed)];
    }
 
-   public int StartIndex => Word.StartLocation.CharacterStartIndex;
+   public int StartIndex => Word.StartIndex;
    public SentenceConfiguration Configuration => Word.Analysis.Configuration;
    public bool IsKnownWord => VocabMatches.Count > 0 || _dictLookup.Value.FoundWords();
 
@@ -88,9 +86,9 @@ public sealed class CandidateWordVariant
 
    public bool HasValidMatch => OnceValidityAnalyzed._isValid;
    public IEnumerable<Match> ValidMatches => OnceValidityAnalyzed._validMatches;
-   public List<Match> DisplayMatches => OnceVisibilityAnalyzed._displayMatches;
+   public IReadOnlyList<Match> DisplayMatches => OnceVisibilityAnalyzed._displayMatches;
 
-   List<VocabMatch> ValidVocabMatches { get; set; } = [];
+   IReadOnlyList<VocabMatch> ValidVocabMatches { get; set; } = [];
 
    CandidateWordVariant OnceValidityAnalyzed
    {

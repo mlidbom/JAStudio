@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.SystemCE.ReactiveCE;
 using JAStudio.Core;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.Checking;
@@ -48,7 +49,7 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
    /// <param name="services">The services the window resolves the importer and the saved profiles from.</param>
    /// <param name="showInTheWorkspace">Shows a list of notes in the workspace's List tab, as the note menus' "Open" items do.</param>
    /// <param name="closeTheWindow">Closes the window, as it does when <paramref name="profile"/> is deleted.</param>
-   public ImportRunWindowViewModel(ImportProfile profile, TemporaryServiceCollection services, Action<NoteList> showInTheWorkspace, Action closeTheWindow)
+   public ImportRunWindowViewModel(ImportProfile profile, TemporaryServiceLocator services, Action<NoteList> showInTheWorkspace, Action closeTheWindow)
    {
       _profile = profile;
       _importer = services.Resolve<Importer>();
@@ -184,9 +185,9 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
       if(CheckedRun is { IsOutOfDate: true }) CheckAgainUnlessBusy();
    }
 
-   void OnAProfileChanged(ImportProfile changedProfile)
+   void OnAProfileChanged(object? sender, ImportProfileChangedEventArgs change)
    {
-      if(changedProfile != _profile) return;
+      if(change.Profile != _profile) return;
 
       if(!_savedImportProfiles.Contains(_profile))
       {
@@ -252,14 +253,14 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
       if(run.ProblemsWithTheProfile.Count > 0)
       {
          summary.AppendLine("Problems with the profile. Nothing can be imported until they're fixed:");
-         run.ProblemsWithTheProfile.ToList().ForEach(it => summary.AppendLine($"  • {it}"));
+         run.ProblemsWithTheProfile.ToList().ForEach(it => summary.AppendLine(CultureInfo.CurrentCulture, $"  • {it}"));
          return summary.ToString();
       }
 
       if(!run.CanExecute)
          summary.AppendLine("The raw notes with a red ✗ stop the run: fix them in Anki, and check again.");
       else if(run.HasNotesToImportAndNoProblems)
-         summary.AppendLine($"Running imports {run.With(RawNoteOutcome.WillBeImported).Count} sentences into the corpus, "
+         summary.AppendLine(CultureInfo.CurrentCulture, $"Running imports {run.With(RawNoteOutcome.WillBeImported).Count} sentences into the corpus, "
                           + $"then their raw notes are {WhatBecomesOfTheImportedRawNotesOf(run.Profile)}. The other raw notes are left as they are.");
       else
          summary.AppendLine("There's nothing to import.");

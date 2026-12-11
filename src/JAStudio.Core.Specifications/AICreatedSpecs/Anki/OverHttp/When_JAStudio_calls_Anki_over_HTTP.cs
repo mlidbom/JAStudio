@@ -11,6 +11,7 @@ using JAStudio.Anki.AnkisFunctions.OverHttp;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Anki;
 using JAStudio.Core.Studying.StudyNotes;
+using Compze.SystemCE;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming
@@ -79,7 +80,7 @@ public class When_JAStudio_calls_Anki_over_HTTP : IDisposable, IAIGeneratedSpec
 
    [XF] public void a_function_that_fails_in_Anki_fails_the_call_with_Pythons_traceback() =>
       HowAnkiFails(() => Notes.WriteTheFields(AVocabsAnkiNoteId, new Dictionary<string, string> { ["a field the note type has not"] = "x" }))
-        .Must().Satisfy(it => it.Status == HttpStatusCode.InternalServerError && it.Error.Contains("KeyError"));
+        .Must().Satisfy(it => it.Status == HttpStatusCode.InternalServerError && it.Error.ContainsOrdinal("KeyError"));
 
    public class reading_the_study_notes_through_Ankis_own_connection : When_JAStudio_calls_Anki_over_HTTP
    {

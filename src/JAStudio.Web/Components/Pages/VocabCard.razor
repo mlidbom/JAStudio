@@ -19,7 +19,7 @@
             <div id="container1">
                 <div id="container2">
                     <div class="front-and-answer">
-                        <div class="question">@_note.GetQuestion()</div>
+                        <div class="question">@_note.QuestionText</div>
                     </div>
                 </div>
             </div>
@@ -34,7 +34,7 @@
                         <div>
                             <div class="question">
                                 <div>
-                                    <AudioPlayButton Audio="_note.PreferredAudio" IsAudioOfTheShownNote="true" /><span class="clipboard">@_note.GetQuestion()</span>
+                                    <AudioPlayButton Audio="_note.PreferredAudio" IsAudioOfTheShownNote="true" /><span class="clipboard">@_note.QuestionText</span>
                                 </div>
                             </div>
                         </div>
@@ -48,7 +48,7 @@
 
                         @if(!_hasAudio)
                         {
-                            <span class="reading clipboard noaudio">@(string.Join(", ", _note.GetReadings()))</span>
+                            <span class="reading clipboard noaudio">@(string.Join(", ", _note.Readings))</span>
                         }
 
                         <VocabMeaning Note="_note"/>

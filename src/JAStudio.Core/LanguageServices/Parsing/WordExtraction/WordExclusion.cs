@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
-using JAStudio.Core.SysUtils.Json;
 
 namespace JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 
@@ -45,7 +45,7 @@ public sealed class WordExclusion
          return Global(parts[0]);
       } else if(parts.Length == 2)
       {
-         return AtIndex(parts[0], int.Parse(parts[1]));
+         return AtIndex(parts[0], int.Parse(parts[1], CultureInfo.InvariantCulture));
       }
 
       throw new ArgumentException($"Invalid exclusion format: {value}");
@@ -66,17 +66,4 @@ public sealed class WordExclusion
    public override string ToString() => $"WordExclusion('{Word}', {Index})";
 
    public bool ExcludesAllWordsExcludedBy(WordExclusion other) => Word == other.Word && (IsGlobal || Index == other.Index);
-
-   public Dictionary<string, object> ToDict() =>
-      new()
-      {
-         { "word", Word },
-         { "index", Index }
-      };
-
-   public static WordExclusion FromReader(JsonReader reader) =>
-      new(
-         reader.GetString("word"),
-         reader.GetInt("index")
-      );
 }

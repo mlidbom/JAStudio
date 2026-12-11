@@ -59,7 +59,7 @@ Each a commit that builds and passes the whole suite, so the switch to the store
      renaming also edits every kanji. Each edit copies its note once the store keeps them, about 28,000 copies: measure
      it then. And some operations are several edits in a row, such as the MCP server's `edit_a_note`, which writes the
      fields, reparses and updates the generated data: one unit of work around each operation would commit it whole.
-3. **Done. The holders, and the specifications' fields, hold references:** `ITaggregateReference<TNote>`, made over the
+3. **Done. The holders, and the specifications' fields, hold references:** `INoteReference<TNote>`, made over the
    collection until the store keeps the notes.
    - **`note.Reference()`** (`ReferringToANote`) gives a `NoteReference<TNote>`: `Current` finds the note in the
      collection by its id, and fails once the collection no longer holds it. `ForUpdate` gives the note an edit of it is
@@ -83,7 +83,7 @@ Each a commit that builds and passes the whole suite, so the switch to the store
 4. **Done. The switch: the state store keeps the notes,** on Compze's spike at `21012570a`. The whole suite passes; on
    the corpus, a full rebuild and saving every note change no file, and the copies of all 79,896 notes lose nothing.
    - **Composed in `AppBootstrapper.ComposeTheStateStoreOfTheNotes`:** the three note classes, built empty with
-     `NoteServices` and compared by `CorpusNoteDto.HoldTheSameState` for the reload's report; the indexes; and a
+     `NoteServices`, and since Compze.Teventive 0.17.0 (2026-12-08) Compze's `TaggregateDependencies` too, and compared by `CorpusNoteDto.HoldTheSameState` for the reload's report; the indexes; and a
      `LocalTessagingEngine`. The storage is what the environment declares: in the hosts, Compze's JSON store in the
      corpus checkout, as `CorpusNoteFiles` declares it; in the specifications, the same, with the files kept in memory,
      unless they need them on the disk (`NotesKept.InTheirFiles`).
@@ -96,9 +96,11 @@ Each a commit that builds and passes the whole suite, so the switch to the store
      and three that parse otherwise, since `WordInfo.Lookup` takes the first vocab with a form, and its godan check then
      depends on which comes first. That dependence is marked `review:` at the code.
    - **`NoteUnitsOfWork` runs JAStudio's units of work,** through `JPCollection.InAUnitOfWork`: the one running on the
-     thread, or else a new one of the store's. `Edit` gets the note's copy (`NoteUnitOfWork.ForUpdate`), and a note
-     being created, in no store yet, is edited itself. `Add` saves, and `Delete` deletes, then deletes the study-note and
-     the media files once committed (`NoteUnitOfWork.OnceCommitted`).
+     thread, or else a new one of the store's. `Edit` gets the note's copy (`NoteUnitOfWork.ForUpdate`). `Create` gives a
+     new, empty note, which a method of its class, such as `VocabNote.CreateWithTheQuestion`, makes a note in the unit of
+     work, and which the commit saves; until Compze.Teventive 0.17.0 (2026-12-08) a note was created in no store, and
+     edited itself, and `Add` saved it. `Delete` deletes, then deletes the study-note and the media files once committed
+     (`NoteUnitOfWork.OnceCommitted`).
    - **`NoteUpdated` is raised once the outermost unit of work has committed,** for each note it added or changed whose
      copy became the committed note, synchronously, on the changing thread. A rollback raises none. A unit of work the
      store began without JAStudio can't be joined, so a change in one fails (`jastudio-rep-opus`'s advice). A reload
@@ -171,7 +173,7 @@ their query API, made over the store's indexes, and return `reference.Current`, 
 the note's reference, with a property of the old name that reads it:
 
 ```csharp
-readonly ITaggregateReference<VocabNote> _vocabReference;
+readonly INoteReference<VocabNote> _vocabReference;
 VocabNote _vocab => _vocabReference.Current;
 ```
 

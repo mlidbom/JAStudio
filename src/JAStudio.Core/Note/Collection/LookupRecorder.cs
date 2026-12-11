@@ -6,7 +6,7 @@ namespace JAStudio.Core.Note.Collection;
 
 /// <summary>
 /// The part of a note collection that records what its lookups return while a <see cref="LookupRecording{TNote}"/> runs: the collection passes<br/>
-/// each lookup's result through <see cref="LookedUp(List{TNote})"/>. One recording runs at a time.
+/// each lookup's result through <see cref="LookedUp(IReadOnlyList{TNote})"/>. One recording runs at a time.
 /// </summary>
 /// <remarks>
 /// Lookups take no lock, so a lookup made while a recording stops may find it running; the recording itself records nothing once it's stopped.
@@ -27,7 +27,7 @@ sealed class LookupRecorder<TNote> where TNote : JPNote
    });
 
    /// <summary>Returns <paramref name="notes"/>, a lookup's result, recording them first if a recording runs.</summary>
-   public List<TNote> LookedUp(List<TNote> notes)
+   public IReadOnlyList<TNote> LookedUp(IReadOnlyList<TNote> notes)
    {
       _runningRecording?.Record(notes);
       return notes;

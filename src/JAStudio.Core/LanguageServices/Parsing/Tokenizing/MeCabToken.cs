@@ -1,4 +1,4 @@
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 using System;
 using System.Collections.Generic;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
@@ -176,13 +176,7 @@ public class MeCabToken : AnalysisToken
 
    static readonly HashSet<string> ProgressiveForms = ["でる", "どる", "てる", "とる", "とん"];
    static readonly HashSet<string> TeForms = ["て", "って", "で"];
-   static readonly HashSet<string> PossibleHasTeFormStemTokenSurfaces;
-
-   static MeCabToken()
-   {
-      PossibleHasTeFormStemTokenSurfaces = new HashSet<string>(["て", "って", "で", "てる", "てん", "とん"]);
-      PossibleHasTeFormStemTokenSurfaces.UnionWith(ProgressiveForms);
-   }
+   static readonly HashSet<string> PossibleHasTeFormStemTokenSurfaces = ["て", "って", "で", "てる", "てん", "とん", .. ProgressiveForms];
 
    public override bool HasTeFormStem
    {

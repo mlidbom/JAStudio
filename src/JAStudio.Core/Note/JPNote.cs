@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Anki;
@@ -44,8 +44,12 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    /// <summary>Every tag the note shows: its own <see cref="Tags"/> and its <see cref="AnkiTags"/>. These are what a person browses and searches.</summary>
    public IEnumerable<Tag> AllTags => Tags.Concat(AnkiTags);
 
-   /// <summary>An empty note, which is no note yet: it gets its id, and so becomes a note, from its class's created tevent or by being restored.</summary>
-   protected JPNote(NoteServices services)
+   /// <summary>
+   /// An empty note, which is no note yet: it gets its id, and so becomes a note, from the tevent its class creates a note by, or by being restored.<br/>
+   /// Compze builds it, as the memory image state store of the notes is declared to (<see cref="AppBootstrapper"/>), handing it<br/>
+   /// <paramref name="dependencies"/>, what Compze gives every taggregate, and <paramref name="services"/>, through which the note reaches the rest of JAStudio.
+   /// </summary>
+   protected JPNote(TaggregateDependencies dependencies, NoteServices services) : base(dependencies)
    {
       Services = services;
       Tags = new NoteTags(this);
@@ -134,19 +138,26 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
 
    public override int GetHashCode() => Id.GetHashCode();
 
-   public override string ToString() => $"{GetQuestion()}: {GetAnswer()}";
+   public override string ToString() => $"{QuestionText}: {AnswerText}";
 
    public JPCollection Collection => Services.Collection;
 
-   public abstract string GetQuestion();
+   /// <summary>The note's question, as it's shown: a vocab's word, such as <c>食べる</c>, a sentence's text, or a kanji's character.</summary>
+   /// <remarks>
+   /// review-naming: QuestionText was the method GetQuestion, which CA1721 found confusing beside <see cref="Vocabulary.VocabNote.Question"/> and<br/>
+   /// <see cref="Sentences.SentenceNote.Question"/>, the objects that hold a vocab's and a sentence's question (Claude, 2026-12-09).
+   /// </remarks>
+   public abstract string QuestionText { get; }
 
-   public abstract string GetAnswer();
+   /// <summary>The note's answer, as it's shown: the corpus's own, or the source's while the corpus has none.</summary>
+   /// <remarks>review-naming: AnswerText was the method GetAnswer, which CA1721 found confusing beside <see cref="Sentences.SentenceNote.Answer"/> (Claude, 2026-12-09).</remarks>
+   public abstract string AnswerText { get; }
 
    /// <summary>
    /// The texts a search for the note's searchable text looks in (<see cref="Search.NoteProperties.SearchableText"/>): its question and answer,<br/>
    /// and for vocab and kanji also their readings, in kana and in romaji, so that typing <c>taberu</c> finds 食べる.
    /// </summary>
-   public virtual IEnumerable<string> SearchableTexts() => [GetQuestion(), GetAnswer()];
+   public virtual IEnumerable<string> SearchableTexts() => [QuestionText, AnswerText];
 
    /// <summary>
    /// Recomputes the note's generated data: what JAStudio derives from the note and the rest of the corpus, such as a vocab's sentence count or a<br/>
@@ -233,8 +244,8 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
       {
          if(tag.Name.StartsWithOrdinal(Tagging.Tags.PriorityFolder))
          {
-            if(tag.Name.Contains("high")) tags.Add("high_priority");
-            if(tag.Name.Contains("low")) tags.Add("low_priority");
+            if(tag.Name.ContainsOrdinal("high")) tags.Add("high_priority");
+            if(tag.Name.ContainsOrdinal("low")) tags.Add("low_priority");
          }
       }
 

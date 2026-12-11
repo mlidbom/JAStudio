@@ -27,7 +27,7 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors.Matching;
 /// </remarks>
 sealed class MatchConditionWindowViewModel : ObservableObject, IEditorWindowViewModel
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly EntityId _vocabId;
 
    /// <param name="services">The application's services.</param>
@@ -36,7 +36,7 @@ sealed class MatchConditionWindowViewModel : ObservableObject, IEditorWindowView
    /// <param name="sentencesReparsedFor">
    /// Called on the UI thread after the vocab's sentences were reparsed for a change, with the vocab, so its pages can show what it now matches.
    /// </param>
-   public MatchConditionWindowViewModel(TemporaryServiceCollection services,
+   public MatchConditionWindowViewModel(TemporaryServiceLocator services,
                                         VocabNote vocab,
                                         Action<ISharedCondition> openTheDefinitionOf,
                                         Action<IReadOnlyCollection<VocabNote>> sentencesReparsedFor)
@@ -62,7 +62,7 @@ sealed class MatchConditionWindowViewModel : ObservableObject, IEditorWindowView
    }
 
    /// <summary>The window's title: the vocab's question, such as <c>えた - match-condition</c>.</summary>
-   public string Title => $"{CurrentVocab().GetQuestion()} - match-condition";
+   public string Title => $"{CurrentVocab().QuestionText} - match-condition";
 
    /// <summary>The tree editor of the vocab's match-condition.</summary>
    public ConditionTreeEditorViewModel MatchConditionEditor { get; }

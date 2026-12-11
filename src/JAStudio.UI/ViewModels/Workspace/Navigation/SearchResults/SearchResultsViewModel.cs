@@ -37,7 +37,7 @@ class SearchResultsViewModel : ObservableObject
 
    /// <param name="workspace">The workspace the notes open in.</param>
    /// <param name="services">The collection the notes are in, and the services the selection's menu acts through.</param>
-   public SearchResultsViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services)
+   public SearchResultsViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services)
    {
       ActionsOnTheSelected = new ActionsOnSelectedResults(services);
       Vocab = new SearchResultsOfOneTypeViewModel<VocabNote, VocabSearchResultViewModel>(workspace, "Vocab", it => new VocabSearchResultViewModel(it));
@@ -85,13 +85,13 @@ class SearchResultsViewModel : ObservableObject
    /// its row shows the note as it is now, and when a note is deleted, its row goes. After the collection is reloaded, every row shows the object<br/>
    /// that replaced its note.
    /// </summary>
-   void FollowTheChangesToTheNotesIn(TemporaryServiceCollection services)
+   void FollowTheChangesToTheNotesIn(TemporaryServiceLocator services)
    {
       var collection = services.CoreApp.Collection;
-      _ = new TeventsObservedOnTheUIThread(services, observe => observe
-                                                               .ForTeventsOfEachUnitOfWork<INoteTevent>(ShowTheChangesOfAUnitOfWork)
-                                                               .ForTevent<IStudyNoteChanged>(it => ShowTheChangeTo(it.NoteId))
-                                                               .ForTevent<ICollectionReloaded>(_ => ShowEachType(it => it.ShowTheReloadedNotesOf(collection))));
+      TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(services, observe => observe
+                                                                               .ForTeventsOfEachUnitOfWork<INoteTevent>(ShowTheChangesOfAUnitOfWork)
+                                                                               .ForTevent<IStudyNoteChanged>(it => ShowTheChangeTo(it.NoteId))
+                                                                               .ForTevent<ICollectionReloaded>(_ => ShowEachType(it => it.ShowTheReloadedNotesOf(collection))));
       return;
 
       void ShowTheChangesOfAUnitOfWork(IReadOnlyList<INoteTevent> changes)

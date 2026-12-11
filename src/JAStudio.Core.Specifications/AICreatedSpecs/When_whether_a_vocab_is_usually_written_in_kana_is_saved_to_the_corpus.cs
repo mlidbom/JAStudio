@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Text.Json;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -18,8 +17,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly JsonElement _json;
-   readonly ITaggregateReference<VocabNote> _readBackReference;
-   VocabNote _readBack => _readBackReference.Current;
+   readonly INoteReference<VocabNote> _readBackReference;
+   /// <remarks>review-naming: VocabReadBack was _readBack (Claude, 2026-12-09): ReadBack alone reads as a verb. It is the vocab as read back from the corpus.</remarks>
+   VocabNote VocabReadBack => _readBackReference.Current;
 
    protected When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_corpus(UsuallyWrittenInKanaDecision decision)
    {
@@ -27,12 +27,12 @@ public class When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_cor
       vocabReference.Current.Edit(it => it.UsuallyWrittenInKana.Decide(decision));
       var serializer = GetService<NoteSerializer>();
       var json = serializer.Serialize(vocabReference.Current);
-      _json = JsonDocument.Parse(json).RootElement;
+      _json = JsonElement.Parse(json);
       _readBackReference = serializer.DeserializeVocab(json).Reference();
    }
 
    JsonValueKind Stored => _json.GetProperty("UsuallyWrittenInKana").ValueKind;
-   UsuallyWrittenInKanaDecision ReadBack => _readBack.UsuallyWrittenInKana.Decision;
+   UsuallyWrittenInKanaDecision ReadBack => VocabReadBack.UsuallyWrittenInKana.Decision;
 
    public class while_it_is_undecided() : When_whether_a_vocab_is_usually_written_in_kana_is_saved_to_the_corpus(UsuallyWrittenInKanaDecision.Undecided)
    {

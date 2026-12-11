@@ -45,7 +45,7 @@ sealed class ListedParsingCaseViewModel(ComparedParsingCase compared) : Observab
    public string Name => _compared.Case.Name;
 
    /// <summary>The sentence's question, without markup.</summary>
-   public string Question => Sentence.GetQuestion().StripHtmlAndBracketMarkupAndNoiseCharacters();
+   public string Question => Sentence.QuestionText.StripHtmlAndBracketMarkupAndNoiseCharacters();
 
    /// <summary>Why the case exists, or what is wrong with how it parses.</summary>
    public string Why => _compared.Case.Why;

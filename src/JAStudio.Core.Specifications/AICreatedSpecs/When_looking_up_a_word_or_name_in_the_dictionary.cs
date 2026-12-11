@@ -12,7 +12,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public abstract class When_looking_up_a_word_or_name_in_the_dictionary : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly DictLookupResult Result;
+   protected DictLookupResult Result { get; }
 
    protected When_looking_up_a_word_or_name_in_the_dictionary(string text) => Result = GetService<DictLookup>().LookupWordOrName(text);
 

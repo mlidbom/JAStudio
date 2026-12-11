@@ -1,5 +1,5 @@
-using Compze.Internals.SystemCE;
 using System.Collections.Generic;
+using Compze.SystemCE;
 using JAStudio.Core.LanguageServices.JamdictEx;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
@@ -164,7 +164,7 @@ static class IchidanGodanPotentialOrImperativeHybridSplitter
       } else if(token.Next == null || token.IsEndOfStatement)
       {
          return true;
-      } else if(token.Next != null && token.Next.IsMoreLikelyToFollowImperativeThanIchidanStem())
+      } else if(token.Next.IsMoreLikelyToFollowImperativeThanIchidanStem())
       {
          return true;
       }
@@ -204,7 +204,7 @@ static class IchidanGodanPotentialOrImperativeHybridSplitter
    public static WordInfoEntry? TryGetGodanHiddenByIchidan(VocabNote vocab)
    {
       var services = vocab.Services;
-      var question = vocab.GetQuestion();
+      var question = vocab.QuestionText;
       if(BaseFormHasGodanPotentialEnding(question))
       {
          var possibleGodanForm = Conjugator.ConstructRootVerbForPossiblyPotentialGodanVerbDictionaryForm(question);

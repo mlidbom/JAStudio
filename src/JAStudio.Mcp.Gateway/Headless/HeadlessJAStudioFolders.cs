@@ -1,8 +1,10 @@
 using System;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.Mcp.Gateway.SysUtils.IO;
 
 namespace JAStudio.Mcp.Gateway.Headless;
@@ -34,7 +36,7 @@ static class HeadlessJAStudioFolders
    public static async Task<DirectoryInfo> RuntimeFolderWithACopyOfAsync(DirectoryInfo buildOutput)
    {
       var runtimeFolder = RuntimeFolder;
-      await runtimeFolder.DeleteOnceItsFilesAreReleasedAsync();
+      await runtimeFolder.DeleteOnceItsFilesAreReleasedAsync().caf();
       buildOutput.CopyEverythingTo(runtimeFolder);
       return runtimeFolder;
    }
@@ -52,11 +54,11 @@ static class HeadlessJAStudioFolders
       foreach(var runtimeFolderOfAGatewayThatExited in headlessFolder.EnumerateDirectories($"{RuntimeFolderPrefix}*")
                                                                      .Where(it => !runningProcessIds.Contains(ProcessIdOfTheGatewayOf(it))))
       {
-         await runtimeFolderOfAGatewayThatExited.DeleteOnceItsFilesAreReleasedAsync();
+         await runtimeFolderOfAGatewayThatExited.DeleteOnceItsFilesAreReleasedAsync().caf();
       }
 
       return;
 
-      static int ProcessIdOfTheGatewayOf(DirectoryInfo runtimeFolder) => int.Parse(runtimeFolder.Name[RuntimeFolderPrefix.Length..]);
+      static int ProcessIdOfTheGatewayOf(DirectoryInfo runtimeFolder) => int.Parse(runtimeFolder.Name[RuntimeFolderPrefix.Length..], CultureInfo.InvariantCulture);
    }
 }

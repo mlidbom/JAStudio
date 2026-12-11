@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Nodes;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
 
@@ -8,7 +9,7 @@ public sealed record TextEndsWithOneOf : TextComparison
 {
    internal TextEndsWithOneOf(TextSet texts) : base(texts) {}
 
-   protected override bool Compares(string subject, string text) => subject.EndsWith(text, StringComparison.Ordinal);
+   protected override bool Compares(string subject, string text) => subject.EndsWithOrdinal(text);
 
    protected override string Name => "EndsWithOneOf";
 

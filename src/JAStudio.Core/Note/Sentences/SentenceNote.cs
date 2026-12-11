@@ -5,11 +5,12 @@ using System.Linq;
 using Compze.Abstractions;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
-using Compze.Teventive.TaggregateStores;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Anki;
 using JAStudio.Core.LanguageServices;
 using JAStudio.Core.LanguageServices.Parsing;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Storage.Dto;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.NoteFields;
@@ -20,7 +21,7 @@ using JAStudio.Core.Storage.Media;
 
 namespace JAStudio.Core.Note.Sentences;
 
-public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<SentenceNote, SentenceDto>
+public sealed partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<SentenceNote, SentenceDto>
 {
    /// <remarks>The created tevent is also the source question's, which the source data's applier applies (<see cref="SentenceSourceData"/>).</remarks>
    static readonly TeventRouting<SentenceNote, INoteTevent> Appliers = NoteAppliers.Extend<SentenceNote>(it => it
@@ -30,7 +31,7 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
      .For<ISentenceTevent.PropertyUpdated.Comments>(static (sentence, tevent) => sentence.Comments = tevent.Comments)
      .For<ISentenceTevent.PropertyUpdated.SourceName>(static (sentence, tevent) => sentence.SourceName = tevent.SourceName)
      .For<ISentenceTevent.PropertyUpdated.Reading>(static (sentence, tevent) => sentence.Reading = tevent.Reading)
-     .For<ISentenceTevent.PropertyUpdated.ParsingResult>(static (sentence, tevent) => sentence._parsingResult = tevent.ParsingResult)
+     .For<ISentenceTevent.PropertyUpdated.ParsingResult>(static (sentence, tevent) => sentence.ParsingResult = tevent.ParsingResult)
      .For<ISentenceTevent.PropertyUpdated.ParsingCase>(static (sentence, tevent) => sentence.ParsingCase = tevent.ParsingCase)
      .For<ISentenceTevent.PropertyUpdated.Audio>(static (sentence, tevent) => sentence.Audio.Apply(tevent.Audio))
      .For<ISentenceTevent.PropertyUpdated.Screenshots>(static (sentence, tevent) => sentence.Screenshots.Apply(tevent.Screenshots))
@@ -86,7 +87,8 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
    /// <summary>The corpus's own screenshots for the sentence, added since its source, such as one pasted in. Its card shows them after its source's.</summary>
    public MediaReferenceList<ImageReference> Screenshots { get; private set; }
 
-   ParsingResult _parsingResult;
+   /// <summary>What parsing the sentence's question came to, as the sentence stores it: made anew once it's out of date (<see cref="UpdateParsedWords"/>).</summary>
+   public ParsingResult ParsingResult { get; private set; }
 
    /// <summary>The question shown: the <see cref="CorpusQuestion"/>, or the source's question while the corpus has none.</summary>
    public SentenceQuestionField Question => new(this);
@@ -94,21 +96,24 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
    /// <summary>The answer shown: the <see cref="CorpusAnswer"/>, or the source's answer while the corpus has none, without its HTML.</summary>
    public StripHtmlOnReadFallbackStringField Answer => new(CorpusAnswer, SourceData.Answer);
 
-   /// <summary>An empty sentence, which is no sentence yet: <see cref="RestoreFrom"/> makes it a stored one, and <see cref="SentenceTevent.Created"/> a new one.</summary>
-   internal SentenceNote(NoteServices services) : base(services) => BuildThePartsFrom(null);
-
-   /// <summary>A new sentence, whose source's question is <paramref name="question"/>.</summary>
-   public SentenceNote(NoteServices services, string question) : this(services)
-   {
-      Publish(new SentenceTevent.Created(EntityId.New(), question.Trim()));
-   }
-
-   /// <summary>The sentence <paramref name="data"/> holds, as it was stored.</summary>
-   public SentenceNote(NoteServices services, SentenceDto data) : this(services) => RestoreFrom(data);
+   /// <summary>
+   /// An empty sentence, which is no sentence yet: <see cref="RestoreFrom"/> makes it a stored one, <see cref="CreateWithTheQuestion"/> a new one, and<br/>
+   /// <see cref="Import"/> an imported one.
+   /// </summary>
+   internal SentenceNote(TaggregateDependencies dependencies, NoteServices services) : base(dependencies, services) => BuildThePartsFrom(null);
 
    /// <summary>
-   /// Imports a sentence from a note of Anki into the collection: a new sentence holding <paramref name="state"/>, what the import profile takes from<br/>
-   /// the note, and its tags, with the sentence's id, created by <see cref="SentenceTevent.Imported"/>, and with its generated data.
+   /// Makes this empty sentence, such as one a unit of work created (<see cref="NoteUnitOfWork.Create{TNote}"/>), a new sentence whose source's<br/>
+   /// question is <paramref name="question"/>, trimmed, by publishing <see cref="SentenceTevent.Created"/>, which gives it its id.
+   /// </summary>
+   public void CreateWithTheQuestion(string question) => Publish(new SentenceTevent.Created(EntityId.New(), question.Trim()));
+
+   /// <summary>Makes this empty sentence the one imported holding <paramref name="state"/>, by publishing <see cref="SentenceTevent.Imported"/>.</summary>
+   void CreateAsImported(SentenceDto state) => Publish(new SentenceTevent.Imported(state));
+
+   /// <summary>
+   /// Imports a sentence from a note of Anki into the collection, in a unit of work: a new sentence holding <paramref name="state"/>, what the import<br/>
+   /// profile takes from the note, and its tags, with the sentence's id, created by <see cref="SentenceTevent.Imported"/>, and with its generated data.
    /// </summary>
    /// <remarks>
    /// review: the collections could be the notes' factories instead, such as <c>collection.Sentences.Import(state)</c> and<br/>
@@ -117,14 +122,13 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
    ///    would stop reaching the collection through <see cref="NoteServices.Collection"/>, which the Fable end reviewer of Compze's<br/>
    ///    taggregate-store spike counted in 31 places. Magnus, 2026-11-18: to consider when going through the todo comments.
    /// </remarks>
-   public static SentenceNote Import(NoteServices services, SentenceDto state)
+   public static SentenceNote Import(NoteServices services, SentenceDto state) => services.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var sentence = new SentenceNote(services);
-      sentence.Publish(new SentenceTevent.Imported(state));
+      var sentence = unitOfWork.Create<SentenceNote>();
+      sentence.CreateAsImported(state);
       sentence.UpdateGeneratedData();
-      services.Collection.Sentences.Add(sentence);
       return sentence;
-   }
+   });
 
    /// <summary>Makes this empty sentence the one <paramref name="imported"/> creates: its tags and its parts, from the state the tevent carries.</summary>
    void BecomeTheImportedSentence(ISentenceTevent.Imported imported)
@@ -143,7 +147,7 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
 
    /// <summary>Builds the parts that hold the sentence's stored data, from <paramref name="data"/>, or empty when it's null.</summary>
    [MemberNotNull(nameof(SourceName), nameof(Reading), nameof(CorpusQuestion), nameof(CorpusAnswer), nameof(Comments), nameof(SourceData), nameof(Audio),
-                  nameof(Screenshots), nameof(AllAudio), nameof(Configuration), nameof(_parsingResult))]
+                  nameof(Screenshots), nameof(AllAudio), nameof(Configuration), nameof(ParsingResult))]
    void BuildThePartsFrom(SentenceDto? data)
    {
       SourceName = data?.SourceName ?? string.Empty;
@@ -157,7 +161,7 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
       AllAudio = new AllAudioOfANote(SourceData.Audio, Audio);
 
       Configuration = new SentenceNoteConfiguration(this, data?.Configuration);
-      _parsingResult = SentenceDto.CreateParsingResult(data?.ParsingResult);
+      ParsingResult = SentenceDto.CreateParsingResult(data?.ParsingResult);
       ParsingCase = data?.ParsingCase?.ToParsingCase();
    }
 
@@ -169,7 +173,7 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
 
    protected override Dictionary<string, string> StudyNoteFieldsBesidesTheId() => new()
    {
-      [AnkiFieldNames.Question] = GetQuestion(),
+      [AnkiFieldNames.Question] = QuestionText,
       [AnkiFieldNames.Sentence.Audio] = AnkiMediaMarkup.SoundTagsFor(AllAudio.InTheOrderPreferred.Take(1))
    };
 
@@ -181,14 +185,14 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
 
    public override IEnumerable<MediaReference> MediaReferences => [..SourceData.Audio.All, ..SourceData.Screenshots.All, ..Audio.All, ..Screenshots.All];
 
-   public override string GetQuestion() => Question.WithoutInvisibleSpace();
+   public override string QuestionText => Question.WithoutInvisibleSpace();
 
-   public string TextToSpeak => IHasTextToSpeechAudio.SpeakableTextOf(GetQuestion());
+   public string TextToSpeak => IHasTextToSpeechAudio.SpeakableTextOf(QuestionText);
 
    void IHasTextToSpeechAudio.Edit(Action<IHasTextToSpeechAudio> edit) => this.Edit(it => edit(it));
-   ITaggregateReference<IHasTextToSpeechAudio> IHasTextToSpeechAudio.Reference() => this.Reference();
+   INoteReference<IHasTextToSpeechAudio> IHasTextToSpeechAudio.Reference() => this.Reference();
 
-   public override string GetAnswer() => Answer.Get();
+   public override string AnswerText => Answer.Get();
 
    public AnalysisServices AnalysisServices => new(Services.Collection.Vocab, Services.DictLookup, Services.Settings);
 
@@ -199,14 +203,12 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
    public TextAnalysis CreateBreakdownAnalysis(BreakdownParsingOptions breakdownParsingOptions) =>
       new(AnalysisServices, Question.WithInvisibleSpace(), Configuration.Configuration, breakdownParsingOptions);
 
-   public ParsingResult GetParsingResult() => _parsingResult;
-
    /// <summary>Gives the sentence <paramref name="value"/> as its parsing result: a reparse that comes to the result it has changes nothing.</summary>
-   public void SetParsingResult(ParsingResult value) => PublishIfChanged(_parsingResult, value, static it => new SentenceTevent.ParsingResultUpdated(it));
+   public void SetParsingResult(ParsingResult value) => PublishIfChanged(ParsingResult, value, static it => new SentenceTevent.ParsingResultUpdated(it));
 
-   public List<string> GetWords()
+   public IReadOnlyList<string> GetWords()
    {
-      var parsedWords = GetParsingResult().ParsedWordsStrings();
+      var parsedWords = ParsingResult.ParsedWordsStrings();
       var highlightedWords = Configuration.HighlightedWords;
       var incorrectWords = Configuration.IncorrectMatches.Words();
 
@@ -226,7 +228,7 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
 
    public void UpdateParsedWords(bool force = false)
    {
-      var parsingResult = GetParsingResult();
+      var parsingResult = ParsingResult;
       var questionText = Question.WithoutInvisibleSpace();
 
       if(!force && parsingResult.Sentence == questionText && parsingResult.ParserVersion == TextAnalysis.Version)
@@ -236,7 +238,7 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
       SetParsingResult(ParsingResult.FromAnalysis(analysis));
    }
 
-   public List<string> ExtractKanji()
+   public IReadOnlyList<string> ExtractKanji()
    {
       var clean = StringExtensions.StripHtmlMarkup(Question.WithoutInvisibleSpace());
       return
@@ -246,20 +248,21 @@ public partial class SentenceNote : JPNote, IHasTextToSpeechAudio, ISnapshotable
       ];
    }
 
-   public static SentenceNote CreateTestNote(NoteServices services, string question, string answer)
+   public static SentenceNote CreateTestNote(NoteServices services, string question, string answer) => services.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var note = new SentenceNote(services, question);
-      note.SetCorpusAnswer(answer);
-      note.UpdateGeneratedData();
-      services.Collection.Sentences.Add(note);
-      return note;
-   }
+      var sentence = unitOfWork.Create<SentenceNote>();
+      sentence.CreateWithTheQuestion(question);
+      sentence.SetCorpusAnswer(answer);
+      sentence.UpdateGeneratedData();
+      return sentence;
+   });
 
-   public static SentenceNote Create(NoteServices services, string question)
+   /// <summary>Creates a sentence in the collection, in a unit of work, whose source's question is <paramref name="question"/>, with its generated data.</summary>
+   public static SentenceNote Create(NoteServices services, string question) => services.Collection.InAUnitOfWork(unitOfWork =>
    {
-      var note = new SentenceNote(services, question);
-      note.UpdateGeneratedData();
-      services.Collection.Sentences.Add(note);
-      return note;
-   }
+      var sentence = unitOfWork.Create<SentenceNote>();
+      sentence.CreateWithTheQuestion(question);
+      sentence.UpdateGeneratedData();
+      return sentence;
+   });
 }

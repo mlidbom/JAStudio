@@ -13,7 +13,7 @@ class ListedNoteViewModel
    public ListedNoteViewModel(JPNote note)
    {
       Note = note;
-      Question = note.GetQuestion().StripHtmlAndBracketMarkupAndNoiseCharacters();
-      Answer = note.GetAnswer().StripHtmlAndBracketMarkupAndNoiseCharacters();
+      Question = note.QuestionText.StripHtmlAndBracketMarkupAndNoiseCharacters();
+      Answer = note.AnswerText.StripHtmlAndBracketMarkupAndNoiseCharacters();
    }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 
@@ -16,8 +17,8 @@ sealed class PickableKanji
 
    PickableKanji(KanjiNote kanji)
    {
-      Kanji = kanji.GetQuestion();
-      Answer = kanji.AnswerText;
+      Kanji = kanji.QuestionText;
+      Answer = kanji.AnswerWithoutHtmlMarkup;
       _characterAndReadings = [Kanji, .. kanji.Readings.AllKana()];
    }
 
@@ -28,7 +29,7 @@ sealed class PickableKanji
    public string Answer { get; }
 
    /// <summary>Whether <paramref name="typed"/> is the kanji's character, part of one of its readings, or part of its answer, in upper or lower case.</summary>
-   public bool IsFoundBy(string typed) => _characterAndReadings.Any(it => it.Contains(typed, StringComparison.Ordinal)) || Answer.Contains(typed, StringComparison.OrdinalIgnoreCase);
+   public bool IsFoundBy(string typed) => _characterAndReadings.Any(it => it.ContainsOrdinal(typed)) || Answer.ContainsOrdinalIgnoreCase(typed);
 
    /// <summary>Every kanji of <paramref name="collection"/>, in the order of their characters.</summary>
    public static IReadOnlyList<PickableKanji> AllIn(KanjiCollection collection) => [.. collection.All().Select(it => new PickableKanji(it)).OrderBy(it => it.Kanji, StringComparer.Ordinal)];

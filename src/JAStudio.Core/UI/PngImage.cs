@@ -5,7 +5,7 @@ namespace JAStudio.Core.UI;
 
 /// <summary>An image in the PNG format, with its size in pixels: such as a window of JAStudio's, or a card page, rendered for Claude to look at.</summary>
 /// <param name="Png">The image, as the bytes of a PNG file.</param>
-public record PngImage(byte[] Png, int Width, int Height)
+public record PngImage(ReadOnlyMemory<byte> Png, int Width, int Height)
 {
    /// <summary>The bytes every PNG file starts with.</summary>
    static readonly byte[] Signature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];

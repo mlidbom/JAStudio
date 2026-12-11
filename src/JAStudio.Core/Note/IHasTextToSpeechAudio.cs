@@ -1,6 +1,6 @@
 using System;
+using Compze.SystemCE;
 using Compze.Teventive;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Core.Note.Media;
 
 namespace JAStudio.Core.Note;
@@ -33,8 +33,8 @@ public interface IHasTextToSpeechAudio : ITaggregate
    /// The note's reference (<see cref="ReferringToANote"/>), for code that knows the note only as one whose audio TTS can generate, and keeps it<br/>
    /// across edits.
    /// </summary>
-   ITaggregateReference<IHasTextToSpeechAudio> Reference();
+   INoteReference<IHasTextToSpeechAudio> Reference();
 
    /// <summary><paramref name="question"/> as TTS should speak it, cleaned as HyperTTS cleaned it: without markup, and without <c>〜</c> and <c>|</c>.</summary>
-   static string SpeakableTextOf(string question) => StringExtensions.StripHtmlMarkup(question).Replace("〜", "").Replace("|", "").Trim();
+   static string SpeakableTextOf(string question) => StringExtensions.StripHtmlMarkup(question).ReplaceOrdinal("〜", "").ReplaceOrdinal("|", "").Trim();
 }

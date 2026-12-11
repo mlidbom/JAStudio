@@ -2,8 +2,8 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE.ReactiveCE;
 using Compze.Must;
+using Compze.SystemCE.ReactiveCE;
 using Compze.xUnitBDD;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.RawNotes;
@@ -28,10 +28,10 @@ public class When_import_profiles_run_automatically : ImportingSpecification, IA
 
    readonly ConcurrentQueue<ImportRun> _executedRuns = new();
    readonly ConcurrentQueue<ImportProfile> _profilesStoppedByProblems = new();
-   protected readonly RawNote SentenceCard;
-   protected readonly RawNote Subs2srsNote;
+   protected RawNote SentenceCard { get; }
+   protected RawNote Subs2srsNote { get; }
 
-   protected readonly ImportProfile Subs2srsProfile = new()
+   protected ImportProfile Subs2srsProfile { get; } = new()
    {
       Name = "subs2srs",
       AnkiNoteType = Subs2srsNoteType,

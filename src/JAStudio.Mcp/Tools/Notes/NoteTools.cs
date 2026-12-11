@@ -47,7 +47,7 @@ public class NoteTools
    {
       var notesFound = _collection.NotesMatching(NoteConditionJson.ConditionFrom(search))
                                   .OrderBy(it => NoteConditionJson.NoteTypeNameOf(it.GetType()), StringComparer.Ordinal)
-                                  .ThenBy(it => it.GetQuestion(), StringComparer.Ordinal)
+                                  .ThenBy(it => it.QuestionText, StringComparer.Ordinal)
                                   .ToList();
 
       return new FoundNotes(notesFound.Count, [.. notesFound.Take(maxNotesListed).Select(NoteSummary.Of)]);

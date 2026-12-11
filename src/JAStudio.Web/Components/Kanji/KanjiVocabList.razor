@@ -12,10 +12,10 @@
                 <div class="kanjiVocabEntry @CreateClasses(vocab)">
                     <AudioPlayButton Audio="vocab.PreferredAudio" />
                     <NoteLink Note="vocab">
-                        <span class="kanji clipboard">@vocab.GetQuestion()</span>
+                        <span class="kanji clipboard">@vocab.QuestionText</span>
                         (<span class="clipboard vocabReading">@((MarkupString)string.Join(", ", Note.TagVocabReadings(vocab)))</span>)
                         @((MarkupString)vocab.MetaData.MetaTagsHtml())
-                        <span class="meaning"> @((MarkupString)vocab.GetAnswer())</span>
+                        <span class="meaning"> @((MarkupString)vocab.AnswerText)</span>
                     </NoteLink>
                 </div>
             }
@@ -26,7 +26,7 @@
 @code {
     [Parameter, EditorRequired] public KanjiNote Note { get; set; } = null!;
 
-    List<VocabNote> _vocabs = [];
+    IReadOnlyList<VocabNote> _vocabs = [];
     bool _hasPrimaryVocabOfItsOwn;
     HashSet<VocabNote> _primaryVocab = [];
 
@@ -46,7 +46,7 @@
             classes += _hasPrimaryVocabOfItsOwn ? " primary_vocab" : " default_primary_vocab";
         }
 
-        if(!vocab.GetQuestion().Contains(Note.GetQuestion()))
+        if(!vocab.QuestionText.Contains(Note.QuestionText))
         {
             classes += " not_matching_kanji";
         }

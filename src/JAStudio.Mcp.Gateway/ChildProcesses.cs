@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using ModelContextProtocol;
 
 namespace JAStudio.Mcp.Gateway;
@@ -41,8 +42,8 @@ static class ChildProcesses
       using var process = Start(commandLine, workingFolder);
       var standardOutput = process.StandardOutput.ReadToEndAsync(cancellationToken);
       var standardError = process.StandardError.ReadToEndAsync(cancellationToken);
-      await process.WaitForExitAsync(cancellationToken);
-      var output = await standardOutput + await standardError;
+      await process.WaitForExitAsync(cancellationToken).caf();
+      var output = await standardOutput.caf() + await standardError.caf();
 
       return process.ExitCode == 0
                 ? output

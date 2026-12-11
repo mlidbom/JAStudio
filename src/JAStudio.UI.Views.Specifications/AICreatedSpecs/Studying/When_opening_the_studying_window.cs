@@ -21,7 +21,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.Studying;
 /// </summary>
 public class When_opening_the_studying_window : SpecificationOpeningWindows, IAIGeneratedSpec
 {
-   protected readonly PretendAnki Anki;
+   protected PretendAnki Anki { get; }
    readonly Window _window;
 
    public When_opening_the_studying_window()
@@ -71,7 +71,7 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
          OnTheUIThread(() => ViewModel.StudyNotesOfNoNote.Select(it => (it.Question, it.WhyItBelongsToNoNote)).ToList()).Must().SequenceEqual([("孤児", "It holds no corpus note's id.")]);
 
       [XF] public void the_question_of_the_sentence_about_home_is_in_Anki_as_JAStudio_writes_it() =>
-         Anki.ReadAll().Select(it => it.Fields[AnkiFieldNames.Question]).Order().Must().SequenceEqual(new[] { "家に帰る", "駅に行く", "孤児" }.Order());
+         Anki.ReadAll().Select(it => it.Fields[AnkiFieldNames.Question]).Must().ContainExactlyInAnyOrder(["孤児", "家に帰る", "駅に行く"]);
 
       [XF] public void its_Sync_button_is_marked_as_synced() => OnTheUIThread(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeTrue();
       [XF] public void its_Sync_button_no_longer_shows_a_sync_under_way() => OnTheUIThread(() => ViewModel.SyncButton.IsSyncing).Must().BeFalse();

@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
+using Compze.SystemCE;
 using Compze.xUnitBDD;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.Checking;
@@ -19,9 +19,9 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
 {
    public class on_an_Immersion_Kit_sentence_card : When_running_an_import_profile
    {
-      protected readonly RawNote SentenceCard;
-      protected readonly ImportRun FirstRun;
-      protected readonly ITaggregateReference<SentenceNote> SentenceReference;
+      protected RawNote SentenceCard { get; }
+      protected ImportRun FirstRun { get; }
+      protected INoteReference<SentenceNote> SentenceReference { get; }
       protected SentenceNote Sentence => SentenceReference.Current;
 
       protected string StoredAudioPath => Path.Combine(MediaLayerFolder, AudioFolder, "garden_of_words_346.mp3");
@@ -83,7 +83,7 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
             public and_checked_again() => _check = CheckOf(Importer.Prepare(ImmersionKitProfile), SentenceCard);
 
             [XF] public void the_sentence_card_is_a_problem_since_nothing_of_it_is_left_in_JAStudio() => _check.Outcome.Must().Be(RawNoteOutcome.Problem);
-            [XF] public void whats_wrong_says_to_remove_its_imported_tag_or_delete_it() => _check.WhatIsWrong.Must().Satisfy(whatIsWrong => whatIsWrong.Any(it => it.Contains("Imported by an earlier run, but no longer in JAStudio: remove its jastudio::imported tag in Anki to import it again, or delete it")));
+            [XF] public void whats_wrong_says_to_remove_its_imported_tag_or_delete_it() => _check.WhatIsWrong.Must().Satisfy(whatIsWrong => whatIsWrong.Any(it => it.ContainsOrdinal("Imported by an earlier run, but no longer in JAStudio: remove its jastudio::imported tag in Anki to import it again, or delete it")));
             [XF] public void whats_wrong_says_it_once_for_the_note() => _check.WhatIsWrong.Count.Must().Be(1);
             [XF] public void its_external_id_is_marked_as_a_problem() => _check.ExternalId.Mark.Must().Be(CheckMark.Problem);
             [XF] public void the_finding_of_its_external_id_says_no_sentence_has_it_any_more() => _check.ExternalId.Finding.Must().Contain("No sentence in the corpus has the external id anime_the_garden_of_words_000000346 any more");
@@ -153,7 +153,7 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
 
             [XF] public void the_card_has_a_problem() => _check.Outcome.Must().Be(RawNoteOutcome.Problem);
             [XF] public void its_screenshot_is_marked_as_a_problem() => _check.Screenshot.Mark.Must().Be(CheckMark.Problem);
-            [XF] public void whats_wrong_says_a_different_file_by_that_name_is_in_the_media_layer() => _check.WhatIsWrong.Must().Satisfy(whatIsWrong => whatIsWrong.Any(it => it.Contains("A different file named garden_of_words_346.jpg is in the media layer")));
+            [XF] public void whats_wrong_says_a_different_file_by_that_name_is_in_the_media_layer() => _check.WhatIsWrong.Must().Satisfy(whatIsWrong => whatIsWrong.Any(it => it.ContainsOrdinal("A different file named garden_of_words_346.jpg is in the media layer")));
          }
       }
 
@@ -170,7 +170,7 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
 
          [XF] public void the_card_is_skipped_as_already_in_JAStudio() => CheckOf(_run, _duplicate).Outcome.Must().Be(RawNoteOutcome.AlreadyInJAStudio);
          [XF] public void its_external_id_is_marked_as_already_in_JAStudio() => CheckOf(_run, _duplicate).ExternalId.Mark.Must().Be(CheckMark.AlreadyInJAStudio);
-         [XF] public void whats_wrong_names_the_sentence_with_its_external_id() => CheckOf(_run, _duplicate).WhatIsWrong.Must().Satisfy(whatIsWrong => whatIsWrong.Any(it => it.Contains("External id taken by the sentence \"ずっと1人で生きていくんだ\"")));
+         [XF] public void whats_wrong_names_the_sentence_with_its_external_id() => CheckOf(_run, _duplicate).WhatIsWrong.Must().Satisfy(whatIsWrong => whatIsWrong.Any(it => it.ContainsOrdinal("External id taken by the sentence \"ずっと1人で生きていくんだ\"")));
          [XF] public void its_audio_is_not_checked() => CheckOf(_run, _duplicate).Audio.Mark.Must().Be(CheckMark.Neutral);
          [XF] public void there_is_nothing_to_import() => _run.HasNotesToImportAndNoProblems.Must().BeFalse();
          [XF] public void the_card_is_not_tagged_as_imported() => AnkiRawNotes.IsTaggedAsImported(_duplicate).Must().BeFalse();
@@ -190,7 +190,7 @@ public class When_running_an_import_profile : ImportingSpecification, IAIGenerat
          [XF] public void the_card_is_skipped_as_already_in_JAStudio() => CheckOf(_run, _duplicate).Outcome.Must().Be(RawNoteOutcome.AlreadyInJAStudio);
 
          [XF] public void its_audio_is_marked_as_already_in_JAStudio() => CheckOf(_run, _duplicate).Audio.Mark.Must().Be(CheckMark.AlreadyInJAStudio);
-         [XF] public void whats_wrong_names_the_sentence_using_the_file() => CheckOf(_run, _duplicate).WhatIsWrong.Must().Satisfy(whatIsWrong => whatIsWrong.Any(it => it.Contains("Audio used by the sentence \"ずっと1人で生きていくんだ\"")));
+         [XF] public void whats_wrong_names_the_sentence_using_the_file() => CheckOf(_run, _duplicate).WhatIsWrong.Must().Satisfy(whatIsWrong => whatIsWrong.Any(it => it.ContainsOrdinal("Audio used by the sentence \"ずっと1人で生きていくんだ\"")));
 
          [XF] public void nothing_stops_the_run() => _run.CanExecute.Must().BeTrue();
       }

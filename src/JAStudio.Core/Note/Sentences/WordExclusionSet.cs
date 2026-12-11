@@ -43,7 +43,7 @@ public class WordExclusionSet
 
    HashSet<string> ExtractWords() => [.. _exclusions.Select(it => it.Word)];
 
-   public HashSet<string> Words() => _excludedWords;
+   public IReadOnlySet<string> Words() => _excludedWords;
 
    public void Reset() => ChangeTo([]);
 

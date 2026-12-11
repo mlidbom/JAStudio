@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -18,12 +17,12 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Analysis;
 /// </summary>
 public class When_analyzing_今日は雨だ : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected List<string> SurfacesOfTheCandidateWords() =>
+   protected IReadOnlyList<string> SurfacesOfTheCandidateWords() =>
       [.. CreateSentence("今日は雨だ").CreateAnalysis().Locations.SelectMany(it => it.CandidateWords).Select(it => it.SurfaceForm)];
 
    public class with_no_vocab : When_analyzing_今日は雨だ
    {
-      readonly List<string> _candidateWords;
+      readonly IReadOnlyList<string> _candidateWords;
       public with_no_vocab() => _candidateWords = SurfacesOfTheCandidateWords();
 
       [XF] public void it_builds_a_candidate_word_of_each_token() => _candidateWords.Must().Contain("今日").Contain("は").Contain("雨").Contain("だ");
@@ -32,9 +31,9 @@ public class When_analyzing_今日は雨だ : SpecificationStartingWithAnEmptyCo
 
    public class with_a_vocab_は雨だ : When_analyzing_今日は雨だ
    {
-      protected readonly ITaggregateReference<VocabNote> VocabReference;
+      protected INoteReference<VocabNote> VocabReference { get; }
       protected VocabNote Vocab => VocabReference.Current;
-      readonly List<string> _candidateWords;
+      readonly IReadOnlyList<string> _candidateWords;
 
       public with_a_vocab_は雨だ()
       {
@@ -46,7 +45,7 @@ public class When_analyzing_今日は雨だ : SpecificationStartingWithAnEmptyCo
 
       public class after_the_vocab_is_deleted : with_a_vocab_は雨だ
       {
-         readonly List<string> _candidateWordsAfterTheDeletion;
+         readonly IReadOnlyList<string> _candidateWordsAfterTheDeletion;
 
          public after_the_vocab_is_deleted()
          {

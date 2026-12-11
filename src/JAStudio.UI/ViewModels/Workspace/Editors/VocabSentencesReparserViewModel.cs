@@ -25,7 +25,7 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors;
 /// </remarks>
 partial class VocabSentencesReparserViewModel : ObservableObject
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly IUIThreadDispatcher _uiThread;
    readonly Func<IReadOnlyCollection<VocabNote>> _vocab;
    readonly Action<IReadOnlyCollection<VocabNote>> _sentencesReparsedFor;
@@ -36,7 +36,7 @@ partial class VocabSentencesReparserViewModel : ObservableObject
    /// Called on the UI thread after a reparse has finished, with the vocab whose sentences it reparsed, as they were found when it started, so their<br/>
    /// pages can show the sentences they now match. Not found again: one may have been deleted meanwhile.
    /// </param>
-   public VocabSentencesReparserViewModel(TemporaryServiceCollection services, Func<IReadOnlyCollection<VocabNote>> vocab, Action<IReadOnlyCollection<VocabNote>> sentencesReparsedFor)
+   public VocabSentencesReparserViewModel(TemporaryServiceLocator services, Func<IReadOnlyCollection<VocabNote>> vocab, Action<IReadOnlyCollection<VocabNote>> sentencesReparsedFor)
    {
       //review:matching: SharedConditionWindowViewModel reparsed the sentences of the vocab depending on its shared-condition as this does a vocab's,
       //   in a copy of ReparseSentences of its own. This reparses the sentences of the vocab it's given, now one or several, for both.

@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -17,8 +16,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_sentence_with_source_data_is_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly JsonElement _json;
-   readonly ITaggregateReference<SentenceNote> _readBackReference;
-   SentenceNote _readBack => _readBackReference.Current;
+   readonly INoteReference<SentenceNote> _readBackReference;
+   /// <remarks>review-naming: SentenceReadBack was _readBack (Claude, 2026-12-09): ReadBack alone reads as a verb. It is the sentence as read back from the corpus.</remarks>
+   SentenceNote SentenceReadBack => _readBackReference.Current;
 
    public When_a_sentence_with_source_data_is_saved_to_the_corpus()
    {
@@ -32,7 +32,7 @@ public class When_a_sentence_with_source_data_is_saved_to_the_corpus : Specifica
       });
       var serializer = GetService<NoteSerializer>();
       var json = serializer.Serialize(sentenceReference.Current);
-      _json = JsonDocument.Parse(json).RootElement;
+      _json = JsonElement.Parse(json);
       _readBackReference = serializer.DeserializeSentence(json).Reference();
    }
 
@@ -47,8 +47,8 @@ public class When_a_sentence_with_source_data_is_saved_to_the_corpus : Specifica
    [XF] public void the_answer_shown_is_not_stored() => _json.Must().Satisfy(it => !it.TryGetProperty("ActiveAnswer", out _));
    [XF] public void the_question_shown_is_not_stored() => _json.Must().Satisfy(it => !it.TryGetProperty("ActiveQuestion", out _));
 
-   [XF] public void it_is_read_back_showing_the_corpus_answer() => _readBack.GetAnswer().Must().Be("go to the river");
-   [XF] public void it_is_read_back_with_the_source_answer() => _readBack.SourceData.Answer.Must().Be("I go to the river");
-   [XF] public void it_is_read_back_showing_the_source_question() => _readBack.GetQuestion().Must().Be("川に行く");
-   [XF] public void it_is_read_back_with_its_external_id() => _readBack.SourceData.ExternalId.Must().Be("anime_the_garden_of_words_000000346");
+   [XF] public void it_is_read_back_showing_the_corpus_answer() => SentenceReadBack.AnswerText.Must().Be("go to the river");
+   [XF] public void it_is_read_back_with_the_source_answer() => SentenceReadBack.SourceData.Answer.Must().Be("I go to the river");
+   [XF] public void it_is_read_back_showing_the_source_question() => SentenceReadBack.QuestionText.Must().Be("川に行く");
+   [XF] public void it_is_read_back_with_its_external_id() => SentenceReadBack.SourceData.ExternalId.Must().Be("anime_the_garden_of_words_000000346");
 }

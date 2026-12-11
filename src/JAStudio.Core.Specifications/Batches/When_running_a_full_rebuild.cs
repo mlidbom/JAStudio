@@ -12,12 +12,12 @@ namespace JAStudio.Core.Specifications.Batches;
 
 public class When_running_a_full_rebuild : SpecificationUsingACollection
 {
-   protected readonly LocalNoteUpdater _localNoteUpdater;
+   protected LocalNoteUpdater LocalNoteUpdater { get; }
 
    public When_running_a_full_rebuild()
    {
-      _localNoteUpdater = GetService<LocalNoteUpdater>();
-      _localNoteUpdater.FullRebuild();
+      LocalNoteUpdater = GetService<LocalNoteUpdater>();
+      LocalNoteUpdater.FullRebuild();
    }
 
    public class and_then_another_one : When_running_a_full_rebuild
@@ -27,7 +27,7 @@ public class When_running_a_full_rebuild : SpecificationUsingACollection
       public and_then_another_one()
       {
          _teventsObservedBeforeTheSecond = TeventsObservedSoFar().Count;
-         _localNoteUpdater.FullRebuild();
+         LocalNoteUpdater.FullRebuild();
       }
 
       /// <summary>The type and question of each note that published a tevent in the second rebuild, each once.</summary>
@@ -35,7 +35,7 @@ public class When_running_a_full_rebuild : SpecificationUsingACollection
       {
          var collection = GetService<JPCollection>();
          return [.. TeventsObservedSoFar().Skip(_teventsObservedBeforeTheSecond).OfType<INoteTevent>().Select(it => it.NoteId).Distinct()
-                                         .Select(it => collection.NoteFromNoteId(it) is {} note ? $"{note.GetType().Name} {note.GetQuestion()}" : "<not in the collection>")];
+                                         .Select(it => collection.NoteFromNoteId(it) is {} note ? $"{note.GetType().Name} {note.QuestionText}" : "<not in the collection>")];
       }
 
       [XF] public void the_second_changes_no_note() => NotesTheSecondRebuildChanged().Must().BeEmpty();

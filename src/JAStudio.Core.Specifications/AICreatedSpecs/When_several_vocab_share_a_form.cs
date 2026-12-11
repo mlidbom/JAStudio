@@ -20,11 +20,12 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_several_vocab_share_a_form : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    const string TheSharedForm = "共有";
+   static readonly string[] TheirQuestions = ["一", "二", "三", "四", "五", "六", "七", "八"];
 
    readonly IReadOnlyList<EntityId> _idsInTheOrderTheyWereCreated;
 
    public When_several_vocab_share_a_form() =>
-      _idsInTheOrderTheyWereCreated = [.. new[] { "一", "二", "三", "四", "五", "六", "七", "八" }.Select(question => CreateVocab(question, "a word", [], [TheSharedForm]).Id)];
+      _idsInTheOrderTheyWereCreated = [.. TheirQuestions.Select(question => CreateVocab(question, "a word", [], [TheSharedForm]).Id)];
 
    [XF] public void looking_them_up_by_the_form_gives_every_one() =>
       NoteServices.Collection.Vocab.WithForm(TheSharedForm).Select(it => it.Id.Value).Order().Must().SequenceEqual(_idsInTheOrderTheyWereCreated.Select(it => it.Value).Order());

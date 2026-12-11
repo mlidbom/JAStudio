@@ -13,13 +13,13 @@ public class ExploreTokenPartOfSpeechInformationTests : IDisposable
 {
    readonly MeCabTokenizer _tokenizer;
 
-   public ExploreTokenPartOfSpeechInformationTests() => _tokenizer = MeCabTokenizer.GetInstance();
+   public ExploreTokenPartOfSpeechInformationTests() => _tokenizer = MeCabTokenizer.Instance;
 
    public void Dispose() {}
 
    [Theory]
    [MemberData(nameof(GetTokenTestData))]
-   public void IdentifySomethingWords(string sentence, List<MeCabToken> expectedTokens)
+   public void IdentifySomethingWords(string sentence, IReadOnlyList<MeCabToken> expectedTokens)
    {
       var tokenized = _tokenizer.Tokenize(sentence);
       Assert.Equal(expectedTokens, tokenized.Tokens);

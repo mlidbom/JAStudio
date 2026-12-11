@@ -16,7 +16,7 @@ public class NoteTags : IEnumerable<Tag>
    readonly JPNote _note;
    IReadOnlySet<Tag> _tags;
 
-   public NoteTags(JPNote note, List<string>? tags = null)
+   public NoteTags(JPNote note, IEnumerable<string>? tags = null)
    {
       _note = note;
       _tags = (tags ?? []).Select(Tag.FromName).ToHashSet();
@@ -72,7 +72,7 @@ public class NoteTags : IEnumerable<Tag>
    /// The names of the note's tags in ordinal order, the order the corpus stores them in: the same on every machine, which the current culture's<br/>
    /// order isn't.
    /// </summary>
-   public List<string> ToStringList() => [.. this.Select(it => it.Name).Order(StringComparer.Ordinal)];
+   public IReadOnlyList<string> ToStringList() => [.. this.Select(it => it.Name).Order(StringComparer.Ordinal)];
 
    /// <summary>All the note's tags, in alphabetical order: those a person manages and those JAStudio maintains (<see cref="Tags.IsMaintainedByJAStudio"/>).</summary>
    public IReadOnlyList<Tag> InAlphabeticalOrder() => [..this.OrderBy(it => it.Name, StringComparer.OrdinalIgnoreCase)];

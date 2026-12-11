@@ -29,6 +29,10 @@ public class VocabSentenceMatchViewModel
       {
          var allParsedWords = SentenceViewModel.Result.ParsedWords.ToList();
          allParsedWords.Reverse();
+         //review: EndIndex is the index after a match's last character, so StartIndex <= match.EndIndex counts a displayed match that ends
+         //   right where this one starts as shading it. YieldsTo's match.StartIndex <= EndIndex likewise counts one starting right after this
+         //   one ends as overlapping it. Probably meant as < in both, from when the end was taken to be the last character; not changed, since
+         //   it changes what the vocab card shows.
          var shading = allParsedWords
                       .Where(match => match.IsDisplayed && match.StartIndex <= StartIndex && StartIndex <= match.EndIndex)
                       .ToList();
@@ -60,17 +64,17 @@ public class VocabSentenceViewModel
    public VocabNote Vocab { get; }
    public SentenceNote Sentence { get; }
    public ParsingResult Result { get; }
-   public List<VocabSentenceMatchViewModel> Matches { get; }
-   public List<VocabSentenceMatchViewModel> DisplayedMatches { get; }
+   public IReadOnlyList<VocabSentenceMatchViewModel> Matches { get; }
+   public IReadOnlyList<VocabSentenceMatchViewModel> DisplayedMatches { get; }
    public HashSet<SentenceNote> HighlightedSentences { get; }
-   public List<VocabSentenceMatchViewModel> ShadedMatches { get; }
+   public IReadOnlyList<VocabSentenceMatchViewModel> ShadedMatches { get; }
    public HashSet<EntityId> MatchedVocabIds { get; }
 
    public VocabSentenceViewModel(VocabNote vocabNote, SentenceNote sentenceNote)
    {
       Vocab = vocabNote;
       Sentence = sentenceNote;
-      Result = sentenceNote.GetParsingResult();
+      Result = sentenceNote.ParsingResult;
       Matches = Result.ParsedWords
                       .Where(match => match.VocabId == vocabNote.Id)
                       .Select(match => new VocabSentenceMatchViewModel(match, this))
@@ -93,9 +97,6 @@ public class VocabSentenceViewModel
 
       if(match.IsDisplayed)
       {
-         //bug: on 2026-11-13, 食べる's vocab card page failed to render in the headless JAStudio's corpus: one sentence's stored parsing result
-         //   had a match whose index ran past the end of the sentence's text, so these Substring calls threw and took the whole page with them.
-         //   Probably a stale parsing result in that checkout. Not investigated, nor checked against Magnus's own corpus.
          var head = result.Sentence.Substring(0, match.StartIndex);
          var matchRange = result.Sentence.Substring(match.StartIndex, match.EndIndex - match.StartIndex);
          var tail = result.Sentence.Substring(match.EndIndex);

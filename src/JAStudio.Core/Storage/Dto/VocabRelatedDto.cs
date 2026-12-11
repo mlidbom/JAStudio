@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Collections.Immutable;
 using MemoryPack;
 
 namespace JAStudio.Core.Storage.Dto;
@@ -7,14 +7,14 @@ namespace JAStudio.Core.Storage.Dto;
 [MemoryPackable]
 public partial class VocabRelatedDto
 {
-   public List<WordReferenceDto> ErgativeTwins { get; init; } = [];
+   public ImmutableArray<WordReferenceDto> ErgativeTwins { get; init; } = [];
 
    /// <summary>The word the vocab is derived from, or null when none is given.</summary>
    public WordReferenceDto? DerivedFrom { get; init; }
 
-   public List<WordReferenceDto> PerfectSynonyms { get; init; } = [];
-   public List<WordReferenceDto> Synonyms { get; init; } = [];
-   public List<WordReferenceDto> Antonyms { get; init; } = [];
-   public List<WordReferenceDto> ConfusedWith { get; init; } = [];
-   public List<WordReferenceDto> SeeAlso { get; init; } = [];
+   public ImmutableArray<WordReferenceDto> PerfectSynonyms { get; init; } = [];
+   public ImmutableArray<WordReferenceDto> Synonyms { get; init; } = [];
+   public ImmutableArray<WordReferenceDto> Antonyms { get; init; } = [];
+   public ImmutableArray<WordReferenceDto> ConfusedWith { get; init; } = [];
+   public ImmutableArray<WordReferenceDto> SeeAlso { get; init; } = [];
 }

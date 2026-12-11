@@ -24,14 +24,14 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors;
 /// </remarks>
 class VocabEditorSectionViewModel : INoteEditorSectionViewModel
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly EntityId _vocabId;
 
    /// <param name="services">The application's services.</param>
    /// <param name="vocabId">The vocab to edit.</param>
    /// <param name="sentencesReparsed">Called on the UI thread after the sentences were reparsed for a change to what the vocab matches.</param>
    /// <param name="editNote">Opens a note in the workspace with its editors showing, such as a vocab the related tab created.</param>
-   public VocabEditorSectionViewModel(TemporaryServiceCollection services, EntityId vocabId, Action sentencesReparsed, Action<JPNote> editNote)
+   public VocabEditorSectionViewModel(TemporaryServiceLocator services, EntityId vocabId, Action sentencesReparsed, Action<JPNote> editNote)
    {
       _services = services;
       _vocabId = vocabId;

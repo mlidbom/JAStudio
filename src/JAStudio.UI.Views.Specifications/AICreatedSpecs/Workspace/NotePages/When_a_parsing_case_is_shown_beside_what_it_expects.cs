@@ -25,7 +25,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.Workspace.NotePages;
 public class When_a_parsing_case_is_shown_beside_what_it_expects : SpecificationOpeningWindows, IAIGeneratedSpec
 {
    /// <summary>The CardServer doesn't run in these specifications. The workspace needs its address only to build the URLs of the note pages.</summary>
-   const string AddressOfACardServerThatIsNotRunning = "http://localhost";
+   static readonly Uri AddressOfACardServerThatIsNotRunning = new("http://localhost");
 
    readonly SentencePageViewModel _page;
    readonly Window _window;

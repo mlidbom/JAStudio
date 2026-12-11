@@ -27,7 +27,7 @@ public class NoteSerializerRoundtripTests : SpecificationUsingACollection
 
          if(json != reJson)
          {
-            failures.Add($"Kanji '{kanji.GetQuestion()}': JSON differs after roundtrip");
+            failures.Add($"Kanji '{kanji.QuestionText}': JSON differs after roundtrip");
          }
       }
 
@@ -50,7 +50,7 @@ public class NoteSerializerRoundtripTests : SpecificationUsingACollection
 
          if(json != reJson)
          {
-            failures.Add($"Vocab '{vocab.GetQuestion()}': JSON differs after roundtrip");
+            failures.Add($"Vocab '{vocab.QuestionText}': JSON differs after roundtrip");
          }
       }
 
@@ -73,7 +73,7 @@ public class NoteSerializerRoundtripTests : SpecificationUsingACollection
 
          if(json != reJson)
          {
-            failures.Add($"Sentence '{Truncate(sentence.GetQuestion(), 20)}': JSON differs after roundtrip");
+            failures.Add($"Sentence '{Truncate(sentence.QuestionText, 20)}': JSON differs after roundtrip");
          }
       }
 
@@ -95,7 +95,7 @@ public class NoteSerializerRoundtripTests : SpecificationUsingACollection
       var json = _serializer.Serialize(kanjiReference.Current);
       var roundtripped = _serializer.DeserializeKanji(json);
 
-      Assert.Equal(kanjiReference.Current.GetQuestion(), roundtripped.GetQuestion());
+      Assert.Equal(kanjiReference.Current.QuestionText, roundtripped.QuestionText);
       Assert.Equal("custom answer", roundtripped.CorpusAnswer);
       Assert.Equal("my mnemonic", roundtripped.Mnemonic);
       Assert.Contains("言", roundtripped.Radicals.All);
@@ -112,8 +112,8 @@ public class NoteSerializerRoundtripTests : SpecificationUsingACollection
       var json = _serializer.Serialize(vocab);
       var roundtripped = _serializer.DeserializeVocab(json);
 
-      Assert.Equal("試す", roundtripped.GetQuestion());
-      Assert.Contains("ためす", roundtripped.GetReadings());
+      Assert.Equal("試す", roundtripped.QuestionText);
+      Assert.Contains("ためす", roundtripped.Readings);
       Assert.Equal(json, _serializer.Serialize(roundtripped));
    }
 
@@ -125,7 +125,7 @@ public class NoteSerializerRoundtripTests : SpecificationUsingACollection
       var json = _serializer.Serialize(sentence);
       var roundtripped = _serializer.DeserializeSentence(json);
 
-      Assert.Equal("テストの文です", roundtripped.GetQuestion());
+      Assert.Equal("テストの文です", roundtripped.QuestionText);
       Assert.Equal(json, _serializer.Serialize(roundtripped));
    }
 

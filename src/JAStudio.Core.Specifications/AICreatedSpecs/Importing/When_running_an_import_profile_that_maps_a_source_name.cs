@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.RawNotes;
@@ -16,8 +15,8 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Importing;
 public class When_running_an_import_profile_that_maps_a_source_name : ImportingSpecification, IAIGeneratedSpec
 {
    const string JLabNoteType = "JLab Sentence";
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
-   SentenceNote _sentence => _sentenceReference.Current;
+   readonly INoteReference<SentenceNote> _sentenceReference;
+   SentenceNote Sentence => _sentenceReference.Current;
 
    public When_running_an_import_profile_that_maps_a_source_name()
    {
@@ -34,5 +33,5 @@ public class When_running_an_import_profile_that_maps_a_source_name : ImportingS
       _sentenceReference = Sentences.All().Single().Reference();
    }
 
-   [XF] public void the_sentence_takes_its_source_name_from_the_mapped_field() => _sentence.SourceName.Must().Be("Shirokuma Cafe");
+   [XF] public void the_sentence_takes_its_source_name_from_the_mapped_field() => Sentence.SourceName.Must().Be("Shirokuma Cafe");
 }

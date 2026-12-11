@@ -15,6 +15,7 @@
          <PrivateAssets>all</PrivateAssets>
       </PackageReference>
       <PackageReference Include="xunit.v3.mtp-off" />
+      <PackageReference Include="Compze.SystemCE" />
       <PackageReference Include="Compze.Must" />
       <PackageReference Include="Compze.xUnitBDD" />
    </ItemGroup>

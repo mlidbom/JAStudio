@@ -20,13 +20,11 @@ namespace JAStudio.Core.Note.Collection;
 /// </remarks>
 sealed class StoredNotes<TNote> where TNote : JPNote
 {
-   readonly NoteServices _noteServices;
    readonly IRootResolver _resolver;
    readonly Lazy<ITaggregateStoreBulkReader> _reader;
 
-   public StoredNotes(NoteServices noteServices, IRootResolver resolver)
+   public StoredNotes(IRootResolver resolver)
    {
-      _noteServices = noteServices;
       _resolver = resolver;
       _reader = new Lazy<ITaggregateStoreBulkReader>(resolver.Resolve<ITaggregateStoreBulkReader>);
    }
@@ -35,14 +33,10 @@ sealed class StoredNotes<TNote> where TNote : JPNote
    public LookupRecorder<TNote> LookupRecorder { get; } = new();
 
    /// <summary>Every note of the class, in no particular order.</summary>
-   public List<TNote> All() => LookupRecorder.LookedUp([.. _reader.Value.ReferencesToAll<TNote>().Select(it => it.Current)]);
+   public IReadOnlyList<TNote> All() => LookupRecorder.LookedUp([.. _reader.Value.ReferencesToAll<TNote>().Select(it => it.Current)]);
 
    /// <summary>The note with the id <paramref name="noteId"/>, or null when there is none of this class.</summary>
    public TNote? WithIdOrNone(EntityId noteId) => LookupRecorder.LookedUp(_reader.Value.TryGet<JPNote>(noteId, out var note) ? note as TNote : null);
-
-   /// <summary>The note that the study-note with the id <paramref name="studyNoteId"/> belongs to, or null when there is none such of this class.</summary>
-   public TNote? WithTheStudyNoteOrNone(long studyNoteId) =>
-      _noteServices.StudyNoteIds.NoteIdOfTheStudyNote(studyNoteId) is {} noteId ? WithIdOrNone(noteId) : null;
 
    /// <summary>The store's index of these notes by <typeparamref name="TKey"/>, declared where the store is composed.</summary>
    public NoteIndex<TNote, TKey> IndexBy<TKey>() where TKey : notnull => new(_resolver, LookupRecorder);

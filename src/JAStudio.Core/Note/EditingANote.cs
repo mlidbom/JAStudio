@@ -18,7 +18,7 @@ public static class EditingANote
    {
       /// <summary>
       /// Runs <paramref name="edit"/> on the note as it is committed now, in a unit of work. <paramref name="edit"/> reads and changes only the note it<br/>
-      /// is given. A note being created, not yet added to the collection, is edited itself.
+      /// is given. In the unit of work that created the note, that is the note itself.
       /// </summary>
       public void Edit(Action<TNote> edit) =>
          note.Services.Collection.InAUnitOfWork(unitOfWork => edit(unitOfWork.ForUpdate(note)));

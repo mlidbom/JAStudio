@@ -19,6 +19,7 @@
       <PackageReference Include="Microsoft.Diagnostics.Runtime" />
       <PackageReference Include="ModelContextProtocol.AspNetCore" />
       <PackageReference Include="Compze.DependencyInjection.Extensions.Hosting" />
+      <PackageReference Include="Compze.SystemCE" />
       <!-- The headless JAStudio's UI: JAStudio's windows on Avalonia's headless platform, rendered for Claude to look at. -->
       <PackageReference Include="Avalonia.Headless" />
    </ItemGroup>

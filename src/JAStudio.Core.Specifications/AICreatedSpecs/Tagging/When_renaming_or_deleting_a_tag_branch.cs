@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -27,12 +26,12 @@ public class When_renaming_or_deleting_a_tag_branch : SpecificationStartingWithA
    static readonly TagBranch TheBranchOfATagJAStudioDefines = new(Tags.Kanji.InAnyVocabForm.Name);
 
    readonly JPCollection _collection;
-   readonly ITaggregateReference<JPNote> _sentenceAboutSchoolReference;
-   JPNote _sentenceAboutSchool => _sentenceAboutSchoolReference.Current;
-   readonly ITaggregateReference<JPNote> _sentenceAboutHomeReference;
-   JPNote _sentenceAboutHome => _sentenceAboutHomeReference.Current;
-   readonly ITaggregateReference<JPNote> _vocabReference;
-   JPNote _vocab => _vocabReference.Current;
+   readonly INoteReference<JPNote> _sentenceAboutSchoolReference;
+   JPNote SentenceAboutSchool => _sentenceAboutSchoolReference.Current;
+   readonly INoteReference<JPNote> _sentenceAboutHomeReference;
+   JPNote SentenceAboutHome => _sentenceAboutHomeReference.Current;
+   readonly INoteReference<JPNote> _vocabReference;
+   JPNote Vocab => _vocabReference.Current;
 
    public When_renaming_or_deleting_a_tag_branch()
    {
@@ -58,7 +57,10 @@ public class When_renaming_or_deleting_a_tag_branch : SpecificationStartingWithA
 
    TagBranchRename RenamingWithItsParents(string branchPath, string typedPath) => TagBranchRename.WithItsParents(new TagBranch(branchPath), typedPath, [..TagsInUse()]);
 
-   void Apply(TagBranchRename rename) => _collection.NotesWithATagIn(rename.Branch).ForEach(note => note.Edit(it => rename.ApplyTo(it)));
+   void Apply(TagBranchRename rename)
+   {
+      foreach(var note in _collection.NotesWithATagIn(rename.Branch)) note.Edit(it => rename.ApplyTo(it));
+   }
 
    static string WhyItCannotBeDone(TagBranchRename rename) => rename.WhyItCannotBeDone ?? throw new InvalidOperationException($"Renaming {rename.Branch.Path} to {rename.Renamed.Path} can be done.");
 
@@ -78,8 +80,8 @@ public class When_renaming_or_deleting_a_tag_branch : SpecificationStartingWithA
          public after_applying_it_to_those_notes() => Apply(_rename);
 
          [XF] public void every_tag_in_the_branch_is_renamed_and_the_other_tags_stay() =>
-            TagsOf(_sentenceAboutSchool).Must().SequenceEqual(["-::priority::low", "source::tv", "source::tv::natsume::s3::01"]);
-         [XF] public void a_note_with_one_tag_in_the_branch_has_it_renamed() => TagsOf(_sentenceAboutHome).Must().SequenceEqual(["source::tv::natsume::s3::02"]);
+            TagsOf(SentenceAboutSchool).Must().SequenceEqual(["-::priority::low", "source::tv", "source::tv::natsume::s3::01"]);
+         [XF] public void a_note_with_one_tag_in_the_branch_has_it_renamed() => TagsOf(SentenceAboutHome).Must().SequenceEqual(["source::tv::natsume::s3::02"]);
          [XF] public void no_note_is_left_with_a_tag_in_the_branch() => _collection.NotesWithATagIn(new TagBranch("source::anime")).Must().BeEmpty();
       }
    }
@@ -97,7 +99,7 @@ public class When_renaming_or_deleting_a_tag_branch : SpecificationStartingWithA
       {
          public after_applying_it() => Apply(_rename);
 
-         [XF] public void the_notes_of_both_have_the_same_tag() => _sentenceAboutSchool.Tags.Must().Contain(_vocab.Tags.Single());
+         [XF] public void the_notes_of_both_have_the_same_tag() => SentenceAboutSchool.Tags.Must().Contain(Vocab.Tags.Single());
       }
    }
 
@@ -119,8 +121,8 @@ public class When_renaming_or_deleting_a_tag_branch : SpecificationStartingWithA
       {
          public to_another_branch() => Apply(RenamingWithItsParents(Natsume, "drama::natsume"));
 
-         [XF] public void the_tags_move_there() => TagsOf(_sentenceAboutHome).Must().SequenceEqual(["drama::natsume::s3::02"]);
-         [XF] public void the_tags_outside_the_branch_stay() => TagsOf(_sentenceAboutSchool).Must().SequenceEqual(["-::priority::low", "drama::natsume::s3::01", "source::anime"]);
+         [XF] public void the_tags_move_there() => TagsOf(SentenceAboutHome).Must().SequenceEqual(["drama::natsume::s3::02"]);
+         [XF] public void the_tags_outside_the_branch_stay() => TagsOf(SentenceAboutSchool).Must().SequenceEqual(["-::priority::low", "drama::natsume::s3::01", "source::anime"]);
       }
 
       [XF] public void to_a_path_below_itself_cannot_be_done() =>
@@ -170,11 +172,11 @@ public class When_renaming_or_deleting_a_tag_branch : SpecificationStartingWithA
       public after_deleting_natsume_from_the_notes_with_a_tag_in_it()
       {
          var natsume = new TagBranch(Natsume);
-         _collection.NotesWithATagIn(natsume).ForEach(note => note.Edit(it => it.Tags.RemoveTheBranch(natsume)));
+         foreach(var note in _collection.NotesWithATagIn(natsume)) note.Edit(it => it.Tags.RemoveTheBranch(natsume));
       }
 
-      [XF] public void every_tag_in_the_branch_is_gone_and_the_tags_above_and_beside_it_stay() => TagsOf(_sentenceAboutSchool).Must().SequenceEqual(["-::priority::low", "source::anime"]);
-      [XF] public void a_note_with_only_tags_in_the_branch_has_none_left() => TagsOf(_sentenceAboutHome).Must().BeEmpty();
-      [XF] public void the_notes_outside_the_branch_keep_their_tags() => TagsOf(_vocab).Must().SequenceEqual(["source::anime::tv::s3::01"]);
+      [XF] public void every_tag_in_the_branch_is_gone_and_the_tags_above_and_beside_it_stay() => TagsOf(SentenceAboutSchool).Must().SequenceEqual(["-::priority::low", "source::anime"]);
+      [XF] public void a_note_with_only_tags_in_the_branch_has_none_left() => TagsOf(SentenceAboutHome).Must().BeEmpty();
+      [XF] public void the_notes_outside_the_branch_keep_their_tags() => TagsOf(Vocab).Must().SequenceEqual(["source::anime::tv::s3::01"]);
    }
 }

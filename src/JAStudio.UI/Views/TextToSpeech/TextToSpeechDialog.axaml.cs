@@ -28,20 +28,22 @@ partial class TextToSpeechDialog : Window
    readonly TextToSpeechForANoteViewModel _forTheNote;
    readonly IReadOnlyList<ITextToSpeechProvider> _providers;
    readonly IFatalErrorHandler _fatalErrorHandler;
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
 
 #pragma warning disable CS8618 // For the XAML designer, which needs no view model.
    [Obsolete("For the XAML designer/previewer only")]
    public TextToSpeechDialog() => InitializeComponent();
 #pragma warning restore CS8618
 
-   TextToSpeechDialog(IHasTextToSpeechAudio note, TemporaryServiceCollection services)
+   TextToSpeechDialog(IHasTextToSpeechAudio note, TemporaryServiceLocator services)
    {
       _services = services;
       var settings = TextToSpeechSettings.ReadFrom(services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile);
       _providers = settings.ProvidersWithKeys();
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+#pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
       var player = new SoundFlowAudioPlayer();
+#pragma warning restore CA2000
       _forTheNote = new TextToSpeechForANoteViewModel(note, settings.ChosenVoicesOf(_providers), player, services);
       DataContext = _forTheNote;
       InitializeComponent();
@@ -57,7 +59,7 @@ partial class TextToSpeechDialog : Window
    }
 
    /// <summary>Opens the TTS dialog for <paramref name="note"/>, where the dialog was last, and returns it.</summary>
-   internal static TextToSpeechDialog OpenFor(IHasTextToSpeechAudio note, TemporaryServiceCollection services) => new TextToSpeechDialog(note, services).ShowWhereItWasLast(services);
+   internal static TextToSpeechDialog OpenFor(IHasTextToSpeechAudio note, TemporaryServiceLocator services) => new TextToSpeechDialog(note, services).ShowWhereItWasLast(services);
 
    void OnKeyDown(object? sender, KeyEventArgs e)
    {

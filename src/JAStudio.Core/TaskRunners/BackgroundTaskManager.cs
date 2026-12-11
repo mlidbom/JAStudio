@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Compze.Internals.Logging;
 using Compze.Threading;
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
@@ -21,13 +21,15 @@ public sealed class BackgroundTaskManager : IDisposable
    /// <summary> Run an action on a background thread and guarantee that exceptions will be surfaced. </summary>
    public void Run(Action action)
    {
-      var task = TaskCE.RunAsync(() =>
+      var task = Task.RunOnThreadPoolAsync(() =>
       {
          try
          {
             action();
          }
+#pragma warning disable CA1031 // A background task's entry point, where failures are surfaced: HandleException shows every exception to the user, as the code standard on defensive coding asks.
          catch(Exception ex)
+#pragma warning restore CA1031
          {
             HandleException(ex);
          }
@@ -39,13 +41,15 @@ public sealed class BackgroundTaskManager : IDisposable
    /// <summary> Run an async action on a background thread and guarantee that exceptions will be surfaced. </summary>
    public void RunAsync(Func<Task> action)
    {
-      var task = TaskCE.RunAsync(async () =>
+      var task = Task.RunOnThreadPoolAsync(async () =>
       {
          try
          {
-            await action();
+            await action().caf();
          }
+#pragma warning disable CA1031 // A background task's entry point, where failures are surfaced: HandleException shows every exception to the user, as the code standard on defensive coding asks.
          catch(Exception ex)
+#pragma warning restore CA1031
          {
             HandleException(ex);
          }

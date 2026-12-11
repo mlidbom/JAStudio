@@ -55,7 +55,7 @@ try {
 
     Write-Host "`n=== Setup Complete ===" -ForegroundColor Green
     Write-Host "`nYou can now:" -ForegroundColor Cyan
-    Write-Host "  • Run tests: dotnet test JAStudio.slnx" -ForegroundColor White
+    Write-Host "  • Run tests: .\dev_scripts\run-the-specifications.ps1" -ForegroundColor White
     Write-Host "  • Run Python tests: venv\Scripts\python.exe -m pytest" -ForegroundColor White
     Write-Host "  • Full validation: .\full-build.ps1" -ForegroundColor White
 

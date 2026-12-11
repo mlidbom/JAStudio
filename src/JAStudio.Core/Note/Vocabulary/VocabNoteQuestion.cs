@@ -1,4 +1,5 @@
 using Compze.Contracts;
+using Compze.SystemCE;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
@@ -35,7 +36,7 @@ public class VocabNoteQuestion : TeventiveComponent<VocabNote, INoteTevent, Note
    /// every word-reference that named it by its old name is renamed to its new one, in the unit of work that renamed it<br/>
    /// (<see cref="JPCollection.RenameTheWordReferences"/>). A vocab without a question had no name to be referred to by.
    /// </summary>
-   internal static void RenameTheWordReferencesThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void RenameTheWordReferencesThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.Question.Renamed it, JPCollection collection) =>
       {
          if(it.From.Text != string.Empty) collection.RenameTheWordReferences(it.From, new WordReference(it.Text, it.Disambiguation));
@@ -79,7 +80,7 @@ public class VocabNoteQuestion : TeventiveComponent<VocabNote, INoteTevent, Note
    /// <summary>Whether <paramref name="reference"/> names this vocab exactly, its <see cref="Disambiguation"/> included.</summary>
    public bool IsNamedBy(WordReference reference) => reference.Text == Text && reference.Disambiguation == Disambiguation;
 
-   public string WithoutNoiseCharacters => Text.Replace(Mine.VocabPrefixSuffixMarker, "");
+   public string WithoutNoiseCharacters => Text.ReplaceOrdinal(Mine.VocabPrefixSuffixMarker, "");
 
    public VocabStems Stems() => new(_vocab);
 
@@ -129,7 +130,7 @@ public class VocabNoteQuestion : TeventiveComponent<VocabNote, INoteTevent, Note
    internal VocabQuestionDto ToDto() => new() { Text = Text, Disambiguation = Disambiguation };
 
    static void AssertHasNoDisambiguationMarker(string text) =>
-      Contract.Argument.Assert(!text.Contains(DisambiguationMarker),
+      Contract.Argument.Assert(!text.ContainsOrdinal(DisambiguationMarker),
                                () => $"'{text}' contains '{DisambiguationMarker}', which separates a vocab's question from its disambiguation when other notes refer to it."
                                    + " The question and the disambiguation are set separately.");
 

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
-using Compze.Teventive.TaggregateStores;
+using Compze.SystemCE;
 using JAStudio.Core;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -30,12 +30,12 @@ namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
 sealed partial class SentencePageViewModel : NotePageViewModel
 {
    readonly SentenceElementMenus _elementMenus;
-   readonly ITaggregateReference<SentenceNote> _sentence;
+   readonly INoteReference<SentenceNote> _sentence;
 
    /// <summary>The sentence as it is now.</summary>
    SentenceNote Sentence => _sentence.Current;
 
-   public SentencePageViewModel(SentenceNote sentence, TemporaryServiceCollection services, INotePageHost host) : base(host)
+   public SentencePageViewModel(SentenceNote sentence, TemporaryServiceLocator services, INotePageHost host) : base(host)
    {
       _elementMenus = new SentenceElementMenus(services, sentence, host);
       _sentence = sentence.Reference();
@@ -82,7 +82,7 @@ sealed partial class SentencePageViewModel : NotePageViewModel
              row.Differences);
 
       string QuestionAsShown(string question) =>
-         isInEditMode ? question.Replace(SentenceQuestionField.WordBreakTag, ShownWordBreakTag) : question;
+         isInEditMode ? question.ReplaceOrdinal(SentenceQuestionField.WordBreakTag, ShownWordBreakTag) : question;
    }
 
    /// <summary>A word break tag in the question, shown in edit mode, as the cards show it: in the bold colour.</summary>

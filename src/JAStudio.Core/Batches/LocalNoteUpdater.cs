@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.LanguageServices.JamdictEx;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing.PreProcessingStage;
@@ -140,7 +140,7 @@ public class LocalNoteUpdater
          var vocabWithKanjiInMainForm = _vocab.WithKanjiInMainForm(kanji);
          var vocabWithKanjiInAnyForm = _vocab.WithKanjiInAnyForm(kanji);
 
-         var isRadical = _kanji.WithRadical(kanji.GetQuestion()).Any();
+         var isRadical = _kanji.WithRadical(kanji.QuestionText).Any();
          kanji.Tags.Toggle(Tags.Kanji.InVocabMainForm, vocabWithKanjiInMainForm.Any());
          kanji.Tags.Toggle(Tags.Kanji.InAnyVocabForm, vocabWithKanjiInAnyForm.Any());
 
@@ -157,8 +157,8 @@ public class LocalNoteUpdater
          bool HasVocabWithReading(string kanjiReading)
          {
             return vocabWithKanjiInMainForm.Any(voc =>
-                                                   voc.GetReadings().Any(vocabReading =>
-                                                                            ReadingInVocabReading(kanji, kanjiReading, vocabReading, voc.GetQuestion())));
+                                                   voc.Readings.Any(vocabReading =>
+                                                                            ReadingInVocabReading(kanji, kanjiReading, vocabReading, voc.QuestionText)));
          }
 
          kanji.Tags.Toggle(Tags.Kanji.WithVocabWithPrimaryOnReading,
@@ -173,12 +173,12 @@ public class LocalNoteUpdater
 
       void TagHasSingleKanjiVocabWithReadingDifferentFromKanjiPrimaryReading(KanjiNote kanji)
       {
-         var singleKanjiVocab = _vocab.WithKanjiInMainForm(kanji).Where(v => v.GetQuestion() == kanji.GetQuestion()).ToList();
+         var singleKanjiVocab = _vocab.WithKanjiInMainForm(kanji).Where(v => v.QuestionText == kanji.QuestionText).ToList();
          var primaryReadings = kanji.Readings.PrimaryKana();
 
          kanji.Tags.Toggle(Tags.Kanji.WithSingleKanjiVocab, singleKanjiVocab.Any());
          kanji.Tags.Toggle(Tags.Kanji.WithSingleKanjiVocabWithDifferentReading,
-                           singleKanjiVocab.Any(vocab => vocab.GetReadings().Any(reading => !primaryReadings.Contains(reading))));
+                           singleKanjiVocab.Any(vocab => vocab.Readings.Any(reading => !primaryReadings.Contains(reading))));
       }
 
       using var scope = _taskRunner.Current("Tagging kanji");
@@ -191,7 +191,7 @@ public class LocalNoteUpdater
    {
       using(_taskRunner.Current("Reparse all sentences"))
       {
-         ReparseSentences([.. _sentences.All()]);
+         ReparseSentences(_sentences.All());
       }
    }
 
@@ -201,31 +201,30 @@ public class LocalNoteUpdater
       //   readings covers, such as 生's い within its せい. The kanji's tagging should use KanjiNote's, if that rule is right for it too: then
       //   the tags of the kanji with such readings change, so it needs a full rebuild and a look at what changed.
       vocabForm = vocabForm.StripHtmlAndBracketMarkupAndNoiseCharacters();
-      if(vocabForm.StartsWithOrdinal(kanji.GetQuestion()))
+      if(vocabForm.StartsWithOrdinal(kanji.QuestionText))
       {
          return vocabReading.StartsWithOrdinal(kanjiReading);
       }
 
-      if(vocabForm.EndsWithOrdinal(kanji.GetQuestion()))
+      if(vocabForm.EndsWithOrdinal(kanji.QuestionText))
       {
          return vocabReading.EndsWithOrdinal(kanjiReading);
       }
 
       return vocabReading.Length >= 2
-                ? vocabReading.Substring(1, vocabReading.Length - 2).Contains(kanjiReading)
+                ? vocabReading.Substring(1, vocabReading.Length - 2).ContainsOrdinal(kanjiReading)
                 : kanjiReading == "";
    }
 
-   public void ReparseSentences(List<SentenceNote> sentences)
+   public void ReparseSentences(IEnumerable<SentenceNote> sentences)
    {
       void ReparseSentence(SentenceNote sentence) => sentence.Edit(it => it.UpdateParsedWords(force: true));
 
       // Shuffle to get accurate time estimations
-      var random = new Random();
-      sentences = [.. sentences.OrderBy(_ => random.Next())];
+      IReadOnlyList<SentenceNote> shuffled = [.. sentences.Shuffle()];
 
       using var runner = _taskRunner.Current("Reparse Sentences");
-      runner.RunBatch(sentences,
+      runner.RunBatch(shuffled,
                       ReparseSentence,
                       "Reanalysing sentences.",
                       threads: TheReanalysisThreads);
@@ -248,7 +247,7 @@ public class LocalNoteUpdater
       using var scope = _taskRunner.Current("Reanalysing sentences for vocab");
 
       var sentences = scope.RunIndeterminate("Fetching sentences to reparse", () => SentencesToReparseAfterAChangeTo(vocab));
-      ReparseSentences([.. sentences]);
+      ReparseSentences(sentences);
       UpdateTheGeneratedDataOfTheVocab();
       return;
 
@@ -289,7 +288,7 @@ public class LocalNoteUpdater
    public void ReparseMatchingSentences(string questionSubstring)
    {
       var sentencesToUpdate = _sentences.SentencesWithSubstring(questionSubstring);
-      ReparseSentences([.. sentencesToUpdate]);
+      ReparseSentences(sentencesToUpdate);
    }
 
    /// <summary>
@@ -316,7 +315,7 @@ public class LocalNoteUpdater
       var dictionaryWordsWithNoVocab = scope.RunIndeterminate(
          "Fetching parsed words with no vocab notes from parsing results",
          () => _sentences.All()
-                         .SelectMany(sentence => sentence.GetParsingResult().ParsedWords
+                         .SelectMany(sentence => sentence.ParsingResult.ParsedWords
                                                          .Where(word => word.VocabId == null)
                                                          .Select(word => word.ParsedForm))
                          .Distinct()

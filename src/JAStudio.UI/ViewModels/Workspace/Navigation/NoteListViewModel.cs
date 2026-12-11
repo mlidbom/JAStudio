@@ -19,15 +19,15 @@ namespace JAStudio.UI.ViewModels.Workspace.Navigation;
 /// </remarks>
 partial class NoteListViewModel : ObservableObject
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
 
    NoteList _shownList = new("No list shown yet", []);
 
-   public NoteListViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services)
+   public NoteListViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services)
    {
       _services = services;
       Notes = new ListedNotesViewModel(workspace);
-      _ = new TeventsObservedOnTheUIThread(services, observe => observe.ForTevent<INoteTevent.Deleted>(it => StopListing(it.NoteId)));
+      TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(services, observe => observe.ForTevent<INoteTevent.Deleted>(it => StopListing(it.NoteId)));
    }
 
    /// <summary>What the listed notes are, with how many there are.</summary>
@@ -43,7 +43,7 @@ partial class NoteListViewModel : ObservableObject
    {
       _shownList = noteList;
       Title = $"{noteList.Title} ({noteList.Notes.Count})";
-      Notes.Show(noteList.Notes.OrderBy(it => it.GetQuestion(), StringComparer.Ordinal));
+      Notes.Show(noteList.Notes.OrderBy(it => it.QuestionText, StringComparer.Ordinal));
       ShowInAnkisBrowserCommand.NotifyCanExecuteChanged();
    }
 

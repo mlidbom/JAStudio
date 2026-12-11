@@ -2,26 +2,27 @@ using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.DependencyInjection.Abstractions;
+using Compze.SystemCE;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
 using JAStudio.Core.Note.Vocabulary;
 
 namespace JAStudio.Core.Note.Collection;
 
+#pragma warning disable CA1711 // "Collection" is the domain's word here: JAStudio's collection of notes, as Anki has its own, not a .NET collection (Magnus, 2026-12-09).
 public class SentenceCollection
+#pragma warning restore CA1711
 {
    readonly StoredNotes<SentenceNote> _notes;
-   readonly NoteUnitsOfWork _unitsOfWork;
    readonly NoteIndex<SentenceNote, SentenceIndexes.Question> _byQuestion;
    readonly NoteIndex<SentenceNote, SentenceIndexes.Word> _byWord;
    readonly NoteIndex<SentenceNote, SentenceIndexes.MatchedVocab> _byMatchedVocab;
    readonly NoteIndex<SentenceNote, SentenceIndexes.HighlightedWord> _byHighlightedWord;
    readonly NoteIndex<SentenceNote, SentenceIndexes.WordMarkedAsMatchedIncorrectly> _byWordMarkedAsMatchedIncorrectly;
 
-   internal SentenceCollection(NoteServices noteServices, IRootResolver resolver, NoteUnitsOfWork unitsOfWork)
+   internal SentenceCollection(IRootResolver resolver)
    {
-      _notes = new StoredNotes<SentenceNote>(noteServices, resolver);
-      _unitsOfWork = unitsOfWork;
+      _notes = new StoredNotes<SentenceNote>(resolver);
       _byQuestion = _notes.IndexBy<SentenceIndexes.Question>();
       _byWord = _notes.IndexBy<SentenceIndexes.Word>();
       _byMatchedVocab = _notes.IndexBy<SentenceIndexes.MatchedVocab>();
@@ -33,46 +34,45 @@ public class SentenceCollection
    /// The sentences that may contain <paramref name="vocab"/>: those whose question contains one of its forms or their stems<br/>
    /// (<see cref="VocabNote.TextsASentenceItCanMatchInContainsOneOf"/>). A change to the vocab may change how they parse.
    /// </summary>
-   public List<SentenceNote> PotentiallyMatchingVocab(VocabNote vocab)
+   public IReadOnlyList<SentenceNote> PotentiallyMatchingVocab(VocabNote vocab)
    {
       var searchStrings = vocab.TextsASentenceItCanMatchInContainsOneOf();
-      return [.. All().AsParallel().AsOrdered().Where(sentence => ContainsOneOf(sentence.GetQuestion()))];
+      return [.. All().AsParallel().AsOrdered().Where(sentence => ContainsOneOf(sentence.QuestionText))];
 
       bool ContainsOneOf(string question) => searchStrings.Any(question.Contains);
    }
 
-   public List<SentenceNote> SentencesWithSubstring(string substring)
+   public IReadOnlyList<SentenceNote> SentencesWithSubstring(string substring)
    {
-      return All().Where(s => s.GetQuestion().Contains(substring)).ToList();
+      return All().Where(s => s.QuestionText.ContainsOrdinal(substring)).ToList();
    }
 
-   public List<SentenceNote> All() => _notes.All();
+   public IReadOnlyList<SentenceNote> All() => _notes.All();
 
    /// <summary>The sentences that are parsing cases (<see cref="SentenceNote.ParsingCase"/>), in no particular order.</summary>
-   public List<SentenceNote> ThatAreParsingCases() => [.. All().Where(it => it.ParsingCase != null)];
+   public IReadOnlyList<SentenceNote> ThatAreParsingCases() => [.. All().Where(it => it.ParsingCase != null)];
 
    /// <summary>
    /// Each sentence that is a parsing case, parsed now and compared with what its case expects, in no particular order. They're parsed in<br/>
    /// parallel: each is parsed under every combination of the breakdown's options, which takes a few seconds for some hundred cases one by one.
    /// </summary>
-   public List<ComparedParsingCase> ParsingCasesCompared() => [.. ThatAreParsingCases().AsParallel().Select(ComparedParsingCase.Of)];
+   public IReadOnlyList<ComparedParsingCase> ParsingCasesCompared() => [.. ThatAreParsingCases().AsParallel().Select(ComparedParsingCase.Of)];
 
    public SentenceNote? WithIdOrNone(EntityId noteId) => _notes.WithIdOrNone(noteId);
-   public SentenceNote? WithTheStudyNoteOrNone(long studyNoteId) => _notes.WithTheStudyNoteOrNone(studyNoteId);
 
-   public List<SentenceNote> WithQuestion(string question) => _byQuestion.NotesWith(new(question));
+   public IReadOnlyList<SentenceNote> WithQuestion(string question) => _byQuestion.NotesWith(new(question));
 
-   public List<SentenceNote> WithVocab(VocabNote vocabNote)
+   public IReadOnlyList<SentenceNote> WithVocab(VocabNote vocabNote)
    {
       var matches = _byMatchedVocab.NotesWith(new(vocabNote.Id));
-      var question = vocabNote.GetQuestion();
+      var question = vocabNote.QuestionText;
       // TODO: isn't this check redundant, won't the match have been removed during indexing?
       return matches.Where(match => !match.Configuration.IncorrectMatches.Words().Contains(question)).ToList();
    }
 
-   public List<SentenceNote> WithVocabOwnedForm(VocabNote vocabNote)
+   public IReadOnlyList<SentenceNote> WithVocabOwnedForm(VocabNote vocabNote)
    {
-      var question = vocabNote.GetQuestion();
+      var question = vocabNote.QuestionText;
       return vocabNote.Forms.NotOwnedByOtherVocab()
                       .SelectMany(form => _byWord.NotesWith(new(form)))
                       .Distinct()
@@ -80,18 +80,9 @@ public class SentenceCollection
                       .ToList();
    }
 
-   public List<SentenceNote> WithVocabMarkedIncorrect(VocabNote vocabNote) => _byWordMarkedAsMatchedIncorrectly.NotesWith(new(vocabNote.Question.DisambiguationName));
+   public IReadOnlyList<SentenceNote> WithVocabMarkedIncorrect(VocabNote vocabNote) => _byWordMarkedAsMatchedIncorrectly.NotesWith(new(vocabNote.Question.DisambiguationName));
 
-   public List<SentenceNote> WithForm(string form) => _byWord.NotesWith(new(form));
+   public IReadOnlyList<SentenceNote> WithForm(string form) => _byWord.NotesWith(new(form));
 
-   public List<SentenceNote> WithHighlightedVocab(string form) => _byHighlightedWord.NotesWith(new(form));
-
-   /// <summary>
-   /// Adds <paramref name="note"/>, a note just created, to the collection and saves it to the corpus, in a unit of work. It gets no study-note in Anki: the corpus holds every note, and Anki only the notes being<br/>
-   /// studied (Magnus, 2026-11-13).
-   /// </summary>
-   public void Add(SentenceNote note)
-   {
-      _unitsOfWork.Run(it => it.Add(note));
-   }
+   public IReadOnlyList<SentenceNote> WithHighlightedVocab(string form) => _byHighlightedWord.NotesWith(new(form));
 }

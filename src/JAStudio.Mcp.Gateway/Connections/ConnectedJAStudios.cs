@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 using ModelContextProtocol;
 using ModelContextProtocol.Server;
@@ -50,7 +51,7 @@ sealed class ConnectedJAStudios : IAsyncDisposable
    public Task<string> ReportOfTheRunningJAStudiosAsync(CancellationToken cancellationToken) => _changes.RunAsync(async () =>
    {
       FollowAgainIfFollowingFailed();
-      return ReportOf(await NamedAsync(_runningJAStudios.All, cancellationToken));
+      return ReportOf(await NamedAsync(_runningJAStudios.All, cancellationToken).caf());
    });
 
    string ReportOf(List<NamedRunningJAStudio> running)
@@ -79,21 +80,21 @@ sealed class ConnectedJAStudios : IAsyncDisposable
    public Task<string> ConnectAsync(string? name, CancellationToken cancellationToken) => _changes.RunAsync(async () =>
    {
       FollowAgainIfFollowingFailed();
-      var running = await NamedAsync(_runningJAStudios.All, cancellationToken);
+      var running = await NamedAsync(_runningJAStudios.All, cancellationToken).caf();
       var jastudio = name == null
                         ? running.SingleOrDefault(it => it.JAStudio.Identity.WorksOn(_theSourceCheckoutsCorpusCheckout))
                           ?? throw new McpException($"No JAStudio runs on this source checkout's corpus checkout, {_theSourceCheckoutsCorpusCheckout.FullName}.{Environment.NewLine}{ReportOf(running)}")
                         : running.SingleOrDefault(it => it.Name == ConnectionName.Parse(name))
                           ?? throw new McpException($"No running JAStudio is named {name}.{Environment.NewLine}{ReportOf(running)}");
-      return await ConnectAsync(jastudio, cancellationToken);
+      return await ConnectAsync(jastudio, cancellationToken).caf();
    });
 
    /// <summary>Connects to <paramref name="jastudio"/>, a running JAStudio, such as the headless JAStudio the gateway has just started. Returns a report of what it connected to.</summary>
    public Task<string> ConnectAsync(RunningJAStudio jastudio, CancellationToken cancellationToken) => _changes.RunAsync(async () =>
    {
       FollowAgainIfFollowingFailed();
-      var running = await NamedAsync(_runningJAStudios.All, cancellationToken);
-      return await ConnectAsync(running.Single(it => it.JAStudio.IsTheSameRunAs(jastudio)), cancellationToken);
+      var running = await NamedAsync(_runningJAStudios.All, cancellationToken).caf();
+      return await ConnectAsync(running.Single(it => it.JAStudio.IsTheSameRunAs(jastudio)), cancellationToken).caf();
    });
 
    async Task<string> ConnectAsync(NamedRunningJAStudio jastudio, CancellationToken cancellationToken)
@@ -101,7 +102,7 @@ sealed class ConnectedJAStudios : IAsyncDisposable
       if(ConnectionTo(jastudio.JAStudio.Identity) is {} connectedAlready) return $"Connected to it already, as {connectedAlready.Report()}";
 
       var connection = new JAStudioConnection(jastudio.Name, jastudio.JAStudio.Identity, _toolsOfferedToClaudeCode);
-      await connection.FollowAsync([jastudio.JAStudio], cancellationToken);
+      await connection.FollowAsync([jastudio.JAStudio], cancellationToken).caf();
       _connections.Add(connection);
       return $"""
               Connected to {connection.Report()}
@@ -116,20 +117,20 @@ sealed class ConnectedJAStudios : IAsyncDisposable
       var connectionName = ConnectionName.Parse(name);
       var connection = _connections.SingleOrDefault(it => it.Name == connectionName)
                        ?? throw new McpException($"No connection is named {name}. The connections: {string.Join(", ", _connections.Select(it => it.Name))}");
-      await EndAsync(connection);
+      await EndAsync(connection).caf();
       return $"The connection {name} has ended: its tools are withdrawn.";
    });
 
    /// <summary>Ends the connection to <paramref name="jastudio"/>, if there is one, withdrawing its tools, such as as the gateway stops the headless JAStudio.</summary>
    public Task DisconnectFromAsync(JAStudioIdentity jastudio) => _changes.RunAsync(async () =>
    {
-      if(ConnectionTo(jastudio) is {} connection) await EndAsync(connection);
+      if(ConnectionTo(jastudio) is {} connection) await EndAsync(connection).caf();
    });
 
    async Task EndAsync(JAStudioConnection connection)
    {
       _connections.Remove(connection);
-      await connection.DisposeAsync();
+      await connection.DisposeAsync().caf();
    }
 
    JAStudioConnection? ConnectionTo(JAStudioIdentity jastudio) => _connections.SingleOrDefault(it => it.JAStudio == jastudio);
@@ -146,9 +147,9 @@ sealed class ConnectedJAStudios : IAsyncDisposable
          var running = _runningJAStudios.All;
          await _changes.RunAsync(async () =>
          {
-            foreach(var connection in _connections) await connection.FollowAsync(running, stopping);
-         });
-         await _runningJAStudios.AwaitAChangeFromAsync(running, HowOftenTheRunningJAStudiosAreLookedAt, stopping);
+            foreach(var connection in _connections) await connection.FollowAsync(running, stopping).caf();
+         }).caf();
+         await _runningJAStudios.AwaitAChangeFromAsync(running, HowOftenTheRunningJAStudiosAreLookedAt, stopping).caf();
       }
    }
 
@@ -173,7 +174,7 @@ sealed class ConnectedJAStudios : IAsyncDisposable
       var named = new List<NamedRunningJAStudio>();
       foreach(var jastudio in running)
       {
-         var name = ConnectionTo(jastudio.Identity)?.Name ?? TheFirstNameNotTaken(await ConnectionName.ForAsync(jastudio, cancellationToken));
+         var name = ConnectionTo(jastudio.Identity)?.Name ?? TheFirstNameNotTaken(await ConnectionName.ForAsync(jastudio, cancellationToken).caf());
          named.Add(new NamedRunningJAStudio(name, jastudio));
       }
 
@@ -195,10 +196,10 @@ sealed class ConnectedJAStudios : IAsyncDisposable
    /// <summary>Stops following the running JAStudios, and ends every connection, withdrawing their tools. The JAStudios run on.</summary>
    public async ValueTask DisposeAsync()
    {
-      await _stopFollowing.CancelAsync();
+      await _stopFollowing.CancelAsync().caf();
       try
       {
-         await _following;
+         await _following.caf();
       }
       catch(OperationCanceledException) when(_stopFollowing.IsCancellationRequested) //How following ends: the wait for a change is cancelled.
       {
@@ -206,9 +207,9 @@ sealed class ConnectedJAStudios : IAsyncDisposable
 
       await _changes.RunAsync(async () =>
       {
-         foreach(var connection in _connections) await connection.DisposeAsync();
+         foreach(var connection in _connections) await connection.DisposeAsync().caf();
          _connections.Clear();
-      });
+      }).caf();
       _stopFollowing.Dispose();
    }
 }

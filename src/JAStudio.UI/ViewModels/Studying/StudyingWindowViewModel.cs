@@ -4,7 +4,7 @@ using System.Linq;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.SystemCE.ReactiveCE;
 using JAStudio.Core;
 using JAStudio.Core.Studying;
 
@@ -29,7 +29,7 @@ partial class StudyingWindowViewModel : ObservableObject, IDisposable
 #pragma warning restore CS8618
 
    /// <param name="services">The services the window resolves the sync from.</param>
-   public StudyingWindowViewModel(TemporaryServiceCollection services)
+   public StudyingWindowViewModel(TemporaryServiceLocator services)
    {
       var sync = services.Resolve<SRSSync>();
       _ankisWindows = services.SRSWindows;

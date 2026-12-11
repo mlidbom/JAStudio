@@ -169,7 +169,7 @@ Magnus's view, which Claude shares; neither is a lawyer's:
 ## Code noticed along the way
 
 - `SourceTag` lives in `Storage.Media`, a leftover of the dropped media sidecars, though only `JPNote` uses it.
-- `SourceTagJsonConverter` is another leftover of the sidecars, used by nothing.
+- *Removed on 2026-12-09:* `SourceTagJsonConverter`, another leftover of the sidecars, used by nothing.
 - *Removed in b319cbb63:* `Tags.Source.ImmersionKit`, used by nothing.
 - *Fixed in b319cbb63:* `VocabNoteFactory.CreateWithDictionary`, when the dictionary has no entry, and `VocabCloner`
   created vocab with no source tag. That is most likely where the 2,449 untagged vocab came from: their many derived

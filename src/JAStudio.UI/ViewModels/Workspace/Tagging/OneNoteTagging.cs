@@ -26,7 +26,7 @@ class OneNoteTagging
    readonly AnkiTagChanges _ankiTagChanges;
    readonly IFatalErrorHandler _fatalErrorHandler;
 
-   public OneNoteTagging(TemporaryServiceCollection services)
+   public OneNoteTagging(TemporaryServiceLocator services)
    {
       _collection = services.CoreApp.Collection;
       _ankiTagChanges = services.Resolve<AnkiTagChanges>();

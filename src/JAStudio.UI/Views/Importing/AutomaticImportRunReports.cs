@@ -1,6 +1,6 @@
 using System;
 using Avalonia.Threading;
-using Compze.Internals.SystemCE.ReactiveCE;
+using Compze.SystemCE.ReactiveCE;
 using JAStudio.Core;
 using JAStudio.Core.Importing;
 
@@ -17,7 +17,7 @@ namespace JAStudio.UI.Views.Importing;
 public static class AutomaticImportRunReports
 {
    /// <summary>Starts showing what the automatic import runs do, for as long as JAStudio runs. Called once, as JAStudio starts.</summary>
-   public static void StartShowing(TemporaryServiceCollection services)
+   public static void StartShowing(TemporaryServiceLocator services)
    {
       var automaticImportRuns = services.Resolve<AutomaticImportRuns>();
       automaticImportRuns.StoppedByProblems.Subscribe(profile => Dispatcher.UIThread.Post(() => ImportRunWindow.CheckInItsWindow(profile, services)));

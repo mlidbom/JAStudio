@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Mcp.Gateway.Headless;
@@ -16,7 +17,7 @@ static class DefaultHeadlessCorpusFolder
    /// <summary>The corpus checkout a headless JAStudio built from <paramref name="sourceCheckout"/> works on unless told otherwise.</summary>
    public static async Task<DirectoryInfo> OfAsync(SourceCheckout sourceCheckout, CancellationToken cancellationToken) =>
       sourceCheckout.IsTheMainCheckout
-         ? await TheMainCheckoutsHeadlessCorpusWorktreeAsync(sourceCheckout, cancellationToken)
+         ? await TheMainCheckoutsHeadlessCorpusWorktreeAsync(sourceCheckout, cancellationToken).caf()
          : TheLinkedWorktreesCorpusCheckout(sourceCheckout);
 
    /// <summary>A linked worktree's <see cref="SourceCheckout.CorpusCheckout"/>, which must be checked out.</summary>
@@ -41,7 +42,7 @@ static class DefaultHeadlessCorpusFolder
       {
          await ChildProcesses.RunToCompletionAsync(new CommandLine("git", ["-C", sourceCheckout.CorpusCheckout.FullName, "worktree", "add", "--detach", "--quiet", worktree.FullName, "HEAD"]),
                                                    sourceCheckout.Folder,
-                                                   cancellationToken);
+                                                   cancellationToken).caf();
       }
 
       return worktree;

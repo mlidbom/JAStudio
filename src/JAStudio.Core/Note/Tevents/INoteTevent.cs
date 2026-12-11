@@ -4,14 +4,21 @@ using JAStudio.Core.Note.Tagging;
 
 // ReSharper disable InconsistentNaming
 
+
 namespace JAStudio.Core.Note.Tevents;
 
 /// <summary>A tevent of any note. Each note class's tevents extend it, and every note also publishes these.</summary>
 public interface INoteTevent : ITaggregateTevent
 {
-   public static class PropertyUpdated
+   /// <summary>
+   /// A property of a note updated: each such tevent carries the whole new value of one property, which a tevent applier sets.<br/>
+   /// Each note class's own, such as <see cref="Vocabulary.Tevents.IVocabTevent.PropertyUpdated"/>, and each of its parts', such as<br/>
+   /// <see cref="Vocabulary.Tevents.IVocabTevent.Question.PropertyUpdated"/>, extends it, so a subscriber to it follows every property update of<br/>
+   /// every note.
+   /// </summary>
+   public interface PropertyUpdated : INoteTevent
    {
-      public interface Tags : INoteTevent { IReadOnlySet<Tag> Tags { get; } }
+      public interface Tags : PropertyUpdated { new IReadOnlySet<Tag> Tags { get; } }
    }
 
    /// <summary>

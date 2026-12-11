@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
+using Compze.SystemCE;
 
 namespace JAStudio.Mcp.Tools.Memory.Heap;
 
@@ -56,7 +57,7 @@ sealed class HeapCensus
       new(Megabytes.Of(_everything.Bytes),
           _everything.Objects,
           _objectsThatCouldNotBeRead,
-          [.. _types.Where(it => typesNamed == null || it.Key.Contains(typesNamed, StringComparison.OrdinalIgnoreCase))
+          [.. _types.Where(it => typesNamed == null || it.Key.ContainsOrdinalIgnoreCase(typesNamed))
                     .OrderByDescending(it => it.Value.Bytes)
                     .Take(maxTypesListed)
                     .Select(it => new HeapType(it.Key, it.Value.Objects, Megabytes.Of(it.Value.Bytes), Percent(it.Value.Bytes)))],

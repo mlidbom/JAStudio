@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.LanguageServices.JamdictEx;
 
@@ -29,6 +30,6 @@ sealed class FormsInOrder
       if(index >= 0) return true;
 
       var indexOfTheFirstFormAfterTheText = ~index;
-      return indexOfTheFirstFormAfterTheText < _forms.Length && _forms[indexOfTheFirstFormAfterTheText].StartsWith(text, StringComparison.Ordinal);
+      return indexOfTheFirstFormAfterTheText < _forms.Length && _forms[indexOfTheFirstFormAfterTheText].StartsWithOrdinal(text);
    }
 }

@@ -3,6 +3,7 @@ using System.Text;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
+using Compze.SystemCE;
 
 namespace JAStudio.Mcp.UI.Screen;
 
@@ -65,7 +66,7 @@ public sealed class ScreenDescription
    }
 
    /// <summary><paramref name="text"/> in quotes, on one line: quotes and line breaks in it written as in C#.</summary>
-   internal static string Quoted(string text) => $"\"{text.Replace("\\", @"\\").Replace("\"", "\\\"").Replace("\r", "").Replace("\n", "\\n")}\"";
+   internal static string Quoted(string text) => $"\"{text.ReplaceOrdinal("\\", @"\\").ReplaceOrdinal("\"", "\\\"").ReplaceOrdinal("\r", "").ReplaceOrdinal("\n", "\\n")}\"";
 
    /// <summary>Where <paramref name="place"/> is on the screen, as each line of the description ends: <c>at 400,310 180×24</c>, its top left corner, then its width and height.</summary>
    internal static string WhereItIs(PixelRect place) => $"at {place.X},{place.Y} {place.Width}×{place.Height}";

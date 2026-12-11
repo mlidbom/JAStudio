@@ -6,7 +6,8 @@
    </PropertyGroup>
 
    <ItemGroup>
-      <PackageReference Include="Compze.Internals.SystemCE" />
+      <PackageReference Include="Compze.SystemCE" />
+      <PackageReference Include="Compze.Threading" />
    </ItemGroup>
 
    <ItemGroup>

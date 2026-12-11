@@ -17,10 +17,10 @@ public static class NoteProperties
    public static readonly TextProperty SearchableText = new("Searchable text", it => it.SearchableTexts().Select(StringExtensions.StripHtmlMarkup));
 
    /// <summary>The note's question: a vocab's word, a kanji's character, a sentence's text.</summary>
-   public static readonly TextProperty Question = new("Question", it => [it.GetQuestion()]);
+   public static readonly TextProperty Question = new("Question", it => [it.QuestionText]);
 
    /// <summary>The note's answer, as its card shows it.</summary>
-   public static readonly TextProperty Answer = new("Answer", it => [it.GetAnswer()]);
+   public static readonly TextProperty Answer = new("Answer", it => [it.AnswerText]);
 
    /// <summary>The note's tags. A condition on a tag includes the tag's whole branch.</summary>
    public static readonly TagsProperty Tags = new();

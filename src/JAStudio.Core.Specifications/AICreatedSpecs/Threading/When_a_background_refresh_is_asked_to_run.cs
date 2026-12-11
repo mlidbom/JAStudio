@@ -24,7 +24,7 @@ public class When_a_background_refresh_is_asked_to_run : SpecificationStartingWi
    readonly SemaphoreSlim _finishedRuns = new(0);
    int _runs;
 
-   protected readonly BackgroundRefresh Refresh;
+   protected BackgroundRefresh Refresh { get; }
 
    public When_a_background_refresh_is_asked_to_run()
    {
@@ -39,6 +39,15 @@ public class When_a_background_refresh_is_asked_to_run : SpecificationStartingWi
 
    /// <summary>Waits until one more run has finished, and says whether one did within <paramref name="timeout"/>.</summary>
    protected bool ARunFinishesWithin(TimeSpan timeout) => _finishedRuns.Wait(timeout);
+
+   /// <summary>Disposes the signals once the JAStudio has stopped, which waits for the refresh's runs to finish.</summary>
+   public override void Dispose()
+   {
+      base.Dispose();
+      _theFirstRunIsUnderWay.Dispose();
+      _theFirstRunMayFinish.Dispose();
+      _finishedRuns.Dispose();
+   }
 
    void CountedRun()
    {

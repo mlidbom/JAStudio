@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using JAStudio.Core.Note.Sentences.ParsingCases;
-using JAStudio.Core.Note.Collection;
-using JAStudio.Core.Storage.Dto;
 using System.Linq;
+using Compze.SystemCE;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.NoteFields;
 using JAStudio.Core.Note.Sentences;
+using JAStudio.Core.Note.Sentences.ParsingCases;
+using JAStudio.Core.Storage.Dto;
 
 namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 
@@ -72,9 +73,9 @@ public sealed partial class ParsingCaseFile
       var content = new Content
                     {
                        SentenceId = sentence.Id.Value,
-                       Sentence = sentence.Question.WithInvisibleSpace().Replace(StringExtensions.InvisibleSpace.ToString(), SentenceQuestionField.WordBreakTag),
+                       Sentence = sentence.Question.WithInvisibleSpace().ReplaceOrdinal(StringExtensions.InvisibleSpace.ToString(), SentenceQuestionField.WordBreakTag),
                        Why = parsingCaseOfTheCorpus.Why,
-                       Configuration = configuration.HighlightedWords.Count + configuration.IncorrectMatches.Count + configuration.HiddenMatches.Count > 0 ? configuration : null,
+                       Configuration = configuration.HighlightedWords.Length + configuration.IncorrectMatches.Length + configuration.HiddenMatches.Length > 0 ? configuration : null,
                        ParsedWords = [.. expected.ParsedWords],
                        Breakdowns = [.. expected.Breakdowns]
                     };
@@ -91,14 +92,14 @@ public sealed partial class ParsingCaseFile
    public static string NameOfTheCaseOf(SentenceNote sentence)
    {
       var whatTheCaseIsAbout = TheParsingCaseOf(sentence).Name.Split(" - ", 2);
-      var theSentenceAsAFileNameCanHaveIt = new string([.. sentence.GetQuestion().Where(it => !CharactersAFileNameCannotHave.Contains(it) && !char.IsControl(it))]).Trim();
+      var theSentenceAsAFileNameCanHaveIt = new string([.. sentence.QuestionText.Where(it => !CharactersAFileNameCannotHave.ContainsOrdinal(it) && !char.IsControl(it))]).Trim();
       return string.Join(" - ", new[] { whatTheCaseIsAbout[0], theSentenceAsAFileNameCanHaveIt }.Concat(whatTheCaseIsAbout.Skip(1)).Where(it => it.Length > 0));
    }
 
    const string CharactersAFileNameCannotHave = "<>:\"/\\|?*";
 
    static ParsingCase TheParsingCaseOf(SentenceNote sentence) =>
-      sentence.ParsingCase ?? throw new InvalidOperationException($"The sentence {sentence.GetQuestion()} isn't a parsing case.");
+      sentence.ParsingCase ?? throw new InvalidOperationException($"The sentence {sentence.QuestionText} isn't a parsing case.");
 
    public override string ToString() => Name;
 }

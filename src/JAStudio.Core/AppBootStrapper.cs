@@ -9,6 +9,7 @@ using Compze.Serialization.SystemTextJson.Wiring;
 using Compze.Tessaging.Engine.Wiring;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive.MemoryImageStateStore;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Batches;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Importing;
@@ -31,29 +32,27 @@ using JAStudio.Core.TaskRunners;
 using JAStudio.Core.TestUtils;
 using JAStudio.Core.UI.Shortcuts;
 using JAStudio.Core.UI.Web;
-using JAStudio.Core.UI.Web.Sentence;
-using JAStudio.Core.UI.Web.Vocab;
 using JAStudio.Core.ViewModels.KanjiList;
 
 namespace JAStudio.Core;
 
 public static class AppBootstrapper
 {
-   /// <summary>An unbuilt Compze container builder pre-populated with all JAStudio service registrations.
-   /// Feed it to <c>new MicrosoftServiceProviderFactory(plan.Builder)</c> and plug into <c>IHostBuilder.UseServiceProviderFactory(...)</c>;
-   /// the host's Build() call drives Compze's Build() exactly once.</summary>
-   public readonly record struct BootstrapPlan(MicrosoftContainerBuilder Builder);
+   /// <summary>Starts JAStudio's services, as a host program runs them, with what <paramref name="environment"/> registers.</summary>
+   public static CoreAppHost StartProduction(IEnvironmentSpecificDependenciesRegistrar environment) => CoreAppHost.StartedWith(Prepare(environment));
 
-   public static BootstrapPlan PrepareProduction(IEnvironmentSpecificDependenciesRegistrar deps) => Prepare(deps);
-
-   /// <summary>Prepares the application as the specifications run it, with its notes kept as <paramref name="notesKept"/> says.</summary>
-   public static BootstrapPlan PrepareForTests(NotesKept notesKept = NotesKept.InMemory)
+   /// <summary>
+   /// Starts JAStudio's services as the specifications run them, in the folders <paramref name="paths"/> made, with their notes kept as<br/>
+   /// <paramref name="notesKept"/> says. The caller owns the folders, and deletes them once the services have stopped.
+   /// </summary>
+   public static CoreAppHost StartForTests(TestEnvironmentPaths paths, NotesKept notesKept = NotesKept.InMemory)
    {
       Contract.State.Assert(CoreApp.IsTesting);
-      return Prepare(new TestEnvironmentSpecificDependenciesRegistrar(notesKept));
+      return CoreAppHost.StartedWith(Prepare(new TestEnvironmentSpecificDependenciesRegistrar(paths, notesKept)));
    }
 
-   static BootstrapPlan Prepare(IEnvironmentSpecificDependenciesRegistrar environmentSpecificDependenciesRegistrar)
+   /// <summary>The builder of the container of JAStudio's services, with each of them registered, and what <paramref name="environmentSpecificDependenciesRegistrar"/> registers.</summary>
+   static MicrosoftContainerBuilder Prepare(IEnvironmentSpecificDependenciesRegistrar environmentSpecificDependenciesRegistrar)
    {
       var builder = new MicrosoftContainerBuilder();
       var registrar = builder.Registrar;
@@ -61,10 +60,10 @@ public static class AppBootstrapper
       environmentSpecificDependenciesRegistrar.WireEnvironmentSpecificServices(registrar);
 
       registrar.Register(
-         Singleton.For<CoreApp>().CreatedBy((TemporaryServiceCollection services, IEnvironmentPaths paths, BackgroundTaskManager backgroundTasks) => new CoreApp(services, paths, backgroundTasks)),
+         Singleton.For<CoreApp>().CreatedBy((TemporaryServiceLocator services, IEnvironmentPaths paths, BackgroundTaskManager backgroundTasks) => new CoreApp(services, paths, backgroundTasks)),
          Singleton.For<ConfigurationStore>().CreatedBy((IReadingsMappingsSource readingsMappingsSource, IConfigDictSource configDictSource, IIndependentTeventPublisher tevents) =>
                                                           new ConfigurationStore(readingsMappingsSource, configDictSource, tevents)),
-         Singleton.For<TemporaryServiceCollection>().CreatedBy((IRootResolver resolver) => new TemporaryServiceCollection(resolver)),
+         Singleton.For<TemporaryServiceLocator>().CreatedBy((IRootResolver resolver) => new TemporaryServiceLocator(resolver)),
          Singleton.For<JapaneseConfig>().CreatedBy((ConfigurationStore store) => store.Config()),
          Singleton.For<JPCollection>().CreatedBy((NoteServices noteServices, IRootResolver resolver, MediaFileIndex mediaFileIndex, MediaStorageService mediaStorage, ISRSStudyNotes studyNotesInTheSRS) =>
                                                     new JPCollection(noteServices, resolver, mediaFileIndex, mediaStorage, studyNotesInTheSRS)),
@@ -127,12 +126,13 @@ public static class AppBootstrapper
       // child container whose singletons delegate back to the parent.
       MicrosoftChildContainerHostIntegration.RegisterWith(registrar);
 
-      return new BootstrapPlan(builder);
+      return builder;
    }
 
    /// <summary>
-   /// Composes the memory image state store that keeps the notes: the three classes of note, which it builds empty with <see cref="NoteServices"/> to restore
-   /// from their snapshots, their DTOs; the indexes the collections look notes up by; and its storage, which <paramref name="environment"/> declares:
+   /// Composes the memory image state store that keeps the notes: the three classes of note, which it builds empty with Compze's
+   /// <see cref="TaggregateDependencies"/> and the <see cref="NoteServices"/>, both to restore them from their snapshots, their DTOs, and to create
+   /// new ones (<see cref="NoteUnitOfWork.Create{TNote}"/>); the indexes the collections look notes up by; and its storage, which <paramref name="environment"/> declares:
    /// the notes' files in the corpus checkout (<see cref="CorpusNoteFiles"/>), in <see cref="IEnvironmentPaths.CorpusCheckoutDir"/>, unless it says otherwise.
    /// </summary>
    static void ComposeTheMemoryImageStateStoreOfTheNotes(IComponentRegistrar registrar, IEnvironmentSpecificDependenciesRegistrar environment)
@@ -142,9 +142,9 @@ public static class AppBootstrapper
       registrar.MemoryImageStateStore(store =>
       {
          environment.DeclareWhereTheNotesAreKept(store);
-         store.Taggregate(TrackedTransient.For<VocabNote>().CreatedBy((NoteServices services) => new VocabNote(services)))
-              .Taggregate(TrackedTransient.For<KanjiNote>().CreatedBy((NoteServices services) => new KanjiNote(services)))
-              .Taggregate(TrackedTransient.For<SentenceNote>().CreatedBy((NoteServices services) => new SentenceNote(services)));
+         store.Taggregate(TrackedTransient.For<VocabNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new VocabNote(dependencies, services)))
+              .Taggregate(TrackedTransient.For<KanjiNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new KanjiNote(dependencies, services)))
+              .Taggregate(TrackedTransient.For<SentenceNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new SentenceNote(dependencies, services)));
          VocabIndexes.DeclareIn(store);
          KanjiIndexes.DeclareIn(store);
          SentenceIndexes.DeclareIn(store);
@@ -167,13 +167,14 @@ public static class AppBootstrapper
    /// made the change, synchronously, as the note that changed ends publishing the tevent the handler handles: what a handler changes is committed,<br/>
    /// or rolled back, with the change. A handler gets the notes it changes through the unit of work running (<see cref="NoteUnitOfWork"/>).
    /// </summary>
-   static void DeclareWhatReachesOtherNotes(TessageBusHandlerRegistrar handle)
+   static void DeclareWhatReachesOtherNotes(ITessageBusHandlerRegistrar handle)
    {
-      PerfectSynonyms.ShareTheAnswerThrough(handle);
-      PerfectSynonyms.KeepTheWebWholeThrough(handle);
-      VocabNoteQuestion.RenameTheWordReferencesThrough(handle);
-      VocabNoteForms.MirrorTheFormsThrough(handle);
-      RelatedVocab.MirrorTheMutualRelationshipsThrough(handle);
-      MutualKanjiRelationship.MirrorTheRelationshipsThrough(handle);
+      var noteTevents = handle.BestEffortTevents;
+      PerfectSynonyms.ShareTheAnswerThrough(noteTevents);
+      PerfectSynonyms.KeepTheWebWholeThrough(noteTevents);
+      VocabNoteQuestion.RenameTheWordReferencesThrough(noteTevents);
+      VocabNoteForms.MirrorTheFormsThrough(noteTevents);
+      RelatedVocab.MirrorTheMutualRelationshipsThrough(noteTevents);
+      MutualKanjiRelationship.MirrorTheRelationshipsThrough(noteTevents);
    }
 }

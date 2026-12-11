@@ -1,0 +1,11 @@
+- [Starting a haigent](which-harness-a-new-haigent-starts-on.md) — on Claude, start_aigent's default; for now (2026-12-09) ask machine-manager for a place first: six at work machine-wide, four while gates flake; tell it when one ends
+- [A worktree for each separate piece of work](a-worktree-for-each-separate-piece-of-work.md) — meaningful separate work goes on a worktree and branch of its own, not on the main checkout (Magnus, 2026-12-02)
+- [Machine load test kit](machine-load-test-kit.md) — JAStudio's part of the coordinated machine load test is in C:\Dev\machine-load-test\jastudio; its README says how to arm and report
+- [The warnings list, a rule at a time](the-warnings-list-a-rule-at-a-time.md) — 0 warnings at latest-all, list empty (c13e9f767); CA1308 on again 2026-12-10 (f3a5491ad); its three Compze wishes granted
+- [Word length in the sentence: the 食べる card bug](word-length-in-the-sentence-haigent.md) — fixed and his corpus migrated 2026-12-09 (fe0fa3c5b); done; its follow-up, the greyed next word, is on da2dd69818d04da48c96787c540c8389 (bug, todo), waiting for his go
+- [The Compze 0.40 upgrade](jastudio-compze-upgrade-haigent.md) — done 2026-12-09 (6ebc8f15c), reported on 64b58379d782442a9aef0b1211038bc5; what it left waiting on Compze
+- [The unidic worktree is parked](the-unidic-worktree-is-parked.md) — worktree_1, 59 commits off main, idle since 2026-12-03, owner unknown; ask Magnus before touching it
+- [LF line endings for JAStudio](lf-line-endings-for-jastudio.md) — source repo LF since 2026-12-09 (90110c0e0); corpus repo LF too since 2026-12-10 (575601d34ad), as Compze's serializer writes LF
+- [Compze upgrades since SystemCE 0.24](compze-systemce-0-24-upgrade.md) — each on compze-owner-rep's note, done in the main checkout; latest: Teventive 0.27, Threading 0.27, Must 0.17 on 2026-12-11 (2feae4b31), with the Validation 10.0.16 pin (bf9b48dd0)
+- [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — a chance byte match in a branch build, settled: main's build is clean; MpCmdRun -DisableRemediation scans without removing
+- [Lower case on purpose](lower-case-on-purpose-haigent.md) — done 2026-12-10 00:50 (8d40f8ae5, f3a5491ad), reported on f25532c9; what it noticed and left

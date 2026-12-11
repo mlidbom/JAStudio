@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 
@@ -29,7 +30,7 @@ public class UniDicInflectionType
 
    public override bool Equals(object? obj) => obj is UniDicInflectionType other && Name == other.Name;
 
-   public override int GetHashCode() => Name.GetHashCode();
+   public override int GetHashCode() => Name.GetHashCodeOrdinal();
 }
 
 /// <summary>Every inflection type the tokenizer's dictionary, UniDic, gives (<see cref="UniDicInflectionType"/>), and those JAStudio's analysis asks about by name.</summary>

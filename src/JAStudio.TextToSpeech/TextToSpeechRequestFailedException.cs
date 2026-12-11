@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.TextToSpeech;
 
@@ -23,7 +24,7 @@ public sealed class TextToSpeechRequestFailedException(string message) : Excepti
    {
       if(response.IsSuccessStatusCode) return;
 
-      var whatTheServiceSaid = await response.Content.ReadAsStringAsync(cancellation);
+      var whatTheServiceSaid = await response.Content.ReadAsStringAsync(cancellation).caf();
       throw new TextToSpeechRequestFailedException($"{providerName} refused the request: {(int)response.StatusCode} {response.ReasonPhrase}. {whatTheServiceSaid}".Trim())
             {
                IsARefusalForTheRateOfRequests = response.StatusCode == HttpStatusCode.TooManyRequests

@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Abstractions;
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
+using Compze.SystemCE;
+using Compze.Threading.Tasks;
 using JAStudio.Core;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
@@ -47,7 +49,7 @@ partial class ParsingCasesViewModel : ObservableObject
    /// <summary>Whether a change to a sentence arrived while every case was being compared: the comparison may have read the sentence as it was before, so it runs once more.</summary>
    bool _compareAgainWhenCompared;
 
-   public ParsingCasesViewModel(WorkspaceViewModel workspace, TemporaryServiceCollection services)
+   public ParsingCasesViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services)
    {
       _workspace = workspace;
       _collection = services.CoreApp.Collection;
@@ -104,7 +106,7 @@ partial class ParsingCasesViewModel : ObservableObject
          do
          {
             _compareAgainWhenCompared = false;
-            Show(await TaskCE.RunAsync(() => _collection.Sentences.ParsingCasesCompared()));
+            Show(await Task.RunOnThreadPoolAsync(() => _collection.Sentences.ParsingCasesCompared()));
          } while(_compareAgainWhenCompared);
 
          IsComparing = false;
@@ -136,12 +138,12 @@ partial class ParsingCasesViewModel : ObservableObject
    /// Keeps the rows showing their cases as they are now, on the UI thread: when a unit of work changed a sentence, its case is compared again;<br/>
    /// when one is deleted, its row goes; and after the collection is reloaded, which replaces every note object, every case is compared again.
    /// </summary>
-   void FollowTheChangesToTheSentencesIn(TemporaryServiceCollection services) =>
-      _ = new TeventsObservedOnTheUIThread(services, observe => observe
-                                                               .ForTeventsOfEachUnitOfWork<ISentenceTevent>(ShowTheChangesOfAUnitOfWork)
-                                                               .ForTevent<ICollectionReloaded>(_ =>
-                                                                {
-                                                                   if(_hasComparedTheCases) CompareTheCasesAsTheyParseNow();
+   void FollowTheChangesToTheSentencesIn(TemporaryServiceLocator services) =>
+      TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(services, observe => observe
+                                                                               .ForTeventsOfEachUnitOfWork<ISentenceTevent>(ShowTheChangesOfAUnitOfWork)
+                                                                               .ForTevent<ICollectionReloaded>(_ =>
+                                                                                {
+                                                                                   if(_hasComparedTheCases) CompareTheCasesAsTheyParseNow();
                                                                 }));
 
    /// <summary>After a unit of work changed or deleted the sentences that published <paramref name="changes"/>: shows each change (<see cref="ShowTheChangeTo"/>).</summary>
@@ -242,7 +244,7 @@ partial class ParsingCasesViewModel : ObservableObject
    {
       return TextFilter.Length == 0 || ContainsTheText(listedCase.Name) || ContainsTheText(listedCase.Question) || ContainsTheText(listedCase.Why);
 
-      bool ContainsTheText(string text) => text.Contains(TextFilter, StringComparison.OrdinalIgnoreCase);
+      bool ContainsTheText(string text) => text.ContainsOrdinalIgnoreCase(TextFilter);
    }
 
    void CountTheCasesEachFilterLetsThrough()

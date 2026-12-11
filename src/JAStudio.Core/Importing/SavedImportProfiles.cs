@@ -41,12 +41,12 @@ public class SavedImportProfiles
    public IReadOnlyList<ImportProfile> All => _monitor.Locked(() => _profiles.ToList());
 
    /// <summary>Raised after a profile was changed or deleted, and the profiles saved.</summary>
-   public event Action<ImportProfile>? ProfileChanged;
+   public event EventHandler<ImportProfileChangedEventArgs>? ProfileChanged;
 
    public bool Contains(ImportProfile profile) => _monitor.Locked(() => _profiles.Contains(profile));
 
    /// <summary>Adds a new, empty profile and saves the profiles.</summary>
-   public ImportProfile AddNew()
+   public ImportProfile AddAnEmptyProfile()
    {
       var profile = new ImportProfile { Name = "New import profile" };
       Add(profile);
@@ -72,7 +72,7 @@ public class SavedImportProfiles
          _profiles.Remove(profile);
          Save();
       });
-      ProfileChanged?.Invoke(profile);
+      ProfileChanged?.Invoke(this, new ImportProfileChangedEventArgs(profile));
    }
 
    /// <summary>Saves the profiles after <paramref name="profile"/> was changed.</summary>
@@ -80,7 +80,7 @@ public class SavedImportProfiles
    {
       Contract.Argument.Assert(Contains(profile), () => $"The import profile {profile.Name} isn't saved.");
       _monitor.Locked(Save);
-      ProfileChanged?.Invoke(profile);
+      ProfileChanged?.Invoke(this, new ImportProfileChangedEventArgs(profile));
    }
 
    List<ImportProfile> Load() =>

@@ -22,7 +22,7 @@ public sealed class EditableFormsField : EditableField<VocabNote, IReadOnlyList<
    protected override void WriteToTheEditedNote(VocabNote note, IReadOnlyList<EnteredForm> value)
    {
       var forms = note.Forms;
-      var entered = value.Where(it => it.Text != note.GetQuestion()).ToList();
+      var entered = value.Where(it => it.Text != note.QuestionText).ToList();
       var texts = entered.Select(it => it.Text).ToHashSet();
 
       foreach(var removed in forms.EnteredForms().Where(it => !texts.Contains(it.Text))) forms.Remove(removed.Text);

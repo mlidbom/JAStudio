@@ -1,4 +1,5 @@
 using System;
+using Compze.Threading.Tasks;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
 
@@ -16,7 +17,7 @@ static class ToolExceptionReporting
       {
          try
          {
-            return await callTheTool(request, cancellationToken);
+            return await callTheTool(request, cancellationToken).caf();
          }
          catch(Exception exception) when(exception is not OperationCanceledException)
          {

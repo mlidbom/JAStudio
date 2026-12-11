@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using Compze.SystemCE;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
@@ -55,5 +56,5 @@ public sealed record TextMatchesRegularExpression : Condition<string>
    /// <summary>Equal when the patterns are, whatever the compiled <see cref="Regex"/> objects are.</summary>
    public bool Equals(TextMatchesRegularExpression? other) => other is not null && Pattern == other.Pattern;
 
-   public override int GetHashCode() => Pattern.GetHashCode();
+   public override int GetHashCode() => Pattern.GetHashCodeOrdinal();
 }

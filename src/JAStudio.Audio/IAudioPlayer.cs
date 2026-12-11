@@ -1,3 +1,5 @@
+using System;
+
 namespace JAStudio.Audio;
 
 /// <summary>
@@ -7,5 +9,5 @@ namespace JAStudio.Audio;
 public interface IAudioPlayer
 {
    /// <summary>Starts playing <paramref name="audioFile"/>, the bytes of an MP3, WAV or FLAC file, and returns at once.</summary>
-   void Play(byte[] audioFile);
+   void Play(ReadOnlyMemory<byte> audioFile);
 }

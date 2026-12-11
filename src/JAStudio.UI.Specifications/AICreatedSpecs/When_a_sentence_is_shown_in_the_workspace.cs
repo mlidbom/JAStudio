@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;
@@ -24,16 +23,16 @@ public class When_a_sentence_is_shown_in_the_workspace : SpecificationUsingAWork
    const string Question = "パンを食べる。";
    const string Answer = "I eat bread.";
 
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
-   SentenceNote _sentence => _sentenceReference.Current;
-   readonly ITaggregateReference<VocabNote> _toEatReference;
-   VocabNote _toEat => _toEatReference.Current;
+   readonly INoteReference<SentenceNote> _sentenceReference;
+   SentenceNote Sentence => _sentenceReference.Current;
+   readonly INoteReference<VocabNote> _toEatReference;
+   VocabNote ToEat => _toEatReference.Current;
 
    public When_a_sentence_is_shown_in_the_workspace()
    {
       _toEatReference = CreateVocab("食べる", "to eat", "たべる").Reference();
       _sentenceReference = CreateTestSentence(Question, Answer).Reference();
-      Workspace.OpenNote(_sentence);
+      Workspace.OpenNote(Sentence);
    }
 
    NoteTabViewModel Tab => Workspace.SelectedTab ?? throw new InvalidOperationException("The workspace shows no tab.");
@@ -43,7 +42,7 @@ public class When_a_sentence_is_shown_in_the_workspace : SpecificationUsingAWork
    /// <summary>The note the tab shows, by its question, and whether it shows the note's card page in the web view, rather than a page in Avalonia.</summary>
    (string Question, bool ShowsTheCardPage) TheTab() => (Tab.Header, Tab.ShowsTheCardPage);
 
-   NoteLinkViewModel TheLinkToTheVocab() => Page.Entries.Select(it => it.WordLinkedToItsVocab).OfType<NoteLinkViewModel>().Single(it => it.LinkedNote.Equals(_toEat.Id));
+   NoteLinkViewModel TheLinkToTheVocab() => Page.Entries.Select(it => it.WordLinkedToItsVocab).OfType<NoteLinkViewModel>().Single(it => it.LinkedNote.Equals(ToEat.Id));
 
    [XF] public void the_tab_shows_the_sentences_page_in_Avalonia() => TheTab().Must().Be((Question, false));
    [XF] public void the_page_shows_its_question_and_answer() => (Page.SourceQuestion, Page.CorpusAnswer).Must().Be((Question, Answer));
@@ -77,7 +76,7 @@ public class When_a_sentence_is_shown_in_the_workspace : SpecificationUsingAWork
    {
       const string CorpusQuestion = "パンを食べた。";
 
-      public after_its_corpus_question_is_set() => _sentence.Edit(it => it.SetCorpusQuestion(CorpusQuestion));
+      public after_its_corpus_question_is_set() => Sentence.Edit(it => it.SetCorpusQuestion(CorpusQuestion));
 
       [XF] public void the_page_is_made_anew_showing_it_over_the_sources_question() => (Page.CorpusQuestion, Page.HasACorpusQuestion).Must().Be((CorpusQuestion, true));
    }

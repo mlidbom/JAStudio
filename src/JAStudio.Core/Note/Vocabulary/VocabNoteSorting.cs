@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary;
 
 public static class VocabNoteSorting
 {
-   public static List<VocabNote> SortVocabListByStudyingStatus(
+   public static IReadOnlyList<VocabNote> SortVocabListByStudyingStatus(
       IEnumerable<VocabNote> vocabs,
       IReadOnlyList<VocabNote>? primaryVocab = null,
       string? preferredKanji = null)
@@ -20,10 +21,10 @@ public static class VocabNoteSorting
          .. vocabs.OrderBy(PreferVocabWithKanji)
                   .ThenBy(PreferPrimaryVocabInOrder)
                   .ThenBy(PreferMoreSentences)
-                  .ThenBy(it => it.GetQuestion())
+                  .ThenBy(it => it.QuestionText)
       ];
 
-      int PreferVocabWithKanji(VocabNote vocab) => preferredKanji == null || vocab.GetQuestion().Contains(preferredKanji) ? 0 : 1;
+      int PreferVocabWithKanji(VocabNote vocab) => preferredKanji == null || vocab.QuestionText.ContainsOrdinal(preferredKanji) ? 0 : 1;
 
       int PreferPrimaryVocabInOrder(VocabNote vocab)
       {

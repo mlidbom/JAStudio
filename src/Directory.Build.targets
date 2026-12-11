@@ -5,4 +5,7 @@
    <PropertyGroup Condition="'$(JAStudioRuntimeAsync)' != 'false' And '$(TargetFrameworkIdentifier)' == '.NETCoreApp'">
       <Features>$(Features);runtime-async=on</Features>
    </PropertyGroup>
+
+   <Import Project="LongPathSupportOfEveryProgram.targets" />
+   <Import Project="LongPathsOfTheMachine.targets" />
 </Project>

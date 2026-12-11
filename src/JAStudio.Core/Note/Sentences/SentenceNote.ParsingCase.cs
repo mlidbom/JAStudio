@@ -9,7 +9,7 @@ using JAStudio.Core.UI.Web.Sentence;
 
 namespace JAStudio.Core.Note.Sentences;
 
-public partial class SentenceNote
+public sealed partial class SentenceNote
 {
    /// <summary>
    /// What makes the sentence a parsing case: the result it's expected to parse to, and a person's verdict on it. Null when the sentence isn't a<br/>
@@ -37,7 +37,7 @@ public partial class SentenceNote
    /// <summary>Makes the sentence a parsing case that expects what it parses to now, which nobody has named or judged yet.</summary>
    public void MarkAsAParsingCase()
    {
-      Contract.State.Assert(ParsingCase == null, () => $"The sentence {GetQuestion()} is a parsing case already.");
+      Contract.State.Assert(ParsingCase == null, () => $"The sentence {QuestionText} is a parsing case already.");
       SetTheParsingCase(ParsingCase.Expecting(CreateParsingCaseResult()));
    }
 
@@ -75,5 +75,5 @@ public partial class SentenceNote
 
    void SetTheParsingCase(ParsingCase? parsingCase) => PublishIfChanged(ParsingCase, parsingCase, static it => new SentenceTevent.ParsingCaseUpdated(it));
 
-   void AssertIsAParsingCase() => Contract.State.Assert(ParsingCase != null, () => $"The sentence {GetQuestion()} isn't a parsing case.");
+   void AssertIsAParsingCase() => Contract.State.Assert(ParsingCase != null, () => $"The sentence {QuestionText} isn't a parsing case.");
 }

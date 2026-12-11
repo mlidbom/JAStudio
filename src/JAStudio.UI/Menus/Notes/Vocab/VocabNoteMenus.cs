@@ -21,21 +21,21 @@ namespace JAStudio.UI.Menus.Notes.Vocab;
 /// Vocab note-specific menu builders.
 /// Corresponds to notes/vocab/main.py in Python.
 /// </summary>
-class VocabNoteMenus(Core.TemporaryServiceCollection services)
+class VocabNoteMenus(Core.TemporaryServiceLocator services)
 {
-   readonly Core.TemporaryServiceCollection _services = services;
+   readonly Core.TemporaryServiceLocator _services = services;
 
    JPCollection Collection => _services.CoreApp.Collection;
 
    /// <summary>The vocab and kanji <paramref name="vocab"/> is built from: the vocab for each word its question parses into, and the kanji in its question.</summary>
-   List<JPNote> Dependencies(VocabNote vocab)
+   IReadOnlyList<JPNote> Dependencies(VocabNote vocab)
    {
-      var words = TextAnalysis.FromText(_services.Resolve<AnalysisServices>(), vocab.GetQuestion()).AllWordsStrings();
-      return [..Collection.Vocab.WithAnyFormIn(words), ..KanjiIn(vocab.GetQuestion())];
+      var words = TextAnalysis.FromText(_services.Resolve<AnalysisServices>(), vocab.QuestionText).AllWordsStrings();
+      return [..Collection.Vocab.WithAnyFormIn(words), ..KanjiIn(vocab.QuestionText)];
    }
 
    /// <summary>The kanji notes for the characters of <paramref name="text"/> that are kanji with a note.</summary>
-   List<KanjiNote> KanjiIn(string text) => Collection.Kanji.WithAnyKanjiIn([..text.Select(character => character.ToString())]);
+   IReadOnlyList<KanjiNote> KanjiIn(string text) => Collection.Kanji.WithAnyKanjiIn([..text.Select(character => character.ToString())]);
 
    public SpecMenuItem BuildNoteActionsMenuSpec(string title, VocabNote vocab)
    {
@@ -49,25 +49,25 @@ class VocabNoteMenus(Core.TemporaryServiceCollection services)
                                     SpecMenuItem.Submenu(ShortcutFinger.Home1("Vocab"),
                                                          new List<SpecMenuItem>
                                                          {
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home1("Forms"), $"Vocab for the forms of {vocab.GetQuestion()}", vocab.Forms.VocabForQuestionAndEnteredForms),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home2("Compound parts"), $"Compound parts of {vocab.GetQuestion()}", () => Collection.Vocab.ReferredToByAny(vocab.CompoundParts.All())),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home3("In compounds"), $"Compounds with {vocab.GetQuestion()}", vocab.RelatedNotes.InCompounds),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home4("Synonyms"), $"Synonyms of {vocab.GetQuestion()}", vocab.RelatedNotes.Synonyms.Notes),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home5("See also"), $"See also for {vocab.GetQuestion()}", vocab.RelatedNotes.SeeAlso.Notes),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home1("Forms"), $"Vocab for the forms of {vocab.QuestionText}", vocab.Forms.VocabForQuestionAndEnteredForms),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home2("Compound parts"), $"Compound parts of {vocab.QuestionText}", () => Collection.Vocab.ReferredToByAny(vocab.CompoundParts.All())),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home3("In compounds"), $"Compounds with {vocab.QuestionText}", vocab.RelatedNotes.InCompounds),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home4("Synonyms"), $"Synonyms of {vocab.QuestionText}", vocab.RelatedNotes.Synonyms.Notes),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home5("See also"), $"See also for {vocab.QuestionText}", vocab.RelatedNotes.SeeAlso.Notes),
                                                             BuildOpenHomonymsMenuSpec(vocab, ShortcutFinger.Up1("Homonyms")),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Up2("Dependencies"), $"Dependencies of {vocab.GetQuestion()}", () => Dependencies(vocab))
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Up2("Dependencies"), $"Dependencies of {vocab.QuestionText}", () => Dependencies(vocab))
                                                          }),
                                     SpecMenuItem.Submenu(ShortcutFinger.Home2("Sentences"),
                                                          new List<SpecMenuItem>
                                                          {
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home1("Sentences I'm Studying"), $"Sentences with {vocab.GetQuestion()} that I'm studying", vocab.Sentences.Studying),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home2("Sentences"), $"Sentences with {vocab.GetQuestion()}", vocab.Sentences.All),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home3("Sentences with primary form"), $"Sentences with the primary form of {vocab.GetQuestion()}", vocab.Sentences.WithPrimaryForm),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home4("Sentences with this word highlighted"), $"Sentences with {vocab.GetQuestion()} highlighted", vocab.Sentences.Highlighted),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Home5("Potentially matching sentences"), $"Sentences that may match {vocab.GetQuestion()}", () => Collection.Sentences.PotentiallyMatchingVocab(vocab)),
-                                                            NoteListMenuItem.Showing(ShortcutFinger.Up1("Marked incorrect in sentences"), $"Sentences where {vocab.GetQuestion()} is marked incorrect", vocab.Sentences.MarkedIncorrectIn)
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home1("Sentences I'm Studying"), $"Sentences with {vocab.QuestionText} that I'm studying", vocab.Sentences.Studying),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home2("Sentences"), $"Sentences with {vocab.QuestionText}", vocab.Sentences.All),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home3("Sentences with primary form"), $"Sentences with the primary form of {vocab.QuestionText}", vocab.Sentences.WithPrimaryForm),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home4("Sentences with this word highlighted"), $"Sentences with {vocab.QuestionText} highlighted", vocab.Sentences.Highlighted),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Home5("Potentially matching sentences"), $"Sentences that may match {vocab.QuestionText}", () => Collection.Sentences.PotentiallyMatchingVocab(vocab)),
+                                                            NoteListMenuItem.Showing(ShortcutFinger.Up1("Marked incorrect in sentences"), $"Sentences where {vocab.QuestionText} is marked incorrect", vocab.Sentences.MarkedIncorrectIn)
                                                          }),
-                                    NoteListMenuItem.Showing(ShortcutFinger.Home3("Kanji"), $"Kanji in {vocab.GetQuestion()}", () => KanjiIn(vocab.GetQuestion())),
+                                    NoteListMenuItem.Showing(ShortcutFinger.Home3("Kanji"), $"Kanji in {vocab.QuestionText}", () => KanjiIn(vocab.QuestionText)),
                                     BuildOpenErgativeTwinsMenuSpec(ShortcutFinger.Home4("Ergative twins"), vocab)
                                  }.Where(it => it != null).ToList()!
             ),
@@ -115,9 +115,9 @@ class VocabNoteMenus(Core.TemporaryServiceCollection services)
             SpecMenuItem.Submenu(ShortcutFinger.Home5("Copy"),
                                  new List<SpecMenuItem>
                                  {
-                                    SpecMenuItem.Command(ShortcutFinger.Home1("Question"), () => CopyToClipboard(vocab.GetQuestion())),
-                                    SpecMenuItem.Command(ShortcutFinger.Home2("Answer"), () => CopyToClipboard(vocab.GetAnswer())),
-                                    SpecMenuItem.Command(ShortcutFinger.Home3("Definition (question:answer)"), () => CopyToClipboard($"{vocab.GetQuestion()}:{vocab.GetAnswer()}")),
+                                    SpecMenuItem.Command(ShortcutFinger.Home1("Question"), () => CopyToClipboard(vocab.QuestionText)),
+                                    SpecMenuItem.Command(ShortcutFinger.Home2("Answer"), () => CopyToClipboard(vocab.AnswerText)),
+                                    SpecMenuItem.Command(ShortcutFinger.Home3("Definition (question:answer)"), () => CopyToClipboard($"{vocab.QuestionText}:{vocab.AnswerText}")),
                                     SpecMenuItem.Command(ShortcutFinger.Home4("Sentences: max 30"), () => CopyToClipboard(string.Join("\n", vocab.Sentences.All().Take(30).Select(s => s.Question.WithoutInvisibleSpace()))))
                                  }),
             SpecMenuItem.Submenu(ShortcutFinger.Up1("Misc"),
@@ -143,7 +143,7 @@ class VocabNoteMenus(Core.TemporaryServiceCollection services)
 
    SpecMenuItem BuildOpenHomonymsMenuSpec(VocabNote vocab, string title)
    {
-      var readings = vocab.GetReadings();
+      var readings = vocab.Readings;
       var items = new List<SpecMenuItem>();
 
       for(var i = 0; i < readings.Count; i++)
@@ -163,7 +163,7 @@ class VocabNoteMenus(Core.TemporaryServiceCollection services)
       if(ergativeTwinNotes.Count == 0)
          return null;
 
-      return NoteListMenuItem.Showing(title, $"Ergative twins of {vocab.GetQuestion()}", () => ergativeTwinNotes);
+      return NoteListMenuItem.Showing(title, $"Ergative twins of {vocab.QuestionText}", () => ergativeTwinNotes);
    }
 
    SpecMenuItem BuildCreateCloneToFormMenuSpec(string title, VocabNote vocab)

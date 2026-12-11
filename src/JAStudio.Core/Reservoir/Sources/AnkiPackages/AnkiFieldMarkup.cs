@@ -1,6 +1,7 @@
 using System;
 using System.Net;
 using System.Text.RegularExpressions;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Reservoir.Sources.AnkiPackages;
 
@@ -43,7 +44,7 @@ static partial class AnkiFieldMarkup
    static bool HoldsMigakusFurigana(string field) => MigakuFurigana().IsMatch(field);
 
    /// <summary><paramref name="field"/>, holding Migaku's furigana, with them gone, and every plain space: the sentence's own are <c>&amp;ensp;</c>.</summary>
-   static string WithoutMigakusFurigana(string field) => ReadingInBrackets().Replace(field, "").Replace(" ", "", StringComparison.Ordinal);
+   static string WithoutMigakusFurigana(string field) => ReadingInBrackets().Replace(field, "").ReplaceOrdinal(" ", "");
 
    /// <summary><paramref name="field"/> with Anki's furigana gone, each with the space before the text it's a reading of.</summary>
    static string WithoutAnkisFurigana(string field) => AnkiFurigana().Replace(field, "$1");

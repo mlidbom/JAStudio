@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Compze.Internals.Logging;
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
@@ -14,7 +14,7 @@ class InvisibleTaskRunner : ITaskProgressRunner
       this.Log().Debug($"##--InvisibleTaskRunner--## Created for {labelText}");
    }
 
-   public List<TOutput> RunBatch<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
+   public IReadOnlyList<TOutput> RunBatch<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
    {
       var watch = Stopwatch.StartNew();
 
@@ -42,8 +42,8 @@ class InvisibleTaskRunner : ITaskProgressRunner
       }
    }
 
-   public Task<List<TOutput>> RunBatchAsync<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
-      TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads));
+   public Task<IReadOnlyList<TOutput>> RunBatchAsync<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
+      Task.RunOnThreadPoolAsync(() => RunBatch(items, processItem, message, threads));
 
    public TResult RunIndeterminate<TResult>(string message, Func<TResult> action)
    {
@@ -55,7 +55,7 @@ class InvisibleTaskRunner : ITaskProgressRunner
    }
 
    public Task<TResult> RunIndeterminateAsync<TResult>(string message, Func<TResult> action) =>
-      TaskCE.RunAsync(() => RunIndeterminate(message, action));
+      Task.RunOnThreadPoolAsync(() => RunIndeterminate(message, action));
 
    public void Dispose() {}
 }

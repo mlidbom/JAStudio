@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Must;
@@ -17,14 +18,14 @@ namespace JAStudio.Core.Specifications.Note.Collection;
 /// <summary>The collection holds the vocab 行く and 来る, saved where the corpus keeps notes, before it's reloaded.</summary>
 public abstract class When_reloading_the_collection : SpecificationStartingWithAnEmptyCollection
 {
-   protected readonly JPCollection _collection;
-   protected readonly VocabNote _vocab行く;
+   protected JPCollection Collection { get; }
+   protected VocabNote Vocab行く { get; }
    readonly int _teventsObservedInTheSetup;
 
    protected When_reloading_the_collection()
    {
-      _collection = GetService<JPCollection>();
-      _vocab行く = CreateVocab("行く", "to go", "いく");
+      Collection = GetService<JPCollection>();
+      Vocab行く = CreateVocab("行く", "to go", "いく");
       CreateVocab("来る", "to come", "くる");
       _teventsObservedInTheSetup = TeventsObservedSoFar().Count;
    }
@@ -36,11 +37,11 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
    protected ReloadObserved[] ReloadsObserved() =>
       [.. TeventsObservedSoFar().Skip(_teventsObservedInTheSetup).OfType<ICollectionReloaded>().Select(it => new ReloadObserved(QuestionsOf(it.Added), QuestionsOf(it.Changed), QuestionsOf(it.Removed)))];
 
-   string[] QuestionsOf(IReadOnlyCollection<EntityId> notes) => [.. notes.Select(it => _collection.NoteFromNoteId(it)?.GetQuestion() ?? "<not in the collection>").Order(StringComparer.Ordinal)];
+   ImmutableArray<string> QuestionsOf(IReadOnlyCollection<EntityId> notes) => [.. notes.Select(it => Collection.NoteFromNoteId(it)?.QuestionText ?? "<not in the collection>").Order(StringComparer.Ordinal)];
 
-   protected record ReloadObserved(string[] Added, string[] Changed, string[] Removed);
+   protected record ReloadObserved(ImmutableArray<string> Added, ImmutableArray<string> Changed, ImmutableArray<string> Removed);
 
-   protected IReadOnlyList<string> QuestionsOfTheVocabHeld() => [.. _collection.Vocab.All().Select(it => it.GetQuestion()).Order(StringComparer.Ordinal)];
+   protected IReadOnlyList<string> QuestionsOfTheVocabHeld() => [.. Collection.Vocab.All().Select(it => it.QuestionText).Order(StringComparer.Ordinal)];
 
    /// <summary>Behind the collection's back, as when the corpus checkout changes on disk, 行く's file is replaced by a copy's whose answer is "to walk".</summary>
    public class after_a_notes_file_changed_on_disk : When_reloading_the_collection
@@ -51,19 +52,19 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
       {
          WriteTheFileOf(ACopyOf行くWithTheAnswer("to walk"));
 
-         _notesChangedOnDisk = _collection.ReloadFromBackend();
+         _notesChangedOnDisk = Collection.ReloadFromBackend();
       }
 
       VocabNote ACopyOf行くWithTheAnswer(string answer)
       {
          var serializer = GetService<NoteSerializer>();
-         var copy = serializer.DeserializeVocab(serializer.Serialize(_vocab行く));
+         var copy = serializer.DeserializeVocab(serializer.Serialize(Vocab行く));
          copy.SetCorpusAnswer(answer);
          return copy;
       }
 
-      [XF] public void the_collection_holds_the_vocab_as_changed_on_disk() => _collection.Vocab.All().Single(it => it.Id == _vocab行く.Id).GetAnswer().Must().Be("to walk");
-      [XF] public void the_vocab_changed_on_disk_is_the_one_note_reported() => _notesChangedOnDisk.Select(it => it.GetQuestion()).Must().SequenceEqual(["行く"]);
+      [XF] public void the_collection_holds_the_vocab_as_changed_on_disk() => Collection.Vocab.All().Single(it => it.Id == Vocab行く.Id).AnswerText.Must().Be("to walk");
+      [XF] public void the_vocab_changed_on_disk_is_the_one_note_reported() => _notesChangedOnDisk.Select(it => it.QuestionText).Must().SequenceEqual(["行く"]);
 
       [XF] public void one_reload_is_observed_with_the_vocab_changed_on_disk_as_its_only_change() =>
          ReloadsObserved().Must().DeepEqual(new[] { new ReloadObserved([], ["行く"], []) });
@@ -77,7 +78,7 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
       public after_a_change_to_the_corpus_checkout()
       {
          IReadOnlyList<string> questionsOfTheVocabHeld = [];
-         _collection.ReloadFromBackendAfter(() => questionsOfTheVocabHeld = QuestionsOfTheVocabHeld());
+         Collection.ReloadFromBackendAfter(() => questionsOfTheVocabHeld = QuestionsOfTheVocabHeld());
          _questionsOfTheVocabHeldDuringTheChange = questionsOfTheVocabHeld;
       }
 
@@ -91,7 +92,7 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
       readonly InvalidOperationException _failure;
 
       public after_a_change_to_the_corpus_checkout_that_fails() =>
-         _failure = Invoking(() => _collection.ReloadFromBackendAfter(() => throw new InvalidOperationException("git refused the change"))).Must().Throw<InvalidOperationException>().Which;
+         _failure = Invoking(() => Collection.ReloadFromBackendAfter(() => throw new InvalidOperationException("git refused the change"))).Must().Throw<InvalidOperationException>().Which;
 
       [XF] public void the_failure_reaches_the_caller() => _failure.Message.Must().Be("git refused the change");
       [XF] public void the_collection_holds_the_notes_again() => QuestionsOfTheVocabHeld().Must().SequenceEqual(["来る", "行く"]);

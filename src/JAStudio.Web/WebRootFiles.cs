@@ -14,7 +14,9 @@ namespace JAStudio.Web;
 /// view counts its cached copy as fresh for days without asking for it again: the workspace's WebView2 kept running an old <c>card.js</c> after a<br/>
 /// restart (2026-11-13). A path versioned by the content changes with the file, whatever a cache holds.
 /// </remarks>
+#pragma warning disable CA1812 // A false positive: the card server's dependency injection creates it, registered in CardServer.
 sealed class WebRootFiles
+#pragma warning restore CA1812
 {
    readonly IWebHostEnvironment _environment;
 

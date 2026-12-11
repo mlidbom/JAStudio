@@ -2,7 +2,6 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Internals.SystemCE;
 using Compze.Threading;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
@@ -31,24 +30,24 @@ public class DictLookup
 
    // Cache dictionaries for @cache decorator equivalent
    static readonly ConcurrentDictionary<(string, string), DictLookupResult> TryLookupWithReadingCache = new();
-   static readonly ConcurrentDictionary<string, List<DictEntry>> LookupWordRawCache = new();
-   static readonly ConcurrentDictionary<string, List<DictEntry>> LookupNameRawCache = new();
+   static readonly ConcurrentDictionary<string, IReadOnlyList<DictEntry>> LookupWordRawCache = new();
+   static readonly ConcurrentDictionary<string, IReadOnlyList<DictEntry>> LookupNameRawCache = new();
    static readonly ConcurrentDictionary<string, bool> IsWordCache = new();
 
    public DictLookupResult LookupVocabWordOrName(VocabNote vocab)
    {
-      if(vocab.GetReadings().Any())
+      if(vocab.Readings.Any())
       {
          return LookupWordOrNameWithMatchingReading(
             vocab.Question.WithoutNoiseCharacters,
-            vocab.GetReadings()
+            vocab.Readings
          );
       }
 
       return LookupWordOrName(vocab.Question.WithoutNoiseCharacters);
    }
 
-   public DictLookupResult LookupWordOrNameWithMatchingReading(string word, List<string> readings)
+   public DictLookupResult LookupWordOrNameWithMatchingReading(string word, IReadOnlyList<string> readings)
    {
       if(readings.Count == 0)
       {
@@ -58,7 +57,7 @@ public class DictLookup
       return TryLookupWordOrNameWithMatchingReading(word, readings);
    }
 
-   DictLookupResult TryLookupWordOrNameWithMatchingReading(string word, List<string> readings)
+   DictLookupResult TryLookupWordOrNameWithMatchingReading(string word, IReadOnlyList<string> readings)
    {
       if(!MightBeEntry(word))
       {
@@ -74,9 +73,9 @@ public class DictLookup
                                                    TryLookupWordOrNameWithMatchingReadingInner(word, readings));
    }
 
-   DictLookupResult TryLookupWordOrNameWithMatchingReadingInner(string word, List<string> readings)
+   DictLookupResult TryLookupWordOrNameWithMatchingReadingInner(string word, IReadOnlyList<string> readings)
    {
-      List<DictEntry> KanjiFormMatches(List<DictEntry> lookup)
+      IReadOnlyList<DictEntry> KanjiFormMatches(IReadOnlyList<DictEntry> lookup)
       {
          return lookup
                .Where(entry => readings.Any(entry.HasMatchingKanaForm) &&
@@ -85,7 +84,7 @@ public class DictLookup
                .ToList();
       }
 
-      List<DictEntry> AnyKanaOnlyMatches(List<DictEntry> lookup)
+      IReadOnlyList<DictEntry> AnyKanaOnlyMatches(IReadOnlyList<DictEntry> lookup)
       {
          return lookup
                .Where(entry => readings.Any(reading => entry.HasMatchingKanaForm(reading)) &&
@@ -144,7 +143,7 @@ public class DictLookup
       return new DictLookupResult(entries, word, []);
    }
 
-   List<DictEntry> LookupWordRaw(string word)
+   IReadOnlyList<DictEntry> LookupWordRaw(string word)
    {
       if(!MightBeWord(word))
       {
@@ -154,7 +153,7 @@ public class DictLookup
       return LookupWordRawCache.GetOrAdd(word, LookupWordRawInner);
    }
 
-   List<DictEntry> LookupWordRawInner(string word)
+   IReadOnlyList<DictEntry> LookupWordRawInner(string word)
    {
       var entries = _dictionaryProvider.Value.LookupWord(word);
 
@@ -166,7 +165,7 @@ public class DictLookup
       return entries.Where(ent => ent.IsKanaOnly()).ToList();
    }
 
-   List<DictEntry> LookupNameRaw(string word)
+   IReadOnlyList<DictEntry> LookupNameRaw(string word)
    {
       if(!MightBeName(word))
       {
@@ -176,7 +175,7 @@ public class DictLookup
       return LookupNameRawCache.GetOrAdd(word, LookupNameRawInner);
    }
 
-   List<DictEntry> LookupNameRawInner(string word)
+   IReadOnlyList<DictEntry> LookupNameRawInner(string word)
    {
       return _dictionaryProvider.Value.LookupName(word);
    }

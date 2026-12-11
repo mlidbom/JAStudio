@@ -46,9 +46,9 @@ class WhatIsInJAStudio
    /// <summary>A note as the report names it, such as <c>the sentence "ずっと1人で…"</c>.</summary>
    public static string Describe(JPNote note) => note switch
    {
-      SentenceNote => $"the sentence \"{note.GetQuestion()}\"",
-      VocabNote => $"the vocab \"{note.GetQuestion()}\"",
-      _ => $"the note \"{note.GetQuestion()}\""
+      SentenceNote => $"the sentence \"{note.QuestionText}\"",
+      VocabNote => $"the vocab \"{note.QuestionText}\"",
+      _ => $"the note \"{note.QuestionText}\""
    };
 
    public static string Describe(IEnumerable<JPNote> notes) => string.Join(", and ", notes.Select(Describe));

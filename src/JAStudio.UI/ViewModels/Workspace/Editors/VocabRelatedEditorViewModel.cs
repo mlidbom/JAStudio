@@ -22,7 +22,7 @@ class VocabRelatedEditorViewModel
    /// <param name="services">The application's services.</param>
    /// <param name="currentVocab">Finds the vocab being edited, as the collection holds it now.</param>
    /// <param name="editNote">Opens a note in the workspace with its editors showing, such as a vocab created to be added to a relationship.</param>
-   public VocabRelatedEditorViewModel(TemporaryServiceCollection services, Func<VocabNote> currentVocab, Action<JPNote> editNote)
+   public VocabRelatedEditorViewModel(TemporaryServiceLocator services, Func<VocabNote> currentVocab, Action<JPNote> editNote)
    {
       var pickable = new Lazy<IReadOnlyList<PickableVocab>>(() => PickableVocab.AllIn(services.CoreApp.Collection.Vocab));
       Relationships =

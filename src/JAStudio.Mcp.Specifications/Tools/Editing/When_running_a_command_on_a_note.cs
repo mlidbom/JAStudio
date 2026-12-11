@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -19,7 +18,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Editing;
 /// <summary>The vocab 勉強, with the reading べんきょう and the answer "study".</summary>
 public class When_running_a_command_on_a_note : McpServerSpecification
 {
-   protected readonly ITaggregateReference<VocabNote> VocabReference;
+   protected INoteReference<VocabNote> VocabReference { get; }
    protected VocabNote Vocab => VocabReference.Current;
 
    public When_running_a_command_on_a_note() => VocabReference = CreateVocab("勉強", "study", "べんきょう").Reference();
@@ -71,7 +70,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
       public creating_the_suru_verb_of_a_vocab() => _run = ResultOf<NoteCommandRun>(Run(Vocab, "createSuruVerb"));
 
       [XF] public void the_run_reports_the_vocab_created() => _run.VocabCreated.Must().SequenceEqual([NoteSummary.Of(TheVocabWithTheQuestion("勉強する"))]);
-      [XF] public void the_vocab_created_is_in_the_collection_with_the_reading_suffixed_too() => TheVocabWithTheQuestion("勉強する").GetReadings().Must().SequenceEqual(["べんきょうする"]);
+      [XF] public void the_vocab_created_is_in_the_collection_with_the_reading_suffixed_too() => TheVocabWithTheQuestion("勉強する").Readings.Must().SequenceEqual(["べんきょうする"]);
       [XF] public void the_run_reports_no_change_to_the_vocab_it_was_created_from() => _run.Changes.Must().BeEmpty();
    }
 
@@ -79,7 +78,7 @@ public class When_running_a_command_on_a_note : McpServerSpecification
    {
       public suffixing_a_text_onto_a_vocab() => ResultOf<NoteCommandRun>(Run(Vocab, "suffixOntoDictionaryForm", "中"));
 
-      [XF] public void a_vocab_with_the_text_suffixed_onto_the_question_and_the_reading_is_created() => TheVocabWithTheQuestion("勉強中").GetReadings().Must().SequenceEqual(["べんきょう中"]);
+      [XF] public void a_vocab_with_the_text_suffixed_onto_the_question_and_the_reading_is_created() => TheVocabWithTheQuestion("勉強中").Readings.Must().SequenceEqual(["べんきょう中"]);
    }
 
    public class suffixing_onto_a_vocab_without_giving_a_text : When_running_a_command_on_a_note
@@ -117,26 +116,26 @@ public class When_running_a_command_on_a_note : McpServerSpecification
    /// <summary>The sentence 会いに行った.</summary>
    public class marking_a_sentence_as_a_parsing_case : When_running_a_command_on_a_note
    {
-      readonly ITaggregateReference<SentenceNote> _sentenceReference;
-      SentenceNote _sentence => _sentenceReference.Current;
+      readonly INoteReference<SentenceNote> _sentenceReference;
+      SentenceNote Sentence => _sentenceReference.Current;
       readonly NoteCommandRun _run;
 
       public marking_a_sentence_as_a_parsing_case()
       {
          _sentenceReference = CreateSentence("会いに行った").Reference();
-         _run = ResultOf<NoteCommandRun>(Run(_sentence, "markAsAParsingCase"));
+         _run = ResultOf<NoteCommandRun>(Run(Sentence, "markAsAParsingCase"));
       }
 
-      [XF] public void the_sentence_is_a_parsing_case() => _sentence.ParsingCase.Must().NotBeNull();
+      [XF] public void the_sentence_is_a_parsing_case() => Sentence.ParsingCase.Must().NotBeNull();
       [XF] public void the_run_reports_that_its_parsing_case_went_from_none_to_one_that_parses_as_expected() =>
          ChangesReportedBy(_run).Must().SequenceEqual(["""ParsingCase: null -> {"outcome":"parsesAsExpected","differences":0}"""]);
 
       public class and_then_making_it_an_ordinary_sentence_again : marking_a_sentence_as_a_parsing_case
       {
          readonly NoteCommandRun _runMakingItOrdinary;
-         public and_then_making_it_an_ordinary_sentence_again() => _runMakingItOrdinary = ResultOf<NoteCommandRun>(Run(_sentence, "stopBeingAParsingCase"));
+         public and_then_making_it_an_ordinary_sentence_again() => _runMakingItOrdinary = ResultOf<NoteCommandRun>(Run(Sentence, "stopBeingAParsingCase"));
 
-         [XF] public void the_sentence_is_no_parsing_case() => _sentence.ParsingCase.Must().BeNull();
+         [XF] public void the_sentence_is_no_parsing_case() => Sentence.ParsingCase.Must().BeNull();
          [XF] public void the_run_reports_that_its_parsing_case_went_to_none() =>
             ChangesReportedBy(_runMakingItOrdinary).Must().SequenceEqual(["""ParsingCase: {"outcome":"parsesAsExpected","differences":0} -> null"""]);
       }

@@ -1,3 +1,4 @@
+using System;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Compze.DependencyInjection.Abstractions;
@@ -31,11 +32,11 @@ public class CardServerTests : IAsyncLifetime
    [Fact]
    public async Task Home_page_returns_200()
    {
-      var response = await _http.GetAsync($"{_server.BaseUrl}/");
+      var response = await _http.GetAsync(_server.BaseUrl);
       response.EnsureSuccessStatusCode();
 
       var html = await response.Content.ReadAsStringAsync();
-      Assert.Contains("JAStudio", html);
+      Assert.Contains("JAStudio", html, StringComparison.Ordinal);
    }
 
    [Fact]
@@ -45,13 +46,13 @@ public class CardServerTests : IAsyncLifetime
       var kanjiNote = collection.Kanji.WithKanji("病")!;
       var noteId = kanjiNote.Id;
 
-      var response = await _http.GetAsync($"{_server.BaseUrl}/card/kanji/back?NoteId={noteId}");
+      var response = await _http.GetAsync(new Uri(_server.BaseUrl, $"/card/kanji/back?NoteId={noteId}"));
       response.EnsureSuccessStatusCode();
 
       var html = await response.Content.ReadAsStringAsync();
 
       // The response should contain the kanji readings rendered by Blazor SSR
-      Assert.Contains("ビョウ", html, System.StringComparison.Ordinal);
+      Assert.Contains("ビョウ", html, StringComparison.Ordinal);
    }
 
    [Fact]
@@ -61,22 +62,22 @@ public class CardServerTests : IAsyncLifetime
       var kanjiNote = collection.Kanji.WithKanji("病")!;
       var noteId = kanjiNote.Id;
 
-      var response = await _http.GetAsync($"{_server.BaseUrl}/card/kanji/front?NoteId={noteId}");
+      var response = await _http.GetAsync(new Uri(_server.BaseUrl, $"/card/kanji/front?NoteId={noteId}"));
       response.EnsureSuccessStatusCode();
 
       var html = await response.Content.ReadAsStringAsync();
 
       // The front side should contain the kanji character (Blazor encodes CJK as HTML entities)
-      Assert.Contains("&#x75C5;", html, System.StringComparison.Ordinal);
-      Assert.Contains("clipboard", html, System.StringComparison.Ordinal);
+      Assert.Contains("&#x75C5;", html, StringComparison.Ordinal);
+      Assert.Contains("clipboard", html, StringComparison.Ordinal);
       // The front side should NOT contain back-side content like readings or mnemonics
-      Assert.DoesNotContain("mnemonic", html, System.StringComparison.Ordinal);
+      Assert.DoesNotContain("mnemonic", html, StringComparison.Ordinal);
    }
 
    [Fact]
    public async Task Blazor_web_js_is_served()
    {
-      var response = await _http.GetAsync($"{_server.BaseUrl}/_framework/blazor.web.js");
+      var response = await _http.GetAsync(new Uri(_server.BaseUrl, "/_framework/blazor.web.js"));
       response.EnsureSuccessStatusCode();
 
       var content = await response.Content.ReadAsStringAsync();
@@ -90,12 +91,12 @@ public class CardServerTests : IAsyncLifetime
       var vocabNote = collection.Vocab.WithQuestion("入れる")[0];
       var noteId = vocabNote.Id;
 
-      var response = await _http.GetAsync($"{_server.BaseUrl}/card/vocab/front?NoteId={noteId}");
+      var response = await _http.GetAsync(new Uri(_server.BaseUrl, $"/card/vocab/front?NoteId={noteId}"));
       response.EnsureSuccessStatusCode();
 
       var html = await response.Content.ReadAsStringAsync();
 
       // The front side should contain the question text
-      Assert.Contains("question", html, System.StringComparison.Ordinal);
+      Assert.Contains("question", html, StringComparison.Ordinal);
    }
 }

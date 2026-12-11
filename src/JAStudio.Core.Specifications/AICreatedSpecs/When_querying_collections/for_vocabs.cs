@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -13,10 +12,12 @@ public class for_vocabs : SpecificationStartingWithAnEmptyCollection, IAIGenerat
 {
    public class given_three_vocabs : for_vocabs
    {
-      readonly ITaggregateReference<VocabNote> _vocab1Reference;
-      VocabNote _vocab1 => _vocab1Reference.Current;
-      readonly ITaggregateReference<VocabNote> _vocab2Reference;
-      VocabNote _vocab2 => _vocab2Reference.Current;
+      readonly INoteReference<VocabNote> _vocab1Reference;
+      /// <remarks>review-naming: ToEat was _vocab1 (Claude, 2026-12-09): the number told nothing. ToEat is the answer of the vocab 食べる, as the UI specifications call it.</remarks>
+      VocabNote ToEat => _vocab1Reference.Current;
+      readonly INoteReference<VocabNote> _vocab2Reference;
+      /// <remarks>review-naming: Book was _vocab2 (Claude, 2026-12-09): the number told nothing. Book is the answer of the vocab 本.</remarks>
+      VocabNote Book => _vocab2Reference.Current;
 
       public given_three_vocabs()
       {
@@ -29,13 +30,13 @@ public class for_vocabs : SpecificationStartingWithAnEmptyCollection, IAIGenerat
          GetService<VocabCollection>().WithQuestion("本").Count.Must().Be(1);
 
       [XF] public void WithQuestion_finds_the_matching_vocab() =>
-         GetService<VocabCollection>().WithQuestion("本")[0].Must().Be(_vocab2);
+         GetService<VocabCollection>().WithQuestion("本")[0].Must().Be(Book);
 
       [XF] public void WithQuestion_returns_empty_for_a_nonexistent_question() =>
          GetService<VocabCollection>().WithQuestion("存在しない").Must().BeEmpty();
 
       [XF] public void WithIdOrNone_returns_the_correct_note() =>
-         GetService<VocabCollection>().WithIdOrNone(_vocab1.Id).Must().Be(_vocab1);
+         GetService<VocabCollection>().WithIdOrNone(ToEat.Id).Must().Be(ToEat);
    }
 
    public class given_a_vocab_with_a_form_added : for_vocabs

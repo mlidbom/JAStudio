@@ -17,12 +17,12 @@ public class VocabNoteConjugator
                        .ToList();
    }
 
-   public List<string> GetStemsForPrimaryForm() =>
-      GetStemsForForm(Vocab.GetQuestion())
+   public IReadOnlyList<string> GetStemsForPrimaryForm() =>
+      GetStemsForForm(Vocab.QuestionText)
         .Distinct()
         .ToList();
 
-   public List<string> GetStemsForAllForms() =>
+   public IReadOnlyList<string> GetStemsForAllForms() =>
       Vocab.Forms.MatchedFormsSet()
            .SelectMany(GetStemsForForm)
            .Distinct()

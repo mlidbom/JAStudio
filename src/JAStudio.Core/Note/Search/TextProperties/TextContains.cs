@@ -1,4 +1,5 @@
 using System;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Search.TextProperties;
 
@@ -10,7 +11,7 @@ public sealed record TextContains : TextMatch
    /// <summary>The text the property text must contain.</summary>
    public string Text { get; }
 
-   internal override bool IsMatchedBy(string text) => text.Contains(Text, StringComparison.OrdinalIgnoreCase);
+   internal override bool IsMatchedBy(string text) => text.ContainsOrdinalIgnoreCase(Text);
 
    internal override string Description => $"contains \"{Text}\"";
 }

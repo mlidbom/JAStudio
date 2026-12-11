@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Compze.Contracts;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
@@ -55,9 +56,11 @@ public class RethrowingFatalErrorHandler : IFatalErrorHandler
    {
       try
       {
-         await asyncWork();
+         await asyncWork().caf();
       }
+#pragma warning disable CA1031 // Where failures are surfaced: Handle keeps every exception and throws it on, so the test that waits for this work fails.
       catch(Exception exception)
+#pragma warning restore CA1031
       {
          Handle(exception);
       }

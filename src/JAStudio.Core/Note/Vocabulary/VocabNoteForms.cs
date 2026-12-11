@@ -2,11 +2,11 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Compze.Contracts;
-using Compze.Internals.SystemCE;
-using Compze.Threading;
+using Compze.SystemCE;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
+using Compze.Threading;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary.Tevents;
@@ -64,7 +64,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    {
       _enteredFormsList = new LazyCE<List<string>>(() => [.. _enteredForms.Select(it => it.Text)]);
       _enteredFormsSet = new LazyCE<HashSet<string>>(() => [.. _enteredFormsList.Value]);
-      _questionAndEnteredFormsList = new LazyCE<List<string>>(() => [_vocab.GetQuestion(), .. _enteredFormsList.Value]);
+      _questionAndEnteredFormsList = new LazyCE<List<string>>(() => [_vocab.QuestionText, .. _enteredFormsList.Value]);
       _matchedFormsList = new LazyCE<List<string>>(ComputeMatchedForms);
       _matchedFormsSet = new LazyCE<HashSet<string>>(() => [.. _matchedFormsList.Value]);
       _ownedForms = new LazyCE<HashSet<string>>(ComputeOwnedForms);
@@ -85,7 +85,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    /// <summary><paramref name="forms"/> without the question, owned or not: the question is a form by definition, so it's never stored as one.</summary>
    List<EnteredForm> WithoutTheQuestion(IEnumerable<EnteredForm> forms) => [.. forms.Where(form => !IsTheQuestion(form.Text))];
 
-   bool IsTheQuestion(string form) => form == _vocab.GetQuestion();
+   bool IsTheQuestion(string form) => form == _vocab.QuestionText;
 
    bool ExpandsDictionaryFormEndingPlaceholders => _vocab.MatchingConfiguration.RequiresForbids.DictionaryFormStart.IsRequired;
 
@@ -94,7 +94,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
       var questionAndOwnedEnteredForms = _enteredForms
                                         .Where(it => it.IsOwned)
                                         .Select(it => it.Text)
-                                        .Prepend(_vocab.GetQuestion());
+                                        .Prepend(_vocab.QuestionText);
 
       return ExpandsDictionaryFormEndingPlaceholders
                 ? [..questionAndOwnedEnteredForms.SelectMany(DictionaryFormEndingPlaceholder.FormAndItsExpansions)]
@@ -113,34 +113,34 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    /// And when an owning vocab is among the matches for a text, only the vocab matches decide whether the text is a word there:<br/>
    /// the dictionary is not used as a fallback even if none of them is valid.
    /// </remarks>
-   public HashSet<string> OwnedForms() => _ownedForms.Value;
+   public IReadOnlySet<string> OwnedForms() => _ownedForms.Value;
 
    /// <summary>The texts of the <see cref="EnteredForms"/>: the forms besides the question, owned or not.</summary>
-   public List<string> EnteredFormsList() => _enteredFormsList.Value;
+   public IReadOnlyList<string> EnteredFormsList() => _enteredFormsList.Value;
 
    /// <inheritdoc cref="EnteredFormsList"/>
-   public HashSet<string> EnteredFormsSet() => _enteredFormsSet.Value;
+   public IReadOnlySet<string> EnteredFormsSet() => _enteredFormsSet.Value;
 
    /// <summary>The forms besides the question, each with whether the vocab owns it.</summary>
-   public List<EnteredForm> EnteredForms() => [.. _enteredForms];
+   public IReadOnlyList<EnteredForm> EnteredForms() => [.. _enteredForms];
 
    /// <summary>All the vocab's forms as entered: its question first, then the <see cref="EnteredFormsList"/>.</summary>
-   public List<string> QuestionAndEnteredFormsList() => _questionAndEnteredFormsList.Value;
+   public IReadOnlyList<string> QuestionAndEnteredFormsList() => _questionAndEnteredFormsList.Value;
 
    /// <summary>
    /// The forms this vocab matches in text: the <see cref="QuestionAndEnteredFormsList"/>, plus, for a vocab that requires the dictionary form start,<br/>
    /// what each of them starting with the <see cref="DictionaryFormEndingPlaceholder"/> expands to.
    /// </summary>
-   public List<string> MatchedFormsList() => _matchedFormsList.Value;
+   public IReadOnlyList<string> MatchedFormsList() => _matchedFormsList.Value;
 
    /// <inheritdoc cref="MatchedFormsList"/>
-   public HashSet<string> MatchedFormsSet() => _matchedFormsSet.Value;
+   public IReadOnlySet<string> MatchedFormsSet() => _matchedFormsSet.Value;
 
    /// <summary>The <see cref="MatchedFormsList"/> with the vocab prefix/suffix marker removed.</summary>
-   public List<string> MatchedFormsWithoutNoiseCharacters() => [.. MatchedFormsList().Select(StripNoiseCharacters)];
+   public IReadOnlyList<string> MatchedFormsWithoutNoiseCharacters() => [.. MatchedFormsList().Select(StripNoiseCharacters)];
 
    /// <summary>The vocab notes whose question is one of the <see cref="QuestionAndEnteredFormsList"/>, so this vocab among them.</summary>
-   public List<VocabNote> VocabForQuestionAndEnteredForms()
+   public IReadOnlyList<VocabNote> VocabForQuestionAndEnteredForms()
    {
       return
       [
@@ -150,7 +150,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    }
 
    /// <summary>The <see cref="VocabForQuestionAndEnteredForms"/>, the ones found in the most sentences first.</summary>
-   public List<VocabNote> VocabForQuestionAndEnteredFormsBySentenceCount()
+   public IReadOnlyList<VocabNote> VocabForQuestionAndEnteredFormsBySentenceCount()
    {
       return
       [
@@ -180,11 +180,11 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
          return !_vocab.Services.Collection.Vocab.WithQuestion(form)
                        .Any(formOwningVocab =>
                                !Equals(formOwningVocab, _vocab) &&
-                               formOwningVocab.Forms.MatchedFormsSet().Contains(_vocab.GetQuestion()));
+                               formOwningVocab.Forms.MatchedFormsSet().Contains(_vocab.QuestionText));
       }
    }
 
-   static string StripNoiseCharacters(string input) => input.Replace(Mine.VocabPrefixSuffixMarker, "");
+   static string StripNoiseCharacters(string input) => input.ReplaceOrdinal(Mine.VocabPrefixSuffixMarker, "");
 
    /// <summary>
    /// Replaces the entered forms with <paramref name="forms"/>, dropping the question, which is a form anyway,<br/>
@@ -202,7 +202,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    {
       List<EnteredForm> enteredForms = [.. _enteredForms];
       var index = enteredForms.FindIndex(it => it.Text == form.Text);
-      Contract.Argument.Assert(index >= 0, () => $"{form.Text} isn't one of the entered forms of {_vocab.GetQuestion()}.");
+      Contract.Argument.Assert(index >= 0, () => $"{form.Text} isn't one of the entered forms of {_vocab.QuestionText}.");
       enteredForms[index] = form;
       SetTheEnteredForms(enteredForms);
    }
@@ -242,7 +242,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    /// The other vocab's change is an <see cref="Add"/> or a <see cref="Remove"/> too, so it is mirrored in turn, which ends at the vocab that has the<br/>
    /// question already, or lacks it. A form is a text, so the vocab whose question it is are every vocab with that text, whatever its disambiguation.
    /// </remarks>
-   internal static void MirrorTheFormsThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void MirrorTheFormsThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.Forms.PropertyUpdated.EnteredForms.Added it, JPCollection collection) =>
          collection.TheRunningUnitOfWork.NoteThatPublished<VocabNote>(it).Forms.AddTheQuestionToTheFormsOfEachVocabWhoseQuestionIs(it.Form))
      .ForTevent(static (IVocabTevent.Forms.PropertyUpdated.EnteredForms.Removed it, JPCollection collection) =>
@@ -250,14 +250,14 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
 
    void AddTheQuestionToTheFormsOfEachVocabWhoseQuestionIs(string form)
    {
-      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => !it.Forms.EnteredFormsSet().Contains(_vocab.GetQuestion())))
-         vocab.Edit(it => it.Forms.Add(_vocab.GetQuestion()));
+      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => !it.Forms.EnteredFormsSet().Contains(_vocab.QuestionText)))
+         vocab.Edit(it => it.Forms.Add(_vocab.QuestionText));
    }
 
    void RemoveTheQuestionFromTheFormsOfEachVocabWhoseQuestionIs(string form)
    {
-      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => it.Forms.EnteredFormsSet().Contains(_vocab.GetQuestion())))
-         vocab.Edit(it => it.Forms.Remove(_vocab.GetQuestion()));
+      foreach(var vocab in _vocab.Services.Collection.Vocab.WithQuestion(form).Where(it => it.Forms.EnteredFormsSet().Contains(_vocab.QuestionText)))
+         vocab.Edit(it => it.Forms.Remove(_vocab.QuestionText));
    }
 
    /// <summary>

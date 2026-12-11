@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
+using Compze.SystemCE;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -18,7 +18,7 @@ namespace JAStudio.Mcp.Specifications.Tools.ParsingCases;
 /// </summary>
 public class When_listing_the_parsing_cases : McpServerSpecification
 {
-   protected readonly ITaggregateReference<SentenceNote> SentenceReference;
+   protected INoteReference<SentenceNote> SentenceReference { get; }
    protected SentenceNote Sentence => SentenceReference.Current;
 
    public When_listing_the_parsing_cases()
@@ -70,7 +70,7 @@ public class When_listing_the_parsing_cases : McpServerSpecification
 
       [XF] public void the_case_is_counted_as_to_review() => List().ToReview.Must().Be(1);
       [XF] public void the_case_is_listed_as_to_review() => List().Cases.Single().Outcome.Must().Be(ParsingCaseOutcome.IsToReview);
-      [XF] public void the_case_is_listed_with_a_difference_naming_the_vocab_added() => List().Cases.Single().Differences.Must().Satisfy(differences => differences.Any(it => it.Contains("毎日")));
+      [XF] public void the_case_is_listed_with_a_difference_naming_the_vocab_added() => List().Cases.Single().Differences.Must().Satisfy(differences => differences.Any(it => it.ContainsOrdinal("毎日")));
       [XF] public void every_difference_is_counted() => List().Cases.Single().Must().Satisfy(it => it.DifferencesCounted == it.Differences.Count && it.DifferencesCounted > 1);
       [XF] public void asked_for_one_difference_for_each_case_one_is_listed() => List(maxDifferencesListedForEachCase: 1).Cases.Single().Differences.Must().HaveCount(1);
       [XF] public void asked_for_one_difference_for_each_case_every_difference_is_still_counted() => List(maxDifferencesListedForEachCase: 1).Cases.Single().DifferencesCounted.Must().BeGreaterThan(1);

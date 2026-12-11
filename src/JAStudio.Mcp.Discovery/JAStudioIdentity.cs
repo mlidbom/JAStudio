@@ -29,7 +29,7 @@ public sealed class JAStudioIdentity : IEquatable<JAStudioIdentity>
 
    public bool Equals(JAStudioIdentity? other) => other is not null && Host == other.Host && other.WorksOn(CorpusCheckout);
 
-   public override bool Equals(object? other) => other is JAStudioIdentity identity && Equals(identity);
+   public override bool Equals(object? obj) => obj is JAStudioIdentity identity && Equals(identity);
 
    public override int GetHashCode() => HashCode.Combine(Host, FolderPathComparer.GetHashCode(PathOf(CorpusCheckout)));
 
@@ -43,7 +43,7 @@ public sealed class JAStudioIdentity : IEquatable<JAStudioIdentity>
       {
          JAStudioHost.Standalone => "the standalone JAStudio",
          JAStudioHost.Headless => "a headless JAStudio",
-         _ => throw new ArgumentOutOfRangeException(nameof(Host), Host, "A host this build doesn't know.")
+         _ => $"a JAStudio in a host this build doesn't know, {Host},"
       }} on the corpus checkout {CorpusCheckout.FullName}";
 
    static string PathOf(DirectoryInfo folder) => Path.TrimEndingDirectorySeparator(folder.FullName);

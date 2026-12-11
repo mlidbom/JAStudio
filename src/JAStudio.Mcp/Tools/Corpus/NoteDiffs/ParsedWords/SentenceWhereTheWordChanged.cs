@@ -14,8 +14,8 @@ public record SentenceWhereTheWordChanged(string Id, string Sentence, ParsedWord
 {
    /// <summary>The sentence as it was <paramref name="before"/> and is <paramref name="after"/>, where <paramref name="word"/> changed.</summary>
    internal static SentenceWhereTheWordChanged Of(SentenceNote before, SentenceNote after, ParsedWordReported word) =>
-      new(after.Id.ToString(), after.GetQuestion(), word, DisplayedWordsOf(before), DisplayedWordsOf(after));
+      new(after.Id.ToString(), after.QuestionText, word, DisplayedWordsOf(before), DisplayedWordsOf(after));
 
    static IReadOnlyList<string> DisplayedWordsOf(SentenceNote sentence) =>
-      [.. sentence.GetParsingResult().ParsedWords.Where(it => it.IsDisplayed).OrderBy(it => it.StartIndex).Select(it => it.ParsedForm)];
+      [.. sentence.ParsingResult.ParsedWords.Where(it => it.IsDisplayed).OrderBy(it => it.StartIndex).Select(it => it.ParsedForm)];
 }

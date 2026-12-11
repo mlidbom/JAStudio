@@ -31,7 +31,7 @@
 
     protected override void OnParametersSet()
     {
-        var kanjis = KanjiCollection.WithRadical(Note.GetQuestion())
+        var kanjis = KanjiCollection.WithRadical(Note.QuestionText)
                                     .Where(k => !Equals(k, Note))
                                     .OrderBy(k => k.IsStudying() ? 0 : 1)
                                     .ToList();

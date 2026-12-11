@@ -4,7 +4,6 @@ using System.Linq;
 using Compze.Contracts.Exceptions;
 using Compze.Must;
 using Compze.Tessaging.TessageBus;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -20,11 +19,11 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// <summary>The vocab てよろしい, ていい and んでいい, which all mean "may", made one web of perfect synonyms by adding the other two to てよろしい.</summary>
 public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly ITaggregateReference<VocabNote> TeyoroshiiReference;
+   protected INoteReference<VocabNote> TeyoroshiiReference { get; }
    protected VocabNote Teyoroshii => TeyoroshiiReference.Current;
-   protected readonly ITaggregateReference<VocabNote> TeiiReference;
+   protected INoteReference<VocabNote> TeiiReference { get; }
    protected VocabNote Teii => TeiiReference.Current;
-   protected readonly ITaggregateReference<VocabNote> NdeiiReference;
+   protected INoteReference<VocabNote> NdeiiReference { get; }
    protected VocabNote Ndeii => NdeiiReference.Current;
 
    public When_changing_a_vocabs_perfect_synonyms()
@@ -67,7 +66,7 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
       }
 
       [XF] public void ていい_and_んでいい_show_the_source_answer_of_てよろしい() =>
-         new[] { Teii.GetAnswer(), Ndeii.GetAnswer() }.Must().SequenceEqual(["may, be allowed to", "may, be allowed to"]);
+         new[] { Teii.AnswerText, Ndeii.AnswerText }.Must().SequenceEqual(["may, be allowed to", "may, be allowed to"]);
    }
 
    public class giving_てよろしい_another_answer : When_changing_a_vocabs_perfect_synonyms
@@ -79,13 +78,13 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
       {
          var collection = GetService<JPCollection>();
          using var _ = GetService<IDynamicTeventObservers>().ObserveTevents(observe => observe.ForTeventsOfEachUnitOfWork<INoteTevent>(changes =>
-            _notesChangedInEachUnitOfWork.Enqueue([.. changes.Select(it => collection.NoteFromNoteId(it.NoteId)?.GetQuestion() ?? "<not in the collection>").Distinct().Order()])));
+            _notesChangedInEachUnitOfWork.Enqueue([.. changes.Select(it => collection.NoteFromNoteId(it.NoteId)?.QuestionText ?? "<not in the collection>").Distinct().Order()])));
          Teyoroshii.Edit(it => it.SetCorpusAnswer("may, be allowed to"));
          WaitUntilEveryTeventPublishedHasBeenObserved();
       }
 
-      [XF] public void ていい_and_んでいい_get_the_answer() => new[] { Teii.GetAnswer(), Ndeii.GetAnswer() }.Must().SequenceEqual(["may, be allowed to", "may, be allowed to"]);
-      [XF] public void the_one_unit_of_work_that_gave_it_changed_all_three() => _notesChangedInEachUnitOfWork.ToArray().Must().DeepEqual(new[] { new[] { "ていい", "てよろしい", "んでいい" } });
+      [XF] public void ていい_and_んでいい_get_the_answer() => new[] { Teii.AnswerText, Ndeii.AnswerText }.Must().SequenceEqual(["may, be allowed to", "may, be allowed to"]);
+      [XF] public void the_one_unit_of_work_that_gave_it_changed_all_three() => _notesChangedInEachUnitOfWork.ToArray().Must().DeepEqual([["ていい", "てよろしい", "んでいい"]]);
    }
 
    public class giving_てよろしい_another_answer_in_a_unit_of_work_that_then_fails : When_changing_a_vocabs_perfect_synonyms
@@ -98,7 +97,7 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
                  }))
            .Must().Throw<InvalidOperationException>();
 
-      [XF] public void all_three_keep_their_answer() => new[] { Teyoroshii.GetAnswer(), Teii.GetAnswer(), Ndeii.GetAnswer() }.Must().SequenceEqual(["may", "may", "may"]);
+      [XF] public void all_three_keep_their_answer() => new[] { Teyoroshii.AnswerText, Teii.AnswerText, Ndeii.AnswerText }.Must().SequenceEqual(["may", "may", "may"]);
    }
 
    public class removing_ていい_from_てよろしい_in_a_unit_of_work_that_then_fails : When_changing_a_vocabs_perfect_synonyms
@@ -112,8 +111,8 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
            .Must().Throw<InvalidOperationException>();
 
       [XF] public void the_web_is_unchanged() =>
-         new { てよろしい = PerfectSynonymsOf(Teyoroshii), ていい = PerfectSynonymsOf(Teii), んでいい = PerfectSynonymsOf(Ndeii) }
-           .Must().DeepEqual(new { てよろしい = new[] { "ていい", "んでいい" }, ていい = new[] { "てよろしい", "んでいい" }, んでいい = new[] { "ていい", "てよろしい" } });
+         (てよろしい: PerfectSynonymsOf(Teyoroshii), ていい: PerfectSynonymsOf(Teii), んでいい: PerfectSynonymsOf(Ndeii))
+           .Must().DeepEqual((てよろしい: ["ていい", "んでいい"], ていい: ["てよろしい", "んでいい"], んでいい: ["ていい", "てよろしい"]));
    }
 
    public class deleting_ていい : When_changing_a_vocabs_perfect_synonyms
@@ -137,7 +136,7 @@ public class When_changing_a_vocabs_perfect_synonyms : SpecificationStartingWith
            .Must().Throw<InvalidOperationException>();
 
       [XF] public void the_web_is_unchanged() =>
-         new { てよろしい = PerfectSynonymsOf(Teyoroshii), ていい = PerfectSynonymsOf(Teii), んでいい = PerfectSynonymsOf(Ndeii) }
-           .Must().DeepEqual(new { てよろしい = new[] { "ていい", "んでいい" }, ていい = new[] { "てよろしい", "んでいい" }, んでいい = new[] { "ていい", "てよろしい" } });
+         (てよろしい: PerfectSynonymsOf(Teyoroshii), ていい: PerfectSynonymsOf(Teii), んでいい: PerfectSynonymsOf(Ndeii))
+           .Must().DeepEqual((てよろしい: ["ていい", "んでいい"], ていい: ["てよろしい", "んでいい"], んでいい: ["ていい", "てよろしい"]));
    }
 }

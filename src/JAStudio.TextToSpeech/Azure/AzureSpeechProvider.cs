@@ -7,7 +7,8 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Compze.Internals.SystemCE;
+using Compze.SystemCE;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.TextToSpeech.Azure;
 
@@ -65,10 +66,10 @@ public sealed class AzureSpeechProvider : ITextToSpeechProvider
    {
       using var request = new HttpRequestMessage(HttpMethod.Get, $"{Host}/cognitiveservices/voices/list");
       request.Headers.Add(KeyHeader, _settings.Key);
-      using var response = await _http.SendAsync(request, cancellation);
-      await TextToSpeechRequestFailedException.ThrowUnlessItSucceeded(response, Name, cancellation);
+      using var response = await _http.SendAsync(request, cancellation).caf();
+      await TextToSpeechRequestFailedException.ThrowUnlessItSucceeded(response, Name, cancellation).caf();
 
-      var listedVoices = await response.Content.ReadFromJsonAsync<JsonElement>(cancellation);
+      var listedVoices = await response.Content.ReadFromJsonAsync<JsonElement>(cancellation).caf();
       List<TextToSpeechVoice> listedJapaneseVoices = [..listedVoices.EnumerateArray().Where(it => it.GetProperty("Locale").GetString() == Japanese).Select(VoiceListedAs)];
       return [..listedJapaneseVoices, ..listedJapaneseVoices.Where(IsAStandardNeuralVoice).Select(TheDragonHdOmniVersionOf)];
    }
@@ -80,10 +81,10 @@ public sealed class AzureSpeechProvider : ITextToSpeechProvider
       request.Headers.Add(KeyHeader, _settings.Key);
       request.Headers.Add("X-Microsoft-OutputFormat", Mp3Format);
       request.Headers.UserAgent.ParseAdd("JAStudio");
-      using var response = await _http.SendAsync(request, cancellation);
-      await TextToSpeechRequestFailedException.ThrowUnlessItSucceeded(response, Name, cancellation);
+      using var response = await _http.SendAsync(request, cancellation).caf();
+      await TextToSpeechRequestFailedException.ThrowUnlessItSucceeded(response, Name, cancellation).caf();
 
-      return new SynthesizedSpeech(text, voice, await response.Content.ReadAsByteArrayAsync(cancellation));
+      return new SynthesizedSpeech(text, voice, await response.Content.ReadAsByteArrayAsync(cancellation).caf());
    }
 
    /// <summary>The voice that <paramref name="listed"/>, an entry of Azure's voice list, describes: its <c>ShortName</c>, which the SSML names, and its <c>Gender</c>.</summary>
@@ -94,7 +95,7 @@ public sealed class AzureSpeechProvider : ITextToSpeechProvider
    /// Whether <paramref name="voice"/> is a standard neural voice, such as <c>ja-JP-DaichiNeural</c>,<br/>
    /// rather than an HD voice, whose name holds the HD model after a colon, such as <c>ja-JP-Nanami:DragonHDLatestNeural</c>.
    /// </summary>
-   static bool IsAStandardNeuralVoice(TextToSpeechVoice voice) => !voice.Name.Contains(HdModelSeparator) && voice.Name.EndsWithOrdinal(StandardNeuralSuffix);
+   static bool IsAStandardNeuralVoice(TextToSpeechVoice voice) => !voice.Name.ContainsOrdinal(HdModelSeparator) && voice.Name.EndsWithOrdinal(StandardNeuralSuffix);
 
    /// <summary>The Dragon HD Omni version of <paramref name="standardVoice"/>: <c>ja-JP-Daichi:DragonHDOmniLatestNeural</c> for <c>ja-JP-DaichiNeural</c>, with its gender.</summary>
    static TextToSpeechVoice TheDragonHdOmniVersionOf(TextToSpeechVoice standardVoice) =>

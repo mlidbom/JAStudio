@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Nodes;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
 
@@ -8,7 +9,7 @@ public sealed record TextStartsWithOneOf : TextComparison
 {
    internal TextStartsWithOneOf(TextSet texts) : base(texts) {}
 
-   protected override bool Compares(string subject, string text) => subject.StartsWith(text, StringComparison.Ordinal);
+   protected override bool Compares(string subject, string text) => subject.StartsWithOrdinal(text);
 
    protected override string Name => "StartsWithOneOf";
 

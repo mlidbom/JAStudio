@@ -1,14 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.LanguageServices.MeCab;
 
 namespace JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 
 public sealed class MeCabTokenizer
 {
-   static readonly MeCabTokenizer Instance = new();
-
-   public static MeCabTokenizer GetInstance() => Instance;
+   public static MeCabTokenizer Instance { get; } = new();
 
    static readonly HashSet<string> CharactersThatMayConfuseTokenizerSoWeReplaceThemWithOrdinaryFullWidthSpaces =
       ["!", "！", "|", "（", "）", " "];
@@ -25,11 +24,11 @@ public sealed class MeCabTokenizer
    {
       // The tokenizer does not fully understand that invisible spaces are word separators,
       // so we replace them with a sentinel token since they are not anything that should need to be parsed
-      var tokenizerInput = text.Replace(StringExtensions.InvisibleSpace.ToString(), MeCabToken.SplitterTokenText);
+      var tokenizerInput = text.ReplaceOrdinal(StringExtensions.InvisibleSpace.ToString(), MeCabToken.SplitterTokenText);
 
       foreach(var character in CharactersThatMayConfuseTokenizerSoWeReplaceThemWithOrdinaryFullWidthSpaces)
       {
-         tokenizerInput = tokenizerInput.Replace(character, "　");
+         tokenizerInput = tokenizerInput.ReplaceOrdinal(character, "　");
       }
 
       return tokenizerInput;
@@ -60,5 +59,5 @@ public sealed class MeCabTokenizer
    /// <summary><paramref name="value"/>, or nothing for MeCab's "nothing", <c>*</c>, which a word the tokenizer dictionary lacks has for its reading.</summary>
    static string ValueOrEmpty(string? value) => value is null or RawMeCabToken.Nothing ? "" : Sanitize(value);
 
-   static string Sanitize(string value) => value.Replace("\n", " ").Replace("\r", " ");
+   static string Sanitize(string value) => value.ReplaceOrdinal("\n", " ").ReplaceOrdinal("\r", " ");
 }

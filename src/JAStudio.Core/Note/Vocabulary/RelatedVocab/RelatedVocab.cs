@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
+using Compze.SystemCE;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
@@ -10,6 +11,8 @@ using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary.Tevents;
 using JAStudio.Core.Storage.Dto;
+
+#pragma warning disable CA1724 // A type may share its sname with a namespace, even another library's: a word already in use is no collision (Magnus, 2026-12-09).
 
 namespace JAStudio.Core.Note.Vocabulary.RelatedVocab;
 
@@ -57,7 +60,7 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
    /// work that changed it: a word added to a vocab's relationship adds the vocab to the same relationship of each vocab the word refers to, and a<br/>
    /// word removed removes it (<see cref="MutualWordRelationship.MirrorTheAdding"/>, <see cref="MutualWordRelationship.MirrorTheRemoving"/>).
    /// </summary>
-   internal static void MirrorTheMutualRelationshipsThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void MirrorTheMutualRelationshipsThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.ErgativeTwins.Added it, JPCollection collection) =>
          TheRelationshipThatPublished(it, collection, static related => related.ErgativeTwins).MirrorTheAdding(it.Word))
      .ForTevent(static (IVocabTevent.RelatedVocab.PropertyUpdated.ErgativeTwins.Removed it, JPCollection collection) =>
@@ -94,7 +97,7 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
       ConfusedWith = new WordRelationship(vocab, WordsIn(data?.ConfusedWith), static it => new VocabTevent.RelatedVocab.ConfusedWithUpdated(it));
       return;
 
-      static IEnumerable<WordReference> WordsIn(List<WordReferenceDto>? stored) => stored?.Select(WordReference.FromDto) ?? [];
+      static IEnumerable<WordReference> WordsIn(IEnumerable<WordReferenceDto>? stored) => stored?.Select(WordReference.FromDto) ?? [];
    }
 
    /// <summary>
@@ -156,7 +159,7 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
    /// then those whose question starts with this vocab or one of its stems, then the rest. Alphabetical within each group.
    /// </summary>
    /// <remarks>See <see cref="VocabCollection.CompoundsContaining"/> for which compounds count as containing this vocab.</remarks>
-   public List<VocabNote> InCompounds()
+   public IReadOnlyList<VocabNote> InCompounds()
    {
       var thisVocabAndItsStems = Conjugator.GetVocabStems(_vocab).Append(_vocab.Question.Text).ToList();
 
@@ -165,17 +168,17 @@ public class RelatedVocab : TeventiveComponent<VocabNote, INoteTevent, NoteTeven
          .. _vocab.Services.Collection.Vocab.CompoundsContaining(_vocab)
                   .OrderByDescending(HasAPartThatNamesThisVocab)
                   .ThenByDescending(StartsWithThisVocab)
-                  .ThenBy(it => it.GetQuestion(), StringComparer.Ordinal)
+                  .ThenBy(it => it.QuestionText, StringComparer.Ordinal)
       ];
 
       bool HasAPartThatNamesThisVocab(VocabNote compound) => compound.CompoundParts.AnyPartNamesExactly(_vocab);
 
-      bool StartsWithThisVocab(VocabNote compound) => thisVocabAndItsStems.Any(it => compound.Question.Text.StartsWith(it, StringComparison.Ordinal));
+      bool StartsWithThisVocab(VocabNote compound) => thisVocabAndItsStems.Any(it => compound.Question.Text.StartsWithOrdinal(it));
    }
 
    public HashSet<VocabNote> HomophonesNotes() =>
    [
-      .. _vocab.GetReadings()
+      .. _vocab.Readings
                .SelectMany(reading => _vocab.Services.Collection.Vocab.WithReading(reading))
                .Where(homophone => !Equals(homophone, _vocab))
    ];

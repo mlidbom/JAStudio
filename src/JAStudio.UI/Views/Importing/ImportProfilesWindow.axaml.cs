@@ -18,12 +18,12 @@ partial class ImportProfilesWindow : Window
    public ImportProfilesWindow() => InitializeComponent();
 #pragma warning restore CS8618
 
-   ImportProfilesWindow(TemporaryServiceCollection services)
+   ImportProfilesWindow(TemporaryServiceLocator services)
    {
       DataContext = new ImportProfilesWindowViewModel(services, profile => ImportRunWindow.CheckInItsWindow(profile, services));
       InitializeComponent();
    }
 
    /// <summary>Opens the window where it was last, as from the workspace's main menu, and returns it.</summary>
-   internal static ImportProfilesWindow Open(TemporaryServiceCollection services) => new ImportProfilesWindow(services).ShowWhereItWasLast(services);
+   internal static ImportProfilesWindow Open(TemporaryServiceLocator services) => new ImportProfilesWindow(services).ShowWhereItWasLast(services);
 }

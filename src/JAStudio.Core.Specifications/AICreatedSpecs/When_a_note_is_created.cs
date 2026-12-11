@@ -1,5 +1,4 @@
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -15,12 +14,12 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_note_is_created : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<JPNote> _sentenceReference;
-   JPNote _sentence => _sentenceReference.Current;
+   readonly INoteReference<JPNote> _sentenceReference;
+   JPNote Sentence => _sentenceReference.Current;
 
    public When_a_note_is_created() => _sentenceReference = CreateSentence("家に帰る").Reference();
 
-   [XF] public void it_gets_no_study_note_in_Anki() => _sentence.HasAStudyNote().Must().BeFalse();
-   [XF] public void it_is_in_the_collection() => GetService<JPCollection>().NoteFromNoteId(_sentence.Id).Must().Be(_sentence);
-   [XF] public void it_is_saved_to_the_corpus() => TheStoredFileOf(_sentence).Must().Be(GetService<NoteSerializer>().Serialize(_sentence));
+   [XF] public void it_gets_no_study_note_in_Anki() => Sentence.HasAStudyNote().Must().BeFalse();
+   [XF] public void it_is_in_the_collection() => GetService<JPCollection>().NoteFromNoteId(Sentence.Id).Must().Be(Sentence);
+   [XF] public void it_is_saved_to_the_corpus() => TheStoredFileOf(Sentence).Must().Be(GetService<NoteSerializer>().Serialize(Sentence));
 }

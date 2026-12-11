@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
+using Compze.Threading.Tasks;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Gateway.Connections;
 using JAStudio.SourceCheckouts;
@@ -38,16 +39,16 @@ sealed class HeadlessJAStudio : IAsyncDisposable
    public Task<string> StartAsync(string? corpusFolder, string? ankiProfile, CancellationToken cancellationToken) => _startsAndStops.RunAsync(async () =>
    {
       var stopwatch = Stopwatch.StartNew();
-      await EndTheRunAsync();
-      await HeadlessJAStudioFolders.DeleteTheRuntimeFoldersOfGatewaysThatExitedAsync();
+      await EndTheRunAsync().caf();
+      await HeadlessJAStudioFolders.DeleteTheRuntimeFoldersOfGatewaysThatExitedAsync().caf();
 
-      var setup = await HeadlessJAStudioSetup.ChosenAsync(_sourceCheckout, corpusFolder, ankiProfile, cancellationToken);
-      var buildOutput = await HeadlessJAStudioBuild.BuildAsync(_sourceCheckout, cancellationToken);
-      var runtimeFolder = await HeadlessJAStudioFolders.RuntimeFolderWithACopyOfAsync(buildOutput);
-      var run = await RunOfTheHeadlessJAStudio.StartAsync(runtimeFolder, setup, _runningJAStudios, cancellationToken);
+      var setup = await HeadlessJAStudioSetup.ChosenAsync(_sourceCheckout, corpusFolder, ankiProfile, cancellationToken).caf();
+      var buildOutput = await HeadlessJAStudioBuild.BuildAsync(_sourceCheckout, cancellationToken).caf();
+      var runtimeFolder = await HeadlessJAStudioFolders.RuntimeFolderWithACopyOfAsync(buildOutput).caf();
+      var run = await RunOfTheHeadlessJAStudio.StartAsync(runtimeFolder, setup, _runningJAStudios, cancellationToken).caf();
       _run = run;
       EndTheRunWhenItExitsByItself(run);
-      var reportOfTheConnection = await _connectedJAStudios.ConnectAsync(run.JAStudio, cancellationToken);
+      var reportOfTheConnection = await _connectedJAStudios.ConnectAsync(run.JAStudio, cancellationToken).caf();
 
       return $"{run.ReportOfItsStart(_sourceCheckout, stopwatch.Elapsed)}{Environment.NewLine}{reportOfTheConnection}";
    });
@@ -58,7 +59,7 @@ sealed class HeadlessJAStudio : IAsyncDisposable
       if(_run == null) return "The headless JAStudio doesn't run.";
 
       var logFile = _run.Process.Log.File;
-      await EndTheRunAsync();
+      await EndTheRunAsync().caf();
       return $"The headless JAStudio is stopped. Its log: {logFile.FullName}";
    });
 
@@ -73,7 +74,7 @@ sealed class HeadlessJAStudio : IAsyncDisposable
 
       async Task EndItUnlessTheGatewayEndedItAlreadyAsync()
       {
-         if(_run == run) await EndTheRunAsync();
+         if(_run == run) await EndTheRunAsync().caf();
       }
    }
 
@@ -81,14 +82,14 @@ sealed class HeadlessJAStudio : IAsyncDisposable
    {
       if(_run == null) return;
 
-      await _connectedJAStudios.DisconnectFromAsync(_run.JAStudio.Identity);
-      await _run.DisposeAsync();
+      await _connectedJAStudios.DisconnectFromAsync(_run.JAStudio.Identity).caf();
+      await _run.DisposeAsync().caf();
       _run = null;
    }
 
    public async ValueTask DisposeAsync()
    {
-      await _startsAndStops.RunAsync(EndTheRunAsync);
-      await HeadlessJAStudioFolders.DeleteTheRuntimeFolderAsync();
+      await _startsAndStops.RunAsync(EndTheRunAsync).caf();
+      await HeadlessJAStudioFolders.DeleteTheRuntimeFolderAsync().caf();
    }
 }

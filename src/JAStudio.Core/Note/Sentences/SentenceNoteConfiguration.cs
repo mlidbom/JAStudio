@@ -83,5 +83,5 @@ public class SentenceNoteConfiguration : TeventiveComponent<SentenceNote, INoteT
 
    void ReparseTheSentence() => _sentence.UpdateParsedWords(force: true);
 
-   static IEnumerable<WordExclusion> ExclusionsIn(List<WordExclusionDto>? data) => (data ?? []).Select(it => it.ToExclusion());
+   static IEnumerable<WordExclusion> ExclusionsIn(IEnumerable<WordExclusionDto>? data) => (data ?? []).Select(it => it.ToExclusion());
 }

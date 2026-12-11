@@ -1,8 +1,7 @@
-using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using System.Text.Json.Serialization;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
-using Compze.Abstractions;
 using JAStudio.Core.Note.Sentences;
 using MemoryPack;
 
@@ -17,9 +16,9 @@ public partial class SentenceDto : CorpusNoteDto
    public string Comments { get; init; } = string.Empty;
    public string Reading { get; init; } = string.Empty;
    /// <summary>The corpus's own audio of the sentence, such as TTS audio: see <see cref="Note.Sentences.SentenceNote.Audio"/>.</summary>
-   public List<AudioReferenceDto> Audio { get; init; } = [];
+   public ImmutableArray<AudioReferenceDto> Audio { get; init; } = [];
    /// <summary>The corpus's own screenshots of the sentence: see <see cref="Note.Sentences.SentenceNote.Screenshots"/>.</summary>
-   public List<ImageReferenceDto> Screenshots { get; init; } = [];
+   public ImmutableArray<ImageReferenceDto> Screenshots { get; init; } = [];
    public SentenceConfigDto Configuration { get; init; } = new();
    public SentenceParsingResultDto? ParsingResult { get; init; }
 
@@ -35,14 +34,11 @@ public partial class SentenceDto : CorpusNoteDto
    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
    public ParsingCaseDto? ParsingCase { get; init; }
 
-   static ParsedMatch FromParsedMatchDto(ParsedMatchDto d) =>
-      new(d.Variant, d.StartIndex, d.IsDisplayed, d.ParsedForm, d.VocabId.HasValue ? new EntityId(d.VocabId.Value) : null);
-
    public static ParsingResult CreateParsingResult(SentenceParsingResultDto? data)
    {
       if(data == null) return new ParsingResult([], "", "");
       return new ParsingResult(
-         [.. data.ParsedWords.Select(FromParsedMatchDto)],
+         [.. data.ParsedWords.Select(it => it.ToParsedMatch())],
          data.Sentence,
          data.ParserVersion);
    }

@@ -1,0 +1,57 @@
+---
+name: compze-systemce-0-24-upgrade
+description: "Done 2026-12-10 00:17: Compze SystemCE 0.25 and its set on main (1a2f2afe0..80e553a3e), corpus to LF (corpus 575601d34ad, source 3b80d2236); Teventive 0.21 since done too (8d40f8ae5, fb68b74a1)"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: e4e090ec-a428-4cb4-9fe7-112abcfa7ee1
+  modified: 2026-12-11T08:10:33.229Z
+---
+
+**Done 2026-12-10 00:17,** by haigent `jastudio-compze-systemce-0-24` and me: SystemCE 0.25, Serialization.SystemTextJson
+0.7.0, TypeIdentifiers 0.9.0, Must 0.15.0 and the patch set (`1a2f2afe0`), StringCE's char methods (`e5bd2298c`), Must's
+`ContainExactlyInAnyOrder` (`80e553a3e`): 7 `todo:compze:` resolved. The corpus repository got `* text=auto eol=lf`
+(`575601d34ad`, Magnus's go on 193db4554392418b8cba2a24a614b697, pointer in `3b80d2236`), since the serializer writes LF
+on every system. His checkout, the headless-corpus worktree and the source's specifications' corpus were rewritten to
+LF with `C:/Dev/Cloyt/src/give-the-checkouts-the-line-endings-git-checks-out.ps1`. Checked: the old code's full rebuild
+changed nothing; the new code's `save_every_note` and `full_rebuild` left git status empty. Reported on 193db455 (closed
+by me) and on the three wish topics. Magnus was told to start JAStudio again.
+
+**Left at the code by the haigent:** 2 `todo:compze:` for Must's `BeEmpty` needing `ToList()` on
+`JsonElement.ArrayEnumerator`, and 2 in `When_describing_what_the_heap_holds` for `Must().Be` comparing a long and an
+int as boxed objects.
+
+**Teventive 0.21, done 2026-12-10 00:50:** it came with the SystemCE 0.26 upgrade (`8d40f8ae5`); its analyzers
+CompzeTeventive0001-0008 flag nothing in JAStudio, and the four tevent files' `#pragma warning disable CA1715` went in
+`fb68b74a1`. See [[lower-case-on-purpose-haigent]].
+
+**Teventive 0.22, done 2026-12-10 01:05** (`ab010f566`), on tevent-analyzers' note: with Tessaging.Abstractions 0.18,
+Tessaging 0.40.2, Serialization.SystemTextJson 0.7.2, MemoryImageStateStore 0.20.3, MemoryPack 0.4.13. The analyzers now
+reach every sproj that reaches Teventive: they flag nothing. full-build 0 warnings, every specification passed.
+
+**Teventive 0.22.1 and Threading 0.25, done 2026-12-10 01:45** (`6e6f1513b`), on teventive-warnings-off-by-default's note:
+the tevent-structure warnings are off by default, the analyzers reach a sproj once. Threading 0.25 adds
+`task.TryWaitAsync(waitTimeout)`; `HeadlessJAStudioProcess.WaitUntilTheMcpServerListensAsync` races a `Task.Delay`,
+left as is since TryWaitAsync throws on cancellation where that method disposes the process first.
+
+**Teventive 0.23, done 2026-12-10 07:00** (`b10d0122e`), on compze-owner-rep's word that the tevent analyzers Magnus
+signed off on are out, on by default: they find nothing in JAStudio. With it Tessaging 0.43.1, Tessaging.Abstractions 0.19,
+Serialization.SystemTextJson 0.8.4, SystemCE 0.28, TypeIdentifiers 0.10, DependencyInjection 0.20. The hold on the
+analyzers (Magnus, forwarded 01:09) ended with that word.
+
+**Tessaging 0.44, done 2026-12-10 08:05** (`369ae735b`), on compze-owner-rep's note: publishing a taggregate's tevent
+through a publisher now throws; JAStudio's three `IIndependentTeventPublisher` publishes are plain tevents, unaffected.
+
+**The SystemCE split, done 2026-12-10 10:10** (`5043f76fb`), on compze-owner-rep's note: Compze.SystemCE 0.1.0-beta, the
+stable half, now referenced; Internals.SystemCE 0.29 kept only in Core, Core.Specifications, Mcp.Discovery and UI (TaskCE,
+DiagnosticsCE, ProcessIdentity). Done myself on a worktree, removed after; the worktree had no venv, so the add-on's specifications
+ran only in the main checkout. The rebuilt Mcp.Discovery.dll scanned clean with MpCmdRun.
+
+**Threading 0.26, done 2026-12-10 11:20** (`63ba1f19a`): TaskCE.RunAsync is Task.RunOnThreadPoolAsync; Core and UI dropped
+Internals.SystemCE, which only Core.Specifications and Mcp.Discovery still use. `b39e979bc` sorted the usings the split had
+left out of order. Done in the main checkout, nothing of Magnus's running.
+
+**Teventive 0.27 and the whole set, done 2026-12-11 09:15** (`2feae4b31`), on compze-owner-rep's note: every Compze
+package to the report's newest, Threading 0.27 and Must 0.17 among them. No code change: the new CompzeTeventive0015 and
+0016 flag nothing. NuGet's audit had flagged Microsoft.Extensions.Validation 10.0.1, which MudBlazor brings
+(GHSA-rqwp-67g9-2w53, published 2026-12-10): pinned to 10.0.16 in `bf9b48dd0`, the line to drop once MudBlazor requires it.

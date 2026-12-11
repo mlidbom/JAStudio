@@ -8,7 +8,7 @@ namespace Mp3LoudnessNormalization.Measurement;
 
 /// <summary>
 /// MP3 frames decoded to their samples, by miniaudio through SoundFlow, a cross-platform .NET audio library, for measuring how loud they sound<br/>
-/// (<see cref="MeasureReplayGain"/>). Given the frames mp3gain's own decoder reads (<see cref="Mp3File"/>), they're the samples mp3gain measures.
+/// (<see cref="MeasureReplayGainOrNone"/>). Given the frames mp3gain's own decoder reads (<see cref="Mp3File"/>), they're the samples mp3gain measures.
 /// </summary>
 /// <remarks>
 /// It decodes with a SoundFlow engine of its own, made on first use and kept as long as the process: it never plays, so it holds no device.
@@ -37,9 +37,8 @@ sealed class DecodedMp3
    /// </summary>
    public static DecodedMp3? DecodedOrNone(byte[] mp3Frames)
    {
-      if(DecoderOrNone(mp3Frames) is not {} decoder) return null;
-
-      using(decoder) return DecodedBy(decoder);
+      using var decoder = DecoderOrNone(mp3Frames);
+      return decoder is null ? null : DecodedBy(decoder);
    }
 
    static DecodedMp3 DecodedBy(StreamDataProvider decoder)

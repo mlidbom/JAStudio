@@ -27,9 +27,9 @@ public class CompoundPartViewModel
    {
       VocabNote = vocabNote;
       Depth = depth;
-      Question = vocabNote.GetQuestion();
-      Answer = vocabNote.GetAnswer();
-      Readings = string.Join(", ", vocabNote.GetReadings());
+      Question = vocabNote.QuestionText;
+      Answer = vocabNote.AnswerText;
+      Readings = string.Join(", ", vocabNote.Readings);
       MetaTagsHtml = vocabNote.MetaData.MetaTagsHtml(noSentenceStatistics: true);
       MetaTags = vocabNote.MetaData.MetaTags(noSentenceStatistics: true);
       DisplayReadings = Question != Readings;
@@ -40,7 +40,7 @@ public class CompoundPartViewModel
       MetaTagsString += IsHighlighted ? " highlighted" : "";
    }
 
-   public static List<CompoundPartViewModel> GetCompoundPartsRecursive(
+   public static IReadOnlyList<CompoundPartViewModel> GetCompoundPartsRecursive(
       MatchViewModel matchViewModel,
       VocabNote vocabNote,
       SentenceConfiguration config,
@@ -81,8 +81,8 @@ public class CompoundPartViewModel
          {
             return
             [
-               new CompoundPartViewModel(godan.First(), depth, config),
-               new CompoundPartViewModel(godanPotential.First(), depth, config)
+               new CompoundPartViewModel(godan[0], depth, config),
+               new CompoundPartViewModel(godanPotential[0], depth, config)
             ];
          }
 

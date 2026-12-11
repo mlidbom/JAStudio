@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Core;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches;
 using JAStudio.Core.Note;
@@ -29,8 +28,8 @@ namespace JAStudio.UI.Menus.Notes.Sentence;
 /// </remarks>
 sealed class SentenceElementMenus
 {
-   readonly TemporaryServiceCollection _services;
-   readonly ITaggregateReference<SentenceNote> _sentence;
+   readonly TemporaryServiceLocator _services;
+   readonly INoteReference<SentenceNote> _sentence;
    readonly INotePageHost _host;
    readonly NoteContextMenu _noteMenus;
 
@@ -40,7 +39,7 @@ sealed class SentenceElementMenus
    /// <param name="services">The application's services.</param>
    /// <param name="sentence">The sentence the elements show a part of.</param>
    /// <param name="host">The workspace tab showing the sentence, which shows the notes the menus open.</param>
-   public SentenceElementMenus(TemporaryServiceCollection services, SentenceNote sentence, INotePageHost host)
+   public SentenceElementMenus(TemporaryServiceLocator services, SentenceNote sentence, INotePageHost host)
    {
       _services = services;
       _sentence = sentence.Reference();
@@ -84,7 +83,7 @@ sealed class SentenceElementMenus
    /// line shows whether the word meets its condition.
    /// </summary>
    SpecMenuItem CheckingTheMatchConditionAgainst(VocabMatch match) =>
-      SpecMenuItem.Command(ShortcutFinger.Home1($"Match-condition of {match.Vocab.GetQuestion()}, checked against this word"),
+      SpecMenuItem.Command(ShortcutFinger.Home1($"Match-condition of {match.Vocab.QuestionText}, checked against this word"),
                            () => MatchConditionWindow.OpenCheckingTheTreeAgainst(match, _services));
 
    /// <summary>The items that mark <paramref name="match"/> by hand in the sentence, or unmark it, those that apply to it as it is: incorrect, hidden and highlighted.</summary>
@@ -182,5 +181,5 @@ sealed class SentenceElementMenus
    SpecMenuItem TheSelectionsMenu(string selection) => _noteMenus.BuildSelectionMenuSpec(ShortcutFinger.Down3("Selection:"), selection, Sentence);
 
    /// <summary>A link to <paramref name="vocab"/>, by its question, which the items opening it and its menu are labelled with.</summary>
-   static NoteLinkViewModel TheLinkTo(VocabNote vocab) => new(vocab.GetQuestion(), vocab.Id);
+   static NoteLinkViewModel TheLinkTo(VocabNote vocab) => new(vocab.QuestionText, vocab.Id);
 }

@@ -1,8 +1,8 @@
 using Compze.Contracts.Exceptions;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
 using static Compze.Must.MustActions;
 
@@ -12,7 +12,8 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 
 /// <summary>
 /// A note of the collection is changed only in an edit of it, <c>note.Edit(it => ...)</c> (<see cref="EditingANote"/>): a change outside any edit, or in<br/>
-/// an edit of another note, fails before it changes anything. A note being created isn't in the collection yet, and is changed freely.
+/// an edit of another note, fails before it changes anything. A note being created is changed in the unit of work that creates it<br/>
+/// (<see cref="NoteUnitOfWork.Create{TNote}"/>), outside any edit.
 /// </summary>
 /// <remarks>
 /// The memory image state store that keeps the notes checks this: the notes it serves to readers refuse every change, and an edit changes the<br/>
@@ -21,9 +22,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </remarks>
 public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly ITaggregateReference<VocabNote> VocabReference;
+   protected INoteReference<VocabNote> VocabReference { get; }
    protected VocabNote Vocab => VocabReference.Current;
-   protected readonly ITaggregateReference<VocabNote> OtherVocabReference;
+   protected INoteReference<VocabNote> OtherVocabReference { get; }
    protected VocabNote OtherVocab => OtherVocabReference.Current;
 
    public When_a_note_is_changed()
@@ -38,7 +39,7 @@ public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection
    {
       public in_an_edit_of_it() => Vocab.Edit(it => it.SetCorpusAnswer("to dash"));
 
-      [XF] public void the_change_is_made() => Vocab.GetAnswer().Must().Be("to dash");
+      [XF] public void the_change_is_made() => Vocab.AnswerText.Must().Be("to dash");
    }
 
    public class outside_any_edit : When_a_note_is_changed
@@ -49,7 +50,7 @@ public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection
       {
          public once_the_change_failed() => Invoking(ChangeTheVocabsAnswer).Must().Throw<StateAssertionFailedException>();
 
-         [XF] public void the_note_is_as_it_was() => Vocab.GetAnswer().Must().Be("to run");
+         [XF] public void the_note_is_as_it_was() => Vocab.AnswerText.Must().Be("to run");
       }
    }
 
@@ -58,16 +59,19 @@ public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection
       [XF] public void the_change_fails() => Invoking(() => OtherVocab.Edit(_ => ChangeTheVocabsAnswer())).Must().Throw<StateAssertionFailedException>();
    }
 
-   public class before_it_is_added_to_the_collection : When_a_note_is_changed
+   public class in_the_unit_of_work_that_creates_it : When_a_note_is_changed
    {
-      readonly VocabNote _beingCreated;
+      readonly INoteReference<VocabNote> _createdReference;
 
-      public before_it_is_added_to_the_collection()
-      {
-         _beingCreated = new VocabNote(NoteServices, "泳ぐ");
-         _beingCreated.SetCorpusAnswer("to swim");
-      }
+      public in_the_unit_of_work_that_creates_it() =>
+         _createdReference = GetService<JPCollection>().InAUnitOfWork(unitOfWork =>
+         {
+            var beingCreated = unitOfWork.Create<VocabNote>();
+            beingCreated.CreateWithTheQuestion("泳ぐ");
+            beingCreated.SetCorpusAnswer("to swim");
+            return beingCreated;
+         }).Reference();
 
-      [XF] public void the_change_is_made_outside_any_edit() => _beingCreated.GetAnswer().Must().Be("to swim");
+      [XF] public void the_change_is_made_outside_any_edit() => _createdReference.Current.AnswerText.Must().Be("to swim");
    }
 }

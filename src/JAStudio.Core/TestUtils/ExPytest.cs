@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.TestUtils;
 
@@ -7,5 +8,5 @@ static class TestEnvDetector
 {
    public static bool IsTesting { get; } = AppDomain.CurrentDomain
                                                     .GetAssemblies()
-                                                    .Any(a => a.FullName != null && a.FullName.StartsWith("xunit", StringComparison.OrdinalIgnoreCase));
+                                                    .Any(a => a.FullName != null && a.FullName.StartsWithOrdinalIgnoreCase("xunit"));
 }

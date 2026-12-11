@@ -49,9 +49,9 @@ public sealed class DecodedAudio
    /// Decodes <paramref name="audioFile"/>, the bytes of a file <see cref="CanDecode"/> says it can, with SoundFlow (<see cref="SharedAudioEngine"/>),<br/>
    /// to the last sample the decoder gives: the length it says the audio has is an estimate, too high for some MP3s.
    /// </summary>
-   public static DecodedAudio Of(byte[] audioFile)
+   public static DecodedAudio Of(ReadOnlyMemory<byte> audioFile)
    {
-      using var decoder = new SoundFlow.Providers.StreamDataProvider(SharedAudioEngine.Instance, new MemoryStream(audioFile));
+      using var decoder = new SoundFlow.Providers.StreamDataProvider(SharedAudioEngine.Instance, new ReadOnlyMemoryStream(audioFile));
       var channels = decoder.FormatInfo?.ChannelCount ?? throw new InvalidDataException("SoundFlow found no audio format in the file.");
       var samples = new List<float>();
       var buffer = new float[SamplesReadAtATime];

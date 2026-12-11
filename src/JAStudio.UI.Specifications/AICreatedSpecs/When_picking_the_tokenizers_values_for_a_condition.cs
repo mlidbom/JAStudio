@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using Compze.Must;
+using Compze.SystemCE;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
@@ -36,7 +37,7 @@ public class When_picking_the_tokenizers_values_for_a_condition : IAIGeneratedSp
 
          [XF] public void it_shows_the_values_whose_english_has_it_whatever_the_case() => _editor.ShownValues.Select(it => it.Value).Must().Contain("連用形-促音便");
          [XF] public void it_shows_no_value_whose_english_lacks_it() =>
-            _editor.ShownValues.Select(it => it.English).Must().Satisfy(englishes => englishes.All(it => it.Contains("sound change", StringComparison.OrdinalIgnoreCase)));
+            _editor.ShownValues.Select(it => it.English).Must().Satisfy(englishes => englishes.All(it => it.ContainsOrdinalIgnoreCase("sound change")));
       }
 
       public class with_japanese_typed_to_find_them : of_inflected_forms

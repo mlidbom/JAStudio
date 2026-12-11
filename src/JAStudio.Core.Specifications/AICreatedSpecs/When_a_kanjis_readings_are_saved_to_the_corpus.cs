@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.KanjiReadings;
@@ -19,15 +18,16 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 public class When_a_kanjis_readings_are_saved_to_the_corpus : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
    readonly JsonElement _readings;
-   readonly ITaggregateReference<KanjiNote> _readBackReference;
-   KanjiNote _readBack => _readBackReference.Current;
+   readonly INoteReference<KanjiNote> _readBackReference;
+   /// <remarks>review-naming: KanjiReadBack was _readBack (Claude, 2026-12-09): ReadBack alone reads as a verb. It is the kanji as read back from the corpus.</remarks>
+   KanjiNote KanjiReadBack => _readBackReference.Current;
 
    public When_a_kanjis_readings_are_saved_to_the_corpus()
    {
       var kanji = CreateKanji("頁", "page", "<primary>ケツ</primary>, ヨウ", "かしら, <primary>ページ</primary>");
       var serializer = GetService<NoteSerializer>();
       var json = serializer.Serialize(kanji);
-      _readings = JsonDocument.Parse(json).RootElement.GetProperty("Readings");
+      _readings = JsonElement.Parse(json).GetProperty("Readings");
       _readBackReference = serializer.DeserializeKanji(json).Reference();
    }
 
@@ -40,6 +40,6 @@ public class When_a_kanjis_readings_are_saved_to_the_corpus : SpecificationStart
    [XF] public void the_corpus_json_stores_the_on_readings_in_hiragana_each_with_whether_it_is_primary() => Stored("On").Must().SequenceEqual(OnReadings);
    [XF] public void the_corpus_json_stores_the_kun_readings_each_with_whether_it_is_primary() => Stored("Kun").Must().SequenceEqual(KunReadings);
    [XF] public void the_corpus_json_stores_an_empty_list_of_nanori_readings() => Stored("Nanori").Must().BeEmpty();
-   [XF] public void the_on_readings_are_read_back_as_they_were() => _readBack.Readings.On.All().Must().SequenceEqual(OnReadings);
-   [XF] public void the_kun_readings_are_read_back_as_they_were() => _readBack.Readings.Kun.All().Must().SequenceEqual(KunReadings);
+   [XF] public void the_on_readings_are_read_back_as_they_were() => KanjiReadBack.Readings.On.All().Must().SequenceEqual(OnReadings);
+   [XF] public void the_kun_readings_are_read_back_as_they_were() => KanjiReadBack.Readings.Kun.All().Must().SequenceEqual(KunReadings);
 }

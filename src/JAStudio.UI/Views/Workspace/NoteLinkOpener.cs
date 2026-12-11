@@ -12,9 +12,9 @@ namespace JAStudio.UI.Views.Workspace;
 /// </summary>
 public class NoteLinkOpener : INoteLinkOpener
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
 
-   public NoteLinkOpener(TemporaryServiceCollection services) => _services = services;
+   public NoteLinkOpener(TemporaryServiceLocator services) => _services = services;
 
    public void OpenInWorkspace(EntityId noteId) =>
       WorkspaceWindow.OpenNote(_services.CoreApp.Collection.NoteFromNoteId(noteId)

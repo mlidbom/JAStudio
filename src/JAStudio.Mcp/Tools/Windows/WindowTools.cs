@@ -32,10 +32,10 @@ public class WindowTools
    static readonly MainMenuWindow[] WindowsRendered = [MainMenuWindows.Options, MainMenuWindows.ReadingsMappings, MainMenuWindows.ImportProfiles, MainMenuWindows.SharedConditions, MainMenuWindows.Studying];
 
    readonly HeadlessUI _headlessUI;
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly JPCollection _collection;
 
-   public WindowTools(HeadlessUI headlessUI, TemporaryServiceCollection services, JPCollection collection)
+   public WindowTools(HeadlessUI headlessUI, TemporaryServiceLocator services, JPCollection collection)
    {
       _headlessUI = headlessUI;
       _services = services;
@@ -69,7 +69,7 @@ public class WindowTools
       [Description("The tab of the editor to show, by its header, such as \"Matching\" or \"Metadata\" for a vocab. The editor's first tab if none.")] string? editorTab = null)
    {
       var note = noteId == null ? null : NoteWithTheId(noteId);
-      return ImageResult.Of(note == null ? "The workspace" : $"The workspace showing {note.GetQuestion()}", _headlessUI.Render(() =>
+      return ImageResult.Of(note == null ? "The workspace" : $"The workspace showing {note.QuestionText}", _headlessUI.Render(() =>
       {
          if(note != null) ShowTheNote(note);
          return WorkspaceWindow.Shown();

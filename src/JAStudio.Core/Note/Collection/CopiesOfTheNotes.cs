@@ -30,9 +30,9 @@ public static class CopiesOfTheNotes
    {
       var differences = note switch
       {
-         VocabNote vocab => SnapshotRoundTrip.DifferencesBetweenItAndItsCopy<VocabNote, VocabDto>(vocab, () => new VocabNote(vocab.Services)),
-         KanjiNote kanji => SnapshotRoundTrip.DifferencesBetweenItAndItsCopy<KanjiNote, KanjiDto>(kanji, () => new KanjiNote(kanji.Services)),
-         SentenceNote sentence => SnapshotRoundTrip.DifferencesBetweenItAndItsCopy<SentenceNote, SentenceDto>(sentence, () => new SentenceNote(sentence.Services)),
+         VocabNote vocab => SnapshotRoundTrip.DifferencesBetweenItAndItsCopy<VocabNote, VocabDto>(vocab, dependencies => new VocabNote(dependencies, vocab.Services)),
+         KanjiNote kanji => SnapshotRoundTrip.DifferencesBetweenItAndItsCopy<KanjiNote, KanjiDto>(kanji, dependencies => new KanjiNote(dependencies, kanji.Services)),
+         SentenceNote sentence => SnapshotRoundTrip.DifferencesBetweenItAndItsCopy<SentenceNote, SentenceDto>(sentence, dependencies => new SentenceNote(dependencies, sentence.Services)),
          _ => throw new ArgumentException($"{note.GetType().FullName} isn't a class of note.")
       };
 

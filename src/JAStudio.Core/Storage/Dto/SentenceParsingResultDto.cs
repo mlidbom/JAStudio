@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System.Collections.Immutable;
 using MemoryPack;
 
 namespace JAStudio.Core.Storage.Dto;
@@ -8,5 +8,5 @@ public partial class SentenceParsingResultDto
 {
    public string Sentence { get; init; } = string.Empty;
    public string ParserVersion { get; init; } = string.Empty;
-   public List<ParsedMatchDto> ParsedWords { get; init; } = [];
+   public ImmutableArray<ParsedMatchDto> ParsedWords { get; init; } = [];
 }

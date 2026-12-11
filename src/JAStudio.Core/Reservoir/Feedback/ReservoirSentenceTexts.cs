@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Reservoir.Feedback;
 
@@ -22,5 +23,5 @@ public sealed class ReservoirSentenceTexts
 
    /// <summary>Every sentence containing one or more of <paramref name="texts"/>, in the order they were added to the reservoir.</summary>
    public IReadOnlyList<ReservoirSentence> ContainingAnyOf(IReadOnlyCollection<string> texts) =>
-      [.. _sentences.AsParallel().AsOrdered().Where(sentence => texts.Any(text => sentence.Text.Contains(text, StringComparison.Ordinal)))];
+      [.. _sentences.AsParallel().AsOrdered().Where(sentence => texts.Any(text => sentence.Text.ContainsOrdinal(text)))];
 }

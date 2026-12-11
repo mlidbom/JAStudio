@@ -56,7 +56,7 @@ public class TaskRunner
          return new InvisibleTaskRunner(labelText);
       }
 
-      return new VisibleTaskRunner(_dialogPresenter.CreateScopePresenter(scopeViewModel, allowCancel), allowCancel);
+      return new VisibleTaskRunner(_dialogPresenter, scopeViewModel, allowCancel);
    }
 
    internal void OnScopeDisposed(TaskProgressScopeViewModel? disposedScopeViewmodel, bool visible, int previousNestingDepth, TaskProgressScopeViewModel? previousParentScopeViewmodel, TaskLogEntry? previousLogEntry)

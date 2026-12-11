@@ -22,7 +22,7 @@ class VocabMetadataEditorViewModel
 
    /// <param name="services">The application's services.</param>
    /// <param name="currentVocab">Finds the vocab being edited, as the collection holds it now.</param>
-   public VocabMetadataEditorViewModel(TemporaryServiceCollection services, Func<VocabNote> currentVocab)
+   public VocabMetadataEditorViewModel(TemporaryServiceLocator services, Func<VocabNote> currentVocab)
    {
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
       _currentVocab = currentVocab;

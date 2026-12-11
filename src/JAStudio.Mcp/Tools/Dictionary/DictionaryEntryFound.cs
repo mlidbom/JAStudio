@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using JAStudio.Core.LanguageServices.JamdictEx;
+using JAStudio.Core.Note.Vocabulary;
 
 namespace JAStudio.Mcp.Tools.Dictionary;
 
@@ -11,6 +12,6 @@ public record DictionaryEntryFound(IReadOnlyList<string> KanjiForms, IReadOnlyLi
    public static DictionaryEntryFound Of(DictEntry entry) =>
       new(entry.KanjiFormsText(),
           entry.KanaFormsText(),
-          [.. entry.PartsOfSpeech().Order().Select(it => it.Name)],
+          [.. entry.PartsOfSpeech().Order(PartOfSpeech.AlphabeticalOrder).Select(it => it.Name)],
           [.. entry.Senses.Select(DictionarySense.Of)]);
 }

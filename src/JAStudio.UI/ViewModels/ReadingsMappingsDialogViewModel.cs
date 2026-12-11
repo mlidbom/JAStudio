@@ -5,13 +5,14 @@ using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Internals.Logging;
+using Compze.SystemCE;
 
 namespace JAStudio.UI.ViewModels;
 
 partial class ReadingsMappingsDialogViewModel : ObservableObject
 {
    readonly Window _window;
-   readonly Core.TemporaryServiceCollection _services;
+   readonly Core.TemporaryServiceLocator _services;
 
    [ObservableProperty] public partial string MappingsText { get; set; }
 
@@ -20,7 +21,7 @@ partial class ReadingsMappingsDialogViewModel : ObservableObject
    public RelayCommand SaveCommand { get; }
    public RelayCommand CancelCommand { get; }
 
-   public ReadingsMappingsDialogViewModel(Window window, Core.TemporaryServiceCollection services)
+   public ReadingsMappingsDialogViewModel(Window window, Core.TemporaryServiceLocator services)
    {
       _window = window;
       _services = services;
@@ -59,7 +60,7 @@ partial class ReadingsMappingsDialogViewModel : ObservableObject
       var mappings = new Dictionary<string, string>();
       foreach(var line in lines)
       {
-         if(!line.Contains(':'))
+         if(!line.ContainsOrdinal(':'))
             continue;
 
          var parts = line.Split(':', 2);

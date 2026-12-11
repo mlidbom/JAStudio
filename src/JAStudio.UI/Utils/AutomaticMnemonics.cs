@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Compze.SystemCE;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 
 namespace JAStudio.UI.Utils;
@@ -42,12 +43,12 @@ static class AutomaticMnemonics
    /// capitals separate, so that <c>PrecedingToken</c> is "preceding" and "token", and <c>IsAGodanVerb</c> says "godan" and "verb".
    /// </summary>
    static IEnumerable<string> WordsThatSaySomething(string itemName) =>
-      WordBoundaryInCode.Replace(itemName, " ").ToLowerInvariant().Split([' ', '.']).Where(it => it.Length > 0 && !WordsThatSayNothing.Contains(it));
+      WordBoundaryInCode.Replace(itemName, " ").ToLowerInvariantIntentional().Split([' ', '.']).Where(it => it.Length > 0 && !WordsThatSayNothing.Contains(it));
 
    /// <summary>Where a new word starts in a name from code: before a capital that follows a lowercase letter, or that starts a word of more than one letter.</summary>
    static readonly Regex WordBoundaryInCode = new("(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", RegexOptions.CultureInvariant);
 
-   static IEnumerable<char> LettersOf(string itemName) => itemName.ToLowerInvariant().Where(IsAKey);
+   static IEnumerable<char> LettersOf(string itemName) => itemName.ToLowerInvariantIntentional().Where(IsAKey);
 
    static bool IsAKey(char character) => character is >= 'a' and <= 'z';
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using JAStudio.Core.Note.Sentences.ParsingCases.Breakdowns;
 using MemoryPack;
@@ -12,7 +13,7 @@ public partial class BreakdownUnderOptionsDto
    /// <summary>The value of each option that changes the breakdown, by its <see cref="BreakdownParsingOption.Name"/>. Empty when none does.</summary>
    public Dictionary<string, bool> Options { get; init; } = new();
 
-   public List<BreakdownWordDto> DisplayedWords { get; init; } = [];
+   public ImmutableArray<BreakdownWordDto> DisplayedWords { get; init; } = [];
 
    public static BreakdownUnderOptionsDto From(BreakdownUnderOptions breakdown) =>
       new()

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
+using Compze.SystemCE;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches.Requirements;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches.StateTests;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches.StateTests.Head;
@@ -13,26 +15,26 @@ namespace JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches;
 
 public sealed class VocabMatch : Match
 {
-   static readonly List<Func<VocabMatchInspector, FailedMatchRequirement?>> VocabStaticDisplayRequirementsList =
+   static readonly ImmutableArray<Func<VocabMatchInspector, FailedMatchRequirement?>> VocabStaticDisplayRequirementsList =
    [
       ForbidsCompositionallyTransparentCompound.ApplyTo,
       ForbidsYieldsToValidSurfaceSurface.ApplyTo
    ];
 
-   static readonly List<Func<VocabMatchInspector, FailedMatchRequirement?>> VocabStaticDisplayRequirementsListCombined =
+   static readonly ImmutableArray<Func<VocabMatchInspector, FailedMatchRequirement?>> VocabStaticDisplayRequirementsListCombined =
       [.. VocabStaticDisplayRequirementsList, .. MatchStaticDisplayRequirements];
 
    /// <summary>
    /// The vocab's requirements that its <see cref="MatchCondition"/> doesn't replace: the poison word flag, and dictionary form (start), which is<br/>
    /// forbidden by default for every vocab (open question 1 in dev_docs/matching-configuration.md).
    /// </summary>
-   static readonly List<Func<VocabMatchInspector, FailedMatchRequirement?>> RequirementsBesidesTheMatchCondition =
+   static readonly ImmutableArray<Func<VocabMatchInspector, FailedMatchRequirement?>> RequirementsBesidesTheMatchCondition =
    [
       ForbidsIsPoisonWord.ApplyTo,
       RequiresOrForbidsDictionaryFormStart.ApplyTo
    ];
 
-   static readonly List<Func<VocabMatchInspector, FailedMatchRequirement?>> CombinedRequirements =
+   static readonly ImmutableArray<Func<VocabMatchInspector, FailedMatchRequirement?>> CombinedRequirements =
       [.. MatchPrimaryValidityRequirements, .. RequirementsBesidesTheMatchCondition];
 
    public VocabMatchInspector VocabInspector { get; }
@@ -48,14 +50,14 @@ public sealed class VocabMatch : Match
       Vocab = vocab;
    }
 
-   protected override List<FailedMatchRequirement> CreateStaticDisplayRequirementFailures() =>
+   protected override IReadOnlyList<FailedMatchRequirement> CreateStaticDisplayRequirementFailures() =>
       [.. VocabStaticDisplayRequirementsListCombined.Select(requirement => requirement(VocabInspector)).OfType<FailedMatchRequirement>()];
 
    protected override bool StaticDisplayRequirementsFulfilledInternal() => NoneFail(VocabStaticDisplayRequirementsListCombined, VocabInspector);
 
    protected override IEnumerable<MatchRequirement?> CreateDynamicDisplayRequirements() => [ForbidsHasDisplayedOverlappingFollowingCompound.ApplyTo(VocabInspector)];
 
-   protected override List<FailedMatchRequirement> CreatePrimaryValidityFailures() =>
+   protected override IReadOnlyList<FailedMatchRequirement> CreatePrimaryValidityFailures() =>
    [
       .. CombinedRequirements.Select(requirement => requirement(VocabInspector)).OfType<FailedMatchRequirement>(),
       .. MatchCondition.ConditionsNotMetBy(Variant).Select(FailedMatchRequirement.NotMet)
@@ -66,7 +68,7 @@ public sealed class VocabMatch : Match
    /// <summary>The vocab's match-condition (<see cref="VocabNoteMatchingConfiguration.MatchCondition"/>): a word matches the vocab only when it meets it.</summary>
    public AllOfGroup<CandidateWordVariant> MatchCondition => Vocab.MatchingConfiguration.MatchCondition;
 
-   protected override List<FailedMatchRequirement> CreateInterdependentValidityFailures()
+   protected override IReadOnlyList<FailedMatchRequirement> CreateInterdependentValidityFailures()
    {
       var failure = ForbidsAnotherMatchIsHigherPriority.ApplyTo(VocabInspector);
       return failure != null ? [failure] : [];
@@ -75,9 +77,9 @@ public sealed class VocabMatch : Match
    protected override bool IsInterdependentlyValid() => ForbidsAnotherMatchIsHigherPriority.ApplyTo(VocabInspector) == null;
 
    public VocabNoteMatchingConfiguration MatchingConfiguration => Vocab.MatchingConfiguration;
-   public override string MatchForm => Vocab.GetQuestion();
-   public override string Answer => Vocab.GetAnswer();
-   public override List<string> Readings => Vocab.GetReadings();
+   public override string MatchForm => Vocab.QuestionText;
+   public override string Answer => Vocab.AnswerText;
+   public override IReadOnlyList<string> Readings => Vocab.Readings;
 
    public override string ParsedForm =>
       MatchingConfiguration.Flags.QuestionOverridesForm.IsSet()
@@ -147,8 +149,12 @@ public sealed class VocabMatch : Match
    {
       if(MatchingConfiguration.Flags.QuestionOverridesForm.IsSet())
       {
-         var lengthDiff = Vocab.GetQuestion().Length - TokenizedForm.Length;
-         if(lengthDiff != 0 && TokenizedForm != "" && Vocab.GetQuestion().Contains(TokenizedForm))
+         var lengthDiff = Vocab.QuestionText.Length - TokenizedForm.Length;
+         //review: the match starts back over the question's part before the form only when the question has the form as written. んでください's
+         //   form でください in 読んでください starts at ん, so a vocab card highlights んでください, but its form で下さい in 読んで下さい starts at で, so
+         //   the card highlights で下さい: the same vocab, placed two ways. The same for えばいいものを's form ばよいものを in 断ればよいものを.
+         //   Should the question's part before the form always be placed, or never?
+         if(lengthDiff != 0 && TokenizedForm != "" && Vocab.QuestionText.ContainsOrdinal(TokenizedForm))
          {
             return base.StartIndexInternal() - lengthDiff;
          }
@@ -158,7 +164,7 @@ public sealed class VocabMatch : Match
    }
 
    public override string ToString() =>
-      $"{Vocab.GetQuestion()}, {Vocab.GetAnswer()[..Math.Min(10, Vocab.GetAnswer().Length)]}: " +
+      $"{Vocab.QuestionText}, {Vocab.AnswerText[..Math.Min(10, Vocab.AnswerText.Length)]}: " +
       $"{MatchForm[..Math.Min(10, MatchForm.Length)]}: " +
       $"failure_reasons: {string.Join(" ", FailureReasons)} " +
       $"## hiding_reasons: {string.Join(" ", HidingReasons)}";

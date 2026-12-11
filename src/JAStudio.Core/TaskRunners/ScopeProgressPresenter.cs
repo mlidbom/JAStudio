@@ -75,16 +75,32 @@ class ScopeProgressPresenter : IDisposable
       }
    }
 
-   /// <summary> Blocks until the task completes, pumping UI events if on the UI thread to keep the dialog responsive during synchronous waits. </summary>
+   /// <summary>
+   /// How long the UI thread waits for a task before it pumps the UI's events again (<see cref="KeepUIResponsiveUntilTaskIsDone"/>): how late, at<br/>
+   /// most, work posted to the UI thread runs while it waits.
+   /// </summary>
+   /// <remarks>
+   /// Pumping with no wait between pumps took a whole processor for as long as the task ran, since pumping returns at once when nothing is posted:<br/>
+   /// 2.5 processor seconds of a 4 s load in the headless JAStudio (dotTrace, 2026-12-07).
+   /// </remarks>
+   static readonly TimeSpan HowLongTheUIThreadWaitsBetweenPumps = TimeSpan.FromMilliseconds(5);
+
+   /// <summary>
+   /// Blocks until <paramref name="task"/> completes. On the UI thread, it pumps the UI's events between waits, so that the progress dialog stays<br/>
+   /// responsive during the synchronous wait.
+   /// </summary>
    internal void KeepUIResponsiveUntilTaskIsDone(Task task)
    {
-      while(!task.IsCompleted)
-      {
-         if(_dispatcher.CurrentThreadIsUIThread())
-            _dispatcher.PumpEventsToKeepUIResponsive();
-         else
-            Thread.Sleep(50);
-      }
+      //todo: (Magnus, 2026-12-07) the real fix: callers on the UI thread await RunIndeterminateAsync rather than call the synchronous
+      //   RunIndeterminate, so that nothing waits on the UI thread at all. Pumping inside a synchronous wait re-enters the UI: a click handler can
+      //   run in the middle of the operation waiting here, such as one that starts a second load.
+      if(_dispatcher.CurrentThreadIsUIThread())
+         while(!TheTaskIsDoneWithin(HowLongTheUIThreadWaitsBetweenPumps)) _dispatcher.PumpEventsToKeepUIResponsive();
+      else
+         WaitForTheTask();
+
+      bool TheTaskIsDoneWithin(TimeSpan atMost) => ((IAsyncResult)task).AsyncWaitHandle.WaitOne(atMost);
+      void WaitForTheTask() => ((IAsyncResult)task).AsyncWaitHandle.WaitOne();
    }
 
    public void Dispose()

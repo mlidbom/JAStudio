@@ -14,8 +14,8 @@ public class When_working_with_a_KanjiNote : SpecificationStartingWithAnEmptyCol
 
       public given_a_newly_created_kanji() => _kanji = CreateKanji("漢", "Chinese character", "カン", "");
 
-      [XF] public void the_question_is_set() => _kanji.GetQuestion().Must().Be("漢");
-      [XF] public void the_answer_is_set() => _kanji.GetAnswer().Must().Be("Chinese character");
+      [XF] public void the_question_is_set() => _kanji.QuestionText.Must().Be("漢");
+      [XF] public void the_answer_is_set() => _kanji.AnswerText.Must().Be("Chinese character");
       [XF] public void it_has_an_id() => _kanji.Id.Must().NotBeNull();
    }
 
@@ -25,7 +25,7 @@ public class When_working_with_a_KanjiNote : SpecificationStartingWithAnEmptyCol
 
       public given_a_kanji_whose_radicals_are_set_to_itself_water_and_mouth()
       {
-         _kanji = new KanjiNote(NoteServices, "漢");
+         _kanji = AKanjiOutsideTheCollection("漢");
          _kanji.Radicals.Set(["漢", "水", "口"]);
       }
 

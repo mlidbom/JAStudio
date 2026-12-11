@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
+using Compze.SystemCE;
 using Compze.xUnitBDD;
 using JAStudio.Core.Batches;
 using JAStudio.Core.Configuration;
@@ -25,8 +25,8 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_a_parsing_case_is_shown_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<SentenceNote> _sentenceReference;
-   SentenceNote _sentence => _sentenceReference.Current;
+   readonly INoteReference<SentenceNote> _sentenceReference;
+   SentenceNote Sentence => _sentenceReference.Current;
    readonly SentenceEditorSectionViewModel _editor;
 
    /// <summary>The sentence's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
@@ -37,12 +37,12 @@ public class When_a_parsing_case_is_shown_in_the_workspace : SpecificationUsingA
       CreateVocab("走る", "to-run", "はしる");
       CreateVocab("ている", "is-doing", "ている");
       _sentenceReference = CreateSentence("毎日走っている").Reference();
-      _sentence.Edit(it =>
+      Sentence.Edit(it =>
       {
          it.MarkAsAParsingCase();
          it.NameTheParsingCase("the progressive");
       });
-      _editor = Edit<SentenceEditorSectionViewModel>(_sentence);
+      _editor = Edit<SentenceEditorSectionViewModel>(Sentence);
    }
 
    SentencePageViewModel Page => Workspace.SelectedTab?.NotePage as SentencePageViewModel ?? throw new InvalidOperationException("The workspace shows no sentence's page.");
@@ -58,9 +58,9 @@ public class When_a_parsing_case_is_shown_in_the_workspace : SpecificationUsingA
 
    /// <summary>The labels of the items of the "Parsing case" submenu of the sentence's menu, without their keys.</summary>
    string[] TheParsingCaseMenu =>
-      [.. new SentenceNoteMenus(GetService<Core.TemporaryServiceCollection>()).BuildNoteActionsMenuSpec("Sentence", _sentence)
-                                                                              .Children.Single(it => it.Name.EndsWith("Parsing case", StringComparison.Ordinal))
-                                                                              .Children.Select(it => it.Name[(it.Name.IndexOf(' ') + 1)..])];
+      [.. new SentenceNoteMenus(GetService<Core.TemporaryServiceLocator>()).BuildNoteActionsMenuSpec("Sentence", Sentence)
+                                                                              .Children.Single(it => it.Name.EndsWithOrdinal("Parsing case"))
+                                                                              .Children.Select(it => it.Name[(it.Name.IndexOfOrdinal(' ') + 1)..])];
 
    TextFieldEditorViewModel EditorField(string label) => TheEditor.ParsingCase.Fields.Single(it => it.Label == label);
 
@@ -82,7 +82,7 @@ public class When_a_parsing_case_is_shown_in_the_workspace : SpecificationUsingA
    {
       public after_the_verdict_verified_is_chosen_on_the_page() => Choose(Verdict.Verified);
 
-      [XF] public void the_cases_displayed_vocab_are_verified() => _sentence.ParsingCase!.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Verified);
+      [XF] public void the_cases_displayed_vocab_are_verified() => Sentence.ParsingCase!.VerdictOnTheDisplayedVocab.Must().Be(Verdict.Verified);
       [XF] public void the_page_made_anew_shows_verified_as_chosen() => TheVerdictChosen.Must().Be("verified");
    }
 
@@ -90,7 +90,7 @@ public class When_a_parsing_case_is_shown_in_the_workspace : SpecificationUsingA
    {
       public after_a_why_is_typed_in_the_editor() => EditorField("Why").Text = "ている was matched as て and いる";
 
-      [XF] public void the_case_has_the_why() => _sentence.ParsingCase!.Why.Must().Be("ている was matched as て and いる");
+      [XF] public void the_case_has_the_why() => Sentence.ParsingCase!.Why.Must().Be("ている was matched as て and いる");
       [XF] public void the_page_made_anew_shows_the_why() => TheCase.Why.Must().Be("ている was matched as て and いる");
    }
 
@@ -133,7 +133,7 @@ public class When_a_parsing_case_is_shown_in_the_workspace : SpecificationUsingA
 
    public class after_it_stops_being_a_parsing_case : When_a_parsing_case_is_shown_in_the_workspace
    {
-      public after_it_stops_being_a_parsing_case() => _sentence.Edit(it => it.StopBeingAParsingCase());
+      public after_it_stops_being_a_parsing_case() => Sentence.Edit(it => it.StopBeingAParsingCase());
 
       [XF] public void the_page_has_no_parsing_case_section() => Page.IsAParsingCase.Must().BeFalse();
       [XF] public void the_editor_no_longer_shows_a_parsing_cases_name_and_why() => TheEditor.ParsingCase.IsAParsingCase.Must().BeFalse();
@@ -143,7 +143,7 @@ public class When_a_parsing_case_is_shown_in_the_workspace : SpecificationUsingA
       {
          public and_is_then_marked_as_one_on_the_page() => Page.MarkAsAParsingCaseCommand.Execute(null);
 
-         [XF] public void it_is_a_parsing_case_again() => _sentence.ParsingCase.Must().NotBeNull();
+         [XF] public void it_is_a_parsing_case_again() => Sentence.ParsingCase.Must().NotBeNull();
          [XF] public void the_page_has_a_parsing_case_section_again() => Page.IsAParsingCase.Must().BeTrue();
          [XF] public void nobody_has_named_the_new_case() => TheCase.IsNamed.Must().BeFalse();
       }

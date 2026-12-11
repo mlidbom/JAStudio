@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Frozen;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -9,6 +11,7 @@ using Compze.Abstractions;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Extensions.Hosting;
+using Compze.Threading.Tasks;
 using JAStudio.Core;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.SysUtils;
@@ -52,7 +55,7 @@ public class CardServer
    /// <see cref="System.Net.Http.HttpClient"/> waits about 2 seconds for that connection to be refused before trying the IPv4 one: 2 seconds<br/>
    /// for every connection, which the CardServer's specifications spent in each of them.
    /// </remarks>
-   public string BaseUrl => $"http://127.0.0.1:{Port}";
+   public Uri BaseUrl => new($"http://127.0.0.1:{Port}");
 
    /// <summary>
    /// Starts the Kestrel web server on a port the system picks, which <see cref="Port"/> then gives: whoever calls the server is told the port, as<br/>
@@ -105,7 +108,7 @@ public class CardServer
             context.Response.Headers["Content-Security-Policy"] = "frame-ancestors *";
             return Task.CompletedTask;
          });
-         await next();
+         await next().caf();
       });
 
       _app.MapRazorComponents<Components.App>()
@@ -144,23 +147,25 @@ public class CardServer
          var attachment = index.TryGetByOriginalFileName(name)
                        ?? throw new InvalidOperationException($"No media file found for: {name}");
 
-         var contentType = Path.GetExtension(attachment.FilePath).ToLowerInvariant() switch
-         {
-            ".mp3" => "audio/mpeg",
-            ".ogg" => "audio/ogg",
-            ".wav" => "audio/wav",
-            ".m4a" => "audio/mp4",
-            ".jpg" or ".jpeg" => "image/jpeg",
-            ".png" => "image/png",
-            ".gif" => "image/gif",
-            ".webp" => "image/webp",
-            ".svg" => "image/svg+xml",
-            _ => "application/octet-stream"
-         };
-
+         var contentType = MediaContentTypesByExtension.GetValueOrDefault(Path.GetExtension(attachment.FilePath), "application/octet-stream");
          return Results.File(attachment.FilePath, contentType, enableRangeProcessing: true);
       });
    }
+
+   /// <summary>The content type the media endpoint serves a file with, by its name's extension, whatever its case. A file of any other extension is served as <c>application/octet-stream</c>.</summary>
+   static readonly FrozenDictionary<string, string> MediaContentTypesByExtension = new Dictionary<string, string>
+   {
+      [".mp3"] = "audio/mpeg",
+      [".ogg"] = "audio/ogg",
+      [".wav"] = "audio/wav",
+      [".m4a"] = "audio/mp4",
+      [".jpg"] = "image/jpeg",
+      [".jpeg"] = "image/jpeg",
+      [".png"] = "image/png",
+      [".gif"] = "image/gif",
+      [".webp"] = "image/webp",
+      [".svg"] = "image/svg+xml",
+   }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
    void ConfigureOpenInBrowserEndpoint(WebApplication app)
    {
@@ -168,8 +173,10 @@ public class CardServer
       // Called by card.js on Shift+Click on a NoteLink.
       app.MapGet("/api/open-in-browser/{noteType}/{noteId}", (string noteType, string noteId) =>
       {
-         var url = $"{BaseUrl}/card/{noteType}/back?NoteId={noteId}";
-         Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+         //refactor: the note page's path is CardServerUrl.NotePagePath's, written out again here because this endpoint has the note's type and id,
+         //   not the note. One method in CardServerUrl, given the type and the id, should build the path for both.
+         var url = new Uri(BaseUrl, $"/card/{noteType}/back?NoteId={noteId}");
+         Process.Start(new ProcessStartInfo(url.AbsoluteUri) { UseShellExecute = true });
          return Results.Ok();
       });
    }
@@ -204,8 +211,8 @@ public class CardServer
       if(_app != null)
       {
          using var waitingForTheOpenConnections = new CancellationTokenSource(HowLongOpenConnectionsAreWaitedFor);
-         await _app.StopAsync(waitingForTheOpenConnections.Token);
-         await _app.DisposeAsync();
+         await _app.StopAsync(waitingForTheOpenConnections.Token).caf();
+         await _app.DisposeAsync().caf();
          _app = null;
          Console.WriteLine("[CardServer] Stopped");
       }

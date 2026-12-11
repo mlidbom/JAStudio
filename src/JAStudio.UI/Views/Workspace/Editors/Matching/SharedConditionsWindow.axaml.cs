@@ -15,7 +15,7 @@ namespace JAStudio.UI.Views.Workspace.Editors.Matching;
 /// </summary>
 partial class SharedConditionsWindow : Window
 {
-   readonly TemporaryServiceCollection _services;
+   readonly TemporaryServiceLocator _services;
    readonly SharedConditionsWindowViewModel _viewModel;
 
 #pragma warning disable CS8618 // For the XAML designer, which needs no view model.
@@ -23,7 +23,7 @@ partial class SharedConditionsWindow : Window
    public SharedConditionsWindow() => InitializeComponent();
 #pragma warning restore CS8618
 
-   SharedConditionsWindow(TemporaryServiceCollection services)
+   SharedConditionsWindow(TemporaryServiceLocator services)
    {
       _services = services;
       DataContext = _viewModel = new SharedConditionsWindowViewModel(services, WorkspaceWindow.ShowNoteList);
@@ -34,7 +34,7 @@ partial class SharedConditionsWindow : Window
    }
 
    /// <summary>Opens the window where it was last, as from the workspace's main menu, and returns it.</summary>
-   internal static SharedConditionsWindow Open(TemporaryServiceCollection services) => new SharedConditionsWindow(services).ShowWhereItWasLast(services);
+   internal static SharedConditionsWindow Open(TemporaryServiceLocator services) => new SharedConditionsWindow(services).ShowWhereItWasLast(services);
 
    void OnKeyDownInTheList(object? sender, KeyEventArgs e)
    {

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Unicode;
+using Compze.SystemCE;
 
 namespace JAStudio.Core.Reservoir.Sources.Subtitles;
 
@@ -28,7 +29,7 @@ public sealed partial class SubtitleFile
    public string Name { get; }
 
    /// <summary>Whether <paramref name="fileName"/> names a subtitle file of a format this reads.</summary>
-   public static bool IsOne(string fileName) => Extensions.Contains(Path.GetExtension(fileName).ToLowerInvariant());
+   public static bool IsOne(string fileName) => Extensions.Contains(Path.GetExtension(fileName), StringComparer.OrdinalIgnoreCase);
 
    /// <summary>The sentences the file shows, each line that's Japanese, read as they're enumerated.</summary>
    public IEnumerable<SourceSentence> Sentences() => ShownLines().Select(SentenceOrNone).OfType<SourceSentence>();
@@ -37,7 +38,7 @@ public sealed partial class SubtitleFile
    SourceSentence? SentenceOrNone(ShownLine line) =>
       ReservoirSentenceText.CleanedFrom(line.Text) is {} text ? new SourceSentence(text, $"{Name} {line.StartTime}", Translation: null, AudioFile: null, ImageFile: null) : null;
 
-   IEnumerable<ShownLine> ShownLines() => Path.GetExtension(Name).ToLowerInvariant() == ".srt" ? SrtLines() : AssLines();
+   IEnumerable<ShownLine> ShownLines() => Path.GetExtension(Name).EqualsOrdinalIgnoreCase(".srt") ? SrtLines() : AssLines();
 
    /// <summary>An .srt file's blocks: a number, a row with the times, such as <c>00:01:02,345 --> 00:01:04,000</c>, and the rows of text.</summary>
    IEnumerable<ShownLine> SrtLines()
@@ -46,9 +47,9 @@ public sealed partial class SubtitleFile
       var rows = new List<string>();
       foreach(var row in _text.Split('\n').Select(it => it.Trim()).Append(""))
       {
-         if(row.Contains("-->", StringComparison.Ordinal))
+         if(row.ContainsOrdinal("-->"))
          {
-            startTime = row[..row.IndexOf("-->", StringComparison.Ordinal)].Trim();
+            startTime = row[..row.IndexOfOrdinal("-->")].Trim();
          } else if(row.Length == 0)
          {
             if(startTime is not null && rows.Count > 0) yield return new ShownLine(startTime, string.Join(" ", rows));
@@ -64,7 +65,7 @@ public sealed partial class SubtitleFile
    /// <summary>An .ass or .ssa file's <c>Dialogue:</c> rows, whose tenth comma-separated field, the last, is the text, and the second the start time.</summary>
    IEnumerable<ShownLine> AssLines() =>
       _text.Split('\n')
-           .Where(it => it.StartsWith("Dialogue:", StringComparison.Ordinal))
+           .Where(it => it.StartsWithOrdinal("Dialogue:"))
            .Select(it => it.Split(',', 10))
            .Where(it => it.Length == 10)
            .Select(it => new ShownLine(it[1].Trim(), it[9]));

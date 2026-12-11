@@ -14,7 +14,9 @@ namespace JAStudio.Core.LanguageServices.MeCab;
 /// It used to read with IPADIC, which MeCab.DotNet's package comes with (<see cref="TheBundledIpadic"/>), and which hasn't changed since 2007.<br/>
 /// See <c>dev_docs/todo/switching-to-unidic.md</c>.
 /// </remarks>
+#pragma warning disable CA1711 // "Dictionary" is the domain's word here: a dictionary MeCab reads with, not a .NET dictionary, as Magnus decided for JAStudio's collections of notes (2026-12-09).
 public sealed class TokenizerDictionary
+#pragma warning restore CA1711
 {
    readonly MeCabTaggerPool _taggers;
 

@@ -4,14 +4,14 @@ using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Compze.Internals.Logging;
-using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
+using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
-/// <summary>Task progress runner that shows live progress in the UI.</summary>
-class VisibleTaskRunner(ScopeProgressPresenter presenter, bool allowCancel) : ITaskProgressRunner
+/// <summary>Task progress runner that shows live progress in the UI: in the panel of its <paramref name="scope"/> in the progress dialog.</summary>
+class VisibleTaskRunner(DialogProgressPresenter dialog, TaskProgressScopeViewModel scope, bool allowCancel) : ITaskProgressRunner
 {
-   readonly ScopeProgressPresenter _presenter = presenter;
+   readonly ScopeProgressPresenter _presenter = dialog.CreateScopePresenter(scope, allowCancel);
    readonly bool _allowCancel = allowCancel;
 
    public TResult RunIndeterminate<TResult>(string message, Func<TResult> action)
@@ -19,7 +19,7 @@ class VisibleTaskRunner(ScopeProgressPresenter presenter, bool allowCancel) : IT
       using var _ = this.Log().Info().ExecutionTime(message);
       _presenter.ShowSpinnerForTaskNamed(message);
 
-      var task = TaskCE.RunAsync(action);
+      var task = Task.RunOnThreadPoolAsync(action);
       _presenter.KeepUIResponsiveUntilTaskIsDone(task);
       return task.Result;
    }
@@ -28,10 +28,10 @@ class VisibleTaskRunner(ScopeProgressPresenter presenter, bool allowCancel) : IT
    {
       using var _ = this.Log().Info().ExecutionTime(message);
       _presenter.ShowSpinnerForTaskNamed(message);
-      return await TaskCE.RunAsync(action);
+      return await Task.RunOnThreadPoolAsync(action).caf();
    }
 
-   public List<TOutput> RunBatch<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
+   public IReadOnlyList<TOutput> RunBatch<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads)
    {
       var totalItems = items.Count;
       var results = new TOutput[totalItems];
@@ -77,8 +77,8 @@ class VisibleTaskRunner(ScopeProgressPresenter presenter, bool allowCancel) : IT
       return [..results];
    }
 
-   public async Task<List<TOutput>> RunBatchAsync<TInput, TOutput>(List<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
-      await TaskCE.RunAsync(() => RunBatch(items, processItem, message, threads));
+   public async Task<IReadOnlyList<TOutput>> RunBatchAsync<TInput, TOutput>(IReadOnlyList<TInput> items, Func<TInput, TOutput> processItem, string message, ThreadCount threads) =>
+      await Task.RunOnThreadPoolAsync(() => RunBatch(items, processItem, message, threads)).caf();
 
    public void Dispose() => _presenter.Dispose();
 }

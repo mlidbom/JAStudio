@@ -1,7 +1,7 @@
 namespace JAStudio.Core.Reservoir.Picking;
 
 /// <summary>What a feature of reservoir sentences is about (<see cref="SentenceFeatures"/>).</summary>
-public enum SentenceFeatureKind : byte
+public enum SentenceFeatureKind
 {
    /// <summary>A vocab's match: a sentence the vocab matches.</summary>
    Vocab,

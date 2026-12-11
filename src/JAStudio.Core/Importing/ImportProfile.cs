@@ -26,7 +26,7 @@ public class ImportProfile
    public SentenceFieldMapping FieldMapping { get; set; } = new();
 
    /// <summary>Tags every imported sentence gets, such as <c>source::immersion_kit</c>, besides the tags the raw note already has.</summary>
-   public List<string> TagsToAdd { get; set; } = [];
+   public IReadOnlyList<string> TagsToAdd { get; set; } = [];
 
    /// <summary>The folder of the media layer, relative to its root, that the audio of <see cref="SentenceFieldMapping.Audio"/> is stored in.</summary>
    public string AudioFolder { get; set; } = "";

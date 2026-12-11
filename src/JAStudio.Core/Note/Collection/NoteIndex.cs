@@ -38,7 +38,7 @@ sealed class NoteIndex<TNote, TKey>
    /// godan check does (<see cref="LanguageServices.Parsing.Tokenizing.PreProcessingStage.WordInfo"/>), and the order a sentence's parsing result<br/>
    /// stores the vocab matched to one form in. The id order is the order the corpus's notes load in, which the corpus was built with.
    /// </remarks>
-   public List<TNote> NotesWith(TKey key)
+   public IReadOnlyList<TNote> NotesWith(TKey key)
    {
       List<TNote> notes = [.. _index.Value.Lookup(key).Select(it => it.Current)];
       if(notes.Count > 1) notes.Sort(InTheOrderOfTheirIds);

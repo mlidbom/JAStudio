@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.KanjiReadings;
@@ -21,9 +20,9 @@ namespace JAStudio.Mcp.Specifications.Tools.Editing;
 /// <summary>The vocab 行った, with the reading いいた and the answer "went", and the sentence 会いに行った, which contains it, with no answer.</summary>
 public class When_editing_a_note : McpServerSpecification
 {
-   protected readonly ITaggregateReference<VocabNote> VocabReference;
+   protected INoteReference<VocabNote> VocabReference { get; }
    protected VocabNote Vocab => VocabReference.Current;
-   protected readonly ITaggregateReference<SentenceNote> SentenceReference;
+   protected INoteReference<SentenceNote> SentenceReference { get; }
    protected SentenceNote Sentence => SentenceReference.Current;
 
    public When_editing_a_note()
@@ -40,7 +39,7 @@ public class When_editing_a_note : McpServerSpecification
    /// <summary>The vocab as its file holds it.</summary>
    protected VocabNote VocabStored() => GetService<NoteSerializer>().DeserializeVocab(TheStoredFileOf(Vocab));
 
-   protected List<ParsedMatch> TheSentencesParsedWords() => [.. Sentence.GetParsingResult().ParsedWords];
+   protected IReadOnlyList<ParsedMatch> TheSentencesParsedWords() => [.. Sentence.ParsingResult.ParsedWords];
 
    public class of_a_vocab_writing_its_readings_its_answer_and_its_yield_last_token_rule : When_editing_a_note
    {
@@ -59,7 +58,7 @@ public class When_editing_a_note : McpServerSpecification
       [XF] public void the_edit_reports_the_readings_before() => _edit.Changes[0].Before.Must().Satisfy(it => JsonNode.DeepEquals(it, new JsonArray("いいた")));
       [XF] public void the_edit_reports_the_readings_after() => _edit.Changes[0].After.Must().Satisfy(it => JsonNode.DeepEquals(it, new JsonArray("いった", "おこなった")));
       [XF] public void the_edit_reports_the_yield_last_token_rule_before_as_unset() => _edit.Changes[2].Before.Must().Satisfy(it => JsonNode.DeepEquals(it, JsonValue.Create("unset")));
-      [XF] public void the_vocab_has_the_readings() => Vocab.GetReadings().Must().SequenceEqual(["いった", "おこなった"]);
+      [XF] public void the_vocab_has_the_readings() => Vocab.Readings.Must().SequenceEqual(["いった", "おこなった"]);
       [XF] public void the_vocab_has_the_answer() => Vocab.CorpusAnswer.Must().Be("went/left");
       [XF] public void the_vocab_requires_yielding_its_last_token() => Vocab.MatchingConfiguration.RequiresForbids.YieldLastToken.Choice.Must().Be(RequireForbidChoice.Required);
       [XF] public void the_vocab_is_saved_with_the_answer() => VocabStored().CorpusAnswer.Must().Be("went/left");
@@ -77,7 +76,7 @@ public class When_editing_a_note : McpServerSpecification
 
    public class of_a_vocab_making_it_a_poison_word : When_editing_a_note
    {
-      readonly List<ParsedMatch> _theSentencesParsedWordsBefore;
+      readonly IReadOnlyList<ParsedMatch> _theSentencesParsedWordsBefore;
 
       public of_a_vocab_making_it_a_poison_word()
       {
@@ -107,21 +106,21 @@ public class When_editing_a_note : McpServerSpecification
 
    public class of_a_kanji_writing_its_on_readings_in_katakana : When_editing_a_note
    {
-      readonly ITaggregateReference<KanjiNote> _kanjiReference;
-      KanjiNote _kanji => _kanjiReference.Current;
+      readonly INoteReference<KanjiNote> _kanjiReference;
+      KanjiNote Kanji => _kanjiReference.Current;
       readonly NoteEdit _edit;
 
       public of_a_kanji_writing_its_on_readings_in_katakana()
       {
          _kanjiReference = CreateKanji("行", "go", "コウ", "い").Reference();
-         _edit = ResultOf<NoteEdit>(Edit(_kanji, new JsonObject
+         _edit = ResultOf<NoteEdit>(Edit(Kanji, new JsonObject
          {
             ["Readings.On"] = new JsonArray(new JsonObject { ["kana"] = "ギョウ", ["isPrimary"] = true }, new JsonObject { ["kana"] = "コウ", ["isPrimary"] = false })
          }));
       }
 
       [XF] public void the_edit_names_the_kanji() => _edit.Note.Must().Be("行");
-      [XF] public void the_kanji_has_the_on_readings_in_hiragana_in_the_order_given_each_primary_or_not() => _kanji.Readings.On.All().Must().SequenceEqual([new KanjiReading("ぎょう", true), new KanjiReading("こう", false)]);
+      [XF] public void the_kanji_has_the_on_readings_in_hiragana_in_the_order_given_each_primary_or_not() => Kanji.Readings.On.All().Must().SequenceEqual([new KanjiReading("ぎょう", true), new KanjiReading("こう", false)]);
       [XF] public void no_sentences_are_reparsed() => _edit.SentencesReparsed.Must().BeFalse();
    }
 
@@ -138,8 +137,8 @@ public class When_editing_a_note : McpServerSpecification
    /// <summary>Another vocab, 行く, with the answer "to go".</summary>
    public class of_a_vocab_writing_its_synonyms : When_editing_a_note
    {
-      readonly ITaggregateReference<VocabNote> _synonymReference;
-      VocabNote _synonym => _synonymReference.Current;
+      readonly INoteReference<VocabNote> _synonymReference;
+      VocabNote Synonym => _synonymReference.Current;
       readonly NoteEdit _edit;
 
       public of_a_vocab_writing_its_synonyms()
@@ -149,7 +148,7 @@ public class When_editing_a_note : McpServerSpecification
       }
 
       [XF] public void the_vocab_has_the_synonym() => Vocab.RelatedNotes.Synonyms.Words.Must().SequenceEqual([new WordReference("行く")]);
-      [XF] public void the_synonym_has_the_vocab_as_its_synonym_too_as_when_a_person_adds_it() => _synonym.RelatedNotes.Synonyms.Words.Must().SequenceEqual([new WordReference("行った")]);
+      [XF] public void the_synonym_has_the_vocab_as_its_synonym_too_as_when_a_person_adds_it() => Synonym.RelatedNotes.Synonyms.Words.Must().SequenceEqual([new WordReference("行った")]);
 
       [XF] public void the_edit_reports_the_synonyms_after_by_their_names() =>
          _edit.Changes.Single().After.Must().Satisfy(it => JsonNode.DeepEquals(it, new JsonArray("行く")));
@@ -158,8 +157,8 @@ public class When_editing_a_note : McpServerSpecification
    /// <summary>Another vocab, 往った, with the answer "gone".</summary>
    public class of_a_vocab_writing_its_perfect_synonyms : When_editing_a_note
    {
-      readonly ITaggregateReference<VocabNote> _perfectSynonymReference;
-      VocabNote _perfectSynonym => _perfectSynonymReference.Current;
+      readonly INoteReference<VocabNote> _perfectSynonymReference;
+      VocabNote PerfectSynonym => _perfectSynonymReference.Current;
       readonly NoteEdit _edit;
 
       public of_a_vocab_writing_its_perfect_synonyms()
@@ -168,13 +167,13 @@ public class When_editing_a_note : McpServerSpecification
          _edit = ResultOf<NoteEdit>(Edit(new JsonObject { ["RelatedVocab.PerfectSynonyms"] = new JsonArray("往った") }));
       }
 
-      [XF] public void the_perfect_synonym_gets_the_vocabs_answer() => _perfectSynonym.GetAnswer().Must().Be("went");
+      [XF] public void the_perfect_synonym_gets_the_vocabs_answer() => PerfectSynonym.AnswerText.Must().Be("went");
       [XF] public void the_edit_reports_the_synonyms_too_since_adding_a_perfect_synonym_adds_a_synonym() => _edit.Changes.Select(it => it.Field).Must().SequenceEqual(["RelatedVocab.Synonyms", "RelatedVocab.PerfectSynonyms"]);
    }
 
    public class of_a_sentence_marking_the_vocab_an_incorrect_match : When_editing_a_note
    {
-      readonly List<ParsedMatch> _theSentencesParsedWordsBefore;
+      readonly IReadOnlyList<ParsedMatch> _theSentencesParsedWordsBefore;
       readonly NoteEdit _edit;
 
       public of_a_sentence_marking_the_vocab_an_incorrect_match()

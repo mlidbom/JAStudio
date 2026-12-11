@@ -70,18 +70,18 @@ public class VocabNoteSentences
       return _counts;
    }
 
-   public List<SentenceNote> Studying()
+   public IReadOnlyList<SentenceNote> Studying()
    {
       return All().Where(it => it.IsStudying()).ToList();
    }
 
-   public List<SentenceNote> All() => Vocab.Services.Collection.Sentences.WithVocab(Vocab);
+   public IReadOnlyList<SentenceNote> All() => Vocab.Services.Collection.Sentences.WithVocab(Vocab);
 
-   public List<SentenceNote> MarkedIncorrectIn() => Vocab.Services.Collection.Sentences.WithVocabMarkedIncorrect(Vocab);
+   public IReadOnlyList<SentenceNote> MarkedIncorrectIn() => Vocab.Services.Collection.Sentences.WithVocabMarkedIncorrect(Vocab);
 
-   public List<SentenceNote> WithOwnedForm() => Vocab.Services.Collection.Sentences.WithVocabOwnedForm(Vocab);
+   public IReadOnlyList<SentenceNote> WithOwnedForm() => Vocab.Services.Collection.Sentences.WithVocabOwnedForm(Vocab);
 
-   public List<SentenceNote> WithPrimaryForm() => Vocab.Services.Collection.Sentences.WithForm(Vocab.GetQuestion());
+   public IReadOnlyList<SentenceNote> WithPrimaryForm() => Vocab.Services.Collection.Sentences.WithForm(Vocab.QuestionText);
 
-   public List<SentenceNote> Highlighted() => Vocab.Services.Collection.Sentences.WithHighlightedVocab(Vocab.GetQuestion());
+   public IReadOnlyList<SentenceNote> Highlighted() => Vocab.Services.Collection.Sentences.WithHighlightedVocab(Vocab.QuestionText);
 }

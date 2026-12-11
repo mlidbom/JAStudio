@@ -1,6 +1,5 @@
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.UI.Controls.NoteFields;
@@ -13,8 +12,8 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs;
 
 public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<KanjiNote> _kanjiReference;
-   KanjiNote _kanji => _kanjiReference.Current;
+   readonly INoteReference<KanjiNote> _kanjiReference;
+   KanjiNote Kanji => _kanjiReference.Current;
    readonly KanjiEditorSectionViewModel _editor;
 
    /// <summary>The kanji's editor section, once it has caught up (<see cref="SpecificationUsingAWorkspace.OnceCaughtUp{TViewModel}"/>).</summary>
@@ -23,7 +22,7 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
    protected When_editing_a_kanji_in_the_workspace()
    {
       _kanjiReference = CreateKanji("走", "run", "", "はし").Reference();
-      _editor = Edit<KanjiEditorSectionViewModel>(_kanji);
+      _editor = Edit<KanjiEditorSectionViewModel>(Kanji);
    }
 
    KanjiReadingListEditorViewModel ReadingsEditor(string label) => TheEditor.Readings.Single(it => it.Label == label);
@@ -36,8 +35,8 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
          ReadingsEditor("On").AddCommand.Execute(null);
       }
 
-      [XF] public void the_kanji_stores_it_in_hiragana() => _kanji.Readings.On.AllKana().Must().SequenceEqual(["そう"]);
-      [XF] public void the_kanji_stores_it_as_secondary() => _kanji.Readings.On.PrimaryKana().Must().BeEmpty();
+      [XF] public void the_kanji_stores_it_in_hiragana() => Kanji.Readings.On.AllKana().Must().SequenceEqual(["そう"]);
+      [XF] public void the_kanji_stores_it_as_secondary() => Kanji.Readings.On.PrimaryKana().Must().BeEmpty();
       [XF] public void the_editor_shows_it_in_hiragana() => ReadingsEditor("On").Items.Select(it => it.Kana).Must().SequenceEqual(["そう"]);
       [XF] public void the_box_for_adding_a_reading_is_emptied() => ReadingsEditor("On").NewReading.Must().Be("");
 
@@ -45,7 +44,7 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
       {
          public and_then_checking_it_as_primary() => ReadingsEditor("On").Items.Single().IsPrimary = true;
 
-         [XF] public void the_kanji_stores_it_as_primary() => _kanji.Readings.On.PrimaryKana().Must().SequenceEqual(["そう"]);
+         [XF] public void the_kanji_stores_it_as_primary() => Kanji.Readings.On.PrimaryKana().Must().SequenceEqual(["そう"]);
       }
    }
 
@@ -53,7 +52,7 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
    {
       public after_removing_its_kun_reading() => ReadingsEditor("Kun").Items.Single().RemoveCommand.Execute(null);
 
-      [XF] public void the_kanji_has_no_kun_readings() => _kanji.Readings.Kun.AllKana().Must().BeEmpty();
+      [XF] public void the_kanji_has_no_kun_readings() => Kanji.Readings.Kun.AllKana().Must().BeEmpty();
       [XF] public void the_editor_shows_no_kun_readings() => ReadingsEditor("Kun").Items.Must().BeEmpty();
    }
 
@@ -69,7 +68,7 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
       {
          public and_adding_it() => ListEditor("Radicals").AddCommand.Execute(null);
 
-         [XF] public void the_kanji_has_the_radical_土() => _kanji.Radicals.All.Must().SequenceEqual(["土"]);
+         [XF] public void the_kanji_has_the_radical_土() => Kanji.Radicals.All.Must().SequenceEqual(["土"]);
          [XF] public void the_editor_shows_土_as_a_chip() => ListEditor("Radicals").Items.Select(it => it.Kanji).Must().SequenceEqual(["土"]);
          [XF] public void the_box_for_adding_a_kanji_is_emptied() => ListEditor("Radicals").NewKanji.Must().Be("");
 
@@ -84,7 +83,7 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
          {
             public and_removing_its_chip() => ListEditor("Radicals").Items.Single().RemoveCommand.Execute(null);
 
-            [XF] public void the_kanji_has_no_radicals() => _kanji.Radicals.All.Must().BeEmpty();
+            [XF] public void the_kanji_has_no_radicals() => Kanji.Radicals.All.Must().BeEmpty();
             [XF] public void the_editor_shows_no_chips() => ListEditor("Radicals").Items.Must().BeEmpty();
          }
       }
@@ -106,8 +105,8 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
 
    public class after_adding_歩_in_the_similar_meaning_box : When_editing_a_kanji_in_the_workspace
    {
-      readonly ITaggregateReference<KanjiNote> _walkReference;
-      KanjiNote _walk => _walkReference.Current;
+      readonly INoteReference<KanjiNote> _walkReference;
+      KanjiNote Walk => _walkReference.Current;
 
       public after_adding_歩_in_the_similar_meaning_box()
       {
@@ -116,8 +115,8 @@ public class When_editing_a_kanji_in_the_workspace : SpecificationUsingAWorkspac
          ListEditor("Similar meaning").AddCommand.Execute(null);
       }
 
-      [XF] public void the_kanji_has_歩_as_a_kanji_with_a_similar_meaning() => _kanji.SimilarMeaning.Kanji.Must().SequenceEqual(["歩"]);
-      [XF] public void 歩_has_the_kanji_as_a_kanji_with_a_similar_meaning() => _walk.SimilarMeaning.Kanji.Must().SequenceEqual(["走"]);
+      [XF] public void the_kanji_has_歩_as_a_kanji_with_a_similar_meaning() => Kanji.SimilarMeaning.Kanji.Must().SequenceEqual(["歩"]);
+      [XF] public void 歩_has_the_kanji_as_a_kanji_with_a_similar_meaning() => Walk.SimilarMeaning.Kanji.Must().SequenceEqual(["走"]);
 
       public class and_typing_歩_again : after_adding_歩_in_the_similar_meaning_box
       {

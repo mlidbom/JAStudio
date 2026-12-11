@@ -23,6 +23,9 @@
 - **A domain tevent says what happened in the domain,** and is also the `PropertyUpdated` tevent it causes:
   `IVocabTevent.Question.Renamed`. This domain is mostly edits of values, so most tevents are `PropertyUpdated` only, and
   honestly so. The tevents aren't stored, so a domain tevent can be added the day something needs it.
+- **Each `PropertyUpdated` level is itself a tevent** (Magnus, 2026-12-03), **which extends the level above it:**
+  `INoteTevent.PropertyUpdated` is every property update of every note, `IVocabTevent.PropertyUpdated` every one of a
+  vocab, its parts' included, and `IVocabTevent.Question.PropertyUpdated` every one of a vocab's question.
 
 So a subscriber says exactly what it follows:
 
@@ -38,6 +41,9 @@ handle.ForTevent((IVocabTevent.Question.Renamed it, ITaggregateStoreUpdater note
 
 //A vocab's mnemonic, and nothing else about it.
 observe.ForTevent((IVocabTevent.PropertyUpdated.Mnemonic it) => ...);
+
+//Any property of any note updated: what a view that shows notes follows.
+observe.ForTevent((INoteTevent.PropertyUpdated it) => ...);
 ```
 
 ## The vocab's tevents so far
@@ -75,15 +81,47 @@ IVocabTevent : INoteTevent
 
 ## How the `PropertyUpdated` levels are written
 
-As on Compze's event-naming page, `IUserEvent.IProfile.IPropertyUpdated.IName`, with two differences that naming nested
-tevents without an `I` brings:
+As on Compze's tevent-naming page, `IUserTevent.IProfile.IPropertyUpdated.IName`: nested interfaces, each extending the
+interface it is nested in, and named without an `I`.
 
-- **`PropertyUpdated` is a static class, as in Compze's sample,** not an interface. As an interface, `Text : PropertyUpdated`
-  would inherit its own name, and its property `Text` would hide it (CS0108).
+```csharp
+public interface IVocabTevent : INoteTevent
+{
+   public new interface PropertyUpdated : IVocabTevent, INoteTevent.PropertyUpdated
+   {
+      public interface Mnemonic : PropertyUpdated { new string Mnemonic { get; } }
+   }
+
+   public interface Question : IVocabTevent
+   {
+      public new interface PropertyUpdated : Question, IVocabTevent.PropertyUpdated
+      {
+         public interface Text : PropertyUpdated { new string Text { get; } }
+      }
+   }
+}
+```
+
+- **A note class's `PropertyUpdated` extends `INoteTevent.PropertyUpdated`, and a part's extends its note class's as well
+  as the part,** so a subscriber to a level gets every property update below it.
+- **A property's tevent declares its property `new`:** it extends its `PropertyUpdated` level, whose nested types it
+  inherits, its own among them, and a property of the same name hides that one (CS0108).
 - **A part's `PropertyUpdated` is declared `new`,** since a nested type is inherited by every interface that extends its
   owner, and the part's hides the note's. A tevent that is both, such as `Created`, then sees two, which ReSharper reports
   on every tevent (`PossibleInterfaceMemberAmbiguity`). Files of tevent interfaces disable that inspection, an exception
   Magnus approved: he suppresses it routinely, and has never met a real problem with it.
+- **So is a part's property tevent with the name of one of its note class's,** such as
+  `IVocabTevent.SourceData.PropertyUpdated.Mnemonic`: the part's level inherits `IVocabTevent.PropertyUpdated.Mnemonic`,
+  and its own hides it.
+- **What no level holds:** the tevents that give a note a whole state at once (`IVocabTevent.Cloned`,
+  `ISentenceTevent.Imported`), a kanji's `Created`, which carries its character, `INoteTevent.Deleted`, and
+  `IVocabTevent.MatchingConfiguration.SharedConditionRenamed`, which sets nothing. Whatever follows a note's whole state
+  follows these as well.
+
+Until 2026-12-03 each level was a static class, as in Compze's AccountManagement sample, to keep a property's tevent from
+inheriting its own name. That grouped the property tevents, but no level was a tevent, so nothing could follow "any
+property update of a note", which views that follow a note's state need. Magnus: "This is non-standard and almost
+certainly a mistake."
 
 ## How `VocabNoteForms` will publish and apply them
 
@@ -149,6 +187,10 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
 6. **Plain properties, not wrapping objects,** for data that is only a value (Magnus). What else the notes hold is being
    gone through the same way.
 7. **No tevent for loading:** a vocab is restored from its stored data and publishes nothing, as Magnus decided.
+8. **Each `PropertyUpdated` level is a nested interface, which extends the interface it is nested in** (Magnus,
+   2026-12-03), **and the level above it,** so that every property update of a note, of a note class or of a part can be
+   followed as one tevent: the goal Magnus gave, "any property update of a note", made true at every level by the
+   haigent that made the change.
 
 ## Not designed here yet
 

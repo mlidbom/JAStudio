@@ -5,7 +5,6 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Compze.Teventive.TaggregateStores;
 using JAStudio.Audio;
 using JAStudio.Core;
 using JAStudio.Core.Note;
@@ -30,7 +29,7 @@ namespace JAStudio.UI.ViewModels.TextToSpeech;
 /// </remarks>
 partial class TextToSpeechForANoteViewModel : ObservableObject
 {
-   readonly ITaggregateReference<IHasTextToSpeechAudio> _note;
+   readonly INoteReference<IHasTextToSpeechAudio> _note;
    readonly IAudioPlayer _player;
    readonly UsingASpeech _usingASpeech;
    readonly IFatalErrorHandler _fatalErrorHandler;
@@ -45,7 +44,7 @@ partial class TextToSpeechForANoteViewModel : ObservableObject
    /// <param name="chosenVoices">The voices to offer, in priority order. The first is the default.</param>
    /// <param name="player">Plays the attempts and the note's current audio.</param>
    /// <param name="services">The application's services.</param>
-   public TextToSpeechForANoteViewModel(IHasTextToSpeechAudio note, IReadOnlyList<TextToSpeechVoice> chosenVoices, IAudioPlayer player, TemporaryServiceCollection services)
+   public TextToSpeechForANoteViewModel(IHasTextToSpeechAudio note, IReadOnlyList<TextToSpeechVoice> chosenVoices, IAudioPlayer player, TemporaryServiceLocator services)
    {
       _note = note.Reference();
       _player = player;

@@ -1,6 +1,5 @@
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
@@ -21,12 +20,12 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Matching;
 /// </summary>
 public class When_reading_the_matching_rules_a_vocabs_match_condition_holds : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   readonly ITaggregateReference<VocabNote> _vocabReference;
-   VocabNote _vocab => _vocabReference.Current;
+   readonly INoteReference<VocabNote> _vocabReference;
+   VocabNote Vocab => _vocabReference.Current;
 
    public When_reading_the_matching_rules_a_vocabs_match_condition_holds() => _vocabReference = CreateVocab("あれる", "get-_/is-_", "あれる").Reference();
 
-   VocabNoteMatchingConfiguration Configuration => _vocab.MatchingConfiguration;
+   VocabNoteMatchingConfiguration Configuration => Vocab.MatchingConfiguration;
 
    string[] NamesOfTheRulesItHolds() => [.. MatchingRules.All.Where(Configuration.MatchConditionHolds).Select(it => it.Name)];
 
@@ -41,7 +40,7 @@ public class When_reading_the_matching_rules_a_vocabs_match_condition_holds : Sp
    public class with_a_masu_stem_required_a_godan_verb_forbidden_and_ん_a_prefix_it_must_not_follow : When_reading_the_matching_rules_a_vocabs_match_condition_holds
    {
       public with_a_masu_stem_required_a_godan_verb_forbidden_and_ん_a_prefix_it_must_not_follow() =>
-         _vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(MatchingRules.Godan.WhenForbidden,
+         Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(MatchingRules.Godan.WhenForbidden,
                                                                                            !PrecedingToken.Surface.EndsWithOneOf("ん"),
                                                                                            MatchingRules.MasuStem.WhenRequired)));
 
@@ -54,7 +53,7 @@ public class When_reading_the_matching_rules_a_vocabs_match_condition_holds : Sp
 
    public class with_a_condition_that_is_no_rules : When_reading_the_matching_rules_a_vocabs_match_condition_holds
    {
-      public with_a_condition_that_is_no_rules() => _vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(FirstToken.Meets(TokenConditions.PartOfSpeech.Is("名詞")))));
+      public with_a_condition_that_is_no_rules() => Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(FirstToken.Meets(TokenConditions.PartOfSpeech.Is("名詞")))));
 
       [XF] public void it_weighs_nothing_since_priority_knows_only_the_rules() => Configuration.CustomRequirementsWeight.Must().Be(0);
       [XF] public void it_holds_no_rule() => NamesOfTheRulesItHolds().Must().BeEmpty();

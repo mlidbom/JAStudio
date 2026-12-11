@@ -1,6 +1,5 @@
 using System;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -15,9 +14,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// <summary>The vocab 行く, with the form 行きます, and the vocab 向かう. No vocab is named 行きます, so the word 行きます refers to 行く, which has it as a form.</summary>
 public class When_changing_a_vocabs_synonyms : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly ITaggregateReference<VocabNote> ToGoReference;
+   protected INoteReference<VocabNote> ToGoReference { get; }
    protected VocabNote ToGo => ToGoReference.Current;
-   protected readonly ITaggregateReference<VocabNote> ToHeadForReference;
+   protected INoteReference<VocabNote> ToHeadForReference { get; }
    protected VocabNote ToHeadFor => ToHeadForReference.Current;
 
    public When_changing_a_vocabs_synonyms()

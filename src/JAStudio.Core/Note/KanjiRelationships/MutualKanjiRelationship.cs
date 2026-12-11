@@ -39,7 +39,7 @@ public class MutualKanjiRelationship
    /// changed them: a kanji added to a kanji's relationship adds the kanji to the same relationship of the kanji added, and a kanji removed removes it<br/>
    /// (<see cref="MirrorTheAdding"/>, <see cref="MirrorTheRemoving"/>).
    /// </summary>
-   internal static void MirrorTheRelationshipsThrough(TessageBusHandlerRegistrar handle) => handle
+   internal static void MirrorTheRelationshipsThrough(IBestEffortTeventHandlerRegistrar handle) => handle
      .ForTevent(static (IKanjiTevent.PropertyUpdated.SimilarMeaning.Added it, JPCollection collection) =>
          collection.TheRunningUnitOfWork.NoteThatPublished<KanjiNote>(it).SimilarMeaning.MirrorTheAdding(it.Kanji))
      .ForTevent(static (IKanjiTevent.PropertyUpdated.SimilarMeaning.Removed it, JPCollection collection) =>
@@ -85,7 +85,7 @@ public class MutualKanjiRelationship
    internal void Apply(IReadOnlyList<string> kanji) => _kanji.Apply(kanji);
 
    /// <summary>The notes of the <see cref="Kanji"/> that the collection has.</summary>
-   public List<KanjiNote> Notes() => [.. Kanji.Select(Collection.WithKanji).OfType<KanjiNote>()];
+   public IReadOnlyList<KanjiNote> Notes() => [.. Kanji.Select(Collection.WithKanji).OfType<KanjiNote>()];
 
    /// <summary>
    /// Adds <paramref name="kanji"/>, and so this kanji to the same relationship of <paramref name="kanji"/>'s note (<see cref="MirrorTheAdding"/>). A kanji<br/>
@@ -104,13 +104,13 @@ public class MutualKanjiRelationship
    /// What a participation handler of the adding of <paramref name="kanji"/> does: adds this kanji to the same relationship of <paramref name="kanji"/>'s<br/>
    /// note, as the mirror of the adding, which nothing mirrors back.
    /// </summary>
-   void MirrorTheAdding(string kanji) => ChangeTheOtherSideOf(kanji, it => it._kanji.Add(Owner.GetQuestion(), it._tevents.AddedAsTheMirrorOf));
+   void MirrorTheAdding(string kanji) => ChangeTheOtherSideOf(kanji, it => it._kanji.Add(Owner.QuestionText, it._tevents.AddedAsTheMirrorOf));
 
    /// <summary>
    /// What a participation handler of the removing of <paramref name="kanji"/> does: removes this kanji from the same relationship of<br/>
    /// <paramref name="kanji"/>'s note, as the mirror of the removing, which nothing mirrors back.
    /// </summary>
-   void MirrorTheRemoving(string kanji) => ChangeTheOtherSideOf(kanji, it => it._kanji.Remove(Owner.GetQuestion(), it._tevents.RemovedAsTheMirrorOf));
+   void MirrorTheRemoving(string kanji) => ChangeTheOtherSideOf(kanji, it => it._kanji.Remove(Owner.QuestionText, it._tevents.RemovedAsTheMirrorOf));
 
    /// <summary>
    /// Changes, with <paramref name="change"/>, the same relationship of <paramref name="kanji"/>'s note, in an edit of that note (<see cref="EditingANote"/>),<br/>

@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text.RegularExpressions;
+using Compze.SystemCE;
 using JAStudio.Core.Note.Media;
 
 namespace JAStudio.Core.Anki;
@@ -42,7 +44,7 @@ public static partial class AnkiMediaMarkup
          : $"<img src=\"{AsAttributeValue(image.FileName)}\">";
 
    /// <summary><paramref name="text"/> as the value of a double-quoted HTML attribute: with the characters that would end or break it as their entities.</summary>
-   static string AsAttributeValue(string text) => text.Replace("&", "&amp;").Replace("\"", "&quot;").Replace("<", "&lt;").Replace(">", "&gt;");
+   static string AsAttributeValue(string text) => text.ReplaceOrdinal("&", "&amp;").ReplaceOrdinal("\"", "&quot;").ReplaceOrdinal("<", "&lt;").ReplaceOrdinal(">", "&gt;");
 
    /// <summary>
    /// The image an <c>&lt;img&gt;</c> tag's <paramref name="attributes"/> describe, or null when they have no <c>src</c>. An attribute given twice has<br/>
@@ -51,8 +53,8 @@ public static partial class AnkiMediaMarkup
    static ImageReference? ImageDescribedBy(string attributes)
    {
       var attributeValuesByName = Attribute().Matches(attributes)
-                                             .DistinctBy(it => it.Groups["name"].Value.ToLowerInvariant())
-                                             .ToDictionary(it => it.Groups["name"].Value.ToLowerInvariant(), it => WebUtility.HtmlDecode(it.Groups["value"].Value));
+                                             .DistinctBy(it => it.Groups["name"].Value, StringComparer.OrdinalIgnoreCase)
+                                             .ToDictionary(it => it.Groups["name"].Value, it => WebUtility.HtmlDecode(it.Groups["value"].Value), StringComparer.OrdinalIgnoreCase);
       return attributeValuesByName.GetValueOrDefault("src")?.Trim() is { Length: > 0 } fileName
                 ? new ImageReference(fileName) { AltText = attributeValuesByName.GetValueOrDefault("alt") }
                 : null;

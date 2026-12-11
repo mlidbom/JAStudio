@@ -7,7 +7,9 @@ namespace JAStudio.Anki;
 public partial class AnkiRawNotes
 {
    /// <summary>A raw note as it's read: the id of its Anki note, and its fields and tags as Anki stores them.</summary>
+#pragma warning disable CA1812 // A false positive: AnkiCollectionDatabase.Read creates it, deserializing the rows the SELECT returns as JSON.
    sealed record RawNoteRow(long AnkiNoteId, string Fields, string Tags)
+#pragma warning restore CA1812
    {
       /// <summary>The notes with <paramref name="ankiNoteIds"/>.</summary>
       public static string SelectThoseWith(IEnumerable<long> ankiNoteIds) =>

@@ -8,25 +8,27 @@ using JAStudio.Core.Storage.Dto;
 // ReSharper disable InconsistentNaming
 // ReSharper disable PossibleInterfaceMemberAmbiguity
 
+#pragma warning disable CA1724 // A type may share its sname with a namespace, even another library's: a word already in use is no collision (Magnus, 2026-12-09).
+
 namespace JAStudio.Core.Note.Sentences.Tevents;
 
 /// <summary>
-/// The tevent appliers apply only <c>PropertyUpdated</c> tevents, each the whole new value of one property, as a vocab's do
-/// (<see cref="Vocabulary.Tevents.IVocabTevent"/>).
+/// Apart from <see cref="Imported"/>, which gives a new sentence all its data at once, the tevent appliers apply only <see cref="PropertyUpdated"/><br/>
+/// tevents, each the whole new value of one property, as a vocab's do (<see cref="Vocabulary.Tevents.IVocabTevent"/>).
 /// </summary>
 public interface ISentenceTevent : INoteTevent
 {
-   public new static class PropertyUpdated
+   public new interface PropertyUpdated : ISentenceTevent, INoteTevent.PropertyUpdated
    {
-      public interface CorpusQuestion : ISentenceTevent { string CorpusQuestion { get; } }
-      public interface CorpusAnswer : ISentenceTevent { string CorpusAnswer { get; } }
-      public interface Comments : ISentenceTevent { string Comments { get; } }
-      public interface SourceName : ISentenceTevent { string SourceName { get; } }
-      public interface Reading : ISentenceTevent { string Reading { get; } }
-      public interface ParsingResult : ISentenceTevent { Sentences.ParsingResult ParsingResult { get; } }
-      public interface ParsingCase : ISentenceTevent { ParsingCases.ParsingCase? ParsingCase { get; } }
-      public interface Audio : ISentenceTevent { IReadOnlyList<AudioReference> Audio { get; } }
-      public interface Screenshots : ISentenceTevent { IReadOnlyList<ImageReference> Screenshots { get; } }
+      public interface CorpusQuestion : PropertyUpdated { new string CorpusQuestion { get; } }
+      public interface CorpusAnswer : PropertyUpdated { new string CorpusAnswer { get; } }
+      public interface Comments : PropertyUpdated { new string Comments { get; } }
+      public interface SourceName : PropertyUpdated { new string SourceName { get; } }
+      public interface Reading : PropertyUpdated { new string Reading { get; } }
+      public interface ParsingResult : PropertyUpdated { new Sentences.ParsingResult ParsingResult { get; } }
+      public interface ParsingCase : PropertyUpdated { new ParsingCases.ParsingCase? ParsingCase { get; } }
+      public interface Audio : PropertyUpdated { new IReadOnlyList<AudioReference> Audio { get; } }
+      public interface Screenshots : PropertyUpdated { new IReadOnlyList<ImageReference> Screenshots { get; } }
    }
 
    /// <remarks>Carries the question the sentence's source gave it, which a new sentence is created with.</remarks>
@@ -45,24 +47,24 @@ public interface ISentenceTevent : INoteTevent
 
    public interface SourceData : ISentenceTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : SourceData, ISentenceTevent.PropertyUpdated
       {
-         public interface Question : SourceData { string Question { get; } }
-         public interface Answer : SourceData { string Answer { get; } }
-         public interface Comments : SourceData { string Comments { get; } }
-         public interface ExternalId : SourceData { string ExternalId { get; } }
-         public interface Audio : SourceData { IReadOnlyList<AudioReference> Audio { get; } }
-         public interface Screenshots : SourceData { IReadOnlyList<ImageReference> Screenshots { get; } }
+         public interface Question : PropertyUpdated { new string Question { get; } }
+         public interface Answer : PropertyUpdated { new string Answer { get; } }
+         public new interface Comments : PropertyUpdated { new string Comments { get; } }
+         public interface ExternalId : PropertyUpdated { new string ExternalId { get; } }
+         public new interface Audio : PropertyUpdated { new IReadOnlyList<AudioReference> Audio { get; } }
+         public new interface Screenshots : PropertyUpdated { new IReadOnlyList<ImageReference> Screenshots { get; } }
       }
    }
 
    public interface Configuration : ISentenceTevent
    {
-      public new static class PropertyUpdated
+      public new interface PropertyUpdated : Configuration, ISentenceTevent.PropertyUpdated
       {
-         public interface HighlightedWords : Configuration { IReadOnlyList<string> HighlightedWords { get; } }
-         public interface IncorrectMatches : Configuration { IReadOnlySet<WordExclusion> IncorrectMatches { get; } }
-         public interface HiddenMatches : Configuration { IReadOnlySet<WordExclusion> HiddenMatches { get; } }
+         public interface HighlightedWords : PropertyUpdated { new IReadOnlyList<string> HighlightedWords { get; } }
+         public interface IncorrectMatches : PropertyUpdated { new IReadOnlySet<WordExclusion> IncorrectMatches { get; } }
+         public interface HiddenMatches : PropertyUpdated { new IReadOnlySet<WordExclusion> HiddenMatches { get; } }
       }
    }
 }

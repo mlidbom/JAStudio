@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using Compze.SystemCE;
 
 namespace JAStudio.HeadlessHost;
 
@@ -16,7 +17,7 @@ sealed class CommandLineValues
    /// <summary>The values in <paramref name="args"/>, which must be <c>--name value</c> pairs.</summary>
    public static CommandLineValues From(IReadOnlyList<string> args)
    {
-      if(args.Count % 2 != 0 || !args.Where((_, index) => index % 2 == 0).All(it => it.StartsWith("--", StringComparison.Ordinal)))
+      if(args.Count % 2 != 0 || !args.Where((_, index) => index % 2 == 0).All(it => it.StartsWithOrdinal("--")))
          throw new ArgumentException($"Expected --name value pairs, got: {string.Join(' ', args)}");
 
       return new CommandLineValues(args.Chunk(2).ToDictionary(it => it[0][2..], it => it[1]));

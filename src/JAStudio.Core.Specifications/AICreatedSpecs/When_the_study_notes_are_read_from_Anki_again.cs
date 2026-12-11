@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.Teventive.TaggregateStores;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
@@ -20,9 +19,9 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_the_study_notes_are_read_from_Anki_again : SpecificationStartingWithAnEmptyCollection, IAIGeneratedSpec
 {
-   protected readonly JPCollection Collection;
-   protected readonly PretendAnki Anki;
-   protected readonly ITaggregateReference<SentenceNote> TheSentenceReference;
+   protected JPCollection Collection { get; }
+   protected PretendAnki Anki { get; }
+   protected INoteReference<SentenceNote> TheSentenceReference { get; }
    protected SentenceNote TheSentence => TheSentenceReference.Current;
    readonly int _teventsObservedInTheSetup;
 
@@ -39,7 +38,7 @@ public class When_the_study_notes_are_read_from_Anki_again : SpecificationStarti
 
    /// <summary>The question of the note of each <see cref="IStudyNoteChanged"/> observed since the setup.</summary>
    protected IReadOnlyList<string> NotesObservedAsTheirStudyNoteChanged() =>
-      [.. TeventsObservedSoFar().Skip(_teventsObservedInTheSetup).OfType<IStudyNoteChanged>().Select(it => Collection.NoteFromNoteId(it.NoteId)?.GetQuestion() ?? "<not in the collection>")];
+      [.. TeventsObservedSoFar().Skip(_teventsObservedInTheSetup).OfType<IStudyNoteChanged>().Select(it => Collection.NoteFromNoteId(it.NoteId)?.QuestionText ?? "<not in the collection>")];
 
    public class with_nothing_changed_in_Anki : When_the_study_notes_are_read_from_Anki_again
    {

@@ -15,7 +15,9 @@ sealed class PreparedSqliteStatement : IDisposable
    internal PreparedSqliteStatement(SqliteConnection connection, string statement, IReadOnlyList<string> parameterNames)
    {
       _command = connection.CreateCommand();
+#pragma warning disable CA2100 // A false positive: every caller's statement is the code's own text, with its values as parameters: that is what a prepared statement is for.
       _command.CommandText = statement;
+#pragma warning restore CA2100
       foreach(var name in parameterNames) _command.Parameters.Add(new SqliteParameter { ParameterName = name });
       _command.Prepare();
    }

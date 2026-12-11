@@ -8,7 +8,7 @@
 
     [Inject] public VocabCollection VocabCollection { get; set; } = null!;
 
-    List<VocabNote> _vocabs = [];
+    IReadOnlyList<VocabNote> _vocabs = [];
 
     protected override void OnParametersSet()
     {
