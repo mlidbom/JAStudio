@@ -19,6 +19,14 @@ Run the Rider run configuration **Standalone JAStudio** (`.run/Standalone JAStud
 `JAStudio.StandaloneHost` on the checkout Rider has open, `$PROJECT_DIR$`. Started by hand, it takes the checkout's
 folder as its one argument.
 
+**Without Rider, `dev_scripts\start-the-standalone-jastudio.ps1` starts it from a copy of the build,** in
+`bin\the-copy-that-runs`, which it brings up to date with `robocopy /MIR` first. A running JAStudio holds the files it
+started from, so one started from the build makes every build of it fail until it closes. Started from the copy, it
+leaves the build free: an aigent builds whenever work reaches `main`, and Magnus's next start takes it in (Magnus,
+2026-12-11). His Start menu entry **JAStudio** runs the script with no console window:
+`conhost.exe --headless "C:\Program Files\PowerShell\7\pwsh.exe" -NoProfile -ExecutionPolicy Bypass -File
+"C:\Dev\JAStudio\dev_scripts\start-the-standalone-jastudio.ps1"`.
+
 ## What it works on
 
 It works on the source checkout it was started on, so everything comes from the checkout's files:
