@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: bb1f3435-bc1b-4600-8dc7-ac18841ce509
-  modified: 2026-12-11T14:21:22.501Z
+  modified: 2026-12-11T14:27:24.074Z
 ---
 
 Magnus, 2026-12-11, topic f59dd632f6594208abde8aab4ae4fe44: "Nothing is supposed to sync to anki without clicking sync.
@@ -32,6 +32,12 @@ one haigent, behind [[edit-mode-off-the-anki-card]] in machine-manager's queue u
 leftovers is the Sync's job. Answered: a delete records that its study-note is to go, the next Sync deletes it (the Sync
 alone can't tell a leftover from another JAStudio's study-note); asked whether he ever wants the Anki note kept. Told him
 the haigent gets the whole plan with that unless he objects; queued at machine-manager behind the edit-mode one.
+
+**15:27, settled with Magnus:** no parallel corpora: only main's corpus is used with his production profile, and "the
+study-notes are normal with several JAStudios" in `moving-jastudio-out-of-anki.md` was an aigent's assumption, to go.
+Deleting orphan study-notes (both kinds: note not in the corpus, no note id) is a manual step: the Sync lists them, the
+Studying view has a button "Delete the N study-notes whose note is gone". "Delete with the Anki note" goes; a delete
+touches only JAStudio. No tombstones.
 
 **Proposed:** the Sync copies the media its study-notes refer to; the reparse message in JAStudio; reload keeps the last
 Sync's study-note data; delete-with-Anki-note refuses up front without Anki; headless starts without a profile; the
