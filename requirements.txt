@@ -1,5 +1,6 @@
-aqt
-anki
+#Anki at the version JAStudio is checked against, CI included (setup-dev.sh reads it here): raising it is a deliberate upgrade
+aqt==26.9.3
+anki==26.9.3
 
 #Match the versions that anki uses
 PyQt6==6.11.0

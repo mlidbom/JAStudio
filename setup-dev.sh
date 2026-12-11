@@ -30,10 +30,10 @@ pip install --quiet --upgrade pip
 
 # Install the packages the Python tests need (pytest, beartype, etc.), which the .NET specifications that run the
 # add-on's own code with the venv's Python need too: anki is Anki's own library, without its window, which the
-# specifications of the Anki add-on's HTTP server open a collection file with
+# specifications of the Anki add-on's HTTP server open a collection file with, at the version requirements.txt pins
 pip install --quiet \
   pytest \
-  anki \
+  "$(grep -E '^anki==' requirements.txt)" \
   beartype \
   typing_extensions \
   deepdiff \
