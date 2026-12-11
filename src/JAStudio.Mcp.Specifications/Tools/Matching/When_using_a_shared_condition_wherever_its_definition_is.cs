@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
 using JAStudio.Mcp.Tools.Matching;
 using ModelContextProtocol.Protocol;
@@ -28,10 +28,10 @@ public class When_using_a_shared_condition_wherever_its_definition_is : McpServe
       politeます.Edit(it =>
       {
          it.Question.SetDisambiguation("polite");
-         it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.AnyOf(TokenConditions.IsAnIchidanVerb, TokenConditions.IsAGodanVerb)));
+         it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(PrecedingToken.AnyOf(TokenConditions.IsAnIchidanVerb, TokenConditions.IsAGodanVerb)));
       });
-      CreateVocab("ます", "polite ending, again", "ます").Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb))));
-      CreateVocab("を", "object marker", "を").Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.IsAMasuStem)));
+      CreateVocab("ます", "polite ending, again", "ます").Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(PrecedingToken.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb))));
+      CreateVocab("を", "object marker", "を").Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(PrecedingToken.IsAMasuStem)));
    }
 
    void Define(string subject, string name, string definition) =>

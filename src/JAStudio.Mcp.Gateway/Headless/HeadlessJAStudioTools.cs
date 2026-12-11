@@ -28,7 +28,7 @@ class HeadlessJAStudioTools
                    headless JAStudio's own git worktree of the corpus repository, created at the commit checked out there the first time. Never
                    the checkout another JAStudio works on while it runs.
                    """)] string? corpusFolder = null,
-      [Description("The Anki profile whose collection the notes' studying statuses are read from. By default the profile used last.")] string? ankiProfile = null,
+      [Description("The Anki profile whose collection the notes' studying statuses are read from. By default the profile used last, or none when Anki has no profile on this computer.")] string? ankiProfile = null,
       CancellationToken cancellationToken = default) =>
       _headlessJAStudio.StartAsync(corpusFolder, ankiProfile, cancellationToken);
 

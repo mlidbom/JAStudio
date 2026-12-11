@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using JAStudio.Core.Note;
 using JAStudio.Core.Studying.StudyNotes;
 
@@ -7,21 +8,47 @@ namespace JAStudio.Core.Studying;
 
 /// <summary>
 /// What a sync with the SRS, the spaced repetition system, did (<see cref="SRSSync.Run"/>): what it read, what had changed there since JAStudio<br/>
-/// last read it, what it wrote, and the study-notes there that belong to no note. What the import profiles that run automatically import isn't<br/>
-/// in it: they run in the background, after the sync, and report by themselves.
+/// last read it, what it wrote, and the study-notes there that belong to no note, less those a person has deleted since<br/>
+/// (<see cref="SRSSync.DeleteTheStudyNotesOfNoNote"/>). What the import profiles that run automatically import isn't in it: they run in the<br/>
+/// background, after the sync, and report by themselves.
 /// </summary>
 public sealed class SRSSyncReport
 {
    internal SRSSyncReport(DateTime finishedAt, StudyNotesReadFromTheSRS read, StudyNoteComparison comparison, IReadOnlyList<JPNote> notesWhoseStudyNoteWasWritten)
+      : this(finishedAt,
+             read.StudyNotes.Count,
+             read.NotesWhoseStudyNoteChanged,
+             read.NotesWhoseStudyNoteIsGone,
+             notesWhoseStudyNoteWasWritten,
+             comparison.StudyNotesThatHoldNoNotesId,
+             comparison.StudyNotesWhoseNoteTheCollectionHasNot) {}
+
+   SRSSyncReport(DateTime finishedAt,
+                 int studyNotesRead,
+                 IReadOnlyList<JPNote> notesWhoseStudyNoteHadChanged,
+                 IReadOnlyList<JPNote> notesWhoseStudyNoteIsGone,
+                 IReadOnlyList<JPNote> notesWhoseStudyNoteWasWritten,
+                 IReadOnlyList<StudyNoteInTheSRS> studyNotesThatHoldNoNotesId,
+                 IReadOnlyList<StudyNoteInTheSRS> studyNotesWhoseNoteTheCollectionHasNot)
    {
       FinishedAt = finishedAt;
-      StudyNotesRead = read.StudyNotes.Count;
-      NotesWhoseStudyNoteHadChanged = read.NotesWhoseStudyNoteChanged;
-      NotesWhoseStudyNoteIsGone = read.NotesWhoseStudyNoteIsGone;
+      StudyNotesRead = studyNotesRead;
+      NotesWhoseStudyNoteHadChanged = notesWhoseStudyNoteHadChanged;
+      NotesWhoseStudyNoteIsGone = notesWhoseStudyNoteIsGone;
       NotesWhoseStudyNoteWasWritten = notesWhoseStudyNoteWasWritten;
-      StudyNotesThatHoldNoNotesId = comparison.StudyNotesThatHoldNoNotesId;
-      StudyNotesWhoseNoteTheCollectionHasNot = comparison.StudyNotesWhoseNoteTheCollectionHasNot;
+      StudyNotesThatHoldNoNotesId = studyNotesThatHoldNoNotesId;
+      StudyNotesWhoseNoteTheCollectionHasNot = studyNotesWhoseNoteTheCollectionHasNot;
    }
+
+   /// <summary>This report, but for the study-notes of no note with the ids <paramref name="deletedStudyNoteIds"/>, which a person deleted since.</summary>
+   internal SRSSyncReport WithoutTheStudyNotes(IReadOnlyCollection<long> deletedStudyNoteIds) =>
+      new(FinishedAt,
+          StudyNotesRead,
+          NotesWhoseStudyNoteHadChanged,
+          NotesWhoseStudyNoteIsGone,
+          NotesWhoseStudyNoteWasWritten,
+          [.. StudyNotesThatHoldNoNotesId.Where(it => !deletedStudyNoteIds.Contains(it.StudyNoteId))],
+          [.. StudyNotesWhoseNoteTheCollectionHasNot.Where(it => !deletedStudyNoteIds.Contains(it.StudyNoteId))]);
 
    /// <summary>When the sync finished, in this computer's local time.</summary>
    public DateTime FinishedAt { get; }
@@ -43,13 +70,13 @@ public sealed class SRSSyncReport
 
    /// <summary>
    /// The study-notes that hold no note's id, as no study-note JAStudio wrote does (<see cref="StudyNoteComparison.StudyNotesThatHoldNoNotesId"/>):<br/>
-   /// listed so that the corruption shows. A sync does nothing with them.
+   /// listed so that the corruption shows. A sync does nothing with them: a person deletes them (<see cref="SRSSync.DeleteTheStudyNotesOfNoNote"/>).
    /// </summary>
    public IReadOnlyList<StudyNoteInTheSRS> StudyNotesThatHoldNoNotesId { get; }
 
    /// <summary>
    /// The study-notes that hold the id of a note the collection hasn't (<see cref="StudyNoteComparison.StudyNotesWhoseNoteTheCollectionHasNot"/>),<br/>
-   /// such as one whose note was deleted with its study-note kept. A sync does nothing with them.
+   /// such as one whose note was deleted in JAStudio. A sync does nothing with them: a person deletes them (<see cref="SRSSync.DeleteTheStudyNotesOfNoNote"/>).
    /// </summary>
    public IReadOnlyList<StudyNoteInTheSRS> StudyNotesWhoseNoteTheCollectionHasNot { get; }
 }

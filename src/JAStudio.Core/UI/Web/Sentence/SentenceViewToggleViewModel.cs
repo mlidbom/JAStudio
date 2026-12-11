@@ -43,9 +43,16 @@ public sealed class SentenceViewToggleViewModel
 
    SentenceViewToggleViewModel(ConfigurationValue<bool> toggle) => _toggle = toggle;
 
-   /// <summary>The toggles that are on, in the order the configuration lists them.</summary>
+   /// <summary>The toggles that are on, in the order the configuration lists them, as a sentence's page in the workspace shows them.</summary>
    public static IReadOnlyList<SentenceViewToggleViewModel> TheOnesOnIn(JapaneseConfig config) =>
       [.. config.SentenceViewToggles.Where(it => it.Value).Select(it => new SentenceViewToggleViewModel(it))];
+
+   /// <summary>
+   /// The toggles that are on and that the sentence card in Anki's reviewer honors, as it shows them: all but edit mode<br/>
+   /// (<see cref="JapaneseConfig.ShowSentenceBreakdownInEditMode"/>), which only a sentence's page in the workspace has.
+   /// </summary>
+   public static IReadOnlyList<SentenceViewToggleViewModel> TheOnesOnThatTheCardHonors(JapaneseConfig config) =>
+      [.. TheOnesOnIn(config).Where(it => it._toggle != config.ShowSentenceBreakdownInEditMode)];
 
    /// <summary>The toggle's name in the configuration, such as <c>show_kanji_in_sentence_breakdown</c>, which the cards' styles colour it by.</summary>
    public string Name => _toggle.Name;

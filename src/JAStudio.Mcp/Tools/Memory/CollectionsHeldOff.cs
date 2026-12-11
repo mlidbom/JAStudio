@@ -30,7 +30,8 @@ public sealed class CollectionsHeldOff : IDisposable
    {
       //review: a collection another thread calls for between this check and GC.EndNoGCRegion ends the hold first, and EndNoGCRegion then
       //   throws InvalidOperationException, failing the heap census loudly rather than miscounting. .NET has no call that ends a no GC region
-      //   only if it's still on. Not seen; it takes a collection called for in that instant.
+      //   only if it's still on. Seen once, 2026-12-11: When_describing_what_the_heap_holds failed with "NoGCRegion mode must be set" in a run of
+      //   every specification while a build of the solution ran beside it.
       if(NoCollectionHasRun) GC.EndNoGCRegion();
    }
 }

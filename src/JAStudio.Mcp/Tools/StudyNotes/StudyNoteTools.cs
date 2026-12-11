@@ -5,6 +5,7 @@ using System.Linq;
 using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;
 using JAStudio.Core.SysUtils;
 using ModelContextProtocol.Server;
@@ -24,11 +25,13 @@ public class StudyNoteTools
 
    readonly JPCollection _collection;
    readonly ISRSStudyNotes _studyNotes;
+   readonly SRSSync _sync;
 
-   public StudyNoteTools(JPCollection collection, ISRSStudyNotes studyNotes)
+   public StudyNoteTools(JPCollection collection, ISRSStudyNotes studyNotes, SRSSync sync)
    {
       _collection = collection;
       _studyNotes = studyNotes;
+      _sync = sync;
    }
 
    [McpServerTool(Name = "list_the_study_notes_that_differ", ReadOnly = true, Idempotent = true)]
@@ -55,7 +58,7 @@ public class StudyNoteTools
    [Description("""
                 Writes the study-note in Anki of every note whose study-note differs from what JAStudio would write now, as
                 list_the_study_notes_that_differ finds them, or of the notes given, whether theirs differ or not: as a sync with Anki writes
-                them, without reading Anki's changes or running imports. Only in the standalone JAStudio, while Anki runs with a profile open: the
+                them, giving Anki a copy of each audio file they reference that it lacks first, without reading Anki's changes or running imports. Only in the standalone JAStudio, while Anki runs with a profile open: the
                 headless one has no Anki and refuses. Reports how long it took, the notes whose study-notes it wrote, by type, and how many study-notes differ afterwards, compared again.
                 """)]
    public StudyNotesWritten WriteTheStudyNotesThatDiffer(
@@ -64,7 +67,7 @@ public class StudyNoteTools
    {
       var stopwatch = Stopwatch.StartNew();
       var notesToWrite = noteIds == null ? [.. Comparison().NotesWhoseStudyNoteDiffers.Select(it => it.Note)] : noteIds.Select(NoteWithTheId).ToList();
-      notesToWrite.ForEach(_studyNotes.Write);
+      _sync.WriteTheStudyNotesOf(notesToWrite);
       return StudyNotesWritten.Of(stopwatch.Elapsed.TotalSeconds, notesToWrite, maxNotesListedPerType, Comparison().NotesWhoseStudyNoteDiffers.Count);
    }
 

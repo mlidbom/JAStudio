@@ -5,7 +5,7 @@
 @using JAStudio.Core.ViewModels.KanjiList
 
 @{
-    var sentenceAnalysis = new SentenceViewModel(Note, Settings, Vocab);
+    var sentenceAnalysis = new SentenceViewModel(Note, Settings, Vocab, BreakdownMode.Reading);
 }
 
 <div class="breakdown page_section">
@@ -13,12 +13,10 @@
     <ul class="sentenceVocabList userExtra depth1">
         @foreach(var match in sentenceAnalysis.DisplayedMatches)
         {
-            <SentenceBreakdownEntry Match="match" Settings="Settings" KanjiListViewModelFactory="KanjiListViewModelFactory" />
+            <SentenceBreakdownEntry Match="match" KanjiListViewModelFactory="KanjiListViewModelFactory" />
         }
     </ul>
 </div>
-
-<SentenceTokens Analysis="sentenceAnalysis.Analysis" Settings="Settings" />
 
 @code {
     [Parameter, EditorRequired] public SentenceNote Note { get; set; } = null!;

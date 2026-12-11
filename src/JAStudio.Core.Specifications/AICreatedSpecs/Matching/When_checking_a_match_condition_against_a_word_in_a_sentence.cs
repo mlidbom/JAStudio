@@ -6,6 +6,7 @@ using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.ConditionTrees;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Checking;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
@@ -33,7 +34,7 @@ public class When_checking_a_match_condition_against_a_word_in_a_sentence : Spec
    public When_checking_a_match_condition_against_a_word_in_a_sentence()
    {
       _ますReference = CreateVocab("ます", "polite ending", "ます").Reference();
-      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(ConditionGroup.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb)),
+      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(PrecedingToken.Meets(ConditionGroup.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb)),
                                                                                        !PrecedingToken.Meets(TokenConditions.IsAGodanVerb))));
    }
 

@@ -16,20 +16,20 @@ namespace JAStudio.UI.Controls.NoteFields;
 /// </remarks>
 partial class CommittingTextFieldEditorViewModel : ObservableObject
 {
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly Func<string> _currentText;
    readonly Action<string> _commit;
 
    /// <summary>The field as the note had it when it was last shown or committed.</summary>
    string _committedText;
 
-   /// <param name="fatalErrorHandler">Shows the user an exception thrown while committing.</param>
+   /// <param name="unhandledExceptionHandler">Shows the user an exception thrown while committing.</param>
    /// <param name="label">What the field holds, shown above the text box.</param>
    /// <param name="currentText">Reads the field from the note as the collection holds it now.</param>
    /// <param name="commit">Writes the field to the note as the collection holds it now, with everything that follows from the change.</param>
-   public CommittingTextFieldEditorViewModel(IFatalErrorHandler fatalErrorHandler, string label, Func<string> currentText, Action<string> commit)
+   public CommittingTextFieldEditorViewModel(IUnhandledExceptionHandler unhandledExceptionHandler, string label, Func<string> currentText, Action<string> commit)
    {
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       Label = label;
       _currentText = currentText;
       _commit = commit;
@@ -53,7 +53,7 @@ partial class CommittingTextFieldEditorViewModel : ObservableObject
    {
       if(!HasUncommittedText) return;
 
-      _fatalErrorHandler.HandleExceptionsFrom(() =>
+      _unhandledExceptionHandler.HandleExceptionsFrom(() =>
       {
          _commit(Text);
          ShowTheNotesText();

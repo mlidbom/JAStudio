@@ -10,7 +10,7 @@ namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 /// A vocab's match-condition is edited as a tree now, and the rules remain for what JAStudio reads off them: a condition of a vocab's match-condition<br/>
 /// that is a rule's weighs in on the vocab's priority over another vocab matching the same word, as the rule did, until priority is designed for<br/>
 /// conditions (<see cref="VocabNoteMatchingConfiguration.CustomRequirementsWeight"/>). And some say something about the vocab, such as whether it<br/>
-/// requires its surface (<see cref="VocabNoteMatchingConfiguration.MatchConditionRequires"/>).
+/// requires its surface (<see cref="MatchCondition.Requires"/>).
 /// </remarks>
 public abstract class MatchingRule
 {

@@ -17,10 +17,10 @@ static class AnkiProfiles
 
    /// <summary>
    /// The collection file of the profile named <paramref name="profileName"/>, or, with none named, of the profile used last: the one whose<br/>
-   /// collection file was written last.
+   /// collection file was written last, or null when Anki has no profile with a collection on this computer. JAStudio needs no Anki to run.
    /// </summary>
-   public static FileInfo CollectionFileOf(string? profileName) =>
-      profileName == null ? TheLastUsedProfilesCollectionFile() : TheCollectionFileOfTheProfileNamed(profileName);
+   public static FileInfo? CollectionFileOrNoneOf(string? profileName) =>
+      profileName == null ? TheLastUsedProfilesCollectionFileOrNone() : TheCollectionFileOfTheProfileNamed(profileName);
 
    static FileInfo TheCollectionFileOfTheProfileNamed(string profileName)
    {
@@ -28,12 +28,13 @@ static class AnkiProfiles
       return collectionFile.Exists ? collectionFile : throw new ArgumentException($"Anki has no profile {profileName}: no file {collectionFile.FullName}");
    }
 
-   static FileInfo TheLastUsedProfilesCollectionFile() =>
-      AnkiDataFolder.EnumerateDirectories()
-                    .Select(CollectionFileIn)
-                    .Where(it => it.Exists)
-                    .MaxBy(it => it.LastWriteTimeUtc)
-   ?? throw new InvalidOperationException($"Anki has no profile with a collection in {AnkiDataFolder.FullName}");
+   static FileInfo? TheLastUsedProfilesCollectionFileOrNone() =>
+      AnkiDataFolder.Exists
+         ? AnkiDataFolder.EnumerateDirectories()
+                         .Select(CollectionFileIn)
+                         .Where(it => it.Exists)
+                         .MaxBy(it => it.LastWriteTimeUtc)
+         : null;
 
    static FileInfo CollectionFileIn(DirectoryInfo profileFolder) => new(Path.Combine(profileFolder.FullName, "collection.anki2"));
 }

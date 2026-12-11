@@ -177,6 +177,13 @@ public partial class WorkspaceWindow : Window
    public static void ToggleNoteSearch() => Dispatcher.UIThread.Post(() => Instance.ToggleNoteSearchInThisWindow());
 
    /// <summary>
+   /// Shows <paramref name="message"/> for <paramref name="shownFor"/>, or for 3 seconds when that's null, near the bottom of the workspace, then<br/>
+   /// hides it (<see cref="PassingMessage"/>): for what a person is to know of work that has finished, and needs no answer. Can be called from any thread.
+   /// </summary>
+   public static void ShowAPassingMessage(string message, TimeSpan? shownFor = null) =>
+      Dispatcher.UIThread.Post(() => PassingMessage.ShowOver(Instance, message, shownFor ?? TimeSpan.FromSeconds(3)));
+
+   /// <summary>
    /// Lists <paramref name="noteList"/> in the navigation pane's "List" tab, instead of the list shown before, and brings the workspace to the front.<br/>
    /// Can be called from any thread.
    /// </summary>

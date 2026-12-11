@@ -36,7 +36,7 @@ partial class ChosenVoicesDialog : Window
       var settings = TextToSpeechSettings.ReadFrom(_settingsFile);
       var player = services.Resolve<IAudioOutput>().OpenAPlayerFor(this);
       var providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersFor(settings);
-      _dialog = new ChosenVoicesDialogViewModel(settings, _settingsFile, providers, player, services.Resolve<IFatalErrorHandler>());
+      _dialog = new ChosenVoicesDialogViewModel(settings, _settingsFile, providers, player, services.Resolve<IUnhandledExceptionHandler>());
       DataContext = _dialog;
       InitializeComponent();
       Opened += (_, _) => _dialog.ListTheVoices();

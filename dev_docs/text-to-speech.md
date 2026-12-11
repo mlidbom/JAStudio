@@ -238,9 +238,10 @@ window specification opens the TTS dialogs with voices chosen, and renders them 
    - **Using** (`UsingASpeech`), the only step that changes anything:
      1. the MP3 is stored in the media layer under a new name naming its voice, such as
         `jastudio-tts-azure-daichi-dragonhdomnilatestneural-<guid>.mp3` (`MediaStorageService.StoreNewAudioFile`);
-     2. the spaced repetition system is given a copy (`ISRSMedia`): in Anki, it's copied into Anki's media folder
-        through Anki's own `col.media.add_file`, for Anki's playback and the listening cards (Anki's media sync takes
-        it to mobile). Without Anki there is nothing to give it to (`NoSRSMedia`);
+     2. *(Until 2026-12-11 the spaced repetition system was given a copy here, at once, which failed while Anki wasn't
+        running.)* Since then the next Sync gives it one, as it writes the note's study-note (`ISRSMedia`): in Anki, it's
+        copied into Anki's media folder through Anki's own `col.media.add_file`, for Anki's playback and the listening
+        cards (Anki's media sync takes it to mobile). Using a speech touches only JAStudio;
      3. it replaces the TTS audio in the corpus's own audio of the note (`AudioReferenceList.ReplaceTheTextToSpeechAudioWith`),
         as ours, made by text-to-speech, with its voice and the voice's gender (`AudioReference`). Recordings stay: a
         sentence's recorded clip is its source's audio, and stays the audio played for it. *(Until 2026-11-10 it replaced

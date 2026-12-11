@@ -48,7 +48,7 @@ public class When_a_sentence_is_marked_as_a_parsing_case : SpecificationStarting
       get
       {
          var settings = GetService<Settings>();
-         var displayed = new SentenceViewModel(Sentence, settings, GetService<JPCollection>().Vocab).Analysis.MatchesDisplayedOutsideEditMode;
+         var displayed = new SentenceViewModel(Sentence, settings, GetService<JPCollection>().Vocab, BreakdownMode.Reading).DisplayedMatches;
          var beside = BreakdownBesideTheExpected.Of(displayed, TheCase.Expected.BreakdownUnder(settings.BreakdownParsingOptions()));
          return [.. beside.Rows.Select(it => $"{it.Displayed?.ParsedForm ?? "-"} | {it.Expected?.Form ?? "-"}{(it.IsTheSameWord ? "" : " (differs)")}")];
       }

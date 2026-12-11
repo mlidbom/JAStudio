@@ -1474,6 +1474,10 @@ Progress on step 3:
           - The valid set also keeps the six JAStudio constants the dictionary no longer produces: `proper noun` (166 vocab),
             `numeral` (38), `independent noun` (21), `abbreviation` (3), `adverbial noun` (2) and `adverbial` (1). The meta tags
             show them, and Magnus counted the constants as valid. `Unknown` went: it never matched anything.
+            *Since 2026-12-11:* `numeral` is also what the dictionary's `numeric` maps to, merged with JAStudio's `numeric`
+            (40 vocab); `adverbial` is gone, since さえ, its one vocab, is a particle only in the dictionary; and `prenominal`
+            is `noun or verb acting prenominally`, the dictionary's words, apart from `pre-noun-adjectival`
+            (`dev_scripts/corpus_migrations/merge_and_rename_parts_of_speech.py`).
           - `archaic` (誘く) becomes the register `archaic`, as `masculine` becomes `roughMasculine`; `kana` (めくる) is dropped.
           - A value checked against the dictionary gets every part of speech of each of the word's senses that has one the
             value stands for, so `adjective` on 悠々 brings `to-adverb` along with `taru-adjective`.

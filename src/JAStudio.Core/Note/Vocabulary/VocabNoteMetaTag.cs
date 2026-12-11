@@ -97,7 +97,6 @@ static class VocabNoteMetaTagFormatter
       // Adverbs
       if(partsOfSpeech.Contains(PartOfSpeech.ToAdverb)) meta.Add(new VocabMetaTag("to-adverb", "と", "adverbial noun taking the と particle to act as adverb"));
       else if(partsOfSpeech.Contains(PartOfSpeech.Adverb)) meta.Add(new VocabMetaTag("adverb", "副", "adverb"));
-      else if(partsOfSpeech.Contains(PartOfSpeech.Adverbial)) meta.Add(new VocabMetaTag("adverbial", "副", "adverbial"));
 
       // Adjectives
       if(partsOfSpeech.Contains(PartOfSpeech.IAdjective)) meta.Add(new VocabMetaTag("i-adjective", "い", "true adjective ending on the い copula"));

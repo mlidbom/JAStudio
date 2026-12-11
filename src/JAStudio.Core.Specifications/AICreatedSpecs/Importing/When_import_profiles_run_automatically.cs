@@ -78,7 +78,7 @@ public class When_import_profiles_run_automatically : ImportingSpecification, IA
 
    WhatTheRunsDid WhatTheRunsHaveDone => new([.. ExecutedRuns.Select(it => it.Profile.Name)],
                                              [.. ProfilesStoppedByProblems.Select(it => it.Name)],
-                                             [.. GetService<RethrowingFatalErrorHandler>().HandledExceptions.Select(it => it.ToString())]);
+                                             [.. GetService<RethrowingUnhandledExceptionHandler>().HandledExceptions.Select(it => it.ToString())]);
 
    /// <summary>
    /// The automatic runs so far, by the names of their profiles: those executed, and those stopped by problems. And the exceptions background tasks<br/>

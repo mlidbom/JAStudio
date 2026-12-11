@@ -79,8 +79,9 @@ public static class AppBootstrapper
          Singleton.For<JPCollection>().CreatedBy((NoteServices noteServices, IRootResolver resolver, MediaFileIndex mediaFileIndex, MediaStorageService mediaStorage, ISRSStudyNotes studyNotesInTheSRS) =>
                                                     new JPCollection(noteServices, resolver, mediaFileIndex, mediaStorage, studyNotesInTheSRS)),
          Singleton.For<AnkiTagChanges>().CreatedBy((JPCollection collection, ISRSTagOperations anki) => new AnkiTagChanges(collection, anki)),
-         Singleton.For<SRSSync>().CreatedBy((JPCollection collection, ISRSStudyNotes studyNotes, SRSAvailability srsAvailability, AutomaticImportRuns automaticImportRuns, TaskRunner taskRunner) =>
-                                               new SRSSync(collection, studyNotes, srsAvailability, automaticImportRuns, taskRunner)),
+         Singleton.For<SRSSync>().CreatedBy((JPCollection collection, ISRSStudyNotes studyNotes, ISRSMedia srsMedia, SRSAvailability srsAvailability, AutomaticImportRuns automaticImportRuns,
+                                             TaskRunner taskRunner) =>
+                                               new SRSSync(collection, studyNotes, srsMedia, srsAvailability, automaticImportRuns, taskRunner)),
          Singleton.For<VocabCollection>().CreatedBy((JPCollection col) => col.Vocab),
          Singleton.For<KanjiCollection>().CreatedBy((JPCollection col) => col.Kanji),
          Singleton.For<SentenceCollection>().CreatedBy((JPCollection col) => col.Sentences),
@@ -108,7 +109,7 @@ public static class AppBootstrapper
                                                         new LocalNoteUpdater(taskRunner, collection, config, dictLookup, vocabNoteFactory)),
          Singleton.For<TaskRunner>().CreatedBy((DialogProgressPresenter dialogPresenter) => new TaskRunner(dialogPresenter)),
          Singleton.For<DialogProgressPresenter>().CreatedBy((IUIThreadDispatcher dispatcher) => new DialogProgressPresenter(dispatcher)),
-         Singleton.For<BackgroundTaskManager>().CreatedBy((IFatalErrorHandler fatalErrorHandler) => new BackgroundTaskManager(fatalErrorHandler)),
+         Singleton.For<BackgroundTaskManager>().CreatedBy((IUnhandledExceptionHandler unhandledExceptionHandler) => new BackgroundTaskManager(unhandledExceptionHandler)),
 
          // Services owned by JPCollection — registered as property accessors
          Singleton.For<NoteServices>().CreatedBy((IRootResolver resolver) => new NoteServices(resolver)),

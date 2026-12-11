@@ -1,11 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using Avalonia.Threading;
 using Compze.Abstractions;
 using JAStudio.Core;
 using JAStudio.Core.Note;
-using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.UI.Menus.Notes.Kanji;
@@ -225,40 +223,32 @@ public class NoteContextMenu(TemporaryServiceLocator services)
       _services.SRSWindows.OpenThePreviewerOn(_services.StudyNoteIds.RequiredStudyNoteIdOf(note.Id));
    }
 
+   /// <summary>
+   /// Deletes <paramref name="note"/> from JAStudio once the person confirms it. It touches only JAStudio: an Anki note of the note's stays, and the<br/>
+   /// Studying window lists it after the next sync, among the study-notes whose note is gone, which a person deletes there.
+   /// </summary>
    void OnDeleteNote(JPNote note)
    {
       _ = Dispatcher.UIThread.InvokeAsync(async () =>
       {
-         if(await WhatToDoWithTheAnkiNoteOfTheDeleted(note) is {} itsStudyNote)
-         {
-            _services.BackgroundTaskManager.Run(() => _services.CoreApp.Collection.Delete(note, itsStudyNote));
-         }
+         if(await ConfirmDialog.ShowAsync("Delete Note", WhatDeletingDoesTo(note)))
+            _services.BackgroundTaskManager.Run(() => _services.CoreApp.Collection.Delete(note));
       });
    }
 
-   /// <summary>
-   /// Asks whether to delete <paramref name="note"/>, and when it has an Anki note, whether to keep the Anki note, with its review history, or to delete<br/>
-   /// it too. What to do with the Anki note, or null when the note isn't to be deleted.
-   /// </summary>
-   static async Task<ItsStudyNote?> WhatToDoWithTheAnkiNoteOfTheDeleted(JPNote note)
-   {
-      if(!note.HasAStudyNote())
-         return await ConfirmDialog.ShowAsync("Delete Note", $"Permanently delete \"{note.QuestionText}\" from JAStudio?") ? ItsStudyNote.IsKept : null;
-
-      return await ChoiceDialog<ItsStudyNote>.ShowAsync(
-                "Delete Note",
-                $"Permanently delete \"{note.QuestionText}\" from JAStudio?\n\n"
-                + "It has an Anki note, which holds its cards and their review history. Keeping the Anki note keeps the history, and its cards will "
-                + "show that the note no longer exists in JAStudio. Deleting the Anki note too deletes the history, which can't be undone.",
-                [("Delete, keep the Anki note", ItsStudyNote.IsKept), ("Delete with the Anki note and its history", ItsStudyNote.IsDeleted)]);
-   }
+   static string WhatDeletingDoesTo(JPNote note) =>
+      note.HasAStudyNote()
+         ? $"Permanently delete \"{note.QuestionText}\" from JAStudio?\n\n"
+         + "Its Anki note stays, with its cards and their review history, until you delete it with the other study-notes whose note is gone, "
+         + "which the Studying window lists after the next sync."
+         : $"Permanently delete \"{note.QuestionText}\" from JAStudio?";
 
    void OnReparseMatchingSentences(string text)
    {
       _services.BackgroundTaskManager.Run(() =>
       {
          _services.LocalNoteUpdater.ReparseMatchingSentences(text);
-         _services.SRSWindows.ShowAPassingMessage($"Reparsed sentences matching: {text}");
+         WorkspaceWindow.ShowAPassingMessage($"Reparsed sentences matching: {text}");
       });
    }
 

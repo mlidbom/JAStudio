@@ -22,7 +22,7 @@ public class When_redefining_a_shared_condition : McpServerSpecification
       Define("Token", "IsAVerb", """{"fact": "godanVerb"}""");
       Define("Word", "FollowsAVerb", """{"precedingToken": {"sharedCondition": "IsAVerb"}}""");
       CreateVocab("ます", "polite ending", "ます")
-         .Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchConditionJson.VocabsMatchConditionFromJsonText("""{"sharedCondition": "FollowsAVerb"}""", GetService<SharedConditions>())));
+         .Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.FromJsonText("""{"sharedCondition": "FollowsAVerb"}""", GetService<SharedConditions>())));
       CreateVocab("を", "object marker", "を");
    }
 

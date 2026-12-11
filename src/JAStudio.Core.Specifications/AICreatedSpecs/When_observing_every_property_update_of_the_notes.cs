@@ -96,7 +96,7 @@ public class When_observing_every_property_update_of_the_notes : SpecificationSt
       {
          readonly IReadOnlyList<INoteTevent.PropertyUpdated> _observed;
 
-         public when_it_is_deleted() => _observed = ThePropertyUpdatesObservedAs(() => GetService<JPCollection>().Delete(_vocab, ItsStudyNote.IsDeleted));
+         public when_it_is_deleted() => _observed = ThePropertyUpdatesObservedAs(() => GetService<JPCollection>().Delete(_vocab));
 
          [XF] public void nothing_is_observed() => _observed.Must().BeEmpty();
       }

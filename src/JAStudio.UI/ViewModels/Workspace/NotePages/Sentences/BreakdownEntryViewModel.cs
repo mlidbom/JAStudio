@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using JAStudio.Core.Configuration;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches;
 using JAStudio.Core.UI.Web.Sentence;
 using JAStudio.Core.ViewModels.KanjiList;
@@ -14,18 +13,18 @@ namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences;
 /// </summary>
 sealed class BreakdownEntryViewModel : INotePageElement
 {
-   public BreakdownEntryViewModel(MatchViewModel match, Settings settings, SentenceKanjiListViewModel kanjiLists)
+   public BreakdownEntryViewModel(MatchViewModel match, SentenceKanjiListViewModel kanjiLists)
    {
       Match = match.Match;
       var vocab = match.VocabMatch?.Vocab;
-      Reasons = settings.ShowBreakdownInEditMode()
+      Reasons = match.ShowReasons
                    ? [.. match.IncorrectReasons.Select(it => new MatchReasonViewModel(it, MakesTheMatchIncorrect: true)),
                       .. match.HidingReasons.Select(it => new MatchReasonViewModel(it, MakesTheMatchIncorrect: false))]
                    : [];
       Audio = AudioButtonViewModel.For(vocab?.PreferredAudio);
       Word = match.ParsedForm;
       WordLinkedToItsVocab = vocab is null ? null : new NoteLinkViewModel(match.ParsedForm, vocab.Id);
-      VocabForm = match.DisplayVocabForm ? match.VocabForm : null;
+      VocabForm = match.FormShownBesideTheWord;
       Readings = match.DisplayReadings ? match.Readings : null;
       MetaTags = MetaTagViewModel.RowOf(match.MetaTags);
       Answer = match.Answer;

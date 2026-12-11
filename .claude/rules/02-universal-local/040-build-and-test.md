@@ -28,6 +28,11 @@ A task that changes code, or anything the build or the tests read, isn't complet
   The .NET build is at the strictest analysis level; the rules off, for good or until fixed, are in `.editorconfig`.
 - All .NET tests pass (`.\dev_scripts\run-the-specifications.ps1`).
 - All Python tests pass (`pytest`).
+- **Work that reaches `main`: Magnus's JAStudio is built from it,** so he can use it at once. Magnus, 2026-12-11: "DOD
+  needs to include a compiled deployed usable JASTudio". In the main checkout, after `main` moves, `dotnet build
+  src\JAStudio.StandaloneHost\JAStudio.StandaloneHost.csproj -c Debug`, without waiting for him: his Start menu starts
+  JAStudio from a copy of that build, which leaves the build free while it runs, and his next start takes it in. The Anki
+  add-on needs no build: his Anki loads the main checkout's `anki-addon/addon`.
 
 A change to documents alone, or to comments alone, needs none of it.
 

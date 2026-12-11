@@ -40,7 +40,7 @@ partial class BatchTextToSpeechDialogViewModel : ObservableObject
 
    readonly IAudioPlayer _player;
    readonly UsingASpeech _usingASpeech;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    bool _stopIsAsked;
 
    /// <param name="notes">The notes to give TTS audio.</param>
@@ -51,7 +51,7 @@ partial class BatchTextToSpeechDialogViewModel : ObservableObject
    {
       _player = player;
       _usingASpeech = new UsingASpeech(services);
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       var media = services.Resolve<MediaFileIndex>();
       ChosenVoices = chosenVoices;
       Status = WhyThereIsNothingToGenerateWith(chosenVoices);
@@ -168,7 +168,7 @@ partial class BatchTextToSpeechDialogViewModel : ObservableObject
    internal void UseTheSelectedNotesAttempt() => (SelectedNote ?? throw new InvalidOperationException("No note is selected.")).TextToSpeech.UseTheSelectedAttempt();
 
    /// <summary>Runs the batch in the background (<see cref="RunTheBatchAsync"/>). Only when <see cref="CanRunTheBatch"/>.</summary>
-   internal void StartTheBatch() => _fatalErrorHandler.StartAndHandleExceptionsFrom(RunTheBatchAsync);
+   internal void StartTheBatch() => _unhandledExceptionHandler.StartAndHandleExceptionsFrom(RunTheBatchAsync);
 
    /// <summary>
    /// Gives every note left for the batch TTS audio from the batch's voice, <see cref="RequestsAtATime"/> at a time, in the list's order: the attempt the voice<br/>

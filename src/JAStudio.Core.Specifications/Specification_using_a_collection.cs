@@ -37,7 +37,7 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
    {
       try
       {
-         GetService<RethrowingFatalErrorHandler>().WaitUntilTheStartedWorkHasFinished();
+         GetService<RethrowingUnhandledExceptionHandler>().WaitUntilTheStartedWorkHasFinished();
          WaitUntilEveryTeventPublishedHasBeenObserved();
       }
       finally

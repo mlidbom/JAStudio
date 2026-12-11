@@ -191,24 +191,25 @@ public class JPCollection
 
    /// <summary>
    /// Permanently deletes <paramref name="note"/> from JAStudio: its corpus data, the note in this collection, and its media files in the media layer<br/>
-   /// that no other note uses. Their copies in Anki's media folder are left to Anki's "Check Media". Its study-note, if it has one, is kept or<br/>
-   /// deleted as <paramref name="itsStudyNote"/> says. A deleted vocab leaves its web of perfect synonyms, whose other vocab keep it as a synonym<br/>
-   /// (<see cref="Vocabulary.Tevents.IVocabTevent.Deleted"/>). Deleting a note's study-note in Anki instead leaves<br/>
-   /// the note in the corpus and in JAStudio: the next read of the study-notes finds it gone, and the note is then no longer studied.
+   /// that no other note uses. Their copies in Anki's media folder are left to Anki's "Check Media". A deleted vocab leaves its web of perfect<br/>
+   /// synonyms, whose other vocab keep it as a synonym (<see cref="Vocabulary.Tevents.IVocabTevent.Deleted"/>). Deleting a note's study-note in<br/>
+   /// Anki instead leaves the note in the corpus and in JAStudio: the next read of the study-notes finds it gone, and the note is then no longer<br/>
+   /// studied.
    /// </summary>
    /// <remarks>
-   /// The note is deleted as it is when the deletion begins, whatever instance of it <paramref name="note"/> is, in a unit of work, which deletes its<br/>
-   /// study-note and its media files once it has committed.
+   /// It touches only JAStudio: the note's study-note, if it has one, stays in the spaced repetition system, with its cards and their review<br/>
+   /// history, until a person deletes it with the other study-notes of no note that a sync lists (<see cref="SRSSync.DeleteTheStudyNotesOfNoNote"/>).<br/>
+   /// Magnus, 2026-12-11: "if an anki note is missing in the corpus, that is a case for deletion", as a manual step.
    /// </remarks>
-   public void Delete(JPNote note, ItsStudyNote itsStudyNote) => InAUnitOfWork(unitOfWork =>
+   /// <remarks>
+   /// The note is deleted as it is when the deletion begins, whatever instance of it <paramref name="note"/> is, in a unit of work, which deletes its<br/>
+   /// media files once it has committed.
+   /// </remarks>
+   public void Delete(JPNote note) => InAUnitOfWork(unitOfWork =>
    {
       var theNoteAsItIs = unitOfWork.ForUpdate(note);
       theNoteAsItIs.Delete();
-      unitOfWork.OnceCommitted(() =>
-      {
-         if(itsStudyNote == ItsStudyNote.IsDeleted) _studyNotesInTheSRS.DeleteTheStudyNoteOf(theNoteAsItIs.Id);
-         DeleteTheMediaFilesNoNoteUses(theNoteAsItIs.MediaReferences.Select(it => it.FileName));
-      });
+      unitOfWork.OnceCommitted(() => DeleteTheMediaFilesNoNoteUses(theNoteAsItIs.MediaReferences.Select(it => it.FileName)));
    });
 
    /// <summary>
@@ -239,19 +240,17 @@ public class JPCollection
                 .ForEach(_mediaStorage.DeleteFile);
    }
 
-   /// <summary>Forgets every note's Anki note id, as a load starts.</summary>
-   void ForgetTheStudyNoteIds()
-   {
-      IsInitialized = false;
-      NoteServices.StudyNoteIds.Clear();
-   }
-
    /// <summary>
    /// Loads this collection again: the notes from the corpus checkout, and the studying statuses and Anki note ids from Anki. It runs at startup,<br/>
    /// and when asked to, by the workspace's Local Actions > "Reload the collection from disk" or JAStudio's MCP server, to take in changes made to<br/>
    /// the corpus checkout outside JAStudio. After a sync, or as another Anki profile opens, only the study-notes are read again<br/>
    /// (<see cref="ReadTheStudyNotesFromTheSRSAgain"/>), since Anki holds only them.
    /// </summary>
+   /// <remarks>
+   /// While Anki can't be used, as while it isn't running, the notes keep what they held of their study-notes, as the last read of them gave: at<br/>
+   /// startup, none. JAStudio needs no Anki to run (Magnus, 2026-12-11: "JAStudio considers Anki an entirely optional studying addon, NOT a required<br/>
+   /// runtime dependency").
+   /// </remarks>
    /// <returns>The notes whose files changed on disk while this collection held them, as <see cref="ReloadFromBackendAfter"/> describes.</returns>
    public IReadOnlyList<JPNote> ReloadFromBackend() => ReloadFromBackendAfter(() => {});
 
@@ -278,7 +277,7 @@ public class JPCollection
    /// </returns>
    public IReadOnlyList<JPNote> ReloadFromBackendAfter(Action changeToTheCorpusCheckout) => _oneLoadOrReadFromTheSRSAtATime.Do(() =>
    {
-      ForgetTheStudyNoteIds();
+      IsInitialized = false;
       var reloaded = LoadFromBackendTellingWhyItFailedIfNoLoadHasSucceeded(changeToTheCorpusCheckout);
       WhyItHasNoNotesToUseYet = null;
 
@@ -307,8 +306,7 @@ public class JPCollection
    /// <summary>
    /// Loads the notes again after <paramref name="changeToTheCorpusCheckout"/>, the shared-conditions first, since a vocab's match-condition uses them by<br/>
    /// name; and meanwhile the dictionary, the media layer's index and the study-notes. The memory image state store keeps every unit of work<br/>
-   /// waiting until the<br/>
-   /// notes are loaded.
+   /// waiting until the notes are loaded. While the spaced repetition system can't be used, the notes keep what they held of their study-notes.
    /// </summary>
    ChangesFoundInStorage LoadFromBackendAfter(Action changeToTheCorpusCheckout)
    {
@@ -316,7 +314,7 @@ public class JPCollection
 
       var dictionaryLoad = Task.RunOnThreadPoolAsync(() => runner.RunIndeterminate("Loading the dictionary", DictLookup.LoadTheDictionary));
       var studyNoteIdsHeldWhenTheReadBegan = NoteServices.StudyNoteIds.Snapshot();
-      var studyNotesRead = Task.RunOnThreadPoolAsync(() => runner.RunIndeterminate("Reading the study-notes from Anki", _studyNotesInTheSRS.ReadAll));
+      var studyNotesRead = Task.RunOnThreadPoolAsync(() => runner.RunIndeterminate("Reading the study-notes from Anki", TheStudyNotesUnlessTheSRSCannotBeUsedNow));
       Task? mediaIndexBuild = null;
       try
       {
@@ -331,9 +329,31 @@ public class JPCollection
       {
          Task.WaitAll(mediaIndexBuild ?? Task.RunOnThreadPoolAsync(() => _mediaFileIndex.Build()), studyNotesRead, dictionaryLoad);
 
-         runner.RunIndeterminate("Giving each note what Anki holds of its study-note", () => GiveEachNoteItsStudyNoteFrom(studyNotesRead.Result, studyNoteIdsHeldWhenTheReadBegan));
+         if(studyNotesRead.Result is {} studyNotes)
+            runner.RunIndeterminate("Giving each note what Anki holds of its study-note", () => GiveEachNoteItsStudyNoteFrom(studyNotes, studyNoteIdsHeldWhenTheReadBegan));
 
          IsInitialized = true;
+      }
+   }
+
+   /// <summary>
+   /// Every study-note in the spaced repetition system now, or null while it can't be used, as while Anki isn't running: the notes then keep what<br/>
+   /// they held of their study-notes.
+   /// </summary>
+   /// <remarks>
+   /// Anki is a program beside JAStudio, which may close at any moment, between a check whether it can be used and the read too. So the read is<br/>
+   /// tried, and its failure for that reason, which changed nothing, is taken as the answer.
+   /// </remarks>
+   IReadOnlyList<StudyNoteInTheSRS>? TheStudyNotesUnlessTheSRSCannotBeUsedNow()
+   {
+      try
+      {
+         return _studyNotesInTheSRS.ReadAll();
+      }
+      catch(SRSCannotBeUsedNowException cannotBeUsedNow)
+      {
+         this.Log().Info($"The notes keep what they held of their study-notes, since Anki can't be used now: {cannotBeUsedNow.Why}");
+         return null;
       }
    }
 

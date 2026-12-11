@@ -78,14 +78,17 @@ Anki processes `{{Audio_*}}` tags and queues audio playback **before** the `card
 - `SentenceNoteRenderer.cs` returned an `AppendingPrerenderer`, as vocab's and kanji's did, until they went with pythonnet
   (2026-12-02).
 - The Blazor components live in `Components/Sentence/`:
-  - `SentenceAnswer`, `SentenceComments`, `SentenceExpression`, `SentenceInvalidForDisplay`
+  - `SentenceAnswer`, `SentenceComments`, `SentenceExpression`
   - `SentenceBreakdown`, `SentenceBreakdownEntry`, `SentenceBreakdownCompoundPart`, `SentenceBreakdownKanji`
-  - `SentenceTokenTable`, `SentenceTokens`, `SentenceViewSettings`
+  - `SentenceViewSettings`
+  - Until 2026-12-11 the card had edit mode too, with `SentenceInvalidForDisplay`, `SentenceTokens` and
+    `SentenceTokenTable`: since then only the workspace's sentence page has it (`jastudio-workspace.md`).
 - The old string-building renderers are deleted: `UdSentenceBreakdownRenderer`, `SentenceRenderer`,
   `QuestionRenderer`, `PreRenderingContentRenderer`.
 - Screenshots and audio come from JAStudio's own media storage, not Anki's media folder. `CardServer` serves
   them through the `/media?name={filename}` endpoint, which looks the file up in `MediaFileIndex`.
-- `SentenceExpression.razor` renders the `<wbr>` word-break hints.
+- `SentenceExpression.razor` renders the question with its `<wbr>` word-break hints as the browser takes them: an
+  invisible place to break the line. Until 2026-12-11 it showed them in edit mode.
 - **The sentence reading is deliberately not shown** (Magnus, 2026-11-05). The old back template rendered it with
   Anki's `{{furigana::Reading}}`, and the port dropped it. The sentence audio covers pronunciation, and a reading
   that guesses is worse than useless.

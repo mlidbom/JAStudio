@@ -41,7 +41,8 @@ sealed partial class SentencePageViewModel : NotePageViewModel
       _sentence = sentence.Reference();
       var settings = services.Resolve<Settings>();
       var media = services.Resolve<MediaFileIndex>();
-      var isInEditMode = settings.ShowBreakdownInEditMode();
+      var breakdownMode = settings.SentencePageBreakdownMode();
+      var isInEditMode = breakdownMode is BreakdownMode.Edit;
       var hasACorpusQuestion = sentence.CorpusQuestion is not "";
 
       ScreenshotFiles = [.. sentence.AllScreenshots.Select(it => media.TryGetByOriginalFileName(it.FileName)?.FilePath).OfType<string>()];
@@ -53,9 +54,9 @@ sealed partial class SentencePageViewModel : NotePageViewModel
       Comments = sentence.Comments is not "" ? sentence.Comments : null;
       SourceComments = sentence.SourceData.Comments is not "" ? sentence.SourceData.Comments : null;
 
-      var breakdown = new SentenceViewModel(sentence, settings, services.CoreApp.Collection.Vocab);
+      var breakdown = new SentenceViewModel(sentence, settings, services.CoreApp.Collection.Vocab, breakdownMode);
       var kanjiLists = services.Resolve<SentenceKanjiListViewModel>();
-      var entryOf = breakdown.DisplayedMatches.ToDictionary(it => it, it => new BreakdownEntryViewModel(it, settings, kanjiLists));
+      var entryOf = breakdown.DisplayedMatches.ToDictionary(it => it, it => new BreakdownEntryViewModel(it, kanjiLists));
       Entries = [.. breakdown.DisplayedMatches.Select(it => entryOf[it])];
       TokenTables = isInEditMode ? TokenTableViewModel.Of(breakdown.Analysis.Analysis) : [];
 
@@ -67,7 +68,7 @@ sealed partial class SentencePageViewModel : NotePageViewModel
          if(ShowsTheExpectedBesideTheBreakdown)
          {
             var expected = parsingCase.Expected.NamingTheVocabIn(services.CoreApp.Collection).BreakdownUnder(settings.BreakdownParsingOptions());
-            RowsBesideTheExpected = [.. BreakdownBesideTheExpected.Of(breakdown.Analysis.MatchesDisplayedOutsideEditMode, expected).Rows.Select(RowBesideTheExpected)];
+            RowsBesideTheExpected = [.. BreakdownBesideTheExpected.Of(breakdown.DisplayedMatches, expected).Rows.Select(RowBesideTheExpected)];
          }
       }
 

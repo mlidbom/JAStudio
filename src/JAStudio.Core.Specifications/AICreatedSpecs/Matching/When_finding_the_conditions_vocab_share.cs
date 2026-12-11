@@ -48,7 +48,7 @@ public class When_finding_the_conditions_vocab_share : SpecificationStartingWith
    }
 
    void VocabWith(string question, params Condition<CandidateWordVariant>[] conditions) =>
-      CreateVocab(question, question, question).Edit(it => it.MatchingConfiguration.SetMatchCondition(AllOf(conditions)));
+      CreateVocab(question, question, question).Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(conditions)));
 
    IReadOnlyList<string> Codes => [.. _found.Select(it => it.Code)];
 

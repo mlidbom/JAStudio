@@ -14,20 +14,20 @@ namespace JAStudio.UI.Controls.NoteFields;
 /// </remarks>
 class FlagEditorViewModel : ObservableObject
 {
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly Func<bool> _readTheFlagOnTheNote;
    readonly Action<bool> _writeTheFlagToTheNote;
    readonly Action _flagChanged;
    bool _isSet;
 
-   /// <param name="fatalErrorHandler">Shows the user an exception thrown while writing a change, which the check box's binding would swallow.</param>
+   /// <param name="unhandledExceptionHandler">Shows the user an exception thrown while writing a change, which the check box's binding would swallow.</param>
    /// <param name="label">What the flag means, shown beside the check box.</param>
    /// <param name="readTheFlagOnTheNote">Reads whether the flag is set on the note as the collection holds it now.</param>
    /// <param name="writeTheFlagToTheNote">Sets or unsets the flag on the note as the collection holds it now, and saves the note.</param>
    /// <param name="flagChanged">Called after a change is written to the note, but not when <see cref="Refresh"/> shows a change made elsewhere.</param>
-   public FlagEditorViewModel(IFatalErrorHandler fatalErrorHandler, string label, Func<bool> readTheFlagOnTheNote, Action<bool> writeTheFlagToTheNote, Action flagChanged)
+   public FlagEditorViewModel(IUnhandledExceptionHandler unhandledExceptionHandler, string label, Func<bool> readTheFlagOnTheNote, Action<bool> writeTheFlagToTheNote, Action flagChanged)
    {
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       Label = label;
       _readTheFlagOnTheNote = readTheFlagOnTheNote;
       _writeTheFlagToTheNote = writeTheFlagToTheNote;
@@ -44,7 +44,7 @@ class FlagEditorViewModel : ObservableObject
       {
          if(value == _isSet) return;
 
-         _fatalErrorHandler.HandleExceptionsFrom(() =>
+         _unhandledExceptionHandler.HandleExceptionsFrom(() =>
          {
             _writeTheFlagToTheNote(value);
             Show(value);

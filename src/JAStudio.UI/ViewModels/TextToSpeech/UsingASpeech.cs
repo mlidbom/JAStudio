@@ -10,25 +10,23 @@ namespace JAStudio.UI.ViewModels.TextToSpeech;
 
 /// <summary>
 /// Uses a synthesized speech as a note's TTS audio: the only step of generating TTS audio that changes anything.<br/>
-/// It stores the MP3 in the media layer under a new name, gives the spaced repetition system a copy (<see cref="ISRSMedia"/>), and makes it<br/>
-/// the note's TTS audio in the corpus's own audio (<see cref="IHasTextToSpeechAudio.Audio"/>), replacing the TTS audio there: as ours, made by<br/>
-/// text-to-speech, with its voice.
+/// It stores the MP3 in the media layer under a new name, and makes it the note's TTS audio in the corpus's own audio<br/>
+/// (<see cref="IHasTextToSpeechAudio.Audio"/>), replacing the TTS audio there: as ours, made by text-to-speech, with its voice. It touches only<br/>
+/// JAStudio: the next sync with the spaced repetition system gives it a copy of the file, as it writes the note's study-note (<see cref="SRSSync"/>).
 /// </summary>
 /// <remarks>
-/// The spaced repetition system gets its copy before the note changes, so that a study-note written from the note finds its file there.<br/>
-/// The file the note referenced before stays where it was, unreferenced, as the media layer does with any replaced audio (<c>media-storage-and-import.md</c>).
+/// The file the note referenced before stays where it was, unreferenced, as the media layer does with any replaced audio (<c>media-storage-and-import.md</c>).<br/>
+/// Until 2026-12-11 Anki got its copy at once, so using a speech failed while Anki wasn't running.
 /// </remarks>
 class UsingASpeech(TemporaryServiceLocator services)
 {
    readonly MediaStorageService _mediaStorage = services.Resolve<MediaStorageService>();
-   readonly ISRSMedia _srsMedia = services.Resolve<ISRSMedia>();
 
    /// <summary>Makes <paramref name="speech"/> the TTS audio of <paramref name="note"/>, and returns the name of the file it's stored in.</summary>
    public string Use(IHasTextToSpeechAudio note, SynthesizedSpeech speech)
    {
       var fileName = speech.UniqueFileName();
-      var stored = _mediaStorage.StoreNewAudioFile(speech.Mp3.Span, TextToSpeechAudioFolders.For(note), fileName);
-      _srsMedia.Add(stored);
+      _mediaStorage.StoreNewAudioFile(speech.Mp3.Span, TextToSpeechAudioFolders.For(note), fileName);
       note.Edit(it => it.Audio.ReplaceTheTextToSpeechAudioWith(new AudioReference(fileName)
       {
          IsOurs = true,

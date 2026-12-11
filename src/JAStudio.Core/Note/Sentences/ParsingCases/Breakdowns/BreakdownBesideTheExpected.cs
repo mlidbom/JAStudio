@@ -20,8 +20,8 @@ public sealed partial record BreakdownBesideTheExpected(IReadOnlyList<BreakdownB
    public bool TheyAreTheSame => Rows.All(it => it.IsTheSameWord);
 
    /// <summary>
-   /// <paramref name="displayed"/>, the words a sentence's breakdown displays outside edit mode (<see cref="TextAnalysisViewModel.MatchesDisplayedOutsideEditMode"/>),<br/>
-   /// beside <paramref name="expected"/>, the breakdown its parsing case expects under the same options.
+   /// <paramref name="displayed"/>, the words a sentence's breakdown displays for reading (<see cref="TextAnalysisViewModel.DisplayedMatches"/> under<br/>
+   /// <see cref="BreakdownMode.Reading"/>), beside <paramref name="expected"/>, the breakdown its parsing case expects under the same options.
    /// </summary>
    public static BreakdownBesideTheExpected Of(IReadOnlyList<MatchViewModel> displayed, BreakdownUnderOptions expected)
    {

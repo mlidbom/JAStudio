@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Compze.Abstractions;
 using Compze.Contracts;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Studying;
@@ -30,22 +31,31 @@ public sealed class AnkiTagChanges
       _anki = anki;
    }
 
-   /// <summary>Adds the Anki tag <paramref name="tag"/> to the study-note of each of <paramref name="notes"/> that has one and lacks the tag: a note with no study-note can't have an Anki tag.</summary>
+   /// <summary>
+   /// Adds the Anki tag <paramref name="tag"/> to the study-note of each of <paramref name="notes"/> that has one and lacks the tag: a note with no<br/>
+   /// study-note can't have an Anki tag. When none of them is such a note, nothing is asked of Anki, which then needn't be running.
+   /// </summary>
    public void AddTo(IReadOnlyCollection<JPNote> notes, Tag tag)
    {
       AssertItIsAnAnkiTag(tag);
-      _anki.AddTheTagToTheStudyNotesOf([..notes.Where(it => it.HasAStudyNote() && !it.AnkiTags.Contains(tag)).Select(it => it.Id)], Tags.Anki.NameInAnkiOf(tag.Name));
+      List<EntityId> notesToTag = [..notes.Where(it => it.HasAStudyNote() && !it.AnkiTags.Contains(tag)).Select(it => it.Id)];
+      if(notesToTag.Count == 0) return;
+
+      _anki.AddTheTagToTheStudyNotesOf(notesToTag, Tags.Anki.NameInAnkiOf(tag.Name));
       _collection.ReadTheStudyNotesFromTheSRSAgain();
    }
 
    /// <summary>
    /// Removes the Anki tag <paramref name="tag"/> from the study-note of each of <paramref name="notes"/> that has it: exactly that tag, as a note's<br/>
-   /// own tag is removed (<see cref="NoteTags.Unset"/>), so the tags below it stay.
+   /// own tag is removed (<see cref="NoteTags.Unset"/>), so the tags below it stay. When none of them has it, nothing is asked of Anki.
    /// </summary>
    public void RemoveFrom(IReadOnlyCollection<JPNote> notes, Tag tag)
    {
       AssertItIsAnAnkiTag(tag);
-      _anki.RemoveTheTagFromTheStudyNotesOf([..notes.Where(it => it.AnkiTags.Contains(tag)).Select(it => it.Id)], Tags.Anki.NameInAnkiOf(tag.Name));
+      List<EntityId> notesToUntag = [..notes.Where(it => it.AnkiTags.Contains(tag)).Select(it => it.Id)];
+      if(notesToUntag.Count == 0) return;
+
+      _anki.RemoveTheTagFromTheStudyNotesOf(notesToUntag, Tags.Anki.NameInAnkiOf(tag.Name));
       _collection.ReadTheStudyNotesFromTheSRSAgain();
    }
 

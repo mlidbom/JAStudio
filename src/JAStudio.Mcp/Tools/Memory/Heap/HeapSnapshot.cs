@@ -57,6 +57,8 @@ sealed partial class HeapSnapshot : IDisposable
    HeapSnapshot()
    {
       _snapshot = SnapshotOfThisProcessTakenWhileNoCollectionRan();
+      //bug: snapshot.ClrVersions threw "Unable to get process modules" (ClrMD's WindowsProcessDataReader.EnumerateModules) once in a full run of
+      //   the specifications, 2026-12-11, and the same build passed before and after: When_describing_what_the_heap_holds is flaky on it.
       _runtime = _snapshot.ClrVersions.Single().CreateRuntime();
    }
 

@@ -89,9 +89,9 @@ public class When_a_page_shows_a_sentence_with_a_study_note : SpecificationStart
       [XF] public void the_page_is_outdated_once() => TimesThePageWasOutdated.Must().Be(1);
    }
 
-   public class and_the_shown_sentence_is_deleted_with_its_study_note : When_a_page_shows_a_sentence_with_a_study_note
+   public class and_the_shown_sentence_is_deleted : When_a_page_shows_a_sentence_with_a_study_note
    {
-      public and_the_shown_sentence_is_deleted_with_its_study_note() => Collection.Delete(TheShownSentence, ItsStudyNote.IsDeleted);
+      public and_the_shown_sentence_is_deleted() => Collection.Delete(TheShownSentence);
 
       [XF] public void the_page_is_outdated_once() => TimesThePageWasOutdated.Must().Be(1);
    }

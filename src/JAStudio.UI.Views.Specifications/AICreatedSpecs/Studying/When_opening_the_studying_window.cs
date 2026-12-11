@@ -75,6 +75,23 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
 
       [XF] public void its_Sync_button_is_marked_as_synced() => OnTheUIThread(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeTrue();
       [XF] public void its_Sync_button_no_longer_shows_a_sync_under_way() => OnTheUIThread(() => ViewModel.SyncButton.IsSyncing).Must().BeFalse();
+      [XF] public void its_delete_button_says_how_many_it_deletes() => OnTheUIThread(() => ViewModel.DeleteThemLabel).Must().Be("Delete the 1 study-note whose note is gone");
+
+      public class and_then_pressing_the_delete_button : then_pressing_Sync
+      {
+         public and_then_pressing_the_delete_button()
+         {
+            OnTheUIThread(() => ViewModel.DeleteThemCommand.Execute(null));
+            WaitUntil(() => ViewModel is { IsDeleting: false, StudyNotesOfNoNote.Count: 0 });
+            Render(_window, "StudyingWindowAfterDeletingTheStudyNotesOfNoNote");
+         }
+
+         [XF] public void the_Anki_note_that_holds_no_corpus_note_id_is_gone_from_Anki() =>
+            Anki.ReadAll().Select(it => it.Fields[AnkiFieldNames.Question]).Must().ContainExactlyInAnyOrder(["家に帰る", "駅に行く"]);
+         [XF] public void it_no_longer_lists_a_study_note_of_no_note() => OnTheUIThread(() => ViewModel.StudyNotesOfNoNote.Count).Must().Be(0);
+         [XF] public void it_says_how_many_it_deleted() => OnTheUIThread(() => ViewModel.WhatTheLastDeletionDid).Must().StartWith("Deleted 1 study-note whose note is gone, at ");
+         [XF] public void its_delete_button_can_not_be_pressed() => OnTheUIThread(() => ViewModel.DeleteThemCommand.CanExecute(null)).Must().BeFalse();
+      }
    }
 
    /// <summary>A sync the window didn't start, as the workspace's Sync button or JAStudio's MCP server starts one.</summary>
@@ -96,6 +113,7 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
       {
          Anki.StartItsOwnSync();
          PressSync();
+         WaitUntil(() => ViewModel is { SyncButton.IsSyncing: false, SyncButton.WhyTheSyncDidNotRun.Length: > 0 });
       }
 
       [XF] public void it_says_that_the_sync_cannot_run_since_Anki_is_syncing() => OnTheUIThread(() => ViewModel.SyncButton.WhyTheSyncDidNotRun).Must().Be("The sync can't run now: Anki is syncing.");

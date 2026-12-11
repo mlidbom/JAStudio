@@ -28,19 +28,19 @@ namespace JAStudio.UI.Controls.NoteFields;
 /// </remarks>
 class TextFieldEditorViewModel : ObservableObject
 {
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly Func<string> _currentText;
    readonly Action<string> _write;
    string _text;
 
-   /// <param name="fatalErrorHandler">Shows the user an exception thrown while writing a keystroke, which the text box's binding would swallow.</param>
+   /// <param name="unhandledExceptionHandler">Shows the user an exception thrown while writing a keystroke, which the text box's binding would swallow.</param>
    /// <param name="label">What the field holds, shown above the text box.</param>
    /// <param name="format">What kind of text the field holds.</param>
    /// <param name="currentText">Reads the field from the note as the collection holds it now.</param>
    /// <param name="write">Writes the field to the note as the collection holds it now.</param>
-   public TextFieldEditorViewModel(IFatalErrorHandler fatalErrorHandler, string label, TextFieldFormat format, Func<string> currentText, Action<string> write)
+   public TextFieldEditorViewModel(IUnhandledExceptionHandler unhandledExceptionHandler, string label, TextFieldFormat format, Func<string> currentText, Action<string> write)
    {
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       Label = label;
       Format = format;
       _currentText = currentText;
@@ -71,7 +71,7 @@ class TextFieldEditorViewModel : ObservableObject
          if(value == _text) return;
 
          _text = value;
-         _fatalErrorHandler.HandleExceptionsFrom(() =>
+         _unhandledExceptionHandler.HandleExceptionsFrom(() =>
          {
             _write(value);
             Show(_currentText());

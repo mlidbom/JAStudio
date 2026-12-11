@@ -31,7 +31,7 @@ partial class WorkspaceViewModel : ObservableObject
    const string AppTitle = "JAStudio";
 
    readonly TemporaryServiceLocator _services;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly SavedWorkspaceState _savedState;
 
    /// <summary>
@@ -43,7 +43,7 @@ partial class WorkspaceViewModel : ObservableObject
    public WorkspaceViewModel(TemporaryServiceLocator services)
    {
       _services = services;
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       _savedState = new SavedWorkspaceState(services.Resolve<IEnvironmentPaths>());
       Navigation = new NavigationPaneViewModel(this, services);
       SyncButton = new SyncButtonViewModel(services);
@@ -162,10 +162,10 @@ partial class WorkspaceViewModel : ObservableObject
 
    /// <remarks>
    /// Clicking a tab in the tab strip sets <see cref="SelectedTab"/> through a binding, which would swallow an exception thrown here,<br/>
-   /// so it's given to the fatal error handler instead. See <see cref="IFatalErrorHandler.HandleExceptionsFrom"/>.
+   /// so it's given to the unhandled exception handler instead. See <see cref="IUnhandledExceptionHandler.HandleExceptionsFrom"/>.
    /// </remarks>
    partial void OnSelectedTabChanged(NoteTabViewModel? oldValue, NoteTabViewModel? newValue) =>
-      _fatalErrorHandler.HandleExceptionsFrom(() =>
+      _unhandledExceptionHandler.HandleExceptionsFrom(() =>
       {
          oldValue?.SelectionChanged();
          newValue?.SelectionChanged();

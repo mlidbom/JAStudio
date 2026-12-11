@@ -35,10 +35,10 @@ class VocabEditorSectionViewModel : INoteEditorSectionViewModel
    {
       _services = services;
       _vocabId = vocabId;
-      var fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      var unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       SentencesReparser = new VocabSentencesReparserViewModel(services, () => [CurrentVocab()], _ => sentencesReparsed());
-      Text = new VocabTextEditorViewModel(fatalErrorHandler, CurrentVocab, SentencesReparser, () => TextToSpeechDialog.OpenFor(CurrentVocab(), services), services.Resolve<MediaFileIndex>());
-      MatchingConfig = new VocabMatchingConfigEditorViewModel(fatalErrorHandler,
+      Text = new VocabTextEditorViewModel(unhandledExceptionHandler, CurrentVocab, SentencesReparser, () => TextToSpeechDialog.OpenFor(CurrentVocab(), services), services.Resolve<MediaFileIndex>());
+      MatchingConfig = new VocabMatchingConfigEditorViewModel(unhandledExceptionHandler,
                                                               CurrentVocab,
                                                               SentencesReparser,
                                                               sharedCondition => SharedConditionWindow.Open(sharedCondition, services),

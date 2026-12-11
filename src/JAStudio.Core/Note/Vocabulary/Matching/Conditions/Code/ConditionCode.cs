@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 using JAStudio.Core.Note.ConditionTrees;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
@@ -34,7 +33,7 @@ public static class ConditionCode
    /// The lines of a vocab's <paramref name="matchCondition"/>: <see cref="MatchConditionHeading"/> as a comment, on the line of its root, then each of its<br/>
    /// conditions, a statement of its own.
    /// </summary>
-   public static IReadOnlyList<CodeLine> LinesOfAMatchCondition(AllOfGroup<CandidateWordVariant> matchCondition) => LinesOfStatementsUnder(MatchConditionHeading, matchCondition);
+   public static IReadOnlyList<CodeLine> LinesOfAMatchCondition(MatchCondition matchCondition) => LinesOfStatementsUnder(MatchConditionHeading, matchCondition.AsACondition);
 
    /// <summary>
    /// The comment heading <paramref name="sharedCondition"/>'s definition, as the tree editor shows it in the shared-condition's window, such as<br/>

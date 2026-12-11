@@ -75,27 +75,37 @@ partial class SyncButtonViewModel : ObservableObject, IDisposable
 
    bool IsNotSyncing() => !IsSyncing;
 
-   /// <summary>Runs a sync in the background, unless one can't run now: then it says why.</summary>
+   /// <summary>
+   /// Runs a sync in the background, unless one can't run now: then it says why. Whether it can is asked in the background too: it asks Anki, which<br/>
+   /// may take a second when Anki ended without saying so.
+   /// </summary>
    [RelayCommand(CanExecute = nameof(IsNotSyncing))]
    void Sync()
    {
-      WhyTheSyncDidNotRun = _sync.WhyItCannotRunNow is {} why ? $"The sync can't run now: {why}" : "";
-      OffersTheCollectionAnkiHasOpen = WhyTheSyncDidNotRun != "" && _sync.TheSRSHasAnotherCollectionOpenThanJAStudioWorksWith;
-      if(WhyTheSyncDidNotRun != "") return;
-
       IsSyncing = true; // at once, so that a second click can't start another sync before this one has notified that it's under way
+      WhyTheSyncDidNotRun = "";
+      OffersTheCollectionAnkiHasOpen = false;
       _backgroundTaskManager.Run(() =>
       {
          try
          {
-            _sync.Run();
+            if(_sync.WhyItCannotRunNow is {} why)
+               SayWhyTheSyncDidNotRun(why, _sync.TheSRSHasAnotherCollectionOpenThanJAStudioWorksWith);
+            else
+               _sync.Run();
          }
          finally
          {
-            _uiThread.PostToUIThread(ShowWhetherASyncIsUnderWay); // a sync that was refused after all never notified that it was under way
+            _uiThread.PostToUIThread(ShowWhetherASyncIsUnderWay); // a sync that didn't run never notified that it was under way
          }
       });
    }
+
+   void SayWhyTheSyncDidNotRun(string why, bool theSRSHasAnotherCollectionOpen) => _uiThread.PostToUIThread(() =>
+   {
+      WhyTheSyncDidNotRun = $"The sync can't run now: {why}";
+      OffersTheCollectionAnkiHasOpen = theSRSHasAnotherCollectionOpen;
+   });
 
    /// <summary>
    /// Has JAStudio work with the collection Anki has open, in place of the one it worked with, and read that collection's study-notes, in the<br/>

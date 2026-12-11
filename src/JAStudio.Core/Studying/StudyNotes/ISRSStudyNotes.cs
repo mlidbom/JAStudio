@@ -6,7 +6,7 @@ namespace JAStudio.Core.Studying.StudyNotes;
 
 /// <summary>
 /// The study-notes in the SRS, the spaced repetition system, that JAStudio works with: reading them, writing one from its note, suspending and<br/>
-/// unsuspending its cards, and deleting it. A study-note is what a note is studied through there: it holds the note's cards, and the few fields<br/>
+/// unsuspending its cards, and deleting those of no note. A study-note is what a note is studied through there: it holds the note's cards, and the few fields<br/>
 /// the spaced repetition system itself needs. In Anki it's an Anki note of one of JAStudio's note types, in the Anki profile JAStudio works with.<br/>
 /// JAStudio writes those fields from the corpus (<see cref="JPNote.StudyNoteFields"/>) at each sync with the spaced repetition system<br/>
 /// (<see cref="SRSSync"/>). A study-note's tags are the student's, never written by JAStudio. The integration with a spaced repetition system<br/>
@@ -40,8 +40,8 @@ public interface ISRSStudyNotes
    void UnsuspendAllCardsForNote(EntityId noteId);
 
    /// <summary>
-   /// Deletes the study-note of the note with the id <paramref name="noteId"/> from the spaced repetition system, if the note has one, with its<br/>
-   /// cards and their review history. The note itself stays.
+   /// Deletes the study-notes with the ids <paramref name="studyNoteIds"/> from the spaced repetition system, with their cards and their review<br/>
+   /// history: those of no note, which a person chose to delete (<see cref="SRSSync.DeleteTheStudyNotesOfNoNote"/>).
    /// </summary>
-   void DeleteTheStudyNoteOf(EntityId noteId);
+   void Delete(IReadOnlyCollection<long> studyNoteIds);
 }

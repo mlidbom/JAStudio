@@ -8,7 +8,6 @@ using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
@@ -57,7 +56,7 @@ public abstract class When_using_a_shared_condition_wherever_its_definition_is :
    protected INoteReference<VocabNote> VocabRequiringAMasuStemReference { get; }
    protected VocabNote VocabRequiringAMasuStem => VocabRequiringAMasuStemReference.Current;
 
-   readonly Dictionary<VocabNote, AllOfGroup<CandidateWordVariant>> _matchConditionsBefore;
+   readonly Dictionary<VocabNote, MatchCondition> _matchConditionsBefore;
    readonly Dictionary<VocabNote, int> _weightsBefore;
 
    protected When_using_a_shared_condition_wherever_its_definition_is()
@@ -84,18 +83,18 @@ public abstract class When_using_a_shared_condition_wherever_its_definition_is :
    VocabNote VocabWith(string question, params Condition<CandidateWordVariant>[] conditions)
    {
       var vocab = CreateVocab(question, question, question);
-      vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(AllOf(conditions)));
+      vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(conditions)));
       return vocab;
    }
 
-   protected static AllOfGroup<CandidateWordVariant> MatchConditionOf(VocabNote vocab) => vocab.MatchingConfiguration.MatchCondition;
+   protected static MatchCondition MatchConditionOf(VocabNote vocab) => vocab.MatchingConfiguration.MatchCondition;
 
    public class before_using_them : When_using_a_shared_condition_wherever_its_definition_is
    {
       [XF] public void godan_potentials_condition_with_its_facts_in_the_other_order_weighs_what_the_rule_does_since_it_means_the_same() =>
          VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.CustomRequirementsWeight.Must().Be(30);
 
-      [XF] public void and_reads_as_the_rule_required() => VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.MatchConditionRequires(MatchingRules.GodanPotential).Must().BeTrue();
+      [XF] public void and_reads_as_the_rule_required() => VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.MatchCondition.Requires(MatchingRules.GodanPotential).Must().BeTrue();
 
       [XF] public void the_combination_with_single_token_weighs_what_its_three_rules_do_50_30_and_1() =>
          VocabRequiringIrrealisASingleTokenAndNoIchidan.MatchingConfiguration.CustomRequirementsWeight.Must().Be(81);
@@ -110,36 +109,36 @@ public abstract class When_using_a_shared_condition_wherever_its_definition_is :
       }
 
       [XF] public void the_godan_potential_in_the_other_order_uses_its_shared_condition() =>
-         MatchConditionOf(VocabRequiringGodanPotentialInTheOtherOrder).Must().Be(AllOf(StartsInAGodanPotentialForm));
+         MatchConditionOf(VocabRequiringGodanPotentialInTheOtherOrder).Must().Be(MatchCondition.AllOf(StartsInAGodanPotentialForm));
 
       [XF] public void the_forbidden_godan_potential_uses_its_shared_condition_negated() =>
-         MatchConditionOf(VocabForbiddingGodanPotential).Must().Be(AllOf(!StartsInAGodanPotentialForm));
+         MatchConditionOf(VocabForbiddingGodanPotential).Must().Be(MatchCondition.AllOf(!StartsInAGodanPotentialForm));
 
       [XF] public void the_combination_among_others_is_its_shared_condition_in_the_place_of_its_first_condition() =>
-         MatchConditionOf(VocabRequiringIrrealisASingleTokenAndNoIchidan).Must().Be(AllOf(FollowsAnIrrealisFormOfNoIchidanVerb, MatchingRules.SingleToken.WhenRequired));
+         MatchConditionOf(VocabRequiringIrrealisASingleTokenAndNoIchidan).Must().Be(MatchCondition.AllOf(FollowsAnIrrealisFormOfNoIchidanVerb, MatchingRules.SingleToken.WhenRequired));
 
       [XF] public void the_match_condition_that_is_the_whole_combination_is_its_shared_condition_alone() =>
-         MatchConditionOf(VocabRequiringIrrealisAndNoIchidan).Must().Be(AllOf(FollowsAnIrrealisFormOfNoIchidanVerb));
+         MatchConditionOf(VocabRequiringIrrealisAndNoIchidan).Must().Be(MatchCondition.AllOf(FollowsAnIrrealisFormOfNoIchidanVerb));
 
-      [XF] public void the_condition_on_a_token_is_used_under_the_following_token() => MatchConditionOf(VocabRequiringAFollowingVerb).Must().Be(AllOf(FollowingToken.Meets(IsAVerb)));
+      [XF] public void the_condition_on_a_token_is_used_under_the_following_token() => MatchConditionOf(VocabRequiringAFollowingVerb).Must().Be(MatchCondition.AllOf(FollowingToken.Meets(IsAVerb)));
 
-      [XF] public void the_match_condition_holding_no_definition_is_as_it_was() => MatchConditionOf(VocabRequiringAMasuStem).Must().Be(AllOf(MatchingRules.MasuStem.WhenRequired));
+      [XF] public void the_match_condition_holding_no_definition_is_as_it_was() => MatchConditionOf(VocabRequiringAMasuStem).Must().Be(MatchCondition.AllOf(MatchingRules.MasuStem.WhenRequired));
 
       [XF] public void the_definition_of_FollowsAVerb_uses_IsAVerb() => FollowsAVerb.Definition.Must().Be(PrecedingToken.Meets(IsAVerb));
 
       [XF] public void the_definition_of_IsAVerb_is_as_it_was() => IsAVerb.Definition.Must().Be(AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb));
 
       [XF] public void every_match_condition_means_the_same_as_before() =>
-         TheVocab.Where(it => !MatchConditionOf(it).MeansTheSameAs(_matchConditionsBefore[it])).Select(it => it.QuestionText).Must().BeEmpty();
+         TheVocab.Where(it => !MatchConditionOf(it).AsACondition.MeansTheSameAs(_matchConditionsBefore[it].AsACondition)).Select(it => it.QuestionText).Must().BeEmpty();
 
       [XF] public void every_vocab_weighs_what_it_did_before() =>
          TheVocab.Select(it => it.MatchingConfiguration.CustomRequirementsWeight).Must().SequenceEqual(TheVocab.Select(it => _weightsBefore[it]));
 
       [XF] public void the_godan_potential_reads_as_the_rule_required_still() =>
-         VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.MatchConditionRequires(MatchingRules.GodanPotential).Must().BeTrue();
+         VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.MatchCondition.Requires(MatchingRules.GodanPotential).Must().BeTrue();
 
       [XF] public void the_vocab_as_stored_and_read_back_uses_the_shared_condition_by_name() =>
-         MatchConditionOf(AsStoredAndReadBack(VocabRequiringIrrealisAndNoIchidan)).Must().Be(AllOf(FollowsAnIrrealisFormOfNoIchidanVerb));
+         MatchConditionOf(AsStoredAndReadBack(VocabRequiringIrrealisAndNoIchidan)).Must().Be(MatchCondition.AllOf(FollowsAnIrrealisFormOfNoIchidanVerb));
 
       /// <summary><paramref name="vocab"/> as the corpus stores it, read back, as the collection reads it from its file. The specifications keep the notes in memory, so a reload doesn't.</summary>
       VocabNote AsStoredAndReadBack(VocabNote vocab)

@@ -32,7 +32,7 @@ partial class TextToSpeechForANoteViewModel : ObservableObject
    readonly INoteReference<IHasTextToSpeechAudio> _note;
    readonly IAudioPlayer _player;
    readonly UsingASpeech _usingASpeech;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly MediaFileIndex _media;
    readonly JPCollection _collection;
    int _generationsUnderWay;
@@ -49,7 +49,7 @@ partial class TextToSpeechForANoteViewModel : ObservableObject
       _note = note.Reference();
       _player = player;
       _usingASpeech = new UsingASpeech(services);
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       _media = services.Resolve<MediaFileIndex>();
       _collection = services.Resolve<JPCollection>();
       ChosenVoices = chosenVoices;
@@ -173,7 +173,7 @@ partial class TextToSpeechForANoteViewModel : ObservableObject
    /// A request the tts-provider refuses, or that doesn't reach it, is reported in the <see cref="Status"/>, and nothing is added.
    /// </summary>
    internal void GenerateWith(TextToSpeechVoice voice) =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          var text = TextToSpeak;
          StartedGenerating();

@@ -44,7 +44,9 @@ static class Program
    static void WriteTheLogToStandardOutput() => CompzeLogger.Backend = ILogBackend.StandardOutput;
 
    /// <summary>
-   /// Ends JAStudio at once on an exception nothing handled, as any program ends, writing the exception to the standard error and Windows' event log.
+   /// Ends JAStudio at once on an exception nothing handled, as any program ends, writing the exception to the standard error and Windows' event log.<br/>
+   /// What fails in the UI thread's work, such as a click's handler, is shown to the person instead, and JAStudio keeps running<br/>
+   /// (<see cref="StandaloneJAStudio.ShowTheWorkspace"/>): this is for what fails on another thread, with nothing to handle it.
    /// </summary>
    /// <remarks>
    /// Otherwise the window stays open, hung: the generic hosts, JAStudio's and its card server's, hold the ending process for their shutdown timeouts,<br/>

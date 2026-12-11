@@ -27,7 +27,7 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors;
 class SentenceEditorSectionViewModel : INoteEditorSectionViewModel
 {
    readonly TemporaryServiceLocator _services;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly EntityId _sentenceId;
 
    /// <param name="services">The application's services.</param>
@@ -36,7 +36,7 @@ class SentenceEditorSectionViewModel : INoteEditorSectionViewModel
    public SentenceEditorSectionViewModel(TemporaryServiceLocator services, EntityId sentenceId, INotePageHost tab)
    {
       _services = services;
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       _sentenceId = sentenceId;
 
       CorpusFields =
@@ -111,7 +111,7 @@ class SentenceEditorSectionViewModel : INoteEditorSectionViewModel
    IEnumerable<TextFieldEditorViewModel> AllFields() => [..CorpusFields, ..SourceFields, ..OtherFields];
 
    TextFieldEditorViewModel Field(EditableTextField<SentenceNote> field) =>
-      new(_fatalErrorHandler, field.Label, field.Format, () => field.Read(CurrentSentence()), WritingToTheCurrentSentence(field.Write));
+      new(_unhandledExceptionHandler, field.Label, field.Format, () => field.Read(CurrentSentence()), WritingToTheCurrentSentence(field.Write));
 
    /// <summary>Writes a field's text with <paramref name="write"/> to the sentence as the collection holds it now, and updates the sentence's generated data.</summary>
    Action<string> WritingToTheCurrentSentence(Action<SentenceNote, string> write) =>

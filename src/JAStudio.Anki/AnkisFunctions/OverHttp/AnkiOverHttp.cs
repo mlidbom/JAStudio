@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json;
 using Compze.Threading;
+using JAStudio.Core.Studying;
 
 namespace JAStudio.Anki.AnkisFunctions.OverHttp;
 
@@ -17,7 +18,8 @@ namespace JAStudio.Anki.AnkisFunctions.OverHttp;
 /// <remarks>
 /// A call fails with <see cref="NoAnkiServesJAStudioException"/> while no Anki serves, with <see cref="AnkiRefusedTheCallException"/> while Anki<br/>
 /// can't let JAStudio use its collection, or has another one open, and with <see cref="CallToAnkiFailedException"/> when the function fails in<br/>
-/// Anki. <see cref="WhyItCannotBeCalledNow"/> tells beforehand.
+/// Anki. <see cref="WhyItCannotBeCalledNow"/> tells beforehand. The first two, and <see cref="AnkiSpeaksAnotherContractException"/>, are each a<br/>
+/// <see cref="SRSCannotBeUsedNowException"/>: nothing was changed in Anki, and the UI tells the person why.
 /// </remarks>
 public sealed partial class AnkiOverHttp : IDisposable
 {
@@ -86,17 +88,9 @@ public sealed partial class AnkiOverHttp : IDisposable
                    ? new HindranceToACall($"Anki has another collection open than the one JAStudio works with: {collectionAnkiHasOpen.FullName}", collectionAnkiHasOpen)
                    : null;
       }
-      catch(NoAnkiServesJAStudioException noAnkiServes)
+      catch(SRSCannotBeUsedNowException cannotBeCalled) // no Anki serves JAStudio, Anki refused, or the add-on speaks another contract
       {
-         return new HindranceToACall(noAnkiServes.Why);
-      }
-      catch(AnkiRefusedTheCallException refused)
-      {
-         return new HindranceToACall(refused.Why);
-      }
-      catch(AnkiSpeaksAnotherContractException anotherContract)
-      {
-         return new HindranceToACall(anotherContract.Message);
+         return new HindranceToACall(cannotBeCalled.Why);
       }
    }
 

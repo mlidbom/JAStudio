@@ -34,8 +34,14 @@ class FunctionsOnAnkisWindows:
 
     def ui_show_tooltip(self, message: str, period_ms: int) -> None:
         """Shows the message in Anki's tooltip for that many milliseconds."""
+        # todo: remove ui_show_tooltip, with C#'s IAnkisWindows.ShowATooltip, once the branch unidic has merged main (jastudio-owner-rep,
+        #   2026-12-11). JAStudio on main no longer calls it: its passing messages show in its workspace. The JAStudio Magnus runs from
+        #   worktree_1, on unidic, still does, and his Anki loads this add-on from the main checkout.
         self._windows.show_a_tooltip(message, period_ms)
 
     def ui_refresh(self) -> None:
         """Has Anki's reviewer, previewer and browser draw what they show again."""
+        # todo: remove ui_refresh, with C#'s IAnkisWindows.Refresh, once the branch unidic has merged main (jastudio-owner-rep, 2026-12-11).
+        #   JAStudio on main no longer calls it. The JAStudio Magnus runs from worktree_1, on unidic, may still, and his Anki loads this
+        #   add-on from the main checkout.
         self._windows.refresh()

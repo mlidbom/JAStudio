@@ -15,16 +15,16 @@ namespace JAStudio.UI.ViewModels.Workspace.NotePages.Sentences.ParsingCases;
 sealed partial class VerdictChoiceViewModel
 {
    readonly INoteReference<SentenceNote> _sentence;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
 
    /// <summary>The sentence as it is now.</summary>
    SentenceNote Sentence => _sentence.Current;
 
-   public VerdictChoiceViewModel(Verdict verdict, SentenceNote sentence, IFatalErrorHandler fatalErrorHandler)
+   public VerdictChoiceViewModel(Verdict verdict, SentenceNote sentence, IUnhandledExceptionHandler unhandledExceptionHandler)
    {
       Verdict = verdict;
       _sentence = sentence.Reference();
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       IsChosen = SentenceEditableFields.VerdictOnTheDisplayedVocab.Read(sentence) == verdict;
    }
 
@@ -50,6 +50,6 @@ sealed partial class VerdictChoiceViewModel
    [RelayCommand]
    void Choose()
    {
-      if(!IsChosen) _fatalErrorHandler.HandleExceptionsFrom(() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Write(Sentence, Verdict));
+      if(!IsChosen) _unhandledExceptionHandler.HandleExceptionsFrom(() => SentenceEditableFields.VerdictOnTheDisplayedVocab.Write(Sentence, Verdict));
    }
 }

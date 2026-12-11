@@ -33,7 +33,7 @@ partial class ConditionTreeEditorViewModel : ObservableObject
                                  + "- negates, Del removes, Enter or a double-click changes the texts, Ctrl+Z undoes. "
                                  + "F12 or Ctrl+click opens a shared-condition's definition. Right-click for more.";
 
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly IEditedCondition _edited;
    readonly NoteServices _noteServices;
    readonly Action _changeMade;
@@ -46,18 +46,18 @@ partial class ConditionTreeEditorViewModel : ObservableObject
    /// <summary>Checks the tree each time it's shown, while it's checked against something, such as a word in a sentence (<see cref="CheckTheTreeWith"/>).</summary>
    Func<Condition, CheckedCondition>? _checkOfTheTree;
 
-   /// <param name="fatalErrorHandler">Shows the user an exception thrown while a condition's dialog is open.</param>
+   /// <param name="unhandledExceptionHandler">Shows the user an exception thrown while a condition's dialog is open.</param>
    /// <param name="edited">The condition edited, and where each change is stored.</param>
    /// <param name="noteServices">The corpus's notes and shared-conditions, which making a shared-condition of a line changes.</param>
    /// <param name="changeMade">Called after every change the tree editor stores.</param>
    /// <param name="openTheDefinitionOf">Opens a shared-condition's window, where its definition is edited.</param>
-   public ConditionTreeEditorViewModel(IFatalErrorHandler fatalErrorHandler,
+   public ConditionTreeEditorViewModel(IUnhandledExceptionHandler unhandledExceptionHandler,
                                        IEditedCondition edited,
                                        NoteServices noteServices,
                                        Action changeMade,
                                        Action<ISharedCondition> openTheDefinitionOf)
    {
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       _edited = edited;
       _noteServices = noteServices;
       _changeMade = changeMade;
@@ -114,7 +114,7 @@ partial class ConditionTreeEditorViewModel : ObservableObject
 
    /// <summary>Opens <paramref name="editor"/>, for a new condition, through <paramref name="editInADialog"/>, and adds the condition it returns, if any.</summary>
    internal void AddAConditionThroughAnEditor(ConditionTextsEditorViewModel editor, Func<ConditionTextsEditorViewModel, Task<Condition?>> editInADialog) =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await editInADialog(editor) is {} condition)
             AddCondition(condition);
@@ -138,7 +138,7 @@ partial class ConditionTreeEditorViewModel : ObservableObject
       if(EditorForTheSelectedCondition() is not {} editor) return;
 
       var selected = Selected;
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await editInADialog(editor) is not {} changed) return;
 
@@ -203,7 +203,7 @@ partial class ConditionTreeEditorViewModel : ObservableObject
    {
       if(DialogMakingASharedConditionOfTheSelectedLine() is not {} dialog) return;
 
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await inADialog(dialog) is not {} toMake) return;
 

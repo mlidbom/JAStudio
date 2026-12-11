@@ -42,14 +42,14 @@ partial class NoteSearchViewModel : ObservableObject
                             + "- negates, Del removes, Enter or a double-click changes, Ctrl+Z undoes. Right-click for more.";
 
    readonly JPCollection _collection;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly EditableSearch _search = new();
    int _searchesStarted;
 
    public NoteSearchViewModel(WorkspaceViewModel workspace, TemporaryServiceLocator services)
    {
       _collection = services.CoreApp.Collection;
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       Results = new SearchResultsViewModel(workspace, services);
       ShowTheSearch(ConditionPosition.Root);
    }
@@ -78,7 +78,7 @@ partial class NoteSearchViewModel : ObservableObject
 
    /// <summary>Opens <paramref name="editor"/>, for a new condition, through <paramref name="editInADialog"/>, and adds the condition it returns, if any.</summary>
    internal void AddAConditionThroughAnEditor(ConditionEditorViewModel editor, Func<ConditionEditorViewModel, Task<NoteCondition?>> editInADialog) =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await editInADialog(editor) is {} condition)
             AddCondition(condition);
@@ -92,7 +92,7 @@ partial class NoteSearchViewModel : ObservableObject
    {
       if(EditorForTheSelectedCondition() is not {} editor) return;
 
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await editInADialog(editor) is {} changed)
             ChangeTheSelectedCondition(changed);
@@ -220,12 +220,12 @@ partial class NoteSearchViewModel : ObservableObject
    /// The rows of the notes still found stay, where they are and selected if they were, the rows of the notes no longer found go, and the newly found notes get rows.
    /// </summary>
    [RelayCommand]
-   void Refresh() => _fatalErrorHandler.StartAndHandleExceptionsFrom(() => RunTheSearchAsync(Results.ShowWhatTheRefreshedSearchFound));
+   void Refresh() => _unhandledExceptionHandler.StartAndHandleExceptionsFrom(() => RunTheSearchAsync(Results.ShowWhatTheRefreshedSearchFound));
 
    void ChangeTheSearch(ConditionPosition positionToSelect)
    {
       ShowTheSearch(positionToSelect);
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(() => RunTheSearchAsync(Results.Show));
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(() => RunTheSearchAsync(Results.Show));
    }
 
    void ShowTheSearch(ConditionPosition positionToSelect)

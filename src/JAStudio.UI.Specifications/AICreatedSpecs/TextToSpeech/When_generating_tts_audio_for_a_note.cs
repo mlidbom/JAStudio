@@ -4,10 +4,13 @@ using System.Text.RegularExpressions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core;
+using JAStudio.Core.Anki;
 using JAStudio.Core.Note;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Storage.Media;
+using JAStudio.Core.Studying;
 using JAStudio.Core.TestUtils;
 using JAStudio.Core.Specifications.Fixtures.TextToSpeech;
 using JAStudio.TextToSpeech;
@@ -122,6 +125,35 @@ public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace
       [XF] public void it_is_no_longer_generating() => _dialog.IsGenerating.Must().BeFalse();
    }
 
+   public class after_using_attempt_1_while_Anki_is_not_running_for_the_sentence_with_a_study_note : When_generating_tts_audio_for_a_note
+   {
+      readonly string _fileName;
+
+      public after_using_attempt_1_while_Anki_is_not_running_for_the_sentence_with_a_study_note()
+      {
+         GetService<PretendAnki>().GiveAStudyNoteTo(Sentence);
+         GetService<PretendAnki>().Close();
+         _fileName = _dialog.UseTheSelectedAttempt();
+      }
+
+      [XF] public void it_is_the_sentences_audio() => Sentence.AllAudio.InTheOrderPreferred.Select(it => it.FileName).Must().SequenceEqual([_fileName]);
+      [XF] public void Anki_was_given_no_copy_of_it() => GetService<PretendAnki>().MediaFileOrNoneNamed(_fileName).Must().BeNull();
+
+      public class and_once_Anki_has_started_and_a_sync_has_run : after_using_attempt_1_while_Anki_is_not_running_for_the_sentence_with_a_study_note
+      {
+         public and_once_Anki_has_started_and_a_sync_has_run()
+         {
+            GetService<PretendAnki>().Start();
+            GetService<JPCollection>().ReloadFromBackend();
+            GetService<SRSSync>().Run();
+         }
+
+         [XF] public void Anki_has_a_copy_of_it_under_the_same_name() => (GetService<PretendAnki>().MediaFileOrNoneNamed(_fileName) ?? []).Must().SequenceEqual(Attempt(1).Speech.Mp3.ToArray());
+         [XF] public void the_sentences_study_note_references_it() =>
+            GetService<PretendAnki>().FieldsOfTheStudyNoteOf(Sentence)[AnkiFieldNames.Sentence.Audio].Must().Be($"[sound:{_fileName}]");
+      }
+   }
+
    public class after_using_attempt_1_when_attempt_2_was_selected : When_generating_tts_audio_for_a_note
    {
       readonly string _fileName;
@@ -140,7 +172,7 @@ public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace
          Sentence.Audio.All.Must().SequenceEqual([new AudioReference(_fileName) { IsOurs = true, IsTextToSpeech = true, TextToSpeechVoice = "Fake ja-JP-Steady", VoiceGender = VoiceGender.Female }]);
       [XF] public void it_is_in_the_media_layers_folder_for_the_tts_audio_of_sentences() => File.ReadAllBytes(UsedFile).Must().SequenceEqual(Attempt(1).Speech.Mp3.ToArray());
       [XF] public void the_note_finds_it_in_the_media_layer() => (Sentence.PreferredAudio?.FilePath ?? "").Must().Be(UsedFile);
-      [XF] public void Anki_was_given_a_copy_of_it_under_the_same_name() => (GetService<PretendAnki>().MediaFileOrNoneNamed(_fileName) ?? []).Must().SequenceEqual(Attempt(1).Speech.Mp3.ToArray());
+      [XF] public void Anki_is_given_no_copy_of_it_until_the_next_sync() => GetService<PretendAnki>().MediaFileOrNoneNamed(_fileName).Must().BeNull();
 
       [XF] public void the_used_file_is_the_current_audio_at_once() => (_dialog.CurrentAudio.Description, _dialog.CanDiscardTheTextToSpeechAudio).Must().Be((_fileName, true));
 

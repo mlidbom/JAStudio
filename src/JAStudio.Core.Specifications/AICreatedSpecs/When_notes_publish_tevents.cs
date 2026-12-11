@@ -13,9 +13,9 @@ using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.Tevents;
 using JAStudio.Core.Note.Tagging;
 using JAStudio.Core.Note.Tevents;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Tevents;
 using JAStudio.Core.Storage.Dto;
 using static JAStudio.Core.Note.Vocabulary.Matching.Conditions.Words.WordConditions;
@@ -613,7 +613,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
       {
          readonly IReadOnlyList<INoteTevent> _published;
 
-         public when_its_match_condition_is_set() => _published = TheTeventsPublishedAs(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(IsMatchedByItsSurface)));
+         public when_its_match_condition_is_set() => _published = TheTeventsPublishedAs(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(IsMatchedByItsSurface)));
 
          /// <summary>The <paramref name="tevents"/>, each a match-condition's tevent with the match-condition as code, or another tevent by its type: data, as a match-condition isn't.</summary>
          static IEnumerable<string> AsData(IReadOnlyList<INoteTevent> tevents) =>
@@ -628,7 +628,7 @@ public class When_notes_publish_tevents : SpecificationStartingWithAnEmptyCollec
             readonly IReadOnlyList<INoteTevent> _publishedTheSecondTime;
 
             public and_then_set_to_the_same_again() =>
-               _publishedTheSecondTime = TheTeventsPublishedAs(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(IsMatchedByItsSurface)));
+               _publishedTheSecondTime = TheTeventsPublishedAs(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(IsMatchedByItsSurface)));
 
             [XF] public void it_publishes_nothing() => AsData(_publishedTheSecondTime).Must().BeEmpty();
          }

@@ -40,7 +40,7 @@ partial class ParsingCasesViewModel : ObservableObject
 {
    readonly WorkspaceViewModel _workspace;
    readonly JPCollection _collection;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly Dictionary<EntityId, ListedParsingCaseViewModel> _casesBySentenceId = [];
 
    /// <summary>Whether the cases have been compared at least once: until the tab is first shown, nothing is listed, and nothing is kept up to date.</summary>
@@ -53,7 +53,7 @@ partial class ParsingCasesViewModel : ObservableObject
    {
       _workspace = workspace;
       _collection = services.CoreApp.Collection;
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
 
       ByOutcome = new ParsingCaseFilterGroupViewModel(Filter(ParsingCaseOutcome.Fails.InWords(), it => it.Outcome == ParsingCaseOutcome.Fails),
                                                       Filter(ParsingCaseOutcome.IsToReview.InWords(), it => it.Outcome == ParsingCaseOutcome.IsToReview),
@@ -79,7 +79,7 @@ partial class ParsingCasesViewModel : ObservableObject
    /// <summary>Lists only the cases whose name, sentence or why contains this text, in any letter case. Empty lists them whatever their text.</summary>
    [ObservableProperty] public partial string TextFilter { get; set; } = "";
 
-   partial void OnTextFilterChanged(string value) => _fatalErrorHandler.HandleExceptionsFrom(ListTheCasesTheFiltersLetThrough);
+   partial void OnTextFilterChanged(string value) => _unhandledExceptionHandler.HandleExceptionsFrom(ListTheCasesTheFiltersLetThrough);
 
    /// <summary>How many cases are listed, of how many, or that they're being compared.</summary>
    [ObservableProperty] public partial string StatusText { get; set; } = "The parsing cases are compared when the tab is shown";
@@ -101,7 +101,7 @@ partial class ParsingCasesViewModel : ObservableObject
 
       IsComparing = true;
       StatusText = "Parsing every parsing case...";
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          do
          {
@@ -132,7 +132,7 @@ partial class ParsingCasesViewModel : ObservableObject
    public void OpenInBackgroundTab(ListedParsingCaseViewModel listedCase) => _workspace.OpenNoteInBackgroundTab(listedCase.Sentence);
 
    ParsingCaseFilterViewModel Filter(string label, Func<ListedParsingCaseViewModel, bool> letsThrough) =>
-      new(label, letsThrough, whenSwitched: () => _fatalErrorHandler.HandleExceptionsFrom(ListTheCasesTheFiltersLetThrough));
+      new(label, letsThrough, whenSwitched: () => _unhandledExceptionHandler.HandleExceptionsFrom(ListTheCasesTheFiltersLetThrough));
 
    /// <summary>
    /// Keeps the rows showing their cases as they are now, on the UI thread: when a unit of work changed a sentence, its case is compared again;<br/>
