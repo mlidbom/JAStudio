@@ -23,7 +23,7 @@ static class DictionaryPartsOfSpeech
       ["noun, used as a prefix"] = [PartOfSpeech.Prefix, PartOfSpeech.Noun],
       ["noun or participle which takes the aux. verb suru"] = [PartOfSpeech.SuruVerb],
       ["nouns which may take the genitive case particle 'no'"] = [PartOfSpeech.Noun, PartOfSpeech.NoAdjective],
-      ["noun or verb acting prenominally"] = [PartOfSpeech.Prenominal],
+      ["noun or verb acting prenominally"] = [PartOfSpeech.NounOrVerbActingPrenominally],
       ["pronoun"] = [PartOfSpeech.Pronoun],
 
       ["transitive verb"] = [PartOfSpeech.Transitive],
@@ -108,7 +108,7 @@ static class DictionaryPartsOfSpeech
       ["prefix"] = [PartOfSpeech.Prefix],
       ["suffix"] = [PartOfSpeech.Suffix],
       ["counter"] = [PartOfSpeech.Counter],
-      ["numeric"] = [PartOfSpeech.Numeric],
+      ["numeric"] = [PartOfSpeech.Numeral],
 
       ["unclassified"] = []
    }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);

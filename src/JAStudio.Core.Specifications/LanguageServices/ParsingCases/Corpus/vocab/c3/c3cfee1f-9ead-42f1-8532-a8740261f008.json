@@ -17,8 +17,8 @@
   "PartsOfSpeech": [
     "adverb",
     "interjection",
-    "particle",
-    "prenominal"
+    "noun or verb acting prenominally",
+    "particle"
   ],
   "Register": [],
   "UsuallyWrittenInKana": true,

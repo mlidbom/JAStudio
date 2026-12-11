@@ -110,6 +110,8 @@ public class DictLookupTests : SpecificationStartingWithAnEmptyCollection
    [InlineData("飛ぶ", new[] { "とぶ" }, new[] { "godan verb", "intransitive" })]
    [InlineData("読む", new[] { "よむ" }, new[] { "godan verb", "transitive" })]
    [InlineData("小さな", new[] { "ちいさな" }, new[] { "pre-noun-adjectival" })]
+   [InlineData("古き", new[] { "ふるき" }, new[] { "noun or verb acting prenominally" })]
+   [InlineData("六十", new[] { "ろくじゅう" }, new[] { "numeral" })]
    public void Pos(string word, string[] readings, string[] expectedPos)
    {
       var dictEntry = GetDictEntry(word, readings);
