@@ -5,15 +5,18 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 4a27d720-7654-4ec8-86f8-0e5668df4fcf
-  modified: 2026-12-11T18:56:58.667Z
+  modified: 2026-12-11T18:57:42.690Z
 ---
 
 **Since 2026-12-11 19:55, new haigents start on Codex:** Peers' `start_aigent` with `agentCli: "codex"`. Magnus's word
 for all heads, forwarded by cloyt-owner-rep from topic b46bcf8f17c8456c8d0d5e76ce88b597: "Time to switch to Codex
 haigents right NOW. Claude is running out, both 5 hour limit, in less than 30 minutes, and then for more than a day once
 the current account is out of usage. Meanwhile the codex account just reset again and we have a full week of
-unthrottled usage there..." Claude haigents still at work commit and leave a short handoff in their worktree, so a Codex
-haigent can take over there. This holds for now, while Claude's usage is out; back to Claude when Magnus says so.
+unthrottled usage there..." Sharpened at 19:57, forwarded the same way: "raigents and coordinates stay claude. But all
+haigents should be asked to commit and stop wherever possible so that a codex agent can take over in the same pow." So I
+stay on Claude; a Claude haigent at work commits, leaves a handoff and stops, and a Codex haigent starts in its worktree
+(`start_aigent` with `worktree` and `agentCli: "codex"`), joining the same piece of work. This holds for now, while
+Claude's usage is out; back to Claude when Magnus says so.
 
 Before that, new haigents started on Claude, Opus 5.5 xhigh, start_aigent's default: Magnus, 2026-12-07, found Opus 5.5
 xhigh cheaper and more competent than Astra 6.2 xhigh.

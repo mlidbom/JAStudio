@@ -1,4 +1,4 @@
-- [Starting a haigent](which-harness-a-new-haigent-starts-on.md) — on Codex since 2026-12-11 19:55 while Claude's usage is out; without asking machine-manager, but timings, all-core runs, suite loops and corpus rebuilds still ask it
+- [Starting a haigent](which-harness-a-new-haigent-starts-on.md) — on Codex since 2026-12-11 19:55 while Claude's usage is out, raigents stay on Claude; without asking machine-manager, but timings, all-core runs, suite loops and corpus rebuilds still ask it
 - [A worktree for each separate piece of work](a-worktree-for-each-separate-piece-of-work.md) — meaningful separate work goes on a worktree and branch of its own, not on the main checkout (Magnus, 2026-12-02)
 - [Machine load test kit](machine-load-test-kit.md) — JAStudio's part of the coordinated machine load test is in C:\Dev\machine-load-test\jastudio; its README says how to arm and report
 - [The warnings list, a rule at a time](the-warnings-list-a-rule-at-a-time.md) — 0 warnings at latest-all, list empty (c13e9f767); CA1308 on again 2026-12-10 (f3a5491ad); its three Compze wishes granted
