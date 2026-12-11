@@ -70,9 +70,9 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
    }
 
    /// <summary>
-   /// Waits until every tevent published so far has been observed, and the calls posted to the UI thread meanwhile have run on this thread, which is<br/>
-   /// the UI thread (<see cref="NoUIThreadDispatcher"/>): what the application does once a change has committed, such as a view model showing it,<br/>
-   /// has then been done. A posted call may publish tevents of its own, so it waits until neither is left.
+   /// Waits until every tevent published so far has been observed, and, when this thread is the UI thread (<see cref="NoUIThreadDispatcher"/>, the<br/>
+   /// default), the calls posted to it meanwhile have run here: what the application does once a change has committed, such as a view model showing<br/>
+   /// it, has then been done. A posted call may publish tevents of its own, so it waits until neither is left.
    /// </summary>
    protected void WaitUntilEveryTeventPublishedHasBeenObserved()
    {
@@ -81,8 +81,9 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
    }
 
    /// <summary>
-   /// Waits until <paramref name="condition"/> holds, for at most <paramref name="timeout"/>, running meanwhile the calls posted to the UI thread, which<br/>
-   /// this thread is (<see cref="NoUIThreadDispatcher"/>), as a UI thread keeps doing while it waits: a view model shows a change through such a call.
+   /// Waits until <paramref name="condition"/> holds, for at most <paramref name="timeout"/>, running meanwhile the calls posted to the UI thread when<br/>
+   /// this thread is it (<see cref="NoUIThreadDispatcher"/>, the default), as a UI thread keeps doing while it waits: a view model shows a change<br/>
+   /// through such a call.
    /// </summary>
    /// <returns>Whether <paramref name="condition"/> held before <paramref name="timeout"/> passed.</returns>
    protected bool KeepRunningTheUIThreadUntil(Func<bool> condition, TimeSpan timeout) => SpinWait.SpinUntil(() =>
@@ -91,7 +92,10 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
       return condition();
    }, timeout);
 
-   /// <summary>Runs the calls posted to the UI thread so far, on this thread (<see cref="NoUIThreadDispatcher.RunWhatWasPosted"/>).</summary>
+   /// <summary>
+   /// Runs the calls posted to the UI thread so far, on this thread (<see cref="NoUIThreadDispatcher.RunWhatWasPosted"/>), when this thread is the UI<br/>
+   /// thread: not when the specification was given a UI thread of its own, which runs them itself.
+   /// </summary>
    /// <returns>Whether it ran any.</returns>
    bool RunWhatWasPostedToTheUIThread() => GetService<IUIThreadDispatcher>() is NoUIThreadDispatcher theUIThread && theUIThread.RunWhatWasPosted();
 
