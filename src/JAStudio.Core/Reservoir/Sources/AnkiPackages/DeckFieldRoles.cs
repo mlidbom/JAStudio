@@ -9,7 +9,8 @@ namespace JAStudio.Core.Reservoir.Sources.AnkiPackages;
 /// <summary>
 /// Which fields of a deck's note type hold the parts of a sentence: the Japanese, its translation, its audio and its image. Every deck names<br/>
 /// them as it likes, such as Expression, source_question or Sentence for the Japanese, so a field is recognized by its name where the name is a<br/>
-/// known one, and by what it holds in a sample of the notes otherwise.
+/// known one, and by what it holds in a sample of the notes otherwise. Whether the Japanese field holds words rather than sentences is decided<br/>
+/// by every note (<see cref="JapaneseOfTheNotes"/>).
 /// </summary>
 /// <remarks>
 /// The Japanese field is the first of these that holds Japanese: one with a known name and no furigana; one with a known name and furigana, as<br/>
@@ -24,12 +25,16 @@ public sealed class DeckFieldRoles
    static readonly string[] NamePartsOfFieldsThatHoldNoSentence =
       [.. NamePartsOfTranslationFields, "reading", "furigana", "kana", "morph", "focus", "vocab", "word", "target", "notes", "definition", "hint", "kanji", "parsed", "id", "sequence", "tags"];
 
+   /// <summary>How many of a note type's notes are read to recognize its fields: the first, enough to tell what each field holds.</summary>
+   const int NotesSampledToRecognizeTheFields = 200;
+
    readonly FieldContents? _japanese;
 
-   DeckFieldRoles(AnkiNoteType noteType, FieldContents? japanese, string? translationField, string? audioField, string? imageField)
+   DeckFieldRoles(AnkiNoteType noteType, FieldContents? japanese, JapaneseOfTheNotes japaneseOfTheNotes, string? translationField, string? audioField, string? imageField)
    {
       NoteType = noteType;
       _japanese = japanese;
+      JapaneseOfTheNotes = japaneseOfTheNotes;
       TranslationField = translationField;
       AudioField = audioField;
       ImageField = imageField;
@@ -43,11 +48,14 @@ public sealed class DeckFieldRoles
    /// <summary>Whether the Japanese field gives its sentences with furigana, which are taken away (<see cref="AnkiFieldMarkup.TextWithoutFurigana"/>).</summary>
    public bool JapaneseFieldHoldsFurigana => _japanese?.HoldsFurigana ?? false;
 
+   /// <summary>The Japanese the Japanese field holds across every note of the note type: none when no field was recognized as the Japanese.</summary>
+   public JapaneseOfTheNotes JapaneseOfTheNotes { get; }
+
    /// <summary>
-   /// Whether the Japanese field holds words rather than sentences, as a vocabulary deck's does (<see cref="FieldContents.HoldsWordsRatherThanSentences"/>):<br/>
+   /// Whether the Japanese field holds words rather than sentences, as a vocabulary deck's does, by every note (<see cref="JapaneseOfTheNotes.IsWordsRatherThanSentences"/>):<br/>
    /// the note type then gives no sentences.
    /// </summary>
-   public bool JapaneseFieldHoldsWordsRatherThanSentences => _japanese?.HoldsWordsRatherThanSentences ?? false;
+   public bool JapaneseFieldHoldsWordsRatherThanSentences => JapaneseOfTheNotes.IsWordsRatherThanSentences;
 
    /// <summary>The field holding the sentence's translation, or null when none was recognized.</summary>
    public string? TranslationField { get; }
@@ -58,12 +66,17 @@ public sealed class DeckFieldRoles
    /// <summary>The field holding the sentence's image, such as a screenshot of the scene, or null when none was recognized.</summary>
    public string? ImageField { get; }
 
-   /// <summary>The roles of <paramref name="noteType"/>'s fields, recognized from their names and from <paramref name="sample"/>, some of its notes.</summary>
-   public static DeckFieldRoles RecognizedIn(AnkiNoteType noteType, IReadOnlyList<RawNote> sample)
+   /// <summary>
+   /// The roles of <paramref name="noteType"/>'s fields, recognized from their names and from a sample of <paramref name="notes"/>, every note of it,<br/>
+   /// and whether its Japanese is words rather than sentences, from all of them.
+   /// </summary>
+   public static DeckFieldRoles RecognizedIn(AnkiNoteType noteType, IReadOnlyList<RawNote> notes)
    {
+      var sample = notes.Take(NotesSampledToRecognizeTheFields).ToList();
       var fields = noteType.FieldNames.Select(name => FieldContents.Of(name, sample)).ToList();
       var japanese = TheJapaneseField();
-      return new DeckFieldRoles(noteType, japanese, TheTranslationField()?.Name, TheMediaField(it => it.SoundShare)?.Name, TheMediaField(it => it.ImageShare)?.Name);
+      return new DeckFieldRoles(noteType, japanese, JapaneseOfTheNotes.In(notes, japanese), TheTranslationField()?.Name, TheMediaField(it => it.SoundShare)?.Name,
+                                TheMediaField(it => it.ImageShare)?.Name);
 
       FieldContents? TheJapaneseField()
       {

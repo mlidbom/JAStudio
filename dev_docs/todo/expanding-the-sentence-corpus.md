@@ -134,7 +134,9 @@ decks, hundreds of GB, are to live where Magnus puts his download of the MediaFi
     deck file with no Anki profile for importing.
   - `DeckFieldRoles` recognizes which field holds the Japanese, the translation, the audio and the image, by known names
     such as Expression and source_question, and else by what a sample of the notes hold (`FieldContents`). It recognized
-    all 31 of the Dropbox folder's decks right, across eleven note types.
+    all 31 of the Dropbox folder's decks right, across eleven note types. Whether the Japanese is words rather than
+    sentences is decided over every note (`JapaneseOfTheNotes`), and the deck check reports that same average (since
+    2026-12-11: until then the decision was the first 200 notes', and the report's average every note's).
   - `SubtitleFile` reads .srt, .ass and .ssa, in UTF-8, UTF-16 or Shift JIS; `SubtitleCollection` reads a folder per
     show, zipped as the kitsunekko backup is, or not, zips inside included.
   - `ReservoirSentenceText` cleans a sentence of what its source wraps it in: HTML, ruby, direction marks, subtitle

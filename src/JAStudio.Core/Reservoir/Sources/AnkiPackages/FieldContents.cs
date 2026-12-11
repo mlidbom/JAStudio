@@ -13,12 +13,6 @@ namespace JAStudio.Core.Reservoir.Sources.AnkiPackages;
 /// </summary>
 sealed class FieldContents
 {
-   /// <summary>
-   /// Japanese averaging fewer characters than this is most likely words, as a vocabulary deck's are, not sentences: a subs2srs deck's sentences<br/>
-   /// average 10 to 25 characters.
-   /// </summary>
-   const double ShortestAverageLengthOfSentences = 6;
-
    FieldContents(string name, IReadOnlyList<string> values)
    {
       Name = name;
@@ -63,9 +57,6 @@ sealed class FieldContents
 
    /// <summary>Whether the field's Japanese comes with furigana, as a sentence's reading does, or a sentence only some decks give with readings.</summary>
    public bool HoldsFurigana => FuriganaShare >= 0.3;
-
-   /// <summary>Whether the field's Japanese is most likely words, not sentences: it averages fewer than <see cref="ShortestAverageLengthOfSentences"/> characters.</summary>
-   public bool HoldsWordsRatherThanSentences => AverageTextLength < ShortestAverageLengthOfSentences;
 
    /// <summary>Whether the field holds translations, by what it holds: mostly Latin letters, and seldom media.</summary>
    public bool HoldsTranslations => LatinShare >= 0.5 && SoundShare < 0.5 && ImageShare < 0.5;
