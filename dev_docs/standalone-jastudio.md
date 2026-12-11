@@ -27,7 +27,7 @@ each start runs the newest build. The headless JAStudio and the MCP gateway run 
 `jastudio-mcp.md`). The copy takes about 0.3 s. While a standalone JAStudio of the checkout runs from the copy, the
 script refuses to replace it, saying so.
 
-Two things about Rider found while setting this up (2026-11-16):
+What we found about Rider while setting this up (2026-11-16, and later where dated):
 
 - **A shell-script configuration's interpreter must be a path to an existing file.** Before running the configuration as
   a step before launch, Rider checks it, and fails with only "cannot start before run task" when it isn't. A bare
@@ -35,6 +35,10 @@ Two things about Rider found while setting this up (2026-11-16):
   user's folder. So the copy runs in Windows PowerShell, at the same path on every Windows.
 - **Rider took in a change made on disk to an existing run configuration only after the solution was reopened.** A
   new configuration file it found at once.
+- **Rider refuses to start a configuration whose exe isn't there, before it runs the steps before launch** (2026-12-11).
+  So in a checkout the standalone JAStudio hasn't run in yet, it says "Invalid exe path": build the solution and run
+  **Copy the build of the standalone JAStudio** once, then **Standalone JAStudio** keeps the copy fresh. Making the copy
+  in every build instead would cost each checkout another 342 MB, most of which never run it.
 - **A rebuild in Rider still stops the running standalone JAStudio before it builds,** running from the copy or not:
   Rider stops a running configuration whose project it rebuilds. What the copy changed is every other build: one from
   the command line, such as the Definition of Done's or another session's, succeeds and leaves it running.
