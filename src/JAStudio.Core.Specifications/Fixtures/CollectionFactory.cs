@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using Compze.Contracts;
+using Compze.DependencyInjection.Abstractions;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 using JAStudio.Core.TaskRunners;
 using JAStudio.Core.TestUtils;
@@ -31,19 +32,22 @@ public static class CollectionFactory
    /// A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, holding the notes <paramref name="data"/> says, and<br/>
    /// posting to <paramref name="uiThread"/> as its UI thread (<see cref="AppBootstrapper.StartForTests"/>).
    /// </summary>
-   public static AppScope InjectCollectionWithSelectData(DataNeeded data, NotesKept notesKept = NotesKept.InMemory, IUIThreadDispatcher? uiThread = null)
+   /// <param name="registerTheSpecificationsOwnServices">
+   /// Registers services of the specification's own, besides the specifications' environment's, such as the file of an Anki collection to read<br/>
+   /// (<c>SpecificationReadingAnAnkiCollectionFile</c>). None by default.
+   /// </param>
+   public static AppScope InjectCollectionWithSelectData(DataNeeded data, NotesKept notesKept = NotesKept.InMemory, IUIThreadDispatcher? uiThread = null,
+                                                         Action<IComponentRegistrar>? registerTheSpecificationsOwnServices = null)
    {
       Contract.Argument.Assert(data == DataNeeded.None || notesKept == NotesKept.InMemory, () => "The specifications' corpus is loaded only into notes kept in memory.");
-      var jastudio = StartAnApp(notesKept, uiThread);
+      var jastudio = new AppScope(notesKept, uiThread, registerTheSpecificationsOwnServices);
       if(data != DataNeeded.None) TheCorpusWith(data).LoadInto(jastudio.CoreApp);
       return jastudio;
    }
 
-   /// <summary>
-   /// A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, with no notes, posting to <paramref name="uiThread"/> as<br/>
-   /// its UI thread (<see cref="AppBootstrapper.StartForTests"/>).
-   /// </summary>
-   internal static AppScope StartAnApp(NotesKept notesKept, IUIThreadDispatcher? uiThread = null) => new(notesKept, uiThread);
+
+   /// <summary>A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, with no notes (<see cref="AppBootstrapper.StartForTests"/>).</summary>
+   internal static AppScope StartAnApp(NotesKept notesKept) => new(notesKept, uiThread: null, registerTheSpecificationsOwnServices: null);
 
    static TheSpecificationsCorpus TheCorpusWith(DataNeeded data) =>
       Corpora.GetOrAdd(data, it => new Lazy<TheSpecificationsCorpus>(() => TheSpecificationsCorpus.With(it))).Value;
@@ -54,7 +58,12 @@ public static class CollectionFactory
       readonly TestEnvironmentPaths _paths = new();
       readonly CoreAppHost _coreAppHost;
 
-      internal AppScope(NotesKept notesKept, IUIThreadDispatcher? uiThread) => _coreAppHost = AppBootstrapper.StartForTests(_paths, TheServicesCoreDoesntKnow.RegisterIn, notesKept, uiThread);
+      internal AppScope(NotesKept notesKept, IUIThreadDispatcher? uiThread, Action<IComponentRegistrar>? registerTheSpecificationsOwnServices) =>
+         _coreAppHost = AppBootstrapper.StartForTests(_paths, registrar =>
+         {
+            TheServicesCoreDoesntKnow.RegisterIn(registrar);
+            registerTheSpecificationsOwnServices?.Invoke(registrar);
+         }, notesKept, uiThread);
 
       public CoreApp CoreApp => _coreAppHost.CoreApp;
 

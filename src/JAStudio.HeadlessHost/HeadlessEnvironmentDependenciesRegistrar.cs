@@ -1,5 +1,6 @@
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
+using JAStudio.Anki;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Audio;
 using JAStudio.Core;
@@ -28,7 +29,8 @@ class HeadlessEnvironmentDependenciesRegistrar : IEnvironmentSpecificDependencie
       _uiThreadDispatcher = uiThreadDispatcher;
    }
 
-   public void WireEnvironmentSpecificServices(IComponentRegistrar registrar) =>
+   public void WireEnvironmentSpecificServices(IComponentRegistrar registrar)
+   {
       registrar.Register(
          Singleton.For<IEnvironmentPaths>().Instance(new HeadlessEnvironmentPaths(_setup)),
          Singleton.For<AnkiCollectionDatabase>().Instance(new AnkiCollectionFile(_setup.AnkiCollectionFile)),
@@ -41,8 +43,10 @@ class HeadlessEnvironmentDependenciesRegistrar : IEnvironmentSpecificDependencie
          Singleton.For<IConfigDictSource>().Instance(new HeadlessConfigDictSource()),
          Singleton.For<IReadingsMappingsSource>().CreatedBy((IEnvironmentPaths paths) => new FileReadingsMappingsSource(paths)),
          Singleton.For<ISRSTagOperations>().Instance(new HeadlessAnkiTagOperations()),
-         Singleton.For<ISRSStudyNotes>().CreatedBy(ISRSStudyNotes (AnkiCollectionDatabase database) => new HeadlessAnkiStudyNotes(database)),
+         Singleton.For<ISRSStudyNotes>().CreatedBy(ISRSStudyNotes (StudyNotesInAnkisDatabase inTheFile) => new HeadlessAnkiStudyNotes(inTheFile)),
          Singleton.For<IAudioOutput>().Instance(new NoAudioOutput()),
          Singleton.For<ITextToSpeechProviderFactory>().Instance(new TextToSpeechProviderFactory())
       );
+      ReadingAnkisCollectionDatabase.RegisterIn(registrar);
+   }
 }

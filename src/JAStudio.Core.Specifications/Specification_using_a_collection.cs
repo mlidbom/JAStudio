@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using Compze.DependencyInjection.Abstractions;
 using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using Compze.Tessaging.Engine;
 using Compze.Tessaging.TessageTypes;
@@ -21,9 +22,11 @@ namespace JAStudio.Core.Specifications;
 /// <summary>
 /// A specification of a JAStudio of its own, whose collection holds the notes <paramref name="data"/> says, kept as <paramref name="notesKept"/> says,<br/>
 /// and which posts to <paramref name="uiThread"/> as its UI thread: by default the specification's own thread, which runs what was posted when it<br/>
-/// waits (<see cref="NoUIThreadDispatcher"/>).
+/// waits (<see cref="NoUIThreadDispatcher"/>). <paramref name="registerTheSpecificationsOwnServices"/> registers services of the specification's own,<br/>
+/// such as the file of an Anki collection to read.
 /// </summary>
-public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded.All, NotesKept notesKept = NotesKept.InMemory, IUIThreadDispatcher? uiThread = null) : IDisposable
+public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded.All, NotesKept notesKept = NotesKept.InMemory, IUIThreadDispatcher? uiThread = null,
+                                                    Action<IComponentRegistrar>? registerTheSpecificationsOwnServices = null) : IDisposable
 #pragma warning restore CA1711
 {
    /// <summary>
@@ -43,7 +46,7 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
       }
    }
 
-   readonly CollectionFactory.AppScope _appScope = CollectionFactory.InjectCollectionWithSelectData(data, notesKept, uiThread);
+   readonly CollectionFactory.AppScope _appScope = CollectionFactory.InjectCollectionWithSelectData(data, notesKept, uiThread, registerTheSpecificationsOwnServices);
 
    protected TService GetService<TService>() where TService : class => _appScope.CoreApp.Services.Resolve<TService>();
 

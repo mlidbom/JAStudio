@@ -29,7 +29,8 @@ sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependencies
 
    public EnvironmentDependenciesRegistrar(SourceCheckout sourceCheckout) => _sourceCheckout = sourceCheckout;
 
-   public void WireEnvironmentSpecificServices(IComponentRegistrar registrar) =>
+   public void WireEnvironmentSpecificServices(IComponentRegistrar registrar)
+   {
       registrar.Register(
          Singleton.For<AnkiOverHttp>().CreatedBy(() => new AnkiOverHttp(AnkisHttpServerAccessFile.OfThisUser)),
          Singleton.For<IEnvironmentPaths>().CreatedBy(IEnvironmentPaths (AnkiOverHttp anki) => new EnvironmentPaths(_sourceCheckout, anki.Media)),
@@ -42,10 +43,12 @@ sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependencies
          Singleton.For<ISRSWindows>().CreatedBy(ISRSWindows (AnkiOverHttp anki) => new AnkisOwnWindows(anki.Windows)),
          Singleton.For<ISRSMedia>().CreatedBy(ISRSMedia (AnkiOverHttp anki) => new AnkisMediaFolder(anki.Media)),
          Singleton.For<ISRSTagOperations>().CreatedBy(ISRSTagOperations (StudyNoteIds studyNoteIds, AnkiOverHttp anki) => new AnkiTagOperations(studyNoteIds, anki.Tags)),
-         Singleton.For<ISRSStudyNotes>().CreatedBy(ISRSStudyNotes (AnkiCollectionDatabase database, StudyNoteIds studyNoteIds, AnkiOverHttp anki, SRSAvailability ankisAvailability) =>
-                                                      new AnkisStudyNotesWhileAnkiCanBeUsed(new AnkiStudyNotes(database, studyNoteIds, anki.Notes, anki.Windows), ankisAvailability)),
+         Singleton.For<ISRSStudyNotes>().CreatedBy(ISRSStudyNotes (StudyNotesInAnkisDatabase inTheDatabase, StudyNoteIds studyNoteIds, AnkiOverHttp anki, SRSAvailability ankisAvailability) =>
+                                                      new AnkisStudyNotesWhileAnkiCanBeUsed(new AnkiStudyNotes(inTheDatabase, studyNoteIds, anki.Notes, anki.Windows), ankisAvailability)),
          Singleton.For<IAnkiRawNotes>().CreatedBy(IAnkiRawNotes (AnkiCollectionDatabase database, AnkiOverHttp anki) => new AnkiRawNotes(database, anki.Notes)),
          Singleton.For<IAudioOutput>().Instance(new SoundFlowAudioOutput()),
          Singleton.For<ITextToSpeechProviderFactory>().Instance(new TextToSpeechProviderFactory())
       );
+      ReadingAnkisCollectionDatabase.RegisterIn(registrar);
+   }
 }
