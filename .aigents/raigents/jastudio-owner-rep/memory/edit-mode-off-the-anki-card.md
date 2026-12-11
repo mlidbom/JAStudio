@@ -1,6 +1,6 @@
 ---
 name: edit-mode-off-the-anki-card
-description: "Magnus's go 2026-12-11 13:36 to remove edit mode from the Anki sentence card only; haigent edit-mode-off-the-anki-card at work since 15:55, reports to me"
+description: "On main 2026-12-11 (ed389d76f..f5008714c), CI green, reported on 9246a76e981c4de08bd5ac793d33b232; follow-up correction asked of the haigent (comments, setting title, a rename), then it ends"
 metadata:
   node_type: memory
   type: project
@@ -26,3 +26,11 @@ workspace page's edit mode stay. Matches `dev_docs/jastudio-workspace.md`: the r
 - Not a corpus change: display only.
 
 Told Magnus on the topic what goes and what stays. Related: [[a-worktree-for-each-separate-piece-of-work]].
+
+**16:10, on main** (ed389d76f, 155cc1f9d, c829646dc, f5008714c), CI run 48809426718 green, reported on the topic. The
+host now says the mode: enum `BreakdownMode` (`Reading`, `Edit`). Correction asked: `refactor:` comments for the token
+view models' home and the misnamed namespace `JAStudio.Core.UI.Web.Sentence`, `review-naming:` on `BreakdownMode.Reading`,
+rename `MatchIsDisplayed` unless unidic touches it, retitle the setting; then it merges, checks CI, reports and ends.
+Waiting for that report; post it on the topic briefly. Told unidic-migration-worktree_1 the merge breaks
+`MatchesDisplayedOutsideEditMode` (now `DisplayedMatches`). Flaky `When_describing_what_the_heap_holds`: a `bug:` comment
+at `HeapCensus`; fix it if it turns CI red.
