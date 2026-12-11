@@ -1,6 +1,5 @@
 using Compze.Must;
 using Compze.xUnitBDD;
-using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
@@ -30,7 +29,7 @@ public class When_opening_a_vocabs_match_condition_window : SpecificationOpening
       var followsAVerb = GetService<SharedConditions>().Define(WordConditions.Level, "FollowsAVerb", PrecedingToken.Meets(TokenConditions.IsAGodanVerb));
       _ます = CreateVocab("ます", "polite ending", "ます");
       _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(
-                                                                    PrecedingToken.Meets(ConditionGroup.AnyOf<IAnalysisToken>(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb)),
+                                                                    PrecedingToken.Meets(ConditionGroup.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb)),
                                                                     followsAVerb)));
 
       _window = Open(() => MatchConditionWindow.Open(_ます, Services));
