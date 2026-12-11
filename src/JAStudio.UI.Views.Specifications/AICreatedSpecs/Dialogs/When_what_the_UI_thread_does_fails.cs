@@ -16,7 +16,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.Dialogs;
 
 /// <summary>
 /// What the UI thread does fails, as a click's handler does, while the standalone JAStudio shows what fails there<br/>
-/// (<see cref="AvaloniaFatalErrorHandler.ShowWhatFailsOnTheUIThread"/>): a window shows it, and the UI thread runs on, where the standalone JAStudio<br/>
+/// (<see cref="AvaloniaUnhandledExceptionHandler.ShowWhatFailsOnTheUIThread"/>): a window shows it, and the UI thread runs on, where the standalone JAStudio<br/>
 /// ended until 2026-12-11. That Anki can't be used right now, as for opening a note in Anki's browser while Anki isn't running, is a message, not a<br/>
 /// failure (<see cref="SRSCannotBeUsedNowException"/>).
 /// </summary>
@@ -35,7 +35,7 @@ public abstract class When_what_the_UI_thread_does_fails : SpecificationOpeningW
    {
       _messageOfTheFailure = whatTheWorkThrows.Message;
       _followingTheWindowsThatOpen = OnTheUIThread(() => Window.WindowOpenedEvent.AddClassHandler<Window>((window, _) => _windowsOpened.Enqueue(window)));
-      _showingWhatFails = OnTheUIThread(() => new AvaloniaFatalErrorHandler().ShowWhatFailsOnTheUIThread(Dispatcher.UIThread));
+      _showingWhatFails = OnTheUIThread(() => new AvaloniaUnhandledExceptionHandler().ShowWhatFailsOnTheUIThread(Dispatcher.UIThread));
       OnTheUIThread(() => Dispatcher.UIThread.Post(() => throw whatTheWorkThrows));
       WaitUntil(() => TheWindowShowingIt() != null);
    }

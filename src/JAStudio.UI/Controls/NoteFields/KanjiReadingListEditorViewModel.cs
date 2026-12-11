@@ -15,14 +15,14 @@ namespace JAStudio.UI.Controls.NoteFields;
 /// </remarks>
 partial class KanjiReadingListEditorViewModel : ObservableObject
 {
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly EditedNotePart<KanjiReadingList> _readings;
 
-   /// <param name="fatalErrorHandler">Shows the user an exception thrown while making a reading primary or secondary, which the check box's binding would swallow.</param>
+   /// <param name="unhandledExceptionHandler">Shows the user an exception thrown while making a reading primary or secondary, which the check box's binding would swallow.</param>
    /// <param name="readings">The readings edited, on the kanji the editor edits.</param>
-   public KanjiReadingListEditorViewModel(IFatalErrorHandler fatalErrorHandler, EditedNotePart<KanjiReadingList> readings)
+   public KanjiReadingListEditorViewModel(IUnhandledExceptionHandler unhandledExceptionHandler, EditedNotePart<KanjiReadingList> readings)
    {
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       _readings = readings;
       Label = readings.Current.Kind.ToString();
       Refresh();
@@ -64,7 +64,7 @@ partial class KanjiReadingListEditorViewModel : ObservableObject
       Refresh();
    }
 
-   void ChangeWhetherPrimary(KanjiReading reading) => _fatalErrorHandler.HandleExceptionsFrom(() =>
+   void ChangeWhetherPrimary(KanjiReading reading) => _unhandledExceptionHandler.HandleExceptionsFrom(() =>
    {
       _readings.Edit(it =>
       {

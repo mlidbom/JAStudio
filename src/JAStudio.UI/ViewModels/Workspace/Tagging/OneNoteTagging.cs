@@ -24,20 +24,20 @@ class OneNoteTagging
 {
    readonly JPCollection _collection;
    readonly AnkiTagChanges _ankiTagChanges;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
 
    public OneNoteTagging(TemporaryServiceLocator services)
    {
       _collection = services.CoreApp.Collection;
       _ankiTagChanges = services.Resolve<AnkiTagChanges>();
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
    }
 
    /// <summary>Picks a tag through <paramref name="pickATagInADialog"/>, any tag in use or a new one, and adds it to the note <paramref name="currentNote"/> finds.</summary>
    /// <param name="currentNote">Finds the note as the collection holds it now, since the collection may replace it while the dialog is open.</param>
    /// <param name="pickATagInADialog">Shows a tag picker dialog, and returns the tag path picked in it, or null when it was cancelled.</param>
    public void AddATagTo(Func<JPNote> currentNote, Func<TagPickerDialogViewModel, Task<string?>> pickATagInADialog) =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await pickATagInADialog(TagPickerDialogViewModel.ForAddingATagTo([currentNote()], _collection)) is {} tagPath)
             await AddTheTagTo(currentNote(), Tag.FromName(tagPath));
@@ -47,7 +47,7 @@ class OneNoteTagging
    /// <param name="currentNote">Finds the note as the collection holds it now, since the collection may replace it while the dialog is open.</param>
    /// <param name="pickATagInADialog">Shows a tag picker dialog, and returns the tag path picked in it, or null when it was cancelled.</param>
    public void RemoveATagFrom(Func<JPNote> currentNote, Func<TagPickerDialogViewModel, Task<string?>> pickATagInADialog) =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await pickATagInADialog(TagPickerDialogViewModel.ForRemovingATagFrom([currentNote()])) is {} tagPath)
             await RemoveTheTagFrom(currentNote(), Tag.FromName(tagPath));

@@ -24,13 +24,13 @@ sealed class StandaloneJAStudio
    readonly CardServer _cardServer;
    readonly LiveJAStudioMcpServer _mcpServer;
    readonly BeingThePrimaryJAStudio? _beingThePrimaryJAStudio;
-   readonly AvaloniaFatalErrorHandler _fatalErrorHandler;
+   readonly AvaloniaUnhandledExceptionHandler _unhandledExceptionHandler;
    IDisposable? _showingWhatFailsOnTheUIThread;
 
-   StandaloneJAStudio(CoreAppHost coreAppHost, AvaloniaFatalErrorHandler fatalErrorHandler, CardServer cardServer, BeingThePrimaryJAStudio? beingThePrimaryJAStudio, LiveJAStudioMcpServer mcpServer)
+   StandaloneJAStudio(CoreAppHost coreAppHost, AvaloniaUnhandledExceptionHandler unhandledExceptionHandler, CardServer cardServer, BeingThePrimaryJAStudio? beingThePrimaryJAStudio, LiveJAStudioMcpServer mcpServer)
    {
       _coreAppHost = coreAppHost;
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       _cardServer = cardServer;
       _beingThePrimaryJAStudio = beingThePrimaryJAStudio;
       _mcpServer = mcpServer;
@@ -45,26 +45,26 @@ sealed class StandaloneJAStudio
    /// </summary>
    public static StandaloneJAStudio StartOn(SourceCheckout sourceCheckout)
    {
-      var fatalErrorHandler = new AvaloniaFatalErrorHandler();
-      var coreAppHost = AppBootstrapper.StartProduction(new EnvironmentDependenciesRegistrar(sourceCheckout, fatalErrorHandler));
+      var unhandledExceptionHandler = new AvaloniaUnhandledExceptionHandler();
+      var coreAppHost = AppBootstrapper.StartProduction(new EnvironmentDependenciesRegistrar(sourceCheckout, unhandledExceptionHandler));
       var cardServer = new CardServer(coreAppHost.Root, new NoteLinkOpener(coreAppHost.CoreApp.Services), new WorkspaceWindowToggles());
       cardServer.StartOnAPortTheSystemPicks();
       var beingThePrimaryJAStudio = PrimaryJAStudioAccessFile.OfThisUser.TakeUnlessAnotherJAStudioIsIt(cardServer.Port);
       Console.WriteLine(beingThePrimaryJAStudio != null ? "[StandaloneJAStudio] Anki's primary JAStudio: the Anki add-on sends what goes from Anki to JAStudio here."
                                                         : "[StandaloneJAStudio] Not Anki's primary JAStudio: another JAStudio that runs is.");
       var mcpServer = LiveJAStudioMcpServer.Start(coreAppHost.Root, JAStudioHost.Standalone);
-      return new StandaloneJAStudio(coreAppHost, fatalErrorHandler, cardServer, beingThePrimaryJAStudio, mcpServer);
+      return new StandaloneJAStudio(coreAppHost, unhandledExceptionHandler, cardServer, beingThePrimaryJAStudio, mcpServer);
    }
 
    /// <summary>
    /// Creates the workspace window, JAStudio's main window, shows it, and loads the collection in the background. Called on the UI thread, once<br/>
    /// Avalonia is set up. From then on, what fails in the UI thread's work, such as a click's handler, is shown to the person, and JAStudio keeps<br/>
-   /// running (<see cref="AvaloniaFatalErrorHandler.ShowWhatFailsOnTheUIThread"/>).
+   /// running (<see cref="AvaloniaUnhandledExceptionHandler.ShowWhatFailsOnTheUIThread"/>).
    /// </summary>
    public void ShowTheWorkspace()
    {
       var coreApp = _coreAppHost.CoreApp;
-      _showingWhatFailsOnTheUIThread = _fatalErrorHandler.ShowWhatFailsOnTheUIThread(Dispatcher.UIThread);
+      _showingWhatFailsOnTheUIThread = _unhandledExceptionHandler.ShowWhatFailsOnTheUIThread(Dispatcher.UIThread);
       UIApp.InitializeWorkspaceWindow(coreApp.Services);
       WorkspaceWindow.Shown();
       coreApp.Services.BackgroundTaskManager.Run(() => coreApp.Collection.ReloadFromBackend());

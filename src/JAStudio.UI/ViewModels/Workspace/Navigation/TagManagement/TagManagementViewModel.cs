@@ -37,7 +37,7 @@ partial class TagManagementViewModel : ObservableObject
    readonly JPCollection _collection;
    readonly BulkNoteChanges _bulkNoteChanges;
    readonly AnkiTagChanges _ankiTagChanges;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
 
    /// <summary>The paths of the lines expanded while there's no filter. They stay expanded when the tree is computed again, and when a filter is cleared.</summary>
    readonly HashSet<string> _pathsExpandedWithoutAFilter = new(StringComparer.OrdinalIgnoreCase);
@@ -51,7 +51,7 @@ partial class TagManagementViewModel : ObservableObject
       _collection = services.CoreApp.Collection;
       _bulkNoteChanges = new BulkNoteChanges(services);
       _ankiTagChanges = services.Resolve<AnkiTagChanges>();
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
    }
 
    /// <summary>Parts of a tag path typed to narrow the tree, separated by spaces, as in the tag picker: <c>nat s3</c> leaves the paths that contain both.</summary>
@@ -112,7 +112,7 @@ partial class TagManagementViewModel : ObservableObject
       var question = branch.IsInTheAnkiBranch
                         ? $"Delete {branch.Path} and every tag below it from {AnkiNotesCounted(_ankiTagChanges.NumberOfAnkiNotesWithATagIn(branch))} in Anki? Anki's Edit > Undo undoes it."
                         : $"Delete {branch.Path} and every tag below it from {NotesCounted(notes.Count)}?{(branch.IsInTheSourceBranch ? $" This changes the source of {NotesCounted(notes.Count)}." : "")} This can't be undone.";
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(!await confirmInADialog(question)) return;
 
@@ -160,7 +160,7 @@ partial class TagManagementViewModel : ObservableObject
 
       var notes = _collection.NotesWithATagIn(branch);
       var dialog = dialogFor(branch, branch.IsInTheAnkiBranch ? _ankiTagChanges.NumberOfAnkiNotesWithATagIn(branch) : notes.Count, [.._collection.TagsInUse()]);
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await renameInADialog(dialog) is not {} rename) return;
 

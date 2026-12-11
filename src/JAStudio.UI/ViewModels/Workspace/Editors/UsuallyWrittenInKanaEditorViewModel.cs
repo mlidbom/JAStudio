@@ -17,15 +17,15 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors;
 /// </remarks>
 class UsuallyWrittenInKanaEditorViewModel : ObservableObject
 {
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly EditedNotePart<VocabNoteUsuallyWrittenInKana> _usuallyWrittenInKana;
    UsuallyWrittenInKanaDecision _decision;
 
-   /// <param name="fatalErrorHandler">Shows the user an exception thrown while writing a choice, which the radio buttons' bindings would swallow.</param>
+   /// <param name="unhandledExceptionHandler">Shows the user an exception thrown while writing a choice, which the radio buttons' bindings would swallow.</param>
    /// <param name="usuallyWrittenInKana">The <see cref="VocabNoteUsuallyWrittenInKana"/> of the vocab the editor edits.</param>
-   public UsuallyWrittenInKanaEditorViewModel(IFatalErrorHandler fatalErrorHandler, EditedNotePart<VocabNoteUsuallyWrittenInKana> usuallyWrittenInKana)
+   public UsuallyWrittenInKanaEditorViewModel(IUnhandledExceptionHandler unhandledExceptionHandler, EditedNotePart<VocabNoteUsuallyWrittenInKana> usuallyWrittenInKana)
    {
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       _usuallyWrittenInKana = usuallyWrittenInKana;
       _decision = DecisionOnTheVocab();
    }
@@ -57,7 +57,7 @@ class UsuallyWrittenInKanaEditorViewModel : ObservableObject
    {
       if(!isChecked || decision == _decision) return;
 
-      _fatalErrorHandler.HandleExceptionsFrom(() =>
+      _unhandledExceptionHandler.HandleExceptionsFrom(() =>
       {
          _usuallyWrittenInKana.Edit(it => it.Decide(decision));
          Show(decision);

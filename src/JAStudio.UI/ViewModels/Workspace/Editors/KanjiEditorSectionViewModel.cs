@@ -25,7 +25,7 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors;
 class KanjiEditorSectionViewModel : INoteEditorSectionViewModel
 {
    readonly TemporaryServiceLocator _services;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly EntityId _kanjiId;
 
    /// <param name="services">The application's services.</param>
@@ -33,7 +33,7 @@ class KanjiEditorSectionViewModel : INoteEditorSectionViewModel
    public KanjiEditorSectionViewModel(TemporaryServiceLocator services, EntityId kanjiId)
    {
       _services = services;
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       _kanjiId = kanjiId;
 
       CoreFields =
@@ -99,17 +99,17 @@ class KanjiEditorSectionViewModel : INoteEditorSectionViewModel
    IEnumerable<TextFieldEditorViewModel> AllFields() => [..CoreFields, PrimaryVocab, ..SourceFields];
 
    TextFieldEditorViewModel Field(EditableTextField<KanjiNote> field) =>
-      new(_fatalErrorHandler, field.Label, field.Format, () => field.Read(CurrentKanji()), WritingToTheCurrentKanji(field.Write));
+      new(_unhandledExceptionHandler, field.Label, field.Format, () => field.Read(CurrentKanji()), WritingToTheCurrentKanji(field.Write));
 
    /// <summary>A list of texts, edited as the texts separated by commas.</summary>
    TextFieldEditorViewModel Field(EditableTextListField<KanjiNote> field) =>
-      new(_fatalErrorHandler,
+      new(_unhandledExceptionHandler,
           field.Label,
           TextFieldFormat.CommaSeparated,
           () => string.Join(", ", field.Read(CurrentKanji())),
           WritingToTheCurrentKanji((it, text) => field.Write(it, StringExtensions.ExtractCommaSeparatedValues(text))));
 
-   KanjiReadingListEditorViewModel ReadingList(EditableKanjiReadingsField field) => new(_fatalErrorHandler, EditedNotePart.Of(CurrentKanji, field.ReadingsOn));
+   KanjiReadingListEditorViewModel ReadingList(EditableKanjiReadingsField field) => new(_unhandledExceptionHandler, EditedNotePart.Of(CurrentKanji, field.ReadingsOn));
 
    /// <summary>Writes a field's text with <paramref name="write"/> to the kanji as the collection holds it now, and updates the kanji's generated data.</summary>
    Action<string> WritingToTheCurrentKanji(Action<KanjiNote, string> write) =>

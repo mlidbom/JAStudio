@@ -17,9 +17,10 @@ namespace JAStudio.UI.Utils;
 /// 2026-12-11, "JAStudio considers Anki an entirely optional studying addon, NOT a required runtime dependency". Until then such a failure ended<br/>
 /// the standalone JAStudio.
 /// </remarks>
-public class AvaloniaFatalErrorHandler : IFatalErrorHandler
+/// <remarks>review-naming: AvaloniaUnhandledExceptionHandler was AvaloniaFatalErrorHandler (Claude, 2026-12-11), with <see cref="IUnhandledExceptionHandler"/>.</remarks>
+public class AvaloniaUnhandledExceptionHandler : IUnhandledExceptionHandler
 {
-   static readonly ILogger Log = CompzeLogger.For<AvaloniaFatalErrorHandler>();
+   static readonly ILogger Log = CompzeLogger.For<AvaloniaUnhandledExceptionHandler>();
 
    public void Handle(Exception exception)
    {
@@ -31,7 +32,7 @@ public class AvaloniaFatalErrorHandler : IFatalErrorHandler
       else
       {
          Log.Error(exception, "Shown to the person: a failure nothing else handled.");
-         Dispatcher.UIThread.Post(() => FatalErrorDialog.Show(exception));
+         Dispatcher.UIThread.Post(() => UnhandledExceptionDialog.Show(exception));
       }
    }
 

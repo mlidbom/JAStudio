@@ -13,24 +13,24 @@ namespace JAStudio.UI.Views.Workspace;
 /// </summary>
 /// <remarks>
 /// A click on a card page reaches it as a request to the card server, which no one waits on but the page's script, which shows nothing of a failed<br/>
-/// request. So what fails in it is shown to the person (<see cref="IFatalErrorHandler"/>), such as that Anki isn't running.
+/// request. So what fails in it is shown to the person (<see cref="IUnhandledExceptionHandler"/>), such as that Anki isn't running.
 /// </remarks>
 public class NoteLinkOpener : INoteLinkOpener
 {
    readonly TemporaryServiceLocator _services;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
 
    public NoteLinkOpener(TemporaryServiceLocator services)
    {
       _services = services;
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
    }
 
    public void OpenInWorkspace(EntityId noteId) =>
       WorkspaceWindow.OpenNote(_services.CoreApp.Collection.NoteFromNoteId(noteId)
                             ?? throw new ArgumentException($"No note has the id {noteId}.", nameof(noteId)));
 
-   public void OpenInAnkiPreviewer(EntityId noteId) => _fatalErrorHandler.HandleExceptionsFrom(() =>
+   public void OpenInAnkiPreviewer(EntityId noteId) => _unhandledExceptionHandler.HandleExceptionsFrom(() =>
    {
       var studyNoteId = _services.StudyNoteIds.StudyNoteIdOf(noteId);
       if(studyNoteId.HasValue)

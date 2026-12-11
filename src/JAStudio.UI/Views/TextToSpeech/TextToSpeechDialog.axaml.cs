@@ -29,7 +29,7 @@ partial class TextToSpeechDialog : Window
 {
    readonly TextToSpeechForANoteViewModel _forTheNote;
    readonly IReadOnlyList<ITextToSpeechProvider> _providers;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly TemporaryServiceLocator _services;
 
 #pragma warning disable CS8618 // For the XAML designer, which needs no view model.
@@ -42,7 +42,7 @@ partial class TextToSpeechDialog : Window
       _services = services;
       var settings = TextToSpeechSettings.ReadFrom(services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile);
       _providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersFor(settings);
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       var player = services.Resolve<IAudioOutput>().OpenAPlayerFor(this);
       _forTheNote = new TextToSpeechForANoteViewModel(note, settings.ChosenVoicesOf(_providers), player, services);
       DataContext = _forTheNote;
@@ -84,7 +84,7 @@ partial class TextToSpeechDialog : Window
 
    /// <summary>The voices chosen are offered at once. The dialog keeps its own tts-providers, so that a voice chosen again is still the same voice to compare attempts by.</summary>
    void ChooseTheVoices() =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await ChosenVoicesDialog.ShowOverAsync(this, _services) is {} chosen)
             _forTheNote.Offer(chosen.ChosenVoicesOf(_providers));

@@ -53,7 +53,7 @@ sealed class MatchConditionWindowViewModel : ObservableObject, IEditorWindowView
                                                                  sentencesReparsedFor(reparsedVocab);
                                                                  WordToCheckAgainst.ShowTheWordsOf(reparsedVocab.Single());
                                                               });
-      MatchConditionEditor = new ConditionTreeEditorViewModel(services.Resolve<IFatalErrorHandler>(),
+      MatchConditionEditor = new ConditionTreeEditorViewModel(services.Resolve<IUnhandledExceptionHandler>(),
                                                               new EditedMatchCondition(CurrentVocab),
                                                               services.NoteServices,
                                                               SentencesReparser.ReparseSentences,

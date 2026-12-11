@@ -24,7 +24,7 @@ public class When_choosing_the_tts_voices : SpecificationUsingAWorkspace, IAIGen
    {
       _provider = GetService<FakeTextToSpeechProvider>();
       var settings = new TextToSpeechSettings().WithChosenVoices([new ChosenVoice("Fake", "ja-JP-Varying", TextToSpeechVoiceGender.Male)]);
-      _dialog = new ChosenVoicesDialogViewModel(settings, "text-to-speech.json", [_provider], _player, GetService<IFatalErrorHandler>());
+      _dialog = new ChosenVoicesDialogViewModel(settings, "text-to-speech.json", [_provider], _player, GetService<IUnhandledExceptionHandler>());
       _dialog.ListTheVoices();
    }
 

@@ -109,7 +109,7 @@ public static class AppBootstrapper
                                                         new LocalNoteUpdater(taskRunner, collection, config, dictLookup, vocabNoteFactory)),
          Singleton.For<TaskRunner>().CreatedBy((DialogProgressPresenter dialogPresenter) => new TaskRunner(dialogPresenter)),
          Singleton.For<DialogProgressPresenter>().CreatedBy((IUIThreadDispatcher dispatcher) => new DialogProgressPresenter(dispatcher)),
-         Singleton.For<BackgroundTaskManager>().CreatedBy((IFatalErrorHandler fatalErrorHandler) => new BackgroundTaskManager(fatalErrorHandler)),
+         Singleton.For<BackgroundTaskManager>().CreatedBy((IUnhandledExceptionHandler unhandledExceptionHandler) => new BackgroundTaskManager(unhandledExceptionHandler)),
 
          // Services owned by JPCollection — registered as property accessors
          Singleton.For<NoteServices>().CreatedBy((IRootResolver resolver) => new NoteServices(resolver)),

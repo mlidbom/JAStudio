@@ -25,23 +25,23 @@ class VocabMatchingConfigEditorViewModel : ObservableObject
 {
    const string HowToEditTheMatchCondition = "Double-click it, or press Ctrl+M, to edit it in its window. Ctrl+click on a shared-condition opens its definition.";
 
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly Func<VocabNote> _currentVocab;
    readonly VocabSentencesReparserViewModel _sentencesReparser;
    readonly Action _openTheMatchConditionWindow;
 
-   /// <param name="fatalErrorHandler">Shows the user an exception thrown while writing a change.</param>
+   /// <param name="unhandledExceptionHandler">Shows the user an exception thrown while writing a change.</param>
    /// <param name="currentVocab">Finds the vocab being edited, as the collection holds it now.</param>
    /// <param name="sentencesReparser">Reparses the vocab's sentences after every change.</param>
    /// <param name="openTheDefinitionOf">Opens a shared-condition's window, where its definition is edited.</param>
    /// <param name="openTheMatchConditionWindow">Opens the vocab's match-condition window, where its match-condition is edited as a tree.</param>
-   public VocabMatchingConfigEditorViewModel(IFatalErrorHandler fatalErrorHandler,
+   public VocabMatchingConfigEditorViewModel(IUnhandledExceptionHandler unhandledExceptionHandler,
                                              Func<VocabNote> currentVocab,
                                              VocabSentencesReparserViewModel sentencesReparser,
                                              Action<ISharedCondition> openTheDefinitionOf,
                                              Action openTheMatchConditionWindow)
    {
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       _currentVocab = currentVocab;
       _sentencesReparser = sentencesReparser;
       _openTheMatchConditionWindow = openTheMatchConditionWindow;
@@ -102,10 +102,10 @@ class VocabMatchingConfigEditorViewModel : ObservableObject
    }
 
    RequireForbidFlagEditorViewModel RequireForbidRule(EditableRequireForbidField field) =>
-      new(_fatalErrorHandler, field.Label, () => field.Read(_currentVocab()), choice => field.Write(_currentVocab(), choice), ChangeMade);
+      new(_unhandledExceptionHandler, field.Label, () => field.Read(_currentVocab()), choice => field.Write(_currentVocab(), choice), ChangeMade);
 
    FlagEditorViewModel Flag(EditableFlagField<VocabNote> field) =>
-      new(_fatalErrorHandler, field.Label, () => field.Read(_currentVocab()), isSet => field.Write(_currentVocab(), isSet), ChangeMade);
+      new(_unhandledExceptionHandler, field.Label, () => field.Read(_currentVocab()), isSet => field.Write(_currentVocab(), isSet), ChangeMade);
 
    TextSetEditorViewModel TextSetRule(EditableTextSetField<VocabNote> field) =>
       new(field.Label,

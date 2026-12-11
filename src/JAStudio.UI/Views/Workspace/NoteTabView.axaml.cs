@@ -37,7 +37,7 @@ namespace JAStudio.UI.Views.Workspace;
 public partial class NoteTabView : UserControl, INoteTabView
 {
    readonly NoteTabViewModel _viewModel;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
 
    /// <summary>Whether the web view was told to load the page of the note the tab shows, which it is the first time the tab is shown.</summary>
    bool _pageLoadStarted;
@@ -51,11 +51,11 @@ public partial class NoteTabView : UserControl, INoteTabView
 #pragma warning restore CS8618
 
    /// <param name="tab">The tab the view shows.</param>
-   /// <param name="fatalErrorHandler">Reports a failure of the web view to show a page, which no caller waits for.</param>
-   internal NoteTabView(NoteTabViewModel tab, IFatalErrorHandler fatalErrorHandler)
+   /// <param name="unhandledExceptionHandler">Reports a failure of the web view to show a page, which no caller waits for.</param>
+   internal NoteTabView(NoteTabViewModel tab, IUnhandledExceptionHandler unhandledExceptionHandler)
    {
       InitializeComponent();
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       DataContext = _viewModel = tab;
       NotePagePresenter.Present(tab);
 
@@ -120,7 +120,7 @@ public partial class NoteTabView : UserControl, INoteTabView
       if(isTheFirstPage)
          WebView.Navigate(pageUrl);
       else
-         _fatalErrorHandler.StartAndHandleExceptionsFrom(() => WebView.InvokeScript($"location.replace({JsonSerializer.Serialize(pageUrl.ToString())})"));
+         _unhandledExceptionHandler.StartAndHandleExceptionsFrom(() => WebView.InvokeScript($"location.replace({JsonSerializer.Serialize(pageUrl.ToString())})"));
    }
 
    /// <summary>

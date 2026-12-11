@@ -1021,14 +1021,16 @@ process.
 **What fails in what a click starts no longer ends JAStudio.**
 
 - *The UI thread's failures are shown, and JAStudio keeps running:* the standalone JAStudio handles Avalonia's
-  `Dispatcher.UnhandledException` (`AvaloniaFatalErrorHandler.ShowWhatFailsOnTheUIThread`). What fails on another
+  `Dispatcher.UnhandledException` (`AvaloniaUnhandledExceptionHandler.ShowWhatFailsOnTheUIThread`). What fails on another
   thread, with nothing to handle it, still ends the process (`Program.EndAtOnceOnAnExceptionNothingHandled`).
 - *"Anki can't be used right now" is a message, not a failure:* `SRSCannotBeUsedNowException`, in Core, is the base of
   the Anki integration's `NoAnkiServesJAStudioException`, `AnkiRefusedTheCallException` and
   `AnkiSpeaksAnotherContractException`. Nothing was changed in Anki when one is thrown. The window says why, that
   nothing was changed, and to start Anki, or let it finish what it's doing, and try again.
 - *The failure window no longer says "Please restart Anki":* it says JAStudio keeps running, but what failed may be
-  left half done (`FatalErrorDialog`). One is open at a time.
+  left half done (`UnhandledExceptionDialog`). One is open at a time. The types said "fatal" until the same day:
+  `IFatalErrorHandler` is `IUnhandledExceptionHandler`, and the dialog was `FatalErrorDialog`. An unhandled exception is
+  logged once, by the handler: the background task manager logged it too until then.
 
 **What needs no Anki works without it:**
 

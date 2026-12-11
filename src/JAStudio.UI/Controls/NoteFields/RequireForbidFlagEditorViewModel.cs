@@ -14,20 +14,20 @@ namespace JAStudio.UI.Controls.NoteFields;
 /// </remarks>
 class RequireForbidFlagEditorViewModel : ObservableObject
 {
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly Func<RequireForbidChoice> _readTheChoiceOnTheNote;
    readonly Action<RequireForbidChoice> _writeAChoiceToTheNote;
    readonly Action _choiceMade;
    RequireForbidChoice _choice;
 
-   /// <param name="fatalErrorHandler">Shows the user an exception thrown while writing a choice, which the radio buttons' bindings would swallow.</param>
+   /// <param name="unhandledExceptionHandler">Shows the user an exception thrown while writing a choice, which the radio buttons' bindings would swallow.</param>
    /// <param name="label">What the rule is about, shown beside its choices.</param>
    /// <param name="readTheChoiceOnTheNote">Reads the rule's choice on the note as the collection holds it now.</param>
    /// <param name="writeAChoiceToTheNote">Writes a choice for the rule to the note as the collection holds it now, and saves the note.</param>
    /// <param name="choiceMade">Called after a choice is written to the note, but not when <see cref="Refresh"/> shows a change made elsewhere.</param>
-   public RequireForbidFlagEditorViewModel(IFatalErrorHandler fatalErrorHandler, string label, Func<RequireForbidChoice> readTheChoiceOnTheNote, Action<RequireForbidChoice> writeAChoiceToTheNote, Action choiceMade)
+   public RequireForbidFlagEditorViewModel(IUnhandledExceptionHandler unhandledExceptionHandler, string label, Func<RequireForbidChoice> readTheChoiceOnTheNote, Action<RequireForbidChoice> writeAChoiceToTheNote, Action choiceMade)
    {
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       Label = label;
       _readTheChoiceOnTheNote = readTheChoiceOnTheNote;
       _writeAChoiceToTheNote = writeAChoiceToTheNote;
@@ -63,7 +63,7 @@ class RequireForbidFlagEditorViewModel : ObservableObject
    {
       if(!isChecked || choice == _choice) return;
 
-      _fatalErrorHandler.HandleExceptionsFrom(() =>
+      _unhandledExceptionHandler.HandleExceptionsFrom(() =>
       {
          _writeAChoiceToTheNote(choice);
          Show(choice);

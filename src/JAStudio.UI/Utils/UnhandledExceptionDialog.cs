@@ -9,18 +9,19 @@ using Compze.Underscore;
 namespace JAStudio.UI.Utils;
 
 /// <summary>
-/// The window that shows a person a failure nothing else handled (<see cref="AvaloniaFatalErrorHandler"/>), such as a bug in what a click started:<br/>
+/// The window that shows a person a failure nothing else handled (<see cref="AvaloniaUnhandledExceptionHandler"/>), such as a bug in what a click started:<br/>
 /// what failed, and that JAStudio keeps running, though what failed may be left half done. The log has the whole failure.
 /// </summary>
 /// <remarks>
 /// One is open at a time: a failure while one is open goes only to the log. Otherwise a failure that repeats, as one in drawing a window does, would<br/>
 /// open a window each time.
 /// </remarks>
-class FatalErrorDialog : Window
+/// <remarks>review-naming: UnhandledExceptionDialog was FatalErrorDialog (Claude, 2026-12-11): JAStudio keeps running after it.</remarks>
+class UnhandledExceptionDialog : Window
 {
    static bool _oneIsOpen;
 
-   FatalErrorDialog(Exception exception)
+   UnhandledExceptionDialog(Exception exception)
    {
       Title = "Something failed";
       Width = 500;
@@ -73,7 +74,7 @@ class FatalErrorDialog : Window
       if(_oneIsOpen) return;
 
       _oneIsOpen = true;
-      new FatalErrorDialog(exception).Show();
+      new UnhandledExceptionDialog(exception).Show();
    }
 
    /// <summary>

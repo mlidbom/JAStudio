@@ -31,7 +31,7 @@ class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, N
    {
       var ankiRawNotes = new InMemoryAnkiRawNotes();
       var pretendAnki = new PretendAnki();
-      var fatalErrorHandler = new RethrowingFatalErrorHandler();
+      var unhandledExceptionHandler = new RethrowingUnhandledExceptionHandler();
 
       registrar.Register(
          Singleton.For<InMemoryAnkiRawNotes>().Instance(ankiRawNotes),
@@ -42,8 +42,8 @@ class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, N
          Singleton.For<ISRSStudyNotes>().Instance(pretendAnki),
          Singleton.For<ISRSTagOperations>().Instance(pretendAnki),
          Singleton.For<ISRSMedia>().Instance(pretendAnki),
-         Singleton.For<RethrowingFatalErrorHandler>().Instance(fatalErrorHandler),
-         Singleton.For<IFatalErrorHandler>().Instance(fatalErrorHandler),
+         Singleton.For<RethrowingUnhandledExceptionHandler>().Instance(unhandledExceptionHandler),
+         Singleton.For<IUnhandledExceptionHandler>().Instance(unhandledExceptionHandler),
          Singleton.For<SRSAvailability>().Instance(pretendAnki.Availability),
          Singleton.For<ISRSWindows>().Instance(new NoSRSWindows()),
          Singleton.For<IUIThreadDispatcher>().Instance(_uiThread),

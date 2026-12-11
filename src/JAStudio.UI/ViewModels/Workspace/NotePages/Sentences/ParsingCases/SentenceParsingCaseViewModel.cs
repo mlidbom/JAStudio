@@ -25,7 +25,7 @@ sealed partial class SentenceParsingCaseViewModel
 {
    readonly INoteReference<SentenceNote> _sentence;
    readonly JapaneseConfig _config;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
 
    /// <summary>The sentence as it is now.</summary>
    SentenceNote Sentence => _sentence.Current;
@@ -37,12 +37,12 @@ sealed partial class SentenceParsingCaseViewModel
    {
       _sentence = sentence.Reference();
       _config = services.CoreApp.Config;
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       var parsingCase = comparison.Case;
 
       Name = parsingCase.Name.Length > 0 ? parsingCase.Name : null;
       Why = parsingCase.Why.Length > 0 ? parsingCase.Why : null;
-      Verdicts = [.. new[] { Verdict.Verified, Verdict.Unverified, Verdict.Broken }.Select(it => new VerdictChoiceViewModel(it, sentence, _fatalErrorHandler))];
+      Verdicts = [.. new[] { Verdict.Verified, Verdict.Unverified, Verdict.Broken }.Select(it => new VerdictChoiceViewModel(it, sentence, _unhandledExceptionHandler))];
       Outcome = comparison.Outcome;
       Differences = comparison.Differences;
    }
@@ -84,7 +84,7 @@ sealed partial class SentenceParsingCaseViewModel
    public bool ShowsWhatItExpectsBesideTheBreakdown
    {
       get => _config.ShowWhatAParsingCaseExpectsBesideTheBreakdown.Value;
-      set => _fatalErrorHandler.HandleExceptionsFrom(() => _config.ShowWhatAParsingCaseExpectsBesideTheBreakdown.Value = value);
+      set => _unhandledExceptionHandler.HandleExceptionsFrom(() => _config.ShowWhatAParsingCaseExpectsBesideTheBreakdown.Value = value);
    }
 
    /// <summary>Makes what the sentence parses to now what its parsing case expects. The verdict stays.</summary>

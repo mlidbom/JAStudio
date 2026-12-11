@@ -25,18 +25,18 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors;
 /// </remarks>
 class VocabTextEditorViewModel
 {
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly Func<VocabNote> _currentVocab;
    readonly VocabSentencesReparserViewModel _sentencesReparser;
 
-   /// <param name="fatalErrorHandler">Shows the user an exception thrown while writing a change.</param>
+   /// <param name="unhandledExceptionHandler">Shows the user an exception thrown while writing a change.</param>
    /// <param name="currentVocab">Finds the vocab being edited, as the collection holds it now.</param>
    /// <param name="sentencesReparser">Reparses the vocab's sentences after a change to what it matches.</param>
    /// <param name="openTheTextToSpeechDialog">Opens the <see cref="TextToSpeechDialog"/> for the vocab as the collection holds it now.</param>
    /// <param name="media">Finds the vocab's audio and images in the media layer, to play and show them.</param>
-   public VocabTextEditorViewModel(IFatalErrorHandler fatalErrorHandler, Func<VocabNote> currentVocab, VocabSentencesReparserViewModel sentencesReparser, Action openTheTextToSpeechDialog, MediaFileIndex media)
+   public VocabTextEditorViewModel(IUnhandledExceptionHandler unhandledExceptionHandler, Func<VocabNote> currentVocab, VocabSentencesReparserViewModel sentencesReparser, Action openTheTextToSpeechDialog, MediaFileIndex media)
    {
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       _currentVocab = currentVocab;
       _sentencesReparser = sentencesReparser;
 
@@ -119,18 +119,18 @@ class VocabTextEditorViewModel
 
    /// <summary>A text field that changes how sentences parse, written when it's committed, after which the vocab's sentences are reparsed.</summary>
    CommittingTextFieldEditorViewModel CommittingField(EditableTextField<VocabNote> field) =>
-      new(_fatalErrorHandler, field.Label, () => field.Read(_currentVocab()), text =>
+      new(_unhandledExceptionHandler, field.Label, () => field.Read(_currentVocab()), text =>
       {
          field.Write(_currentVocab(), text);
          _sentencesReparser.ReparseSentences();
       });
 
    TextFieldEditorViewModel Field(EditableTextField<VocabNote> field) =>
-      new(_fatalErrorHandler, field.Label, field.Format, () => field.Read(_currentVocab()), WritingToTheCurrentVocab(field.Write));
+      new(_unhandledExceptionHandler, field.Label, field.Format, () => field.Read(_currentVocab()), WritingToTheCurrentVocab(field.Write));
 
    /// <summary>A list of texts, edited as the texts separated by commas.</summary>
    TextFieldEditorViewModel Field(EditableTextListField<VocabNote> field) =>
-      new(_fatalErrorHandler,
+      new(_unhandledExceptionHandler,
           field.Label,
           TextFieldFormat.CommaSeparated,
           () => string.Join(", ", field.Read(_currentVocab())),

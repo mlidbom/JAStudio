@@ -26,7 +26,7 @@ partial class ChosenVoicesDialogViewModel : ObservableObject
    readonly TextToSpeechSettings _settings;
    readonly IReadOnlyList<ITextToSpeechProvider> _providers;
    readonly IAudioPlayer _player;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly Dictionary<TextToSpeechVoice, SynthesizedSpeech> _samples = [];
 
    /// <summary>Every voice the tts-providers listed, in the order they listed them, which <see cref="Available"/> keeps.</summary>
@@ -36,13 +36,13 @@ partial class ChosenVoicesDialogViewModel : ObservableObject
    /// <param name="settingsFile">The file the settings are kept in, where the tts-providers' keys go.</param>
    /// <param name="providers">The tts-providers to offer the voices of.</param>
    /// <param name="player">Plays the samples.</param>
-   /// <param name="fatalErrorHandler">Reports a failure no one expected.</param>
-   public ChosenVoicesDialogViewModel(TextToSpeechSettings settings, string settingsFile, IReadOnlyList<ITextToSpeechProvider> providers, IAudioPlayer player, IFatalErrorHandler fatalErrorHandler)
+   /// <param name="unhandledExceptionHandler">Reports a failure no one expected.</param>
+   public ChosenVoicesDialogViewModel(TextToSpeechSettings settings, string settingsFile, IReadOnlyList<ITextToSpeechProvider> providers, IAudioPlayer player, IUnhandledExceptionHandler unhandledExceptionHandler)
    {
       _settings = settings;
       _providers = providers;
       _player = player;
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
       Chosen = [..settings.ChosenVoicesOf(providers).Select(it => new VoiceChoiceViewModel(it))];
       Status = providers.Count == 0 ? $"No tts-provider has a key: put them in {settingsFile}." : "";
    }
@@ -62,7 +62,7 @@ partial class ChosenVoicesDialogViewModel : ObservableObject
 
    /// <summary>Asks every tts-provider for its voices, and offers those not chosen. The dialog does this as it opens.</summary>
    internal void ListTheVoices() =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          foreach(var provider in _providers)
          {
@@ -115,7 +115,7 @@ partial class ChosenVoicesDialogViewModel : ObservableObject
 
    /// <summary>Plays <paramref name="voice"/>'s sample, generating it the first time.</summary>
    internal void PlayTheSampleOf(VoiceChoiceViewModel voice) =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          try
          {

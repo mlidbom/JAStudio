@@ -32,7 +32,7 @@ class ActionsOnSelectedResults
 
    readonly JPCollection _collection;
    readonly BulkNoteChanges _bulkNoteChanges;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly TemporaryServiceLocator _services;
 
    public ActionsOnSelectedResults(TemporaryServiceLocator services)
@@ -40,7 +40,7 @@ class ActionsOnSelectedResults
       _services = services;
       _collection = services.CoreApp.Collection;
       _bulkNoteChanges = new BulkNoteChanges(services);
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
    }
 
    /// <summary>The menu of the <paramref name="selected"/> results: what can be done to all their notes at once, each picked by a single key.</summary>
@@ -74,7 +74,7 @@ class ActionsOnSelectedResults
    internal void AddATagTo(IReadOnlyList<SearchResultViewModel> selected, Func<TagPickerDialogViewModel, Task<string?>> pickATagInADialog)
    {
       var notes = NotesOf(selected);
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await pickATagInADialog(TagPickerDialogViewModel.ForAddingATagTo(notes, _collection)) is not {} tagPath) return;
 
@@ -86,7 +86,7 @@ class ActionsOnSelectedResults
    internal void RemoveATagFrom(IReadOnlyList<SearchResultViewModel> selected, Func<TagPickerDialogViewModel, Task<string?>> pickATagInADialog)
    {
       var notes = NotesOf(selected);
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(await pickATagInADialog(TagPickerDialogViewModel.ForRemovingATagFrom(notes)) is not {} tagPath) return;
 
@@ -97,5 +97,5 @@ class ActionsOnSelectedResults
    static List<JPNote> NotesOf(IReadOnlyList<SearchResultViewModel> selected) => [..selected.Select(it => it.Note)];
 
    void StartChangingTheCardsOfEachOf(List<JPNote> notes, string whatIsDone, Action<JPNote> changeTheCards) =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(() => _bulkNoteChanges.ChangeTheCardsOfEachOf(notes, whatIsDone, changeTheCards));
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(() => _bulkNoteChanges.ChangeTheCardsOfEachOf(notes, whatIsDone, changeTheCards));
 }

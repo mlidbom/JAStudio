@@ -26,7 +26,7 @@ partial class NoteTagsEditorViewModel : ObservableObject
 {
    readonly Func<JPNote> _currentNote;
    readonly OneNoteTagging _tagging;
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
 
    /// <param name="services">The application's services.</param>
    /// <param name="currentNote">Finds the note being edited, as the collection holds it now.</param>
@@ -34,7 +34,7 @@ partial class NoteTagsEditorViewModel : ObservableObject
    {
       _currentNote = currentNote;
       _tagging = new OneNoteTagging(services);
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       Refresh();
    }
 
@@ -54,7 +54,7 @@ partial class NoteTagsEditorViewModel : ObservableObject
    /// <param name="tag">One of <see cref="Tags"/>, one a person can remove (<see cref="TagOnTheNoteViewModel.CanBeRemovedByHand"/>).</param>
    /// <param name="confirmInADialog">Asks the question it's given in a dialog, and returns whether the answer was yes.</param>
    public void Remove(TagOnTheNoteViewModel tag, Func<string, Task<bool>> confirmInADialog) =>
-      _fatalErrorHandler.StartAndHandleExceptionsFrom(async () =>
+      _unhandledExceptionHandler.StartAndHandleExceptionsFrom(async () =>
       {
          if(tag.IsASourceTag && !await confirmInADialog($"{tag.Name} is a source tag: removing it changes the note's source. Remove it?")) return;
 

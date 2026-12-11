@@ -36,7 +36,7 @@ class VocabRelatedEditorViewModel
       ];
 
       var derivedFrom = VocabEditableFields.DerivedFrom;
-      DerivedFrom = new TextFieldEditorViewModel(services.Resolve<IFatalErrorHandler>(),
+      DerivedFrom = new TextFieldEditorViewModel(services.Resolve<IUnhandledExceptionHandler>(),
                                                  derivedFrom.Label,
                                                  derivedFrom.Format,
                                                  () => derivedFrom.Read(currentVocab()),

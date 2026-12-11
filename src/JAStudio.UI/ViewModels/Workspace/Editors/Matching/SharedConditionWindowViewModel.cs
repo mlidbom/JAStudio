@@ -53,7 +53,7 @@ partial class SharedConditionWindowViewModel : ObservableObject, IEditorWindowVi
       };
       //review:matching: DefinitionEditor was Definition, but it's the definition's tree editor, as a vocab's match-condition window has its
       //   MatchConditionEditor.
-      DefinitionEditor = new ConditionTreeEditorViewModel(services.Resolve<IFatalErrorHandler>(),
+      DefinitionEditor = new ConditionTreeEditorViewModel(services.Resolve<IUnhandledExceptionHandler>(),
                                                           new EditedDefinition(sharedCondition, services.NoteServices.SharedConditions),
                                                           services.NoteServices,
                                                           ReparseTheSentencesOfTheVocabDependingOnIt,

@@ -35,7 +35,7 @@ class HeadlessEnvironmentDependenciesRegistrar : IEnvironmentSpecificDependencie
    {
       registrar.Register(
          Singleton.For<IEnvironmentPaths>().Instance(new HeadlessEnvironmentPaths(_setup)),
-         Singleton.For<IFatalErrorHandler>().Instance(new HeadlessFatalErrorHandler()),
+         Singleton.For<IUnhandledExceptionHandler>().Instance(new HeadlessUnhandledExceptionHandler()),
          Singleton.For<SRSAvailability>().Instance(SRSAvailability.Unavailable),
          Singleton.For<ISRSWindows>().Instance(new NoSRSWindows()),
          Singleton.For<ISRSMedia>().Instance(new NoSRSMedia()),

@@ -25,14 +25,14 @@ namespace JAStudio.StandaloneHost;
 sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependenciesRegistrar
 {
    readonly SourceCheckout _sourceCheckout;
-   readonly AvaloniaFatalErrorHandler _fatalErrorHandler;
+   readonly AvaloniaUnhandledExceptionHandler _unhandledExceptionHandler;
 
    /// <param name="sourceCheckout">The source checkout the standalone JAStudio works on.</param>
-   /// <param name="fatalErrorHandler">Shows the person what failed, which the standalone JAStudio also has show what fails on the UI thread.</param>
-   public EnvironmentDependenciesRegistrar(SourceCheckout sourceCheckout, AvaloniaFatalErrorHandler fatalErrorHandler)
+   /// <param name="unhandledExceptionHandler">Shows the person what failed, which the standalone JAStudio also has show what fails on the UI thread.</param>
+   public EnvironmentDependenciesRegistrar(SourceCheckout sourceCheckout, AvaloniaUnhandledExceptionHandler unhandledExceptionHandler)
    {
       _sourceCheckout = sourceCheckout;
-      _fatalErrorHandler = fatalErrorHandler;
+      _unhandledExceptionHandler = unhandledExceptionHandler;
    }
 
    public void WireEnvironmentSpecificServices(IComponentRegistrar registrar)
@@ -40,7 +40,7 @@ sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependencies
       registrar.Register(
          Singleton.For<AnkiOverHttp>().CreatedBy(() => new AnkiOverHttp(AnkisHttpServerAccessFile.OfThisUser)),
          Singleton.For<IEnvironmentPaths>().CreatedBy(IEnvironmentPaths (AnkiOverHttp anki) => new EnvironmentPaths(_sourceCheckout, anki.Media)),
-         Singleton.For<IFatalErrorHandler>().Instance(_fatalErrorHandler),
+         Singleton.For<IUnhandledExceptionHandler>().Instance(_unhandledExceptionHandler),
          Singleton.For<IUIThreadDispatcher>().Instance(new AvaloniaUIThreadDispatcher()),
          Singleton.For<IConfigDictSource>().CreatedBy((IEnvironmentPaths paths) => new ConfigurationFile(paths)),
          Singleton.For<IReadingsMappingsSource>().CreatedBy((IEnvironmentPaths paths) => new FileReadingsMappingsSource(paths)),

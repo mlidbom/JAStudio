@@ -4,8 +4,17 @@ using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
-/// <summary>Shows the user an exception nothing else handled, such as one thrown by a background task.</summary>
-public interface IFatalErrorHandler
+/// <summary>
+/// Where an exception nothing else handled goes, such as one thrown by a background task, or by what a click starts: it's written to the log, and<br/>
+/// each host does with it what suits it. The standalone JAStudio shows it to the person and keeps running (<c>AvaloniaUnhandledExceptionHandler</c>),<br/>
+/// the headless JAStudio throws it on (<c>HeadlessUnhandledExceptionHandler</c>), and the specifications fail with it<br/>
+/// (<see cref="RethrowingUnhandledExceptionHandler"/>). What hands it an exception logs nothing itself.
+/// </summary>
+/// <remarks>
+/// review-naming: IUnhandledExceptionHandler was IFatalErrorHandler (Claude, 2026-12-11), and its implementations were AvaloniaFatalErrorHandler,<br/>
+/// HeadlessFatalErrorHandler and RethrowingFatalErrorHandler: since the standalone JAStudio keeps running after one, "fatal" said less than the truth.
+/// </remarks>
+public interface IUnhandledExceptionHandler
 {
    void Handle(Exception exception);
 

@@ -2,21 +2,22 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Compze.Internals.Logging;
 using Compze.Threading;
 using Compze.Threading.Tasks;
 
 namespace JAStudio.Core.TaskRunners;
 
-/// <summary>Executes an action on background threads, logs on exceptions, and invokes fatal error to surface the error to the UI.</summary>
+/// <summary>
+/// Executes an action on background threads, and hands any exception it throws to the <see cref="IUnhandledExceptionHandler"/>, which logs it and<br/>
+/// surfaces it, as in the UI.
+/// </summary>
 public sealed class BackgroundTaskManager : IDisposable
 {
-   static readonly ILogger Log = CompzeLogger.For<BackgroundTaskManager>();
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly IMonitor _monitor = IMonitor.New();
    readonly List<Task> _pendingTasks = [];
 
-   internal BackgroundTaskManager(IFatalErrorHandler fatalErrorHandler) => _fatalErrorHandler = fatalErrorHandler;
+   internal BackgroundTaskManager(IUnhandledExceptionHandler unhandledExceptionHandler) => _unhandledExceptionHandler = unhandledExceptionHandler;
 
    /// <summary> Run an action on a background thread and guarantee that exceptions will be surfaced. </summary>
    public void Run(Action action)
@@ -64,15 +65,11 @@ public sealed class BackgroundTaskManager : IDisposable
       task.ContinueWith(_ => _monitor.Locked(() => _pendingTasks.Remove(task)), TaskScheduler.Default);
    }
 
-   void HandleException(Exception ex)
-   {
-      Log.Error(ex, "Unhandled exception in background task:");
-      _fatalErrorHandler.Handle(ex);
-   }
+   void HandleException(Exception ex) => _unhandledExceptionHandler.Handle(ex);
 
    /// <summary>
    /// Waits until every background task has finished, those included that the tasks it waits for start meanwhile, and throws what any of them<br/>
-   /// threw that the fatal error handler passed on.
+   /// threw that the unhandled exception handler passed on.
    /// </summary>
    /// <remarks>It holds no lock while it waits: a task that starts another task, or finishes, takes the lock that guards the pending tasks.</remarks>
    internal void WaitUntilEveryTaskHasFinished()

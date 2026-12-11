@@ -96,7 +96,7 @@ apply here.
 - **Avalonia's bindings swallow exceptions from view model setters** (`BindingExpression.WriteValueToSource` catches
   them all and drops the change). So a setter that does real work, such as writing to a note or showing the tab
   clicked in the tab strip, runs it through
-  `IFatalErrorHandler.HandleExceptionsFrom`, and an exception reaches the user.
+  `IUnhandledExceptionHandler.HandleExceptionsFrom`, and an exception reaches the user.
 - **Views hold note ids, not note objects.** The cache replaces note objects on every full reload
   (`JPCollection.ReloadFromBackend`, after each Anki sync and when the profile reopens). Until 2026-11-08, TTS audio
   coming in from Anki did too.

@@ -17,18 +17,18 @@ namespace JAStudio.UI.ViewModels.Workspace.Editors;
 /// </summary>
 class VocabMetadataEditorViewModel
 {
-   readonly IFatalErrorHandler _fatalErrorHandler;
+   readonly IUnhandledExceptionHandler _unhandledExceptionHandler;
    readonly Func<VocabNote> _currentVocab;
 
    /// <param name="services">The application's services.</param>
    /// <param name="currentVocab">Finds the vocab being edited, as the collection holds it now.</param>
    public VocabMetadataEditorViewModel(TemporaryServiceLocator services, Func<VocabNote> currentVocab)
    {
-      _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
+      _unhandledExceptionHandler = services.Resolve<IUnhandledExceptionHandler>();
       _currentVocab = currentVocab;
       Tags = new NoteTagsEditorViewModel(services, currentVocab);
 
-      UsuallyWrittenInKana = new UsuallyWrittenInKanaEditorViewModel(_fatalErrorHandler, EditedNotePart.Of(_currentVocab, it => it.UsuallyWrittenInKana));
+      UsuallyWrittenInKana = new UsuallyWrittenInKanaEditorViewModel(_unhandledExceptionHandler, EditedNotePart.Of(_currentVocab, it => it.UsuallyWrittenInKana));
       MiscFlags = [Flag(VocabEditableFields.IsCompositionallyTransparentCompound)];
       RegisterFlags =
       [
@@ -64,5 +64,5 @@ class VocabMetadataEditorViewModel
       Tags.Refresh();
    }
 
-   FlagEditorViewModel Flag(EditableFlagField<VocabNote> field) => new(_fatalErrorHandler, field.Label, () => field.Read(_currentVocab()), isSet => field.Write(_currentVocab(), isSet), () => {});
+   FlagEditorViewModel Flag(EditableFlagField<VocabNote> field) => new(_unhandledExceptionHandler, field.Label, () => field.Read(_currentVocab()), isSet => field.Write(_currentVocab(), isSet), () => {});
 }
