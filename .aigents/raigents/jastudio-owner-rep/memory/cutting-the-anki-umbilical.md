@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: bb1f3435-bc1b-4600-8dc7-ac18841ce509
-  modified: 2026-12-11T14:08:35.426Z
+  modified: 2026-12-11T14:21:22.501Z
 ---
 
 Magnus, 2026-12-11, topic f59dd632f6594208abde8aab4ae4fe44: "Nothing is supposed to sync to anki without clicking sync.
@@ -27,6 +27,11 @@ one haigent, behind [[edit-mode-off-the-anki-card]] in machine-manager's queue u
 - The cause of the crashes: `Program.EndAtOnceOnAnExceptionNothingHandled` FailFasts; Avalonia's
   `Dispatcher.UIThread.UnhandledException` catches input-event failures (checked in `Dispatcher.Send`), so the
   standalone can show them through `IFatalErrorHandler` instead, as the headless does (`FailuresNoCallWaitedFor`).
+
+**15:20, Magnus:** suspend and Anki tags keep needing Anki ("OK"); "Delete with the Anki note" shouldn't exist, deleting
+leftovers is the Sync's job. Answered: a delete records that its study-note is to go, the next Sync deletes it (the Sync
+alone can't tell a leftover from another JAStudio's study-note); asked whether he ever wants the Anki note kept. Told him
+the haigent gets the whole plan with that unless he objects; queued at machine-manager behind the edit-mode one.
 
 **Proposed:** the Sync copies the media its study-notes refer to; the reparse message in JAStudio; reload keeps the last
 Sync's study-note data; delete-with-Anki-note refuses up front without Anki; headless starts without a profile; the
