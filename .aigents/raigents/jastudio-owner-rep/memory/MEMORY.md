@@ -10,3 +10,4 @@
 - [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — a chance byte match in a branch build, settled: main's build is clean; MpCmdRun -DisableRemediation scans without removing
 - [Lower case on purpose](lower-case-on-purpose-haigent.md) — done 2026-12-10 00:50 (8d40f8ae5, f3a5491ad), reported on f25532c9; what it noticed and left
 - [Edit mode off the Anki card](edit-mode-off-the-anki-card.md) — Magnus's go 2026-12-11 on 9246a76e981c4de08bd5ac793d33b232, card only; haigent queued at machine-manager, waiting for its go
+- [Keeping main's CI green](keeping-mains-ci-green.md) — Magnus made it mine 2026-12-11 (7e9b6645485844aab5bca2c464a6059c): wait-for-ci.ps1 after every push to main, fix red at once
