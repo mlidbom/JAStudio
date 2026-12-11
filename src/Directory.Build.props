@@ -7,7 +7,7 @@
    <PropertyGroup>
       <TargetFramework>net11.0</TargetFramework>
       <LangVersion>latest</LangVersion>
-      <!-- Every analyzer rule .NET has, at its recommended severity: the strictest level, as Compze and the tooling build at.
+      <!-- Every analyzer rule .NET has, at its recommended severity: the strictest level, as Compze and Cloyt build at.
            The rules turned off, each with why, are in .editorconfig at the root, with those off only until they are fixed. A
            warning is no error: work in progress builds and runs with warnings, and full-build.ps1, the Definition of Done,
            refuses any (dev_scripts/WarningsOfTheBuild.psm1). Errors on warnings push whoever wants a build through towards

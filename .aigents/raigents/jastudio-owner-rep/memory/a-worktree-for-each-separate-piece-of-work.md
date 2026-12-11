@@ -14,7 +14,7 @@ silly."
 It replaces the memory of 2026-11-11, which kept work on the main checkout because Magnus then followed the code only in
 the Rider that had it open, and couldn't see a worktree's.
 
-**Why:** separate pieces of work don't share a working tree, and the tooling makes worktrees cheap.
+**Why:** separate pieces of work don't share a working tree, and Cloyt makes worktrees cheap.
 
 **How to apply:**
 - Start meaningful separate work in a worktree of its own, and say where it is.
