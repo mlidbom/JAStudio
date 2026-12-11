@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -8,21 +9,27 @@ using Compze.Underscore;
 namespace JAStudio.UI.Utils;
 
 /// <summary>
-/// Simple dialog shown when a background task crashes.
-/// Informs the user that application state may be corrupted
-/// and they should restart Anki and check logs.
+/// The window that shows a person a failure nothing else handled (<see cref="AvaloniaFatalErrorHandler"/>), such as a bug in what a click started:<br/>
+/// what failed, and that JAStudio keeps running, though what failed may be left half done. The log has the whole failure.
 /// </summary>
+/// <remarks>
+/// One is open at a time: a failure while one is open goes only to the log. Otherwise a failure that repeats, as one in drawing a window does, would<br/>
+/// open a window each time.
+/// </remarks>
 class FatalErrorDialog : Window
 {
-   FatalErrorDialog(Exception ex)
+   static bool _oneIsOpen;
+
+   FatalErrorDialog(Exception exception)
    {
-      Title = "Unexpected Error";
+      Title = "Something failed";
       Width = 500;
       MinHeight = 200;
       SizeToContent = SizeToContent.Height;
       CanResize = false;
       WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
+      var whatFailed = TheFailureItself(exception);
       Content = new StackPanel
                 {
                    Margin = new Thickness(20),
@@ -31,18 +38,18 @@ class FatalErrorDialog : Window
                    {
                       new TextBlock
                       {
-                         Text = "An unexpected error occurred",
+                         Text = "Something failed",
                          FontWeight = FontWeight.Bold,
                          FontSize = 16
                       },
                       new TextBlock
                       {
-                         Text = "Application state can no longer be trusted. Please restart Anki.\nCheck the logs for full details.",
+                         Text = "JAStudio keeps running, but what failed may be left half done. If JAStudio then behaves strangely, restart it.\nJAStudio's log has the whole failure.",
                          TextWrapping = TextWrapping.Wrap
                       },
                       new TextBlock
                       {
-                         Text = ex.GetType().Name + ": " + ex.Message,
+                         Text = whatFailed.GetType().Name + ": " + whatFailed.Message,
                          TextWrapping = TextWrapping.Wrap,
                          Foreground = Brushes.DarkRed,
                          FontFamily = new FontFamily("Consolas, Courier New, monospace"),
@@ -57,14 +64,22 @@ class FatalErrorDialog : Window
                       }._mutate(it => it.Click += (_, _) => Close())
                    }
                 };
+      Closed += (_, _) => _oneIsOpen = false;
+   }
+
+   /// <summary>Shows <paramref name="exception"/>, unless a window showing a failure is open already. Called on the UI thread.</summary>
+   public static void Show(Exception exception)
+   {
+      if(_oneIsOpen) return;
+
+      _oneIsOpen = true;
+      new FatalErrorDialog(exception).Show();
    }
 
    /// <summary>
-   /// Show a fatal error dialog. Must be called on the Avalonia UI thread.
+   /// <paramref name="exception"/>, or the failure it wraps when it only says that a method called through reflection failed, as a click's handler<br/>
+   /// bound in XAML is: its own message says nothing of what failed.
    /// </summary>
-   public static void Show(Exception ex)
-   {
-      var dialog = new FatalErrorDialog(ex);
-      dialog.Show();
-   }
+   static Exception TheFailureItself(Exception exception) =>
+      exception is TargetInvocationException { InnerException: {} failure } ? TheFailureItself(failure) : exception;
 }

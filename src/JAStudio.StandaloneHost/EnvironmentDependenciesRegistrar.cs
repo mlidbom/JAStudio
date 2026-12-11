@@ -25,15 +25,22 @@ namespace JAStudio.StandaloneHost;
 sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependenciesRegistrar
 {
    readonly SourceCheckout _sourceCheckout;
+   readonly AvaloniaFatalErrorHandler _fatalErrorHandler;
 
-   public EnvironmentDependenciesRegistrar(SourceCheckout sourceCheckout) => _sourceCheckout = sourceCheckout;
+   /// <param name="sourceCheckout">The source checkout the standalone JAStudio works on.</param>
+   /// <param name="fatalErrorHandler">Shows the person what failed, which the standalone JAStudio also has show what fails on the UI thread.</param>
+   public EnvironmentDependenciesRegistrar(SourceCheckout sourceCheckout, AvaloniaFatalErrorHandler fatalErrorHandler)
+   {
+      _sourceCheckout = sourceCheckout;
+      _fatalErrorHandler = fatalErrorHandler;
+   }
 
    public void WireEnvironmentSpecificServices(IComponentRegistrar registrar)
    {
       registrar.Register(
          Singleton.For<AnkiOverHttp>().CreatedBy(() => new AnkiOverHttp(AnkisHttpServerAccessFile.OfThisUser)),
          Singleton.For<IEnvironmentPaths>().CreatedBy(IEnvironmentPaths (AnkiOverHttp anki) => new EnvironmentPaths(_sourceCheckout, anki.Media)),
-         Singleton.For<IFatalErrorHandler>().Instance(new AvaloniaFatalErrorHandler()),
+         Singleton.For<IFatalErrorHandler>().Instance(_fatalErrorHandler),
          Singleton.For<IUIThreadDispatcher>().Instance(new AvaloniaUIThreadDispatcher()),
          Singleton.For<IConfigDictSource>().CreatedBy((IEnvironmentPaths paths) => new ConfigurationFile(paths)),
          Singleton.For<IReadingsMappingsSource>().CreatedBy((IEnvironmentPaths paths) => new FileReadingsMappingsSource(paths)),
