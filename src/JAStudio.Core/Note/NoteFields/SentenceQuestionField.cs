@@ -1,3 +1,4 @@
+using Compze.Contracts;
 using Compze.SystemCE;
 using JAStudio.Core.Note.Sentences;
 
@@ -23,12 +24,15 @@ public class SentenceQuestionField
 
    public string WithoutInvisibleSpace() => WithInvisibleSpace().ReplaceOrdinal(StringExtensions.InvisibleSpace.ToString(), string.Empty);
 
-   public void SplitTokenWithWordBreakTag(string section)
+   /// <summary>
+   /// Puts a <see cref="WordBreakTag"/> after the first character of <paramref name="section"/>, wherever the question holds it, so the sentence is<br/>
+   /// parsed as if it were two words. The question must hold it, and it must have two characters or more<br/>
+   /// (<see cref="WhyItCannotBeSplitWithAWordBreakTagAt"/>).
+   /// </summary>
+   public void SplitWithAWordBreakTagAt(string section)
    {
-      if(section.Length < 2)
-      {
-         return;
-      }
+      var whyItCannot = WhyItCannotBeSplitWithAWordBreakTagAt(section);
+      Contract.Argument.Assert(whyItCannot is null, () => $"{whyItCannot}");
 
       var rawValue = SentenceQuestionFieldRawValue();
       var newSection = $"{section[0]}{WordBreakTag}{section.Substring(1)}";
@@ -42,4 +46,14 @@ public class SentenceQuestionField
          _sentence.SourceData.SetQuestion(newValue);
       }
    }
+
+   /// <summary>
+   /// Why the question can't be split with a <see cref="WordBreakTag"/> at <paramref name="section"/> (<see cref="SplitWithAWordBreakTagAt"/>), or null when it<br/>
+   /// can: the tag goes after its first character, so it needs two characters or more, and the question as stored, markup and word-break tags<br/>
+   /// included, must hold it.
+   /// </summary>
+   public string? WhyItCannotBeSplitWithAWordBreakTagAt(string section) =>
+      section.Length < 2 ? $"'{section}' has fewer than two characters: the word-break tag goes after its first."
+      : !SentenceQuestionFieldRawValue().ContainsOrdinal(section) ? $"The question doesn't hold '{section}'."
+      : null;
 }

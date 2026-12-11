@@ -9,7 +9,8 @@ namespace JAStudio.Core.Note.Commands;
 /// takes a text, as creating a vocab with a text suffixed onto the note's question does, and whether it creates a vocab or changes the note.
 /// </summary>
 /// <remarks>
-/// The notes' menus are built from these, and JAStudio's MCP server runs them, so that the MCP server can do whatever a person can from the menus.
+/// The notes' menus are built from these, and JAStudio's MCP server runs them, so that the MCP server can do whatever a person can from the menus.<br/>
+/// Each says when it can't run (<see cref="WhyItCannotRunOn"/>), which decides what the menus offer, and what the MCP server runs.
 /// </remarks>
 /// <remarks>
 /// This is the command as code that runs any command sees it, such as the MCP server, its text optional.<br/>
@@ -34,8 +35,15 @@ public interface INoteCommand<in TNote> where TNote : JPNote
    bool CreatesAVocab { get; }
 
    /// <summary>
+   /// Why the command can't run on <paramref name="note"/> with <paramref name="text"/>, given as <see cref="RunOn"/> takes it, such as accepting a<br/>
+   /// vocab's meaning when it has an answer of its own, or splitting a sentence's question at a text it doesn't hold; null when it can. A menu greys<br/>
+   /// or leaves out a command that can't run, and <see cref="RunOn"/> refuses to run it, saying why.
+   /// </summary>
+   string? WhyItCannotRunOn(TNote note, string? text);
+
+   /// <summary>
    /// Runs the command on <paramref name="note"/>, with <paramref name="text"/>, which must be given if the command takes a text (<see cref="TextTaken"/>)<br/>
-   /// and must not be if it doesn't.
+   /// and must not be if it doesn't. It must be able to run (<see cref="WhyItCannotRunOn"/>).
    /// </summary>
    void RunOn(TNote note, string? text);
 }

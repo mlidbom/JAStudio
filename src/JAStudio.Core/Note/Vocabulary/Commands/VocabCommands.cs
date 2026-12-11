@@ -15,19 +15,30 @@ namespace JAStudio.Core.Note.Vocabulary.Commands;
 /// </remarks>
 public static class VocabCommands
 {
-   public static readonly NoteChangingCommand<VocabNote> AcceptMeaning = new("acceptMeaning", "Accept meaning", it => it.AcceptMeaning());
+   /// <summary>Makes the vocab's source's answer its own, as the corpus writes answers: not for a vocab that has an answer of its own (<see cref="VocabNote.AcceptMeaning"/>).</summary>
+   public static readonly NoteChangingCommand<VocabNote> AcceptMeaning =
+      new("acceptMeaning", "Accept meaning", it => it.AcceptMeaning(), it => it.CorpusAnswer is "" ? null : $"It has an answer of its own already: {it.CorpusAnswer}");
    public static readonly NoteChangingCommand<VocabNote> GenerateAnswer = new("generateAnswer", "Generate answer", it => it.GenerateAndSetAnswer());
    public static readonly NoteChangingCommand<VocabNote> RepopulatePartsOfSpeech = new("repopulatePartsOfSpeech", "Repopulate parts of speech", it => it.PartsOfSpeech.SetAutomaticallyFromDictionary());
 
    /// <summary>Replaces the vocab's compound parts with the words its question splits into (<see cref="VocabNoteCompoundParts.AutoGenerate"/>).</summary>
    public static readonly NoteChangingCommand<VocabNote> AutogenerateCompoundParts = new("autogenerateCompoundParts", "Autogenerate compounds", it => it.CompoundParts.AutoGenerate());
 
-   /// <summary>Adds the synonym, and the synonym's synonyms, to the vocab's synonyms, and the vocab's synonyms to the synonym's.</summary>
+   /// <summary>
+   /// Adds the synonym, and the synonym's synonyms, to the vocab's synonyms, and the vocab's synonyms to the synonym's. The synonym is named as a vocab's<br/>
+   /// question is (<see cref="WordReference.FromDisambiguationNameOrNone"/>).
+   /// </summary>
    public static readonly NoteChangingCommandTakingAText<VocabNote> AddSynonymsTransitivelyOneLevel =
-      new("addSynonymsTransitivelyOneLevel", "Synonyms transitively one level", "the synonym", (it, synonym) => it.RelatedNotes.Synonyms.AddTransitivelyOneLevel(WordReference.FromDisambiguationName(synonym)));
+      new("addSynonymsTransitivelyOneLevel", "Synonyms transitively one level", "the synonym",
+          (it, synonym) => it.RelatedNotes.Synonyms.AddTransitivelyOneLevel(WordReference.FromDisambiguationName(synonym)),
+          (_, synonym) => WordReference.FromDisambiguationNameOrNone(synonym) is null
+                             ? $"'{synonym}' can't name a vocab: a vocab's name is its text, followed by '{VocabNoteQuestion.DisambiguationMarker}' and its disambiguation if it has one."
+                             : null);
 
    /// <summary>A copy of the vocab, with one of its forms as its question, or the vocab that has that question already (<see cref="VocabCloner.CloneToForm"/>).</summary>
-   public static readonly VocabCreatingCommandTakingAText CloneToForm = new("cloneToForm", "Clone to form", "the form to clone the vocab to", (it, form) => it.CloneToForm(form));
+   public static readonly VocabCreatingCommandTakingAText CloneToForm =
+      new("cloneToForm", "Clone to form", "the form to clone the vocab to", (it, form) => it.CloneToForm(form),
+          (it, form) => it.Forms.EnteredFormsSet().Contains(form) ? null : $"'{form}' isn't one of its forms.");
 
    /// <summary>
    /// A copy of the vocab whose question differs only in its disambiguation, or the vocab that has that question already<br/>

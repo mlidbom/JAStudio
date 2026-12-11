@@ -393,6 +393,12 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
          autogenerating a vocab's compound parts creates for parts that have none. Accepting a meaning moved from the menus into the notes
          (`VocabNote.AcceptMeaning`, `KanjiNote.AcceptMeaning`), which refuse it while the note has an answer of its own,
          as the menus only offer it then.
+       - **Done (2026-12-11): each command says when it can't run** (`INoteCommand<TNote>.WhyItCannotRunOn`), such as
+         accepting the meaning of a note with an answer of its own, splitting a sentence at a text its question doesn't
+         hold, or accepting what a sentence that is no parsing case parses to. The menus grey or leave out a command that
+         can't run from that alone, `get_the_commands_of_a_note` lists why for each command that takes no text, and
+         `run_a_command_on_a_note` refuses one that can't run, with that text, saying why. Until then those conditions
+         were in the menus, and through the MCP server a split at a text the question didn't hold did nothing, silently.
        - **Done (2026-11-15): the parsing cases.** `list_the_parsing_cases` parses every parsing case of the corpus and
          lists those that parse otherwise than they expect, those that fail first, each with its sentence's id, name,
          why, verdict, outcome and differences, and how many cases there are of each outcome. A sentence's commands

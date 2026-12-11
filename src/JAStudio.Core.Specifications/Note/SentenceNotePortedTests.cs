@@ -14,7 +14,7 @@ public class SentenceNotePortedTests : SpecificationStartingWithAnEmptyCollectio
       var sentence = "だったら普通に金貸せって言えよ";
 
       var sentenceNoteReference = CreateSentence(sentence).Reference();
-      sentenceNoteReference.Current.Edit(it => it.Question.SplitTokenWithWordBreakTag("金貸"));
+      sentenceNoteReference.Current.Edit(it => it.Question.SplitWithAWordBreakTagAt("金貸"));
 
       Assert.Equal($"だったら普通に金{StringExtensions.InvisibleSpace}貸せって言えよ", sentenceNoteReference.Current.Question.WithInvisibleSpace());
    }

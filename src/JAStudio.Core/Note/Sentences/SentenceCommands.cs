@@ -19,26 +19,32 @@ public static class SentenceCommands
 {
    /// <summary>
    /// Puts a word-break tag (<see cref="SentenceQuestionField.WordBreakTag"/>) after the first character of a text, wherever it is in the question,<br/>
-   /// so the sentence is parsed as if the text were two words.
+   /// so the sentence is parsed as if the text were two words: only for a text of two characters or more that the question holds<br/>
+   /// (<see cref="SentenceQuestionField.WhyItCannotBeSplitWithAWordBreakTagAt"/>).
    /// </summary>
    public static readonly NoteChangingCommandTakingAText<SentenceNote> SplitWithAWordBreakTag =
-      new("splitWithAWordBreakTag", "Split with word-break tag in question", "the text of the question to split after its first character", (it, text) => it.Question.SplitTokenWithWordBreakTag(text));
+      new("splitWithAWordBreakTag", "Split with word-break tag in question", "the text of the question to split after its first character",
+          (it, text) => it.Question.SplitWithAWordBreakTagAt(text),
+          (it, text) => it.Question.WhyItCannotBeSplitWithAWordBreakTagAt(text));
 
-   /// <summary>Makes the sentence a parsing case that expects what it parses to now (<see cref="SentenceNote.MarkAsAParsingCase"/>).</summary>
+   /// <summary>Makes the sentence a parsing case that expects what it parses to now, unless it is one already (<see cref="SentenceNote.MarkAsAParsingCase"/>).</summary>
    public static readonly NoteChangingCommand<SentenceNote> MarkAsAParsingCase =
-      new("markAsAParsingCase", "Mark as a parsing case", it => it.MarkAsAParsingCase());
+      new("markAsAParsingCase", "Mark as a parsing case", it => it.MarkAsAParsingCase(), it => it.ParsingCase is null ? null : "It is a parsing case already.");
 
    /// <summary>Makes what the sentence parses to now what its parsing case expects (<see cref="SentenceNote.AcceptWhatItParsesToAsAParsingCase"/>).</summary>
    public static readonly NoteChangingCommand<SentenceNote> AcceptWhatItParsesToAsAParsingCase =
-      new("acceptWhatItParsesToAsAParsingCase", "Accept what it parses to now", it => it.AcceptWhatItParsesToAsAParsingCase());
+      new("acceptWhatItParsesToAsAParsingCase", "Accept what it parses to now", it => it.AcceptWhatItParsesToAsAParsingCase(), OnlyForAParsingCase);
 
    /// <summary>Makes the sentence an ordinary sentence again (<see cref="SentenceNote.StopBeingAParsingCase"/>).</summary>
    public static readonly NoteChangingCommand<SentenceNote> StopBeingAParsingCase =
-      new("stopBeingAParsingCase", "Stop being a parsing case", it => it.StopBeingAParsingCase());
+      new("stopBeingAParsingCase", "Stop being a parsing case", it => it.StopBeingAParsingCase(), OnlyForAParsingCase);
 
    /// <summary>Every command above, in the same order.</summary>
    public static IReadOnlyList<INoteCommand<SentenceNote>> All { get; } =
    [
       SplitWithAWordBreakTag, MarkAsAParsingCase, AcceptWhatItParsesToAsAParsingCase, StopBeingAParsingCase
    ];
+
+   /// <summary>Why a command for a parsing case can't run on <paramref name="sentence"/>: it isn't one. Null when it is.</summary>
+   static string? OnlyForAParsingCase(SentenceNote sentence) => sentence.ParsingCase is null ? "It isn't a parsing case." : null;
 }

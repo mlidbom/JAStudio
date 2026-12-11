@@ -123,7 +123,7 @@ class VocabNoteMenus(Core.TemporaryServiceLocator services)
             SpecMenuItem.Submenu(ShortcutFinger.Up1("Misc"),
                                  new List<SpecMenuItem>
                                  {
-                                    NoteCommandMenuItem.Running(ShortcutFinger.Home1, VocabCommands.AcceptMeaning, vocab, enabled: vocab.CorpusAnswer is ""),
+                                    NoteCommandMenuItem.Running(ShortcutFinger.Home1, VocabCommands.AcceptMeaning, vocab),
                                     NoteCommandMenuItem.Running(ShortcutFinger.Home2, VocabCommands.GenerateAnswer, vocab),
                                     SpecMenuItem.Command(ShortcutFinger.Home3("Reparse potentially matching sentences: (Only reparse all sentences is sure to catch everything)"), () => _services.BackgroundTaskManager.Run(() => _services.LocalNoteUpdater.ReparseSentencesForVocab(vocab))),
                                     NoteCommandMenuItem.Running(ShortcutFinger.Home4, VocabCommands.RepopulatePartsOfSpeech, vocab),

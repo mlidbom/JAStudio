@@ -26,6 +26,13 @@ public sealed class VocabCreatingCommand : INoteCommand<VocabNote>
    /// <summary>Creates a vocab from <paramref name="vocab"/>, and adds it to the collection, unless a vocab has its question already, which is given back then.</summary>
    public CreatedOrExistingVocab CreateFrom(VocabNote vocab) => _create(vocab.Cloner);
 
+   /// <summary>Null: a vocab can always be created from a vocab, or the one that has its question already given back.</summary>
+   public string? WhyItCannotRunOn(VocabNote note, string? text)
+   {
+      this.AssertGivenNoText(text);
+      return null;
+   }
+
    public void RunOn(VocabNote note, string? text)
    {
       this.AssertGivenNoText(text);

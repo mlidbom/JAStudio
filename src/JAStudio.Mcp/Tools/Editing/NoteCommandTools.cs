@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using System.Linq;
 using JAStudio.Core.Note.Collection;
@@ -24,7 +25,9 @@ public class NoteCommandTools
                 editing a field, which edit_a_note does. Such as accepting a vocab's meaning, generating its answer, creating a vocab from it, its
                 する-verb, its て-form or one with a text suffixed onto its い-stem, splitting a word of a sentence with a word-break tag, or marking
                 a sentence as a parsing case and accepting what it parses to. Each with
-                its name, the label its menu shows, what text it takes, if any, and whether it creates a vocab rather than changing the note.
+                its name, the label its menu shows, what text it takes, if any, whether it creates a vocab rather than changing the note, and why it
+                can't run on the note now, if it can't, such as accepting the meaning of a vocab that has an answer of its own: its menu item is
+                greyed or left out then. For a command that takes a text, the text decides, which run_a_command_on_a_note checks.
                 """)]
    public NoteCommandsReported GetTheCommandsOfANote([Description("The note's id, as search_notes lists it.")] string noteId) =>
       NoteCommandsReported.Of(EditableNote.WithTheId(noteId, _collection));
@@ -32,7 +35,9 @@ public class NoteCommandTools
    [McpServerTool(Name = "run_a_command_on_a_note", Destructive = true)]
    [Description("""
                 Runs a command of a note's menus on the note, as the menu does, named as get_the_commands_of_a_note lists them, with the text it
-                takes, if any. A command that changes the note saves it to the corpus checkout, as any edit does, and its study-note in Anki is
+                takes, if any. It refuses a command that can't run on the note, or not with that text, saying why, as get_the_commands_of_a_note
+                lists for the note, and changes nothing: such as splitting a sentence at a text its question doesn't hold.
+                A command that changes the note saves it to the corpus checkout, as any edit does, and its study-note in Anki is
                 written at the next sync with Anki, as sync_with_anki runs one; one that creates a vocab adds the vocab to the collection the same
                 way, as the menu does.
                 Like the menu, it neither reparses sentences nor updates the note's generated data. Reports each field of the note that the command
@@ -48,6 +53,8 @@ public class NoteCommandTools
    {
       var note = EditableNote.WithTheId(noteId, _collection);
       var commandOfTheNote = note.CommandNamed(command);
+      if(commandOfTheNote.WhyItCannotRunWith(text) is {} whyItCannot)
+         throw new ArgumentException($"The command {commandOfTheNote.Name} can't run on {note.Note.QuestionText}{(text is null ? "" : $" with '{text}'")}: {whyItCannot}", nameof(command));
       var valuesBefore = NoteFieldValues.Of(note);
       var vocabBefore = _collection.Vocab.All().ToHashSet();
 

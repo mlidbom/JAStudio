@@ -119,5 +119,5 @@ static class SentenceStringMenus
    }
 
    static SpecMenuItem BuildSplitWithWordBreakTagSpec(Func<string, string> shortcutFinger, SentenceNote sentence, string menuString) =>
-      NoteCommandMenuItem.Running(shortcutFinger, SentenceCommands.SplitWithAWordBreakTag, sentence, menuString, enabled: sentence.Question.WithInvisibleSpace().ContainsOrdinal(menuString));
+      NoteCommandMenuItem.Running(shortcutFinger, SentenceCommands.SplitWithAWordBreakTag, sentence, menuString);
 }
