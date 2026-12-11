@@ -30,7 +30,7 @@ is the case's name in the test explorer. It holds:
 
 A case is parsed as a sentence note of the corpus is: its stored parsing result as `SentenceNote.CreateAnalysis` makes
 it, and its breakdowns as the sentence breakdown shows them (`SentenceNote.CreateBreakdownAnalysis`,
-`TextAnalysisViewModel.DisplayedMatches`).
+`TextAnalysisViewModel.DisplayedMatches` under `BreakdownMode.Reading`).
 
 ## The breakdown and its options
 

@@ -76,6 +76,8 @@ sealed class HeapCensus
       TheGarbageCollector.CollectAllGarbage();
       var census = new HeapCensus();
       using var snapshot = SnapshotOfThisProcessTakenWhileNoCollectionRan();
+      //bug: snapshot.ClrVersions threw "Unable to get process modules" (ClrMD's WindowsProcessDataReader.EnumerateModules) once in a full run of
+      //   the specifications, 2026-12-11, and the same build passed before and after: When_describing_what_the_heap_holds is flaky on it.
       using var runtime = snapshot.ClrVersions.Single().CreateRuntime();
       foreach(var region in runtime.Heap.Segments)
       foreach(var heapObject in region.EnumerateObjects(carefully: true).Where(it => !it.IsFree))

@@ -1,25 +1,17 @@
-@using JAStudio.Core.Configuration
-@using JAStudio.Core.Note.NoteFields
 @using JAStudio.Core.Note.Sentences
 
 @* The sentence's audio button stands in front of the first question shown: the corpus's question if there is one, else the source's. *@
 <div id="expressionAndReading">
     @if(HasCorpusQuestion)
     {
-        <div class="expression user"><AudioPlayButton Audio="Note.PreferredAudio" IsAudioOfTheShownNote="true" /><span class="clipboard">@((MarkupString)RenderWbr(Note.CorpusQuestion))</span></div>
+        <div class="expression user"><AudioPlayButton Audio="Note.PreferredAudio" IsAudioOfTheShownNote="true" /><span class="clipboard">@((MarkupString)Note.CorpusQuestion)</span></div>
     }
-    <div class="expression @(HasCorpusQuestion ? "overridden" : "")"><AudioPlayButton Audio="@(HasCorpusQuestion ? null : Note.PreferredAudio)" IsAudioOfTheShownNote="true" /><span class="clipboard">@((MarkupString)RenderWbr(Note.SourceData.Question))</span></div>
+    <div class="expression @(HasCorpusQuestion ? "overridden" : "")"><AudioPlayButton Audio="@(HasCorpusQuestion ? null : Note.PreferredAudio)" IsAudioOfTheShownNote="true" /><span class="clipboard">@((MarkupString)Note.SourceData.Question)</span></div>
     <div class="reading">@((MarkupString)Note.Reading)</div>
 </div>
 
 @code {
     [Parameter, EditorRequired] public SentenceNote Note { get; set; } = null!;
-    [Parameter, EditorRequired] public JapaneseConfig Config { get; set; } = null!;
 
     bool HasCorpusQuestion => Note.CorpusQuestion is not "";
-
-    string RenderWbr(string question) =>
-        Config.ShowSentenceBreakdownInEditMode.Value
-            ? question.Replace(SentenceQuestionField.WordBreakTag, "<span class='wbr_tag'>&lt;wbr&gt;</span>")
-            : question;
 }

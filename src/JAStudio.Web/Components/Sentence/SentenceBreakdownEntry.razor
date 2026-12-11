@@ -1,11 +1,9 @@
-@using JAStudio.Core.Configuration
 @using JAStudio.Core.UI.Web.Sentence
 @using JAStudio.Core.ViewModels.KanjiList
 @using JAStudio.Web
 
 <li class="sentenceVocabEntry depth1 word_priority_very_high @Match.MetaTagsString">
     <div class="sentenceVocabEntryDiv">
-        <SentenceInvalidForDisplay Match="Match" Settings="Settings" />
         <AudioPlayButton Audio="Match.VocabMatch?.Vocab.PreferredAudio" />
         @if(Match.VocabMatch != null)
         {
@@ -17,9 +15,9 @@
         {
             <span class="vocabQuestion clipboard">@Match.ParsedForm</span>
         }
-        @if(Match.DisplayVocabForm)
+        @if(Match.FormShownBesideTheWord is {} formShownBesideTheWord)
         {
-            <span class="vocabHitForm clipboard">@Match.VocabForm</span>
+            <span class="vocabHitForm clipboard">@formShownBesideTheWord</span>
         }
         @if(Match.DisplayReadings)
         {
@@ -44,6 +42,5 @@
 
 @code {
     [Parameter, EditorRequired] public MatchViewModel Match { get; set; } = null!;
-    [Parameter, EditorRequired] public Settings Settings { get; set; } = null!;
     [Parameter, EditorRequired] public SentenceKanjiListViewModel KanjiListViewModelFactory { get; set; } = null!;
 }

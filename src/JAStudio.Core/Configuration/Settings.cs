@@ -1,4 +1,5 @@
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
+using JAStudio.Core.UI.Web.Sentence;
 
 namespace JAStudio.Core.Configuration;
 
@@ -11,7 +12,11 @@ public class Settings
 
    public bool HideAllCompounds() => _config.HideAllCompounds.Value;
 
-   public bool ShowBreakdownInEditMode() => _config.ShowSentenceBreakdownInEditMode.Value;
+   /// <summary>
+   /// The mode a sentence's page in the workspace shows its breakdown in, as configured now: edit mode while it's on, else for reading. The sentence<br/>
+   /// card in Anki's reviewer has no edit mode: it always shows its breakdown for reading.
+   /// </summary>
+   public BreakdownMode SentencePageBreakdownMode() => _config.ShowSentenceBreakdownInEditMode.Value ? BreakdownMode.Edit : BreakdownMode.Reading;
 
    public bool LogWhenFlushingNotes() => _config.LogWhenFlushingNotes.Value;
 

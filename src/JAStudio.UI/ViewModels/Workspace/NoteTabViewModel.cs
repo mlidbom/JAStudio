@@ -185,15 +185,37 @@ partial class NoteTabViewModel : ObservableObject, IDisposable, INotePageHost
    const string PlayTheAudioAgainKeyGesture = "r";
 
    /// <summary>
+   /// The key that switches a sentence's page in and out of showing its breakdown in edit mode (<see cref="JapaneseConfig.ShowSentenceBreakdownInEditMode"/>).<br/>
+   /// It's no note view shortcut (<see cref="NoteViewShortcuts"/>): Anki binds those in its reviewer and previewer too, whose sentence card has no edit mode.
+   /// </summary>
+   const string SwitchEditModeKeyGesture = "k";
+
+   /// <summary>
    /// Does what <paramref name="keyGesture"/>, pressed on the page, does: r plays the shown note's audio again (<see cref="PlayTheShownNotesAudioAgain"/>),<br/>
-   /// and any other key runs the note view shortcut bound to it, if any, on the note on the page.
+   /// k switches a sentence's page in and out of edit mode, and any other key runs the note view shortcut bound to it, if any, on the note on the page.
    /// </summary>
    public void KeyPressed(string keyGesture)
    {
-      if(keyGesture == PlayTheAudioAgainKeyGesture)
-         PlayTheShownNotesAudioAgain();
-      else
-         _noteViewShortcuts.BoundTo(keyGesture)?.Run(TheShownNote());
+      switch(keyGesture)
+      {
+         case PlayTheAudioAgainKeyGesture:
+            PlayTheShownNotesAudioAgain();
+            break;
+         case SwitchEditModeKeyGesture:
+            SwitchEditMode();
+            break;
+         default:
+            _noteViewShortcuts.BoundTo(keyGesture)?.Run(TheShownNote());
+            break;
+      }
+
+      return;
+
+      void SwitchEditMode()
+      {
+         var editMode = _services.CoreApp.Config.ShowSentenceBreakdownInEditMode;
+         editMode.Value = !editMode.Value;
+      }
    }
 
    /// <summary>The right-click menu for the note on the page: the same one Anki shows for it.</summary>

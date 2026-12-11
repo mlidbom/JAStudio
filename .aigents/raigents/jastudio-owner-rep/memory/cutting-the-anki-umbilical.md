@@ -1,6 +1,6 @@
 ---
 name: cutting-the-anki-umbilical
-description: "Magnus 2026-12-11 (f59dd632f6594208abde8aab4ae4fe44): Anki is an optional studying add-on, nothing talks to it but the Sync; survey of the 15 paths that still do, plan proposed, waiting for his go"
+description: "Magnus 2026-12-11 (f59dd632f6594208abde8aab4ae4fe44): Anki is an optional studying add-on, nothing talks to it but the Sync; plan agreed, haigent anki-optional at work since 15:56, reports to me"
 metadata:
   node_type: memory
   type: project
@@ -43,3 +43,6 @@ touches only JAStudio. No tombstones.
 Sync's study-note data; delete-with-Anki-note refuses up front without Anki; headless starts without a profile; the
 UI-thread boundary with "Anki isn't running" as a message, not "state can't be trusted". Suspend and Anki tags keep
 needing Anki (his call, asked).
+
+**Started 2026-12-11 15:56:** haigent `anki-optional` (`aigent:54bc906602874b79b14a4c320e356172`), worktree
+`C:\Dev\JAStudio.worktrees\anki-optional`, with the whole plan above; it reports to me, I report on the topic.

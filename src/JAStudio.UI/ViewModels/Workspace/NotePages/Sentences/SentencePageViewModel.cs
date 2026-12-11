@@ -41,7 +41,8 @@ sealed partial class SentencePageViewModel : NotePageViewModel
       _sentence = sentence.Reference();
       var settings = services.Resolve<Settings>();
       var media = services.Resolve<MediaFileIndex>();
-      var isInEditMode = settings.ShowBreakdownInEditMode();
+      var breakdownMode = settings.SentencePageBreakdownMode();
+      var isInEditMode = breakdownMode is BreakdownMode.Edit;
       var hasACorpusQuestion = sentence.CorpusQuestion is not "";
 
       ScreenshotFiles = [.. sentence.AllScreenshots.Select(it => media.TryGetByOriginalFileName(it.FileName)?.FilePath).OfType<string>()];
@@ -54,9 +55,9 @@ sealed partial class SentencePageViewModel : NotePageViewModel
       SourceComments = sentence.SourceData.Comments is not "" ? sentence.SourceData.Comments : null;
       ViewToggles = SentenceViewToggleViewModel.TheOnesOnIn(services.CoreApp.Config);
 
-      var breakdown = new SentenceViewModel(sentence, settings, services.CoreApp.Collection.Vocab);
+      var breakdown = new SentenceViewModel(sentence, settings, services.CoreApp.Collection.Vocab, breakdownMode);
       var kanjiLists = services.Resolve<SentenceKanjiListViewModel>();
-      var entryOf = breakdown.DisplayedMatches.ToDictionary(it => it, it => new BreakdownEntryViewModel(it, settings, kanjiLists));
+      var entryOf = breakdown.DisplayedMatches.ToDictionary(it => it, it => new BreakdownEntryViewModel(it, kanjiLists));
       Entries = [.. breakdown.DisplayedMatches.Select(it => entryOf[it])];
       TokenTables = isInEditMode ? TokenTableViewModel.Of(breakdown.Analysis.Analysis) : [];
 
@@ -66,7 +67,7 @@ sealed partial class SentencePageViewModel : NotePageViewModel
          ParsingCase = new SentenceParsingCaseViewModel(sentence, comparison, services);
          ShowsTheExpectedBesideTheBreakdown = !comparison.ParsesAsExpected && !isInEditMode && services.CoreApp.Config.ShowWhatAParsingCaseExpectsBesideTheBreakdown.Value;
          if(ShowsTheExpectedBesideTheBreakdown)
-            RowsBesideTheExpected = [.. BreakdownBesideTheExpected.Of(breakdown.Analysis.MatchesDisplayedOutsideEditMode, parsingCase.Expected.BreakdownUnder(settings.BreakdownParsingOptions()))
+            RowsBesideTheExpected = [.. BreakdownBesideTheExpected.Of(breakdown.DisplayedMatches, parsingCase.Expected.BreakdownUnder(settings.BreakdownParsingOptions()))
                                                                   .Rows
                                                                   .Select(RowBesideTheExpected)];
       }

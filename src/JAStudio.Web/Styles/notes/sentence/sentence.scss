@@ -13,7 +13,6 @@
         color: color-mix(in lch, var(--colorTextCard), black 20%);
         white-space: pre-line;
         &.overridden { font-size: 130%; }
-        .wbr_tag { color: var(--colorTextBold); }
     }
 
     .comments {
@@ -48,26 +47,6 @@
         }
     }
 
-    .tokens.page_section {
-        text-align: left;
-        table {
-            td {
-                &.custom_token_class{
-                    font-weight: bold;
-                    color: var(--colorTextItalic);
-                }
-            }
-            .japanese {
-                font-size: 140%;
-                color: var(--colorTextGreen);
-                white-space: nowrap;
-            }
-
-            tbody tr:nth-child(odd) { background-color: var(--colorBgOffset1); }
-            tbody tr:nth-child(even) { background-color: color-mix(in lch, var(--colorBgOffset1), var(--colorBgCard) 50%); }
-        }
-    }
-
     .view_settings {
         .toggle {
             margin-right: 0.5em;
@@ -78,7 +57,6 @@
             &.show_compound_parts_in_sentence_breakdown,
             &.hide_compositionally_transparent_compounds {color: var(--colorTextGreen)}
 
-            &.show_sentence_breakdown_in_edit_mode,
             &.hide_all_compounds { color: var(--colorTextWarningRed);}
 
             &.automatically_yield_last_token_in_suru_verb_compounds_to_overlapping_compound,
@@ -114,25 +92,6 @@
             .vocabAnswer { color: var(--colorTextMeaning); }
 
             &.highlighted .vocabQuestion { color: var(--colorTextBold); }
-
-            .incorrect_reason, .hiding_reason, .not_shown_reason {font-size: 80%;}
-            .incorrect_reason { color: var(--colorTextWarningRed);}
-
-            .incorrect_reason .configured, .hiding_reason .configured {
-                text-decoration: underline;
-                font-weight: bold;
-            }
-
-            &.secondary_match {
-                &, & .vocab_tag { background-color: color-mix(in lch, var(--colorBgOffset1), white 30%);}
-            }
-            &.shadowed {
-                &, & .vocab_tag {background-color: color-mix(in lch, var(--colorBgOffset1), white 15%);}
-            }
-
-            &.configured_hidden, &.configured_incorrect_match {
-                border: solid;
-                border-color: var(--colorTextBold); }
 
             &.compound_part {
                 &, & .vocab_tag {background-color: color-mix(in lch, var(--colorBgOffset1), black 6%);}

@@ -123,8 +123,10 @@ Built 2026-11-13, as step 3 of [increment 10](#increments).
   `NotePagePresenter`, which scrolls it, and the card page in the `NativeWebView`, or as an image in the headless
   JAStudio. Which view shows which page model is the application's data template for it, in `App.axaml`.
 - **The page is built from the same view models in Core as the card's** (`SentenceViewModel`, `MatchViewModel`,
-  `CompoundPartViewModel`, and now `SentenceViewToggleViewModel` and `TokenTableViewModel`, which the card's razor
-  components use too), so what the breakdown shows is decided once. A vocab's meta tags are a list
+  `CompoundPartViewModel` and `SentenceViewToggleViewModel`, which the card's razor components use too), so what the
+  breakdown shows is decided once. Each says the `BreakdownMode` it shows the breakdown in: the card always `Reading`,
+  the page `Edit` while the setting for edit mode is on (`Settings.SentencePageBreakdownMode`). The card has had no edit
+  mode since 2026-12-11, so only the page uses `TokenTableViewModel`. A vocab's meta tags are a list
   (`VocabNoteMetaData.MetaTags`), which the card's HTML is made from.
 - **A page shows the note as it was when it was made:** the tab makes it anew when the note or a setting changes, as the
   web view reloads a card's page, keeping the keyboard on it if it had it. A page of another note starts at the top.
@@ -190,7 +192,7 @@ parse to and a person's verdict on the vocab its breakdown displays: see `parsin
 ### What a parsing case's result doesn't depend on
 
 The breakdown a parsing case records and compares is the one a person reads the sentence by
-(`TextAnalysisViewModel.MatchesDisplayedOutsideEditMode`), whether or not the breakdown is shown in edit mode. Until
+(`TextAnalysisViewModel.DisplayedMatches` under `BreakdownMode.Reading`), whether or not the breakdown is shown in edit mode. Until
 2026-11-15 it followed that setting, and every case compared as parsing otherwise while edit mode was on.
 
 ## The right-click menu by what's right-clicked
@@ -405,7 +407,10 @@ Claude's additions, 2026-11-13:
   same thing. [...] if splitting the editing view into its own thing makes things simpler and/or cleaner, that is A-OK."
   Nor need they look alike. So how the sentence parsed is a view of its own, built on the analysis's own structure, and
   the page is to become a reading view only. The Blazor card keeps its edit mode, for the reviewer, until it goes; "if
-  edit mode in blazor gets in your way at all, rip it out."
+  edit mode in blazor gets in your way at all, rip it out." *It went 2026-12-11 (Magnus: "Do go ahead and remove the
+  obsolete functionality from the anki page though"): the card in Anki's reviewer is for reading the sentence while
+  studying. The page keeps its edit mode until the Parsing tab can take over: "The parsing tab is not yet anywhere good
+  enough to take over."*
 - **It's a Parsing tab in the sentence's editor section**, the right-hand pane, beside its fields, so that the page and
   how it parsed show side by side. It's a view of its own, easy to move to another host.
 - **The reasons are the matching's own strings for now,** such as `forbids::shadowed_by:とする`: programming-language-ish
@@ -444,6 +449,9 @@ First version, 2026-11-13.
   keyboard is outside the page. Ctrl+M opens the match-condition window of the vocab the shown tab shows.
   Single-key shortcuts deliberately aren't window key bindings, because they would fire while typing in the
   editors to come.
+- **K switches a sentence's page in and out of edit mode** (the setting `ShowSentenceBreakdownInEditMode`). The tab
+  handles it itself, as it does R (`NoteTabViewModel.KeyPressed`): the card in Anki's reviewer has had no edit mode since
+  2026-12-11, so K is no longer a note view shortcut that Anki binds.
 - **R plays the shown note's audio again,** as in Anki's reviewer, on a page in Avalonia: a sentence's, for now. The tab
   handles it itself, ahead of the note view shortcuts (`NoteTabViewModel.KeyPressed`), since Anki binds those in its
   reviewer and previewer too, where R already plays the audio again. On a card's page, such as a vocab's, it does
