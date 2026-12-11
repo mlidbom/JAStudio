@@ -25,15 +25,13 @@ public static class VocabCommands
    public static readonly NoteChangingCommand<VocabNote> AutogenerateCompoundParts = new("autogenerateCompoundParts", "Autogenerate compounds", it => it.CompoundParts.AutoGenerate());
 
    /// <summary>
-   /// Adds the synonym, and the synonym's synonyms, to the vocab's synonyms, and the vocab's synonyms to the synonym's. The synonym is named as a vocab's<br/>
-   /// question is (<see cref="WordReference.FromDisambiguationNameOrNone"/>).
+   /// Adds the synonym, and the synonym's synonyms, to the vocab's synonyms, and the vocab's synonyms to the synonym's. The synonym is named by its<br/>
+   /// <see cref="WordReference.DisambiguationName"/>.
    /// </summary>
    public static readonly NoteChangingCommandTakingAText<VocabNote> AddSynonymsTransitivelyOneLevel =
       new("addSynonymsTransitivelyOneLevel", "Synonyms transitively one level", "the synonym",
           (it, synonym) => it.RelatedNotes.Synonyms.AddTransitivelyOneLevel(WordReference.FromDisambiguationName(synonym)),
-          (_, synonym) => WordReference.FromDisambiguationNameOrNone(synonym) is null
-                             ? $"'{synonym}' can't name a vocab: a vocab's name is its text, followed by '{VocabNoteQuestion.DisambiguationMarker}' and its disambiguation if it has one."
-                             : null);
+          (_, synonym) => WordReference.WhyItCannotBeADisambiguationName(synonym));
 
    /// <summary>A copy of the vocab, with one of its forms as its question, or the vocab that has that question already (<see cref="VocabCloner.CloneToForm"/>).</summary>
    public static readonly VocabCreatingCommandTakingAText CloneToForm =

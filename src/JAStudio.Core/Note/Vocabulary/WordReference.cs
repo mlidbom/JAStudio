@@ -60,7 +60,7 @@ public sealed record WordReference
    /// can't be one, as text a person selected in a note can be: empty, starting with the <see cref="VocabNoteQuestion.DisambiguationMarker"/>,<br/>
    /// or holding it more than once.
    /// </summary>
-   public static WordReference? FromDisambiguationNameOrNone(string text) => CanBeADisambiguationName(text) ? FromDisambiguationName(text) : null;
+   public static WordReference? FromDisambiguationNameOrNone(string text) => WhyItCannotBeADisambiguationName(text) is null ? FromDisambiguationName(text) : null;
 
    /// <summary>
    /// The words <paramref name="disambiguationNames"/> name (<see cref="FromDisambiguationNameOrNone"/>), leaving out text that names none, as <c>:</c><br/>
@@ -80,13 +80,15 @@ public sealed record WordReference
    internal WordReferenceDto ToDto() => new() { Text = Text, Disambiguation = Disambiguation };
 
    /// <summary>
-   /// Whether <paramref name="text"/> can be a <see cref="DisambiguationName"/>: it starts with a word's text, and holds the<br/>
-   /// <see cref="VocabNoteQuestion.DisambiguationMarker"/> at most once.
+   /// Why <paramref name="text"/> can't be a <see cref="DisambiguationName"/>, as text a person selected in a note can't: a name starts with a word's<br/>
+   /// text, and holds the <see cref="VocabNoteQuestion.DisambiguationMarker"/> at most once. Null when it can.
    /// </summary>
-   static bool CanBeADisambiguationName(string text)
+   public static string? WhyItCannotBeADisambiguationName(string text)
    {
       var parts = text.Split(VocabNoteQuestion.DisambiguationMarker);
-      return parts.Length <= 2 && parts[0] != string.Empty;
+      return parts.Length > 2 ? $"'{text}' has more than one '{VocabNoteQuestion.DisambiguationMarker}', which separates a word's text from its disambiguation."
+             : parts[0] == string.Empty ? $"'{text}' doesn't start with a word's text, as a word's name does."
+             : null;
    }
 
    static void AssertHasNoDisambiguationMarker(string text) =>

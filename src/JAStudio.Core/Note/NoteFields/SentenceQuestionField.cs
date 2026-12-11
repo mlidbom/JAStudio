@@ -16,11 +16,30 @@ public class SentenceQuestionField
 
    public SentenceQuestionField(SentenceNote sentence) => _sentence = sentence;
 
-   string SentenceQuestionFieldRawValue() => _sentence.CorpusQuestion is not "" ? _sentence.CorpusQuestion : _sentence.SourceData.Question;
+   /// <summary>
+   /// The question as the sentence stores it, markup and <see cref="WordBreakTag"/>s included: its <see cref="SentenceNote.CorpusQuestion"/>, or its<br/>
+   /// source's question while it has none.
+   /// </summary>
+   string AsStored() => _sentence.CorpusQuestion is not "" ? _sentence.CorpusQuestion : _sentence.SourceData.Question;
+
+   /// <summary>
+   /// Stores <paramref name="question"/> where <see cref="AsStored"/> reads it from: as the sentence's <see cref="SentenceNote.CorpusQuestion"/>, or as its<br/>
+   /// source's question while it has none.
+   /// </summary>
+   void Store(string question)
+   {
+      if(_sentence.CorpusQuestion is not "")
+      {
+         _sentence.SetCorpusQuestion(question);
+      } else
+      {
+         _sentence.SourceData.SetQuestion(question);
+      }
+   }
 
    public string WithInvisibleSpace() =>
       StringExtensions.StripHtmlMarkup(
-         SentenceQuestionFieldRawValue().ReplaceOrdinal(WordBreakTag, StringExtensions.InvisibleSpace.ToString()));
+         AsStored().ReplaceOrdinal(WordBreakTag, StringExtensions.InvisibleSpace.ToString()));
 
    public string WithoutInvisibleSpace() => WithInvisibleSpace().ReplaceOrdinal(StringExtensions.InvisibleSpace.ToString(), string.Empty);
 
@@ -34,17 +53,8 @@ public class SentenceQuestionField
       var whyItCannot = WhyItCannotBeSplitWithAWordBreakTagAt(section);
       Contract.Argument.Assert(whyItCannot is null, () => $"{whyItCannot}");
 
-      var rawValue = SentenceQuestionFieldRawValue();
       var newSection = $"{section[0]}{WordBreakTag}{section.Substring(1)}";
-      var newValue = rawValue.ReplaceOrdinal(section, newSection);
-
-      if(_sentence.CorpusQuestion is not "")
-      {
-         _sentence.SetCorpusQuestion(newValue);
-      } else
-      {
-         _sentence.SourceData.SetQuestion(newValue);
-      }
+      Store(AsStored().ReplaceOrdinal(section, newSection));
    }
 
    /// <summary>
@@ -54,6 +64,6 @@ public class SentenceQuestionField
    /// </summary>
    public string? WhyItCannotBeSplitWithAWordBreakTagAt(string section) =>
       section.Length < 2 ? $"'{section}' has fewer than two characters: the word-break tag goes after its first."
-      : !SentenceQuestionFieldRawValue().ContainsOrdinal(section) ? $"The question doesn't hold '{section}'."
+      : !AsStored().ContainsOrdinal(section) ? $"The question doesn't hold '{section}'."
       : null;
 }
