@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using Avalonia;
 using Avalonia.Controls;
@@ -10,7 +11,9 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using JAStudio.Core;
 using JAStudio.Core.Specifications;
+using JAStudio.Core.Specifications.Fixtures.TextToSpeech;
 using JAStudio.Core.TaskRunners;
+using JAStudio.TextToSpeech;
 using JAStudio.UI.Utils;
 
 namespace JAStudio.UI.Views.Specifications;
@@ -48,6 +51,16 @@ public abstract class SpecificationOpeningWindows() : SpecificationStartingWithA
    readonly List<Window> _openedWindows = [];
 
    protected TemporaryServiceLocator Services => GetService<TemporaryServiceLocator>();
+
+   /// <summary>The one tts-provider of the specification's JAStudio, which the TTS dialogs speak with.</summary>
+   protected FakeTextToSpeechProvider TheFakeTextToSpeechProvider => GetService<FakeTextToSpeechProvider>();
+
+   /// <summary>
+   /// Saves <paramref name="voices"/> as the chosen voices, in order, the first the default, in the text-to-speech settings, as the dialog for choosing<br/>
+   /// them does: the TTS dialogs opened from then on offer them.
+   /// </summary>
+   protected void ChooseTheVoices(params TextToSpeechVoice[] voices) =>
+      new TextToSpeechSettings().WithChosenVoices([..voices.Select(ChosenVoice.Of)]).WriteTo(GetService<IEnvironmentPaths>().TextToSpeechSettingsFile);
 
    /// <summary>Opens a window on the UI thread with <paramref name="open"/>, as the application does, and closes it when the specification ends.</summary>
    protected TWindow Open<TWindow>(Func<TWindow> open) where TWindow : Window

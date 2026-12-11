@@ -49,13 +49,23 @@ public class When_rendering_a_window : McpServerSpecification
       [XF] public void it_gives_an_image() => _result.Content.OfType<ImageContentBlock>().Count().Must().Be(1);
    }
 
+   public class named_text_to_speech_voices : When_rendering_a_window
+   {
+      readonly CallToolResult _result;
+
+      public named_text_to_speech_voices() => _result = RenderWindow("Text-to-speech voices");
+
+      [XF] public void the_tool_call_succeeds() => _result.IsError.Must().NotBe(true);
+      [XF] public void it_gives_an_image() => _result.Content.OfType<ImageContentBlock>().Count().Must().Be(1);
+   }
+
    public class named_as_no_window_is : When_rendering_a_window
    {
       readonly CallToolResult _result;
 
-      public named_as_no_window_is() => _result = RenderWindow("Text-to-speech voices");
+      public named_as_no_window_is() => _result = RenderWindow("Text-to-speech audio");
 
       [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
-      [XF] public void the_error_names_the_windows_there_are() => TextOf(_result).Must().Contain("The windows are: \"Options\", \"Readings mappings\", \"Import profiles\"");
+      [XF] public void the_error_names_the_windows_there_are() => TextOf(_result).Must().Contain("The windows are: \"Options\", \"Readings mappings\", \"Text-to-speech voices\"");
    }
 }

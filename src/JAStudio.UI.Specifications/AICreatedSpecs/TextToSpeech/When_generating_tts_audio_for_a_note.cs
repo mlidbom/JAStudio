@@ -9,6 +9,7 @@ using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.TestUtils;
+using JAStudio.Core.Specifications.Fixtures.TextToSpeech;
 using JAStudio.TextToSpeech;
 using VoiceGender = JAStudio.Core.Note.Media.VoiceGender;
 using JAStudio.UI.ViewModels.TextToSpeech;
@@ -27,7 +28,7 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs.TextToSpeech;
 /// </remarks>
 public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly FakeTextToSpeechProvider _provider = new();
+   readonly FakeTextToSpeechProvider _provider;
    readonly RecordingAudioPlayer _player = new();
    readonly INoteReference<SentenceNote> _sentenceReference;
    SentenceNote Sentence => _sentenceReference.Current;
@@ -35,6 +36,7 @@ public class When_generating_tts_audio_for_a_note : SpecificationUsingAWorkspace
 
    public When_generating_tts_audio_for_a_note()
    {
+      _provider = GetService<FakeTextToSpeechProvider>();
       _sentenceReference = CreateTestSentence("家に帰る", "Go home").Reference();
       _dialog = DialogOffering(_provider.Steady, _provider.Varying);
       _dialog.GenerateWithTheDefaultVoice();

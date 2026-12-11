@@ -56,12 +56,6 @@ public sealed class TextToSpeechSettings
    /// <summary>These settings, with <paramref name="chosenVoices"/> as the <see cref="ChosenVoices"/>.</summary>
    public TextToSpeechSettings WithChosenVoices(IReadOnlyList<ChosenVoice> chosenVoices) => new() { Azure = Azure, Google = Google, ChosenVoices = chosenVoices };
 
-   /// <summary>The <see cref="HttpClient"/> JAStudio calls the tts-providers through. One for the whole process, as <see cref="HttpClient"/> is meant to be used.</summary>
-   static readonly HttpClient TheProvidersHttp = new();
-
-   /// <summary>A tts-provider for each of the services these settings have a key for, calling it through the process's one client for them.</summary>
-   public IReadOnlyList<ITextToSpeechProvider> ProvidersWithKeys() => ProvidersWithKeys(TheProvidersHttp);
-
    /// <summary>A tts-provider for each of the services these settings have a key for, calling it through <paramref name="http"/>.</summary>
    public IReadOnlyList<ITextToSpeechProvider> ProvidersWithKeys(HttpClient http) =>
    [

@@ -1,3 +1,4 @@
+using System;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Tessaging.TessageBus;
@@ -14,15 +15,17 @@ using JAStudio.Core.TestUtils;
 namespace JAStudio.Core;
 
 /// <summary>
-/// The specifications' environment, in the folders <see cref="TestEnvironmentPaths"/> made, with its notes kept as <see cref="NotesKept"/> says, and<br/>
-/// a UI thread of its own (<see cref="IUIThreadDispatcher"/>).
+/// The specifications' environment, in the folders <see cref="TestEnvironmentPaths"/> made, with its notes kept as <see cref="NotesKept"/> says,<br/>
+/// a UI thread of its own (<see cref="IUIThreadDispatcher"/>), and the services of the sprojs Core doesn't reference, as the specifications register them.
 /// </summary>
-class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, NotesKept notesKept, IUIThreadDispatcher uiThread) : IEnvironmentSpecificDependenciesRegistrar
+class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, NotesKept notesKept, IUIThreadDispatcher uiThread, Action<IComponentRegistrar> registerTheServicesCoreDoesntKnow)
+   : IEnvironmentSpecificDependenciesRegistrar
 {
    readonly TeventsObserved _teventsObserved = new();
    readonly TestEnvironmentPaths _paths = paths;
    readonly NotesKept _notesKept = notesKept;
    readonly IUIThreadDispatcher _uiThread = uiThread;
+   readonly Action<IComponentRegistrar> _registerTheServicesCoreDoesntKnow = registerTheServicesCoreDoesntKnow;
 
    public void WireEnvironmentSpecificServices(IComponentRegistrar registrar)
    {
@@ -48,6 +51,7 @@ class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, N
          Singleton.For<IReadingsMappingsSource>().Instance(new TestReadingsMappingsSource()),
          Singleton.For<TeventsObserved>().Instance(_teventsObserved)
       );
+      _registerTheServicesCoreDoesntKnow(registrar);
    }
 
    public void DeclareWhereTheNotesAreKept(MemoryImageStateStoreBuilder store)

@@ -20,10 +20,15 @@
 
    <ItemGroup>
       <None Include="AICreatedSpecs\Importing\RawNoteMedia\**" CopyToOutputDirectory="PreserveNewest" />
+      <!-- The fake tts-provider's speech, made by dev_scripts/generate-mp3-fixtures.cs, copied to the output folder of each specifications sproj. -->
+      <None Include="Fixtures\TextToSpeech\FakeSpeech\**" CopyToOutputDirectory="PreserveNewest" />
    </ItemGroup>
 
    <ItemGroup>
       <ProjectReference Include="..\JAStudio.Anki\JAStudio.Anki.csproj" />
+      <!-- For the services the specifications register that Core doesn't know: the fake tts-provider and no audio output. -->
+      <ProjectReference Include="..\JAStudio.Audio\JAStudio.Audio.csproj" />
+      <ProjectReference Include="..\JAStudio.TextToSpeech\JAStudio.TextToSpeech.csproj" />
       <ProjectReference Include="..\JAStudio.Core\JAStudio.Core.csproj" />
       <ProjectReference Include="..\JAStudio.SourceCheckouts\JAStudio.SourceCheckouts.csproj" />
    </ItemGroup>

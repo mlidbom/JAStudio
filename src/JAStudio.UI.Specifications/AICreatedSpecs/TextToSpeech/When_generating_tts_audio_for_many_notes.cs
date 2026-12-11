@@ -6,6 +6,7 @@ using Compze.xUnitBDD;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
+using JAStudio.Core.Specifications.Fixtures.TextToSpeech;
 using JAStudio.UI.ViewModels.TextToSpeech;
 
 // ReSharper disable InconsistentNaming
@@ -18,7 +19,7 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs.TextToSpeech;
 /// </summary>
 public class When_generating_tts_audio_for_many_notes : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly FakeTextToSpeechProvider _provider = new();
+   readonly FakeTextToSpeechProvider _provider;
    readonly RecordingAudioPlayer _player = new();
    readonly INoteReference<SentenceNote>[] _sentenceReferences;
    SentenceNote[] _sentences => [.. _sentenceReferences.Select(it => it.Current)];
@@ -26,6 +27,7 @@ public class When_generating_tts_audio_for_many_notes : SpecificationUsingAWorks
 
    public When_generating_tts_audio_for_many_notes()
    {
+      _provider = GetService<FakeTextToSpeechProvider>();
       _sentenceReferences = [CreateTestSentence("家に帰る", "Go home").Reference(), CreateTestSentence("明日学校に行く", "I'll go to school tomorrow").Reference(), CreateTestSentence("何でもない", "It's nothing").Reference()];
       _dialog = new BatchTextToSpeechDialogViewModel(_sentences, [_provider.Steady, _provider.Varying], _player, GetService<TemporaryServiceLocator>());
    }

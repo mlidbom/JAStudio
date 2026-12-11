@@ -54,7 +54,7 @@ public static class CollectionFactory
       readonly TestEnvironmentPaths _paths = new();
       readonly CoreAppHost _coreAppHost;
 
-      internal AppScope(NotesKept notesKept, IUIThreadDispatcher? uiThread) => _coreAppHost = AppBootstrapper.StartForTests(_paths, notesKept, uiThread);
+      internal AppScope(NotesKept notesKept, IUIThreadDispatcher? uiThread) => _coreAppHost = AppBootstrapper.StartForTests(_paths, TheServicesCoreDoesntKnow.RegisterIn, notesKept, uiThread);
 
       public CoreApp CoreApp => _coreAppHost.CoreApp;
 

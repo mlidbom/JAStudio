@@ -2,6 +2,7 @@ using System.Linq;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.TaskRunners;
+using JAStudio.Core.Specifications.Fixtures.TextToSpeech;
 using JAStudio.TextToSpeech;
 using JAStudio.UI.ViewModels.TextToSpeech;
 
@@ -15,12 +16,13 @@ namespace JAStudio.UI.Specifications.AICreatedSpecs.TextToSpeech;
 /// </summary>
 public class When_choosing_the_tts_voices : SpecificationUsingAWorkspace, IAIGeneratedSpec
 {
-   readonly FakeTextToSpeechProvider _provider = new();
+   readonly FakeTextToSpeechProvider _provider;
    readonly RecordingAudioPlayer _player = new();
    readonly ChosenVoicesDialogViewModel _dialog;
 
    public When_choosing_the_tts_voices()
    {
+      _provider = GetService<FakeTextToSpeechProvider>();
       var settings = new TextToSpeechSettings().WithChosenVoices([new ChosenVoice("Fake", "ja-JP-Varying", TextToSpeechVoiceGender.Male)]);
       _dialog = new ChosenVoicesDialogViewModel(settings, "text-to-speech.json", [_provider], _player, GetService<IFatalErrorHandler>());
       _dialog.ListTheVoices();

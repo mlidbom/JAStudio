@@ -17,7 +17,7 @@ namespace JAStudio.Audio;
 /// A file that has finished playing keeps its device until the next file plays, or the player is disposed, since disposing a device<br/>
 /// from SoundFlow's notification that playback ended would be from SoundFlow's own audio thread.
 /// </remarks>
-public sealed class SoundFlowAudioPlayer : IAudioPlayer, IDisposable
+public sealed class SoundFlowAudioPlayer : IDisposableAudioPlayer
 {
    FilePlaying? _playing;
 

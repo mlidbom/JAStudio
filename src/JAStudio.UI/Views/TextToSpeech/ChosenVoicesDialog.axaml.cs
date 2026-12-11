@@ -15,7 +15,10 @@ namespace JAStudio.UI.Views.TextToSpeech;
 /// The dialog for choosing the voices the TTS dialogs offer, showing a <see cref="ChosenVoicesDialogViewModel"/>. Saving writes the chosen voices,<br/>
 /// in their order, into the text-to-speech settings file (<see cref="IEnvironmentPaths.TextToSpeechSettingsFile"/>).
 /// </summary>
-/// <remarks>It plays the samples through a <see cref="SoundFlowAudioPlayer"/> of its own, closed with the dialog.</remarks>
+/// <remarks>
+/// It lists the voices of the tts-providers the services make (<see cref="ITextToSpeechProviderFactory"/>), and plays the samples through a player of<br/>
+/// its own on the services' <see cref="IAudioOutput"/>, closed with the dialog.
+/// </remarks>
 partial class ChosenVoicesDialog : Window
 {
    readonly ChosenVoicesDialogViewModel _dialog;
@@ -31,9 +34,10 @@ partial class ChosenVoicesDialog : Window
       _settingsFile = services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile;
       var settings = TextToSpeechSettings.ReadFrom(_settingsFile);
 #pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
-      var player = new SoundFlowAudioPlayer();
+      var player = services.Resolve<IAudioOutput>().OpenAPlayer();
 #pragma warning restore CA2000
-      _dialog = new ChosenVoicesDialogViewModel(settings, _settingsFile, settings.ProvidersWithKeys(), player, services.Resolve<IFatalErrorHandler>());
+      var providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersWithKeysIn(settings);
+      _dialog = new ChosenVoicesDialogViewModel(settings, _settingsFile, providers, player, services.Resolve<IFatalErrorHandler>());
       DataContext = _dialog;
       InitializeComponent();
       Opened += (_, _) => _dialog.ListTheVoices();

@@ -21,7 +21,8 @@ namespace JAStudio.UI.Views.TextToSpeech;
 /// <remarks>
 /// The keys 1 to 9 play attempts 1 to 9, 0 plays the note's TTS audio as it is now, and Enter uses the selected attempt. They do nothing while<br/>
 /// the keyboard is in the text to speak, where they're typed. Using one closes the dialog. Closing it otherwise changes nothing.<br/>
-/// It plays through a <see cref="SoundFlowAudioPlayer"/> of its own, closed with the dialog.
+/// It speaks with the tts-providers the services make (<see cref="ITextToSpeechProviderFactory"/>), and plays through a player of its own on the<br/>
+/// services' <see cref="IAudioOutput"/>, closed with the dialog.
 /// </remarks>
 partial class TextToSpeechDialog : Window
 {
@@ -39,10 +40,10 @@ partial class TextToSpeechDialog : Window
    {
       _services = services;
       var settings = TextToSpeechSettings.ReadFrom(services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile);
-      _providers = settings.ProvidersWithKeys();
+      _providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersWithKeysIn(settings);
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
 #pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
-      var player = new SoundFlowAudioPlayer();
+      var player = services.Resolve<IAudioOutput>().OpenAPlayer();
 #pragma warning restore CA2000
       _forTheNote = new TextToSpeechForANoteViewModel(note, settings.ChosenVoicesOf(_providers), player, services);
       DataContext = _forTheNote;

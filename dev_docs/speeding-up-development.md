@@ -74,8 +74,9 @@ reads: the loop of changing the UI and looking at it, without Magnus.
      changed his workspace.
    - It reads the note types for raw notes from the Anki collection, as JAStudio inside Anki does, for the import
      profiles window.
-   - Not the text-to-speech voices dialog: opening it lists the voices of the services online, with Magnus's keys, and
-     opens an audio player.
+   - Not the text-to-speech voices dialog: opening it listed the voices of the services online, with Magnus's keys, and
+     opened an audio player. *Rendered since 2026-12-11, when the TTS dialogs came to get their tts-providers and audio
+     player from the services: the headless JAStudio has no keys and plays nothing.*
    - It found that opening the options dialog saved the configuration once for each option, and reloaded every open
      workspace page as many times: setting a configuration value to the value it had counted as a change.
 2. **Done (2026-11-09): `render_the_workspace` and `render_card`.** The workspace shows a note's page in a

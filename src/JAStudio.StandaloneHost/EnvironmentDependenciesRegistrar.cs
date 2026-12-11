@@ -4,6 +4,7 @@ using Compze.DependencyInjection.Abstractions;
 using JAStudio.Anki;
 using JAStudio.Anki.AnkisFunctions.OverHttp;
 using JAStudio.Anki.CollectionDatabase;
+using JAStudio.Audio;
 using JAStudio.Core;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Importing.RawNotes;
@@ -11,6 +12,7 @@ using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;
 using JAStudio.Core.TaskRunners;
 using JAStudio.SourceCheckouts;
+using JAStudio.TextToSpeech;
 using JAStudio.UI.Utils;
 
 namespace JAStudio.StandaloneHost;
@@ -42,6 +44,8 @@ sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependencies
          Singleton.For<ISRSTagOperations>().CreatedBy(ISRSTagOperations (StudyNoteIds studyNoteIds, AnkiOverHttp anki) => new AnkiTagOperations(studyNoteIds, anki.Tags)),
          Singleton.For<ISRSStudyNotes>().CreatedBy(ISRSStudyNotes (AnkiCollectionDatabase database, StudyNoteIds studyNoteIds, AnkiOverHttp anki, SRSAvailability ankisAvailability) =>
                                                       new AnkisStudyNotesWhileAnkiCanBeUsed(new AnkiStudyNotes(database, studyNoteIds, anki.Notes, anki.Windows), ankisAvailability)),
-         Singleton.For<IAnkiRawNotes>().CreatedBy(IAnkiRawNotes (AnkiCollectionDatabase database, AnkiOverHttp anki) => new AnkiRawNotes(database, anki.Notes))
+         Singleton.For<IAnkiRawNotes>().CreatedBy(IAnkiRawNotes (AnkiCollectionDatabase database, AnkiOverHttp anki) => new AnkiRawNotes(database, anki.Notes)),
+         Singleton.For<IAudioOutput>().Instance(new SoundFlowAudioOutput()),
+         Singleton.For<ITextToSpeechProviderFactory>().Instance(new TextToSpeechProviderFactory())
       );
 }

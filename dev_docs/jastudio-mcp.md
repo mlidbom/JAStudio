@@ -248,9 +248,11 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
     tags of slice 5 are the next such survey.
 - **The UI, built, in the headless JAStudio only** (`JAStudioMcpServer.StartWithTheHeadlessUI`): in the live JAStudio a
   window opened would open on Magnus's screen, and it has no browser to render pages with. Each tool gives an image.
-  - `render_window` renders one of the main menu's windows, the options, the readings mappings, the import profiles,
-    the shared-conditions or the Studying window, opened as the menu opens it, and closes it again. To drive one,
-    open it from the workspace's main menu.
+  - `render_window` renders one of the main menu's windows, the options, the readings mappings, the text-to-speech
+    voices, the import profiles, the shared-conditions or the Studying window, opened as the menu opens it, and closes it
+    again. To drive one, open it from the workspace's main menu. The headless JAStudio's text-to-speech settings are in
+    its own user files, where there are none, so the voices window lists no voice, and calls no service with Magnus's
+    keys.
   - `render_the_workspace` renders the workspace window as it is, after showing a note in a tab or in the editor, if
     given one, and on the editor's tab asked for, such as a vocab's Matching tab. It keeps its tabs from one call to the
     next, and starts as Magnus last left his workspace.

@@ -24,8 +24,8 @@ namespace JAStudio.UI.Views.TextToSpeech;
 /// <remarks>
 /// Its keys act on the selected note, wherever the keyboard is but in the text to speak and the voice's list: 0 and Space play its TTS audio again,<br/>
 /// P tries the batch's voice on it, 1 to 9 play its attempts, and Enter uses the selected attempt. They're seen before the control with the keyboard sees<br/>
-/// them, so that Space plays rather than selects. Closing the dialog stops the batch. It plays through a <see cref="SoundFlowAudioPlayer"/> of its own,<br/>
-/// closed with the dialog.
+/// them, so that Space plays rather than selects. Closing the dialog stops the batch. It speaks with the tts-providers the services make<br/>
+/// (<see cref="ITextToSpeechProviderFactory"/>), and plays through a player of its own on the services' <see cref="IAudioOutput"/>, closed with the dialog.
 /// </remarks>
 partial class BatchTextToSpeechDialog : Window
 {
@@ -43,10 +43,10 @@ partial class BatchTextToSpeechDialog : Window
    {
       _services = services;
       var settings = TextToSpeechSettings.ReadFrom(services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile);
-      _providers = settings.ProvidersWithKeys();
+      _providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersWithKeysIn(settings);
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
 #pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
-      var player = new SoundFlowAudioPlayer();
+      var player = services.Resolve<IAudioOutput>().OpenAPlayer();
 #pragma warning restore CA2000
       _dialog = new BatchTextToSpeechDialogViewModel(notes, settings.ChosenVoicesOf(_providers), player, services);
       DataContext = _dialog;

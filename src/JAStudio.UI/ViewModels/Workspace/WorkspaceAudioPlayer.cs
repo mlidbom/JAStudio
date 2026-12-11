@@ -10,9 +10,11 @@ namespace JAStudio.UI.ViewModels.Workspace;
 /// </summary>
 /// <remarks>
 /// It's never disposed: it lives as long as the process. It opens no playback device until it first plays a file (<see cref="SoundFlowAudioPlayer"/>).<br/>
-/// It isn't a service of the container since Core, which wires the container, doesn't know <c>JAStudio.Audio</c>.
+/// refactor: The container has the environment's <see cref="IAudioOutput"/> now, <see cref="NoAudioOutput"/> in the headless JAStudio and the specifications.<br/>
+///    The workspace's player could be a service of the container opened on it, which would replace <see cref="PlayNothingFromNowOn"/>, and have the<br/>
+///    specifications of the workspace play nothing, rather than on the computer's default output. It takes giving <see cref="AudioButtonViewModel"/> the player.
 /// </remarks>
-static partial class WorkspaceAudioPlayer
+static class WorkspaceAudioPlayer
 {
    public static IAudioPlayer Instance { get; private set; } = new SoundFlowAudioPlayer();
 
@@ -20,5 +22,5 @@ static partial class WorkspaceAudioPlayer
    /// Has the workspace play no audio from now on, as in the headless JAStudio, which an agent drives on Magnus's computer: a sentence's page plays the<br/>
    /// sentence's audio as it's shown, which would sound out of nowhere.
    /// </summary>
-   internal static void PlayNothingFromNowOn() => Instance = new PlayingNothing();
+   internal static void PlayNothingFromNowOn() => Instance = new NoAudioOutput().OpenAPlayer();
 }
