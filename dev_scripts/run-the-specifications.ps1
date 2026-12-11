@@ -225,6 +225,24 @@ function Write-TheReport($runs) {
    $report
 }
 
+# The failures' messages, grouped by their first line, the commonest first, each with one specification it failed and the start of
+# its stack trace: so that where the report can't be read, as in CI's log, the console still says why, and one cause failing
+# thousands of specifications shows as one group.
+function Write-TheCommonestFailures($failures) {
+   $groups = @($failures | Group-Object { "$($_.Message)".Trim().Split("`n")[0].Trim() } | Sort-Object Count -Descending)
+   Write-Host ''
+   Write-Host "The failures, by their message's first line: $($groups.Count) distinct, the commonest $([math]::Min(5, $groups.Count)) here." -ForegroundColor Red
+   foreach($group in $groups | Select-Object -First 5) {
+      $example = $group.Group[0]
+      Write-Host ''
+      Write-Host "$($group.Count) x $($group.Name)" -ForegroundColor Red
+      Write-Host "   such as $($example.Project): $($example.Name)"
+      $message = @("$($example.Message)".Trim().Split("`n") | Select-Object -Skip 1 -First 10)
+      $stack = @("$($example.StackTrace)".Trim().Split("`n") | Select-Object -First 15)
+      foreach($line in $message + $stack) { Write-Host "   $($line.Trim())" }
+   }
+}
+
 New-Item -ItemType Directory -Force $RunFolder | Out-Null
 if(-not $NoBuild) { Invoke-TheBuild }
 $runs = @(for($number = 1; $number -le $Times; $number++) { Invoke-ARun $number })
@@ -238,6 +256,7 @@ $passed = $failed.Count -eq 0 -and $failedOutsideAnySpecification.Count -eq 0 -a
 Write-Host ''
 if($failedOnes -eq 1) { Write-Host '1 specification failed: see the report.' -ForegroundColor Red }
 elseif($failedOnes -gt 1) { Write-Host "$failedOnes specifications failed: see the report." -ForegroundColor Red }
+if($failed.Count -gt 0) { Write-TheCommonestFailures $failed }
 if($failedOutsideAnySpecification.Count -gt 0) { Write-Host "Failed outside any specification, as when a test host crashed: $($failedOutsideAnySpecification -join ', ')." -ForegroundColor Red }
 if($projectsLeavingNoResults.Count -gt 0) { Write-Host "Left no results: $($projectsLeavingNoResults -join ', ')." -ForegroundColor $(if($missingResultsFail) { 'Red' } else { 'Yellow' }) }
 if($passed) { Write-Host "Every specification passed in $Times run$(if($Times -ne 1) { 's' })." -ForegroundColor Green }
