@@ -18,6 +18,7 @@
         <entry key="src/JAStudio.UI/Views/VocabFlagsDialog.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
         <entry key="src/JAStudio.UI/Views/Workspace/Editors/KanjiEditorSection.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
         <entry key="src/JAStudio.UI/Views/Workspace/Editors/Matching/MatchConditionWindow.axaml" value="src/JAStudio.StandaloneHost/JAStudio.StandaloneHost.csproj" />
+        <entry key="src/JAStudio.UI/Views/Workspace/NotePages/SentencePageView.axaml" value="src/JAStudio.HeadlessHost/JAStudio.HeadlessHost.csproj" />
       </map>
     </option>
   </component>
