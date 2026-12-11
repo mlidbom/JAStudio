@@ -1,4 +1,5 @@
 using System;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Compze.Threading.Tasks;
@@ -30,8 +31,13 @@ sealed class McpClientOverHttp : IAsyncDisposable
 
    /// <summary>
    /// A client connected to the MCP server of a JAStudio at <paramref name="mcpServer"/>. It waits for the server's first answer for as long as<br/>
-   /// connecting may take, without the MCP SDK's separate time limit of 5 seconds on it.
+   /// connecting may take, without the MCP SDK's separate time limit of 5 seconds on it, and for each tool's answer for as long as the tool takes.
    /// </summary>
+   /// <remarks>
+   /// The SDK's transport otherwise makes its own <see cref="HttpClient"/>, which gives up on a request after 100 seconds. A tool that takes longer,<br/>
+   /// such as <c>save_every_note</c>, which writes every note's file and took about 2 minutes on 2026-12-11, then failed in the gateway with no reason<br/>
+   /// given, while the JAStudio went on with it, and the calls after it waited for it to end.
+   /// </remarks>
    /// <remarks>
    /// By default the SDK's client gives the server 5 seconds to answer its first request, <c>server/discover</c>, then takes it for a server of an<br/>
    /// older revision of the protocol, and falls back to that revision's handshake (<see cref="McpClientOptions.DiscoverProbeTimeout"/>). A JAStudio's<br/>
@@ -43,7 +49,7 @@ sealed class McpClientOverHttp : IAsyncDisposable
    public static async Task<McpClientOverHttp> ConnectedToAsync(Uri mcpServer, CancellationToken cancellationToken)
    {
 #pragma warning disable CA2000 //review: The McpClientOverHttp made with it owns it, and disposes it with itself. Should connecting fail, the catch disposes it.
-      var transport = new HttpClientTransport(new HttpClientTransportOptions { Endpoint = mcpServer });
+      var transport = new HttpClientTransport(new HttpClientTransportOptions { Endpoint = mcpServer }, new HttpClient { Timeout = Timeout.InfiniteTimeSpan }, ownsHttpClient: true);
 #pragma warning restore CA2000
       try
       {
