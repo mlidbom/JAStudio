@@ -8,6 +8,7 @@ namespace JAStudio.Core.UI.Web.Sentence;
 public enum BreakdownMode
 {
    /// <summary>The words a person reads the sentence by, each with its vocab's form, its compound parts and its kanji, as the settings for those say.</summary>
+   /// <remarks>review-naming: Reading (Claude, 2026-12-11): "reading" also means a word's kana readings in JAStudio; the enum's name qualifies it.</remarks>
    Reading,
 
    /// <summary>
