@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.SystemCE.ReactiveCE;
 using JAStudio.Core;
 using JAStudio.Core.Studying;
+using JAStudio.Core.TaskRunners;
 
 namespace JAStudio.UI.ViewModels.Studying;
 
@@ -33,9 +33,10 @@ partial class StudyingWindowViewModel : ObservableObject, IDisposable
    {
       var sync = services.Resolve<SRSSync>();
       _ankisWindows = services.SRSWindows;
+      var uiThread = services.Resolve<IUIThreadDispatcher>();
       SyncButton = new SyncButtonViewModel(services);
 
-      _followingTheSyncs = sync.Completed.Subscribe(report => Dispatcher.UIThread.Post(() => Show(report)));
+      _followingTheSyncs = sync.Completed.Subscribe(report => uiThread.PostToUIThread(() => Show(report)));
       if(sync.LastReport is {} lastReport) Show(lastReport);
    }
 

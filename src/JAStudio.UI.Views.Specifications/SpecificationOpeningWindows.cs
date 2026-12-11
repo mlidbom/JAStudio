@@ -10,6 +10,8 @@ using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using JAStudio.Core;
 using JAStudio.Core.Specifications;
+using JAStudio.Core.TaskRunners;
+using JAStudio.UI.Utils;
 
 namespace JAStudio.UI.Views.Specifications;
 
@@ -22,12 +24,22 @@ namespace JAStudio.UI.Views.Specifications;
 /// Every window lives on the one headless UI thread of the process, so everything done with a window is done through <see cref="OnTheUIThread"/>.<br/>
 /// A specification waits for work a window does in the background with <see cref="WaitUntil"/>, off the UI thread, since that work reports back on it.
 /// </remarks>
-public abstract class SpecificationOpeningWindows : SpecificationStartingWithAnEmptyCollection
+public abstract class SpecificationOpeningWindows() : SpecificationStartingWithAnEmptyCollection(uiThread: TheUIThreadsDispatcher)
 {
    static readonly HeadlessUnitTestSession HeadlessSession = HeadlessUnitTestSession.StartNew(typeof(HeadlessUIApp), AvaloniaTestIsolationLevel.PerAssembly);
 
    /// <summary>The headless session's one thread, which every window lives on.</summary>
    static readonly Thread TheUIThread = HeadlessSession.Dispatch(() => Thread.CurrentThread, CancellationToken.None).GetAwaiter().GetResult();
+
+   /// <summary>
+   /// What the JAStudio of each specification posts to as its UI thread: Avalonia's, as in the standalone JAStudio, which is the headless session's<br/>
+   /// thread (<see cref="TheUIThread"/>). The JAStudio's view models then change on the thread their windows live on.
+   /// </summary>
+   /// <remarks>
+   /// It's initialized after <see cref="HeadlessSession"/>, which is started first: the first thread that asks Avalonia for its UI thread becomes it.
+   /// </remarks>
+   static readonly IUIThreadDispatcher TheUIThreadsDispatcher = new AvaloniaUIThreadDispatcher();
+
    static readonly TimeSpan HowLongAWindowMayTake = TimeSpan.FromSeconds(30);
 
    /// <summary>The folder in the output folder that <see cref="Render"/> puts the images of the windows in.</summary>

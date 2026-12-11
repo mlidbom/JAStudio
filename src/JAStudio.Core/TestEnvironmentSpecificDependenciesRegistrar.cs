@@ -13,12 +13,16 @@ using JAStudio.Core.TestUtils;
 
 namespace JAStudio.Core;
 
-/// <summary>The specifications' environment, in the folders <see cref="TestEnvironmentPaths"/> made, with its notes kept as <see cref="NotesKept"/> says.</summary>
-class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, NotesKept notesKept) : IEnvironmentSpecificDependenciesRegistrar
+/// <summary>
+/// The specifications' environment, in the folders <see cref="TestEnvironmentPaths"/> made, with its notes kept as <see cref="NotesKept"/> says, and<br/>
+/// a UI thread of its own (<see cref="IUIThreadDispatcher"/>).
+/// </summary>
+class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, NotesKept notesKept, IUIThreadDispatcher uiThread) : IEnvironmentSpecificDependenciesRegistrar
 {
    readonly TeventsObserved _teventsObserved = new();
    readonly TestEnvironmentPaths _paths = paths;
    readonly NotesKept _notesKept = notesKept;
+   readonly IUIThreadDispatcher _uiThread = uiThread;
 
    public void WireEnvironmentSpecificServices(IComponentRegistrar registrar)
    {
@@ -39,7 +43,7 @@ class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, N
          Singleton.For<IFatalErrorHandler>().Instance(fatalErrorHandler),
          Singleton.For<SRSAvailability>().Instance(pretendAnki.Availability),
          Singleton.For<ISRSWindows>().Instance(new NoSRSWindows()),
-         Singleton.For<IUIThreadDispatcher>().Instance(new NoUIThreadDispatcher()),
+         Singleton.For<IUIThreadDispatcher>().Instance(_uiThread),
          Singleton.For<IConfigDictSource>().CreatedBy((IEnvironmentPaths environmentPaths) => new ConfigurationFile(environmentPaths)),
          Singleton.For<IReadingsMappingsSource>().Instance(new TestReadingsMappingsSource()),
          Singleton.For<TeventsObserved>().Instance(_teventsObserved)

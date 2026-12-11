@@ -18,7 +18,12 @@ using JAStudio.Core.TestUtils;
 namespace JAStudio.Core.Specifications;
 
 #pragma warning disable CA1711 // "Collection" is the domain's word here: JAStudio's collection of notes, as Anki has its own, not a .NET collection (Magnus, 2026-12-09).
-public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded.All, NotesKept notesKept = NotesKept.InMemory) : IDisposable
+/// <summary>
+/// A specification of a JAStudio of its own, whose collection holds the notes <paramref name="data"/> says, kept as <paramref name="notesKept"/> says,<br/>
+/// and which posts to <paramref name="uiThread"/> as its UI thread: by default the specification's own thread, which runs what was posted when it<br/>
+/// waits (<see cref="NoUIThreadDispatcher"/>).
+/// </summary>
+public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded.All, NotesKept notesKept = NotesKept.InMemory, IUIThreadDispatcher? uiThread = null) : IDisposable
 #pragma warning restore CA1711
 {
    /// <summary>
@@ -38,7 +43,7 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
       }
    }
 
-   readonly CollectionFactory.AppScope _appScope = CollectionFactory.InjectCollectionWithSelectData(data, notesKept);
+   readonly CollectionFactory.AppScope _appScope = CollectionFactory.InjectCollectionWithSelectData(data, notesKept, uiThread);
 
    protected TService GetService<TService>() where TService : class => _appScope.CoreApp.Services.Resolve<TService>();
 

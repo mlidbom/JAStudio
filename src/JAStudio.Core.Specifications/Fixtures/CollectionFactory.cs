@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using Compze.Contracts;
+using JAStudio.Core.TaskRunners;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 using JAStudio.Core.TestUtils;
 
@@ -26,16 +27,23 @@ public static class CollectionFactory
 {
    static readonly ConcurrentDictionary<DataNeeded, Lazy<TheSpecificationsCorpus>> Corpora = new();
 
-   public static AppScope InjectCollectionWithSelectData(DataNeeded data, NotesKept notesKept = NotesKept.InMemory)
+   /// <summary>
+   /// A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, holding the notes <paramref name="data"/> says, and<br/>
+   /// posting to <paramref name="uiThread"/> as its UI thread (<see cref="AppBootstrapper.StartForTests"/>).
+   /// </summary>
+   public static AppScope InjectCollectionWithSelectData(DataNeeded data, NotesKept notesKept = NotesKept.InMemory, IUIThreadDispatcher? uiThread = null)
    {
       Contract.Argument.Assert(data == DataNeeded.None || notesKept == NotesKept.InMemory, () => "The specifications' corpus is loaded only into notes kept in memory.");
-      var jastudio = StartAnApp(notesKept);
+      var jastudio = StartAnApp(notesKept, uiThread);
       if(data != DataNeeded.None) TheCorpusWith(data).LoadInto(jastudio.CoreApp);
       return jastudio;
    }
 
-   /// <summary>A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, with no notes.</summary>
-   internal static AppScope StartAnApp(NotesKept notesKept) => new(notesKept);
+   /// <summary>
+   /// A JAStudio of the specifications, its notes kept as <paramref name="notesKept"/> says, with no notes, posting to <paramref name="uiThread"/> as<br/>
+   /// its UI thread (<see cref="AppBootstrapper.StartForTests"/>).
+   /// </summary>
+   internal static AppScope StartAnApp(NotesKept notesKept, IUIThreadDispatcher? uiThread = null) => new(notesKept, uiThread);
 
    static TheSpecificationsCorpus TheCorpusWith(DataNeeded data) =>
       Corpora.GetOrAdd(data, it => new Lazy<TheSpecificationsCorpus>(() => TheSpecificationsCorpus.With(it))).Value;
@@ -46,7 +54,7 @@ public static class CollectionFactory
       readonly TestEnvironmentPaths _paths = new();
       readonly CoreAppHost _coreAppHost;
 
-      internal AppScope(NotesKept notesKept) => _coreAppHost = AppBootstrapper.StartForTests(_paths, notesKept);
+      internal AppScope(NotesKept notesKept, IUIThreadDispatcher? uiThread) => _coreAppHost = AppBootstrapper.StartForTests(_paths, notesKept, uiThread);
 
       public CoreApp CoreApp => _coreAppHost.CoreApp;
 
