@@ -1,6 +1,6 @@
 ---
 name: cutting-the-anki-umbilical
-description: "Magnus 2026-12-11 (f59dd632f6594208abde8aab4ae4fe44): Anki is an optional studying add-on, nothing talks to it but the Sync; plan agreed, haigent anki-optional at work since 15:56, reports to me"
+description: "Anki optional: on main 2026-12-11 (f777b7000), CI green, reported on f59dd632f6594208abde8aab4ae4fe44 with trial steps; follow-up asked of the haigent (fatal names, double logging, comments), then it ends"
 metadata:
   node_type: memory
   type: project
@@ -46,3 +46,11 @@ needing Anki (his call, asked).
 
 **Started 2026-12-11 15:56:** haigent `anki-optional` (`aigent:54bc906602874b79b14a4c320e356172`), worktree
 `C:\Dev\JAStudio.worktrees\anki-optional`, with the whole plan above; it reports to me, I report on the topic.
+
+**16:40, on main** (c76581edf..f777b7000), CI run 48815228303 green, reported on the topic with trial steps for Magnus
+(not tried live: the haigent opened no windows on his desktop). Correction asked: rename `IFatalErrorHandler`,
+`AvaloniaFatalErrorHandler`, `FatalErrorDialog` (review-naming comments), log a failed background task once, and a tagged
+comment at `ui_show_tooltip`/`ui_refresh` (both sides): unused by main, but kept until `unidic` merges main, since
+Magnus's Anki loads the main checkout's add-on (symlink) and his JAStudio ran from worktree_1. Then it merges, checks CI,
+reports and ends. Magnus tagged the topic closed/done at 16:43: post there only if the follow-up changes what he sees. Left: import runs half-done if Anki closes mid-run
+(importing is going away); `When_what_the_UI_thread_does_fails` builds its handler itself.
