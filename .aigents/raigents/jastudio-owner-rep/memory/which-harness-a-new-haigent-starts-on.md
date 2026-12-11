@@ -1,15 +1,22 @@
 ---
 name: which-harness-a-new-haigent-starts-on
-description: "New JAStudio haigents start on Claude, start_aigent's default; since 2026-12-11 they no longer ask machine-manager for a place, but timings, all-core runs, suite loops and corpus rebuilds still ask it first"
+description: "New JAStudio haigents start on Codex since 2026-12-11 19:55, while Claude's usage is out; they don't ask machine-manager for a place, but timings, all-core runs, suite loops and corpus rebuilds still ask it first"
 metadata:
   node_type: memory
   type: feedback
   originSessionId: 4a27d720-7654-4ec8-86f8-0e5668df4fcf
-  modified: 2026-12-11T14:49:22.919Z
+  modified: 2026-12-11T18:56:58.667Z
 ---
 
-New haigents start on Claude, Opus 5.5 xhigh: Peers' `start_aigent` starts them there when no `agentCli` is given.
-Codex is only for trying out the Codex support.
+**Since 2026-12-11 19:55, new haigents start on Codex:** Peers' `start_aigent` with `agentCli: "codex"`. Magnus's word
+for all heads, forwarded by cloyt-owner-rep from topic b46bcf8f17c8456c8d0d5e76ce88b597: "Time to switch to Codex
+haigents right NOW. Claude is running out, both 5 hour limit, in less than 30 minutes, and then for more than a day once
+the current account is out of usage. Meanwhile the codex account just reset again and we have a full week of
+unthrottled usage there..." Claude haigents still at work commit and leave a short handoff in their worktree, so a Codex
+haigent can take over there. This holds for now, while Claude's usage is out; back to Claude when Magnus says so.
+
+Before that, new haigents started on Claude, Opus 5.5 xhigh, start_aigent's default: Magnus, 2026-12-07, found Opus 5.5
+xhigh cheaper and more competent than Astra 6.2 xhigh.
 
 **Since 2026-12-11 15:49, JAStudio haigents start without asking machine-manager** (`aigent:e0ec3d64501c4eb2a4098707b6a66b6a`):
 Magnus asked on topic 0044ac2e699049d0bf9e976c8e1263c6, and its recorder showed them light, about 0.4–0.8 processors with
@@ -18,4 +25,4 @@ it first:** timings, runs spread across all cores, loops of the suite (`-Times N
 me to stop or hold something, I do.
 
 **Why:** the machine was overloaded from 2026-12-09, which made tests flaky; JAStudio's work turned out not to be what
-loaded it. On Claude vs Codex: Magnus, 2026-12-07, found Opus 5.5 xhigh cheaper and more competent than Astra 6.2 xhigh.
+loaded it.
