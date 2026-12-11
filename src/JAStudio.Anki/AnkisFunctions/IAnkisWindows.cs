@@ -21,8 +21,18 @@ public interface IAnkisWindows
    void OpenTheBrowserAndThePreviewerOn(string search);
 
    /// <summary>Shows <paramref name="message"/> in Anki's tooltip for <paramref name="shownFor"/>. The add-on's <c>ui_show_tooltip</c>.</summary>
+   /// <remarks>
+   /// todo: remove it, with the add-on's ui_show_tooltip, once the branch unidic has merged main (jastudio-owner-rep, 2026-12-11). JAStudio on main<br/>
+   /// no longer calls it, since its passing messages show in its workspace: only the specifications of the calls over HTTP do. The JAStudio Magnus<br/>
+   /// runs from worktree_1, on unidic, still calls it, and his Anki loads the add-on from the main checkout.
+   /// </remarks>
    void ShowATooltip(string message, TimeSpan shownFor);
 
    /// <summary>Has Anki's reviewer, previewer and browser draw what they show again, so that it shows the notes as they are now. The add-on's <c>ui_refresh</c>.</summary>
+   /// <remarks>
+   /// todo: remove it, with the add-on's ui_refresh, once the branch unidic has merged main (jastudio-owner-rep, 2026-12-11). JAStudio on main no<br/>
+   /// longer calls it: only the specifications of the calls over HTTP do. The JAStudio Magnus runs from worktree_1, on unidic, may still, and his<br/>
+   /// Anki loads the add-on from the main checkout.
+   /// </remarks>
    void Refresh();
 }
