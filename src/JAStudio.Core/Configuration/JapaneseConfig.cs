@@ -128,7 +128,7 @@ public class JapaneseConfig
       ShowCompoundPartsInSentenceBreakdown = Add(New("show_compound_parts_in_sentence_breakdown", "Show compound parts in sentence breakdown", true, To.Bool));
       ShowKanjiInSentenceBreakdown = Add(New("show_kanji_in_sentence_breakdown", "Show kanji in sentence breakdown", true, To.Bool));
       ShowKanjiMnemonicsInSentenceBreakdown = Add(New("show_kanji_mnemonics_in_sentence_breakdown", "Show kanji mnemonics in sentence breakdown", true, To.Bool));
-      ShowSentenceBreakdownInEditMode = Add(New("show_sentence_breakdown_in_edit_mode", "Show sentence breakdown in edit mode", false, To.Bool));
+      ShowSentenceBreakdownInEditMode = Add(New("show_sentence_breakdown_in_edit_mode", "Show sentence breakdown in edit mode (the workspace's sentence page only)", false, To.Bool));
       AutomaticallyYieldLastTokenInSuruVerbCompoundsToOverlappingCompound = Add(New("automatically_yield_last_token_in_suru_verb_compounds_to_overlapping_compound", "Automatically yield last token in suru verb compounds to overlapping compounds (Ctrl+Shift+Alt+s)", true, To.Bool));
       AutomaticallyYieldLastTokenInPassiveVerbCompoundsToOverlappingCompound = Add(New("automatically_yield_last_token_in_passive_verb_compounds_to_overlapping_compound", "Automatically yield last token in passive verb compounds to overlapping compounds (Ctrl+Shift+Alt+h)", true, To.Bool));
       AutomaticallyYieldLastTokenInCausativeVerbCompoundsToOverlappingCompound = Add(New("automatically_yield_last_token_in_causative_verb_compounds_to_overlapping_compound", "Automatically yield last token in causative verb compounds to overlapping compounds (Ctrl+Shift+Alt+t)", true, To.Bool));

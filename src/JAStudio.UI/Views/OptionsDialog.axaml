@@ -170,7 +170,7 @@
                                 <TextBlock TextWrapping="NoWrap" Text="Automatically yield last token in causative verb compounds to overlapping compounds (Ctrl+Shift+Alt+t)" />
                             </CheckBox>
                             <CheckBox Content="Hide all compounds" IsChecked="{Binding HideAllCompounds}" />
-                            <CheckBox Content="Show sentence breakdown in edit mode" IsChecked="{Binding ShowSentenceBreakdownInEditMode}" />
+                            <CheckBox Content="Show sentence breakdown in edit mode (the workspace's sentence page only)" IsChecked="{Binding ShowSentenceBreakdownInEditMode}" />
                         </StackPanel>
                     </Border>
 
