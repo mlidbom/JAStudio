@@ -113,6 +113,7 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
       {
          Anki.StartItsOwnSync();
          PressSync();
+         WaitUntil(() => ViewModel is { SyncButton.IsSyncing: false, SyncButton.WhyTheSyncDidNotRun.Length: > 0 });
       }
 
       [XF] public void it_says_that_the_sync_cannot_run_since_Anki_is_syncing() => OnTheUIThread(() => ViewModel.SyncButton.WhyTheSyncDidNotRun).Must().Be("The sync can't run now: Anki is syncing.");

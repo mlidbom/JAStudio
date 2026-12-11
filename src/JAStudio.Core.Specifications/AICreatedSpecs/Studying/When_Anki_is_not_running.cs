@@ -6,8 +6,10 @@ using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
+using JAStudio.Core.Note.Tagging;
 using JAStudio.Core.Studying;
 using JAStudio.Core.TestUtils;
+using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming
 
@@ -47,6 +49,41 @@ public class When_Anki_is_not_running : SpecificationStartingWithAnEmptyCollecti
    static readonly object WhatTheSentenceHeldOfItsStudyNoteAtTheLoad = new { HasAStudyNote = true, HasSuspendedCards = true, AnkiTags = new[] { "anki::leech" }.ToList() };
 
    [XF] public void a_sync_cannot_run_and_says_that_Anki_is_not_running() => Sync.WhyItCannotRunNow.Must().Be("Anki isn't running, or has no profile open.");
+
+   [XF] public void unsuspending_the_sentences_cards_fails_saying_that_Anki_is_not_running() =>
+      Invoking(() => TheSentence.UnsuspendAllCards()).Must().Throw<SRSCannotBeUsedNowException>().Which.Why.Must().Be("Anki isn't running, or has no profile open.");
+
+   [XF] public void adding_an_Anki_tag_to_the_sentence_fails_saying_that_Anki_is_not_running() =>
+      Invoking(() => AnkiTagChanges.AddTo([TheSentence], Tags.Anki.For("marked"))).Must().Throw<SRSCannotBeUsedNowException>().Which.Why.Must().Be("Anki isn't running, or has no profile open.");
+
+   protected AnkiTagChanges AnkiTagChanges => GetService<AnkiTagChanges>();
+
+   public class after_trying_to_unsuspend_the_sentences_cards : When_Anki_is_not_running
+   {
+      public after_trying_to_unsuspend_the_sentences_cards() => Invoking(() => TheSentence.UnsuspendAllCards()).Must().Throw<SRSCannotBeUsedNowException>();
+
+      [XF] public void the_sentence_still_has_its_study_note_its_suspended_card_and_its_Anki_tag() => WhatTheSentenceHoldsOfItsStudyNote().Must().DeepEqual(WhatTheSentenceHeldOfItsStudyNoteAtTheLoad);
+   }
+
+   public class after_trying_to_add_an_Anki_tag_to_the_sentence : When_Anki_is_not_running
+   {
+      public after_trying_to_add_an_Anki_tag_to_the_sentence() => Invoking(() => AnkiTagChanges.AddTo([TheSentence], Tags.Anki.For("marked"))).Must().Throw<SRSCannotBeUsedNowException>();
+
+      [XF] public void the_sentence_still_has_its_study_note_its_suspended_card_and_its_Anki_tag() => WhatTheSentenceHoldsOfItsStudyNote().Must().DeepEqual(WhatTheSentenceHeldOfItsStudyNoteAtTheLoad);
+   }
+
+   public class adding_an_Anki_tag_to_a_sentence_with_no_study_note : When_Anki_is_not_running
+   {
+      readonly SentenceNote _sentenceWithNoStudyNote;
+
+      public adding_an_Anki_tag_to_a_sentence_with_no_study_note()
+      {
+         _sentenceWithNoStudyNote = CreateTestSentence("駅に行く", "Go to the station");
+         AnkiTagChanges.AddTo([_sentenceWithNoStudyNote], Tags.Anki.For("marked"));
+      }
+
+      [XF] public void needs_no_Anki_and_gives_it_no_Anki_tag() => _sentenceWithNoStudyNote.AnkiTags.Select(it => it.Name).Must().BeEmpty();
+   }
 
    public class after_reloading_the_collection_from_disk : When_Anki_is_not_running
    {
