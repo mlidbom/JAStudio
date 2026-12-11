@@ -1,0 +1,22 @@
+#!/bin/sh
+# Before a push to main: when main's last finished CI run failed, says so, loudly, and lets the push go on. Main's CI failed for 2 1/2
+# days in December 2026 before anyone saw it. Never blocks a push, and says nothing when gh is missing, slow or offline.
+# The repository's git config points core.hooksPath here: git config core.hooksPath dev_scripts/git-hooks
+
+pushes_main=false
+while read -r local_ref local_sha remote_ref remote_sha; do
+   [ "$remote_ref" = "refs/heads/main" ] && pushes_main=true
+done
+[ "$pushes_main" = true ] || exit 0
+command -v gh > /dev/null 2>&1 || exit 0
+
+last_run=$(MSYS_NO_PATHCONV=1 timeout 10 gh run list --repo mlidbom/JAStudio --branch main --workflow CI --status completed --limit 1 \
+   --json conclusion,headSha,displayTitle,url \
+   --jq '.[0] | select(.conclusion != "success") | .conclusion + " on " + .headSha[0:9] + " (" + .displayTitle + "): " + .url' 2> /dev/null)
+[ -n "$last_run" ] || exit 0
+
+echo "" >&2
+echo "!!! MAIN'S CI IS RED: its last finished run ended $last_run" >&2
+echo "!!! Why: pwsh dev_scripts/wait-for-ci.ps1 -Commit <that commit>. jastudio-owner-rep keeps it green: tell it if it doesn't know." >&2
+echo "" >&2
+exit 0

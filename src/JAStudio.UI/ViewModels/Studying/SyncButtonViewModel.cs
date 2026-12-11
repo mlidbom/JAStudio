@@ -1,5 +1,4 @@
 using System;
-using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.SystemCE.ReactiveCE;
@@ -29,6 +28,7 @@ partial class SyncButtonViewModel : ObservableObject, IDisposable
    readonly TemporaryServiceLocator _services;
    readonly SRSSync _sync;
    readonly BackgroundTaskManager _backgroundTaskManager;
+   readonly IUIThreadDispatcher _uiThread;
    readonly IDisposable _followingTheSyncsThatFinish;
    readonly IDisposable _followingWhetherASyncIsUnderWay;
 
@@ -43,10 +43,11 @@ partial class SyncButtonViewModel : ObservableObject, IDisposable
       _services = services;
       _sync = services.Resolve<SRSSync>();
       _backgroundTaskManager = services.BackgroundTaskManager;
+      _uiThread = services.Resolve<IUIThreadDispatcher>();
       IsOffered = services.SRSAvailability.IsAvailable;
 
-      _followingTheSyncsThatFinish = _sync.Completed.Subscribe(report => Dispatcher.UIThread.Post(() => ShowTheSyncThatFinished(report)));
-      _followingWhetherASyncIsUnderWay = _sync.IsRunningChanged.Subscribe(_ => Dispatcher.UIThread.Post(ShowWhetherASyncIsUnderWay));
+      _followingTheSyncsThatFinish = _sync.Completed.Subscribe(report => _uiThread.PostToUIThread(() => ShowTheSyncThatFinished(report)));
+      _followingWhetherASyncIsUnderWay = _sync.IsRunningChanged.Subscribe(_ => _uiThread.PostToUIThread(ShowWhetherASyncIsUnderWay));
       IsSyncing = _sync.IsRunning;
       if(_sync.LastReport is {} lastReport) ShowTheSyncThatFinished(lastReport);
    }
@@ -91,7 +92,7 @@ partial class SyncButtonViewModel : ObservableObject, IDisposable
          }
          finally
          {
-            Dispatcher.UIThread.Post(ShowWhetherASyncIsUnderWay); // a sync that was refused after all never notified that it was under way
+            _uiThread.PostToUIThread(ShowWhetherASyncIsUnderWay); // a sync that was refused after all never notified that it was under way
          }
       });
    }

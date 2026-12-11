@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using Compze.DependencyInjection.Abstractions;
 using Compze.Internals.SystemCE.ThreadingCE.TasksCE;
 using Compze.Tessaging.Engine;
 using Compze.Tessaging.TessageTypes;
@@ -18,7 +19,14 @@ using JAStudio.Core.TestUtils;
 namespace JAStudio.Core.Specifications;
 
 #pragma warning disable CA1711 // "Collection" is the domain's word here: JAStudio's collection of notes, as Anki has its own, not a .NET collection (Magnus, 2026-12-09).
-public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded.All, NotesKept notesKept = NotesKept.InMemory) : IDisposable
+/// <summary>
+/// A specification of a JAStudio of its own, whose collection holds the notes <paramref name="data"/> says, kept as <paramref name="notesKept"/> says,<br/>
+/// and which posts to <paramref name="uiThread"/> as its UI thread: by default the specification's own thread, which runs what was posted when it<br/>
+/// waits (<see cref="NoUIThreadDispatcher"/>). <paramref name="registerTheSpecificationsOwnServices"/> registers services of the specification's own,<br/>
+/// such as the file of an Anki collection to read.
+/// </summary>
+public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded.All, NotesKept notesKept = NotesKept.InMemory, IUIThreadDispatcher? uiThread = null,
+                                                    Action<IComponentRegistrar>? registerTheSpecificationsOwnServices = null) : IDisposable
 #pragma warning restore CA1711
 {
    /// <summary>
@@ -38,7 +46,7 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
       }
    }
 
-   readonly CollectionFactory.AppScope _appScope = CollectionFactory.InjectCollectionWithSelectData(data, notesKept);
+   readonly CollectionFactory.AppScope _appScope = CollectionFactory.InjectCollectionWithSelectData(data, notesKept, uiThread, registerTheSpecificationsOwnServices);
 
    protected TService GetService<TService>() where TService : class => _appScope.CoreApp.Services.Resolve<TService>();
 
@@ -65,9 +73,9 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
    }
 
    /// <summary>
-   /// Waits until every tevent published so far has been observed, and the calls posted to the UI thread meanwhile have run on this thread, which is<br/>
-   /// the UI thread (<see cref="NoUIThreadDispatcher"/>): what the application does once a change has committed, such as a view model showing it,<br/>
-   /// has then been done. A posted call may publish tevents of its own, so it waits until neither is left.
+   /// Waits until every tevent published so far has been observed, and, when this thread is the UI thread (<see cref="NoUIThreadDispatcher"/>, the<br/>
+   /// default), the calls posted to it meanwhile have run here: what the application does once a change has committed, such as a view model showing<br/>
+   /// it, has then been done. A posted call may publish tevents of its own, so it waits until neither is left.
    /// </summary>
    protected void WaitUntilEveryTeventPublishedHasBeenObserved()
    {
@@ -76,8 +84,9 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
    }
 
    /// <summary>
-   /// Waits until <paramref name="condition"/> holds, for at most <paramref name="timeout"/>, running meanwhile the calls posted to the UI thread, which<br/>
-   /// this thread is (<see cref="NoUIThreadDispatcher"/>), as a UI thread keeps doing while it waits: a view model shows a change through such a call.
+   /// Waits until <paramref name="condition"/> holds, for at most <paramref name="timeout"/>, running meanwhile the calls posted to the UI thread when<br/>
+   /// this thread is it (<see cref="NoUIThreadDispatcher"/>, the default), as a UI thread keeps doing while it waits: a view model shows a change<br/>
+   /// through such a call.
    /// </summary>
    /// <returns>Whether <paramref name="condition"/> held before <paramref name="timeout"/> passed.</returns>
    protected bool KeepRunningTheUIThreadUntil(Func<bool> condition, TimeSpan timeout) => SpinWait.SpinUntil(() =>
@@ -86,7 +95,10 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
       return condition();
    }, timeout);
 
-   /// <summary>Runs the calls posted to the UI thread so far, on this thread (<see cref="NoUIThreadDispatcher.RunWhatWasPosted"/>).</summary>
+   /// <summary>
+   /// Runs the calls posted to the UI thread so far, on this thread (<see cref="NoUIThreadDispatcher.RunWhatWasPosted"/>), when this thread is the UI<br/>
+   /// thread: not when the specification was given a UI thread of its own, which runs them itself.
+   /// </summary>
    /// <returns>Whether it ran any.</returns>
    bool RunWhatWasPostedToTheUIThread() => GetService<IUIThreadDispatcher>() is NoUIThreadDispatcher theUIThread && theUIThread.RunWhatWasPosted();
 

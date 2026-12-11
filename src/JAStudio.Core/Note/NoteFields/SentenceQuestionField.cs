@@ -1,3 +1,4 @@
+using Compze.Contracts;
 using Compze.SystemCE;
 using JAStudio.Core.Note.Sentences;
 
@@ -15,31 +16,54 @@ public class SentenceQuestionField
 
    public SentenceQuestionField(SentenceNote sentence) => _sentence = sentence;
 
-   string SentenceQuestionFieldRawValue() => _sentence.CorpusQuestion is not "" ? _sentence.CorpusQuestion : _sentence.SourceData.Question;
+   /// <summary>
+   /// The question as the sentence stores it, markup and <see cref="WordBreakTag"/>s included: its <see cref="SentenceNote.CorpusQuestion"/>, or its<br/>
+   /// source's question while it has none.
+   /// </summary>
+   string AsStored() => _sentence.CorpusQuestion is not "" ? _sentence.CorpusQuestion : _sentence.SourceData.Question;
+
+   /// <summary>
+   /// Stores <paramref name="question"/> where <see cref="AsStored"/> reads it from: as the sentence's <see cref="SentenceNote.CorpusQuestion"/>, or as its<br/>
+   /// source's question while it has none.
+   /// </summary>
+   void Store(string question)
+   {
+      if(_sentence.CorpusQuestion is not "")
+      {
+         _sentence.SetCorpusQuestion(question);
+      } else
+      {
+         _sentence.SourceData.SetQuestion(question);
+      }
+   }
 
    public string WithInvisibleSpace() =>
       StringExtensions.StripHtmlMarkup(
-         SentenceQuestionFieldRawValue().ReplaceOrdinal(WordBreakTag, StringExtensions.InvisibleSpace.ToString()));
+         AsStored().ReplaceOrdinal(WordBreakTag, StringExtensions.InvisibleSpace.ToString()));
 
    public string WithoutInvisibleSpace() => WithInvisibleSpace().ReplaceOrdinal(StringExtensions.InvisibleSpace.ToString(), string.Empty);
 
-   public void SplitTokenWithWordBreakTag(string section)
+   /// <summary>
+   /// Puts a <see cref="WordBreakTag"/> after the first character of <paramref name="section"/>, wherever the question holds it, so the sentence is<br/>
+   /// parsed as if it were two words. The question must hold it, and it must have two characters or more<br/>
+   /// (<see cref="WhyItCannotBeSplitWithAWordBreakTagAt"/>).
+   /// </summary>
+   public void SplitWithAWordBreakTagAt(string section)
    {
-      if(section.Length < 2)
-      {
-         return;
-      }
+      var whyItCannot = WhyItCannotBeSplitWithAWordBreakTagAt(section);
+      Contract.Argument.Assert(whyItCannot is null, () => $"{whyItCannot}");
 
-      var rawValue = SentenceQuestionFieldRawValue();
       var newSection = $"{section[0]}{WordBreakTag}{section.Substring(1)}";
-      var newValue = rawValue.ReplaceOrdinal(section, newSection);
-
-      if(_sentence.CorpusQuestion is not "")
-      {
-         _sentence.SetCorpusQuestion(newValue);
-      } else
-      {
-         _sentence.SourceData.SetQuestion(newValue);
-      }
+      Store(AsStored().ReplaceOrdinal(section, newSection));
    }
+
+   /// <summary>
+   /// Why the question can't be split with a <see cref="WordBreakTag"/> at <paramref name="section"/> (<see cref="SplitWithAWordBreakTagAt"/>), or null when it<br/>
+   /// can: the tag goes after its first character, so it needs two characters or more, and the question as stored, markup and word-break tags<br/>
+   /// included, must hold it.
+   /// </summary>
+   public string? WhyItCannotBeSplitWithAWordBreakTagAt(string section) =>
+      section.Length < 2 ? $"'{section}' has fewer than two characters: the word-break tag goes after its first."
+      : !AsStored().ContainsOrdinal(section) ? $"The question doesn't hold '{section}'."
+      : null;
 }

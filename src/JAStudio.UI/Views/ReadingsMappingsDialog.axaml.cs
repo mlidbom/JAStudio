@@ -14,7 +14,7 @@ partial class ReadingsMappingsDialog : Window
    public ReadingsMappingsDialog(Core.TemporaryServiceLocator services)
    {
       InitializeComponent();
-      DataContext = new ReadingsMappingsDialogViewModel(this, services);
+      DataContext = new ReadingsMappingsDialogViewModel(services, Close);
    }
 
    void InitializeComponent()

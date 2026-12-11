@@ -9,17 +9,17 @@ using JAStudio.Core.Studying.StudyNotes;
 namespace JAStudio.HeadlessHost;
 
 /// <summary>
-/// The study-notes in the collection the headless JAStudio was started with, read from its file (<see cref="AnkiCollectionFile"/>), with the same<br/>
-/// SELECTs as the standalone JAStudio reads them. Changing one is refused, since there is no Anki to change a study-note or its cards in.
+/// The study-notes in the collection the headless JAStudio was started with, read from its file (<see cref="AnkiCollectionFile"/>), as the standalone<br/>
+/// JAStudio reads them (<see cref="StudyNotesInAnkisDatabase"/>). Changing one is refused, since there is no Anki to change a study-note or its cards in.
 /// </summary>
 class HeadlessAnkiStudyNotes : ISRSStudyNotes
 {
-   readonly AnkiCollectionDatabase _database;
+   readonly StudyNotesInAnkisDatabase _inTheFile;
 
-   /// <param name="database">The database of the collection the headless JAStudio was started with, its file (<see cref="AnkiCollectionFile"/>).</param>
-   public HeadlessAnkiStudyNotes(AnkiCollectionDatabase database) => _database = database;
+   /// <param name="inTheFile">The study-notes in the file of the collection the headless JAStudio was started with.</param>
+   public HeadlessAnkiStudyNotes(StudyNotesInAnkisDatabase inTheFile) => _inTheFile = inTheFile;
 
-   public IReadOnlyList<StudyNoteInTheSRS> ReadAll() => StudyNotesInAnkisDatabase.ReadAll(_database);
+   public IReadOnlyList<StudyNoteInTheSRS> ReadAll() => _inTheFile.ReadAll();
 
    public void Write(JPNote note) => throw new NotSupportedException("The headless JAStudio has no Anki to write a study-note in.");
    public void SuspendAllCardsForNote(EntityId noteId) => throw NoAnkiToChangeCardsIn();

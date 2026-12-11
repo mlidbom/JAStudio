@@ -34,7 +34,7 @@ roles:
 - **Meaningful separate work goes on a worktree of its own,** usually a haigent's, given one thing to do and a brief that
   stands alone. Small changes you make yourself in the main checkout.
 - **Your counterparts:** compze-owner-rep for Compze, which JAStudio consumes as NuGet packages; cloyt-owner-rep for
-  the tooling; royder-agent-rep for Royder; machine-manager for places on the machines, before you start a haigent.
+  Cloyt; royder-agent-rep for Royder; machine-manager for places on the machines, before you start a haigent.
 
 ## What is in flight
 

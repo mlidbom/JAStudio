@@ -58,7 +58,7 @@ public class When_JAStudio_calls_Anki_over_HTTP : IDisposable, IAIGeneratedSpec
    IAnkisWindows Windows => _ankiOverHttp.Windows;
 
    /// <summary>Every study-note in the collection Anki has open, as JAStudio reads them: through Anki's own connection, over HTTP.</summary>
-   IReadOnlyList<StudyNoteInTheSRS> TheStudyNotes() => StudyNotesInAnkisDatabase.ReadAll(new AnkisOwnConnection(_ankiOverHttp.Database));
+   IReadOnlyList<StudyNoteInTheSRS> TheStudyNotes() => new StudyNotesInAnkisDatabase(new AnkisOwnConnection(_ankiOverHttp.Database)).ReadAll();
 
    StudyNoteInTheSRS TheVocabsStudyNote() => TheStudyNotes().Single(it => it.StudyNoteId == AVocabsAnkiNoteId);
 

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.SystemCE;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -119,5 +118,5 @@ static class SentenceStringMenus
    }
 
    static SpecMenuItem BuildSplitWithWordBreakTagSpec(Func<string, string> shortcutFinger, SentenceNote sentence, string menuString) =>
-      NoteCommandMenuItem.Running(shortcutFinger, SentenceCommands.SplitWithAWordBreakTag, sentence, menuString, enabled: sentence.Question.WithInvisibleSpace().ContainsOrdinal(menuString));
+      NoteCommandMenuItem.Running(shortcutFinger, SentenceCommands.SplitWithAWordBreakTag, sentence, menuString);
 }

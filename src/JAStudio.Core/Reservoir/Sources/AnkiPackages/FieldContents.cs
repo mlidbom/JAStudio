@@ -13,12 +13,6 @@ namespace JAStudio.Core.Reservoir.Sources.AnkiPackages;
 /// </summary>
 sealed class FieldContents
 {
-   /// <summary>
-   /// Japanese averaging fewer characters than this is most likely words, as a vocabulary deck's are, not sentences: a subs2srs deck's sentences<br/>
-   /// average 10 to 25 characters.
-   /// </summary>
-   const double ShortestAverageLengthOfSentences = 6;
-
    FieldContents(string name, IReadOnlyList<string> values)
    {
       Name = name;
@@ -55,7 +49,7 @@ sealed class FieldContents
    /// <summary>The share of the values whose text holds several words, with a space between them, as prose does, unlike a tag such as <c>Show_01</c>.</summary>
    public double SeveralWordsShare { get; }
 
-   /// <summary>The average length of the field's Japanese, cleaned as the reservoir keeps it (<see cref="TextOf"/>), in characters.</summary>
+   /// <summary>The average length of the field's Japanese, cleaned as the reservoir keeps it (<see cref="TextOf(string)"/>), in characters.</summary>
    public double AverageTextLength { get; }
 
    /// <summary>Whether the field holds Japanese, by what it holds: mostly Japanese, and seldom media.</summary>
@@ -63,9 +57,6 @@ sealed class FieldContents
 
    /// <summary>Whether the field's Japanese comes with furigana, as a sentence's reading does, or a sentence only some decks give with readings.</summary>
    public bool HoldsFurigana => FuriganaShare >= 0.3;
-
-   /// <summary>Whether the field's Japanese is most likely words, not sentences: it averages fewer than <see cref="ShortestAverageLengthOfSentences"/> characters.</summary>
-   public bool HoldsWordsRatherThanSentences => AverageTextLength < ShortestAverageLengthOfSentences;
 
    /// <summary>Whether the field holds translations, by what it holds: mostly Latin letters, and seldom media.</summary>
    public bool HoldsTranslations => LatinShare >= 0.5 && SoundShare < 0.5 && ImageShare < 0.5;
@@ -84,6 +75,9 @@ sealed class FieldContents
 
    /// <summary>The Japanese text <paramref name="value"/>, a value of the field, holds, cleaned as the reservoir keeps it, its furigana gone when the field holds them.</summary>
    public ReservoirSentenceText? TextOf(string value) => ReservoirSentenceText.CleanedFrom(HoldsFurigana ? AnkiFieldMarkup.TextWithoutFurigana(value) : value);
+
+   /// <summary>The Japanese text <paramref name="note"/>, a note of the note type the field is of, holds in the field, cleaned as <see cref="TextOf(string)"/> cleans it.</summary>
+   public ReservoirSentenceText? TextOf(RawNote note) => TextOf(note.Field(Name));
 
    static double ShareOf(IReadOnlyList<string> values, Func<string, bool> holds) => values.Count == 0 ? 0 : values.Count(holds) / (double)values.Count;
 

@@ -161,9 +161,17 @@ A tts-provider without settings isn't offered. With no file, none is. The settin
 so logging one leaks nothing. The chosen voices are written by the dialog for choosing them, which keeps the keys.
 
 The environment says where the file is (`IEnvironmentPaths.TextToSpeechSettingsFile`): in the user's profile, as above, in
-Anki and in the standalone and headless JAStudio. The specifications' environment has it in their own temporary folder,
-where there is none, so the TTS dialogs open in window specifications with no voices, calling no service, and never read
-or write Magnus's keys (since 2026-11-15).
+the standalone JAStudio. The headless JAStudio has it in its own user files, and the specifications in their own temporary
+folder, where there is none, so neither ever reads or writes Magnus's keys.
+
+**The TTS dialogs get the rest from the services** (since 2026-12-11): the tts-providers for the settings' keys
+(`ITextToSpeechProviderFactory`), and a player of their own on the environment's audio output (`IAudioOutput`), which
+they dispose as they close. The standalone JAStudio calls the real services (`TextToSpeechProviderFactory`) and plays on
+the computer's default output (`SoundFlowAudioOutput`). The headless JAStudio plays nothing (`NoAudioOutput`), and its
+settings have no keys, so the voices dialog the MCP server's `render_window` renders offers no tts-provider, and makes no
+sound. The
+specifications play nothing, and speak with a fake tts-provider that calls no service (`FakeTextToSpeechProvider`), so a
+window specification opens the TTS dialogs with voices chosen, and renders them with attempts and voices listed.
 
 ## The accounts
 
@@ -240,7 +248,7 @@ or write Magnus's keys (since 2026-11-15).
    - **Choosing the voices:** Config > Text-to-speech voices, or "Voices..." in the TTS dialog (`ChosenVoicesDialog`).
      It lists every voice of every tts-provider with a key, the chosen ones first, in order, with ▶ for a sample of
      each, generated once and replayed from memory.
-   - **Playing** is SoundFlow's (`SoundFlowAudioPlayer`, `IAudioPlayer`): a cross-platform .NET audio library built on
+   - **Playing** is SoundFlow's (`SoundFlowAudioPlayer`, `IAudioPlayer`, opened on `SoundFlowAudioOutput`): a cross-platform .NET audio library built on
      miniaudio, a native library of 660 KB on Windows, which it brings for each platform. Tried on 2026-11-07: playback
      starts 9 to 27 ms after the call. JAStudio is built for one platform at a time, so `miniaudio.dll` sits beside
      its assemblies, as SkiaSharp's native library does.

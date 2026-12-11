@@ -9,6 +9,7 @@ using JAStudio.Core.Note;
 using JAStudio.Core.TaskRunners;
 using JAStudio.TextToSpeech;
 using JAStudio.Audio;
+using JAStudio.UI.Utils;
 using JAStudio.UI.ViewModels.TextToSpeech;
 using JAStudio.UI.WindowPlaces;
 
@@ -21,7 +22,8 @@ namespace JAStudio.UI.Views.TextToSpeech;
 /// <remarks>
 /// The keys 1 to 9 play attempts 1 to 9, 0 plays the note's TTS audio as it is now, and Enter uses the selected attempt. They do nothing while<br/>
 /// the keyboard is in the text to speak, where they're typed. Using one closes the dialog. Closing it otherwise changes nothing.<br/>
-/// It plays through a <see cref="SoundFlowAudioPlayer"/> of its own, closed with the dialog.
+/// It speaks with the tts-providers the services make (<see cref="ITextToSpeechProviderFactory"/>), and plays through a player of its own on the<br/>
+/// services' <see cref="IAudioOutput"/>, closed with the dialog.
 /// </remarks>
 partial class TextToSpeechDialog : Window
 {
@@ -39,11 +41,9 @@ partial class TextToSpeechDialog : Window
    {
       _services = services;
       var settings = TextToSpeechSettings.ReadFrom(services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile);
-      _providers = settings.ProvidersWithKeys();
+      _providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersFor(settings);
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
-#pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
-      var player = new SoundFlowAudioPlayer();
-#pragma warning restore CA2000
+      var player = services.Resolve<IAudioOutput>().OpenAPlayerFor(this);
       _forTheNote = new TextToSpeechForANoteViewModel(note, settings.ChosenVoicesOf(_providers), player, services);
       DataContext = _forTheNote;
       InitializeComponent();
@@ -55,7 +55,6 @@ partial class TextToSpeechDialog : Window
          Dispatcher.UIThread.Post(ForTheNote.PutTheKeyboardOnTheAttempts, DispatcherPriority.Loaded);
          _forTheNote.GenerateWithTheDefaultVoice();
       };
-      Closed += (_, _) => player.Dispose();
    }
 
    /// <summary>Opens the TTS dialog for <paramref name="note"/>, where the dialog was last, and returns it.</summary>

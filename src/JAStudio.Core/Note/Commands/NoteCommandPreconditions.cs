@@ -4,10 +4,10 @@ using Compze.Contracts;
 namespace JAStudio.Core.Note.Commands;
 
 /// <summary>
-/// The text given to a command run as <see cref="INoteCommand{TNote}.RunOn"/> runs it: one must be given if the command takes a text<br/>
-/// (<see cref="INoteCommand{TNote}.TextTaken"/>), and none if it doesn't. Running a command given the wrong one fails, saying what the command takes.
+/// What a note command asserts before it runs: that it's given a text if it takes one (<see cref="INoteCommand{TNote}.TextTaken"/>), and none if it<br/>
+/// doesn't, and that it can run (<see cref="INoteCommand{TNote}.WhyItCannotRunOn"/>). Running one otherwise fails, saying why, and changes nothing.
 /// </summary>
-static class TextGivenToANoteCommand
+static class NoteCommandPreconditions
 {
    extension<TNote>(INoteCommand<TNote> @this) where TNote : JPNote
    {
@@ -18,5 +18,9 @@ static class TextGivenToANoteCommand
       /// <summary>Fails unless <paramref name="text"/> is given, for a command that takes a text, saying what text it takes.</summary>
       public void AssertGivenAText([NotNull] string? text) =>
          Contract.Argument.Assert(text is not null, () => $"The command {@this.Name} takes a text: {@this.TextTaken}.");
+
+      /// <summary>Fails, saying <paramref name="whyItCannot"/>, unless it's null: it is when the command can run.</summary>
+      public void AssertItCanRun(string? whyItCannot) =>
+         Contract.State.Assert(whyItCannot is null, () => $"The command {@this.Name} can't run: {whyItCannot}");
    }
 }

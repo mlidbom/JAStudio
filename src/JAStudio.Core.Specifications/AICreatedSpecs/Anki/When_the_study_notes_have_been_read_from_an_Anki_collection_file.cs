@@ -3,7 +3,6 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Specifications.Anki;
-using JAStudio.Core.Specifications.Anki.BulkLoaderTests;
 
 // ReSharper disable InconsistentNaming
 
@@ -18,22 +17,29 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Anki;
 /// </summary>
 public sealed class When_the_study_notes_have_been_read_from_an_Anki_collection_file : SpecificationReadingAnAnkiCollectionFile, IAIGeneratedSpec
 {
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-spec-");
-   readonly string _collection;
+   readonly DirectoryInfo _folder;
+   readonly FileInfo _collection;
 
-   public When_the_study_notes_have_been_read_from_an_Anki_collection_file()
+   public When_the_study_notes_have_been_read_from_an_Anki_collection_file() : this(Directory.CreateTempSubdirectory("jastudio-spec-")) {}
+
+   When_the_study_notes_have_been_read_from_an_Anki_collection_file(DirectoryInfo folder) : base(ACopyOfTheTestCollectionIn(folder))
    {
-      _collection = Path.Combine(_folder.FullName, "collection.anki2");
-      File.Copy(AnkiTestDb.Path, _collection);
-      TheStudyNotesIn(new AnkiCollectionFile(new FileInfo(_collection)));
-      File.Delete(_collection);
+      _folder = folder;
+      _collection = TheCollectionIn(folder);
+      TheStudyNotes();
+      _collection.Delete();
    }
 
-   [XF] public void no_connection_holds_the_file_open() => _collection.Must().Satisfy(it => !File.Exists(it));
+   /// <summary>The file of the collection the specification reads, in <paramref name="folder"/>, a folder of its own, which it deletes as it ends.</summary>
+   static FileInfo TheCollectionIn(DirectoryInfo folder) => new(Path.Combine(folder.FullName, "collection.anki2"));
+
+   static FileInfo ACopyOfTheTestCollectionIn(DirectoryInfo folder) => TheTestCollection.File.CopyTo(TheCollectionIn(folder).FullName);
+
+   [XF] public void no_connection_holds_the_file_open() => _collection.FullName.Must().Satisfy(it => !File.Exists(it));
 
    public override void Dispose()
    {
-      _folder.Delete(recursive: true);
       base.Dispose();
+      _folder.Delete(recursive: true);
    }
 }

@@ -21,4 +21,10 @@ class HeadlessEnvironmentPaths : IEnvironmentPaths
    public string UserFilesDir => HeadlessUserFiles.Folder.FullName;
    public string CorpusCheckoutDir => _setup.CorpusFolder.FullName;
    public string MediaDir => Path.Combine(CorpusCheckoutDir, "media");
+
+   /// <summary>
+   /// In the headless JAStudio's own user files, where there is none: it never reads Magnus's keys, so it calls no tts-provider with them, and a TTS<br/>
+   /// dialog it opens, such as for <c>render_window</c>, offers none.
+   /// </summary>
+   public string TextToSpeechSettingsFile => Path.Combine(UserFilesDir, "text-to-speech.json");
 }

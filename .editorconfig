@@ -43,7 +43,7 @@ dotnet_diagnostic.IDE0046.severity = none # Not using the ternary operator in ev
 dotnet_diagnostic.IDE0007.severity = none # I like var, but not using it is valid in many cases. It's not a warning level offence.
 dotnet_diagnostic.IDE0011.severity = none # Sometimes braces are not needed for simple if statements. This is not a warning level thing to us.
 
-#Off by Magnus's decision for the tooling, which holds here too (2026-12-09, Cloyd topic af736f0aad084f69a4f84bfacd553e37)
+#Off by Magnus's decision for Cloyt, which holds here too (2026-12-09, Cloyt topic af736f0aad084f69a4f84bfacd553e37)
 dotnet_diagnostic.CA1034.severity = none # Nested types should not be visible: our code standards nest types, such as a taggregate's tevents and the contexts of a specification.
 dotnet_diagnostic.CA1062.severity = none # Validate arguments of public methods: nullable reference types already do that job.
 dotnet_diagnostic.CA1032.severity = none # Implement standard exception constructors: for the same reason as CA1064, our exceptions are made to help debugging, and each has the constructors it is thrown with.
@@ -51,14 +51,14 @@ dotnet_diagnostic.CA1822.severity = none # Mark members as static: static is a d
 dotnet_diagnostic.CA1716.severity = none # Identifiers should not match keywords of other languages: only C# consumes JAStudio's code.
 dotnet_diagnostic.CA1303.severity = none # Do not pass literals as localized parameters: nothing in JAStudio is localized.
 
-#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic 48b0b8be3ab64039aaa34625eb1c9f58)
+#Off by Magnus's decision for JAStudio (2026-12-09, Cloyt topic 48b0b8be3ab64039aaa34625eb1c9f58)
 dotnet_diagnostic.CA1820.severity = none # Test for empty strings using string length: a nano-optimization, off for the reason CA1860 is.
 dotnet_diagnostic.CA1845.severity = none # Use span-based string.Concat: a nano-optimization, off for the reason CA1860 is.
 
-#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic 9f2330840e9d44539dec4f5e5525403b)
+#Off by Magnus's decision for JAStudio (2026-12-09, Cloyt topic 9f2330840e9d44539dec4f5e5525403b)
 dotnet_diagnostic.CA1826.severity = none # Do not use Enumerable methods on indexable collections: FirstOrDefault() reads better than indexing a list after checking its count, and the difference is a nano-optimization, off for the reason CA1860 is.
 
-#Off by Magnus's decision for JAStudio (2026-12-09, Cloyd topic 4bf3f2593fad47b4a147d28488cbeaaf)
+#Off by Magnus's decision for JAStudio (2026-12-09, Cloyt topic 4bf3f2593fad47b4a147d28488cbeaaf)
 dotnet_diagnostic.CA2225.severity = none # Operator overloads have named alternates: for languages with no operator overloading, and only C# consumes JAStudio's code.
 
 

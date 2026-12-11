@@ -2,6 +2,7 @@ using System;
 using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.Specifications;
+using JAStudio.Core.TaskRunners;
 using JAStudio.Core.UI.Web;
 using JAStudio.UI.ViewModels.Workspace;
 using JAStudio.UI.ViewModels.Workspace.Editors;
@@ -14,8 +15,9 @@ namespace JAStudio.UI.Specifications;
 /// </summary>
 /// <remarks>
 /// There's no window and no web view: the specifications drive the view models, as the views do.<br/>
-/// The view models follow a change once its tevents are observed, after it has committed, on a thread of the observation's: the UI thread<br/>
-/// dispatcher runs what's posted to it there at once. <see cref="Workspace"/> waits for that, as a person looks at the workspace once it has caught up.
+/// The view models follow a change once its tevents are observed, after it has committed, on a thread of the observation's, which posts the<br/>
+/// change to the UI thread: the specification's own thread, which runs what was posted when it waits (<see cref="NoUIThreadDispatcher"/>).<br/>
+/// <see cref="Workspace"/> waits for that, as a person looks at the workspace once it has caught up.
 /// </remarks>
 public abstract class SpecificationUsingAWorkspace : SpecificationStartingWithAnEmptyCollection
 {

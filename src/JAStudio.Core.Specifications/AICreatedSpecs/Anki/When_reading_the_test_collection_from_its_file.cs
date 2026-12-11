@@ -6,7 +6,6 @@ using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Importing.RawNotes;
 using JAStudio.Core.Note;
 using JAStudio.Core.Specifications.Anki;
-using JAStudio.Core.Specifications.Anki.BulkLoaderTests;
 using JAStudio.Core.Studying;
 using JAStudio.Core.Studying.StudyNotes;
 
@@ -32,7 +31,7 @@ public class When_reading_the_test_collection_from_its_file : SpecificationReadi
    {
       readonly IReadOnlyList<StudyNoteInTheSRS> _studyNotes;
 
-      public the_study_notes() => _studyNotes = TheStudyNotesIn(AnkiTestDb.Database);
+      public the_study_notes() => _studyNotes = TheStudyNotes();
 
       StudyNoteInTheSRS TheStudyNoteWith(long ankiNoteId) => _studyNotes.Single(it => it.StudyNoteId == ankiNoteId);
 
@@ -57,7 +56,9 @@ public class When_reading_the_test_collection_from_its_file : SpecificationReadi
 
    public class the_note_types_for_raw_notes : When_reading_the_test_collection_from_its_file
    {
-      readonly IReadOnlyList<AnkiNoteType> _noteTypes = NoteTypesInAnki.ReadFrom(AnkiTestDb.Database).ForRawNotes();
+      readonly IReadOnlyList<AnkiNoteType> _noteTypes;
+
+      public the_note_types_for_raw_notes() => _noteTypes = NoteTypesInAnki.ReadFrom(TheCollectionsDatabase).ForRawNotes();
 
       [XF] public void are_all_note_types_but_JAStudios_own() => _noteTypes.Select(it => it.Name).Must().SequenceEqual(["_Basic"]);
       [XF] public void have_their_fields_in_order() => _noteTypes.Single().FieldNames.Must().SequenceEqual(["Q", "A", "Add Reverse", "URL", "Audio"]);

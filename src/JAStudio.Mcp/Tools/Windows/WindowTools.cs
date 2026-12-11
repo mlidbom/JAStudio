@@ -26,10 +26,14 @@ namespace JAStudio.Mcp.Tools.Windows;
 public class WindowTools
 {
    /// <summary>
-   /// The windows <see cref="RenderWindow"/> renders. Not <see cref="MainMenuWindows.TextToSpeechVoices"/>: opening it lists the voices of the<br/>
-   /// text-to-speech services online, with Magnus's keys, and opens an audio player.
+   /// The windows <see cref="RenderWindow"/> renders: every one the main menu opens. <see cref="MainMenuWindows.TextToSpeechVoices"/> lists the voices<br/>
+   /// of the tts-providers the services make, which in the headless JAStudio are none (<see cref="Core.IEnvironmentPaths.TextToSpeechSettingsFile"/>).
    /// </summary>
-   static readonly MainMenuWindow[] WindowsRendered = [MainMenuWindows.Options, MainMenuWindows.ReadingsMappings, MainMenuWindows.ImportProfiles, MainMenuWindows.SharedConditions, MainMenuWindows.Studying];
+   static readonly MainMenuWindow[] WindowsRendered =
+   [
+      MainMenuWindows.Options, MainMenuWindows.ReadingsMappings, MainMenuWindows.TextToSpeechVoices, MainMenuWindows.ImportProfiles, MainMenuWindows.SharedConditions,
+      MainMenuWindows.Studying
+   ];
 
    readonly HeadlessUI _headlessUI;
    readonly TemporaryServiceLocator _services;
@@ -46,7 +50,7 @@ public class WindowTools
    [Description("""
                 Renders one of the windows of their own that the workspace's main menu opens: opens it in the headless JAStudio as the menu
                 does, with the corpus and the source checkout's configuration, draws it as on a screen, closes it, and gives its image. The windows:
-                "Options", "Readings mappings", "Import profiles", "Shared-conditions" and "Studying window".
+                "Options", "Readings mappings", "Text-to-speech voices", "Import profiles", "Shared-conditions" and "Studying window".
                 """)]
    public IEnumerable<ContentBlock> RenderWindow([Description("The window's name, as the main menu names it, such as \"Options\".")] string window)
    {

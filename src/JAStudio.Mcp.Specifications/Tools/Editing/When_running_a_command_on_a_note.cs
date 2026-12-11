@@ -113,6 +113,45 @@ public class When_running_a_command_on_a_note : McpServerSpecification
          _run.Changes.Single().After.Must().Satisfy(it => JsonNode.DeepEquals(it, JsonValue.Create("会いに行<wbr>った")));
    }
 
+   /// <summary>The sentence 会いに行った, split at 帰った, which its question doesn't hold.</summary>
+   public class splitting_a_sentence_at_a_text_its_question_does_not_hold : When_running_a_command_on_a_note
+   {
+      readonly INoteReference<SentenceNote> _sentenceReference;
+      readonly CallToolResult _result;
+
+      public splitting_a_sentence_at_a_text_its_question_does_not_hold()
+      {
+         _sentenceReference = CreateSentence("会いに行った").Reference();
+         _result = Run(_sentenceReference.Current, "splitWithAWordBreakTag", "帰った");
+      }
+
+      [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
+      [XF] public void the_error_says_the_question_does_not_hold_the_text() => TextOf(_result).Must().Contain("The question doesn't hold '帰った'.");
+      [XF] public void the_question_is_unchanged() => _sentenceReference.Current.Question.WithInvisibleSpace().Must().Be("会いに行った");
+   }
+
+   /// <summary>The sentence 会いに行った, split at 行, a single character, after which the word-break tag would have nothing to split from.</summary>
+   public class splitting_a_sentence_at_a_single_character : When_running_a_command_on_a_note
+   {
+      readonly CallToolResult _result;
+
+      public splitting_a_sentence_at_a_single_character() => _result = Run(CreateSentence("会いに行った"), "splitWithAWordBreakTag", "行");
+
+      [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
+      [XF] public void the_error_says_the_text_needs_two_characters() => TextOf(_result).Must().Contain("'行' has fewer than two characters");
+   }
+
+   /// <summary>The sentence 会いに行った, which isn't a parsing case.</summary>
+   public class accepting_what_a_sentence_that_is_no_parsing_case_parses_to : When_running_a_command_on_a_note
+   {
+      readonly CallToolResult _result;
+
+      public accepting_what_a_sentence_that_is_no_parsing_case_parses_to() => _result = Run(CreateSentence("会いに行った"), "acceptWhatItParsesToAsAParsingCase");
+
+      [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
+      [XF] public void the_error_says_it_is_no_parsing_case() => TextOf(_result).Must().Contain("It isn't a parsing case.");
+   }
+
    /// <summary>The sentence 会いに行った.</summary>
    public class marking_a_sentence_as_a_parsing_case : When_running_a_command_on_a_note
    {

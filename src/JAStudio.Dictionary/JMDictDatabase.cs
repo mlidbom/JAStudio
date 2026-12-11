@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Compze.Threading;
+using Compze.Threading.Interprocess;
 using LinqToDB;
 
 namespace JAStudio.Dictionary;
@@ -14,23 +16,39 @@ public sealed class JMDictDatabase : IDisposable
 
    public static JMDictDatabase Open(string dbPath) => new(dbPath);
 
+   /// <summary>
+   /// Opens the database at <paramref name="dbPath"/>, generating it from JMdict first when there is none there, or when the one there has an<br/>
+   /// older schema than <see cref="JMDictDatabaseGenerator.SchemaVersion"/>.
+   /// </summary>
+   /// <remarks>
+   /// Several processes may open the same database at once, such as the specification projects a run of them starts side by side: each JAStudio<br/>
+   /// keeps it in the same place for the user. So whether to generate it, and generating it, happen holding a lock between processes, on a file<br/>
+   /// beside it, such as <c>jmdict.db.lock</c>: the others wait for the one that generates it, then open what it generated. Without it, on a<br/>
+   /// machine with no database yet, each process generated it at once, in the same file, and each failed on what the others had written.
+   /// </remarks>
    public static JMDictDatabase OpenOrGenerate(string dbPath, Action<string>? log = null)
    {
-      if(File.Exists(dbPath))
+      using(IProcessLock.New(new FileInfo(dbPath + ".lock")).Take($"opening or generating the JMdict database {dbPath}", TheLongestAGenerationTakes))
       {
-         var version = ReadSchemaVersion(dbPath);
-         if(version < JMDictDatabaseGenerator.SchemaVersion)
+         if(File.Exists(dbPath))
          {
-            log?.Invoke($"Database schema version {version} is outdated (current: {JMDictDatabaseGenerator.SchemaVersion}), regenerating...");
-            File.Delete(dbPath);
+            var version = ReadSchemaVersion(dbPath);
+            if(version < JMDictDatabaseGenerator.SchemaVersion)
+            {
+               log?.Invoke($"Database schema version {version} is outdated (current: {JMDictDatabaseGenerator.SchemaVersion}), regenerating...");
+               File.Delete(dbPath);
+            }
          }
-      }
 
-      if(!File.Exists(dbPath))
-         JMDictDatabaseGenerator.Generate(dbPath, log);
+         if(!File.Exists(dbPath))
+            JMDictDatabaseGenerator.Generate(dbPath, log);
+      }
 
       return Open(dbPath);
    }
+
+   /// <summary>How long a process waits for another to generate the database: a generation takes about a minute.</summary>
+   static readonly WaitTimeout TheLongestAGenerationTakes = WaitTimeout.Minutes(10);
 
    static long ReadSchemaVersion(string dbPath)
    {

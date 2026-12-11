@@ -16,7 +16,7 @@ partial class OptionsDialog : Window
       this.Log().Info("OptionsDialog constructor: calling InitializeComponent()...");
       InitializeComponent();
       this.Log().Info("OptionsDialog constructor: creating ViewModel...");
-      DataContext = new OptionsDialogViewModel(this, services);
+      DataContext = new OptionsDialogViewModel(services, Close);
       this.Log().Info("OptionsDialog constructor: completed");
    }
 }

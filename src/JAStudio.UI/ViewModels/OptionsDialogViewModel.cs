@@ -1,5 +1,4 @@
 using System;
-using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Internals.Logging;
@@ -15,7 +14,7 @@ namespace JAStudio.UI.ViewModels;
 /// </summary>
 partial class OptionsDialogViewModel : ObservableObject
 {
-   readonly Window _window;
+   readonly Action _closeTheWindow;
    readonly JapaneseConfig _config;
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
@@ -23,10 +22,12 @@ partial class OptionsDialogViewModel : ObservableObject
    public OptionsDialogViewModel() {}
 #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
-   public OptionsDialogViewModel(Window window, TemporaryServiceLocator services)
+   /// <param name="services">The services the dialog resolves the configuration from.</param>
+   /// <param name="closeTheWindow">Closes the dialog's window, as its OK button does.</param>
+   public OptionsDialogViewModel(TemporaryServiceLocator services, Action closeTheWindow)
    {
       this.Log().Info("OptionsDialogViewModel constructor: starting...");
-      _window = window;
+      _closeTheWindow = closeTheWindow;
 
       _config = services.CoreApp.Config;
       this.Log().Info("OptionsDialogViewModel constructor: calling LoadFromConfig()...");
@@ -227,10 +228,7 @@ partial class OptionsDialogViewModel : ObservableObject
 
    // --- Commands ---
 
-   [RelayCommand] void Close()
-   {
-      _window.Close();
-   }
+   [RelayCommand] void Close() => _closeTheWindow();
 
    // --- Load from Config ---
 

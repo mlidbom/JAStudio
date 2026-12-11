@@ -32,7 +32,7 @@ class KanjiNoteMenus
                      SpecMenuItem.Command(ShortcutFinger.Home3("Reset Primary Vocabs"), kanji.PrimaryVocab.Clear)
                   };
 
-      if(kanji.CorpusAnswer is "")
+      if(KanjiCommands.AcceptMeaning.WhyItCannotRun(kanji) is null)
       {
          items.Add(NoteCommandMenuItem.Running(ShortcutFinger.Up1, KanjiCommands.AcceptMeaning, kanji));
       }

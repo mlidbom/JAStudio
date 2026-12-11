@@ -10,6 +10,7 @@ Always use `venv\Scripts\python.exe` (not bare `python`) — the venv is require
 | Lint Python (autofix) | `venv\Scripts\ruff.exe check --fix` |
 | Full validation (Definition of Done) | `.\full-build.ps1` |
 | The build's warnings by rule and sproj, every sproj compiled, as `full-build.ps1` counts them | `.\dev_scripts\the-warnings-of-every-sproj.ps1` (`-Rule CA2000`, `-Counts`) |
+| CI's run on a pushed commit: waits for it, and on a failure says which step failed and why the specifications failed | `.\dev_scripts\wait-for-ci.ps1` (`-Commit <sha>`, default HEAD) |
 | The add-on in a real Anki, apart from Magnus's, with a copy of a profile's collection | `.\dev_scripts\start-an-anki-of-its-own.ps1` |
 | Drive that Anki with no keyboard or mouse: run Python inside it | `.\dev_scripts\run-in-the-anki-of-its-own.ps1 -Code "print(mw.state)"` |
 

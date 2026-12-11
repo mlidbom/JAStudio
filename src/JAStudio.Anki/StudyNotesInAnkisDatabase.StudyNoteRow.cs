@@ -8,7 +8,7 @@ using JAStudio.Core.Studying.StudyNotes;
 
 namespace JAStudio.Anki;
 
-public static partial class StudyNotesInAnkisDatabase
+public sealed partial class StudyNotesInAnkisDatabase
 {
    /// <summary>A study-note as it's read: the id of its Anki note and of its note type, and its fields and its tags as Anki stores them.</summary>
 #pragma warning disable CA1812 // A false positive: AnkiCollectionDatabase.Read creates it, deserializing the rows the SELECT returns as JSON.

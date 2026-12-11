@@ -31,9 +31,4 @@
       <ProjectReference Include="..\JAStudio.Core.Specifications\JAStudio.Core.Specifications.csproj"/>
    </ItemGroup>
 
-   <ItemGroup>
-      <!-- The fake tts-provider's speech, made by dev_scripts/generate-mp3-fixtures.cs. -->
-      <None Include="FakeSpeech\**" CopyToOutputDirectory="PreserveNewest"/>
-   </ItemGroup>
-
 </Project>

@@ -45,10 +45,21 @@ public static class AppBootstrapper
    /// Starts JAStudio's services as the specifications run them, in the folders <paramref name="paths"/> made, with their notes kept as<br/>
    /// <paramref name="notesKept"/> says. The caller owns the folders, and deletes them once the services have stopped.
    /// </summary>
-   public static CoreAppHost StartForTests(TestEnvironmentPaths paths, NotesKept notesKept = NotesKept.InMemory)
+   /// <param name="paths">The folders the services work in.</param>
+   /// <param name="registerTheServicesCoreDoesntKnow">
+   /// Registers the services of the sprojs Core doesn't reference, as the specifications have them, such as a fake tts-provider: each host registers<br/>
+   /// its own (<see cref="IEnvironmentSpecificDependenciesRegistrar"/>).
+   /// </param>
+   /// <param name="notesKept">Where the services keep the notes.</param>
+   /// <param name="uiThread">
+   /// The UI thread the services post to, such as Avalonia's for the specifications that open windows. None by default: a<br/>
+   /// <see cref="NoUIThreadDispatcher"/>, whose posted calls the specification's own thread runs.
+   /// </param>
+   public static CoreAppHost StartForTests(TestEnvironmentPaths paths, Action<IComponentRegistrar> registerTheServicesCoreDoesntKnow, NotesKept notesKept = NotesKept.InMemory,
+                                           IUIThreadDispatcher? uiThread = null)
    {
       Contract.State.Assert(CoreApp.IsTesting);
-      return CoreAppHost.StartedWith(Prepare(new TestEnvironmentSpecificDependenciesRegistrar(paths, notesKept)));
+      return CoreAppHost.StartedWith(Prepare(new TestEnvironmentSpecificDependenciesRegistrar(paths, notesKept, uiThread ?? new NoUIThreadDispatcher(), registerTheServicesCoreDoesntKnow)));
    }
 
    /// <summary>The builder of the container of JAStudio's services, with each of them registered, and what <paramref name="environmentSpecificDependenciesRegistrar"/> registers.</summary>

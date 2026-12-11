@@ -1,6 +1,6 @@
+using System.Linq;
 using Compze.Must;
 using Compze.xUnitBDD;
-using JAStudio.Core;
 using JAStudio.UI.ViewModels.TextToSpeech;
 using JAStudio.UI.Views.TextToSpeech;
 
@@ -9,22 +9,27 @@ using JAStudio.UI.Views.TextToSpeech;
 namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.TextToSpeech;
 
 /// <summary>
-/// The dialog for choosing the TTS voices, opened as from the main menu's Config, and rendered: <c>ChosenVoicesDialog.png</c>. A view that doesn't<br/>
-/// load throws when the window opens, so it fails here rather than in Anki. The specifications' environment has no text-to-speech settings file,<br/>
-/// so no tts-provider has a key, and none is asked for its voices.
+/// The dialog for choosing the TTS voices, opened as from the main menu's Config, with the fake tts-provider's Varying voice chosen, and rendered once<br/>
+/// the fake tts-provider has listed its voices, Steady, Varying and Refused: <c>ChosenVoicesDialog.png</c>. A view that doesn't load throws when the<br/>
+/// window opens, or as it shows its first voice, so it fails here rather than for Magnus. The fake tts-provider stands in for the services.
 /// </summary>
-public class When_opening_the_tts_voices_dialog : SpecificationOpeningWindows, IAIGeneratedSpec
+public class When_opening_the_tts_voices_dialog : TextToSpeechDialogsSpecification, IAIGeneratedSpec
 {
    readonly ChosenVoicesDialog _dialog;
 
    public When_opening_the_tts_voices_dialog()
    {
+      ChooseTheVoices(TheFakeTextToSpeechProvider.Varying);
       _dialog = Open(() => ChosenVoicesDialog.Open(Services));
+      WaitUntil(() => TheDialog.Available.Count > 0);
       Render(_dialog, "ChosenVoicesDialog");
    }
 
-   [XF] public void the_dialog_is_shown() => OnTheUIThread(() => _dialog.IsVisible).Must().BeTrue();
+   ChosenVoicesDialogViewModel TheDialog => ViewModelOf<ChosenVoicesDialogViewModel>(_dialog);
 
-   [XF] public void it_says_where_the_keys_go() =>
-      OnTheUIThread(() => ViewModelOf<ChosenVoicesDialogViewModel>(_dialog).Status).Must().Be($"No tts-provider has a key: put them in {GetService<IEnvironmentPaths>().TextToSpeechSettingsFile}.");
+   [XF] public void the_dialog_is_shown() => OnTheUIThread(() => _dialog.IsVisible).Must().BeTrue();
+   [XF] public void the_chosen_voice_is_listed_as_chosen() => OnTheUIThread(() => TheDialog.Chosen.Select(it => it.Description).ToArray()).Must().SequenceEqual(["Fake Varying (Male)"]);
+
+   [XF] public void the_tts_providers_other_voices_are_available() =>
+      OnTheUIThread(() => TheDialog.Available.Select(it => it.Description).ToArray()).Must().SequenceEqual(["Fake Steady (Female)", "Fake Refused (Female)"]);
 }

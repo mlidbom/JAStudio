@@ -16,7 +16,7 @@ public sealed class WhatADeckGives
    public static WhatADeckGives Of(DeckOnDisk deck)
    {
       using var database = deck.OpenDatabase();
-      return new WhatADeckGives(deck, [.. new AnkiDeck(database).FieldRoles.Select(roles => WhatANoteTypeGives.Of(deck, roles, database))]);
+      return new WhatADeckGives(deck, [.. new AnkiDeck(database).FieldRoles.Select(roles => new WhatANoteTypeGives(deck, roles))]);
    }
 
    public DeckOnDisk Deck { get; }

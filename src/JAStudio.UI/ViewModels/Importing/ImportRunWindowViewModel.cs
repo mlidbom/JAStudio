@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.SystemCE.ReactiveCE;
@@ -33,6 +32,7 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
    readonly Importer _importer;
    readonly SavedImportProfiles _savedImportProfiles;
    readonly BackgroundTaskManager _backgroundTaskManager;
+   readonly IUIThreadDispatcher _uiThread;
    readonly Action<NoteList> _showInTheWorkspace;
    readonly Action _closeTheWindow;
    readonly IDisposable _followingTheExecutedRuns;
@@ -55,11 +55,12 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
       _importer = services.Resolve<Importer>();
       _savedImportProfiles = services.Resolve<SavedImportProfiles>();
       _backgroundTaskManager = services.BackgroundTaskManager;
+      _uiThread = services.Resolve<IUIThreadDispatcher>();
       _showInTheWorkspace = showInTheWorkspace;
       _closeTheWindow = closeTheWindow;
 
       _savedImportProfiles.ProfileChanged += OnAProfileChanged;
-      _followingTheExecutedRuns = _importer.RunExecuted.Subscribe(_ => Dispatcher.UIThread.Post(CheckAgainIfTheCheckedRunIsOutOfDate));
+      _followingTheExecutedRuns = _importer.RunExecuted.Subscribe(_ => _uiThread.PostToUIThread(CheckAgainIfTheCheckedRunIsOutOfDate));
       Check();
    }
 
@@ -145,10 +146,10 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
          }
          finally
          {
-            Dispatcher.UIThread.Invoke(() => IsBusy = false);
+            _uiThread.InvokeSynchronouslyOnUIThread(() => IsBusy = false);
          }
 
-         Dispatcher.UIThread.Invoke(() => showTheResult(result));
+         _uiThread.InvokeSynchronouslyOnUIThread(() => showTheResult(result));
       });
    }
 

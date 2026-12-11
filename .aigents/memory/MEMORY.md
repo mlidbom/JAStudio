@@ -3,7 +3,7 @@
 - [UI specs only for real risk](ui-specs-only-for-real-risk.md) — spec UI code only where a bug is risky; no rewriting old specs unprompted
 - [Avalonia static resources](avalonia-static-resources.md) — a missing StaticResource on a non-control crashes Anki on open, on a control silently does nothing; shared ones live in App.axaml
 - [Minimum screen 1920×1080](minimum-screen-1920x1080.md) — JAStudio may require at least 1920×1080; size windows for that, not for laptops
-- [Approved suppression at Anki's boundary](approved-suppressions-for-python-boundary.md) — pyright ignore on Anki hooks with unresolvable types; nothing in C# is called from Python since 2026-12-02
+- [Approved suppressions at Anki's boundary](approved-suppressions-for-python-boundary.md) — pyright ignore on Anki hooks with unresolvable types, and reportAny on values Anki types as Any going into a checking conversion
 - [Matching configuration will become a tree](matching-configuration-will-become-a-tree.md) — increments 1-3 built (tree model, matching through it, corpus migrated); goal: sentences parse right without sentence corrections
 - [review:matching: comments instead of waiting](review-matching-comments-instead-of-waiting.md) — in the matching redesign, make the calls myself and mark each for Magnus's final pass: //review-naming:matching: for a name, //review:matching: for the rest
 - [Reservoir imports need a mind in the loop](reservoir-imports-need-a-mind-in-the-loop.md) — every deck reviewed with tooling, problem decks set aside; never a fully automatic bulk import

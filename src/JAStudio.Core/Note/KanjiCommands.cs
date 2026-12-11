@@ -14,7 +14,9 @@ namespace JAStudio.Core.Note;
 /// </remarks>
 public static class KanjiCommands
 {
-   public static readonly NoteChangingCommand<KanjiNote> AcceptMeaning = new("acceptMeaning", "Accept meaning", it => it.AcceptMeaning());
+   /// <summary>Makes the kanji's source's answer its own, as the corpus writes answers: not for a kanji that has an answer of its own (<see cref="KanjiNote.AcceptMeaning"/>).</summary>
+   public static readonly NoteChangingCommand<KanjiNote> AcceptMeaning =
+      new("acceptMeaning", "Accept meaning", it => it.AcceptMeaning(), it => it.CorpusAnswer is "" ? null : $"It has an answer of its own already: {it.CorpusAnswer}");
 
    /// <summary>Makes the kanji's mnemonic the default one, made from its radicals.</summary>
    public static readonly NoteChangingCommand<KanjiNote> BootstrapMnemonicFromRadicals = new("bootstrapMnemonicFromRadicals", "Bootstrap mnemonic from radicals", it => it.BootstrapMnemonicFromRadicals());

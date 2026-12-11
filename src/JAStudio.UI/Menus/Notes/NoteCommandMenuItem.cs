@@ -11,7 +11,8 @@ namespace JAStudio.UI.Menus.Notes;
 
 /// <summary>
 /// Menu items that run one of the commands of a note's menus (<see cref="INoteCommand{TNote}"/>) on a note, such as accepting a vocab's meaning or<br/>
-/// creating its て-form: the note menus' items for the commands are these.
+/// creating its て-form: the note menus' items for the commands are these. An item is greyed when its command can't run<br/>
+/// (<see cref="INoteCommand{TNote}.WhyItCannotRunOn"/>), so a menu never decides that itself.
 /// </summary>
 /// <remarks>
 /// Most are labeled with the command's <see cref="INoteCommand{TNote}.Label"/>, given a keyboard shortcut by a <c>shortcutFinger</c>, such as<br/>
@@ -20,12 +21,12 @@ namespace JAStudio.UI.Menus.Notes;
 static class NoteCommandMenuItem
 {
    /// <summary>A menu item that runs <paramref name="command"/> on <paramref name="note"/>, its label given a shortcut by <paramref name="shortcutFinger"/>.</summary>
-   public static SpecMenuItem Running<TNote>(Func<string, string> shortcutFinger, NoteChangingCommand<TNote> command, TNote note, bool enabled = true) where TNote : JPNote =>
-      SpecMenuItem.Command(shortcutFinger(command.Label), () => command.Run(note), enabled: enabled);
+   public static SpecMenuItem Running<TNote>(Func<string, string> shortcutFinger, NoteChangingCommand<TNote> command, TNote note) where TNote : JPNote =>
+      SpecMenuItem.Command(shortcutFinger(command.Label), () => command.Run(note), enabled: command.WhyItCannotRun(note) is null);
 
    /// <summary>A menu item that runs <paramref name="command"/> on <paramref name="note"/> with <paramref name="text"/>, its label given a shortcut by <paramref name="shortcutFinger"/>.</summary>
-   public static SpecMenuItem Running<TNote>(Func<string, string> shortcutFinger, NoteChangingCommandTakingAText<TNote> command, TNote note, string text, bool enabled = true) where TNote : JPNote =>
-      SpecMenuItem.Command(shortcutFinger(command.Label), () => command.Run(note, text), enabled: enabled);
+   public static SpecMenuItem Running<TNote>(Func<string, string> shortcutFinger, NoteChangingCommandTakingAText<TNote> command, TNote note, string text) where TNote : JPNote =>
+      SpecMenuItem.Command(shortcutFinger(command.Label), () => command.Run(note, text), enabled: command.WhyItCannotRun(note, text) is null);
 
    /// <summary>
    /// A menu item that creates a vocab from <paramref name="vocab"/> with <paramref name="command"/> and opens it in the workspace, its label given a<br/>
@@ -43,12 +44,12 @@ static class NoteCommandMenuItem
    /// and opens it in the workspace.
    /// </summary>
    public static SpecMenuItem Creating(string label, VocabCreatingCommandTakingAText command, VocabNote vocab, string text) =>
-      OpeningTheVocab(label, () => command.CreateFrom(vocab, text));
+      OpeningTheVocab(label, () => command.CreateFrom(vocab, text), enabled: command.WhyItCannotCreateFrom(vocab, text) is null);
 
    /// <summary>
    /// A menu item labeled <paramref name="label"/> that opens the vocab <paramref name="createVocab"/> gives in the workspace: the one it created, or the one<br/>
    /// that had the question already, as no two vocab may share one, which a dialog then says (<see cref="WorkspaceWindow.OpenTheVocab"/>).
    /// </summary>
-   static SpecMenuItem OpeningTheVocab(string label, Func<CreatedOrExistingVocab> createVocab) =>
-      SpecMenuItem.Command(label, () => WorkspaceWindow.OpenTheVocab(createVocab()));
+   static SpecMenuItem OpeningTheVocab(string label, Func<CreatedOrExistingVocab> createVocab, bool enabled = true) =>
+      SpecMenuItem.Command(label, () => WorkspaceWindow.OpenTheVocab(createVocab()), enabled: enabled);
 }

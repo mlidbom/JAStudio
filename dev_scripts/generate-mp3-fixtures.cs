@@ -10,7 +10,7 @@
 // Azure-Nanami-DragonHDLatestNeural-24khz-96kbit.mp3, Google-Chirp3-HD-Kore.mp3 and Google-Chirp3-HD-Gacrux.mp3.
 // mp3gain 1.4.6 then measures each (/o /s s), and normalizes a copy (/r /c /s s), into Mp3LoudnessNormalization.Specifications/Mp3Fixtures.
 //
-// It also makes the fake tts-provider's speech for JAStudio.UI.Specifications: tones encoded as JAStudio's Azure speech is, 24 kHz mono at 96 kbit/s.
+// It also makes the fake tts-provider's speech for the specifications, in JAStudio.Core.Specifications: tones encoded as JAStudio's Azure speech is, 24 kHz mono at 96 kbit/s.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -23,7 +23,7 @@ var ttsSamples = args[1];
 var repository = Path.GetFullPath(Path.Combine(AppContext.GetData("EntryPointFileDirectoryPath") as string ?? Directory.GetCurrentDirectory(), ".."));
 var lame = Path.Combine(repository, "dev_scripts", "lame.exe");
 var fixtures = Path.Combine(repository, "src", "Mp3LoudnessNormalization.Specifications", "Mp3Fixtures");
-var fakeSpeech = Path.Combine(repository, "src", "JAStudio.UI.Specifications", "FakeSpeech");
+var fakeSpeech = Path.Combine(repository, "src", "JAStudio.Core.Specifications", "Fixtures", "TextToSpeech", "FakeSpeech");
 var work = Path.Combine(Path.GetTempPath(), "jastudio-mp3-fixtures");
 foreach(var folder in new[] { fixtures, fakeSpeech, work })
 {

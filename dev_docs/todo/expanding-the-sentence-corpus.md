@@ -204,7 +204,9 @@ decks, hundreds of GB, are to live where Magnus puts his download of the MediaFi
     deck file with no Anki profile for importing.
   - `DeckFieldRoles` recognizes which field holds the Japanese, the translation, the audio and the image, by known names
     such as Expression and source_question, and else by what a sample of the notes hold (`FieldContents`). It recognized
-    all 31 of the Dropbox folder's decks right, across eleven note types.
+    all 31 of the Dropbox folder's decks right, across eleven note types. Whether the Japanese is words rather than
+    sentences is decided over every note (`JapaneseOfTheNotes`), and the deck check reports that same average (since
+    2026-12-11: until then the decision was the first 200 notes', and the report's average every note's).
   - `SubtitleFile` reads .srt, .ass and .ssa, in UTF-8, UTF-16 or Shift JIS; `SubtitleCollection` reads a folder per
     show, zipped as the kitsunekko backup is, or not, zips inside included.
   - `ReservoirSentenceText` cleans a sentence of what its source wraps it in: HTML, ruby, direction marks, subtitle
@@ -292,6 +294,10 @@ JAStudio and git can work with. Agreed:
     line's for good, and the link from a sentence taken into the corpus back to its line holds. Another package with the
     same file name, as two uploaders' decks can have, is refused rather than imported over. The media are listed in the
     media map's order, and every line ends with LF, on every platform.
+  - **Next, once every deck is imported: `reservoir fill-decks` reads the imported decks,** not the `.apkg` files it
+    reads now (Magnus, 2026-12-11, on Claude's suggestion of 2026-11-12). The files are the truth, and the reservoir's
+    SQLite file an index derived from them, so it should be filled from them. The two commands then stop looking like
+    synonyms. Not before, since only the five trial decks are imported so far.
 
 ## Magnus's direction for importing (2026-11-12)
 

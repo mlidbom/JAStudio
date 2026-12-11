@@ -17,24 +17,14 @@ public sealed class WhatANoteTypeGives
 {
    const int ExamplesShown = 3;
 
-   WhatANoteTypeGives(DeckOnDisk deck, DeckFieldRoles roles, int noteCount, IReadOnlyList<ReservoirSentenceText> texts)
+   /// <summary>
+   /// What the notes of the note type of <paramref name="deck"/> that <paramref name="roles"/> recognized the fields of give: their Japanese, as the<br/>
+   /// roles read it from every note to decide whether it's words rather than sentences (<see cref="DeckFieldRoles.JapaneseOfTheNotes"/>).
+   /// </summary>
+   public WhatANoteTypeGives(DeckOnDisk deck, DeckFieldRoles roles)
    {
       Deck = deck;
       Roles = roles;
-      NoteCount = noteCount;
-      TextCount = texts.Count;
-      AverageTextLength = ReservoirSentenceText.AverageLengthOf(texts);
-      Examples = ExamplesSpreadEvenlyOver(texts);
-   }
-
-   /// <summary>
-   /// What the notes of the note type of <paramref name="deck"/> that <paramref name="roles"/> recognized the fields of give, read from<br/>
-   /// <paramref name="database"/>, the deck's.
-   /// </summary>
-   public static WhatANoteTypeGives Of(DeckOnDisk deck, DeckFieldRoles roles, AnkiPackageDatabase database)
-   {
-      var notes = database.NotesOf(roles.NoteType).ToList();
-      return new WhatANoteTypeGives(deck, roles, notes.Count, [.. notes.Select(roles.JapaneseTextOf).OfType<ReservoirSentenceText>()]);
    }
 
    /// <summary>The deck the note type is of.</summary>
@@ -46,16 +36,16 @@ public sealed class WhatANoteTypeGives
    public AnkiNoteType NoteType => Roles.NoteType;
 
    /// <summary>How many notes the deck has of the note type.</summary>
-   public int NoteCount { get; }
+   public int NoteCount => Roles.JapaneseOfTheNotes.NoteCount;
 
    /// <summary>How many of the notes hold Japanese in the field recognized as the Japanese: sentences, or words when it holds words.</summary>
-   public int TextCount { get; }
+   public int TextCount => Roles.JapaneseOfTheNotes.Texts.Count;
 
-   /// <summary>The average length of the Japanese, in characters, cleaned as the reservoir keeps it.</summary>
-   public double AverageTextLength { get; }
+   /// <summary>The average length of the Japanese, in characters, cleaned as the reservoir keeps it: what decided whether it's words rather than sentences.</summary>
+   public double AverageTextLength => Roles.JapaneseOfTheNotes.AverageLength;
 
    /// <summary>A few of the notes' Japanese, spread evenly over the notes: the first, and others further on.</summary>
-   public IReadOnlyList<ReservoirSentenceText> Examples { get; }
+   public IReadOnlyList<ReservoirSentenceText> Examples => ExamplesSpreadEvenlyOver(Roles.JapaneseOfTheNotes.Texts);
 
    /// <summary>How many sentences the note type gives the reservoir: none when it holds words rather than sentences.</summary>
    public int SentenceCount => GivesWordsRatherThanSentences ? 0 : TextCount;

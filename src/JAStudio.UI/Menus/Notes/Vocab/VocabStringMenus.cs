@@ -44,7 +44,7 @@ class VocabStringMenus
       var items = new List<SpecMenuItem>
                   {
                      Adding(ShortcutFinger.Home1("Synonym"), related.Synonyms.Contains, (it, added) => it.RelatedNotes.Synonyms.Add(added)),
-                     NoteCommandMenuItem.Running(ShortcutFinger.Home2, VocabCommands.AddSynonymsTransitivelyOneLevel, vocab, text, enabled: word is not null),
+                     NoteCommandMenuItem.Running(ShortcutFinger.Home2, VocabCommands.AddSynonymsTransitivelyOneLevel, vocab, text),
                      Adding(ShortcutFinger.Home3("Confused with"), related.ConfusedWith.Contains, (it, added) => it.RelatedNotes.ConfusedWith.Add(added)),
                      Adding(ShortcutFinger.Home4("Antonym"), related.Antonyms.Contains, (it, added) => it.RelatedNotes.Antonyms.Add(added)),
                      SpecMenuItem.Command(ShortcutFinger.Home5("Form"), () => vocab.Edit(it => it.Forms.Add(text)), enabled: !matchedForms.Contains(text)),
