@@ -14,15 +14,17 @@ using JAStudio.Core.SysUtils.Json;
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 
 /// <summary>
-/// A vocab's match-condition (<see cref="VocabNoteMatchingConfiguration.MatchCondition"/>): the condition a word in a sentence must meet to match the<br/>
-/// vocab. It's an "all of" group of conditions on a word (<see cref="AsACondition"/>), which a word meets when it meets each of them. A vocab with<br/>
-/// none has an empty one (<see cref="None"/>), which every word meets.
+/// A vocab's match-condition (<see cref="VocabNoteMatchingConfiguration.MatchCondition"/>): the condition a word in a sentence<br/>
+/// (<see cref="CandidateWordVariant"/>) must meet to match the vocab. It's an "all of" group of conditions on a word (<see cref="WordConditions"/>,<br/>
+/// <see cref="AsACondition"/>), which a word meets when it meets each of them. A vocab with none has an empty one (<see cref="None"/>), which every<br/>
+/// word meets.
 /// </summary>
 /// <remarks>
 /// The corpus stores it in its vocab's file as JSON (<see cref="ToJson"/>). Each condition is an object whose key says what kind it is, such as<br/>
 /// <c>{"allOf": [...]}</c>, <c>{"not": {...}}</c>, <c>{"fact": "singleToken"}</c>, <c>{"precedingToken": {"fact": "godanVerb"}}</c> for a condition on<br/>
-/// a subject found from the word, or <c>{"sharedCondition": "FollowsAPastTenseStem"}</c> for a shared-condition, used by its name. Reading one<br/>
-/// (<see cref="FromJson"/>) finds its shared-conditions by name in the corpus's (<see cref="SharedConditions"/>), so they must be loaded first.
+/// a subject found from the word, or <c>{"sharedCondition": "FollowsAPastTenseStem"}</c> for a shared-condition (<see cref="ISharedCondition"/>), used<br/>
+/// by its name. Reading one (<see cref="FromJson"/>) finds its shared-conditions by name in the corpus's (<see cref="SharedConditions"/>), so they<br/>
+/// must be loaded first.
 /// </remarks>
 /// <remarks>review-naming:matching: MatchCondition, the type of a vocab's match-condition, which was an AllOfGroup of CandidateWordVariant with no type<br/>
 /// of its own (Claude, 2026-12-11).</remarks>
@@ -42,7 +44,10 @@ public sealed record MatchCondition
    /// <exception cref="ArgumentException">When it's a condition on another subject.</exception>
    public static MatchCondition Of(Condition condition) => new(ConditionGroup.AsAnAllOf(condition.AsAConditionOn<CandidateWordVariant>()));
 
-   /// <summary>The match-condition as the condition it is: an "all of" group of conditions on a word, the root of the tree the tree editor edits.</summary>
+   /// <summary>
+   /// The match-condition as the condition it is: an "all of" group of conditions on a word, the root of the tree the tree editor edits<br/>
+   /// (<see cref="Editing.EditedMatchCondition"/>).
+   /// </summary>
    public AllOfGroup<CandidateWordVariant> AsACondition { get; }
 
    /// <summary>Its conditions, each of which a word must meet to match its vocab, in the order the tree editor shows them.</summary>
@@ -61,8 +66,8 @@ public sealed record MatchCondition
    public CheckedCondition CheckedAgainst(CandidateWordVariant word) => AsACondition.CheckedAgainst(word);
 
    /// <summary>
-   /// Whether one of its conditions is <paramref name="rule"/>'s: means the same as one of its conditions, as the conditions of the vocab migrated from<br/>
-   /// the rule do. The tags below <see cref="Tagging.Tags.Vocab.Matching.Uses"/> say which vocab hold the rules that take texts.
+   /// Whether one of its conditions is <paramref name="rule"/>'s, meaning the same as the condition the rule stands for (<see cref="MatchingRule.Recognizes"/>),<br/>
+   /// as the conditions of the vocab migrated from the rule do. The tags below <see cref="Tagging.Tags.Vocab.Matching.Uses"/> say which vocab hold the rules that take texts.
    /// </summary>
    public bool Holds(MatchingRule rule) => Conditions.Any(rule.Recognizes);
 
@@ -117,7 +122,7 @@ public sealed record MatchCondition
    /// </summary>
    /// <exception cref="FormatException">When it isn't a condition on a word, or uses a shared-condition there's none of.</exception>
    public static MatchCondition FromJsonText(string text, SharedConditions sharedConditions) =>
-      FromJson(text.Trim().Length == 0 ? null : JsonObjectIn(text), sharedConditions);
+      FromJson(string.IsNullOrWhiteSpace(text) ? null : JsonObjectIn(text), sharedConditions);
 
    /// <exception cref="FormatException">When <paramref name="text"/> isn't a JSON object, such as text that isn't JSON at all.</exception>
    static JsonObject JsonObjectIn(string text)

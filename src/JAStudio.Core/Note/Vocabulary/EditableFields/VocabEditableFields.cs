@@ -4,8 +4,6 @@ using System.Linq;
 using JAStudio.Core.Note.EditableFields;
 using JAStudio.Core.Note.NoteFields;
 using JAStudio.Core.Note.Vocabulary.Matching;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 using JAStudio.Core.Note.Vocabulary.RelatedVocab;
 
 namespace JAStudio.Core.Note.Vocabulary.EditableFields;

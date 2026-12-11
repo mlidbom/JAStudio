@@ -1,10 +1,7 @@
 using System.Collections.Generic;
-using System.Linq;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary.Tevents;
