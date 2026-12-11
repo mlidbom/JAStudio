@@ -32,28 +32,16 @@ public sealed class TokenizerDictionary
    public static TokenizerDictionary TheBundledIpadic { get; } =
       new("bundled IPADIC", new DirectoryInfo(Path.Combine(JAStudiosAssemblies.Folder.FullName, "dic")));
 
-   /// <summary>
-   /// The release of UniDic JAStudio's tokenizer reads with: contemporary spoken Japanese, 2025.12. It reads colloquial speech, such as an<br/>
-   /// imperative followed by よ, better than the one for written Japanese (unidic-cwj-202512), and JAStudio's sentences are mostly speech: see<br/>
-   /// <c>dev_docs/todo/switching-to-unidic.md</c>.
-   /// </summary>
-   const string UniDicRelease = "unidic-csj-202512";
-
-   static readonly Lazy<TokenizerDictionary> TheUniDic = new(TheInstalledUniDic);
+   static readonly Lazy<TokenizerDictionary> TheUniDic = new(() => In(UniDicRelease.ContemporarySpokenJapanese202512.DownloadedInto(JAStudiosLocalDataFolder)));
 
    /// <summary>
-   /// UniDic for contemporary spoken Japanese, release 2025.12, which JAStudio's tokenizer reads with: in <c>unidic-csj-202512</c> in JAStudio's<br/>
-   /// folder of the user's local application data, beside JMdict's database. Opened when first used.
+   /// UniDic for contemporary spoken Japanese, release 2025.12 (<see cref="UniDicRelease.ContemporarySpokenJapanese202512"/>), which JAStudio's<br/>
+   /// tokenizer reads with: in JAStudio's folder of the user's local application data, beside JMdict's database, downloaded there from NINJAL the<br/>
+   /// first time it's used on this machine. Opened when first used.
    /// </summary>
    public static TokenizerDictionary UniDic => TheUniDic.Value;
 
-   static TokenizerDictionary TheInstalledUniDic()
-   {
-      var folder = new DirectoryInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "JAStudio", UniDicRelease));
-      return folder.Exists
-                ? new TokenizerDictionary(UniDicRelease, folder)
-                : throw new DirectoryNotFoundException($"UniDic, which JAStudio's tokenizer reads with, isn't in {folder.FullName}. Download {UniDicRelease}.zip from https://clrd.ninjal.ac.jp/unidic/back_number.html and unpack it there.");
-   }
+   static DirectoryInfo JAStudiosLocalDataFolder => new(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "JAStudio"));
 
    /// <summary>The tokenizer dictionary in <paramref name="folder"/>, named by the folder's name, such as <c>unidic-cwj-202512</c>.</summary>
    public static TokenizerDictionary In(DirectoryInfo folder) => new(folder.Name, folder);

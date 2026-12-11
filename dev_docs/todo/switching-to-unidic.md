@@ -4,8 +4,8 @@
 > the port, is in progress: the tokenizer reads with the spoken-language UniDic, and 48 of the 230 parsing cases parse differently,
 > listed below. How each is judged, and what's then done about it, is in
 > [judging what UniDic changes in parsing](judging-what-unidic-changes-in-parsing.md) (Magnus, 2026-11-15), which replaces
-> what this plan says is to be fixed and accepted. Open for Magnus: how the dictionary ships (Claude recommends downloading it on
-> first use, from NINJAL: below).
+> what this plan says is to be fixed and accepted. The dictionary is downloaded on first use, from NINJAL, and cached in CI (Magnus,
+> 2026-12-11: below).
 
 JAStudio's tokenizer, MeCab (MeCab.DotNet), reads with a **tokenizer dictionary** (`TokenizerDictionary`): the words it
 knows, with their parts of speech, inflections and base forms, and the costs by which it picks how to cut a text into
@@ -63,26 +63,31 @@ Compared over the same million reservoir sentences with the comparison below:
 - **MeCab.DotNet reads it:** its features have 29 fields, some with quoted commas, such as the accent `"1,0"`, which
   `MeCabFeatureFields` reads.
 
-## Open: how the dictionary ships (Magnus; Claude recommends downloading it on first use, from NINJAL)
+## How the dictionary ships: downloaded on first use, from NINJAL (Magnus, 2026-12-11)
 
 IPADIC comes in MeCab.DotNet's NuGet package, copied next to the assemblies. UniDic 2025.12 is 1.3 GB unpacked, 1 GB of it
 one file, the matrix of connection costs, and 0.7 GB zipped. That rules out IPADIC's way: nuget.org takes packages of up to
 250 MB, and GitHub refuses files over 100 MB (Git LFS would take it, beyond the free quota). The NuGet package
-`Alissa.UniDic-CWJ.binary` is unofficial and stuck at UniDic 2.3.0 (2020). What's left is downloading it on first use, from
-NINJAL (`https://clrd.ninjal.ac.jp/unidic_archive/2512/unidic-csj-202512.zip`) or from a mirror of our own, as JMdict's
-database is generated on first use into the same folder. Until it's decided, the branch reads it from
-`%LOCALAPPDATA%/JAStudio/unidic-csj-202512`, put there by hand; a missing folder fails saying how to get it.
+`Alissa.UniDic-CWJ.binary` is unofficial and stuck at UniDic 2.3.0 (2020).
 
-**Claude's recommendation (2026-11-13): download it on first use, straight from NINJAL,** pinned to the release's URL and
-checked by its SHA-256, unpacked into `%LOCALAPPDATA%/JAStudio/unidic-csj-202512`. Nothing hosted, nothing external changed.
-- NINJAL served 100 MB in 10.7 seconds, so the 710 MB zip takes about 75 seconds, once.
-- A mirror of ours would save about half of that: xz packs the dictionary into 372 MB (`matrix.bin` 346 MB, `sys.dic`
-  27 MB). Not worth hosting for. If NINJAL ever moves the file, the check fails loudly, and a GitHub release asset of the
-  public repository, which downloads without signing in, takes its place.
-- CI (`ci.yml`, `dotnet test` on Ubuntu) needs it too: download on first use works there unchanged, about a minute
-  slower. Caching it in GitHub Actions would change the workflow, which needs Magnus's word.
-- MeCab.DotNet maps `matrix.bin` into memory (`MeCab.Core.Connector`), so its gigabyte isn't Anki's private memory: only
-  the pages a parse touches are read, from the operating system's file cache.
+**So JAStudio downloads it the first time a machine needs it, straight from NINJAL** (`UniDicRelease`), as JMdict's
+database is generated on first use into the same folder. Claude recommended it on 2026-11-13; Magnus said go on 2026-12-11.
+
+- **Where:** `%LOCALAPPDATA%/JAStudio/unidic-csj-202512` (`~/.local/share/JAStudio` on Linux), which every checkout and
+  every JAStudio of the user shares: once a machine.
+- **Pinned:** to the release's URL, `https://clrd.ninjal.ac.jp/unidic_archive/2512/unidic-csj-202512.zip`, and its
+  SHA-256. If NINJAL ever changes or moves the file, the download fails saying so. A GitHub release asset of the public
+  repository, which downloads without signing in, would then take its place.
+- **How long:** the 710 MB zip downloaded and unpacked in 62 seconds (2026-12-11).
+- **JAStudios starting at once download it once:** the first takes a lock between processes beside the folder, and the
+  others wait for it. It's unpacked into a folder of its own, renamed into place once whole. Two programs started together
+  on an empty folder were tried: one downloaded, the other waited and read the same folder.
+- **CI caches it** (`ci.yml`): restored before the specifications, and saved after them whether they pass or not, keyed
+  by `UniDicRelease.cs`. A run on a clean runner downloads it, about a minute more.
+- A mirror of ours would save about half of the download: xz packs the dictionary into 372 MB (`matrix.bin` 346 MB,
+  `sys.dic` 27 MB). Not worth hosting for.
+- MeCab.DotNet maps `matrix.bin` into memory (`MeCab.Core.Connector`), so its gigabyte isn't the process's private memory:
+  only the pages a parse touches are read, from the operating system's file cache.
 
 ## The comparison tool
 

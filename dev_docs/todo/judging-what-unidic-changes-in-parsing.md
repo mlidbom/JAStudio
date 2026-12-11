@@ -232,7 +232,7 @@ listed, in the sentence's order. A vocab's id is given where both sides display 
 6. **Every specification passes.** Then the debatable cases are looked at again.
 7. **Sentences outside the parsing cases,** as far as is decided then, each by reading.
 
-The rest of the migration follows in `switching-to-unidic.md`: how the dictionary ships, and the names and kana forms.
+The rest of the migration follows in `switching-to-unidic.md`: the names and kana forms.
 
 ## The basics first: the test sentences in the corpus (Magnus's proposal, 2026-11-15, under discussion)
 

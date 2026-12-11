@@ -37,6 +37,16 @@ jobs:
           path: ~/.local/share/JAStudio/jmdict.db
           key: jmdict-db-${{ runner.os }}-${{ hashFiles('src/JAStudio.Dictionary/**/*.cs', 'src/JAStudio.Dictionary/*.csproj') }}
 
+      # JAStudio's tokenizer reads with UniDic, which JAStudio downloads from NINJAL where it isn't there yet: 0.7 GB, about a minute of each
+      # run on a clean runner. UniDicRelease names the release JAStudio downloads. It's saved in a step of its own, after the specifications,
+      # whether they pass or not: actions/cache saves only after a job that succeeds.
+      - name: Restore the downloaded UniDic
+        id: unidic
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.local/share/JAStudio/unidic-*
+          key: unidic-${{ runner.os }}-${{ hashFiles('src/JAStudio.Core/LanguageServices/MeCab/UniDicRelease.cs') }}
+
       - name: Setup dev environment
         run: ./setup-dev.sh
 
@@ -45,6 +55,13 @@ jobs:
       - name: Run the .NET specifications
         shell: pwsh
         run: ./dev_scripts/run-the-specifications.ps1 -NoBuild -Filter "FullyQualifiedName!~BulkLoaderTests"
+
+      - name: Save the downloaded UniDic
+        if: ${{ !cancelled() && steps.unidic.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.local/share/JAStudio/unidic-*
+          key: ${{ steps.unidic.outputs.cache-primary-key }}
 
       # The report gives each failing specification's message and stack trace, which dotnet test's console output leaves out.
       - name: Show the specifications' report
