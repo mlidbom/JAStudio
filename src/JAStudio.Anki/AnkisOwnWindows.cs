@@ -14,11 +14,6 @@ public sealed class AnkisOwnWindows(IAnkisWindows ankisWindows) : ISRSWindows
 {
    readonly IAnkisWindows _ankisWindows = ankisWindows;
 
-   public void Refresh() => _ankisWindows.Refresh();
-
-   /// <summary>Shows <paramref name="message"/> in Anki's tooltip.</summary>
-   public void ShowAPassingMessage(string message, TimeSpan shownFor) => _ankisWindows.ShowATooltip(message, shownFor);
-
    public void OpenTheBrowserOn(IReadOnlyCollection<long> studyNoteIds) => _ankisWindows.OpenTheBrowserOn(TheSearchThatFindsTheAnkiNotesWith(studyNoteIds));
 
    public void OpenThePreviewerOn(long studyNoteId) => _ankisWindows.OpenTheBrowserAndThePreviewerOn(TheSearchThatFindsTheAnkiNotesWith([studyNoteId]));

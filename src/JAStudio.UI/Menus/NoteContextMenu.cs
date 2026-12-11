@@ -258,7 +258,7 @@ public class NoteContextMenu(TemporaryServiceLocator services)
       _services.BackgroundTaskManager.Run(() =>
       {
          _services.LocalNoteUpdater.ReparseMatchingSentences(text);
-         _services.SRSWindows.ShowAPassingMessage($"Reparsed sentences matching: {text}");
+         WorkspaceWindow.ShowAPassingMessage($"Reparsed sentences matching: {text}");
       });
    }
 
