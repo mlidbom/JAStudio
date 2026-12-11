@@ -52,5 +52,5 @@ needing Anki (his call, asked).
 `AvaloniaFatalErrorHandler`, `FatalErrorDialog` (review-naming comments), log a failed background task once, and a tagged
 comment at `ui_show_tooltip`/`ui_refresh` (both sides): unused by main, but kept until `unidic` merges main, since
 Magnus's Anki loads the main checkout's add-on (symlink) and his JAStudio ran from worktree_1. Then it merges, checks CI,
-reports and ends; post its result on the topic in a line or two. Left: import runs half-done if Anki closes mid-run
+reports and ends. Magnus tagged the topic closed/done at 16:43: post there only if the follow-up changes what he sees. Left: import runs half-done if Anki closes mid-run
 (importing is going away); `When_what_the_UI_thread_does_fails` builds its handler itself.
