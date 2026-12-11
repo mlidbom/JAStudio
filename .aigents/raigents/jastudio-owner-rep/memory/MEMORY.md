@@ -10,4 +10,4 @@
 - [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — a chance byte match in a branch build, settled: main's build is clean; MpCmdRun -DisableRemediation scans without removing
 - [Lower case on purpose](lower-case-on-purpose-haigent.md) — done 2026-12-10 00:50 (8d40f8ae5, f3a5491ad), reported on f25532c9; what it noticed and left
 - [Keeping main's CI green](keeping-mains-ci-green.md) — Magnus made it mine 2026-12-11 (7e9b6645485844aab5bca2c464a6059c): wait-for-ci.ps1 after every push to main, fix red at once
-- [Cutting the Anki umbilical](cutting-the-anki-umbilical.md) — on main 2026-12-11 (f777b7000), CI green, reported; waiting for the haigent anki-optional's small follow-up, then it ends
+- [Cutting the Anki umbilical](cutting-the-anki-umbilical.md) — done 2026-12-11 (f777b7000, ef1f5d01a), topic closed; left: remove ui_show_tooltip/ui_refresh once unidic merges main
