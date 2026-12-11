@@ -220,6 +220,10 @@ JAStudio and git can work with. Agreed:
     line's for good, and the link from a sentence taken into the corpus back to its line holds. Another package with the
     same file name, as two uploaders' decks can have, is refused rather than imported over. The media are listed in the
     media map's order, and every line ends with LF, on every platform.
+  - **Next, once every deck is imported: `reservoir fill-decks` reads the imported decks,** not the `.apkg` files it
+    reads now (Magnus, 2026-12-11, on Claude's suggestion of 2026-11-12). The files are the truth, and the reservoir's
+    SQLite file an index derived from them, so it should be filled from them. The two commands then stop looking like
+    synonyms. Not before, since only the five trial decks are imported so far.
 
 ## Magnus's direction for importing (2026-11-12)
 
