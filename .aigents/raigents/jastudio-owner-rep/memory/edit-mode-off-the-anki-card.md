@@ -31,6 +31,6 @@ Told Magnus on the topic what goes and what stays. Related: [[a-worktree-for-eac
 host now says the mode: enum `BreakdownMode` (`Reading`, `Edit`). Correction asked: `refactor:` comments for the token
 view models' home and the misnamed namespace `JAStudio.Core.UI.Web.Sentence`, `review-naming:` on `BreakdownMode.Reading`,
 rename `MatchIsDisplayed` unless unidic touches it, retitle the setting; then it merges, checks CI, reports and ends.
-Waiting for that report; post it on the topic briefly. Told unidic-migration-worktree_1 the merge breaks
+Waiting for that report. Magnus tagged the topic closed/done at 16:19: post only one line there, the setting's new title. Told unidic-migration-worktree_1 the merge breaks
 `MatchesDisplayedOutsideEditMode` (now `DisplayedMatches`). Flaky `When_describing_what_the_heap_holds`: a `bug:` comment
 at `HeapCensus`; fix it if it turns CI red.
