@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Checking;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Words;
 using JAStudio.Core.SysUtils.Json;
@@ -57,6 +59,22 @@ public sealed record MatchCondition
 
    /// <summary>It checked against <paramref name="word"/>: whether the word meets it, and each of the conditions it holds checked against the word.</summary>
    public CheckedCondition CheckedAgainst(CandidateWordVariant word) => AsACondition.CheckedAgainst(word);
+
+   /// <summary>
+   /// Whether one of its conditions is <paramref name="rule"/>'s: means the same as one of its conditions, as the conditions of the vocab migrated from<br/>
+   /// the rule do. The tags below <see cref="Tagging.Tags.Vocab.Matching.Uses"/> say which vocab hold the rules that take texts.
+   /// </summary>
+   public bool Holds(MatchingRule rule) => Conditions.Any(rule.Recognizes);
+
+   /// <summary>Whether one of its conditions is <paramref name="rule"/>'s condition while required (<see cref="RequireForbidMatchingRule.WhenRequired"/>).</summary>
+   public bool Requires(RequireForbidMatchingRule rule) => Conditions.Any(it => rule.ChoiceOf(it) == RequireForbidChoice.Required);
+
+   /// <summary>
+   /// What its conditions add to its vocab's priority (<see cref="VocabNoteMatchingConfiguration.CustomRequirementsWeight"/>): what each rule's weighs, as<br/>
+   /// the rule did before match-conditions. Each of its flattened conditions is weighed (<see cref="ConditionGroup{TSubject}.FlattenedConditions"/>), and<br/>
+   /// each that means the same as a rule's (<see cref="Condition.MeansTheSameAs"/>) is that rule's, so a shared-condition weighs what its definition weighs.
+   /// </summary>
+   public int Weight => AsACondition.FlattenedConditions.Sum(condition => MatchingRules.All.Sum(rule => rule.WeightOf(condition)));
 
    /// <summary>Whether it uses <paramref name="sharedCondition"/> by name (<see cref="Condition.Uses"/>).</summary>
    public bool Uses(ISharedCondition sharedCondition) => AsACondition.Uses(sharedCondition);

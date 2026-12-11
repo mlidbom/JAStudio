@@ -94,7 +94,7 @@ public abstract class When_using_a_shared_condition_wherever_its_definition_is :
       [XF] public void godan_potentials_condition_with_its_facts_in_the_other_order_weighs_what_the_rule_does_since_it_means_the_same() =>
          VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.CustomRequirementsWeight.Must().Be(30);
 
-      [XF] public void and_reads_as_the_rule_required() => VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.MatchConditionRequires(MatchingRules.GodanPotential).Must().BeTrue();
+      [XF] public void and_reads_as_the_rule_required() => VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.MatchCondition.Requires(MatchingRules.GodanPotential).Must().BeTrue();
 
       [XF] public void the_combination_with_single_token_weighs_what_its_three_rules_do_50_30_and_1() =>
          VocabRequiringIrrealisASingleTokenAndNoIchidan.MatchingConfiguration.CustomRequirementsWeight.Must().Be(81);
@@ -135,7 +135,7 @@ public abstract class When_using_a_shared_condition_wherever_its_definition_is :
          TheVocab.Select(it => it.MatchingConfiguration.CustomRequirementsWeight).Must().SequenceEqual(TheVocab.Select(it => _weightsBefore[it]));
 
       [XF] public void the_godan_potential_reads_as_the_rule_required_still() =>
-         VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.MatchConditionRequires(MatchingRules.GodanPotential).Must().BeTrue();
+         VocabRequiringGodanPotentialInTheOtherOrder.MatchingConfiguration.MatchCondition.Requires(MatchingRules.GodanPotential).Must().BeTrue();
 
       [XF] public void the_vocab_as_stored_and_read_back_uses_the_shared_condition_by_name() =>
          MatchConditionOf(AsStoredAndReadBack(VocabRequiringIrrealisAndNoIchidan)).Must().Be(MatchCondition.AllOf(FollowsAnIrrealisFormOfNoIchidanVerb));

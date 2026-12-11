@@ -55,15 +55,6 @@ public class VocabNoteMatchingConfiguration : TeventiveComponent<VocabNote, INot
    /// <summary>The require/forbid rules that aren't conditions in the <see cref="MatchCondition"/>: dictionary form (start), and yielding the last token.</summary>
    public VocabMatchingRequireForbidFlags RequiresForbids { get; }
 
-   /// <summary>
-   /// Whether one of the <see cref="MatchCondition"/>'s conditions is <paramref name="rule"/>'s: means the same as one of its conditions, as the conditions<br/>
-   /// of the vocab migrated from the rule do. The tags below <see cref="Tagging.Tags.Vocab.Matching.Uses"/> say which vocab hold the rules that take texts.
-   /// </summary>
-   public bool MatchConditionHolds(MatchingRule rule) => MatchCondition.Conditions.Any(rule.Recognizes);
-
-   /// <summary>Whether one of the <see cref="MatchCondition"/>'s conditions is <paramref name="rule"/>'s condition while required (<see cref="RequireForbidMatchingRule.WhenRequired"/>).</summary>
-   public bool MatchConditionRequires(RequireForbidMatchingRule rule) => MatchCondition.Conditions.Any(it => rule.ChoiceOf(it) == RequireForbidChoice.Required);
-
    public VocabMatchingFlags Flags { get; }
 
    public VocabYieldToSurface YieldToSurface { get; }
@@ -104,14 +95,7 @@ public class VocabNoteMatchingConfiguration : TeventiveComponent<VocabNote, INot
    public int CustomRequirementsWeight =>
       //review:matching: a condition that isn't a matching rule's weighs nothing, so priority knows only the rules. Priority once conditions can say
       //   more is open question 2 in dev_docs/matching-configuration.md.
-      RequiresForbids.MatchWeight + MatchConditionWeight + YieldToSurface.MatchWeight;
-
-   /// <summary>
-   /// What the <see cref="MatchCondition"/>'s conditions add to the vocab's priority: what each rule's weighs, as the rule did before match-conditions. Each<br/>
-   /// of the match-condition's flattened conditions is weighed (<see cref="ConditionGroup{TSubject}.FlattenedConditions"/>), and each that means the same as<br/>
-   /// a rule's (<see cref="Condition.MeansTheSameAs"/>) is that rule's, so a shared-condition weighs what its definition weighs.
-   /// </summary>
-   int MatchConditionWeight => MatchCondition.AsACondition.FlattenedConditions.Sum(condition => MatchingRules.All.Sum(rule => rule.WeightOf(condition)));
+      RequiresForbids.MatchWeight + MatchCondition.Weight + YieldToSurface.MatchWeight;
 
    internal VocabMatchingDto ToDto() => new()
    {

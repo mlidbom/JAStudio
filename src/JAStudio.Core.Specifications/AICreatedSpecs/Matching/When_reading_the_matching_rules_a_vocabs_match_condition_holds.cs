@@ -27,9 +27,9 @@ public class When_reading_the_matching_rules_a_vocabs_match_condition_holds : Sp
 
    VocabNoteMatchingConfiguration Configuration => Vocab.MatchingConfiguration;
 
-   string[] NamesOfTheRulesItHolds() => [.. MatchingRules.All.Where(Configuration.MatchConditionHolds).Select(it => it.Name)];
+   string[] NamesOfTheRulesItHolds() => [.. MatchingRules.All.Where(Configuration.MatchCondition.Holds).Select(it => it.Name)];
 
-   string[] NamesOfTheRulesItRequires() => [.. MatchingRules.All.OfType<RequireForbidMatchingRule>().Where(Configuration.MatchConditionRequires).Select(it => it.Name)];
+   string[] NamesOfTheRulesItRequires() => [.. MatchingRules.All.OfType<RequireForbidMatchingRule>().Where(Configuration.MatchCondition.Requires).Select(it => it.Name)];
 
    public class for_a_new_vocab : When_reading_the_matching_rules_a_vocabs_match_condition_holds
    {

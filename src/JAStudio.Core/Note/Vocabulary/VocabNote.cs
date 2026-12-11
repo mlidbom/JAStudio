@@ -116,7 +116,7 @@ public sealed class VocabNote : JPNote, IHasTextToSpeechAudio, ISnapshotable<Voc
    /// only those with one need analyzing when the vocab changes.
    /// </summary>
    public IReadOnlyList<string> TextsASentenceItCanMatchInContainsOneOf() =>
-      MatchingConfiguration.MatchConditionRequires(MatchingRules.Surface)
+      MatchingConfiguration.MatchCondition.Requires(MatchingRules.Surface)
          ? Forms.MatchedFormsList()
          : [.. Conjugator.GetStemsForAllForms().Concat(Forms.MatchedFormsList())];
 

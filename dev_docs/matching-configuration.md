@@ -1248,7 +1248,7 @@ Built 2026-11-12, as planned in
    is unchanged, order and names included, since the tree editor relies on it.
 2. **Weighing by meaning:** the rules recognize a condition that means the same as theirs (`RequireForbidMatchingRule`,
    `TextsMatchingRule`), and a vocab's priority weighs the match-condition's flattened conditions
-   (`MatchConditionAsRules.MatchWeight`, since step 4 `VocabNoteMatchingConfiguration.MatchConditionWeight`). So a shared-condition weighs what its definition weighs, a negated one what the
+   (`MatchConditionAsRules.MatchWeight`, since step 4 `VocabNoteMatchingConfiguration.MatchConditionWeight`, and since 2026-12-11 `MatchCondition.Weight`). So a shared-condition weighs what its definition weighs, a negated one what the
    forbidden rule does, and a combination put in a shared-condition weighs what its conditions did. No file holds a
    weight. A shared-condition's compared texts are its definition's, so a texts rule's condition given a name is still
    that rule's, for its weight and for the tags below `Tags.Vocab.Matching.Uses`. Godan potential built by hand with its
@@ -1481,7 +1481,8 @@ faster way only if he finds he misses the one click.
     when the vocab requires its surface.
 
   Each reads the match-condition's conditions as `MatchConditionAsRules` did: the weight its flattened conditions, the
-  other two its own conditions.
+  other two its own conditions. Since 2026-12-11 the match-condition reads them itself: `MatchCondition.Weight`,
+  `MatchCondition.Holds` and `MatchCondition.Requires`.
 - **The full rebuild changed nothing,** as it must: what the corpus stores never depended on the editors.
 
 ### The tree checked against a word in a sentence, as built
