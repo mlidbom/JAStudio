@@ -8,3 +8,4 @@ using Xunit.v3;
 [assembly: Parallelization(Mode = ParallelMode.All)]
 [assembly: AssemblyFixture(typeof(TheDictionaryShutDownOnceEverySpecificationHasRun))]
 [assembly: AssemblyFixture(typeof(ThreadPoolSizedForParallelSpecifications))]
+[assembly: AssemblyFixture(typeof(TheDictionaryLoadedBeforeAnySpecification))]

@@ -8,3 +8,4 @@ using Xunit.v3;
 // what each specification sends it in turn, so that gained nothing (2026-11-09).
 [assembly: Parallelization(Mode = ParallelMode.Collections)]
 [assembly: AssemblyFixture(typeof(TheDictionaryShutDownOnceEverySpecificationHasRun))]
+[assembly: AssemblyFixture(typeof(TheDictionaryLoadedBeforeAnySpecification))]
