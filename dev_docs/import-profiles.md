@@ -171,7 +171,8 @@ file's finding on hover.
   whose note type the open Anki profile has, and an added note ran those of its note type.
 
   An automatic run that has problems opens its import run window with the report instead of running. One that imports
-  says so in a tooltip in Anki.
+  said so in a tooltip in Anki; since 2026-12-11 in a passing message over the workspace, though nothing shows the
+  automatic runs in the standalone JAStudio (`AutomaticImportRunReports`).
 
 **One check or execution at a time.** Checks and executions, by hand or automatic, happen one at a time, so a check
 never sees an execution half done. A run is **out of date** when another run was executed after its check: that run may
@@ -276,7 +277,8 @@ doesn't matter to lookups.
     whose note type the open Anki profile has: one whose note type it hasn't has nothing to import there, and isn't
     reported as a problem in, say, the Anki profile for studying.
   - **What an automatic run shows.** One with problems opens its import run window, which checks again and shows the
-    report. One that imports shows a tooltip in Anki with the number of sentences; it doesn't list them in the List tab
+    report. One that imports shows a passing message with the number of sentences, in Anki's tooltip until 2026-12-11,
+    over the workspace since; it doesn't list them in the List tab
     or bring the workspace to the front, so adding notes one by one from a browser isn't interrupted. One with nothing to
     import shows nothing. Each is logged.
   - **A burst of signals.** AnkiConnect announces each added note, so a profile signalled again while it waits to run

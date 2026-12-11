@@ -6,7 +6,9 @@
 > See [The changeover, as built](#the-changeover-as-built-2026-12-02). Increments 1 to 4 are built: the names, the
 > Sync in place of Anki's notifications, the menus, and the HTTP path both ways. pythonnet and what only it used are
 > deleted, on Magnus's word the same day: see [Step 6, as built](#step-6-as-built-pythonnet-deleted-2026-12-02). Left:
-> starting, installing and publishing JAStudio.** The
+> starting, installing and publishing JAStudio. Since 2026-12-11 Anki is optional: nothing but the Sync and what is
+> about Anki by nature calls Anki, and nothing ends JAStudio for want of it. See
+> [Anki is optional, as built](#anki-is-optional-as-built-2026-12-11).** The
 > names are Claude's, and wait for Magnus's pass: see
 > [Increment 1 as built](#increment-1-as-built-the-names-2026-11-15).
 
@@ -217,7 +219,10 @@ development in various scenarios. Not required if it turns out to be a huge pain
   the same notes, but: "Usually they will have pretty much the same set of notes, and the fields stored in anki hardly
   ever change in a note. Should any minimal "corruption" ever occur it will be something like an extra note in anki
   that one jastudio does not know about."
-  - So with several connected, a study-note whose corpus note one of them doesn't have is normal, and no corruption.
+  - *Corrected 2026-12-11:* "So with several connected, a study-note whose corpus note one of them doesn't have is
+    normal" was an aigent's assumption, which Magnus never made. Magnus, 2026-12-11: "Only the main branch corpus is ever
+    used with my production Anki profile, and if an anki note is missing in the corpus, that is a case for deletion."
+    Nothing supports parallel corpora: see [Anki is optional, as built](#anki-is-optional-as-built-2026-12-11).
 - **What it means for the design (Claude, 2026-11-15, nothing tried):**
   - Calls from JAStudio to Anki need nothing more: the add-on's HTTP server answers whoever calls.
   - For what goes to the primary, the add-on has to know the running JAStudios and when each started. A JAStudio could
@@ -428,7 +433,8 @@ Studying view, and nothing in the workspace to show that a Sync is due.
 - **The study-notes of no note are of two kinds** (`StudyNoteComparison`), which were one list until now:
   - *Those that hold no note's id* (`StudyNotesThatHoldNoNotesId`): the corruption Magnus wanted counted and listed.
   - *Those that hold the id of a note the collection hasn't* (`StudyNotesWhoseNoteTheCollectionHasNot`), such as a
-    note deleted with its study-note kept. With several JAStudios connected to one Anki, they're normal.
+    note deleted in JAStudio. Since 2026-12-11 a person deletes both kinds in the Studying window: see
+    [Anki is optional, as built](#anki-is-optional-as-built-2026-12-11).
 - **The collection reads and compares in one step for a sync**
   (`JPCollection.ReadTheStudyNotesFromTheSRSAgainAndCompareThem`), so that a load can't empty the collection between
   the two. A study-note is compared with the note whose id it holds.
@@ -839,8 +845,9 @@ below. JAStudio inside Anki is as before: it calls Anki through pythonnet.**
   - *The collection isn't remembered between runs of JAStudio:* each run takes the one Anki has open.
 - **Each call looks for the Anki that serves now,** in the access file: the port and the token are new each
   time an Anki starts serving, as when Anki restarts or opens another profile.
-- **JAStudio loads with or without Anki** (`AnkisStudyNotesWhileAnkiCanBeUsed`): while Anki can't be used, the
-  load reads no study-notes, and every note shows as not studied until a sync reads them.
+- **JAStudio loads with or without Anki:** while Anki can't be used, the load reads no study-notes, and every note
+  shows as not studied until a sync reads them. *Since 2026-12-11 a reload keeps what the last read gave instead, and
+  `AnkisStudyNotesWhileAnkiCanBeUsed` is gone:* see [Anki is optional, as built](#anki-is-optional-as-built-2026-12-11).
 - **A port nothing listens on is given up after a second** (`AnkisHttpServer`): Windows otherwise keeps trying
   for two seconds, measured 2026-11-15. A request has no other time limit: it waits for Anki's answer as a call
   through pythonnet does.
@@ -868,7 +875,8 @@ below. JAStudio inside Anki is as before: it calls Anki through pythonnet.**
 **Known, and left:**
 
 - *A call other than a sync, made while Anki can't be used, fails with an exception,* such as "Open in previewer"
-  while Anki isn't running. Nothing checks beforehand, or says why in words, but the Sync button.
+  while Anki isn't running. Nothing checks beforehand, or says why in words, but the Sync button. *Since 2026-12-11 it
+  says why, and JAStudio keeps running:* see [Anki is optional, as built](#anki-is-optional-as-built-2026-12-11).
 - *The standalone JAStudio shows no reports of the automatic import runs,* which JAStudio inside Anki shows
   (`AutomaticImportRunReports`).
 - *Nothing specifies the standalone JAStudio's wiring itself:* its registrar is tried by running it.
@@ -1002,6 +1010,86 @@ included: "It all just works!"
 port nothing listens on, until the next JAStudio to start replaces it. Each request then fails after a second, and
 Anki's scheduling and reviewer hooks make several for each card. The card's iframe shows the browser's own error,
 where the card says why while no JAStudio runs.
+
+## Anki is optional, as built (2026-12-11)
+
+**Built 2026-12-11, on Magnus's go for the plan on the topic "Cut the umbilical with Anki": "Nothing is supposed to sync
+to anki without clicking sync. [...] JAStudio considers Anki an entirely optional studying addon, NOT a required runtime
+dependency."** It began with a crash: with Anki closed, using a TTS attempt in the standalone JAStudio ended the
+process.
+
+**What fails in what a click starts no longer ends JAStudio.**
+
+- *The UI thread's failures are shown, and JAStudio keeps running:* the standalone JAStudio handles Avalonia's
+  `Dispatcher.UnhandledException` (`AvaloniaFatalErrorHandler.ShowWhatFailsOnTheUIThread`). What fails on another
+  thread, with nothing to handle it, still ends the process (`Program.EndAtOnceOnAnExceptionNothingHandled`).
+- *"Anki can't be used right now" is a message, not a failure:* `SRSCannotBeUsedNowException`, in Core, is the base of
+  the Anki integration's `NoAnkiServesJAStudioException`, `AnkiRefusedTheCallException` and
+  `AnkiSpeaksAnotherContractException`. Nothing was changed in Anki when one is thrown. The window says why, that
+  nothing was changed, and to start Anki, or let it finish what it's doing, and try again.
+- *The failure window no longer says "Please restart Anki":* it says JAStudio keeps running, but what failed may be
+  left half done (`FatalErrorDialog`). One is open at a time.
+
+**What needs no Anki works without it:**
+
+- *Using a TTS attempt,* alone or in a batch, touches only JAStudio (`UsingASpeech`). **The Sync gives Anki a copy of
+  each audio file a study-note it writes references that Anki lacks,** before writing it (`SRSSync`,
+  `ISRSMedia.AddTheFilesItLacks`, `JPNote.TheAudioFilesItsStudyNoteReferences`). So does the MCP tool
+  `write_the_study_notes_that_differ`, which writes through `SRSSync.WriteTheStudyNotesOf`.
+  - *Whether Anki has a file* is looked up in its media folder on disk, whose path Anki gives once a write: Anki runs on
+    the same computer. A file of that name is taken to be the same, as JAStudio's files are named so that none differ
+    by one name.
+- *"Reparse matching sentences"* shows its message in a passing message near the workspace's bottom
+  (`WorkspaceWindow.ShowAPassingMessage`, `PassingMessage`), a window of its own, since the tabs' native web views cover
+  what Avalonia draws in their place. `ISRSWindows.ShowAPassingMessage` is gone, with `ISRSWindows.Refresh`, which
+  nothing called since the changeover.
+- *"Reload the collection from disk"*, and the MCP server's reload tools, keep what the last read of the study-notes
+  gave while Anki can't be used: the notes' studying statuses, Anki tags and study-note ids. The load tries the read, and
+  takes its failure for that reason as the answer, so Anki closing between a check and the read is no race. A reload no
+  longer forgets the study-note ids before it reads, which also has it forget what was held of a study-note deleted in
+  Anki. `AnkisStudyNotesWhileAnkiCanBeUsed` is gone: a read fails with why while Anki can't be used, as every call
+  does, so `list_the_study_notes_that_differ` says why, where it compared none.
+- *Deleting a note touches only JAStudio:* "Delete with the Anki note" is gone, with `ItsStudyNote`, and so is
+  `delete_a_note`'s `ankiNote`. The menu's confirmation says the Anki note stays until it's deleted in the Studying
+  window.
+- *Adding or removing an Anki tag* asks nothing of Anki when no chosen note has a study-note to change.
+- *The headless JAStudio starts on a computer with no Anki profile:* the MCP gateway leaves out
+  `--anki-collection-file`, and the headless JAStudio has no study-notes. Tried by starting the built headless host
+  without it.
+
+**Deleting the study-notes whose note is gone is a manual step** (Magnus: "Maybe make deleting orphans a manual step,
+but nothing is specifically written to support parallel universe corpuses?").
+
+- *The Studying window has "Delete the N study-notes whose note is gone",* for both kinds the last sync listed: those
+  that hold the id of a note the corpus hasn't, and those that hold no note's id. The list a person sees is the guard:
+  nothing else asks.
+- *It deletes only those that still belong to no note* (`SRSSync.DeleteTheStudyNotesOfNoNote`): it reads the
+  study-notes again first, so a study-note whose note the corpus has gained since, as from a fast-forward, stays.
+- *Anki's windows are told of the deletion,* as an Anki operation: the add-on's `notes_remove` tells them, where
+  JAStudio opened Anki's browser on an empty search to keep it from failing on a deleted note.
+
+**What is about Anki by nature still needs it, and says why without it,** changing nothing: opening a note in Anki's
+previewer, from the menu or with Ctrl+click on a card's link, and in its browser; suspending and unsuspending (Magnus:
+keep them immediate); Anki tags; renaming or deleting a branch below `anki::`; the import profiles and their runs; and the
+MCP server's study-note tools. Each is a call to Anki that fails with `SRSCannotBeUsedNowException` before it changes
+anything, and the boundary above, or the background task's, shows why. A card link's Ctrl+click is a request to the card
+server, which the card's script answers nothing of, so `NoteLinkOpener` shows what fails in it.
+
+**The Sync's two weak spots:**
+
+- *The Sync button asks whether a sync can run in the background,* where it asked on the UI thread: Anki took about a
+  second to be found gone when it ended without saying so, sometimes twice a click.
+- *`AnkiOverHttp.WhatHindersACallNow` catches `SRSCannotBeUsedNowException`,* the one base of the three refusals. A
+  call that fails in Anki (`CallToAnkiFailedException`), or a connection dropped while asking which collection Anki has
+  open, isn't Anki being unavailable: since the boundary above, it shows as a failure and JAStudio keeps running.
+
+**Specified:** with the pretend Anki closed (`PretendAnki.Close`), which refuses every call while it can't be used as
+Anki does, a reload keeps what the notes held, and a sync after Anki starts again gives them what Anki holds; unsuspending
+and adding an Anki tag fail with why and change nothing (`When_Anki_is_not_running`); a TTS attempt used gives Anki no
+copy, and the next sync gives it one that the study-note references (`When_generating_tts_audio_for_a_note`); deleting
+the study-notes of no note (`When_syncing_with_the_spaced_repetition_system`, `When_opening_the_studying_window`); the
+windows that show a failure, and that the UI thread runs on (`When_what_the_UI_thread_does_fails`); and the passing
+message (`When_a_passing_message_is_shown_over_a_window`).
 
 ## Step 6, as built: pythonnet deleted (2026-12-02)
 

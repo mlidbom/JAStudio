@@ -424,13 +424,11 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
          every Anki note with a tag in it, as one Anki operation. Built for the cleanup drive of the tags JAStudio had
          written into Anki (`corpus-data-model.md`), about two dozen branches, some with over a hundred paths below.
        - **Deleting a note, as decided with Magnus:** JAStudio is the master of the notes, and Anki only of a student's
-         studying, so Anki never prevents a deletion, and JAStudio deletes notes outside Anki too. What happens to a
-         note's Anki note, which holds its cards and their review history, is a choice (`ItsStudyNote`): kept as it is,
-         or deleted with the history, which can't be undone. The menu's delete dialog asks for the choice when the note
-         has an Anki note, keeping it by default; `delete_a_note` takes it as `ankiNote`, and fails without it for such a
-         note, as the dialog's question would stop a person. A kept Anki note is left alone, not suspended, which
-         changes only whether its cards come up for review: dealing with it in Anki is Magnus's to do. Its cards show
-         that the note no longer exists in JAStudio. The headless JAStudio can only keep an Anki note.
+         studying, so Anki never prevents a deletion, and JAStudio deletes notes outside Anki too. *Since 2026-12-11*
+         a deletion touches only JAStudio: the note's Anki note stays, with its cards and their review history, until a
+         person deletes it in the Studying window with the other study-notes whose note is gone
+         (`moving-jastudio-out-of-anki.md`, "Anki is optional, as built"). `delete_a_note` takes no `ankiNote` any more.
+         Until then the menu asked whether to keep the Anki note or delete it too (`ItsStudyNote`).
   - **Left out on purpose:** generating text-to-speech audio, which calls Azure or Google and costs money. A note's
     media lists aren't editable fields: `get_note` shows them as the corpus stores them, and the workspace's editors
     remove files from them.

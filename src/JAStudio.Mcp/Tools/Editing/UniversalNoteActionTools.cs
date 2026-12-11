@@ -3,7 +3,6 @@ using System.ComponentModel;
 using Compze.Abstractions;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
-using JAStudio.Core.SysUtils;
 using JAStudio.Mcp.Tools.Notes;
 using ModelContextProtocol.Server;
 

@@ -59,26 +59,15 @@ piece of code, or that would otherwise be lost in a long response.
   where the specifications that open windows need one for each of them, as the Studying window has
   (`StudyingWindow.OpenWindowsByServices`). The headless JAStudio renders its workspace, but has no spaced repetition
   system, so what is shown only with one can't be seen there either.
-- **(Claude, 2026-11-15) An automatic import's result shows in Anki's tooltip, though the Sync that started it was
-  clicked in the workspace.** `AutomaticImportRunReports` says "The import profile … imported N sentences" in a
-  passing message in Anki's window, from when an import in Anki started the run. Since increment 2 a Sync starts it,
-  from the Sync button. The workspace could say it instead, such as beside the Sync button, where the reason a sync
-  didn't run already shows.
 - **(Claude, 2026-11-15) Each change JAStudio makes in Anki could be an Anki operation that Anki's windows are told
   of,** as its tag changes are (`aqt.operations.on_op_finished`). Anki's browser, reviewer and undo menu then follow
-  it by themselves, which is the way Anki's developers recommend. Today the write of a study-note, suspending and
-  unsuspending a note's cards, and deleting a study-note change the collection and tell no window.
+  it by themselves, which is the way Anki's developers recommend. Today the write of a study-note, and suspending and
+  unsuspending a note's cards, change the collection and tell no window. Deleting study-notes tells them since
+  2026-12-11 (`notes_remove`).
   - *The sync's writes as one operation:* one call with every study-note to write (`col.update_notes`), which is one
     undo entry, "undo the sync", where each study-note is an entry of its own today, and one notification.
   - *Suspending many notes' cards as one operation,* for the same reasons: `BulkNoteChanges` suspends a note at a
     time.
-  - *Deleting the note under review with its study-note:* told of the operation, Anki's reviewer moves to the next
-    card. Untold, it keeps showing a card that no longer exists.
-- **(Claude, 2026-11-15) The card that says JAStudio is still loading could be JAStudio's own page.** While the
-  collection loads, Anki's card shows a text (`Mine.AppStillLoadingMessage`), and JAStudio has Anki draw its cards
-  again when the load is done (`ISRSWindows.Refresh`), by poking the reviewer's and the previewer's private members.
-  If the card were a page on the `CardServer` from the start, saying that JAStudio is loading, it could load the
-  card itself when the collection has loaded, and that last refresh could go.
 - **(Claude, 2026-11-17) Ichidan verbs split into rare godan verbs, and ichidan stems taken for godan imperatives.**
   Found while measuring the を check of `IchidanGodanPotentialOrImperativeHybridSplitter` (item 23 of that session's
   questions). Two experiments on the corpus at `b238707fd4c`: を before such a verb always keeping the ichidan verb, and
