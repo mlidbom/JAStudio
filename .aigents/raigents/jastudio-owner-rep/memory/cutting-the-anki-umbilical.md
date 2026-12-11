@@ -43,3 +43,6 @@ touches only JAStudio. No tombstones.
 Sync's study-note data; delete-with-Anki-note refuses up front without Anki; headless starts without a profile; the
 UI-thread boundary with "Anki isn't running" as a message, not "state can't be trusted". Suspend and Anki tags keep
 needing Anki (his call, asked).
+
+**Started 2026-12-11 15:56:** haigent `anki-optional` (`aigent:54bc906602874b79b14a4c320e356172`), worktree
+`C:\Dev\JAStudio.worktrees\anki-optional`, with the whole plan above; it reports to me, I report on the topic.
