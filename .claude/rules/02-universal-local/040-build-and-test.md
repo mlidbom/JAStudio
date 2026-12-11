@@ -30,10 +30,9 @@ A task that changes code, or anything the build or the tests read, isn't complet
 - All Python tests pass (`pytest`).
 - **Work that reaches `main`: Magnus's JAStudio is built from it,** so he can use it at once. Magnus, 2026-12-11: "DOD
   needs to include a compiled deployed usable JASTudio". In the main checkout, after `main` moves, `dotnet build
-  src\JAStudio.StandaloneHost\JAStudio.StandaloneHost.csproj -c Debug`: its output is what he starts, with Rider's run
-  configuration or without, and Rider may be closed. A build can't replace the files of a JAStudio that runs: then ask him
-  to close it, under the restart heading, and build once he has. The Anki add-on needs no build: his Anki loads the main
-  checkout's `anki-addon/addon`.
+  src\JAStudio.StandaloneHost\JAStudio.StandaloneHost.csproj -c Debug`, without waiting for him: his Start menu starts
+  JAStudio from a copy of that build, which leaves the build free while it runs, and his next start takes it in. The Anki
+  add-on needs no build: his Anki loads the main checkout's `anki-addon/addon`.
 
 A change to documents alone, or to comments alone, needs none of it.
 
