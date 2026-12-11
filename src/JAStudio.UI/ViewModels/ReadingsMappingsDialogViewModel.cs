@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Internals.Logging;
@@ -11,7 +10,7 @@ namespace JAStudio.UI.ViewModels;
 
 partial class ReadingsMappingsDialogViewModel : ObservableObject
 {
-   readonly Window _window;
+   readonly Action _closeTheWindow;
    readonly Core.TemporaryServiceLocator _services;
 
    [ObservableProperty] public partial string MappingsText { get; set; }
@@ -21,9 +20,11 @@ partial class ReadingsMappingsDialogViewModel : ObservableObject
    public RelayCommand SaveCommand { get; }
    public RelayCommand CancelCommand { get; }
 
-   public ReadingsMappingsDialogViewModel(Window window, Core.TemporaryServiceLocator services)
+   /// <param name="services">The services the dialog reads and saves the readings mappings through.</param>
+   /// <param name="closeTheWindow">Closes the dialog's window, as saving and cancelling do.</param>
+   public ReadingsMappingsDialogViewModel(Core.TemporaryServiceLocator services, Action closeTheWindow)
    {
-      _window = window;
+      _closeTheWindow = closeTheWindow;
       _services = services;
 
       MappingsText = "\n" + _services.CoreApp.Config.ReadReadingsMappingsFile();
@@ -41,13 +42,10 @@ partial class ReadingsMappingsDialogViewModel : ObservableObject
       _services.CoreApp.Config.SaveMappings(sorted);
 
       this.Log().Info("Readings mappings saved");
-      _window.Close(true);
+      _closeTheWindow();
    }
 
-   void Cancel()
-   {
-      _window.Close(false);
-   }
+   void Cancel() => _closeTheWindow();
 
    string SortedValueLinesWithoutDuplicatesOrBlankLines()
    {
