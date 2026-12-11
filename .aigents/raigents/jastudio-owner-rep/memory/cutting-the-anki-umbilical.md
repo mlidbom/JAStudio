@@ -1,6 +1,6 @@
 ---
 name: cutting-the-anki-umbilical
-description: "Magnus 2026-12-11 (f59dd632f6594208abde8aab4ae4fe44): Anki is an optional studying add-on, nothing talks to it but the Sync; survey of the 15 paths that still do, plan proposed, waiting for his go"
+description: "Magnus 2026-12-11 (f59dd632f6594208abde8aab4ae4fe44): Anki is an optional studying add-on, nothing talks to it but the Sync; plan agreed, haigent anki-optional at work since 15:56, reports to me"
 metadata:
   node_type: memory
   type: project

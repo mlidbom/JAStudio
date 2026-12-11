@@ -1,6 +1,6 @@
 ---
 name: edit-mode-off-the-anki-card
-description: "Magnus's go 2026-12-11 13:36 to remove edit mode from the Anki sentence card only; haigent queued at machine-manager, sixth, waiting for its go"
+description: "Magnus's go 2026-12-11 13:36 to remove edit mode from the Anki sentence card only; haigent edit-mode-off-the-anki-card at work since 15:55, reports to me"
 metadata:
   node_type: memory
   type: project
