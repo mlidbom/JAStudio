@@ -55,6 +55,9 @@
       <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0" />
       <PackageVersion Include="Microsoft.Diagnostics.Runtime" Version="4.2.751201" />
       <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
+      <!-- No project references it: MudBlazor brings it, through Microsoft.AspNetCore.Components.Forms, at 10.0.1, which has a denial of
+           service vulnerability (GHSA-rqwp-67g9-2w53, fixed in 10.0.16). Drop this line once MudBlazor requires 10.0.16 or newer. -->
+      <PackageVersion Include="Microsoft.Extensions.Validation" Version="10.0.16" />
       <PackageVersion Include="System.IO.Hashing" Version="11.0.0" />
    </ItemGroup>
 
