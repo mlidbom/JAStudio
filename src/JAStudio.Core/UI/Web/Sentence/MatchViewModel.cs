@@ -21,9 +21,7 @@ public class MatchViewModel
    readonly string _vocabForm;
 
    public Match Match { get; }
-   public bool MatchIsDisplayed { get; }
    public VocabMatch? VocabMatch { get; }
-   public CandidateWordVariantViewModel WordVariantVm { get; }
    public bool IsDisplayWord { get; }
    public string ParsedForm { get; }
    public string Answer { get; }
@@ -34,7 +32,6 @@ public class MatchViewModel
 
    /// <summary>The meta tags of the vocab matched, as <see cref="MetaTagsHtml"/> shows them; none for a match of no vocab.</summary>
    public IReadOnlyList<VocabMetaTag> MetaTags { get; }
-   public bool MatchOwnsForm { get; }
    public bool DisplayReadings { get; }
 
    public MatchViewModel(CandidateWordVariantViewModel wordVariantVm, Match match, Settings settings, VocabCollection vocab, BreakdownMode mode)
@@ -42,10 +39,8 @@ public class MatchViewModel
       Match = match;
       _settings = settings;
       _mode = mode;
-      MatchIsDisplayed = match.IsDisplayed;
       VocabMatch = match as VocabMatch;
       var config = wordVariantVm.CandidateWord.Word.Analysis.Configuration;
-      WordVariantVm = wordVariantVm;
       IsDisplayWord = wordVariantVm.IsDisplayWord;
       ParsedForm = match.ParsedForm;
       Answer = match.Answer;
@@ -56,7 +51,6 @@ public class MatchViewModel
       MetaTagsHtml = string.Empty;
       MetaTags = [];
       _metaTags = [];
-      MatchOwnsForm = ParsedForm == _vocabForm;
       DisplayReadings = ParsedForm != Readings;
 
       if(VocabMatch != null)
@@ -65,7 +59,6 @@ public class MatchViewModel
          _metaTags = VocabMatch.Vocab.GetMetaTags().ToList();
          MetaTagsHtml = VocabMatch.Vocab.MetaData.MetaTagsHtml(displayExtendedSentenceStatistics: false);
          MetaTags = VocabMatch.Vocab.MetaData.MetaTags(displayExtendedSentenceStatistics: false);
-         MatchOwnsForm = VocabMatch.Vocab.Forms.IsOwnedForm(ParsedForm);
          if(ParsedForm != _vocabForm)
             DisplayReadings = DisplayReadings && _vocabForm != Readings;
       }
