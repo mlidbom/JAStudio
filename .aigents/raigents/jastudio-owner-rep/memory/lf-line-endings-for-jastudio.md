@@ -10,7 +10,7 @@ metadata:
 
 **Done 2026-12-09 13:45, on Magnus's go** (his topic 8d41e0460d294da8a7ee1f1c35083a03, forwarded by tooling-with-magnus):
 `.gitattributes` `* text=auto eol=lf`, batch files CRLF; `.editorconfig` `end_of_line = lf` (90110c0e0). The main
-checkout rewritten with `~/.claude/src/give-the-checkouts-the-line-endings-git-checks-out.ps1 -Checkout C:\Dev\JAStudio`.
+checkout rewritten with `C:/Dev/Cloyt/src/give-the-checkouts-the-line-endings-git-checks-out.ps1 -Checkout C:\Dev\JAStudio`.
 Reported on the topic; machine-manager told.
 
 **What broke, and the fix (8ea387fb6):** JAStudio writes a note's file with the platform's newline (Compze's

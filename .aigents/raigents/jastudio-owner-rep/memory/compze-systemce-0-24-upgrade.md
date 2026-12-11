@@ -13,7 +13,7 @@ metadata:
 `ContainExactlyInAnyOrder` (`80e553a3e`): 7 `todo:compze:` resolved. The corpus repository got `* text=auto eol=lf`
 (`575601d34ad`, Magnus's go on 193db4554392418b8cba2a24a614b697, pointer in `3b80d2236`), since the serializer writes LF
 on every system. His checkout, the headless-corpus worktree and the source's specifications' corpus were rewritten to
-LF with `~/.claude/src/give-the-checkouts-the-line-endings-git-checks-out.ps1`. Checked: the old code's full rebuild
+LF with `C:/Dev/Cloyt/src/give-the-checkouts-the-line-endings-git-checks-out.ps1`. Checked: the old code's full rebuild
 changed nothing; the new code's `save_every_note` and `full_rebuild` left git status empty. Reported on 193db455 (closed
 by me) and on the three wish topics. Magnus was told to start JAStudio again.
 
