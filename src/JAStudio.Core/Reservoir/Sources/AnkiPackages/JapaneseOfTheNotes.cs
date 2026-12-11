@@ -26,7 +26,7 @@ public sealed class JapaneseOfTheNotes
 
    /// <summary>The Japanese <paramref name="notes"/>, every note of a note type, hold in <paramref name="japaneseField"/>; none when the note type has no Japanese field.</summary>
    internal static JapaneseOfTheNotes In(IReadOnlyList<RawNote> notes, FieldContents? japaneseField) =>
-      new(notes.Count, japaneseField is null ? [] : [.. notes.Select(it => japaneseField.TextOf(it.Field(japaneseField.Name))).OfType<ReservoirSentenceText>()]);
+      new(notes.Count, japaneseField is null ? [] : [.. notes.Select(japaneseField.TextOf).OfType<ReservoirSentenceText>()]);
 
    /// <summary>How many notes the note type has.</summary>
    public int NoteCount { get; }

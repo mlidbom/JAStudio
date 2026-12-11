@@ -102,16 +102,10 @@ public sealed class DeckFieldRoles
          fields.Where(it => share(it) >= 0.5).OrderByDescending(it => it.Name.ContainsOrdinalIgnoreCase("sentence")).ThenByDescending(share).FirstOrDefault();
    }
 
-   /// <summary>
-   /// The Japanese <paramref name="note"/>'s Japanese field holds, words or a sentence, cleaned as the reservoir keeps it, or null when it holds<br/>
-   /// none, or the note type has no Japanese field.
-   /// </summary>
-   public ReservoirSentenceText? JapaneseTextOf(RawNote note) => _japanese?.TextOf(note.Field(_japanese.Name));
-
    /// <summary>The sentence <paramref name="note"/> holds, or null when it holds none, or the note type holds words rather than sentences, or has no Japanese field.</summary>
    public SourceSentence? SentenceOf(RawNote note)
    {
-      if(JapaneseFieldHoldsWordsRatherThanSentences || JapaneseTextOf(note) is not {} text) return null;
+      if(JapaneseFieldHoldsWordsRatherThanSentences || _japanese?.TextOf(note) is not {} text) return null;
 
       return new SourceSentence(text,
                                 $"note {note.AnkiNoteId}",
