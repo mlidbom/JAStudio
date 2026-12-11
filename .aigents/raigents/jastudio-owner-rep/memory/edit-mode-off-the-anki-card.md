@@ -1,6 +1,6 @@
 ---
 name: edit-mode-off-the-anki-card
-description: "Magnus's go 2026-12-11 13:36 to remove edit mode from the Anki sentence card only; haigent queued at machine-manager, sixth, waiting for its go"
+description: "Magnus's go 2026-12-11 13:36 to remove edit mode from the Anki sentence card only; haigent edit-mode-off-the-anki-card at work since 15:55, reports to me"
 metadata:
   node_type: memory
   type: project
@@ -13,7 +13,7 @@ reviewer shows (Blazor, `JAStudio.Web`). Not from the workspace's sentence page:
 good enough to take over." So the setting `ShowSentenceBreakdownInEditMode`, the `k` shortcut, the Options checkbox and the
 workspace page's edit mode stay. Matches `dev_docs/jastudio-workspace.md`: the reviewer's Blazor pages stay for reading.
 
-**Waiting:** machine-manager queued the haigent sixth at 13:37 and sends the go when a place frees; no more asking needed.
+**Started 2026-12-11 15:55:** haigent `edit-mode-off-the-anki-card` (`aigent:18b3c14c09ae48d48957d58bc1064373`), worktree `C:\Dev\JAStudio.worktrees\edit-mode-off-the-anki-card`; it reports to me, I report on the topic.
 
 **What the brief must say** (found 2026-12-11):
 - The card's edit-mode parts: `SentenceTokens.razor` and `SentenceTokenTable.razor` (in `SentenceBreakdown.razor`),
