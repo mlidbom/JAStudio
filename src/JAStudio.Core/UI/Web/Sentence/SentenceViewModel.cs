@@ -11,10 +11,10 @@ public class SentenceViewModel
    public TextAnalysisViewModel Analysis { get; }
    public IReadOnlyList<MatchViewModel> DisplayedMatches { get; }
 
-   public SentenceViewModel(SentenceNote sentence, Settings settings, VocabCollection vocab)
+   public SentenceViewModel(SentenceNote sentence, Settings settings, VocabCollection vocab, BreakdownMode mode)
    {
       Sentence = sentence;
-      Analysis = new TextAnalysisViewModel(sentence.CreateBreakdownAnalysis(settings.BreakdownParsingOptions()), settings, vocab);
+      Analysis = new TextAnalysisViewModel(sentence.CreateBreakdownAnalysis(settings.BreakdownParsingOptions()), settings, vocab, mode);
       DisplayedMatches = Analysis.DisplayedMatches;
    }
 }

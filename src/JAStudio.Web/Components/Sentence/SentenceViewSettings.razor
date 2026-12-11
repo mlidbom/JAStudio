@@ -3,7 +3,7 @@
 
 <span class="view_settings">
     <span class="view_settings_title">Settings:</span>
-    @foreach(var toggle in SentenceViewToggleViewModel.TheOnesOnIn(Config))
+    @foreach(var toggle in SentenceViewToggleViewModel.TheOnesOnThatTheCardHonors(Config))
     {
         <span class="toggle @toggle.Name" title="@toggle.Title">@toggle.Abbreviation</span>
     }

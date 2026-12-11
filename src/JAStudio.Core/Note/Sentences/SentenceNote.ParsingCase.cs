@@ -22,8 +22,8 @@ public sealed partial class SentenceNote
    /// combination of the options that change it.
    /// </summary>
    /// <remarks>
-   /// The breakdown is the one a person reads the sentence by, whether or not the breakdown is shown in edit mode, which lists every match: the<br/>
-   /// result doesn't depend on a setting of the view.
+   /// The breakdown is the one a person reads the sentence by (<see cref="BreakdownMode.Reading"/>), whether or not a sentence's page shows its<br/>
+   /// breakdown in edit mode, which lists every match: the result doesn't depend on a setting of the view.
    /// </remarks>
    public ParsingCaseResult CreateParsingCaseResult()
    {
@@ -31,7 +31,7 @@ public sealed partial class SentenceNote
                                    BreakdownUnderOptions.UnderEachCombinationOfTheOptionsChangingIt(BreakdownUnder));
 
       IReadOnlyList<BreakdownWord> BreakdownUnder(BreakdownParsingOptions options) =>
-         [.. new TextAnalysisViewModel(CreateBreakdownAnalysis(options), Services.Settings, Services.Collection.Vocab).MatchesDisplayedOutsideEditMode.Select(BreakdownWord.Of)];
+         [.. new TextAnalysisViewModel(CreateBreakdownAnalysis(options), Services.Settings, Services.Collection.Vocab, BreakdownMode.Reading).DisplayedMatches.Select(BreakdownWord.Of)];
    }
 
    /// <summary>Makes the sentence a parsing case that expects what it parses to now, which nobody has named or judged yet.</summary>

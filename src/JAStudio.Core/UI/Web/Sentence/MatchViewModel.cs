@@ -11,7 +11,14 @@ namespace JAStudio.Core.UI.Web.Sentence;
 public class MatchViewModel
 {
    readonly Settings _settings;
+   readonly BreakdownMode _mode;
    readonly List<string> _metaTags;
+
+   /// <summary>
+   /// The vocab's form as the breakdown shows it: the form it matched by, or in edit mode, the form an exclusion of the match names. The breakdown<br/>
+   /// shows it beside the word when it isn't the word as parsed (<see cref="FormShownBesideTheWord"/>).
+   /// </summary>
+   readonly string _vocabForm;
 
    public Match Match { get; }
    public bool MatchIsDisplayed { get; }
@@ -20,7 +27,6 @@ public class MatchViewModel
    public bool IsDisplayWord { get; }
    public string ParsedForm { get; }
    public string Answer { get; }
-   public string VocabForm { get; }
    public IReadOnlyList<CompoundPartViewModel> CompoundParts { get; }
    public bool IsHighlighted { get; }
    public string Readings { get; }
@@ -28,14 +34,14 @@ public class MatchViewModel
 
    /// <summary>The meta tags of the vocab matched, as <see cref="MetaTagsHtml"/> shows them; none for a match of no vocab.</summary>
    public IReadOnlyList<VocabMetaTag> MetaTags { get; }
-   public bool DisplayVocabForm { get; }
    public bool MatchOwnsForm { get; }
    public bool DisplayReadings { get; }
 
-   public MatchViewModel(CandidateWordVariantViewModel wordVariantVm, Match match, Settings settings, VocabCollection vocab)
+   public MatchViewModel(CandidateWordVariantViewModel wordVariantVm, Match match, Settings settings, VocabCollection vocab, BreakdownMode mode)
    {
       Match = match;
       _settings = settings;
+      _mode = mode;
       MatchIsDisplayed = match.IsDisplayed;
       VocabMatch = match as VocabMatch;
       var config = wordVariantVm.CandidateWord.Word.Analysis.Configuration;
@@ -43,15 +49,14 @@ public class MatchViewModel
       IsDisplayWord = wordVariantVm.IsDisplayWord;
       ParsedForm = match.ParsedForm;
       Answer = match.Answer;
-      VocabForm = !settings.ShowBreakdownInEditMode() ? match.MatchForm : match.ExclusionForm;
+      _vocabForm = IsInEditMode ? match.ExclusionForm : match.MatchForm;
       CompoundParts = [];
-      IsHighlighted = config.HighlightedWords.Contains(ParsedForm) || config.HighlightedWords.Contains(VocabForm);
+      IsHighlighted = config.HighlightedWords.Contains(ParsedForm) || config.HighlightedWords.Contains(_vocabForm);
       Readings = string.Join(", ", match.Readings);
       MetaTagsHtml = string.Empty;
       MetaTags = [];
       _metaTags = [];
-      DisplayVocabForm = ParsedForm != VocabForm;
-      MatchOwnsForm = ParsedForm == VocabForm;
+      MatchOwnsForm = ParsedForm == _vocabForm;
       DisplayReadings = ParsedForm != Readings;
 
       if(VocabMatch != null)
@@ -61,13 +66,12 @@ public class MatchViewModel
          MetaTagsHtml = VocabMatch.Vocab.MetaData.MetaTagsHtml(displayExtendedSentenceStatistics: false);
          MetaTags = VocabMatch.Vocab.MetaData.MetaTags(displayExtendedSentenceStatistics: false);
          MatchOwnsForm = VocabMatch.Vocab.Forms.IsOwnedForm(ParsedForm);
-         if(ParsedForm != VocabForm)
-         {
-            DisplayVocabForm = true;
-            DisplayReadings = DisplayReadings && VocabForm != Readings;
-         }
+         if(ParsedForm != _vocabForm)
+            DisplayReadings = DisplayReadings && _vocabForm != Readings;
       }
    }
+
+   bool IsInEditMode => _mode is BreakdownMode.Edit;
 
    public string MetaTagsString => string.Join(" ", MetaTagsList);
 
@@ -77,7 +81,6 @@ public class MatchViewModel
       {
          var result = new List<string>(_metaTags);
          if(IsHighlighted) result.Add("highlighted");
-         result.AddRange(HidingReasons);
          return result;
       }
    }
@@ -86,32 +89,32 @@ public class MatchViewModel
 
    public IReadOnlyList<string> HidingReasons => Match.HidingReasons;
 
-   /// <summary>Whether the breakdown displays the match as it is now: every match in edit mode, and otherwise those it's <see cref="IsDisplayedOutsideEditMode"/>.</summary>
-   public bool IsDisplayed => _settings.ShowBreakdownInEditMode() || IsDisplayedOutsideEditMode;
+   /// <summary>
+   /// Whether the breakdown displays the match: in edit mode every match, and for reading those that are one of the words a person reads the sentence<br/>
+   /// by.
+   /// </summary>
+   public bool IsDisplayed => IsInEditMode || (IsDisplayWord && Match.IsDisplayed);
 
    /// <summary>
-   /// Whether the breakdown displays the match when it isn't in edit mode, which lists every match: whether it's one of the words a person reads the<br/>
-   /// sentence by, whatever the setting.
+   /// The form the breakdown shows beside the word, when it isn't the word as it's parsed: for reading, the vocab's form, such as う for る; in edit mode,<br/>
+   /// the form an exclusion of the match names. Null when it shows none.
    /// </summary>
-   public bool IsDisplayedOutsideEditMode => IsDisplayWord && Match.IsDisplayed;
+   public string? FormShownBesideTheWord => ParsedForm != _vocabForm ? _vocabForm : null;
 
-   /// <summary>
-   /// The form the breakdown shows beside the word when it isn't in edit mode, when that isn't the word as it's parsed: such as う for る, the<br/>
-   /// vocab's form. Null when it shows none. In edit mode it shows <see cref="VocabForm"/>, the form an exclusion of the match names, instead.
-   /// </summary>
-   public string? FormShownBesideTheWordOutsideEditMode => ParsedForm != Match.MatchForm ? Match.MatchForm : null;
+   /// <summary>Whether the breakdown shows why the match is incorrect (<see cref="IncorrectReasons"/>) or hidden (<see cref="HidingReasons"/>): in edit mode.</summary>
+   public bool ShowReasons => IsInEditMode;
 
-   public bool ShowKanji => Kanji.Any() && !_settings.ShowBreakdownInEditMode() && _settings.ShowKanjiInSentenceBreakdown();
+   public bool ShowKanji => Kanji.Any() && !IsInEditMode && _settings.ShowKanjiInSentenceBreakdown();
 
    public bool ShowKanjiMnemonics => _settings.ShowKanjiMnemonicsInSentenceBreakdown();
 
-   public bool ShowCompoundParts => CompoundParts.Any() && !_settings.ShowBreakdownInEditMode();
+   public bool ShowCompoundParts => CompoundParts.Any() && !IsInEditMode;
 
    public IReadOnlyList<string> Kanji
    {
       get
       {
-         var kanjiChars = KanaUtils.ExtractKanji(ParsedForm + VocabForm);
+         var kanjiChars = KanaUtils.ExtractKanji(ParsedForm + _vocabForm);
          return kanjiChars.Distinct().ToList();
       }
    }

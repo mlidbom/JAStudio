@@ -29,7 +29,6 @@ public class NoteViewShortcuts
          new("e", _ => config.ToggleAllSentenceDisplayAutoYieldFlags()),
          new("u", Toggle(config.HideAllCompounds)),
          new("i", Toggle(config.HideCompositionallyTransparentCompounds)),
-         new("k", Toggle(config.ShowSentenceBreakdownInEditMode)),
          new("q", Toggle(config.ShowKanjiMnemonicsInSentenceBreakdown)),
          new("0", RemoveMnemonic),
          new("7", EditingTheViewedSentence(it => it.SourceData.SetComments(string.Empty))),
@@ -48,7 +47,10 @@ public class NoteViewShortcuts
 
    static Action<JPNote?> Toggle(ConfigurationValue<bool> flag) => _ => flag.Value = !flag.Value;
 
-   /// <summary>Compound parts and edit mode don't go together, so showing compound parts leaves edit mode.</summary>
+   /// <summary>
+   /// Compound parts and edit mode don't go together, so showing compound parts leaves edit mode, which a sentence's page in the workspace has, and<br/>
+   /// which k switches there (<c>NoteTabViewModel.KeyPressed</c>).
+   /// </summary>
    static void ToggleShowCompoundPartsInSentenceBreakdown(JapaneseConfig config)
    {
       config.ShowCompoundPartsInSentenceBreakdown.Value = !config.ShowCompoundPartsInSentenceBreakdown.Value;

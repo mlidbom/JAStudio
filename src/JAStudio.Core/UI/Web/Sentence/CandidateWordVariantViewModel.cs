@@ -15,11 +15,11 @@ public class CandidateWordVariantViewModel
    public bool HasPerfectMatch { get; }
    public IReadOnlyList<MatchViewModel> PrimaryDisplayForms { get; }
 
-   public CandidateWordVariantViewModel(CandidateWordVariant variant, Settings settings, VocabCollection vocab)
+   public CandidateWordVariantViewModel(CandidateWordVariant variant, Settings settings, VocabCollection vocab, BreakdownMode mode)
    {
       CandidateWord = variant;
       IsDisplayWord = variant.Word.Analysis.DisplayWordVariants.Contains(variant);
-      Matches = variant.Matches.Select(match => new MatchViewModel(this, match, settings, vocab)).ToList();
+      Matches = variant.Matches.Select(match => new MatchViewModel(this, match, settings, vocab, mode)).ToList();
       DisplayMatches = Matches.Where(match => match.MatchIsDisplayed).ToList();
       HasPerfectMatch = Matches.Any(match => match.MatchOwnsForm && match.MatchIsDisplayed);
 

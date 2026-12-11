@@ -43,13 +43,23 @@ public class JapaneseConfig
    public ConfigurationValue<bool> ShowCompoundPartsInSentenceBreakdown { get; }
    public ConfigurationValue<bool> ShowKanjiInSentenceBreakdown { get; }
    public ConfigurationValue<bool> ShowKanjiMnemonicsInSentenceBreakdown { get; }
+
+   /// <summary>
+   /// Whether a sentence's page in the workspace shows its breakdown in edit mode (<see cref="UI.Web.Sentence.BreakdownMode.Edit"/>). The sentence card<br/>
+   /// in Anki's reviewer has no edit mode: it always shows its breakdown for reading.
+   /// </summary>
    public ConfigurationValue<bool> ShowSentenceBreakdownInEditMode { get; }
+
    public ConfigurationValue<bool> AutomaticallyYieldLastTokenInSuruVerbCompoundsToOverlappingCompound { get; }
    public ConfigurationValue<bool> AutomaticallyYieldLastTokenInPassiveVerbCompoundsToOverlappingCompound { get; }
    public ConfigurationValue<bool> AutomaticallyYieldLastTokenInCausativeVerbCompoundsToOverlappingCompound { get; }
    public ConfigurationValue<bool> HideCompositionallyTransparentCompounds { get; }
    public ConfigurationValue<bool> HideAllCompounds { get; }
 
+   /// <summary>
+   /// The toggles of how sentences' breakdowns are shown, which a sentence's View menu lists and the breakdown's title shows those on of. The sentence<br/>
+   /// card in Anki's reviewer honors all but <see cref="ShowSentenceBreakdownInEditMode"/>: only a sentence's page in the workspace has edit mode.
+   /// </summary>
    public IReadOnlyList<ConfigurationValue<bool>> SentenceViewToggles { get; }
 
    /// <summary>
