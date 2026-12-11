@@ -32,7 +32,7 @@ sealed class ConditionsHeldByVocab
    /// </summary>
    void FindTheConditionsHeldBy(VocabNote vocab)
    {
-      var matchCondition = new ConditionWithItsLevel(vocab.MatchingConfiguration.MatchCondition, WordConditions.Level);
+      var matchCondition = new ConditionWithItsLevel(vocab.MatchingConfiguration.MatchCondition.AsACondition, WordConditions.Level);
       foreach(var condition in matchCondition.ConditionsWorthNamingInIt) TheOneMeaningTheSameAs(condition, isACombination: false).CountAsHeldBy(vocab);
       foreach(var combination in matchCondition.CombinationsOfSomeOfTheConditionsOfEachGroupInIt) TheOneMeaningTheSameAs(combination, isACombination: true).CountAsHeldBy(vocab);
    }

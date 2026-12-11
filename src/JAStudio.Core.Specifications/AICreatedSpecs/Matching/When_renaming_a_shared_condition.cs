@@ -6,8 +6,8 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using static Compze.Must.MustActions;
 using static JAStudio.Core.Note.Vocabulary.Matching.Conditions.Words.WordConditions;
 
@@ -27,7 +27,7 @@ public class When_renaming_a_shared_condition : When_sharing_a_condition
    public When_renaming_a_shared_condition()
    {
       _ますReference = CreateVocab("ます", "polite ending", "ます").Reference();
-      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(FollowsAVerb, PrecedingToken.Meets(IsAVerb))));
+      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(FollowsAVerb, PrecedingToken.Meets(IsAVerb))));
    }
 
    void RenameIsAVerb(string newName) => SharedConditions.Rename(IsAVerb, newName);

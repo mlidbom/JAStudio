@@ -21,7 +21,7 @@ public partial class VocabMatchingDto
    /// <summary>The names of the vocab's <see cref="VocabNoteMatchingConfiguration.Flags"/> that are set.</summary>
    public ImmutableArray<string> Flags { get; init; } = [];
 
-   /// <summary>The vocab's <see cref="VocabNoteMatchingConfiguration.MatchCondition"/>, as <see cref="MatchConditionJson.AsAVocabStoresIt"/> writes it: none for a vocab without one.</summary>
+   /// <summary>The vocab's <see cref="VocabNoteMatchingConfiguration.MatchCondition"/>, as <see cref="MatchCondition.ToJson"/> writes it: none for a vocab without one.</summary>
    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
    [JsonObjectAsJsonText]
    public JsonObject? Condition { get; init; }

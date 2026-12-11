@@ -9,7 +9,7 @@ using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches.StateTests.
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches.StateTests.Tail;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 
 namespace JAStudio.Core.LanguageServices.JanomeEx.WordExtraction.Matches;
 
@@ -66,7 +66,7 @@ public sealed class VocabMatch : Match
    protected override bool IsPrimarilyValid() => NoneFail(CombinedRequirements, VocabInspector) && MatchCondition.IsMetBy(Variant);
 
    /// <summary>The vocab's match-condition (<see cref="VocabNoteMatchingConfiguration.MatchCondition"/>): a word matches the vocab only when it meets it.</summary>
-   public AllOfGroup<CandidateWordVariant> MatchCondition => Vocab.MatchingConfiguration.MatchCondition;
+   public MatchCondition MatchCondition => Vocab.MatchingConfiguration.MatchCondition;
 
    protected override IReadOnlyList<FailedMatchRequirement> CreateInterdependentValidityFailures()
    {

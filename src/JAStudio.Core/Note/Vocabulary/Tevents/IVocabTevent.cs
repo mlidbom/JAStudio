@@ -1,11 +1,9 @@
 using System.Collections.Generic;
 using Compze.Abstractions;
 using Compze.Teventive.Taggregates.Tevents;
-using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Note.Vocabulary.Matching;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Storage.Dto;
 
 // ReSharper disable InconsistentNaming
@@ -192,7 +190,7 @@ public interface IVocabTevent : INoteTevent
          public interface DictionaryFormStart : PropertyUpdated { new RequireForbidChoice DictionaryFormStart { get; } }
          public interface YieldLastToken : PropertyUpdated { new RequireForbidChoice YieldLastToken { get; } }
          public interface YieldToSurface : PropertyUpdated { new IReadOnlyList<string> YieldToSurface { get; } }
-         public interface MatchCondition : PropertyUpdated { new AllOfGroup<CandidateWordVariant> MatchCondition { get; } }
+         public interface MatchCondition : PropertyUpdated { new Matching.Conditions.MatchCondition MatchCondition { get; } }
       }
 
       /// <summary>

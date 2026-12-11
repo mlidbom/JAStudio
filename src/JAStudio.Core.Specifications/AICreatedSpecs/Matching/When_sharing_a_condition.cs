@@ -10,6 +10,7 @@ using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
@@ -91,14 +92,14 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
       public used_in_a_vocabs_match_condition()
       {
          VocabReference = CreateVocab("ます", "polite ending", "ます").Reference();
-         Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf<CandidateWordVariant>(FollowsAVerb)));
+         Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(FollowsAVerb)));
       }
 
       [XF] public void the_match_condition_is_written_as_code_with_the_shared_conditions_name() =>
          ConditionCode.AsText(ConditionCode.LinesOfAMatchCondition(Vocab.MatchingConfiguration.MatchCondition))
                       .Must().Be($"// {ConditionCode.MatchConditionHeading}{Environment.NewLine}FollowsAVerb");
 
-      [XF] public void the_match_condition_uses_the_shared_condition() => FullNamesOf(Vocab.MatchingConfiguration.MatchCondition.SharedConditionsUsed()).Must().SequenceEqual(["Word.FollowsAVerb"]);
+      [XF] public void the_match_condition_uses_the_shared_condition() => FullNamesOf(Vocab.MatchingConfiguration.MatchCondition.AsACondition.SharedConditionsUsed()).Must().SequenceEqual(["Word.FollowsAVerb"]);
 
       /// <summary>The vocab as the corpus stores it, read back, as the collection reads it from its file. The specifications keep the notes in memory, so a reload doesn't.</summary>
       protected VocabNote TheVocabAsStoredReadBack()
@@ -119,7 +120,7 @@ public abstract class When_sharing_a_condition : SpecificationStartingWithAnEmpt
          }
 
          [XF] public void the_vocab_as_stored_uses_the_shared_condition_by_its_name() =>
-            VocabAsStored.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf<CandidateWordVariant>(FollowsAVerb));
+            VocabAsStored.MatchingConfiguration.MatchCondition.Must().Be(MatchCondition.AllOf(FollowsAVerb));
 
          [XF] public void the_shared_conditions_are_read_back_from_their_files_with_their_definitions() =>
             SharedConditions.All.Select(it => $"{it.FullName} = {it.Definition}").Must().SequenceEqual(["Word.FollowsAVerb = PrecedingToken.IsAVerb", "Token.IsAVerb = AnyOf(IsAGodanVerb, IsAnIchidanVerb)"]);

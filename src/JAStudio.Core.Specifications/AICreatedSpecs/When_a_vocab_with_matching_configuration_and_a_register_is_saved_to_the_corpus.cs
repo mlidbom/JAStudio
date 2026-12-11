@@ -6,7 +6,7 @@ using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 using JAStudio.Core.Storage;
 
@@ -32,7 +32,7 @@ public class When_a_vocab_with_matching_configuration_and_a_register_is_saved_to
       _vocabReference = CreateVocab("あれる", "get-_/is-_", "あれる").Reference();
       Vocab.Edit(it =>
       {
-         it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(MatchingRules.Irrealis.WhenRequired, MatchingRules.GodanPotential.WhenForbidden));
+         it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(MatchingRules.Irrealis.WhenRequired, MatchingRules.GodanPotential.WhenForbidden));
          it.MatchingConfiguration.RequiresForbids.DictionaryFormStart.Choose(RequireForbidChoice.Forbidden);
          it.MatchingConfiguration.Flags.IsInflectingWord.SetTo(true);
          it.Register.Humble.SetTo(true);

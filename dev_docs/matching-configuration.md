@@ -824,8 +824,9 @@ JAStudio's analysis finds them. The names are mine until Magnus's pass at the en
 - **A `Fact<TSubject>`** is a yes-or-no condition defined once, such as `TokenConditions.IsAGodanVerb`.
 - **A `ConditionSubject<TFrom, TSubject>`** is a subject found from another, such as `WordConditions.PrecedingToken` or
   `TokenConditions.Surface`. Its `Meets` makes a `SubjectCondition`.
-- **`ConditionLevel<TSubject>`** knows a level's conditions and reads them back from JSON. `MatchConditionJson` reads and
-  writes a whole match-condition.
+- **`ConditionLevel<TSubject>`** knows a level's conditions and reads them back from JSON.
+- **A `MatchCondition`** is a vocab's match-condition: an "all of" group of conditions on a word, which it reads from and
+  writes to the JSON the corpus stores, and which a word meets or not.
 - **`WordConditions`, `TokenConditions` and `TextConditions`** hold each level's facts, subjects and factory methods. In
   code, a match-condition reads like the tree:
 
@@ -1212,7 +1213,7 @@ none.
    shared-condition it keeps). A match-condition stores one as `{"sharedCondition": "FollowsAPastTenseStem"}`.
 3. **`SharedConditions` holds the corpus's,** and the collection loads them before its notes, at every load and reload
    (`JPCollection.LoadFromBackend`), since a vocab's match-condition uses them by name: reading one finds them in it
-   (`MatchConditionJson`, which now takes them). Each is made by name first, then defined, so that definitions can use
+   (`MatchCondition.FromJson`, which now takes them). Each is made by name first, then defined, so that definitions can use
    one another. Loading fails, loud, when a file isn't a shared-condition's, is named for another, or a definition uses
    one there's none of or uses itself, directly or through others (`ISharedCondition.UsesItself`). Defining one
    (`SharedConditions.Define`) checks its name: a name in code, not one a shared-condition on the subject has, nor one

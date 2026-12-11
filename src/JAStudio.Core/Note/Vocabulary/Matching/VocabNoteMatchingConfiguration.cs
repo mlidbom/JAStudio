@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
-using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
@@ -18,7 +17,7 @@ namespace JAStudio.Core.Note.Vocabulary.Matching;
 /// are displayed, and which of two vocab matching the same word wins.
 /// </summary>
 /// <remarks>
-/// A component of its vocab: its match-condition, its flags, its require/forbid rules and its yield-to-surface rule publish tevents of their own,<br/>
+/// A component of its vocab: its match-condition (<see cref="MatchCondition"/>), its flags, its require/forbid rules and its yield-to-surface rule publish tevents of their own,<br/>
 /// <see cref="IVocabTevent.MatchingConfiguration"/>, which its appliers apply.
 /// </remarks>
 public class VocabNoteMatchingConfiguration : TeventiveComponent<VocabNote, INoteTevent, NoteTevent, VocabNoteMatchingConfiguration, IVocabTevent.MatchingConfiguration, VocabTevent.MatchingConfiguration>
@@ -44,14 +43,14 @@ public class VocabNoteMatchingConfiguration : TeventiveComponent<VocabNote, INot
    {
       _vocab = vocab;
       _sharedConditions = sharedConditions;
-      MatchCondition = MatchConditionJson.VocabsMatchConditionFrom(data?.Condition, sharedConditions);
+      MatchCondition = MatchCondition.FromJson(data?.Condition, sharedConditions);
       RequiresForbids = new VocabMatchingRequireForbidFlags(vocab, vocab.PartsOfSpeech, data?.RequiredOrForbidden ?? new Dictionary<string, RequiredOrForbiddenDto>());
       Flags = new VocabMatchingFlags(vocab, vocab.PartsOfSpeech, data?.Flags ?? []);
       YieldToSurface = new VocabYieldToSurface(vocab, data?.YieldToSurface ?? []);
    }
 
    /// <summary>The condition a word must meet to match the vocab: all of its conditions, none when it has none.</summary>
-   public AllOfGroup<CandidateWordVariant> MatchCondition { get; private set; }
+   public MatchCondition MatchCondition { get; private set; }
 
    /// <summary>The require/forbid rules that aren't conditions in the <see cref="MatchCondition"/>: dictionary form (start), and yielding the last token.</summary>
    public VocabMatchingRequireForbidFlags RequiresForbids { get; }
@@ -73,9 +72,9 @@ public class VocabNoteMatchingConfiguration : TeventiveComponent<VocabNote, INot
    /// Makes <paramref name="matchCondition"/> the vocab's <see cref="MatchCondition"/>, publishing its tevent when it's another than the one it has. Each<br/>
    /// shared-condition it uses must be one of the corpus's (<see cref="SharedConditions.AssertHoldsEachUsedBy"/>).
    /// </summary>
-   public void SetMatchCondition(AllOfGroup<CandidateWordVariant> matchCondition)
+   public void SetMatchCondition(MatchCondition matchCondition)
    {
-      _sharedConditions.AssertHoldsEachUsedBy(matchCondition);
+      _sharedConditions.AssertHoldsEachUsedBy(matchCondition.AsACondition);
       _vocab.PublishIfChanged(MatchCondition, matchCondition, static it => new VocabTevent.MatchingConfiguration.MatchConditionUpdated(it));
    }
 
@@ -87,32 +86,16 @@ public class VocabNoteMatchingConfiguration : TeventiveComponent<VocabNote, INot
    internal void SaveAfterASharedConditionItUsesWasRenamed() => Publish(new VocabTevent.MatchingConfiguration.SharedConditionRenamed());
 
    /// <summary>
-   /// Writes <paramref name="sharedCondition"/>'s definition out in the <see cref="MatchCondition"/> wherever it uses it (<see cref="Condition.WithTheDefinitionWrittenOutOf"/>),<br/>
+   /// Writes <paramref name="sharedCondition"/>'s definition out in the <see cref="MatchCondition"/> wherever it uses it (<see cref="Conditions.MatchCondition.WithTheDefinitionWrittenOutOf"/>),<br/>
    /// as when the shared-condition is deleted, and saves the vocab when that changes it. It then means the same, so the vocab matches the same words.
    /// </summary>
-   internal void WriteOutTheDefinitionOf(ISharedCondition sharedCondition) => SetMatchConditionWhenItIsAnother(MatchCondition.WithTheDefinitionWrittenOutOf(sharedCondition));
+   internal void WriteOutTheDefinitionOf(ISharedCondition sharedCondition) => SetMatchCondition(MatchCondition.WithTheDefinitionWrittenOutOf(sharedCondition));
 
    /// <summary>
-   /// Uses <paramref name="sharedCondition"/> by name in the <see cref="MatchCondition"/> wherever its definition is (<see cref="Condition.WithSharedConditionUsed"/>),<br/>
+   /// Uses <paramref name="sharedCondition"/> by name in the <see cref="MatchCondition"/> wherever its definition is (<see cref="Conditions.MatchCondition.WithSharedConditionUsed"/>),<br/>
    /// and saves the vocab when that changes it. It then means the same, so the vocab matches the same words, and weighs the same.
    /// </summary>
-   public void UseWhereverItsDefinitionIs(ISharedCondition sharedCondition) => SetMatchConditionWhenItIsAnother(MatchCondition.WithSharedConditionUsed(sharedCondition));
-
-   /// <summary>
-   /// Makes <paramref name="condition"/>, a condition on a word, the vocab's <see cref="MatchCondition"/> (<see cref="AsAMatchCondition"/>), and saves the<br/>
-   /// vocab, when it's another than the one it has: a vocab that a change elsewhere, such as to a shared-condition, leaves as it was isn't saved.
-   /// </summary>
-   void SetMatchConditionWhenItIsAnother(Condition condition)
-   {
-      //review:matching: SetMatchConditionWhenItIsAnother and AsAMatchCondition were written out in WriteOutTheDefinitionOf and
-      //   UseWhereverItsDefinitionIs each, and AsAMatchCondition in EditedMatchCondition too.
-      var matchCondition = AsAMatchCondition(condition);
-      if(!matchCondition.Equals(MatchCondition)) SetMatchCondition(matchCondition);
-   }
-
-   /// <summary><paramref name="condition"/>, a condition on a word, as a vocab's match-condition: itself when it's an "all of" group, else a group holding it.</summary>
-   /// <exception cref="System.ArgumentException">When it's a condition on another subject.</exception>
-   internal static AllOfGroup<CandidateWordVariant> AsAMatchCondition(Condition condition) => ConditionGroup.AsAnAllOf(condition.AsAConditionOn<CandidateWordVariant>());
+   public void UseWhereverItsDefinitionIs(ISharedCondition sharedCondition) => SetMatchCondition(MatchCondition.WithSharedConditionUsed(sharedCondition));
 
    /// <summary>
    /// What the vocab's configuration weighs: of two vocab that match the same word, and both or neither own the form matched, the one that weighs<br/>
@@ -128,13 +111,13 @@ public class VocabNoteMatchingConfiguration : TeventiveComponent<VocabNote, INot
    /// of the match-condition's flattened conditions is weighed (<see cref="ConditionGroup{TSubject}.FlattenedConditions"/>), and each that means the same as<br/>
    /// a rule's (<see cref="Condition.MeansTheSameAs"/>) is that rule's, so a shared-condition weighs what its definition weighs.
    /// </summary>
-   int MatchConditionWeight => MatchCondition.FlattenedConditions.Sum(condition => MatchingRules.All.Sum(rule => rule.WeightOf(condition)));
+   int MatchConditionWeight => MatchCondition.AsACondition.FlattenedConditions.Sum(condition => MatchingRules.All.Sum(rule => rule.WeightOf(condition)));
 
    internal VocabMatchingDto ToDto() => new()
    {
       RequiredOrForbidden = RequiresForbids.ToDto(),
       Flags = Flags.ToDto(),
-      Condition = MatchConditionJson.AsAVocabStoresIt(MatchCondition),
+      Condition = MatchCondition.ToJson(),
       YieldToSurface = YieldToSurface.ToDto()
    };
 

@@ -90,17 +90,17 @@ public static class VocabEditableFields
           changesHowSentencesParse: true);
 
    /// <summary>
-   /// The vocab's whole <see cref="VocabNoteMatchingConfiguration.MatchCondition"/>, as JSON text (<see cref="MatchConditionJson.AsJsonText"/>): empty for none.<br/>
+   /// The vocab's whole <see cref="VocabNoteMatchingConfiguration.MatchCondition"/>, as JSON text (<see cref="Matching.Conditions.MatchCondition.ToJsonText"/>): empty for none.<br/>
    /// A condition that isn't an "all of" is made the only one in one.
    /// </summary>
    public static readonly EditableTextField<VocabNote> MatchCondition =
       new("Matching.Condition",
           "Match-condition",
           TextFieldFormat.Paragraphs,
-          it => MatchConditionJson.AsJsonText(it.MatchingConfiguration.MatchCondition),
-          (it, text) => it.MatchingConfiguration.SetMatchCondition(MatchConditionJson.VocabsMatchConditionFromJsonText(text, it.Services.SharedConditions)),
+          it => it.MatchingConfiguration.MatchCondition.ToJsonText(),
+          (it, text) => it.MatchingConfiguration.SetMatchCondition(Matching.Conditions.MatchCondition.FromJsonText(text, it.Services.SharedConditions)),
           changesHowSentencesParse: true,
-          whatTheTextHolds: MatchConditionJson.WhatAMatchConditionIs);
+          whatTheTextHolds: Matching.Conditions.MatchCondition.WhatAMatchConditionIs);
 
    public static readonly EditableUsuallyWrittenInKanaField UsuallyWrittenInKana = new();
 

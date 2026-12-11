@@ -27,7 +27,7 @@ public class When_deleting_a_shared_condition : McpServerSpecification
       CallTool("define_a_shared_condition",
                new Dictionary<string, object?> { ["subject"] = "Token", ["name"] = "IsAVerb", ["definition"] = """{"anyOf": [{"fact": "godanVerb"}, {"fact": "ichidanVerb"}]}""" });
       _ますReference = CreateVocab("ます", "polite ending", "ます").Reference();
-      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchConditionJson.VocabsMatchConditionFromJsonText("""{"precedingToken": {"sharedCondition": "IsAVerb"}}""", GetService<SharedConditions>())));
+      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.FromJsonText("""{"precedingToken": {"sharedCondition": "IsAVerb"}}""", GetService<SharedConditions>())));
 
       _deleted = ResultOf<ListedSharedCondition>(CallTool("delete_a_shared_condition", new Dictionary<string, object?> { ["subject"] = "Token", ["name"] = "IsAVerb" }));
    }

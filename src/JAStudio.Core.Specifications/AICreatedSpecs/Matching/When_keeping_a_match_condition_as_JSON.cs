@@ -26,17 +26,19 @@ public class When_keeping_a_match_condition_as_JSON : SpecificationStartingWithA
    protected SharedConditions SharedConditions => GetService<SharedConditions>();
 
    /// <summary><paramref name="matchCondition"/> written as JSON text, as the corpus keeps it, and read back from that text.</summary>
-   protected Condition<CandidateWordVariant> ReadBack(Condition<CandidateWordVariant> matchCondition) =>
-      MatchConditionJson.MatchConditionFrom(Parsed(MatchConditionJson.Of(matchCondition).ToJsonString()), SharedConditions);
+   protected MatchCondition ReadBack(MatchCondition matchCondition) => MatchCondition.FromJson(Parsed(JsonOf(matchCondition).ToJsonString()), SharedConditions);
 
-   Condition<CandidateWordVariant> Read(string json) => MatchConditionJson.MatchConditionFrom(Parsed(json), SharedConditions);
+   MatchCondition Read(string json) => MatchCondition.FromJson(Parsed(json), SharedConditions);
+
+   /// <summary>The JSON the corpus stores <paramref name="matchCondition"/> as, which has conditions.</summary>
+   static JsonObject JsonOf(MatchCondition matchCondition) => matchCondition.ToJson() ?? throw new InvalidOperationException("An empty match-condition is stored as no JSON.");
 
    static JsonObject Parsed(string json) => JsonNode.Parse(json) as JsonObject ?? throw new InvalidOperationException("The JSON isn't an object.");
 
    public class with_every_kind_of_condition : When_keeping_a_match_condition_as_JSON
    {
-      static readonly Condition<CandidateWordVariant> MatchCondition =
-         ConditionGroup.AllOf(
+      static readonly MatchCondition WithEveryKindOfCondition =
+         MatchCondition.AllOf(
             IsASingleToken,
             ConditionGroup.Not(IsMatchedByItsSurface),
             ConditionGroup.AnyOf(IsMatchedByAnInflectedSurface),
@@ -56,12 +58,12 @@ public class When_keeping_a_match_condition_as_JSON : SpecificationStartingWithA
             Surface.Meets(TextConditions.MatchesRegularExpression("^本の$")),
             BaseForm.Meets(TextConditions.In("本の")));
 
-      [XF] public void it_is_read_back_as_the_same_match_condition() => ReadBack(MatchCondition).Must().Be(MatchCondition);
+      [XF] public void it_is_read_back_as_the_same_match_condition() => ReadBack(WithEveryKindOfCondition).Must().Be(WithEveryKindOfCondition);
    }
 
    public class with_a_condition_on_the_preceding_token_and_a_negated_one : When_keeping_a_match_condition_as_JSON
    {
-      readonly JsonObject _json = MatchConditionJson.Of(ConditionGroup.AllOf(
+      readonly JsonObject _json = JsonOf(MatchCondition.AllOf(
                                                            PrecedingToken.Meets(TokenConditions.IsInAnIrrealisForm),
                                                            ConditionGroup.Not(PrecedingToken.Meets(TokenConditions.IsAnIchidanVerb)),
                                                            PrecedingToken.Meets(TokenConditions.Surface.Meets(TextConditions.EndsWithOneOf("ん")))));
@@ -99,29 +101,29 @@ public class When_keeping_a_match_condition_as_JSON : SpecificationStartingWithA
    /// <summary>The corpus has the shared-condition <c>Token.IsAVerb</c>, <c>AnyOf(IsAGodanVerb, IsAnIchidanVerb)</c>.</summary>
    public class with_a_shared_condition_on_the_preceding_token : When_keeping_a_match_condition_as_JSON
    {
-      readonly Condition<CandidateWordVariant> _matchCondition;
+      readonly MatchCondition _matchCondition;
 
       public with_a_shared_condition_on_the_preceding_token()
       {
          var isAVerb = SharedConditions.Define(TokenConditions.Level, "IsAVerb", ConditionGroup.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb));
-         _matchCondition = ConditionGroup.AllOf(PrecedingToken.Meets(isAVerb));
+         _matchCondition = MatchCondition.AllOf(PrecedingToken.Meets(isAVerb));
       }
 
       [XF] public void it_is_stored_by_its_name() =>
-         MatchConditionJson.Of(_matchCondition).ToJsonString().Must().Be("""{"allOf":[{"precedingToken":{"sharedCondition":"IsAVerb"}}]}""");
+         JsonOf(_matchCondition).ToJsonString().Must().Be("""{"allOf":[{"precedingToken":{"sharedCondition":"IsAVerb"}}]}""");
 
       [XF] public void it_is_read_back_as_the_same_match_condition() => ReadBack(_matchCondition).Must().Be(_matchCondition);
    }
 
    /// <summary>
-   /// The names of the facts <paramref name="facts"/> defines that aren't read back as themselves, each put in a match-condition by<br/>
-   /// <paramref name="inAMatchCondition"/>: a fact left out of its level's list can't be read back from the corpus.
+   /// The names of the facts <paramref name="facts"/> defines that aren't read back as themselves, each put in a condition on a word by<br/>
+   /// <paramref name="inAConditionOnAWord"/>, the only condition of a match-condition: a fact left out of its level's list can't be read back from the corpus.
    /// </summary>
-   string FactsNotReadBackAsThemselves<TSubject>(Type facts, Func<Fact<TSubject>, Condition<CandidateWordVariant>> inAMatchCondition) where TSubject : class =>
+   string FactsNotReadBackAsThemselves<TSubject>(Type facts, Func<Fact<TSubject>, Condition<CandidateWordVariant>> inAConditionOnAWord) where TSubject : class =>
       string.Join(", ",
                   facts.GetFields(BindingFlags.Public | BindingFlags.Static)
                        .Select(it => it.GetValue(null))
                        .OfType<Fact<TSubject>>()
-                       .Where(it => !ReadBack(inAMatchCondition(it)).Equals(inAMatchCondition(it)))
+                       .Where(it => !ReadBack(MatchCondition.AllOf(inAConditionOnAWord(it))).Equals(MatchCondition.AllOf(inAConditionOnAWord(it))))
                        .Select(it => it.JsonName));
 }
