@@ -11,8 +11,8 @@ namespace JAStudio.UI.Views.Importing;
 /// the report, as Check does. A run that imported says so in a passing message in the spaced repetition system's own windows: in Anki, its tooltip.
 /// </summary>
 /// <remarks>
-/// wip: nothing calls <see cref="StartShowing"/> since JAStudio stopped running inside Anki (2026-12-02). The standalone JAStudio is to call it as it<br/>
-/// starts, on Magnus's go on the topic "The standalone JAStudio shows the import runs' reports".
+/// wip: nothing calls <see cref="StartShowing"/> since JAStudio stopped running inside Anki (2026-12-02), and nothing is to: the reservoir is to replace<br/>
+/// the importing, this with it (Magnus, 2026-12-11, on the topic "The standalone JAStudio shows the import runs' reports").
 /// </remarks>
 public static class AutomaticImportRunReports
 {
