@@ -14,7 +14,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.TextToSpeech;
 /// doesn't define, throws when the window opens, or as it shows its first attempt, so it fails here rather than for Magnus. The fake tts-provider<br/>
 /// stands in for the services, and nothing plays.
 /// </summary>
-public class When_opening_the_tts_dialog : SpecificationOpeningWindows, IAIGeneratedSpec
+public class When_opening_the_tts_dialog : TextToSpeechDialogsSpecification, IAIGeneratedSpec
 {
    readonly TextToSpeechDialog _dialog;
 

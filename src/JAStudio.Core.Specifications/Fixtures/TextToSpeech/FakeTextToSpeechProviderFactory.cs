@@ -11,5 +11,5 @@ sealed class FakeTextToSpeechProviderFactory(FakeTextToSpeechProvider provider) 
 {
    readonly FakeTextToSpeechProvider _provider = provider;
 
-   public IReadOnlyList<ITextToSpeechProvider> ProvidersWithKeysIn(TextToSpeechSettings settings) => [_provider];
+   public IReadOnlyList<ITextToSpeechProvider> ProvidersFor(TextToSpeechSettings settings) => [_provider];
 }

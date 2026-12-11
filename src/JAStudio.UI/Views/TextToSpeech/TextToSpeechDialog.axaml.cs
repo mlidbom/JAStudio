@@ -9,6 +9,7 @@ using JAStudio.Core.Note;
 using JAStudio.Core.TaskRunners;
 using JAStudio.TextToSpeech;
 using JAStudio.Audio;
+using JAStudio.UI.Utils;
 using JAStudio.UI.ViewModels.TextToSpeech;
 using JAStudio.UI.WindowPlaces;
 
@@ -40,11 +41,9 @@ partial class TextToSpeechDialog : Window
    {
       _services = services;
       var settings = TextToSpeechSettings.ReadFrom(services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile);
-      _providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersWithKeysIn(settings);
+      _providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersFor(settings);
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
-#pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
-      var player = services.Resolve<IAudioOutput>().OpenAPlayer();
-#pragma warning restore CA2000
+      var player = services.Resolve<IAudioOutput>().OpenAPlayerFor(this);
       _forTheNote = new TextToSpeechForANoteViewModel(note, settings.ChosenVoicesOf(_providers), player, services);
       DataContext = _forTheNote;
       InitializeComponent();
@@ -56,7 +55,6 @@ partial class TextToSpeechDialog : Window
          Dispatcher.UIThread.Post(ForTheNote.PutTheKeyboardOnTheAttempts, DispatcherPriority.Loaded);
          _forTheNote.GenerateWithTheDefaultVoice();
       };
-      Closed += (_, _) => player.Dispose();
    }
 
    /// <summary>Opens the TTS dialog for <paramref name="note"/>, where the dialog was last, and returns it.</summary>

@@ -14,7 +14,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.TextToSpeech;
 /// showing its own text-to-speech. A view that doesn't load, such as one using a resource it doesn't define, throws when the window opens, so it fails<br/>
 /// here rather than for Magnus. The dialog speaks nothing as it opens, nor when a note is selected.
 /// </summary>
-public class When_opening_the_batch_tts_dialog : SpecificationOpeningWindows, IAIGeneratedSpec
+public class When_opening_the_batch_tts_dialog : TextToSpeechDialogsSpecification, IAIGeneratedSpec
 {
    readonly BatchTextToSpeechDialog _dialog;
 

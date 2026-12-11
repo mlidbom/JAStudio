@@ -9,6 +9,12 @@ namespace JAStudio.TextToSpeech;
 /// </summary>
 public interface ITextToSpeechProviderFactory
 {
-   /// <summary>The tts-providers to offer for <paramref name="settings"/>: a tts-provider without a key in them isn't offered.</summary>
-   IReadOnlyList<ITextToSpeechProvider> ProvidersWithKeysIn(TextToSpeechSettings settings);
+   /// <summary>
+   /// The tts-providers to offer with <paramref name="settings"/>: <see cref="TextToSpeechProviderFactory"/>'s are one for each service they have a key<br/>
+   /// for, and the specifications' fake is offered whatever the keys.
+   /// </summary>
+   /// <remarks>
+   /// review-naming: ProvidersFor, first named ProvidersWithKeysIn, which the specifications' fake doesn't honor: it ignores the keys.
+   /// </remarks>
+   IReadOnlyList<ITextToSpeechProvider> ProvidersFor(TextToSpeechSettings settings);
 }

@@ -11,6 +11,7 @@ using JAStudio.Core;
 using JAStudio.Core.Note;
 using JAStudio.Core.TaskRunners;
 using JAStudio.TextToSpeech;
+using JAStudio.UI.Utils;
 using JAStudio.UI.ViewModels.TextToSpeech;
 using JAStudio.UI.WindowPlaces;
 
@@ -43,22 +44,16 @@ partial class BatchTextToSpeechDialog : Window
    {
       _services = services;
       var settings = TextToSpeechSettings.ReadFrom(services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile);
-      _providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersWithKeysIn(settings);
+      _providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersFor(settings);
       _fatalErrorHandler = services.Resolve<IFatalErrorHandler>();
-#pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
-      var player = services.Resolve<IAudioOutput>().OpenAPlayer();
-#pragma warning restore CA2000
+      var player = services.Resolve<IAudioOutput>().OpenAPlayerFor(this);
       _dialog = new BatchTextToSpeechDialogViewModel(notes, settings.ChosenVoicesOf(_providers), player, services);
       DataContext = _dialog;
       InitializeComponent();
       ForTheSelectedNote.ChoosingTheVoicesAsked += ChooseTheVoices;
       AddHandler(KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel);
       Opened += (_, _) => Dispatcher.UIThread.Post(() => NoteList.Focus(), DispatcherPriority.Loaded);
-      Closed += (_, _) =>
-      {
-         _dialog.StopTheBatch();
-         player.Dispose();
-      };
+      Closed += (_, _) => _dialog.StopTheBatch();
    }
 
    /// <summary>Opens the batch TTS dialog for <paramref name="notes"/>, where the dialog was last, and returns it.</summary>

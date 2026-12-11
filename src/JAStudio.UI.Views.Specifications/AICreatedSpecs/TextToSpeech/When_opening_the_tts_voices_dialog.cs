@@ -13,7 +13,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.TextToSpeech;
 /// the fake tts-provider has listed its voices, Steady, Varying and Refused: <c>ChosenVoicesDialog.png</c>. A view that doesn't load throws when the<br/>
 /// window opens, or as it shows its first voice, so it fails here rather than for Magnus. The fake tts-provider stands in for the services.
 /// </summary>
-public class When_opening_the_tts_voices_dialog : SpecificationOpeningWindows, IAIGeneratedSpec
+public class When_opening_the_tts_voices_dialog : TextToSpeechDialogsSpecification, IAIGeneratedSpec
 {
    readonly ChosenVoicesDialog _dialog;
 

@@ -19,7 +19,7 @@ static class WorkspaceAudioPlayer
    public static IAudioPlayer Instance { get; private set; } = new SoundFlowAudioPlayer();
 
    /// <summary>
-   /// Has the workspace play no audio from now on, as in the headless JAStudio, which an agent drives on Magnus's computer: a sentence's page plays the<br/>
+   /// Has the workspace play no audio from now on, as in the headless JAStudio, which an aigent drives on Magnus's computer: a sentence's page plays the<br/>
    /// sentence's audio as it's shown, which would sound out of nowhere.
    /// </summary>
    internal static void PlayNothingFromNowOn() => Instance = new NoAudioOutput().OpenAPlayer();

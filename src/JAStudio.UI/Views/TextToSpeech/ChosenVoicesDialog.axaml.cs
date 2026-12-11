@@ -6,6 +6,7 @@ using JAStudio.Core;
 using JAStudio.Core.TaskRunners;
 using JAStudio.TextToSpeech;
 using JAStudio.Audio;
+using JAStudio.UI.Utils;
 using JAStudio.UI.ViewModels.TextToSpeech;
 using JAStudio.UI.WindowPlaces;
 
@@ -33,15 +34,12 @@ partial class ChosenVoicesDialog : Window
    {
       _settingsFile = services.Resolve<IEnvironmentPaths>().TextToSpeechSettingsFile;
       var settings = TextToSpeechSettings.ReadFrom(_settingsFile);
-#pragma warning disable CA2000 //review: The dialog's Closed handler disposes it.
-      var player = services.Resolve<IAudioOutput>().OpenAPlayer();
-#pragma warning restore CA2000
-      var providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersWithKeysIn(settings);
+      var player = services.Resolve<IAudioOutput>().OpenAPlayerFor(this);
+      var providers = services.Resolve<ITextToSpeechProviderFactory>().ProvidersFor(settings);
       _dialog = new ChosenVoicesDialogViewModel(settings, _settingsFile, providers, player, services.Resolve<IFatalErrorHandler>());
       DataContext = _dialog;
       InitializeComponent();
       Opened += (_, _) => _dialog.ListTheVoices();
-      Closed += (_, _) => player.Dispose();
    }
 
    /// <summary>Opens the dialog where it was last, as from the workspace's Config menu, and returns it.</summary>
