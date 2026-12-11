@@ -24,6 +24,10 @@ namespace JAStudio.Core.TestUtils;
 /// (<see cref="ISRSMedia"/>).
 /// </summary>
 /// <remarks>
+/// While it can't be used, as while it isn't running (<see cref="Close"/>), each of those fails, changing nothing, with<br/>
+/// <see cref="SRSCannotBeUsedNowException"/>, as each call JAStudio makes to Anki does.
+/// </remarks>
+/// <remarks>
 /// Unlike the standalone JAStudio with Anki, the test environment doesn't write a note's study-note when it updates the note: a study-note here has the fields<br/>
 /// its note had when it got the study-note, until it's written (<see cref="Write"/>) or a specification changes them.
 /// </remarks>
@@ -35,8 +39,20 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
    readonly ItsAvailability _availability = new();
    long _lastAnkiNoteId;
 
-   /// <summary>The pretend Anki as a spaced repetition system for JAStudio to work with: there is one, which can be used unless its own sync is under way.</summary>
+   /// <summary>
+   /// The pretend Anki as a spaced repetition system for JAStudio to work with: there is one, which can be used unless it isn't running, or its<br/>
+   /// own sync is under way, or it has another profile open.
+   /// </summary>
    public SRSAvailability Availability => _availability;
+
+   /// <summary>
+   /// Anki closes, as the student closing it does: until it starts again (<see cref="Start"/>), JAStudio can't use what it holds, and each call<br/>
+   /// JAStudio makes to it fails, changing nothing. What it holds stays as it is.
+   /// </summary>
+   public void Close() => _availability.ItIsRunning(false);
+
+   /// <summary>Anki starts again, with the profile it had open: JAStudio can use what it holds again.</summary>
+   public void Start() => _availability.ItIsRunning(true);
 
    /// <summary>Anki's own sync, with AnkiWeb, starts: until it has finished, JAStudio can't use what Anki holds.</summary>
    public void StartItsOwnSync() => _availability.ItsOwnSyncIsUnderWay(true);
@@ -54,17 +70,17 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
       _availability.ItOpenedAnotherCollection();
    }
 
-   public IReadOnlyList<StudyNoteInTheSRS> ReadAll() => _monitor.Locked(() => _studyNotesByAnkiNoteId.Values.Select(it => it.AsReadFromAnki()).ToList());
+   public IReadOnlyList<StudyNoteInTheSRS> ReadAll() => WhileItCanBeUsed(() => _studyNotesByAnkiNoteId.Values.Select(it => it.AsReadFromAnki()).ToList());
 
-   public void Write(JPNote note) => _monitor.Locked(() => TheStudyNoteOf(note.Id).Fields = note.StudyNoteFields());
+   public void Write(JPNote note) => WhileItCanBeUsed(() => TheStudyNoteOf(note.Id).Fields = note.StudyNoteFields());
 
-   /// <summary>Does nothing: a study-note here has no cards but those specifications suspended (<see cref="SuspendTheCard"/>).</summary>
-   public void SuspendAllCardsForNote(EntityId noteId) {}
+   /// <summary>Changes nothing: a study-note here has no cards but those specifications suspended (<see cref="SuspendTheCard"/>).</summary>
+   public void SuspendAllCardsForNote(EntityId noteId) => WhileItCanBeUsed(() => {});
 
-   /// <summary>Does nothing: a study-note here has no cards but those specifications suspended (<see cref="SuspendTheCard"/>).</summary>
-   public void UnsuspendAllCardsForNote(EntityId noteId) {}
+   /// <summary>Changes nothing: a study-note here has no cards but those specifications suspended (<see cref="SuspendTheCard"/>).</summary>
+   public void UnsuspendAllCardsForNote(EntityId noteId) => WhileItCanBeUsed(() => {});
 
-   public void DeleteTheStudyNoteOf(EntityId noteId) => _monitor.Locked(() =>
+   public void DeleteTheStudyNoteOf(EntityId noteId) => WhileItCanBeUsed(() =>
    {
       if(TheStudyNoteOrNoneOf(noteId) is {} studyNote) _studyNotesByAnkiNoteId.Remove(studyNote.AnkiNoteId);
    });
@@ -121,29 +137,43 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
    /// <summary>The fields <paramref name="note"/>'s study-note has, by their names in Anki.</summary>
    public IReadOnlyDictionary<string, string> FieldsOfTheStudyNoteOf(JPNote note) => _monitor.Locked(() => TheStudyNoteOf(note.Id).Fields);
 
-   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS) => _monitor.Locked(() =>
+   public void AddTheTagToTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS) => WhileItCanBeUsed(() =>
       ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => tags.Contains(tagInTheSRS, StringComparer.OrdinalIgnoreCase) ? tags : [..tags, tagInTheSRS]));
 
-   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS) => _monitor.Locked(() =>
+   public void RemoveTheTagFromTheStudyNotesOf(IReadOnlyCollection<EntityId> notes, string tagInTheSRS) => WhileItCanBeUsed(() =>
       ChangeTheTagsOf(notes.Select(TheStudyNoteOf), tags => [..tags.Where(it => !it.EqualsOrdinalIgnoreCase(tagInTheSRS))]));
 
-   public void RenameTheBranchOnEveryNoteInTheSRS(string pathInTheSRS, string renamedPathInTheSRS) => _monitor.Locked(() =>
+   public void RenameTheBranchOnEveryNoteInTheSRS(string pathInTheSRS, string renamedPathInTheSRS) => WhileItCanBeUsed(() =>
    {
       var branch = new TagBranch(pathInTheSRS);
       var renamed = new TagBranch(renamedPathInTheSRS);
       ChangeTheTagsOf(_studyNotesByAnkiNoteId.Values, tags => [..tags.Select(it => branch.Contains(it) ? branch.TheNameRenamedTo(renamed, it) : it).Distinct(StringComparer.OrdinalIgnoreCase)]);
    });
 
-   public void DeleteTheBranchFromEveryNoteInTheSRS(string pathInTheSRS) => _monitor.Locked(() =>
+   public void DeleteTheBranchFromEveryNoteInTheSRS(string pathInTheSRS) => WhileItCanBeUsed(() =>
       ChangeTheTagsOf(_studyNotesByAnkiNoteId.Values, tags => [..tags.Where(it => !new TagBranch(pathInTheSRS).Contains(it))]));
 
-   public int NumberOfNotesInTheSRSWithATagIn(string pathInTheSRS) => _monitor.Locked(() => _studyNotesByAnkiNoteId.Values.Count(it => it.Tags.Any(new TagBranch(pathInTheSRS).Contains)));
+   public int NumberOfNotesInTheSRSWithATagIn(string pathInTheSRS) => WhileItCanBeUsed(() => _studyNotesByAnkiNoteId.Values.Count(it => it.Tags.Any(new TagBranch(pathInTheSRS).Contains)));
 
-   public void Add(AudioAttachment audio) => _monitor.Locked(() =>
+   public void Add(AudioAttachment audio) => WhileItCanBeUsed(() =>
       _mediaFilesByName.Add(audio.OriginalFileName ?? throw new ArgumentException("The audio has no file name.", nameof(audio)), File.ReadAllBytes(audio.FilePath)));
 
    /// <summary>The media file named <paramref name="fileName"/> that JAStudio gave Anki a copy of (<see cref="Add"/>), or null when it gave it none by that name.</summary>
    public byte[]? MediaFileOrNoneNamed(string fileName) => _monitor.Locked(() => _mediaFilesByName.GetValueOrDefault(fileName));
+
+   /// <summary>Does <paramref name="work"/> while it can be used, as Anki's functions are; otherwise it fails with why, changing nothing.</summary>
+   void WhileItCanBeUsed(Action work) => WhileItCanBeUsed(() =>
+   {
+      work();
+      return true;
+   });
+
+   /// <inheritdoc cref="WhileItCanBeUsed(Action)"/>
+   TResult WhileItCanBeUsed<TResult>(Func<TResult> work) => _monitor.Locked(() =>
+   {
+      _availability.AssertThatItCanBeUsedNow();
+      return work();
+   });
 
    static void ChangeTheTagsOf(IEnumerable<StudyNote> studyNotes, Func<IReadOnlyList<string>, IReadOnlyList<string>> change)
    {

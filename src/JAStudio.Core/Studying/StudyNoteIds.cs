@@ -48,13 +48,6 @@ public class StudyNoteIds
       }
    }
 
-   /// <summary>Forgets every study-note.</summary>
-   public void Clear()
-   {
-      _studyNoteIdOfEachNote.Clear();
-      _noteIdOfEachStudyNote.Clear();
-   }
-
    /// <summary>
    /// The id of every study-note's note as held now, by the study-note's id: to give to <see cref="TakeIn"/> once the study-notes are read from the<br/>
    /// spaced repetition system again.

@@ -19,8 +19,8 @@ namespace JAStudio.StandaloneHost;
 /// <summary>
 /// Wires the standalone JAStudio: JAStudio as a program of its own, working on the source checkout it was started on, with Anki as a program beside<br/>
 /// it. What is Anki's, such as the study-notes, it reaches by calling the Anki that runs over HTTP (<see cref="AnkiOverHttp"/>). While no Anki<br/>
-/// runs, or Anki can't let JAStudio use its collection, it has no study-notes, and says why what is Anki's can't be used<br/>
-/// (<see cref="AnkisAvailabilityOverHttp"/>).
+/// runs, or Anki can't let JAStudio use its collection, a call to Anki fails, changing nothing, and says why what is Anki's can't be used<br/>
+/// (<see cref="AnkisAvailabilityOverHttp"/>): JAStudio runs without Anki.
 /// </summary>
 sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependenciesRegistrar
 {
@@ -49,8 +49,8 @@ sealed class EnvironmentDependenciesRegistrar : IEnvironmentSpecificDependencies
          Singleton.For<ISRSWindows>().CreatedBy(ISRSWindows (AnkiOverHttp anki) => new AnkisOwnWindows(anki.Windows)),
          Singleton.For<ISRSMedia>().CreatedBy(ISRSMedia (AnkiOverHttp anki) => new AnkisMediaFolder(anki.Media)),
          Singleton.For<ISRSTagOperations>().CreatedBy(ISRSTagOperations (StudyNoteIds studyNoteIds, AnkiOverHttp anki) => new AnkiTagOperations(studyNoteIds, anki.Tags)),
-         Singleton.For<ISRSStudyNotes>().CreatedBy(ISRSStudyNotes (StudyNotesInAnkisDatabase inTheDatabase, StudyNoteIds studyNoteIds, AnkiOverHttp anki, SRSAvailability ankisAvailability) =>
-                                                      new AnkisStudyNotesWhileAnkiCanBeUsed(new AnkiStudyNotes(inTheDatabase, studyNoteIds, anki.Notes, anki.Windows), ankisAvailability)),
+         Singleton.For<ISRSStudyNotes>().CreatedBy(ISRSStudyNotes (StudyNotesInAnkisDatabase inTheDatabase, StudyNoteIds studyNoteIds, AnkiOverHttp anki) =>
+                                                      new AnkiStudyNotes(inTheDatabase, studyNoteIds, anki.Notes, anki.Windows)),
          Singleton.For<IAnkiRawNotes>().CreatedBy(IAnkiRawNotes (AnkiCollectionDatabase database, AnkiOverHttp anki) => new AnkiRawNotes(database, anki.Notes)),
          Singleton.For<IAudioOutput>().Instance(new SoundFlowAudioOutput()),
          Singleton.For<ITextToSpeechProviderFactory>().Instance(new TextToSpeechProviderFactory())
