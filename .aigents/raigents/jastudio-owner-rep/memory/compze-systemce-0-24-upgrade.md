@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: e4e090ec-a428-4cb4-9fe7-112abcfa7ee1
-  modified: 2026-12-09T23:16:44.537Z
+  modified: 2026-12-11T08:10:33.229Z
 ---
 
 **Done 2026-12-10 00:17,** by haigent `jastudio-compze-systemce-0-24` and me: SystemCE 0.25, Serialization.SystemTextJson
@@ -50,3 +50,8 @@ ran only in the main checkout. The rebuilt Mcp.Discovery.dll scanned clean with 
 **Threading 0.26, done 2026-12-10 11:20** (`63ba1f19a`): TaskCE.RunAsync is Task.RunOnThreadPoolAsync; Core and UI dropped
 Internals.SystemCE, which only Core.Specifications and Mcp.Discovery still use. `b39e979bc` sorted the usings the split had
 left out of order. Done in the main checkout, nothing of Magnus's running.
+
+**Teventive 0.27 and the whole set, done 2026-12-11 09:15** (`2feae4b31`), on compze-owner-rep's note: every Compze
+package to the report's newest, Threading 0.27 and Must 0.17 among them. No code change: the new CompzeTeventive0015 and
+0016 flag nothing. NuGet's audit had flagged Microsoft.Extensions.Validation 10.0.1, which MudBlazor brings
+(GHSA-rqwp-67g9-2w53, published 2026-12-10): pinned to 10.0.16 in `bf9b48dd0`, the line to drop once MudBlazor requires it.
