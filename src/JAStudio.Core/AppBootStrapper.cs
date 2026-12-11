@@ -79,8 +79,9 @@ public static class AppBootstrapper
          Singleton.For<JPCollection>().CreatedBy((NoteServices noteServices, IRootResolver resolver, MediaFileIndex mediaFileIndex, MediaStorageService mediaStorage, ISRSStudyNotes studyNotesInTheSRS) =>
                                                     new JPCollection(noteServices, resolver, mediaFileIndex, mediaStorage, studyNotesInTheSRS)),
          Singleton.For<AnkiTagChanges>().CreatedBy((JPCollection collection, ISRSTagOperations anki) => new AnkiTagChanges(collection, anki)),
-         Singleton.For<SRSSync>().CreatedBy((JPCollection collection, ISRSStudyNotes studyNotes, SRSAvailability srsAvailability, AutomaticImportRuns automaticImportRuns, TaskRunner taskRunner) =>
-                                               new SRSSync(collection, studyNotes, srsAvailability, automaticImportRuns, taskRunner)),
+         Singleton.For<SRSSync>().CreatedBy((JPCollection collection, ISRSStudyNotes studyNotes, ISRSMedia srsMedia, SRSAvailability srsAvailability, AutomaticImportRuns automaticImportRuns,
+                                             TaskRunner taskRunner) =>
+                                               new SRSSync(collection, studyNotes, srsMedia, srsAvailability, automaticImportRuns, taskRunner)),
          Singleton.For<VocabCollection>().CreatedBy((JPCollection col) => col.Vocab),
          Singleton.For<KanjiCollection>().CreatedBy((JPCollection col) => col.Kanji),
          Singleton.For<SentenceCollection>().CreatedBy((JPCollection col) => col.Sentences),

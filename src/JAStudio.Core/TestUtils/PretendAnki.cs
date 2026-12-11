@@ -155,10 +155,13 @@ public partial class PretendAnki : ISRSStudyNotes, ISRSTagOperations, ISRSMedia
 
    public int NumberOfNotesInTheSRSWithATagIn(string pathInTheSRS) => WhileItCanBeUsed(() => _studyNotesByAnkiNoteId.Values.Count(it => it.Tags.Any(new TagBranch(pathInTheSRS).Contains)));
 
-   public void Add(AudioAttachment audio) => WhileItCanBeUsed(() =>
-      _mediaFilesByName.Add(audio.OriginalFileName ?? throw new ArgumentException("The audio has no file name.", nameof(audio)), File.ReadAllBytes(audio.FilePath)));
+   public void AddTheFilesItLacks(IReadOnlyCollection<AudioAttachment> files) => WhileItCanBeUsed(() =>
+   {
+      foreach(var file in files)
+         _mediaFilesByName.TryAdd(Path.GetFileName(file.FilePath), File.ReadAllBytes(file.FilePath));
+   });
 
-   /// <summary>The media file named <paramref name="fileName"/> that JAStudio gave Anki a copy of (<see cref="Add"/>), or null when it gave it none by that name.</summary>
+   /// <summary>The media file named <paramref name="fileName"/> that JAStudio gave Anki a copy of (<see cref="AddTheFilesItLacks"/>), or null when it gave it none by that name.</summary>
    public byte[]? MediaFileOrNoneNamed(string fileName) => _monitor.Locked(() => _mediaFilesByName.GetValueOrDefault(fileName));
 
    /// <summary>Does <paramref name="work"/> while it can be used, as Anki's functions are; otherwise it fails with why, changing nothing.</summary>

@@ -89,6 +89,13 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
       return fields;
    }
 
+   /// <summary>
+   /// The files of the audio the note's study-note references (<see cref="StudyNoteFields"/>), in the media layer: the spaced repetition system<br/>
+   /// needs a copy of each to play it (<see cref="ISRSMedia"/>). A file the media layer hasn't is left out, having no copy to give.
+   /// </summary>
+   public IReadOnlyList<AudioAttachment> TheAudioFilesItsStudyNoteReferences() =>
+      [.. StudyNoteFields().Values.SelectMany(AnkiMediaMarkup.AudioIn).Select(Services.MediaFileIndex.Resolve).OfType<AudioAttachment>()];
+
    /// <summary>The fields JAStudio writes into the note's Anki study-note besides <see cref="AnkiFieldNames.JasNoteId"/>: its question and its audio.</summary>
    protected abstract Dictionary<string, string> StudyNoteFieldsBesidesTheId();
 

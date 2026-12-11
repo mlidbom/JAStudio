@@ -16,7 +16,8 @@ namespace JAStudio.Core.Studying;
 /// JAStudio's sync with the SRS, the spaced repetition system, which a person starts when they want what the two hold brought together. A sync:<br/>
 /// • reads the study-notes from the spaced repetition system, and gives each note what it holds of its study-note: whether the note has one, the<br/>
 ///   studying statuses of its cards, and its tags;<br/>
-/// • writes the study-notes that differ from what JAStudio would write for their notes now (<see cref="StudyNoteComparison"/>);<br/>
+/// • writes the study-notes that differ from what JAStudio would write for their notes now (<see cref="StudyNoteComparison"/>), after giving the<br/>
+///   spaced repetition system a copy of each audio file they reference that it lacks (<see cref="ISRSMedia"/>);<br/>
 /// • runs the import profiles that run automatically (<see cref="AutomaticImportRuns"/>), which import in the background, after the sync.<br/>
 /// It answers with what it did (<see cref="SRSSyncReport"/>).
 /// </summary>
@@ -32,6 +33,7 @@ public sealed class SRSSync
 {
    readonly JPCollection _collection;
    readonly ISRSStudyNotes _studyNotes;
+   readonly ISRSMedia _srsMedia;
    readonly SRSAvailability _srsAvailability;
    readonly AutomaticImportRuns _automaticImportRuns;
    readonly TaskRunner _taskRunner;
@@ -42,10 +44,11 @@ public sealed class SRSSync
    SRSSyncReport? _lastReport;
    bool _isRunning;
 
-   internal SRSSync(JPCollection collection, ISRSStudyNotes studyNotes, SRSAvailability srsAvailability, AutomaticImportRuns automaticImportRuns, TaskRunner taskRunner)
+   internal SRSSync(JPCollection collection, ISRSStudyNotes studyNotes, ISRSMedia srsMedia, SRSAvailability srsAvailability, AutomaticImportRuns automaticImportRuns, TaskRunner taskRunner)
    {
       _collection = collection;
       _studyNotes = studyNotes;
+      _srsMedia = srsMedia;
       _srsAvailability = srsAvailability;
       _automaticImportRuns = automaticImportRuns;
       _taskRunner = taskRunner;
@@ -113,7 +116,7 @@ public sealed class SRSSync
          var (read, comparison) = runner.RunIndeterminate("Reading the study-notes from Anki", _collection.ReadTheStudyNotesFromTheSRSAgainAndCompareThem);
 
          List<JPNote> notesWhoseStudyNoteDiffers = [.. comparison.NotesWhoseStudyNoteDiffers.Select(it => it.Note)];
-         runner.RunBatch(notesWhoseStudyNoteDiffers, _studyNotes.Write, "Writing the study-notes that differ");
+         WriteTheStudyNotesOf(notesWhoseStudyNoteDiffers, runner);
 
          _automaticImportRuns.AfterASyncWithTheSRS();
 
@@ -127,6 +130,23 @@ public sealed class SRSSync
          SetWhetherItIsRunning(false);
       }
    });
+
+   /// <summary>
+   /// Writes the study-note of each of <paramref name="notes"/>, as a sync writes those that differ: first gives the spaced repetition system a copy<br/>
+   /// of each audio file they reference that it lacks, so that each study-note finds its files there. Once the sync under way, if any, has<br/>
+   /// finished. For writing the study-notes without the rest of a sync, as JAStudio's MCP server does.
+   /// </summary>
+   public void WriteTheStudyNotesOf(IReadOnlyList<JPNote> notes) => _oneSyncAtATime.Do(() =>
+   {
+      using var runner = _taskRunner.Current("Writing study-notes to Anki", forceHide: true);
+      WriteTheStudyNotesOf(notes, runner);
+   });
+
+   void WriteTheStudyNotesOf(IReadOnlyList<JPNote> notes, ITaskProgressRunner runner)
+   {
+      runner.RunIndeterminate("Giving Anki the audio files the study-notes reference", () => _srsMedia.AddTheFilesItLacks([.. notes.SelectMany(it => it.TheAudioFilesItsStudyNoteReferences())]));
+      runner.RunBatch(notes, _studyNotes.Write, "Writing the study-notes");
+   }
 
    void SetWhetherItIsRunning(bool isRunning)
    {

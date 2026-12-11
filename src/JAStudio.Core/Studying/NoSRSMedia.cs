@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using JAStudio.Core.Storage.Media;
 
 namespace JAStudio.Core.Studying;
@@ -9,6 +10,6 @@ namespace JAStudio.Core.Studying;
 /// <remarks>review-naming:studying: NoSRSMedia is Claude's (2026-11-15), named as <see cref="NoSRSWindows"/> is.</remarks>
 public sealed class NoSRSMedia : ISRSMedia
 {
-   /// <summary>Does nothing: there is nothing to give the copy to.</summary>
-   public void Add(AudioAttachment audio) {}
+   /// <summary>Does nothing: there is nothing to give the copies to.</summary>
+   public void AddTheFilesItLacks(IReadOnlyCollection<AudioAttachment> files) {}
 }
