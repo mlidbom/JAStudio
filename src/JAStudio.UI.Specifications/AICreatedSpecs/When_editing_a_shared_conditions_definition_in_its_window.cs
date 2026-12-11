@@ -8,6 +8,7 @@ using JAStudio.Core.LanguageServices.JanomeEx.Tokenizing;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
@@ -41,7 +42,7 @@ public class When_editing_a_shared_conditions_definition_in_its_window : Specifi
       _isAVerb = sharedConditions.Define(TokenConditions.Level, "IsAVerb", ConditionGroup.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb));
       _followsAVerb = sharedConditions.Define(Level, "FollowsAVerb", PrecedingToken.Meets(_isAVerb));
       _ますReference = CreateVocab("ます", "polite ending", "ます").Reference();
-      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerb)));
+      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(_followsAVerb)));
    }
 
    private protected SharedConditionWindowViewModel WindowOf(ISharedCondition sharedCondition) =>

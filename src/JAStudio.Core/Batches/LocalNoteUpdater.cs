@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
@@ -118,10 +117,10 @@ public class LocalNoteUpdater
    {
       void TagNote(VocabNote vocab)
       {
-         vocab.Tags.Toggle(Tags.Vocab.Matching.Uses.RequiredPrefix, vocab.MatchingConfiguration.MatchConditionHolds(MatchingRules.RequiredPrefix));
-         vocab.Tags.Toggle(Tags.Vocab.Matching.Uses.PrefixIsNot, vocab.MatchingConfiguration.MatchConditionHolds(MatchingRules.PrefixIsNot));
-         vocab.Tags.Toggle(Tags.Vocab.Matching.Uses.SuffixIsNot, vocab.MatchingConfiguration.MatchConditionHolds(MatchingRules.SuffixIsNot));
-         vocab.Tags.Toggle(Tags.Vocab.Matching.Uses.SurfaceIsNot, vocab.MatchingConfiguration.MatchConditionHolds(MatchingRules.SurfaceIsNot));
+         vocab.Tags.Toggle(Tags.Vocab.Matching.Uses.RequiredPrefix, vocab.MatchingConfiguration.MatchCondition.Holds(MatchingRules.RequiredPrefix));
+         vocab.Tags.Toggle(Tags.Vocab.Matching.Uses.PrefixIsNot, vocab.MatchingConfiguration.MatchCondition.Holds(MatchingRules.PrefixIsNot));
+         vocab.Tags.Toggle(Tags.Vocab.Matching.Uses.SuffixIsNot, vocab.MatchingConfiguration.MatchCondition.Holds(MatchingRules.SuffixIsNot));
+         vocab.Tags.Toggle(Tags.Vocab.Matching.Uses.SurfaceIsNot, vocab.MatchingConfiguration.MatchCondition.Holds(MatchingRules.SurfaceIsNot));
          vocab.Tags.Toggle(Tags.Vocab.IsIchidanHidingGodanPotential, IchidanGodanPotentialOrImperativeHybridSplitter.IsIchidanHidingGodan(vocab));
       }
 

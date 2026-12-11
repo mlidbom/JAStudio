@@ -22,3 +22,6 @@ it at once in one file and all failed, and a failed run saves no cache. Hidden b
 database there and Anki 26.9.
 
 Related: [[a-worktree-for-each-separate-piece-of-work]].
+
+**Known flaky, 2026-12-11:** `When_describing_what_the_heap_holds` failed once on ClrMD's "Unable to get process modules"; a
+`bug:` comment at `HeapCensus.OfThisProcessAfterCollectingAllGarbage`. If it turns CI red, fix it then.

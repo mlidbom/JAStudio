@@ -8,6 +8,7 @@ using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
 using static Compze.Must.MustActions;
@@ -34,9 +35,9 @@ public class When_deleting_a_shared_condition : When_sharing_a_condition
    {
       _followsAVerbAsASingleToken = SharedConditions.Define(Level, "FollowsAVerbAsASingleToken", ConditionGroup.AllOf(FollowsAVerb, IsASingleToken));
       _ますReference = CreateVocab("ます", "polite ending", "ます").Reference();
-      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerbAsASingleToken, IsMatchedByItsSurface)));
+      _ます.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(_followsAVerbAsASingleToken, IsMatchedByItsSurface)));
       _をReference = CreateVocab("を", "object marker", "を").Reference();
-      _を.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(IsAVerb))));
+      _を.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(PrecedingToken.Meets(IsAVerb))));
    }
 
    void Delete(ISharedCondition sharedCondition) => SharedConditions.Delete(sharedCondition);
@@ -54,7 +55,7 @@ public class When_deleting_a_shared_condition : When_sharing_a_condition
          new DirectoryInfo(TheFolderOfTheSharedConditions).GetFiles().Select(it => it.Name).Order(StringComparer.Ordinal).Must().SequenceEqual(["Token.IsAVerb.json", "Word.FollowsAVerb.json"]);
 
       [XF] public void setting_a_match_condition_using_it_throws_as_an_undo_in_a_tree_editor_would() =>
-         Invoking(() => _ます.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(_followsAVerbAsASingleToken))).Must().Throw<ArgumentAssertionFailedException>();
+         Invoking(() => _ます.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(_followsAVerbAsASingleToken))).Must().Throw<ArgumentAssertionFailedException>();
 
       public class and_defining_one_anew_by_its_name : after_deleting_FollowsAVerbAsASingleToken
       {

@@ -25,8 +25,8 @@ public class When_writing_a_condition_as_code : IAIGeneratedSpec
    public class a_vocabs_match_condition : When_writing_a_condition_as_code
    {
       /// <summary>Written in C# as its code reads (<see cref="TokenConditionsInCode"/>), so the C# and the code it's written as can be read side by side.</summary>
-      static readonly AllOfGroup<CandidateWordVariant> MatchCondition =
-         AllOf(
+      static readonly MatchCondition TheMatchCondition =
+         MatchCondition.AllOf(
             PrecedingToken.IsInAnIrrealisForm,
             !PrecedingToken.IsAnIchidanVerb,
             PrecedingToken.Surface.EndsWithOneOf("ん"),
@@ -39,9 +39,9 @@ public class When_writing_a_condition_as_code : IAIGeneratedSpec
             FollowingText.MatchesRegularExpression("^よ\"$"),
             IsASingleToken);
 
-      readonly string _code = ConditionCode.AsText(ConditionCode.LinesOfAMatchCondition(MatchCondition));
+      readonly string _code = ConditionCode.AsText(ConditionCode.LinesOfAMatchCondition(TheMatchCondition));
 
-      readonly string _codeInTheTreeEditor = ConditionCode.AsText(ConditionCode.LinesOfAMatchCondition(MatchCondition), CodeLayout.ForTheTreeEditor);
+      readonly string _codeInTheTreeEditor = ConditionCode.AsText(ConditionCode.LinesOfAMatchCondition(TheMatchCondition), CodeLayout.ForTheTreeEditor);
 
       [XF] public void in_the_tree_editor_has_a_groups_first_condition_and_a_lists_first_value_on_the_next_line_each_starting_after_the_parenthesis() =>
          _codeInTheTreeEditor.Must().Be(string.Join(Environment.NewLine,

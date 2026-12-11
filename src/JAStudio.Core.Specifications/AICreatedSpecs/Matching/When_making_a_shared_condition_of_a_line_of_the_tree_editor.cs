@@ -12,7 +12,6 @@ using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Editing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
-using static JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping.ConditionGroup;
 using static JAStudio.Core.Note.Vocabulary.Matching.Conditions.Words.WordConditions;
 
 // ReSharper disable InconsistentNaming
@@ -37,13 +36,13 @@ public class When_making_a_shared_condition_of_a_line_of_the_tree_editor : Speci
    {
       _だのReference = VocabWith("だの", !FollowsASurfaceEndingWithん, PrecedingToken.Meets(TokenConditions.IsAGodanVerb)).Reference();
       _んだReference = VocabWith("んだ", FollowsASurfaceEndingWithん).Reference();
-      _treeOfだの = new EditableCondition(_だの.MatchingConfiguration.MatchCondition, Level);
+      _treeOfだの = new EditableCondition(_だの.MatchingConfiguration.MatchCondition.AsACondition, Level);
    }
 
    VocabNote VocabWith(string question, params Condition<CandidateWordVariant>[] conditions)
    {
       var vocab = CreateVocab(question, question, question);
-      vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(AllOf(conditions)));
+      vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(conditions)));
       return vocab;
    }
 
@@ -65,7 +64,7 @@ public class When_making_a_shared_condition_of_a_line_of_the_tree_editor : Speci
          .Must().SequenceEqual(["""Word: AllOf(!PrecedingToken.Surface.EndsWithOneOf("ん"), PrecedingToken.IsAGodanVerb)"""]);
 
    [XF] public void the_root_of_one_condition_offers_nothing() =>
-      Offered(new EditableCondition(_んだ.MatchingConfiguration.MatchCondition, Level).ConditionsToMakeASharedConditionOfAt(ConditionPosition.Root)).Must().HaveCount(0);
+      Offered(new EditableCondition(_んだ.MatchingConfiguration.MatchCondition.AsACondition, Level).ConditionsToMakeASharedConditionOfAt(ConditionPosition.Root)).Must().HaveCount(0);
 
    [XF] public void a_name_in_code_on_a_subject_with_no_shared_condition_of_that_name_can_name_a_new_one() =>
       SharedConditions.WhyItCannotNameANewOne(TokenConditions.Level, "EndsInN").Must().Satisfy(why => why is null);

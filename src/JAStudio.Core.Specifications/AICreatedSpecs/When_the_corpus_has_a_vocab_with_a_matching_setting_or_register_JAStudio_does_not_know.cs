@@ -4,7 +4,7 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary.Matching;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 using JAStudio.Core.Storage;
 using Compze.SystemCE;
@@ -29,7 +29,7 @@ public class When_the_corpus_has_a_vocab_with_a_matching_setting_or_register_JAS
       vocabReference.Current.Edit(it =>
       {
          it.MatchingConfiguration.RequiresForbids.DictionaryFormStart.Choose(RequireForbidChoice.Required);
-         it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(MatchingRules.Irrealis.WhenRequired));
+         it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(MatchingRules.Irrealis.WhenRequired));
          it.MatchingConfiguration.Flags.IsInflectingWord.SetTo(true);
          it.Register.Humble.SetTo(true);
       });

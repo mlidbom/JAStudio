@@ -9,6 +9,7 @@ using JAStudio.Core.LanguageServices.JanomeEx;
 using JAStudio.Core.LanguageServices.JanomeEx.WordExtraction;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
@@ -102,7 +103,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
       }
 
       [XF] public void the_vocabs_match_condition_is_that_the_preceding_token_is_a_godan_verb() =>
-         Vocab.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb)));
+         Vocab.MatchingConfiguration.MatchCondition.Must().Be(MatchCondition.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb)));
 
       [XF] public void the_tree_shows_it_as_code_under_the_root() => Lines().Must().SequenceEqual(["// A word matches the vocab when each of these holds:", "PrecedingToken.IsAGodanVerb"]);
       [XF] public void the_new_line_is_selected() => SelectedLine().Must().Be("PrecedingToken.IsAGodanVerb");
@@ -134,7 +135,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
             }
 
             [XF] public void the_negation_is_gone_from_the_vocab() =>
-               Vocab.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb)));
+               Vocab.MatchingConfiguration.MatchCondition.Must().Be(MatchCondition.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb)));
          }
       }
 
@@ -172,7 +173,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
          }
 
          [XF] public void the_condition_goes_into_the_group_as_a_condition_on_a_token() =>
-            Vocab.MatchingConfiguration.MatchCondition.Must().Be(ConditionGroup.AllOf(FollowingToken.Meets(ConditionGroup.AnyOf(TokenConditions.PartOfSpeech.Is("名詞")))));
+            Vocab.MatchingConfiguration.MatchCondition.Must().Be(MatchCondition.AllOf(FollowingToken.Meets(ConditionGroup.AnyOf(TokenConditions.PartOfSpeech.Is("名詞")))));
 
          [XF] public void the_editor_was_titled_with_the_condition_test_alone_since_the_group_shows_its_subject() => EditorOpenedByTheMenu.Title.Must().Be("PartOfSpeech.Is");
       }
@@ -239,7 +240,7 @@ public class When_editing_a_vocabs_match_condition_in_its_window : Specification
    public class after_the_match_condition_is_changed_elsewhere : When_editing_a_vocabs_match_condition_in_its_window
    {
       public after_the_match_condition_is_changed_elsewhere() =>
-         Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb))));
+         Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(PrecedingToken.Meets(TokenConditions.IsAGodanVerb))));
 
       [XF] public void the_tree_shows_it_only_once_the_window_is_activated() => Lines().Must().SequenceEqual(["// A word matches the vocab when each of these holds:"]);
 

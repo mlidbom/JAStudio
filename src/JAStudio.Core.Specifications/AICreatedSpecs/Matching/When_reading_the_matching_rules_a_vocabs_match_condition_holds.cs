@@ -4,7 +4,7 @@ using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Note.Vocabulary.Matching;
-using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Grouping;
+using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
@@ -27,9 +27,9 @@ public class When_reading_the_matching_rules_a_vocabs_match_condition_holds : Sp
 
    VocabNoteMatchingConfiguration Configuration => Vocab.MatchingConfiguration;
 
-   string[] NamesOfTheRulesItHolds() => [.. MatchingRules.All.Where(Configuration.MatchConditionHolds).Select(it => it.Name)];
+   string[] NamesOfTheRulesItHolds() => [.. MatchingRules.All.Where(Configuration.MatchCondition.Holds).Select(it => it.Name)];
 
-   string[] NamesOfTheRulesItRequires() => [.. MatchingRules.All.OfType<RequireForbidMatchingRule>().Where(Configuration.MatchConditionRequires).Select(it => it.Name)];
+   string[] NamesOfTheRulesItRequires() => [.. MatchingRules.All.OfType<RequireForbidMatchingRule>().Where(Configuration.MatchCondition.Requires).Select(it => it.Name)];
 
    public class for_a_new_vocab : When_reading_the_matching_rules_a_vocabs_match_condition_holds
    {
@@ -40,7 +40,7 @@ public class When_reading_the_matching_rules_a_vocabs_match_condition_holds : Sp
    public class with_a_masu_stem_required_a_godan_verb_forbidden_and_ん_a_prefix_it_must_not_follow : When_reading_the_matching_rules_a_vocabs_match_condition_holds
    {
       public with_a_masu_stem_required_a_godan_verb_forbidden_and_ん_a_prefix_it_must_not_follow() =>
-         Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(MatchingRules.Godan.WhenForbidden,
+         Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(MatchingRules.Godan.WhenForbidden,
                                                                                            !PrecedingToken.Surface.EndsWithOneOf("ん"),
                                                                                            MatchingRules.MasuStem.WhenRequired)));
 
@@ -53,7 +53,7 @@ public class When_reading_the_matching_rules_a_vocabs_match_condition_holds : Sp
 
    public class with_a_condition_that_is_no_rules : When_reading_the_matching_rules_a_vocabs_match_condition_holds
    {
-      public with_a_condition_that_is_no_rules() => Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(ConditionGroup.AllOf(FirstToken.Meets(TokenConditions.PartOfSpeech.Is("名詞")))));
+      public with_a_condition_that_is_no_rules() => Vocab.Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(FirstToken.Meets(TokenConditions.PartOfSpeech.Is("名詞")))));
 
       [XF] public void it_weighs_nothing_since_priority_knows_only_the_rules() => Configuration.CustomRequirementsWeight.Must().Be(0);
       [XF] public void it_holds_no_rule() => NamesOfTheRulesItHolds().Must().BeEmpty();
