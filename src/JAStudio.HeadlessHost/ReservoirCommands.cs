@@ -30,9 +30,9 @@ static class ReservoirCommands
                         reservoir check-decks --folder <folder of .apkg files and of decks' collection databases> --report-folder <folder>
                         reservoir fill-decks --reservoir-file <file> --collection <name> --folder <folder of .apkg files and of decks' collection databases>
                         reservoir fill-subtitles --reservoir-file <file> --collection <name> --zip-or-folder <a zip or folder of a folder per show>
-                        reservoir analyze --reservoir-file <file> --source-checkout <folder> --corpus-folder <folder> --anki-collection-file <file>
-                        reservoir vocab --reservoir-file <file> --vocab <questions, separated by commas> --most-sentences <count> --source-checkout <folder> --corpus-folder <folder> --anki-collection-file <file>
-                        reservoir report --reservoir-file <file> --report-folder <folder> --sentences-to-pick <count> --source-checkout <folder> --corpus-folder <folder> --anki-collection-file <file>
+                        reservoir analyze --reservoir-file <file> --source-checkout <folder> --corpus-folder <folder> [--anki-collection-file <file>]
+                        reservoir vocab --reservoir-file <file> --vocab <questions, separated by commas> --most-sentences <count> --source-checkout <folder> --corpus-folder <folder> [--anki-collection-file <file>]
+                        reservoir report --reservoir-file <file> --report-folder <folder> --sentences-to-pick <count> --source-checkout <folder> --corpus-folder <folder> [--anki-collection-file <file>]
                         """;
 
    public static int Run(string[] args) => args switch

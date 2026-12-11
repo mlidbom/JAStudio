@@ -43,6 +43,9 @@ sealed class CommandLineValues
       return file.Exists ? file : throw new ArgumentException($"--{name}: no file {file.FullName}");
    }
 
+   /// <summary>The file given as <c>--</c><paramref name="name"/>, which must exist if it's given, or null when it isn't.</summary>
+   public FileInfo? ExistingFileOrNone(string name) => _valuesByName.ContainsKey(name) ? ExistingFile(name) : null;
+
    /// <summary>The file, or else the folder, given as <c>--</c><paramref name="name"/>, which must exist.</summary>
    public FileSystemInfo ExistingFileOrFolder(string name) => File.Exists(Value(name)) ? new FileInfo(Value(name)) : ExistingFolder(name);
 }

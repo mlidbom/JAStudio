@@ -61,7 +61,7 @@ sealed class RunOfTheHeadlessJAStudio : IAsyncDisposable
       $"""
        The headless JAStudio runs, built from {builtFrom.Folder.FullName}, started in {startedIn.TotalSeconds:F1} seconds.
        Corpus checkout: {Setup.CorpusFolder.FullName}
-       Anki collection: {Setup.AnkiCollectionFile.FullName}
+       Anki collection: {Setup.AnkiCollectionFile?.FullName ?? "none: Anki has no profile on this computer, so no note has a study-note"}
        Log: {Process.Log.File.FullName}
        """;
 

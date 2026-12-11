@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using JAStudio.Core;
 
@@ -15,8 +16,13 @@ class HeadlessEnvironmentPaths : IEnvironmentPaths
 
    public string SourceCheckoutDir => _setup.SourceCheckout.Folder.FullName;
 
-   /// <summary>The media folder of the Anki profile whose collection the headless JAStudio reads, in the profile's folder, as Anki keeps it.</summary>
-   public string AnkiMediaDir => Path.Combine(_setup.AnkiProfileFolder.FullName, "collection.media");
+   /// <summary>
+   /// The media folder of the Anki profile whose collection the headless JAStudio reads, in the profile's folder, as Anki keeps it. Only importing<br/>
+   /// asks for it, which the headless JAStudio refuses: it fails when the headless JAStudio was started with no Anki profile.
+   /// </summary>
+   public string AnkiMediaDir => _setup.AnkiProfileFolder is {} ankiProfileFolder
+                                    ? Path.Combine(ankiProfileFolder.FullName, "collection.media")
+                                    : throw new InvalidOperationException("The headless JAStudio was started with no Anki profile, so it has no Anki media folder.");
 
    public string UserFilesDir => HeadlessUserFiles.Folder.FullName;
    public string CorpusCheckoutDir => _setup.CorpusFolder.FullName;
