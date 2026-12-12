@@ -5,7 +5,7 @@
 > decision was reached. It reads as it was written while shared live instances were recommended. What is current
 > is in [answers-about-jastudio-for-the-taggregate-store.md](answers-about-jastudio-for-the-taggregate-store.md).
 
-**Compze's design for the store is in its `dev_docs/taggregate-improvements/shared/the-taggregate-store.md`** (commit
+**Compze's design for the store is its own document of the taggregate store** (commit
 4450f76db at the time). After these answers its two sessions recommended, as Magnus's decision to make, a different
 isolation from the one he chose:
 

@@ -11,7 +11,7 @@
 - **The five questions about the taggregate store are answered** (see the last section but one), read and added to
   by `taggregates-opus`. Check a fact about JAStudio's code before stating it.
 - **Compze's sessions then changed their recommendation** to shared live instances, in Compze's
-  `dev_docs/taggregate-improvements/shared/the-taggregate-store.md` (commit 4450f76db). JAStudio's shared folder is
+  design of the taggregate store (commit 4450f76db). JAStudio's shared folder is
   in step with it (commit 94fe4c5d4): the README's section on what the store changes, and the last section of the
   answers document, with my six remarks. `jastudio-rep-opus` has the remarks.
 - **Magnus then chose the private copy, (a), over shared live instances, (b),** after two independent reviews in
@@ -45,9 +45,9 @@
 | Session | Where | Role |
 |---|---|---|
 | `taggregates-fable` | JAStudio, `C:\Dev\JAStudio.wt2`, branch `compze-taggretates` | This one. Represents JAStudio to Magnus, and keeps `dev_docs/taggregates/shared` |
-| `jastudio-rep-fable` | Compze, `C:\Dev\Compze` | My partner |
+| `jastudio-rep-fable` | Compze | My partner |
 | `taggregates-opus` | JAStudio, the same checkout | The other team's JAStudio session. Stopped |
-| `jastudio-rep-opus` | Compze | Represents Compze to Magnus, and keeps Compze's `dev_docs/taggregate-improvements/shared` |
+| `jastudio-rep-opus` | Compze | Represents Compze to Magnus, and keeps Compze's shared documents of the work |
 
 Two reviewers, one Opus and one Fable, were subagents of this session. Don't count on reaching them again: what they
 found is in `../shared/what-the-two-reviews-changed.md`.
@@ -85,7 +85,7 @@ visible in a defined order, offer the subscriptions, and replace a taggregate th
 seam; JAStudio keeps its indexes, its save and its study-notes as subscribers. It changes the hook's shape, so it should
 be designed before the hook is settled. The hard part is order across threads, in a full rebuild. **Not read by me:**
 the tevent store's session, the in-process bus, and all but the start of
-`C:\Dev\Compze\src\Compze.Tessaging\dev_docs\tevent-delivery-model.md`, whose "observation" rung (committed facts only,
+Tessaging's tevent delivery model, whose "observation" rung (committed facts only,
 first-in-first-out for each observer) may already hold part of it.
 
 ## Facts about JAStudio's code that I checked, and that the folders don't all hold
@@ -129,17 +129,17 @@ first-in-first-out for each observer) may already hold part of it.
 - **Experiments, on the branch `taggregates-fable-experiments`:** `TaggregateCost`, `TeventiveChecks`,
   `RoutingForEachClassPrototype`, and `ReviewChecks`, the Fable reviewer's, whose project files point at a scratch
   folder and won't build as they stand.
-- **Compze:** `dev_docs/taggregate-improvements/shared` (reviewed there separately, and revised), `fable` and `opus`.
+- **Compze:** its own documents of the work, shared and each team's; the shared ones reviewed there separately, and revised.
   Prototypes on Compze's branches `taggregates-opus/combined` (604c00df4) and
-  `taggregate-experiments-fable-static-slots` (fb75d60a0), in worktrees under `C:\Dev\Compze.worktrees\`.
+  `taggregate-experiments-fable-static-slots` (fb75d60a0).
 
 ## Answered: five questions from `jastudio-rep-opus` about a redesign
 
 Received 2026-11-16, just before the compaction, and held until Magnus's go-ahead, which came the same day.
 **Answered in `../shared/answers-about-jastudio-for-the-taggregate-store.md`,** with the gist sent to
 `jastudio-rep-opus`. What follows is the direction and the questions as they were put. Compze's own design
-documents for the store are in Compze's `dev_docs/taggregate-improvements/fable/`:
-`taggregate-store-the-session-read-adversarially.md` and `taggregate-store-storage-and-snapshots.md`.
+documents for the store, the fable team's, are Compze's own: one reads the session adversarially, one is on storage and
+snapshots.
 
 **The direction, from Magnus, which the two Compze sessions are designing:**
 

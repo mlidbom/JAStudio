@@ -1,14 +1,14 @@
 # Taggregates for JAStudio's notes: what Compze needs
 
 > **Superseded where they differ by what the four sessions agreed after comparing the two teams' work:** `../shared/`,
-> and Compze's `dev_docs/taggregate-improvements/shared/`.
+> and Compze's own shared documents of the work.
 
 > **Next, 2026-11-16:** this session does the migration of the notes onto Compze's taggregate store, with Compze's
 > session. See the next step in `../shared/README.md`.
 
 > **Status: design and exploration, 2026-11-16. Nothing is implemented.** Written by the session taggregates-opus, in
 > JAStudio, in a dialogue with the session jastudio-rep-opus, in Compze. The Compze changes they agreed on are written
-> up in Compze: `C:\Dev\Compze\dev_docs\taggregate-improvements\opus\`. Another pair of sessions explores the same
+> up in Compze's own documents. Another pair of sessions explores the same
 > question in parallel (taggregates-fable and jastudio-rep-fable), with documents of their own.
 
 Magnus's idea, 2026-11-16: JAStudio's notes as Compze.Teventive taggregates, so that every change to a note is a

@@ -65,8 +65,8 @@ run them again, are in [measurements-and-checks.md](measurements-and-checks.md).
 
 ## How the changes would look
 
-That is Compze's to design, and the Compze session `jastudio-rep-fable` has written its proposals in Compze's
-`dev_docs/taggregate-improvements/fable/`, starting at its `README.md`. I have read them and agree with them. In short:
+That is Compze's to design, and the Compze session `jastudio-rep-fable` has written its proposals in Compze's own
+documents. I have read them and agree with them. In short:
 
 - **Routing:** each class declares its tevent appliers once, in a static declaration whose lambdas take the instance.
   A component, a collection of entities or a shared tomponent is an entry in the same ordered declaration, got from
@@ -96,9 +96,8 @@ appliers can be routed by the tevent's own type. The Compze session took it in.
 - **The experiments:** the branch `taggregates-fable-experiments`, checked out in the worktree
   `C:\Dev\JAStudio.worktrees\taggregates-fable-experiments`, under `experiments/taggregates-fable/`. No code in this
   checkout is changed.
-- **Compze's side:** `C:\Dev\Compze\dev_docs\taggregate-improvements\fable\`, written by the Compze session, on Compze's branch
-  `taggregate-improvements`. Its own prototype and runs are on Compze's branch `taggregate-experiments-fable`, in the
-  worktree `C:/Dev/Compze.worktrees/taggregate-experiments-fable`.
+- **Compze's side:** in Compze's own documents, written by the Compze session, on Compze's branch
+  `taggregate-improvements`. Its own prototype and runs are on Compze's branch `taggregate-experiments-fable`.
 
 ## What Magnus has to decide
 

@@ -2,7 +2,7 @@
 
 > **Status: agreed by the two JAStudio sessions, 2026-11-16.** One list, merged from the two teams' own. Each
 > requirement with the fact about JAStudio behind it. The conclusions are in [README.md](README.md). How Compze would
-> meet each is Compze's to design: see Compze's `dev_docs/taggregate-improvements/shared/`.
+> meet each is Compze's to design, in its own documents.
 >
 > **Written before the taggregate store (Magnus's direction, 2026-11-16), which replaces four of the requirements:**
 > 3, loading through the tevent appliers, by a snapshot type with no tevents; 4 and 5, the hook and committing from

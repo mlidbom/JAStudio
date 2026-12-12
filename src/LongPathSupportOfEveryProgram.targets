@@ -10,7 +10,7 @@
         does.
         Set as the build begins, before the manifest is read, where the program's OutputType is known however its packages
         set it: xUnit's makes each sproj of specifications a program.
-        Taken from Cloyt (C:\Dev\Cloyt\src\cfprojs), which keeps the same file for its own sprojs. -->
+        Taken from Cloyt, which keeps the same file for its own sprojs. -->
    <Target Name="DeclareLongPathSupportInTheManifestOfTheProgram" BeforeTargets="PrepareForBuild"
            Condition="'$(OutputType)' == 'Exe' Or '$(OutputType)' == 'WinExe'">
       <PropertyGroup>

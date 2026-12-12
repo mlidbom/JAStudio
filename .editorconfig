@@ -23,7 +23,7 @@ charset = utf-8
 dotnet_diagnostic.CA1310.severity = warning
 
 
-#Off by Magnus's decisions for Compze, which hold here too: the same rules off, with Compze's reasons (C:\Dev\Compze\.editorconfig)
+#Off by Magnus's decisions for Compze, which hold here too: the same rules off, with Compze's reasons
 dotnet_diagnostic.CA1008.severity = none # Enums should have a Zero value. No because for many enums there IS no sane default, Zero is as bad as null, so intentionally avoiding 0 is the correct domain design. It is clear that it is invalid instead of mysterious
 dotnet_diagnostic.CA1840.severity = none # The thread class is the natural and logical place for ManagedThreadId. Being told to go looking for that in environment feels exceedingly strange to us.
 dotnet_diagnostic.CA1852.severity = none # making every single class that could theoretically be sealed sealed as a nano optimization... NO thanks. sealed has an actual semantic meaning and we only seal classes where it applies.

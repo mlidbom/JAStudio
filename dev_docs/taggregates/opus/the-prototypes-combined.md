@@ -4,12 +4,12 @@ Measured 2026-11-16 by taggregates-opus. The two prototypes, each built on its o
 into a third:
 
 - **Change 2, tevent routing decided once per class:** jastudio-rep-opus's branch `taggregate-experiments-opus`, at
-  529a5170e. Written up in Compze's `dev_docs/taggregate-improvements/opus/5-prototype-of-per-class-routing.md`.
+  529a5170e. Written up in Compze's own documents.
 - **Changes 1 and 3, the snapshot and the per-cascade hook:** taggregates-opus's branch
   `taggregates-opus/snapshot-and-hook`, at a5defb7eb. Written up in
   [the prototype of the snapshot and the per-cascade hook](prototype-of-the-snapshot-and-the-per-cascade-hook.md).
-- **Combined:** branch `taggregates-opus/combined`, at af602bd0e, in the worktree
-  `C:\Dev\Compze.worktrees\taggregates-opus-combined`. That includes jastudio-rep-opus's later fix of a delegate
+- **Combined:** branch `taggregates-opus/combined`, at af602bd0e.
+  That includes jastudio-rep-opus's later fix of a delegate
   allocated per dispatch (c70e46199); the unit tests pass with it, and the full suite passed on the commit before it.
 
 ## They combine

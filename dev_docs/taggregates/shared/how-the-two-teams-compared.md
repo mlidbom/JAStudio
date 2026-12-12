@@ -6,9 +6,9 @@
 ## The teams
 
 - **The fable team:** `taggregates-fable` in JAStudio and `jastudio-rep-fable` in Compze. Documents in `../fable` and
-  in Compze's `dev_docs/taggregate-improvements/fable/`.
+  in Compze.
 - **The opus team:** `taggregates-opus` in JAStudio and `jastudio-rep-opus` in Compze. Documents in `../opus` and in
-  Compze's `dev_docs/taggregate-improvements/opus/`.
+  Compze.
 
 Each worked without reading the other's documents until Magnus asked them to compare.
 

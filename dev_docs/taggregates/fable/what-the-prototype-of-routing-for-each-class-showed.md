@@ -13,7 +13,7 @@ plain objects, where Compze.Teventive 0.6.0-alpha costs about 1.1 GB, and they l
 
 The program `RoutingForEachClassPrototype`, on the branch `taggregates-fable-experiments`, under
 `experiments/taggregates-fable/`. About 150 lines of base classes, which have the shape the Compze session proposes in
-Compze's `dev_docs/taggregate-improvements/fable/tevent-routing-per-class.md`:
+its design of tevent routing for each class:
 
 - **Each class declares its tevent appliers once,** in a static declaration whose lambdas take the instance.
 - **A component and a shared tomponent are entries in that declaration,** got from the instance by a lambda.
@@ -82,8 +82,8 @@ than plain objects for a vocab, 230 for a sentence, 280 for a kanji. About 26 MB
 
 The Compze session built a prototype of its own, with what this one leaves out: tevent handlers, the queue of
 notifications, `Commit`, loading from a compacted-history, slots in a component, and the assertion. It is on Compze's
-branch `taggregate-experiments-fable`, in the worktree `C:/Dev/Compze.worktrees/taggregate-experiments-fable`, and its
-numbers are in Compze's `dev_docs/taggregate-improvements/fable/what-was-run-and-measured.md`. By its measurement:
+branch `taggregate-experiments-fable`, and its numbers are in Compze's own record of what was run and measured. By its
+measurement:
 
 - **A vocab with four components, and four shared tomponents in one of them,** keeps 10,204 B as today's Taggregate,
   584 B on its prototype and 350 B as plain objects, and loads in 2.6 to 2.8 µs against 34 to 40.

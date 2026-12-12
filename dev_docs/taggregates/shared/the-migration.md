@@ -11,9 +11,8 @@ there, such as how a note's tevent interface hierarchy is built, before the rest
 
 **Where:** JAStudio's worktree `C:\Dev\JAStudio.wt2`, branch `migrating-the-notes-to-the-state-store`, from `main`.
 Ideas tried more than one way get branches of their own, kept as a record. Compze's side: branch
-`taggregate-store-spike`, in Compze's main checkout. What Magnus decided, which the migration codes against, is in
-Compze's `dev_docs/taggregate-improvements/shared/README.md`, "What Magnus decides", and `the-taggregate-store.md`, "The
-programming model".
+`taggregate-store-spike`. What Magnus decided, which the migration codes against, is in Compze's own shared documents
+of the work, "What Magnus decides", and in its design of the taggregate store, "The programming model".
 
 ## How JAStudio builds against the spike
 
@@ -21,41 +20,11 @@ programming model".
 feed, built from Compze's `a8021aa1d`, until nuget.org has them. The block in `Directory.Build.targets` and the Compze
 projects in `JAStudio.slnx` are gone, and so is Rider's mapping of the Compze worktree in `.idea/vcs.xml`. CI's push and
 pull_request triggers are back. No commit is pushed that references the pending versions until nuget.org has them
-(the user-level rule on the local feed and the global NuGet cache). What follows is how it was.
+(the user-level rule on the local feed and the global NuGet cache).
 
-**Project references to the spike's projects, instead of Compze's packages, on the migration branch only.** A change
-in Compze is then in JAStudio's next build, with no packing, and no locally built package reaches the global NuGet
-cache.
-
-- **Today:** central package management with transitive pinning, in `src/Directory.Packages.props`.
-  Sixteen projects reference fourteen Compze packages, and three more are pinned because they come through the others.
-  Each pinned version is the version in Compze's source, so the switch brings no unreleased changes besides the spike's.
-- **The switch, in one file:** `src/Directory.Build.targets` turns each Compze package reference into a
-  reference to the project of the same name, under a folder given by a property. None of the sixteen project files
-  changes, and switching back is deleting that block. Every Compze package must switch at once: a project built from
-  source beside the same library from a package gives two copies of one assembly.
-- **The folder:** a Compze worktree of JAStudio's own, `C:\Dev\Compze.worktrees\taggregate-store-spike-for-jastudio`,
-  created by `jastudio-rep-opus` and moved only to commits it names, never committed in. Building straight from
-  Compze's main checkout would build in the folders `jastudio-rep-opus` builds in, at the same time, and would build its
-  unfinished edits.
-- **`JAStudio.slnx` lists the Compze projects too,** 21 of them, Teventive and Tessaging among them. Compze's
-  FlexRef (`build/FlexRef.props` there) turns a Compze project's reference to another into a package reference when the
-  solution being built doesn't list that other project, and the build then fails looking for the package. Listed, they
-  are built from source, and Rider navigates into their source. A new Compze project the migration needs is added to the
-  list too: a missing one fails the restore with NU1101, never silently.
-- **The central pins of Compze's packages are removed** on this branch, in the same block: a pin collides with the
-  project of the same name (NU1109).
-- **Checked, 2026-11-16:** at Compze's `e29fd6673`, which is `main`, JAStudio builds clean and all 2,823 of its .NET
-  specifications pass.
-- **The same SDK** in both repositories' `global.json`, 11.0.100, and both are `net11.0`.
-- **Merged into `main` building Compze from the worktree** (Magnus, 2026-11-17: "We can live without CI. Turn the CI auto
-  build off for now. There are no other contributors and no other users. Building here is plenty during this major
-  refactoring."), so that the changes to the corpus that follow the migration are made on `main`, in one line of the
-  corpus's history. CI runs only by hand meanwhile (`.github/workflows/ci.yml`), since its machines have no Compze
-  worktree. Once Compze publishes the store's packages, on Magnus's approval, JAStudio goes back to package references,
-  and CI's triggers come back, at once and without asking again (Magnus, 2026-11-18): the Compze projects leave
-  `JAStudio.slnx`, the worktree build leaves `Directory.Build.targets`, the pins go to the released versions, and
-  Rider's change to `.idea/vcs.xml`, which maps the Compze worktree, is reverted.
+Until then, the migration branch, and `main` from 2026-11-17, built Compze's projects from source in a worktree of
+Compze's, instead of its packages, with CI off. The code standard "An fproj's checkout is private to it" (2026-12-12)
+rules that out now: what Compze offers JAStudio is its packages, a local build on the machine's package feed included.
 
 ## Where it stands, 2026-11-17
 
@@ -70,7 +39,7 @@ cache.
   JAStudio is on Compze's packages of the pending release, built from `a8021aa1d`, after the end review's fixes and
   Magnus's answers to its questions. Nine changes reached JAStudio, and one change of terms: observers created through `IDynamicTeventObservers.ObserveTevents`
   as the application runs are *dynamic observers*, and those declared at composition *composed observers*
-  (`dev_docs/taggregate-improvements/shared/dynamic-and-composed-observers.md`, in Compze).
+  (in Compze's documents).
   - **A note class is declared with a registration of the container** (end review Q3):
     `store.Taggregate<VocabNote, VocabDto>(TrackedTransient.For<VocabNote>().CreatedBy((NoteServices services) => ...), ...)`.
   - **Nothing is declared for the dynamic observers** (Q4): a plain container's dynamic observers may observe any tevent,
@@ -79,21 +48,21 @@ cache.
     is a tevent observers hear. An import run and a vocab's clone had created their notes by restoring them from a DTO;
     they now publish creation tevents carrying the note's starting state, `SentenceTevent.Imported` and
     `VocabTevent.Cloned` (Magnus, 2026-11-18: "This is what semantic tevents is all about").
-  - **The files of a state store** (Q5, `dev_docs/taggregate-improvements/shared/the-files-of-a-state-store.md`, in
-    Compze): a taggregate's file is `<its class's folder>/<first two hex digits of its id>/<id>.json`, JAStudio's own
+  - **The files of a state store** (Q5, in Compze's
+    documents): a taggregate's file is `<its class's folder>/<first two hex digits of its id>/<id>.json`, JAStudio's own
     layout, with no `fileOf` to declare; a reload compares a file's text with what the store would write, so there is
     no `snapshotsAreEqual`, and `CorpusNoteDto.HoldTheSameState` is gone; and `IStateStore.WriteAllToStorage` writes
     every note's file anew as one commit, which `save_every_note` and the menu item "Write every note's file anew" use,
     in place of `CorpusNoteFiles.Write`. On the real corpus it rewrote all 79,896 files, none of them changed, in 74 s.
   - **Tevent routing is a protected property** (Q9): each of JAStudio's 17 teventive classes gives its routing as
     `protected override TeventRouting TeventAppliers`, not through the explicit `ITeventRouted`.
-  - **Ten trims of the public API** (Q10, `dev_docs/taggregate-improvements/shared/ten-trims-of-the-public-api.md`, in
-    Compze): a unit of work adds a new note with `Add`, an index has no `HasAny`, and the one reload is
+  - **Ten trims of the public API** (Q10, in Compze's
+    documents): a unit of work adds a new note with `Add`, an index has no `HasAny`, and the one reload is
     `LoadFromStorage(changeTheStorageFirst)`, whose added, changed and removed taggregates are collections in no order,
     as `ICollectionReloaded`'s now are. A reference only reads: `ITaggregateReference.ForUpdate` is gone, and so is
     JAStudio's `NoteReference.ForUpdate`, which only a specification called. The note for update comes from the unit of
     work, `NoteUnitOfWork.ForUpdate`.
-  - **The naming pass** (Q11, `dev_docs/taggregate-improvements/shared/the-naming-pass.md`, in Compze): renames only.
+  - **The naming pass** (Q11, in Compze's documents): renames only.
     Older parts of this document use the old names: `ITeventObservation` is `IDynamicTeventObservers`;
     `ForEachUnitOfWork` is `ForTeventsOfEachUnitOfWork`, and so is JAStudio's own on `TeventsObservedOnTheUIThread`;
     `SnapshotRoundTrip.DifferencesOf` is `DifferencesBetweenItAndItsCopy`; `WriteEverythingAnew` is
@@ -102,14 +71,14 @@ cache.
     `StoredInJsonFiles`, whose `TaggregateFiles` is `TaggregateFilesBuilder`, with `FolderOf` for `Of` and
     `StartingFromAMemoryPackCache` for `CachedWithMemoryPack`.
   - **The state store is the memory image state store** (Q2,
-    `dev_docs/taggregate-improvements/shared/the-memory-image-state-store.md`, in Compze), after Martin Fowler's memory
+    in Compze's documents), after Martin Fowler's memory
     image: it holds every taggregate in memory, and its files are what it is rebuilt from at a start. Renames only: the
     packages and namespaces `Compze.Teventive.MemoryImageStateStore` and `.MemoryPack`, `IMemoryImageStateStore`,
     `MemoryImageStateStoreBuilder` and `registrar.MemoryImageStateStore(...)`. JAStudio's code and its documents of how
     things are say "memory image state store" for it; this document's history, and the branch it was built on, say
     "the state store". The store's own folder in a corpus checkout is still `.state-store`.
-  - **The testing aids** (Q6, `dev_docs/taggregate-improvements/shared/the-testing-namespace-and-the-json-files.md`, in
-    Compze): `KeptInMemory` is `OnAFileSystemInMemory` and `ITaggregateFilesInMemory` is `IFileSystemInMemory`, in
+  - **The testing aids** (Q6, in Compze's
+    documents): `KeptInMemory` is `OnAFileSystemInMemory` and `ITaggregateFilesInMemory` is `IFileSystemInMemory`, in
     `Compze.Teventive.MemoryImageStateStore.Testing`; JAStudio's `CorpusNoteFiles.DeclareKeptInMemoryIn` followed, as
     `DeclareOnAFileSystemInMemoryIn`. And `ITaggregateJsonFiles` gives the path of a taggregate's file
     (`PathOf`, by the taggregate or by its class and id) and the taggregate whose file a path is
@@ -118,7 +87,7 @@ cache.
     note's id from its file's name are gone. JAStudio keeps only the folders it declares, `CorpusNoteFiles.NoteFolders`.
 
   Before it, `628f05c1e`, the end of step 5's code
-  (`dev_docs/taggregate-improvements/shared/step-5-the-rest-of-the-teventives.md`, on the `taggregate-improvements`
+  (Compze's step 5, on its `taggregate-improvements`
   branch): every teventive class must declare its tevent routing, and every component asserts, when it's constructed,
   that its parent's routing has an entry for its tevents. JAStudio needed no change for it. Before it, `37731c854`,
   step 5's second increment: a class's tevent routing is typed on its tevent root, such as

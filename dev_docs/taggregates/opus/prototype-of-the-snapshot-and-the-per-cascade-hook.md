@@ -1,11 +1,11 @@
 # Prototype: loading a taggregate from a snapshot, and the hook once per publish cascade
 
 Changes 1 and 3 of [what Compze needs](what-compze-needs.md), prototyped 2026-11-16 by taggregates-opus. Change 2, tevent
-routing decided once per class, is jastudio-rep-opus's prototype: see Compze's
-`dev_docs/taggregate-improvements/opus/5-prototype-of-per-class-routing.md`.
+routing decided once per class, is jastudio-rep-opus's prototype, written up in Compze's
+own documents.
 
-- **Where:** Compze, branch `taggregates-opus/snapshot-and-hook`, commits b1be4854c and a5defb7eb, in the worktree
-  `C:\Dev\Compze.worktrees\taggregates-opus-snapshot-and-hook`. Branched from Compze's `main` at a6317da47.
+- **Where:** Compze, branch `taggregates-opus/snapshot-and-hook`, commits b1be4854c and a5defb7eb.
+  Branched from Compze's `main` at a6317da47.
 - **Status:** an experiment, not for merging as it stands. Compze's full suite passes: all 33 test assemblies, with 455
   unit tests, 38 of them new.
 - **Combined with change 2,** and measured: see [the prototypes combined](the-prototypes-combined.md).
@@ -16,7 +16,7 @@ routing decided once per class, is jastudio-rep-opus's prototype: see Compze's
 > queued, and a cascade that threw from an applier, a handler or the invariants makes the taggregate refuse further
 > publishing and committing. Commit 4b42470ba, merged into `taggregates-opus/combined` at 604c00df4, where Compze's
 > full suite passes. What the four sessions agreed in the end is in `../shared/` and Compze's
-> `dev_docs/taggregate-improvements/shared/`: it supersedes what this document says where they differ, such as loading
+> own shared documents: it supersedes what this document says where they differ, such as loading
 > being protected and typed on the class instead of a member of `ITaggregate`.
 
 ## What it adds to Compze.Teventive
@@ -92,7 +92,7 @@ edit (commit a5defb7eb).
 
 ## The specifications
 
-In Compze's `test/Compze.Tests.Unit/CQRS/Taggregates/SnapshotsAndPublishCascades/`, with a fixture taggregate of their
+In Compze's unit tests on that branch, with a fixture taggregate of their
 own, `Note`: a text, senses as an entity collection, a tevent handler that can react to an edit by publishing, and an
 override of `OnPublishCascadeEnded`.
 

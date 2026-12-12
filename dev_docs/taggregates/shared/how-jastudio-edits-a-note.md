@@ -4,7 +4,7 @@
 > `taggregates-opus`. Step 7 of
 > [the migration](the-migration.md), increments 3 and 4, which are one step. It decides how every edit in JAStudio
 > is written, so it's settled before the change that converts them all. The model it fits is Magnus's, in Compze's
-> `dev_docs/taggregate-improvements/shared/the-taggregate-store.md`, "The programming model":
+> design of the taggregate store, "The programming model":
 > - a committed instance never changes;
 > - a change outside a transaction is a bug, refused by construction;
 > - what holds a taggregate across units of work holds its reference.
