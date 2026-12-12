@@ -6,7 +6,7 @@
 - [The Compze 0.40 upgrade](jastudio-compze-upgrade-haigent.md) — done 2026-12-09 (6ebc8f15c), reported on 64b58379d782442a9aef0b1211038bc5; what it left waiting on Compze
 - [The unidic worktree](the-unidic-worktree-is-parked.md) — worktree_1, the UniDic trial, active again 2026-12-11, Magnus runs his JAStudio from it; not mine, leave it alone
 - [LF line endings for JAStudio](lf-line-endings-for-jastudio.md) — source repo LF since 2026-12-09 (90110c0e0); corpus repo LF too since 2026-12-10 (575601d34ad), as Compze's serializer writes LF
-- [Compze upgrades since SystemCE 0.24](compze-systemce-0-24-upgrade.md) — each on compze-owner-rep's note, done in the main checkout; latest: Teventive 0.27, Threading 0.27, Must 0.17 on 2026-12-11 (2feae4b31), with the Validation 10.0.16 pin (bf9b48dd0)
+- [Compze upgrades since SystemCE 0.24](compze-systemce-0-24-upgrade.md) — each on compze-owner-rep's note, done in the main checkout; latest: Teventive 0.31 and the whole set on 2026-12-12 (db5ba0965); the Validation 10.0.16 pin (bf9b48dd0) stays
 - [Defender flags the Discovery dll](defender-flags-the-discovery-dll.md) — a chance byte match in a branch build, settled: main's build is clean; MpCmdRun -DisableRemediation scans without removing
 - [Lower case on purpose](lower-case-on-purpose-haigent.md) — done 2026-12-10 00:50 (8d40f8ae5, f3a5491ad), reported on f25532c9; what it noticed and left
 - [Keeping main's CI green](keeping-mains-ci-green.md) — Magnus made it mine 2026-12-11 (7e9b6645485844aab5bca2c464a6059c): wait-for-ci.ps1 after every push to main, fix red at once

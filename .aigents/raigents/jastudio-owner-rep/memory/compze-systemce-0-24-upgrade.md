@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: e4e090ec-a428-4cb4-9fe7-112abcfa7ee1
-  modified: 2026-12-11T08:10:33.229Z
+  modified: 2026-12-12T10:51:50.754Z
 ---
 
 **Done 2026-12-10 00:17,** by haigent `jastudio-compze-systemce-0-24` and me: SystemCE 0.25, Serialization.SystemTextJson
@@ -55,3 +55,6 @@ left out of order. Done in the main checkout, nothing of Magnus's running.
 package to the report's newest, Threading 0.27 and Must 0.17 among them. No code change: the new CompzeTeventive0015 and
 0016 flag nothing. NuGet's audit had flagged Microsoft.Extensions.Validation 10.0.1, which MudBlazor brings
 (GHSA-rqwp-67g9-2w53, published 2026-12-10): pinned to 10.0.16 in `bf9b48dd0`, the line to drop once MudBlazor requires it.
+
+**Teventive 0.31 and the whole set, done 2026-12-12 12:00** (`db5ba0965`), on compze-owner-rep's note: the new
+CompzeTeventive0017 (a nested tevent without its whole nesting) flags nothing; no code change; CI green.
