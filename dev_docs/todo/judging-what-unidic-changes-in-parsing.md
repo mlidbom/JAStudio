@@ -1,8 +1,11 @@
 # Judging what UniDic changes in parsing
 
-> **Status: agreed with Magnus 2026-11-15, not started.** The tooling comes first, for Magnus to take part in the
-> judging: it's to be designed with him. This is part of [switching to UniDic](switching-to-unidic.md), and replaces what
-> that plan said was to be fixed and accepted among the parsing cases, and its step 3.
+> **Status: done (Magnus, 2026-12-12).** Magnus judged each of the 230 parsing cases in JAStudio's parsing cases view,
+> by reading what its breakdown displays. 60 expect another breakdown than with IPADIC, accepted as better or no worse.
+> Three are accepted as broken, probably for good, each displaying the noun root of a verb rather than the verb: 離れよ,
+> 償いきれない and 後で下に下りてらっしゃいね. Magnus: "I think parsing as a whole got better". The sentences outside the
+> parsing cases weren't judged one by one: Magnus found the migration ready on the parsing cases and a look through the
+> rebuilt corpus. This is part of [switching to UniDic](switching-to-unidic.md). What follows is the plan as it was agreed.
 
 ## The rule (Magnus, 2026-11-15)
 
