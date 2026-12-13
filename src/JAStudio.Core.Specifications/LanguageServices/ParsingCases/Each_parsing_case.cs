@@ -24,4 +24,11 @@ public class Each_parsing_case(JAStudioWithTheParsingCasesCorpus jastudio) : ICl
       var parsingCase = ParsingCasesFolder.CaseNamed(caseName);
       parsingCase.HowTheResultDiffersFromTheExpected(_jastudio.Parse(parsingCase), _jastudio.Collection).Must().BeEmpty();
    }
+
+   [Theory, MemberData(nameof(CaseNames))]
+   public void its_file_holds_exactly_what_JAStudio_writes_of_it(string caseName)
+   {
+      var parsingCase = ParsingCasesFolder.CaseNamed(caseName);
+      parsingCase.TheTextOfItsFile.Must().Be(parsingCase.TheTextJAStudioWritesOfIt);
+   }
 }

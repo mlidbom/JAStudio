@@ -38,7 +38,8 @@ public sealed partial class ParsingCaseFile
 
       public void WriteTo(FileInfo file) => File.WriteAllText(file.FullName, ToJson());
 
-      string ToJson()
+      /// <summary>The file's text as JAStudio writes it.</summary>
+      public string ToJson()
       {
          using var json = new MemoryStream();
          using(var writer = new Utf8JsonWriter(json, new JsonWriterOptions { Indented = true, NewLine = "\n", Encoder = FullUnicodeJsonEncoder.Instance }))

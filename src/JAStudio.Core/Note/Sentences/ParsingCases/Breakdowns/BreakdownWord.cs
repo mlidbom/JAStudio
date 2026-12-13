@@ -48,7 +48,7 @@ public sealed record BreakdownWord(string Form, int StartIndex, string Variant, 
    public const string DisplayedButNotExpected = "displayed, but expected not displayed";
 
    /// <summary>The line that says this word, which the parsing case expects, isn't displayed.</summary>
-   public string ExpectedButNotDisplayed => $"expected, but not displayed: {FormWithItsVocab}";
+   [JsonIgnore] public string ExpectedButNotDisplayed => $"expected, but not displayed: {FormWithItsVocab}";
 
    /// <summary>
    /// How this word, displayed, differs from <paramref name="expected"/>, the word the parsing case expects in its place, a line per difference:<br/>

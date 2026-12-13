@@ -53,6 +53,15 @@ public sealed partial class ParsingCaseFile
    /// <summary>The sentence's configuration, its highlighted words and its incorrect and hidden matches, as the corpus stores a sentence's.</summary>
    public SentenceConfigDto Configuration => _content.Configuration ?? new SentenceConfigDto();
 
+   /// <summary>The text of the case's file, as it is.</summary>
+   public string TheTextOfItsFile => File.ReadAllText(_file.FullName);
+
+   /// <summary>
+   /// The text JAStudio writes of the case into its file: the same as <see cref="TheTextOfItsFile"/>, unless the file holds a value JAStudio no<br/>
+   /// longer writes, or lacks one it writes now.
+   /// </summary>
+   public string TheTextJAStudioWritesOfIt => _content.ToJson();
+
    /// <summary>The result the sentence is expected to parse to.</summary>
    public ParsingCaseResult Expected => new(_content.ParsedWords, _content.Breakdowns);
 
