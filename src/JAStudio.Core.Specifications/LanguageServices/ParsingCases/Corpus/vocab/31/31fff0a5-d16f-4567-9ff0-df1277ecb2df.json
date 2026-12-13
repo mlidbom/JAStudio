@@ -1,9 +1,9 @@
 {
   "Question": {
-    "Text": "播く",
+    "Text": "っつう",
     "Disambiguation": ""
   },
-  "CorpusAnswer": "to{} sow/plant | sow-seeds-of-X | scatter/sprinkle",
+  "CorpusAnswer": "meaning/called/said",
   "Explanation": "",
   "ExplanationLong": "",
   "Mnemonic": "",
@@ -12,41 +12,32 @@
     "Alternative": []
   },
   "Readings": [
-    "まく"
+    "っつう"
   ],
   "PartsOfSpeech": [
-    "godan verb",
-    "transitive"
+    "conjunction"
   ],
   "Register": [],
   "UsuallyWrittenInKana": true,
   "Audio": [
     {
-      "FileName": "b6a0b3133ad8260d8b09077168bc23ac.mp3"
+      "FileName": "hypertts-f345d38bbf37dabbbbaaac4e04d5ce7d4ef2310cdb2cb6052d40ef71.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
     }
   ],
   "Forms": [
     {
-      "Text": "蒔く",
-      "IsOwned": false
-    },
-    {
-      "Text": "撒く",
-      "IsOwned": false
-    },
-    {
-      "Text": "まく",
+      "Text": "っつー",
       "IsOwned": false
     }
   ],
-  "SentenceCount": 2,
+  "SentenceCount": 323,
   "TechnicalNotes": "",
   "References": "",
-  "Images": [
-    {
-      "FileName": "68700e50c8dda3f70104ce50fc295284.jpg"
-    }
-  ],
+  "Images": [],
   "Matching": {
     "RequiredOrForbidden": {},
     "Flags": [],
@@ -62,14 +53,14 @@
     "SeeAlso": []
   },
   "SourceData": {
-    "Answer": "to{} sow/plant/seed | sow-(the-seeds-of;-e.g.-conflict) | sprinkle-(gold-or-silver-powder-on-lacquerware)",
+    "Answer": "meaning/called/said",
     "Mnemonic": "",
     "ReadingMnemonic": "",
     "Audio": [],
     "Images": []
   },
-  "Id": "c41f67b9-19b6-4b76-8099-1f2b8307d4ea",
+  "Id": "31fff0a5-d16f-4567-9ff0-df1277ecb2df",
   "Tags": [
-    "source::jastudio"
+    "source::yomitan"
   ]
 }

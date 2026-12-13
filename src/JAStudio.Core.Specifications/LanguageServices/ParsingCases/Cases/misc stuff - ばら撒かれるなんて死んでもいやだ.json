@@ -4,9 +4,6 @@
   "why": "Converted from SentenceAnalysisViewModelWithSelectDataTests.MiscStuff, against vocab copied by hand, expected the breakdown to display: ばら撒く | あれる | る:う | なんて | 死んでも | いや | だ.",
   "parsedWords": [
     {"form":"ばら撒く","startIndex":0,"variant":"base","isDisplayed":true,"vocab":"ばら撒く","vocabId":"91775749-6d87-437a-87a9-cd72bb447864"},
-    {"form":"ばら","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"バラ","vocabId":"67427176-f299-4a5f-a1a6-22c6ecac4413"},
-    {"form":"ばら","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"散","vocabId":"7c151888-1ba7-4623-a857-143878ad9835"},
-    {"form":"撒く","startIndex":2,"variant":"base","isDisplayed":false,"vocab":"撒く","vocabId":"81020a41-d636-4ee9-a158-2443d8750482"},
     {"form":"あれる","startIndex":3,"variant":"surface","isDisplayed":true,"vocab":"あれる","vocabId":"de54cf82-4edc-4afa-9996-189f8a4811f0"},
     {"form":"あれる","startIndex":3,"variant":"base","isDisplayed":false,"vocab":"あれる","vocabId":"de54cf82-4edc-4afa-9996-189f8a4811f0"},
     {"form":"う","startIndex":5,"variant":"surface","isDisplayed":true,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
@@ -35,9 +32,7 @@
     {
       "options": {"hideAllCompounds":true},
       "displayedWords": [
-        {"form":"ばら","startIndex":0,"variant":"surface","shownAs":"バラ","isEmergencyDisplayed":false,"vocab":"バラ","vocabId":"67427176-f299-4a5f-a1a6-22c6ecac4413"},
-        {"form":"ばら","startIndex":0,"variant":"surface","shownAs":"散","isEmergencyDisplayed":false,"vocab":"散","vocabId":"7c151888-1ba7-4623-a857-143878ad9835"},
-        {"form":"撒く","startIndex":2,"variant":"base","isEmergencyDisplayed":false,"vocab":"撒く","vocabId":"81020a41-d636-4ee9-a158-2443d8750482"},
+        {"form":"ばら撒く","startIndex":0,"variant":"base","isEmergencyDisplayed":false,"vocab":"ばら撒く","vocabId":"91775749-6d87-437a-87a9-cd72bb447864"},
         {"form":"あれる","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"あれる","vocabId":"de54cf82-4edc-4afa-9996-189f8a4811f0"},
         {"form":"う","startIndex":5,"variant":"surface","isEmergencyDisplayed":false,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
         {"form":"なんて","startIndex":6,"variant":"surface","isEmergencyDisplayed":false,"vocab":"なんて","vocabId":"c3cfee1f-9ead-42f1-8532-a8740261f008"},

@@ -1,0 +1,66 @@
+{
+  "Question": {
+    "Text": "後",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<read>あと</read>: behind | after/next/later | remainder/the-rest | more/left | also | \n<read>ご</read> <tag>suff:</tag> after | in/from-now",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "あと",
+    "ご"
+  ],
+  "PartsOfSpeech": [
+    "adverb",
+    "no-adjective",
+    "noun",
+    "suffix"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "あと",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 252,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "<read>あと</read>:: behind/rear | after/later | remainder/the-rest | more-(e.g.-five-more-minutes)/left | also/in-addition | descendant/successor/heir | after-one's-death | past/previous\n<read>ご</read>:: after",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [
+      {
+        "FileName": "yomichan_audio_あと_後_2023-07-15-03-36-18.mp3"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "ed7d51b7-e292-4902-be3d-b22a73894b8f",
+  "Tags": [
+    "source::yomitan"
+  ]
+}

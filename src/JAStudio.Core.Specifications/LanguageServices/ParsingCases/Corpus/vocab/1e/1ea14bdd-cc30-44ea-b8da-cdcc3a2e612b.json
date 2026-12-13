@@ -1,0 +1,82 @@
+{
+  "Question": {
+    "Text": "ご",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>hon:pol:hum</tag> honorific-prefix/suffix | oh!<tag>(slight-surprise)</tag>",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "ご"
+  ],
+  "PartsOfSpeech": [
+    "prefix",
+    "suffix"
+  ],
+  "Register": [
+    "honorific",
+    "humble",
+    "polite"
+  ],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "katakana_d5_go.mp3"
+    },
+    {
+      "FileName": "hypertts-a5adf7e908a6ff86eabe13821b465616349d082680f740d9a173d696.mp3",
+      "IsOurs": true,
+      "IsTextToSpeech": true,
+      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+      "VoiceGender": "male"
+    }
+  ],
+  "Forms": [
+    {
+      "Text": "御",
+      "IsOwned": false
+    },
+    {
+      "Text": "お",
+      "IsOwned": false
+    },
+    {
+      "Text": "おん",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 328,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "honorific/polite/humble-prefix | honorific-suffix",
+    "Mnemonic": "",
+    "ReadingMnemonic": "",
+    "Audio": [],
+    "Images": []
+  },
+  "Id": "1ea14bdd-cc30-44ea-b8da-cdcc3a2e612b",
+  "Tags": [
+    "source::jastudio"
+  ]
+}

@@ -1,61 +1,63 @@
 {
   "Question": {
-    "Text": "考えすぎる",
+    "Text": "様だ",
     "Disambiguation": ""
   },
-  "CorpusAnswer": "to: think-too-much/be-over-concerned",
+  "CorpusAnswer": "<tag>s.end:</tag> it-seems-that/it-appears-that | is-like/is-similar-to",
   "Explanation": "",
   "ExplanationLong": "",
   "Mnemonic": "",
   "CompoundParts": {
     "Primary": [
       {
-        "Text": "考える",
+        "Text": "よう",
         "Disambiguation": ""
       },
       {
-        "Text": "すぎる",
+        "Text": "だ",
         "Disambiguation": ""
       }
     ],
     "Alternative": []
   },
   "Readings": [
-    "かんがえすぎる"
+    "ようだ"
   ],
   "PartsOfSpeech": [
-    "ichidan verb"
+    "auxiliary"
   ],
   "Register": [],
-  "UsuallyWrittenInKana": null,
+  "UsuallyWrittenInKana": true,
   "Audio": [
     {
-      "FileName": "hypertts-ca479b9bd61812de1991eba8ef7773a75dab23e3cfc76421dac74805.mp3",
-      "IsOurs": true,
-      "IsTextToSpeech": true,
-      "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
-      "VoiceGender": "male"
+      "FileName": "yomitan_audio_ようだ_様だ_2024-03-29-07-17-30.mp3"
     }
   ],
   "Forms": [
     {
-      "Text": "考え過ぎる",
+      "Text": "ようだ",
       "IsOwned": false
     }
   ],
-  "SentenceCount": 2,
-  "TechnicalNotes": "We forbid preceding adverbs because when preceded by an adverb it has a different meaning.  {verb}-too-{adverb} is an important pattern to learn that we do not want to obscure.",
+  "SentenceCount": 0,
+  "TechnicalNotes": "",
   "References": "",
   "Images": [],
   "Matching": {
     "RequiredOrForbidden": {},
-    "Flags": [],
+    "Flags": [
+      "isPoisonWord"
+    ],
     "Condition": {
       "allOf": [
         {
           "not": {
-            "precedingToken": {
-              "fact": "adverb"
+            "surface": {
+              "isOneOf": [
+                "ような",
+                "様な",
+                "様なら"
+              ]
             }
           }
         }
@@ -73,14 +75,15 @@
     "SeeAlso": []
   },
   "SourceData": {
-    "Answer": "to{?}{think-too-much/be-over-concerned}",
+    "Answer": "seeming-to-be/appearing-to-be | like/similar-to | in-order-to-(e.g.-meet-goal)/so-that | indicates-hope,-wish,-request-or-mild-command",
     "Mnemonic": "",
     "ReadingMnemonic": "",
     "Audio": [],
     "Images": []
   },
-  "Id": "a20bc790-5c28-4157-8baa-83559ee3b2bd",
+  "Id": "8b42c797-eafc-4ace-91b7-10cda64307ad",
   "Tags": [
+    "-::vocab::matching::uses::surface-is-not",
     "source::jastudio"
   ]
 }

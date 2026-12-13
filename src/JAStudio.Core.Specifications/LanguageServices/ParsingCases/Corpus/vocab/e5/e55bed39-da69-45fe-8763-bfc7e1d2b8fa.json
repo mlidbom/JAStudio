@@ -85,7 +85,7 @@
       "IsOwned": false
     }
   ],
-  "SentenceCount": 1,
+  "SentenceCount": 0,
   "TechnicalNotes": "This works around a glitch in janome where it detects けそう etc as an imperative form when it is actually a potential",
   "References": "",
   "Images": [],

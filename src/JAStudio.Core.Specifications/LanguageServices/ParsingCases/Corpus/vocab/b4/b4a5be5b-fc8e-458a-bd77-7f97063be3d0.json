@@ -1,0 +1,87 @@
+{
+  "Question": {
+    "Text": "すごい",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "terrible/dreadful | amazing/great | awfully/very",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "すごい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "凄い",
+      "IsOwned": false
+    },
+    {
+      "Text": "スゴイ",
+      "IsOwned": false
+    },
+    {
+      "Text": "スゴい",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 315,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": [
+      "すごく"
+    ]
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "すっごい",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "強い",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "terrible/dreadful | amazing-(e.g.-of-strength)/great-(e.g.-of-skills)/wonderful/terrific | to-a-great-extent/vast-(in-numbers) | awfully/very/immensely",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>amazing</kanji>? It's also <vocabulary>amazing</vocabulary>! Or <vocabulary>terrible</vocabulary>. This word can be both good and bad, it really depends on the context, because what is amazing is usually also a little awful. You know? ",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You haven't learned this reading yet, so here's a mnemonic to help you:\n\nThe most <vocabulary>amazing</vocabulary> and <vocabulary>terrible</vocabulary> thing you've ever seen is <reading>Su</reading>it <reading>Go</reading>dzilla (<ja>すご</ja>). Godzilla was wearing a nice suit (amazing!) but also destroying your home, your friends, and your family (terrible!).",
+    "Audio": [
+      {
+        "FileName": "凄い_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "凄い_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "b4a5be5b-fc8e-458a-bd77-7f97063be3d0",
+  "Tags": [
+    "source::wani::level::41"
+  ]
+}

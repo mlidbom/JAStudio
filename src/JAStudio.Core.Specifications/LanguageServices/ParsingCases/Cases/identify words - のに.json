@@ -3,13 +3,22 @@
   "sentence": "のに",
   "why": "Converted from TextAnalysisWithSelectDataTests.IdentifyWords, against vocab copied by hand, expected the forms of the parsing result: のに.",
   "parsedWords": [
-    {"form":"のに","startIndex":0,"variant":"surface","isDisplayed":true,"vocab":"のに","vocabId":"6e603b14-fa17-4d0a-8ddb-ed04644d57a3"}
+    {"form":"のに","startIndex":0,"variant":"surface","isDisplayed":true,"vocab":"のに","vocabId":"6e603b14-fa17-4d0a-8ddb-ed04644d57a3"},
+    {"form":"の","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
+    {"form":"に","startIndex":1,"variant":"surface","isDisplayed":false,"vocab":"に","vocabId":"7391aab7-d24e-4260-8395-e7b757406ef6"}
   ],
   "breakdowns": [
     {
-      "options": {},
+      "options": {"hideAllCompounds":false},
       "displayedWords": [
         {"form":"のに","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"のに","vocabId":"6e603b14-fa17-4d0a-8ddb-ed04644d57a3"}
+      ]
+    },
+    {
+      "options": {"hideAllCompounds":true},
+      "displayedWords": [
+        {"form":"の","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
+        {"form":"に","startIndex":1,"variant":"surface","isEmergencyDisplayed":false,"vocab":"に","vocabId":"7391aab7-d24e-4260-8395-e7b757406ef6"}
       ]
     }
   ]

@@ -5,12 +5,16 @@
   "parsedWords": [
     {"form":"易しい","startIndex":0,"variant":"surface","isDisplayed":true,"vocab":"易しい","vocabId":"5f6c6e0f-be7c-4ec4-a9eb-af2ad8dc0ae1"},
     {"form":"テスト","startIndex":3,"variant":"surface","isDisplayed":true,"vocab":"テスト","vocabId":"8cc52159-1342-4194-a0a9-d78501d06141"},
+    {"form":"だって","startIndex":6,"variant":"surface","isDisplayed":false,"vocab":"だって","vocabId":"5cc160fc-9a00-42d0-9931-786832956d0e"},
     {"form":"だ","startIndex":6,"variant":"surface","isDisplayed":true,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
     {"form":"って聞く","startIndex":7,"variant":"base","isDisplayed":true,"vocab":"って聞く","vocabId":"e8ea4e7b-e83c-41fe-a228-ce6648ca7067"},
     {"form":"って","startIndex":7,"variant":"surface","isDisplayed":false,"vocab":"って","vocabId":"e7744e50-5174-4bca-afc7-6ad527634ad9"},
     {"form":"聞く","startIndex":9,"variant":"base","isDisplayed":false,"vocab":"聞く","vocabId":"ee02c08a-d068-40ff-b882-ffc586af7186"},
-    {"form":"て","startIndex":11,"variant":"surface","isDisplayed":true,"vocab":"て","vocabId":"0ecc9765-a0fe-4d19-9237-ef65054420fb"},
-    {"form":"たん","startIndex":12,"variant":"surface","isDisplayed":true,"vocab":"たん","vocabId":"5bce7cdc-da7a-438a-9cde-159d2520d995"},
+    {"form":"てた","startIndex":11,"variant":"surface","isDisplayed":true,"vocab":"てた","vocabId":"4a72e0c9-ff33-4ec6-931f-980fdc414788"},
+    {"form":"てる","startIndex":11,"variant":"base","isDisplayed":false,"vocab":"てる","vocabId":"4c8d7119-0464-426c-88b7-ee97c1554eb5"},
+    {"form":"た","startIndex":12,"variant":"surface","isDisplayed":false,"vocab":"た","vocabId":"8ee8e382-e65c-4af4-81b6-ccd55babc91f"},
+    {"form":"んだ","startIndex":13,"variant":"surface","isDisplayed":false,"vocab":"んだ","vocabId":"83865919-ae21-4d86-b814-f700651c09ac"},
+    {"form":"ん","startIndex":13,"variant":"surface","isDisplayed":true,"vocab":"ん","vocabId":"cc6433c2-80a1-498d-8f0d-9da2a46c2885"},
     {"form":"だけど","startIndex":14,"variant":"surface","isDisplayed":true,"vocab":"だけど","vocabId":"efb594c0-b6dd-46a0-9a3b-265e53b1cfdc"},
     {"form":"だ","startIndex":14,"variant":"surface","isDisplayed":false,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
     {"form":"けど","startIndex":15,"variant":"surface","isDisplayed":false,"vocab":"けど","vocabId":"fd306f09-1bc3-4f74-ab92-95e10af2db51"}
@@ -23,8 +27,8 @@
         {"form":"テスト","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"テスト","vocabId":"8cc52159-1342-4194-a0a9-d78501d06141"},
         {"form":"だ","startIndex":6,"variant":"surface","isEmergencyDisplayed":false,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
         {"form":"って聞く","startIndex":7,"variant":"base","isEmergencyDisplayed":false,"vocab":"って聞く","vocabId":"e8ea4e7b-e83c-41fe-a228-ce6648ca7067"},
-        {"form":"て","startIndex":11,"variant":"surface","isEmergencyDisplayed":false,"vocab":"て","vocabId":"0ecc9765-a0fe-4d19-9237-ef65054420fb"},
-        {"form":"たん","startIndex":12,"variant":"surface","isEmergencyDisplayed":false,"vocab":"たん","vocabId":"5bce7cdc-da7a-438a-9cde-159d2520d995"},
+        {"form":"てた","startIndex":11,"variant":"surface","isEmergencyDisplayed":false,"vocab":"てた","vocabId":"4a72e0c9-ff33-4ec6-931f-980fdc414788"},
+        {"form":"ん","startIndex":13,"variant":"surface","isEmergencyDisplayed":false,"vocab":"ん","vocabId":"cc6433c2-80a1-498d-8f0d-9da2a46c2885"},
         {"form":"だけど","startIndex":14,"variant":"surface","isEmergencyDisplayed":false,"vocab":"だけど","vocabId":"efb594c0-b6dd-46a0-9a3b-265e53b1cfdc"}
       ]
     },
@@ -36,8 +40,9 @@
         {"form":"だ","startIndex":6,"variant":"surface","isEmergencyDisplayed":false,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
         {"form":"って","startIndex":7,"variant":"surface","isEmergencyDisplayed":false,"vocab":"って","vocabId":"e7744e50-5174-4bca-afc7-6ad527634ad9"},
         {"form":"聞く","startIndex":9,"variant":"base","isEmergencyDisplayed":false,"vocab":"聞く","vocabId":"ee02c08a-d068-40ff-b882-ffc586af7186"},
-        {"form":"て","startIndex":11,"variant":"surface","isEmergencyDisplayed":false,"vocab":"て","vocabId":"0ecc9765-a0fe-4d19-9237-ef65054420fb"},
-        {"form":"たん","startIndex":12,"variant":"surface","isEmergencyDisplayed":false,"vocab":"たん","vocabId":"5bce7cdc-da7a-438a-9cde-159d2520d995"},
+        {"form":"てる","startIndex":11,"variant":"base","isEmergencyDisplayed":false,"vocab":"てる","vocabId":"4c8d7119-0464-426c-88b7-ee97c1554eb5"},
+        {"form":"た","startIndex":12,"variant":"surface","isEmergencyDisplayed":false,"vocab":"た","vocabId":"8ee8e382-e65c-4af4-81b6-ccd55babc91f"},
+        {"form":"ん","startIndex":13,"variant":"surface","isEmergencyDisplayed":false,"vocab":"ん","vocabId":"cc6433c2-80a1-498d-8f0d-9da2a46c2885"},
         {"form":"だ","startIndex":14,"variant":"surface","isEmergencyDisplayed":false,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
         {"form":"けど","startIndex":15,"variant":"surface","isEmergencyDisplayed":false,"vocab":"けど","vocabId":"fd306f09-1bc3-4f74-ab92-95e10af2db51"}
       ]

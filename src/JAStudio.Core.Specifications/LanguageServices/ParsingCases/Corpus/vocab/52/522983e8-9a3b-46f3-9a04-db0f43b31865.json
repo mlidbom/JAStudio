@@ -1,9 +1,9 @@
 {
   "Question": {
-    "Text": "せい",
+    "Text": "あと",
     "Disambiguation": ""
   },
-  "CorpusAnswer": "cause/fault/reason/impetus",
+  "CorpusAnswer": "after/next/later | behind | remainder/the-rest | more/left | also | ",
   "Explanation": "",
   "ExplanationLong": "",
   "Mnemonic": "",
@@ -12,25 +12,28 @@
     "Alternative": []
   },
   "Readings": [
-    "せい"
+    "あと"
   ],
   "PartsOfSpeech": [
-    "noun"
+    "adverb",
+    "no-adjective",
+    "noun",
+    "suffix"
   ],
   "Register": [],
-  "UsuallyWrittenInKana": true,
-  "Audio": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [
+    {
+      "FileName": "yomichan_audio_あと_後_2023-07-15-03-36-18.mp3"
+    }
+  ],
   "Forms": [
     {
-      "Text": "所為",
-      "IsOwned": false
-    },
-    {
-      "Text": "せえ",
+      "Text": "後",
       "IsOwned": false
     }
   ],
-  "SentenceCount": 167,
+  "SentenceCount": 91,
   "TechnicalNotes": "",
   "References": "",
   "Images": [],
@@ -49,18 +52,14 @@
     "SeeAlso": []
   },
   "SourceData": {
-    "Answer": "consequence/outcome/result/blame",
+    "Answer": "behind/rear | after/later",
     "Mnemonic": "",
     "ReadingMnemonic": "",
-    "Audio": [
-      {
-        "FileName": "yomitan_audio_2024-06-07-01-48-16-035.mp3"
-      }
-    ],
+    "Audio": [],
     "Images": []
   },
-  "Id": "5cafa6a1-6b7a-4bae-9c62-b054e067eaed",
+  "Id": "522983e8-9a3b-46f3-9a04-db0f43b31865",
   "Tags": [
-    "source::yomitan"
+    "source::jastudio"
   ]
 }

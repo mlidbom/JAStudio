@@ -1,0 +1,73 @@
+{
+  "Question": {
+    "Text": "教える",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "to{} teach/instruct | tell/inform | preach",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "おしえる"
+  ],
+  "PartsOfSpeech": [
+    "ichidan verb",
+    "transitive"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "訓える",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 198,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [
+      {
+        "Text": "考える",
+        "Disambiguation": ""
+      }
+    ],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "to{} teach/instruct | tell/inform | preach",
+    "Mnemonic": "This word consists of kanji with hiragana attached. Because the hiragana ends with an <ja>う</ja> sound, you know this word is a verb. The kanji itself means <kanji>teach</kanji> so the verb vocab version means <vocabulary>to teach</vocabulary>. It's also used to mean <vocabulary>to tell</vocabulary> in a more general sense.",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nThink about your favorite teacher. Now think about them teaching you the following: \"Today I'm going to teach you about the <reading>ocea</reading>n (<ja>おし</ja>).\" It is big. Really big. Inside it are krakens, space aliens, and lost cities. \n\nHere is where you continue the lesson in your head, making it the most ridiculous lesson about the ocean you've ever heard. Focus in on the ocean part, since that's the reading, always coming back to it.",
+    "Audio": [
+      {
+        "FileName": "教える_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "教える_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "41129a79-007a-494c-9761-ff4ba79f302f",
+  "Tags": [
+    "source::wani::level::07"
+  ]
+}

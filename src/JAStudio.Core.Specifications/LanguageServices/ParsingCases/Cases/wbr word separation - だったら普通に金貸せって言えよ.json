@@ -11,6 +11,7 @@
     {"form":"普通に","startIndex":4,"variant":"surface","isDisplayed":true,"vocab":"普通に","vocabId":"fecc5093-3a08-4e3a-8fa2-b53de31bd034"},
     {"form":"普通","startIndex":4,"variant":"surface","isDisplayed":false,"vocab":"普通","vocabId":"eefb9d8a-b80b-4f7b-a9d8-25a7bf3f7f1d"},
     {"form":"に","startIndex":6,"variant":"surface","isDisplayed":false,"vocab":"に","vocabId":"7391aab7-d24e-4260-8395-e7b757406ef6"},
+    {"form":"だ","startIndex":6,"variant":"base","isDisplayed":false,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
     {"form":"金","startIndex":7,"variant":"surface","isDisplayed":true,"vocab":"金","vocabId":"026e2ab5-ce7b-45bd-b4ee-baaf23f76fbb"},
     {"form":"貸す","startIndex":8,"variant":"base","isDisplayed":true,"vocab":"貸す","vocabId":"e5c4b48d-f2ac-4f65-a349-c7f5d513f901"},
     {"form":"え","startIndex":9,"variant":"base","isDisplayed":true,"vocab":"え","vocabId":"602a5d49-874c-4f77-a5de-9ddbd99ee156"},

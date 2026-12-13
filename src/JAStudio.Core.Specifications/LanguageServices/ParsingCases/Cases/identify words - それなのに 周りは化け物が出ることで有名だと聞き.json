@@ -15,6 +15,14 @@
   },
   "parsedWords": [
     {"form":"それなのに","startIndex":0,"variant":"surface","isDisplayed":true,"vocab":"それなのに","vocabId":"cbe5ae61-aa62-409b-ae9c-ec96f5f83abf"},
+    {"form":"それな","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"それな","vocabId":"4100d2a1-ab74-482d-bdd8-ff5097431fa0"},
+    {"form":"それ","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"それ","vocabId":"649623f9-ee80-4187-b7b3-955e4738b82d"},
+    {"form":"なのに","startIndex":2,"variant":"surface","isDisplayed":false,"vocab":"なのに","vocabId":"cc4640fe-c976-44b7-848b-b29b16a04410"},
+    {"form":"なの","startIndex":2,"variant":"surface","isDisplayed":false,"vocab":"なの","vocabId":"32ba637c-7d49-41bf-b978-54532d4d4299"},
+    {"form":"な","startIndex":2,"variant":"surface","isDisplayed":false,"vocab":"な","vocabId":"89b0d902-b2dd-4f1f-a0dc-4f6565616c64"},
+    {"form":"のに","startIndex":3,"variant":"surface","isDisplayed":false,"vocab":"のに","vocabId":"6e603b14-fa17-4d0a-8ddb-ed04644d57a3"},
+    {"form":"の","startIndex":3,"variant":"surface","isDisplayed":false,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
+    {"form":"に","startIndex":4,"variant":"surface","isDisplayed":false,"vocab":"に","vocabId":"7391aab7-d24e-4260-8395-e7b757406ef6"},
     {"form":"周り","startIndex":6,"variant":"surface","isDisplayed":true,"vocab":"周り","vocabId":"25bcea4a-4994-4da9-947a-bcd6d3b314b3"},
     {"form":"は","startIndex":8,"variant":"surface","isDisplayed":true,"vocab":"は","vocabId":"825f4f56-9e9b-4eb9-92e2-099dc6d0c677"},
     {"form":"化け物","startIndex":9,"variant":"surface","isDisplayed":true,"vocab":"化け物","vocabId":"7e071f09-93a1-4169-aabb-5be351d92d2d"},
@@ -52,7 +60,10 @@
     {
       "options": {"hideAllCompounds":true},
       "displayedWords": [
-        {"form":"それなのに","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"それなのに","vocabId":"cbe5ae61-aa62-409b-ae9c-ec96f5f83abf"},
+        {"form":"それ","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"それ","vocabId":"649623f9-ee80-4187-b7b3-955e4738b82d"},
+        {"form":"な","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"な","vocabId":"89b0d902-b2dd-4f1f-a0dc-4f6565616c64"},
+        {"form":"の","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
+        {"form":"に","startIndex":4,"variant":"surface","isEmergencyDisplayed":false,"vocab":"に","vocabId":"7391aab7-d24e-4260-8395-e7b757406ef6"},
         {"form":"周り","startIndex":6,"variant":"surface","isEmergencyDisplayed":false,"vocab":"周り","vocabId":"25bcea4a-4994-4da9-947a-bcd6d3b314b3"},
         {"form":"は","startIndex":8,"variant":"surface","isEmergencyDisplayed":false,"vocab":"は","vocabId":"825f4f56-9e9b-4eb9-92e2-099dc6d0c677"},
         {"form":"化け物","startIndex":9,"variant":"surface","isEmergencyDisplayed":false,"vocab":"化け物","vocabId":"7e071f09-93a1-4169-aabb-5be351d92d2d"},

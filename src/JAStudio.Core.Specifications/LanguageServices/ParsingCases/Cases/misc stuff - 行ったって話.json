@@ -3,16 +3,48 @@
   "sentence": "行ったって話",
   "why": "Converted from SentenceAnalysisViewModelWithSelectDataTests.MiscStuff, against vocab copied by hand, expected the breakdown to display: 行く | たって:emergency | 話.",
   "parsedWords": [
-    {"form":"行く","startIndex":0,"variant":"base","isDisplayed":true,"vocab":"行く","vocabId":"2043af67-882f-4b7f-9e91-5d0daa10eaf0"},
-    {"form":"たって","startIndex":2,"variant":"surface","isDisplayed":true,"vocab":"たって","vocabId":"8648ac0e-7968-4ef9-9283-9dd15a5b5f98"},
-    {"form":"話","startIndex":5,"variant":"surface","isDisplayed":true,"vocab":"話","vocabId":"63a9511e-9292-41a4-8835-194647930d56"}
+    {"form":"行った","startIndex":0,"variant":"surface","isDisplayed":true,"vocab":"行った","vocabId":"568cefff-422a-43c5-9732-3bcd9a4b5b91"},
+    {"form":"行く","startIndex":0,"variant":"base","isDisplayed":false,"vocab":"行く","vocabId":"2043af67-882f-4b7f-9e91-5d0daa10eaf0"},
+    {"form":"た","startIndex":2,"variant":"surface","isDisplayed":false,"vocab":"た","vocabId":"8ee8e382-e65c-4af4-81b6-ccd55babc91f"},
+    {"form":"って話","startIndex":3,"variant":"surface","isDisplayed":true,"vocab":"って話","vocabId":"f31eebfa-d806-4694-b8df-80adff75ec52"},
+    {"form":"って","startIndex":3,"variant":"surface","isDisplayed":false,"vocab":"って","vocabId":"e7744e50-5174-4bca-afc7-6ad527634ad9"},
+    {"form":"っつう","startIndex":3,"variant":"base","isDisplayed":false,"vocab":"っつう","vocabId":"31fff0a5-d16f-4567-9ff0-df1277ecb2df"},
+    {"form":"う","startIndex":4,"variant":"base","isDisplayed":false,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
+    {"form":"話","startIndex":5,"variant":"surface","isDisplayed":false,"vocab":"話","vocabId":"63a9511e-9292-41a4-8835-194647930d56"}
   ],
   "breakdowns": [
     {
-      "options": {},
+      "options": {"hideAllCompounds":false,"hideCompositionallyTransparentCompounds":false},
+      "displayedWords": [
+        {"form":"行った","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"行った","vocabId":"568cefff-422a-43c5-9732-3bcd9a4b5b91"},
+        {"form":"って話","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"って話","vocabId":"f31eebfa-d806-4694-b8df-80adff75ec52"}
+      ]
+    },
+    {
+      "options": {"hideAllCompounds":false,"hideCompositionallyTransparentCompounds":true},
       "displayedWords": [
         {"form":"行く","startIndex":0,"variant":"base","isEmergencyDisplayed":false,"vocab":"行く","vocabId":"2043af67-882f-4b7f-9e91-5d0daa10eaf0"},
-        {"form":"たって","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"たって","vocabId":"8648ac0e-7968-4ef9-9283-9dd15a5b5f98"},
+        {"form":"た","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"た","vocabId":"8ee8e382-e65c-4af4-81b6-ccd55babc91f"},
+        {"form":"って話","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"って話","vocabId":"f31eebfa-d806-4694-b8df-80adff75ec52"}
+      ]
+    },
+    {
+      "options": {"hideAllCompounds":true,"hideCompositionallyTransparentCompounds":false},
+      "displayedWords": [
+        {"form":"行く","startIndex":0,"variant":"base","isEmergencyDisplayed":false,"vocab":"行く","vocabId":"2043af67-882f-4b7f-9e91-5d0daa10eaf0"},
+        {"form":"た","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"た","vocabId":"8ee8e382-e65c-4af4-81b6-ccd55babc91f"},
+        {"form":"って","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"って","vocabId":"e7744e50-5174-4bca-afc7-6ad527634ad9"},
+        {"form":"う","startIndex":4,"variant":"base","isEmergencyDisplayed":false,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
+        {"form":"話","startIndex":5,"variant":"surface","isEmergencyDisplayed":false,"vocab":"話","vocabId":"63a9511e-9292-41a4-8835-194647930d56"}
+      ]
+    },
+    {
+      "options": {"hideAllCompounds":true,"hideCompositionallyTransparentCompounds":true},
+      "displayedWords": [
+        {"form":"行く","startIndex":0,"variant":"base","isEmergencyDisplayed":false,"vocab":"行く","vocabId":"2043af67-882f-4b7f-9e91-5d0daa10eaf0"},
+        {"form":"た","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"た","vocabId":"8ee8e382-e65c-4af4-81b6-ccd55babc91f"},
+        {"form":"って","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"って","vocabId":"e7744e50-5174-4bca-afc7-6ad527634ad9"},
+        {"form":"う","startIndex":4,"variant":"base","isEmergencyDisplayed":false,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
         {"form":"話","startIndex":5,"variant":"surface","isEmergencyDisplayed":false,"vocab":"話","vocabId":"63a9511e-9292-41a4-8835-194647930d56"}
       ]
     }

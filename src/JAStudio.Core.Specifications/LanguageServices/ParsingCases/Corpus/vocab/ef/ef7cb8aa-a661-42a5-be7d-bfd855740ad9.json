@@ -1,9 +1,9 @@
 {
   "Question": {
-    "Text": "すげ",
+    "Text": "と言った",
     "Disambiguation": ""
   },
-  "CorpusAnswer": "",
+  "CorpusAnswer": "said | was-called-_/_-was-it? | such-_-as/_-or-some-such",
   "Explanation": "",
   "ExplanationLong": "",
   "Mnemonic": "",
@@ -12,31 +12,44 @@
     "Alternative": []
   },
   "Readings": [
-    "すげ",
-    "すが",
-    "スゲ"
+    "といった"
   ],
   "PartsOfSpeech": [
-    "noun"
+    "conjunction"
   ],
   "Register": [],
   "UsuallyWrittenInKana": true,
   "Audio": [
     {
-      "FileName": "hypertts-2623d98c200d7fb2cbb82b35a1fbd8cb59b504b2213e5e959a036202.mp3",
+      "FileName": "hypertts-e238a11b1c8b0c7d3db644f749394ecf1e7d8f88e858d5305b894d0c.mp3",
       "IsOurs": true,
       "IsTextToSpeech": true,
       "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
       "VoiceGender": "male"
     }
   ],
-  "Forms": [],
-  "SentenceCount": 23,
+  "Forms": [
+    {
+      "Text": "って言った",
+      "IsOwned": false
+    },
+    {
+      "Text": "っていった",
+      "IsOwned": false
+    },
+    {
+      "Text": "といった",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 59,
   "TechnicalNotes": "",
   "References": "",
   "Images": [],
   "Matching": {
-    "RequiredOrForbidden": {},
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
     "Flags": [],
     "YieldToSurface": []
   },
@@ -50,14 +63,14 @@
     "SeeAlso": []
   },
   "SourceData": {
-    "Answer": "sedge-(Cyperaceae-spp.,-esp.-members-of-genus-Carex)",
+    "Answer": "such-...-as/or-some-such",
     "Mnemonic": "",
     "ReadingMnemonic": "",
     "Audio": [],
     "Images": []
   },
-  "Id": "812eedb9-4442-49ea-aa03-02cae9d3a131",
+  "Id": "ef7cb8aa-a661-42a5-be7d-bfd855740ad9",
   "Tags": [
-    "source::jamdict"
+    "source::yomitan"
   ]
 }

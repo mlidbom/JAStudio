@@ -4,6 +4,8 @@
   "why": "Converted from SentenceAnalysisViewModelWithSelectDataTests.RequireForbidTePrefixOrStem, against vocab copied by hand, expected the breakdown to display: お金 | を | 貸す | て | いただける:able-to | ない | でしょうか.",
   "parsedWords": [
     {"form":"お金","startIndex":0,"variant":"surface","isDisplayed":true,"vocab":"お金","vocabId":"a49d59c1-de62-45f0-be13-68e6f41ba355"},
+    {"form":"お","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"お","vocabId":"25afbecf-5751-4f2b-a02a-ab0a5bf739d8"},
+    {"form":"金","startIndex":1,"variant":"surface","isDisplayed":false,"vocab":"金","vocabId":"026e2ab5-ce7b-45bd-b4ee-baaf23f76fbb"},
     {"form":"を","startIndex":2,"variant":"surface","isDisplayed":true,"vocab":"を","vocabId":"0b5bd909-4c0e-4f1c-bde3-c91719eb579a"},
     {"form":"貸す","startIndex":3,"variant":"base","isDisplayed":true,"vocab":"貸す","vocabId":"e5c4b48d-f2ac-4f65-a349-c7f5d513f901"},
     {"form":"ていただく","startIndex":5,"variant":"base","isDisplayed":true,"vocab":"ていただく","vocabId":"b5e3ff6c-efbf-475c-94a1-e9823ee11360"},
@@ -46,7 +48,8 @@
     {
       "options": {"hideAllCompounds":true,"hideCompositionallyTransparentCompounds":false},
       "displayedWords": [
-        {"form":"お金","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"お金","vocabId":"a49d59c1-de62-45f0-be13-68e6f41ba355"},
+        {"form":"お","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"お","vocabId":"25afbecf-5751-4f2b-a02a-ab0a5bf739d8"},
+        {"form":"金","startIndex":1,"variant":"surface","isEmergencyDisplayed":false,"vocab":"金","vocabId":"026e2ab5-ce7b-45bd-b4ee-baaf23f76fbb"},
         {"form":"を","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"を","vocabId":"0b5bd909-4c0e-4f1c-bde3-c91719eb579a"},
         {"form":"貸す","startIndex":3,"variant":"base","isEmergencyDisplayed":false,"vocab":"貸す","vocabId":"e5c4b48d-f2ac-4f65-a349-c7f5d513f901"},
         {"form":"て","startIndex":5,"variant":"surface","isEmergencyDisplayed":false,"vocab":"て","vocabId":"0ecc9765-a0fe-4d19-9237-ef65054420fb"},
@@ -58,7 +61,8 @@
     {
       "options": {"hideAllCompounds":true,"hideCompositionallyTransparentCompounds":true},
       "displayedWords": [
-        {"form":"お金","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"お金","vocabId":"a49d59c1-de62-45f0-be13-68e6f41ba355"},
+        {"form":"お","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"お","vocabId":"25afbecf-5751-4f2b-a02a-ab0a5bf739d8"},
+        {"form":"金","startIndex":1,"variant":"surface","isEmergencyDisplayed":false,"vocab":"金","vocabId":"026e2ab5-ce7b-45bd-b4ee-baaf23f76fbb"},
         {"form":"を","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"を","vocabId":"0b5bd909-4c0e-4f1c-bde3-c91719eb579a"},
         {"form":"貸す","startIndex":3,"variant":"base","isEmergencyDisplayed":false,"vocab":"貸す","vocabId":"e5c4b48d-f2ac-4f65-a349-c7f5d513f901"},
         {"form":"て","startIndex":5,"variant":"surface","isEmergencyDisplayed":false,"vocab":"て","vocabId":"0ecc9765-a0fe-4d19-9237-ef65054420fb"},

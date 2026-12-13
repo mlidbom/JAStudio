@@ -7,24 +7,24 @@
     "incorrectMatches": [],
     "hiddenMatches": [
       {
-        "word": "にして",
-        "index": 17
-      },
-      {
-        "word": "にし",
-        "index": 17
+        "word": "し",
+        "index": 18
       },
       {
         "word": "して",
         "index": 18
       },
       {
-        "word": "し",
+        "word": "してい",
         "index": 18
       },
       {
-        "word": "してい",
-        "index": 18
+        "word": "にし",
+        "index": 17
+      },
+      {
+        "word": "にして",
+        "index": 17
       }
     ]
   },

@@ -1,0 +1,92 @@
+{
+  "Question": {
+    "Text": "煩い",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "<tag>int:</tag> shut-up!/be-quiet! | noisy/loud | annoying/tiresome | fussy/nagging",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "うるさい"
+  ],
+  "PartsOfSpeech": [
+    "i-adjective"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [],
+  "Forms": [
+    {
+      "Text": "うるさい",
+      "IsOwned": false
+    },
+    {
+      "Text": "五月蝿い",
+      "IsOwned": false
+    },
+    {
+      "Text": "ウルサイ",
+      "IsOwned": false
+    },
+    {
+      "Text": "五月蠅い",
+      "IsOwned": false
+    },
+    {
+      "Text": "煩さい",
+      "IsOwned": false
+    },
+    {
+      "Text": "うっさい",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 62,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [
+      {
+        "Text": "うるせえ",
+        "Disambiguation": ""
+      }
+    ],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "noisy/loud | annoying/troublesome/tiresome/persistent/importunate | fussy/finicky/picky/particular/nagging/fastidious/bossy | shut-up!/be-quiet!",
+    "Mnemonic": "This is a single kanji with an <ja>い</ja> on the end, meaning you know it's probably an adjective. What's the adjective form of <kanji>annoy</kanji>? It's <vocabulary>annoying</vocabulary>!",
+    "ReadingMnemonic": "Since this word consists of a kanji with hiragana attached, you can bet that it will use the kun'yomi reading. You didn't learn that reading with this kanji, so here's a mnemonic to help you: \n\nWhat's <vocabulary>noisy</vocabulary>? That <reading>u</reading>ni's <reading>ru</reading>de <reading>sigh</reading>ing (<ja>うるさい</ja>). It just keeps sighing loudly over and over. It's sooo annoying!",
+    "Audio": [
+      {
+        "FileName": "煩い_b.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "煩い_g.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "7773734c-ae4f-4e88-85f0-2ed34e241a66",
+  "Tags": [
+    "source::wani::level::60"
+  ]
+}

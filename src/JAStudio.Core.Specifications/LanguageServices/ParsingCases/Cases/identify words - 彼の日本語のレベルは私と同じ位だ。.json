@@ -14,6 +14,8 @@
     {"form":"彼","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"彼","vocabId":"2418668a-2f1f-4546-a20e-1cd8c2024654"},
     {"form":"の","startIndex":1,"variant":"surface","isDisplayed":false,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
     {"form":"日本語","startIndex":2,"variant":"surface","isDisplayed":true,"vocab":"日本語","vocabId":"9d96db17-33fa-4f2e-b0eb-d91789687f31"},
+    {"form":"日本","startIndex":2,"variant":"surface","isDisplayed":false,"vocab":"日本","vocabId":"938d1cb1-ae94-4793-a02b-90494a294f11"},
+    {"form":"語","startIndex":4,"variant":"surface","isDisplayed":false,"vocab":"語","vocabId":"f98d2f34-c82e-4fcd-80c0-d5d22c651aad"},
     {"form":"の","startIndex":5,"variant":"surface","isDisplayed":true,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
     {"form":"レベル","startIndex":6,"variant":"surface","isDisplayed":true,"vocab":"レベル","vocabId":"a329b6d8-a11c-4c57-9dfa-b1025ae9fcda"},
     {"form":"は","startIndex":9,"variant":"surface","isDisplayed":true,"vocab":"は","vocabId":"825f4f56-9e9b-4eb9-92e2-099dc6d0c677"},
@@ -44,7 +46,8 @@
       "displayedWords": [
         {"form":"彼","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"彼","vocabId":"2418668a-2f1f-4546-a20e-1cd8c2024654"},
         {"form":"の","startIndex":1,"variant":"surface","isEmergencyDisplayed":false,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
-        {"form":"日本語","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"日本語","vocabId":"9d96db17-33fa-4f2e-b0eb-d91789687f31"},
+        {"form":"日本","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"日本","vocabId":"938d1cb1-ae94-4793-a02b-90494a294f11"},
+        {"form":"語","startIndex":4,"variant":"surface","isEmergencyDisplayed":false,"vocab":"語","vocabId":"f98d2f34-c82e-4fcd-80c0-d5d22c651aad"},
         {"form":"の","startIndex":5,"variant":"surface","isEmergencyDisplayed":false,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
         {"form":"レベル","startIndex":6,"variant":"surface","isEmergencyDisplayed":false,"vocab":"レベル","vocabId":"a329b6d8-a11c-4c57-9dfa-b1025ae9fcda"},
         {"form":"は","startIndex":9,"variant":"surface","isEmergencyDisplayed":false,"vocab":"は","vocabId":"825f4f56-9e9b-4eb9-92e2-099dc6d0c677"},

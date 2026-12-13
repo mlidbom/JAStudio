@@ -44,7 +44,7 @@
       "IsOwned": false
     }
   ],
-  "SentenceCount": 1,
+  "SentenceCount": 0,
   "TechnicalNotes": "When encountering the was/did meaning, split using word break tag function since this adds no value and confuses tenses such as てたん",
   "References": "",
   "Images": [],

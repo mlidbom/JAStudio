@@ -7,6 +7,8 @@
     {"form":"男","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"男","vocabId":"80868bf9-0a8a-4d12-9451-db3a06b0122f"},
     {"form":"友達","startIndex":1,"variant":"surface","isDisplayed":false,"vocab":"友達","vocabId":"0e27fc9a-cf14-4782-be62-d7172e38816e"},
     {"form":"だって","startIndex":3,"variant":"surface","isDisplayed":true,"vocab":"だって","vocabId":"5cc160fc-9a00-42d0-9931-786832956d0e"},
+    {"form":"だ","startIndex":3,"variant":"surface","isDisplayed":false,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
+    {"form":"って","startIndex":4,"variant":"surface","isDisplayed":false,"vocab":"って","vocabId":"e7744e50-5174-4bca-afc7-6ad527634ad9"},
     {"form":"いる","startIndex":6,"variant":"surface","isDisplayed":true,"vocab":"いる","vocabId":"8211800d-5642-41a5-b7e6-184e6d052d66"},
     {"form":"いる","startIndex":6,"variant":"base","isDisplayed":false,"vocab":"いる","vocabId":"8211800d-5642-41a5-b7e6-184e6d052d66"},
     {"form":"う","startIndex":7,"variant":"surface","isDisplayed":true,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
@@ -33,7 +35,8 @@
       "displayedWords": [
         {"form":"男","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"男","vocabId":"80868bf9-0a8a-4d12-9451-db3a06b0122f"},
         {"form":"友達","startIndex":1,"variant":"surface","isEmergencyDisplayed":false,"vocab":"友達","vocabId":"0e27fc9a-cf14-4782-be62-d7172e38816e"},
-        {"form":"だって","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"だって","vocabId":"5cc160fc-9a00-42d0-9931-786832956d0e"},
+        {"form":"だ","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
+        {"form":"って","startIndex":4,"variant":"surface","isEmergencyDisplayed":false,"vocab":"って","vocabId":"e7744e50-5174-4bca-afc7-6ad527634ad9"},
         {"form":"いる","startIndex":6,"variant":"surface","isEmergencyDisplayed":false,"vocab":"いる","vocabId":"8211800d-5642-41a5-b7e6-184e6d052d66"},
         {"form":"う","startIndex":7,"variant":"surface","isEmergencyDisplayed":false,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
         {"form":"でしょう","startIndex":8,"variant":"surface","isEmergencyDisplayed":false,"vocab":"でしょう","vocabId":"df3af823-04c1-40cc-a317-69f0223d264e"},

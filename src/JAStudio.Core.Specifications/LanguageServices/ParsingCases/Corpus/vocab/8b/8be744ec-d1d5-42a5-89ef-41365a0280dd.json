@@ -1,54 +1,49 @@
 {
   "Question": {
-    "Text": "落ち着ける",
+    "Text": "御",
     "Disambiguation": ""
   },
-  "CorpusAnswer": "to{} quiet/calm-down/compose-oneself/settle-down",
+  "CorpusAnswer": "<tag>hon:pol:hum</tag> honorific-prefix/suffix | oh!<tag>(slight-surprise)</tag>",
   "Explanation": "",
   "ExplanationLong": "",
   "Mnemonic": "",
   "CompoundParts": {
-    "Primary": [
-      {
-        "Text": "落ち着く",
-        "Disambiguation": ""
-      },
-      {
-        "Text": "える",
-        "Disambiguation": ""
-      }
-    ],
+    "Primary": [],
     "Alternative": []
   },
   "Readings": [
-    "おちつける"
+    "ご",
+    "お"
   ],
   "PartsOfSpeech": [
-    "ichidan verb",
-    "transitive"
+    "prefix",
+    "suffix"
   ],
   "Register": [],
-  "UsuallyWrittenInKana": null,
-  "Audio": [],
+  "UsuallyWrittenInKana": true,
+  "Audio": [
+    {
+      "FileName": "katakana_d5_go.mp3"
+    },
+    {
+      "FileName": "katakana_5_o.mp3"
+    }
+  ],
   "Forms": [
     {
-      "Text": "落付ける",
+      "Text": "ご",
       "IsOwned": false
     },
     {
-      "Text": "落ちつける",
+      "Text": "お",
       "IsOwned": false
     },
     {
-      "Text": "落ち付ける",
-      "IsOwned": false
-    },
-    {
-      "Text": "落着ける",
+      "Text": "おん",
       "IsOwned": false
     }
   ],
-  "SentenceCount": 0,
+  "SentenceCount": 34,
   "TechnicalNotes": "",
   "References": "",
   "Images": [],
@@ -58,7 +53,11 @@
     "Condition": {
       "allOf": [
         {
-          "fact": "singleToken"
+          "not": {
+            "lastToken": {
+              "fact": "endOfStatement"
+            }
+          }
         }
       ]
     },
@@ -74,19 +73,14 @@
     "SeeAlso": []
   },
   "SourceData": {
-    "Answer": "to{} quiet/calm-down/compose-oneself/settle-down",
+    "Answer": "<read>ご</read>:: honorific/polite/humble-prefix | honorific-suffix\n<read>お</read>|<read>おん</read>:: honorific/polite/humble-prefix",
     "Mnemonic": "",
     "ReadingMnemonic": "",
-    "Audio": [
-      {
-        "FileName": "yomitan_audio_2025-03-11-09-13-45-333.mp3"
-      }
-    ],
+    "Audio": [],
     "Images": []
   },
-  "Id": "bea40e92-76fe-4fcd-9a47-3c0f797ca98a",
+  "Id": "8be744ec-d1d5-42a5-89ef-41365a0280dd",
   "Tags": [
-    "-::vocab::is-ichidan-hiding-godan-potential",
     "source::yomitan"
   ]
 }

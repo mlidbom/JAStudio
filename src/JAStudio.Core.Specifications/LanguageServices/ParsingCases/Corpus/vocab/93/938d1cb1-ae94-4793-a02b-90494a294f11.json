@@ -1,0 +1,71 @@
+{
+  "Question": {
+    "Text": "日本",
+    "Disambiguation": ""
+  },
+  "CorpusAnswer": "::Japan",
+  "Explanation": "",
+  "ExplanationLong": "",
+  "Mnemonic": "",
+  "CompoundParts": {
+    "Primary": [],
+    "Alternative": []
+  },
+  "Readings": [
+    "にほん",
+    "にっぽん"
+  ],
+  "PartsOfSpeech": [
+    "proper noun"
+  ],
+  "Register": [],
+  "UsuallyWrittenInKana": null,
+  "Audio": [],
+  "Forms": [],
+  "SentenceCount": 627,
+  "TechnicalNotes": "",
+  "References": "",
+  "Images": [],
+  "Matching": {
+    "RequiredOrForbidden": {},
+    "Flags": [],
+    "YieldToSurface": []
+  },
+  "RelatedVocab": {
+    "ErgativeTwins": [],
+    "DerivedFrom": null,
+    "PerfectSynonyms": [],
+    "Synonyms": [],
+    "Antonyms": [],
+    "ConfusedWith": [],
+    "SeeAlso": []
+  },
+  "SourceData": {
+    "Answer": "Japan",
+    "Mnemonic": "Remember the secondary meaning of <ja>本</ja>? It's \"origin.\" So, this word technically means \"sun origin.\" Does that sound familiar? Japan's known as \"The land of the rising sun.\" That's why <vocabulary>Japan</vocabulary> comes from <ja>日本</ja>.",
+    "ReadingMnemonic": "This is a jukugo word, which usually means on'yomi readings from the kanji. If you know the readings of your kanji you'll know how to read this as well, though take note that the <ja>日</ja> portion is shortened a bit. So instead of being <ja><reading>にち</reading></ja> it is just <ja><reading>に</reading></ja>.",
+    "Audio": [
+      {
+        "FileName": "Wani_2570_にほん_male.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "Wani_2570_にっぽん_male.mp3",
+        "VoiceGender": "male"
+      },
+      {
+        "FileName": "Wani_2570_にほん_female.mp3",
+        "VoiceGender": "female"
+      },
+      {
+        "FileName": "Wani_2570_にっぽん_female.mp3",
+        "VoiceGender": "female"
+      }
+    ],
+    "Images": []
+  },
+  "Id": "938d1cb1-ae94-4793-a02b-90494a294f11",
+  "Tags": [
+    "source::wani::level::02"
+  ]
+}

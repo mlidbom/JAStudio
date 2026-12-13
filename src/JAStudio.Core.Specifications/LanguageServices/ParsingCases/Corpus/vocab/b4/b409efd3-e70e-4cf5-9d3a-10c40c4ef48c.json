@@ -1,9 +1,9 @@
 {
   "Question": {
-    "Text": "すぐ",
+    "Text": "お構い",
     "Disambiguation": ""
   },
-  "CorpusAnswer": "right-away/immediately | soon/shortly | easily/readily | /nearby/just- | frank",
+  "CorpusAnswer": "entertainment/hospitality | banishment-(Edo-period)",
   "Explanation": "",
   "ExplanationLong": "",
   "Mnemonic": "",
@@ -12,23 +12,21 @@
     "Alternative": []
   },
   "Readings": [
-    "すぐ"
+    "おかまい"
   ],
   "PartsOfSpeech": [
-    "adverb",
-    "na-adjective",
     "noun"
   ],
   "Register": [],
-  "UsuallyWrittenInKana": true,
+  "UsuallyWrittenInKana": null,
   "Audio": [],
   "Forms": [
     {
-      "Text": "直ぐ",
+      "Text": "御構い",
       "IsOwned": false
     }
   ],
-  "SentenceCount": 197,
+  "SentenceCount": 8,
   "TechnicalNotes": "",
   "References": "",
   "Images": [],
@@ -47,18 +45,14 @@
     "SeeAlso": []
   },
   "SourceData": {
-    "Answer": "immediately/at-once/right-away/directly | soon/before-long/shortly | easily/readily/without-difficulty | right-(near)/nearby/just-(handy) | honest/upright/frank/straightforward",
+    "Answer": "entertainment/hospitality | banishment-(Edo-period)",
     "Mnemonic": "",
     "ReadingMnemonic": "",
-    "Audio": [
-      {
-        "FileName": "4cf9ed1073a1b50e7da433256510d28c-951e29df42fde2a9e2e168d12f0b2661f54d1c69.mp3"
-      }
-    ],
+    "Audio": [],
     "Images": []
   },
-  "Id": "ab6e2efc-283b-4d85-9310-411d5062fa9f",
+  "Id": "b409efd3-e70e-4cf5-9d3a-10c40c4ef48c",
   "Tags": [
-    "source::core2000::step01"
+    "source::jastudio"
   ]
 }

@@ -1,44 +1,56 @@
 {
   "Question": {
-    "Text": "いな",
+    "Text": "なった",
     "Disambiguation": ""
   },
-  "CorpusAnswer": "",
+  "CorpusAnswer": "became/came-to-be/turned-into",
   "Explanation": "",
   "ExplanationLong": "",
   "Mnemonic": "",
   "CompoundParts": {
-    "Primary": [],
+    "Primary": [
+      {
+        "Text": "なる",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "た",
+        "Disambiguation": ""
+      }
+    ],
     "Alternative": []
   },
   "Readings": [
-    "いいえ",
-    "いいや",
-    "いえ",
-    "いな",
-    "いや"
+    "なった"
   ],
   "PartsOfSpeech": [
-    "interjection"
+    "expression"
   ],
   "Register": [],
   "UsuallyWrittenInKana": true,
   "Audio": [
     {
-      "FileName": "hypertts-1c22ce6115e09c0cdc9024719a58139a2a87d8f37a55c16cfc42341b.mp3",
+      "FileName": "hypertts-27b6bafb37801072df796ff6060ca1b2324f2da00546a51b9ef20530.mp3",
       "IsOurs": true,
       "IsTextToSpeech": true,
       "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
       "VoiceGender": "male"
     }
   ],
-  "Forms": [],
-  "SentenceCount": 6,
+  "Forms": [
+    {
+      "Text": "成った",
+      "IsOwned": false
+    }
+  ],
+  "SentenceCount": 451,
   "TechnicalNotes": "",
   "References": "",
   "Images": [],
   "Matching": {
-    "RequiredOrForbidden": {},
+    "RequiredOrForbidden": {
+      "yieldLastTokenToOverlappingCompound": "required"
+    },
     "Flags": [],
     "YieldToSurface": []
   },
@@ -46,20 +58,29 @@
     "ErgativeTwins": [],
     "DerivedFrom": null,
     "PerfectSynonyms": [],
-    "Synonyms": [],
+    "Synonyms": [
+      {
+        "Text": "くなった",
+        "Disambiguation": ""
+      },
+      {
+        "Text": "になった",
+        "Disambiguation": ""
+      }
+    ],
     "Antonyms": [],
     "ConfusedWith": [],
     "SeeAlso": []
   },
   "SourceData": {
-    "Answer": "no/nay | well/er/why | you're-welcome/not-at-all/don't-mention-it",
+    "Answer": "",
     "Mnemonic": "",
     "ReadingMnemonic": "",
     "Audio": [],
     "Images": []
   },
-  "Id": "04048360-e23d-4b4d-b830-522c8d52d03d",
+  "Id": "31e400f2-705d-4dd0-8533-af5958d9c78a",
   "Tags": [
-    "source::jamdict"
+    "source::jastudio"
   ]
 }

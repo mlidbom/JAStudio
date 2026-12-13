@@ -27,6 +27,8 @@
     {"form":"う","startIndex":18,"variant":"surface","isDisplayed":true,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
     {"form":"かもしれない","startIndex":19,"variant":"surface","isDisplayed":true,"vocab":"かもしれない","vocabId":"337638ce-6f3b-4e9b-8df8-1f1c9fb356fa"},
     {"form":"かも","startIndex":19,"variant":"surface","isDisplayed":false,"vocab":"かも","vocabId":"9790c834-1977-4a34-bc4a-b0af0e116db3"},
+    {"form":"か","startIndex":19,"variant":"surface","isDisplayed":false,"vocab":"か","vocabId":"fa01f6d1-0021-4f11-a8aa-eb4b0b6bc533"},
+    {"form":"も","startIndex":20,"variant":"surface","isDisplayed":false,"vocab":"も","vocabId":"156f9454-37f8-4b10-a6e7-3abe39897c8b"},
     {"form":"しれない","startIndex":21,"variant":"surface","isDisplayed":false,"vocab":"しれない","vocabId":"b34428aa-24d0-4e81-ad1f-3d993f43d2b1"},
     {"form":"ない","startIndex":23,"variant":"surface","isDisplayed":false,"vocab":"ない","vocabId":"1d4932a0-8cac-4af7-8a41-3b8a0d69fe9f"},
     {"form":"ね","startIndex":25,"variant":"surface","isDisplayed":true,"vocab":"ね","vocabId":"b85b71b0-b473-4af5-bfa2-f0d824577845"}

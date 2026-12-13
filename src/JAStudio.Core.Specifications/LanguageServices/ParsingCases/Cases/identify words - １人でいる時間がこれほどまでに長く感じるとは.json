@@ -14,8 +14,6 @@
   "parsedWords": [
     {"form":"１人で","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"一人で","vocabId":"ce29cc68-c5ee-48e3-8a15-8fba75c6fe48"},
     {"form":"１人","startIndex":0,"variant":"surface","isDisplayed":true,"vocab":"一人","vocabId":"f2ac7ac3-8c88-4bd7-883a-daae4c610173"},
-    {"form":"１","startIndex":0,"variant":"surface","isDisplayed":false,"vocab":"一","vocabId":"1986c655-ab32-49f8-907a-8a1948671dab"},
-    {"form":"人","startIndex":1,"variant":"surface","isDisplayed":false,"vocab":"人","vocabId":"7489fcaf-31a9-4fba-adf2-a9e76e46d803"},
     {"form":"でいる","startIndex":2,"variant":"surface","isDisplayed":true,"vocab":"でいる","vocabId":"a27d59bc-54d3-4391-9c61-b1d669ec81d1"},
     {"form":"でいる","startIndex":2,"variant":"base","isDisplayed":false,"vocab":"でいる","vocabId":"a27d59bc-54d3-4391-9c61-b1d669ec81d1"},
     {"form":"で","startIndex":2,"variant":"surface","isDisplayed":false,"vocab":"で","vocabId":"67a62904-bc8a-4b97-8ea5-69364da19acd"},
@@ -59,8 +57,7 @@
     {
       "options": {"hideAllCompounds":true},
       "displayedWords": [
-        {"form":"１","startIndex":0,"variant":"surface","shownAs":"一","isEmergencyDisplayed":false,"vocab":"一","vocabId":"1986c655-ab32-49f8-907a-8a1948671dab"},
-        {"form":"人","startIndex":1,"variant":"surface","isEmergencyDisplayed":false,"vocab":"人","vocabId":"7489fcaf-31a9-4fba-adf2-a9e76e46d803"},
+        {"form":"１人","startIndex":0,"variant":"surface","shownAs":"一人","isEmergencyDisplayed":false,"vocab":"一人","vocabId":"f2ac7ac3-8c88-4bd7-883a-daae4c610173"},
         {"form":"で","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"で","vocabId":"67a62904-bc8a-4b97-8ea5-69364da19acd"},
         {"form":"いる","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"いる","vocabId":"8211800d-5642-41a5-b7e6-184e6d052d66"},
         {"form":"う","startIndex":4,"variant":"surface","isEmergencyDisplayed":false,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},

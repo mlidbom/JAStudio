@@ -4,16 +4,24 @@
   "why": "Converted from When_analyzing_a_sentence_containing_datte.where_datte_is_directly_followed_by_a_verb_of_saying_thinking_or_hearing, against vocab copied by hand, which expected the breakdown to display: 薄情 | だ | っていう | の | は | 分かる | て | ます.",
   "parsedWords": [
     {"form":"薄情","startIndex":0,"variant":"surface","isDisplayed":true,"vocab":"薄情","vocabId":"a958a75e-4e99-4c6d-87d7-a910d039ab1a"},
+    {"form":"だって","startIndex":2,"variant":"surface","isDisplayed":false,"vocab":"だって","vocabId":"5cc160fc-9a00-42d0-9931-786832956d0e"},
     {"form":"だ","startIndex":2,"variant":"surface","isDisplayed":true,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
     {"form":"っていうのは","startIndex":3,"variant":"surface","isDisplayed":true,"vocab":"っていうのは","vocabId":"851d2d02-ee4a-4430-8dc2-77fbc1cf92db"},
     {"form":"っていう","startIndex":3,"variant":"surface","isDisplayed":false,"vocab":"っていう","vocabId":"41f04a91-ad57-4613-91c9-8f5a64452486"},
+    {"form":"っていう","startIndex":3,"variant":"base","isDisplayed":false,"vocab":"っていう","vocabId":"41f04a91-ad57-4613-91c9-8f5a64452486"},
+    {"form":"って","startIndex":3,"variant":"surface","isDisplayed":false,"vocab":"って","vocabId":"e7744e50-5174-4bca-afc7-6ad527634ad9"},
+    {"form":"いう","startIndex":5,"variant":"surface","isDisplayed":false,"vocab":"言う","vocabId":"b7cefd46-499a-4c9c-9f06-3eed04e1d410"},
+    {"form":"いう","startIndex":5,"variant":"base","isDisplayed":false,"vocab":"言う","vocabId":"b7cefd46-499a-4c9c-9f06-3eed04e1d410"},
+    {"form":"うのは","startIndex":6,"variant":"surface","isDisplayed":false,"vocab":"うのは","vocabId":"88366dee-25e8-4b6d-aa36-77074244215e"},
+    {"form":"う","startIndex":6,"variant":"surface","isDisplayed":false,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
     {"form":"のは","startIndex":7,"variant":"surface","isDisplayed":false,"vocab":"のは","vocabId":"3a3536a7-aeed-4c6b-85e2-819ddcf03699"},
     {"form":"の","startIndex":7,"variant":"surface","isDisplayed":false,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
     {"form":"は","startIndex":8,"variant":"surface","isDisplayed":false,"vocab":"は","vocabId":"825f4f56-9e9b-4eb9-92e2-099dc6d0c677"},
-    {"form":"分かる","startIndex":9,"variant":"base","isDisplayed":true,"vocab":"分かる","vocabId":"e471ef62-507f-4c57-97c8-90247173ace0"},
-    {"form":"てます","startIndex":12,"variant":"surface","isDisplayed":true,"vocab":"てます","vocabId":"41edcf92-8165-4027-b2d8-be1d2c4dbd78"},
-    {"form":"て","startIndex":12,"variant":"surface","isDisplayed":false,"vocab":"て","vocabId":"0ecc9765-a0fe-4d19-9237-ef65054420fb"},
-    {"form":"ます","startIndex":13,"variant":"surface","isDisplayed":false,"vocab":"ます","vocabId":"d3765dc0-d7b5-439a-81ab-84ba2f89b7b7"}
+    {"form":"分かってる","startIndex":9,"variant":"base","isDisplayed":true,"vocab":"分かっている","vocabId":"9caea479-9894-44a3-b5b9-d0cea35c77a1"},
+    {"form":"分かる","startIndex":9,"variant":"base","isDisplayed":false,"vocab":"分かる","vocabId":"e471ef62-507f-4c57-97c8-90247173ace0"},
+    {"form":"てます","startIndex":12,"variant":"surface","isDisplayed":false,"vocab":"てます","vocabId":"41edcf92-8165-4027-b2d8-be1d2c4dbd78"},
+    {"form":"てる","startIndex":12,"variant":"base","isDisplayed":false,"vocab":"てる","vocabId":"4c8d7119-0464-426c-88b7-ee97c1554eb5"},
+    {"form":"ます","startIndex":13,"variant":"surface","isDisplayed":true,"vocab":"ます","vocabId":"d3765dc0-d7b5-439a-81ab-84ba2f89b7b7"}
   ],
   "breakdowns": [
     {
@@ -22,8 +30,8 @@
         {"form":"薄情","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"薄情","vocabId":"a958a75e-4e99-4c6d-87d7-a910d039ab1a"},
         {"form":"だ","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
         {"form":"っていうのは","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"っていうのは","vocabId":"851d2d02-ee4a-4430-8dc2-77fbc1cf92db"},
-        {"form":"分かる","startIndex":9,"variant":"base","isEmergencyDisplayed":false,"vocab":"分かる","vocabId":"e471ef62-507f-4c57-97c8-90247173ace0"},
-        {"form":"てます","startIndex":12,"variant":"surface","isEmergencyDisplayed":false,"vocab":"てます","vocabId":"41edcf92-8165-4027-b2d8-be1d2c4dbd78"}
+        {"form":"分かってる","startIndex":9,"variant":"base","shownAs":"分かっている","isEmergencyDisplayed":false,"vocab":"分かっている","vocabId":"9caea479-9894-44a3-b5b9-d0cea35c77a1"},
+        {"form":"ます","startIndex":13,"variant":"surface","isEmergencyDisplayed":false,"vocab":"ます","vocabId":"d3765dc0-d7b5-439a-81ab-84ba2f89b7b7"}
       ]
     },
     {
@@ -31,11 +39,13 @@
       "displayedWords": [
         {"form":"薄情","startIndex":0,"variant":"surface","isEmergencyDisplayed":false,"vocab":"薄情","vocabId":"a958a75e-4e99-4c6d-87d7-a910d039ab1a"},
         {"form":"だ","startIndex":2,"variant":"surface","isEmergencyDisplayed":false,"vocab":"だ","vocabId":"32d275aa-5811-482d-b2f3-7e6d2080ac53"},
-        {"form":"っていう","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"っていう","vocabId":"41f04a91-ad57-4613-91c9-8f5a64452486"},
+        {"form":"って","startIndex":3,"variant":"surface","isEmergencyDisplayed":false,"vocab":"って","vocabId":"e7744e50-5174-4bca-afc7-6ad527634ad9"},
+        {"form":"いう","startIndex":5,"variant":"surface","shownAs":"言う","isEmergencyDisplayed":false,"vocab":"言う","vocabId":"b7cefd46-499a-4c9c-9f06-3eed04e1d410"},
+        {"form":"う","startIndex":6,"variant":"surface","isEmergencyDisplayed":false,"vocab":"う","vocabId":"dcca0586-d8a4-4281-9f5f-a50f58a75fb2"},
         {"form":"の","startIndex":7,"variant":"surface","isEmergencyDisplayed":false,"vocab":"の","vocabId":"33bf9bc1-0744-4973-8d45-5776bc54eac1"},
         {"form":"は","startIndex":8,"variant":"surface","isEmergencyDisplayed":false,"vocab":"は","vocabId":"825f4f56-9e9b-4eb9-92e2-099dc6d0c677"},
         {"form":"分かる","startIndex":9,"variant":"base","isEmergencyDisplayed":false,"vocab":"分かる","vocabId":"e471ef62-507f-4c57-97c8-90247173ace0"},
-        {"form":"て","startIndex":12,"variant":"surface","isEmergencyDisplayed":false,"vocab":"て","vocabId":"0ecc9765-a0fe-4d19-9237-ef65054420fb"},
+        {"form":"てる","startIndex":12,"variant":"base","isEmergencyDisplayed":false,"vocab":"てる","vocabId":"4c8d7119-0464-426c-88b7-ee97c1554eb5"},
         {"form":"ます","startIndex":13,"variant":"surface","isEmergencyDisplayed":false,"vocab":"ます","vocabId":"d3765dc0-d7b5-439a-81ab-84ba2f89b7b7"}
       ]
     }
