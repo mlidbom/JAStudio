@@ -1,11 +1,11 @@
 ---
 name: cutting-the-anki-umbilical
-description: "Anki optional: done 2026-12-11 (f777b7000, follow-up ef1f5d01a), CI green, topic f59dd632f6594208abde8aab4ae4fe44 closed; left: remove ui_show_tooltip/ui_refresh once unidic merges main"
+description: "Anki optional: done 2026-12-11 (f777b7000, follow-up ef1f5d01a), CI green, topic f59dd632f6594208abde8aab4ae4fe44 closed; ui_show_tooltip/ui_refresh removed 2026-12-13 (1e3b16bd9)"
 metadata:
   node_type: memory
   type: project
   originSessionId: bb1f3435-bc1b-4600-8dc7-ac18841ce509
-  modified: 2026-12-11T15:53:33.180Z
+  modified: 2026-12-13T10:07:12.751Z
 ---
 
 Magnus, 2026-12-11, topic f59dd632f6594208abde8aab4ae4fe44: "JAStudio considers Anki an entirely optional studying
@@ -21,5 +21,5 @@ on the topic, which Magnus closed at 16:43.
 
 **Left for later:** `ui_show_tooltip` and `ui_refresh`, in the add-on's `functions_on_ankis_windows.py` and
 `IAnkisWindows.ShowATooltip`/`Refresh`, are unused by main but kept, with `todo:` comments, because Magnus's Anki loads
-the main checkout's add-on (symlink) while his JAStudio ran from worktree_1, whose older code calls them. Remove both
-sides once `unidic` has merged main. Also left: an import run half done if Anki closes mid-run (importing is going away).
+the main checkout's add-on (symlink) while his JAStudio ran from worktree_1, whose older code calls them. Removed on
+both sides 2026-12-13 (`1e3b16bd9`), once `unidic` reached main. Also left: an import run half done if Anki closes mid-run (importing is going away).
