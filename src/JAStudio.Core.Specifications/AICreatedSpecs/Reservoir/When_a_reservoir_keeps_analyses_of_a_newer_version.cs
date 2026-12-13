@@ -14,25 +14,25 @@ using static Compze.Must.MustActions;
 namespace JAStudio.Core.Specifications.AICreatedSpecs.Reservoir;
 
 /// <summary>
-/// A reservoir file whose analyses are of a newer format than the one <see cref="ReservoirFile"/> reads, as when a checkout of an older commit<br/>
-/// opens a reservoir that newer code analyzed: its analyses are neither read nor written to, nor forgotten as if they were of an older format.
+/// A reservoir file whose analyses are of a newer version than the one <see cref="ReservoirFile"/> reads, as when a checkout of an older commit<br/>
+/// opens a reservoir that newer code analyzed: its analyses are neither read nor written to, nor forgotten as if they were of an older version.
 /// </summary>
-public class When_a_reservoir_keeps_analyses_of_a_newer_format : IAIGeneratedSpec, IDisposable
+public class When_a_reservoir_keeps_analyses_of_a_newer_version : IAIGeneratedSpec, IDisposable
 {
-   const int AFormatNewerThanAnyYet = 1000;
+   const int AVersionNewerThanAnyYet = 1000;
 
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-reservoir-format-spec-");
+   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-reservoir-version-spec-");
    readonly ReservoirFile _reservoir;
 
-   public When_a_reservoir_keeps_analyses_of_a_newer_format()
+   public When_a_reservoir_keeps_analyses_of_a_newer_version()
    {
       var file = new FileInfo(Path.Combine(_folder.FullName, "reservoir.sqlite"));
       ReservoirFile.OpenOrCreate(file).Dispose();
-      MarkItsAnalysesAsOfANewerFormat(file);
+      MarkItsAnalysesAsOfANewerVersion(file);
       _reservoir = ReservoirFile.OpenOrCreate(file);
    }
 
-   [XF] public void it_is_not_taken_to_keep_analyses_of_an_older_format() => _reservoir.KeepsAnalysesOfAnOlderFormat.Must().BeFalse();
+   [XF] public void it_is_not_taken_to_keep_analyses_of_an_older_version() => _reservoir.KeepsAnalysesOfAnOlderVersion.Must().BeFalse();
 
    [XF] public void reading_its_analyses_fails() => Invoking(() => _reservoir.AnalyzedSentences().ToList()).Must().Throw<StateAssertionFailedException>();
 
@@ -45,14 +45,14 @@ public class When_a_reservoir_keeps_analyses_of_a_newer_format : IAIGeneratedSpe
       _folder.Delete(recursive: true);
    }
 
-   /// <summary>Marks the analyses the reservoir file <paramref name="file"/> keeps as of a newer format than any yet: the format is the file's <c>user_version</c>.</summary>
-   static void MarkItsAnalysesAsOfANewerFormat(FileInfo file)
+   /// <summary>Marks the analyses the reservoir file <paramref name="file"/> keeps as of a newer version than any yet: the version is the file's <c>user_version</c>.</summary>
+   static void MarkItsAnalysesAsOfANewerVersion(FileInfo file)
    {
       using var connection = new SqliteConnection($"Data Source={file.FullName};Pooling=False");
       connection.Open();
       using var command = connection.CreateCommand();
 #pragma warning disable CA2100 // A false positive: the statement is the specification's own text, with a constant number in it.
-      command.CommandText = $"pragma user_version = {AFormatNewerThanAnyYet}";
+      command.CommandText = $"pragma user_version = {AVersionNewerThanAnyYet}";
 #pragma warning restore CA2100
       command.ExecuteNonQuery();
    }

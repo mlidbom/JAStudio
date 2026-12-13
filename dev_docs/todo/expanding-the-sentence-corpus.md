@@ -231,8 +231,9 @@ decks, hundreds of GB, are to live where Magnus puts his download of the MediaFi
 - **Checking decks before filling** (`WhatADeckGives`, `DeckCheckReport`): what each note type of each deck in a
   folder would give, the fields recognized, the sentences, their length and examples, and which note types give
   nothing or hold words; to look at before filling the reservoir from decks nobody has looked at.
-- **The analyses' format** is recorded in the reservoir file (`ReservoirFile.AnalysisFormat`): when it changes,
-  analyzing forgets the analyses of the older one and makes them all anew, and nothing reads them meanwhile.
+- **The analyses' version** is recorded in the reservoir file (`ReservoirFile.AnalysesVersion`): it goes up when what
+  an analysis holds changes, by its format or by how JAStudio parses, such as version 2 for UniDic. Analyzing then forgets
+  the analyses of the older one and makes them all anew, and nothing reads them meanwhile.
 - **Run as batch commands of the headless JAStudio** (`ReservoirCommands`), from a copy of its build:
   `JAStudio.HeadlessHost reservoir check-decks | fill-decks | fill-subtitles | analyze | vocab | report | working-set-sizes`, with
   `--name value` arguments.

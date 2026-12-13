@@ -78,12 +78,16 @@ public sealed class ReservoirFile : IDisposable
    const int SecondsToWaitForAnotherWriter = 600;
 
    /// <summary>
-   /// The format of the analyses the reservoir keeps (<see cref="ReservoirSentenceAnalysis"/>), which the file holds as its <c>user_version</c>.<br/>
-   /// It goes up by one whenever the format changes: the analyses of an older format are then forgotten and made anew, never read as if they were<br/>
-   /// of this one. Analyses of a newer format, made by newer code, are neither read nor written to.
+   /// The version of the analyses the reservoir keeps (<see cref="ReservoirSentenceAnalysis"/>), which the file holds as its <c>user_version</c>.<br/>
+   /// It goes up by one whenever what an analysis holds changes, by its format or by how JAStudio parses: the analyses of an older version are then<br/>
+   /// forgotten and made anew, never read as if they were of this one. Analyses of a newer version, made by newer code, are neither read nor written to.
    /// </summary>
-   /// <remarks>0, the first, has no <see cref="ReservoirWord.IsValid"/>, so an invalid match the sentence breakdown displays looked valid.</remarks>
-   const long AnalysisFormat = 1;
+   /// <remarks>
+   /// 0, the first, has no <see cref="ReservoirWord.IsValid"/>, so an invalid match the sentence breakdown displays looked valid. 1 added it.<br/>
+   /// 2 has the format of 1, and is parsed with UniDic (<see cref="JAStudio.Core.LanguageServices.MeCab.TokenizerDictionary.UniDic"/>), where 1 was<br/>
+   /// parsed with IPADIC.
+   /// </remarks>
+   const long AnalysesVersion = 2;
 
    /// <summary>The most ids a query lists in its <c>in (…)</c>: more are read in several queries.</summary>
    const int IdsPerQuery = 500;
@@ -100,7 +104,7 @@ public sealed class ReservoirFile : IDisposable
       connection.Open();
       connection.Execute(Schema);
       var reservoir = new ReservoirFile(connection);
-      if(isNew) reservoir.MarkTheAnalysesAsOfTheCurrentFormat();
+      if(isNew) reservoir.MarkTheAnalysesAsOfTheCurrentVersion();
       return reservoir;
    }
 
@@ -137,7 +141,7 @@ public sealed class ReservoirFile : IDisposable
    /// <summary>Saves <paramref name="analyses"/>, each of the sentence with its id, and every number <paramref name="numbers"/> has given.</summary>
    public void SaveAnalyses(IReadOnlyList<(long SentenceId, ReservoirSentenceAnalysis Analysis)> analyses, ReservoirAnalysisNumbers numbers)
    {
-      AssertTheAnalysesAreOfTheCurrentFormat();
+      AssertTheAnalysesAreOfTheCurrentVersion();
       using var transaction = _connection.BeginTransaction(deferred: false);
       using(var save = _connection.Prepared("insert or replace into sentence_analysis(sentence, analysis) values($sentence, $analysis)", "$sentence", "$analysis"))
       {
@@ -154,24 +158,24 @@ public sealed class ReservoirFile : IDisposable
           _connection.Rows("select number, text from failure_reason", reader => new NumberedFailureReason(reader.GetInt32(0), reader.GetString(1))));
 
    /// <summary>
-   /// Whether the analyses the reservoir keeps are of an older format than <see cref="AnalysisFormat"/>, which can't be read: they're to be<br/>
-   /// forgotten and made anew (<see cref="ForgetTheAnalysesOfAnOlderFormat"/>).
+   /// Whether the analyses the reservoir keeps are of an older version than <see cref="AnalysesVersion"/>, which aren't read: they're to be<br/>
+   /// forgotten and made anew (<see cref="ForgetTheAnalysesOfAnOlderVersion"/>).
    /// </summary>
-   public bool KeepsAnalysesOfAnOlderFormat => FormatOfTheAnalysesKept < AnalysisFormat;
+   public bool KeepsAnalysesOfAnOlderVersion => VersionOfTheAnalysesKept < AnalysesVersion;
 
-   /// <summary>Forgets every analysis the reservoir keeps, which are of an older format, so that analyzing makes them anew in <see cref="AnalysisFormat"/>.</summary>
-   public void ForgetTheAnalysesOfAnOlderFormat()
+   /// <summary>Forgets every analysis the reservoir keeps, which are of an older version, so that analyzing makes them anew in <see cref="AnalysesVersion"/>.</summary>
+   public void ForgetTheAnalysesOfAnOlderVersion()
    {
-      Contract.State.Assert(KeepsAnalysesOfAnOlderFormat);
+      Contract.State.Assert(KeepsAnalysesOfAnOlderVersion);
       _connection.Execute("drop table sentence_analysis");
       _connection.Execute(Schema);
-      MarkTheAnalysesAsOfTheCurrentFormat();
+      MarkTheAnalysesAsOfTheCurrentVersion();
    }
 
    /// <summary>Every analyzed sentence, with its analysis, read as they're enumerated.</summary>
    public IEnumerable<AnalyzedReservoirSentence> AnalyzedSentences()
    {
-      AssertTheAnalysesAreOfTheCurrentFormat();
+      AssertTheAnalysesAreOfTheCurrentVersion();
       return _connection.RowsReadAsEnumerated("""
                                               select sentence.id, sentence.text, sentence.source, sentence.occurrences, sentence.audio_file is not null, sentence_analysis.analysis
                                               from sentence join sentence_analysis on sentence_analysis.sentence = sentence.id
@@ -196,7 +200,7 @@ public sealed class ReservoirFile : IDisposable
    /// <summary>The analyses of those of the sentences with the ids <paramref name="ids"/> that have one, by the sentence's id.</summary>
    public IReadOnlyDictionary<long, ReservoirSentenceAnalysis> AnalysesOf(IEnumerable<long> ids)
    {
-      AssertTheAnalysesAreOfTheCurrentFormat();
+      AssertTheAnalysesAreOfTheCurrentVersion();
       return ids.Distinct()
                 .Chunk(IdsPerQuery)
                 .SelectMany(batch => _connection.Rows($"select sentence, analysis from sentence_analysis where sentence in ({string.Join(",", batch)})",
@@ -247,21 +251,21 @@ public sealed class ReservoirFile : IDisposable
    /// <summary>The id of the sentence added last, or 0 when there's none: a new sentence's id is one more.</summary>
    long LastSentenceId() => _connection.ScalarAsLong("select coalesce(max(id), 0) from sentence");
 
-   /// <summary>Records in the file, as its <c>user_version</c>, that the analyses it keeps are of the current format, <see cref="AnalysisFormat"/>.</summary>
-   void MarkTheAnalysesAsOfTheCurrentFormat() => _connection.Execute($"pragma user_version = {AnalysisFormat}");
+   /// <summary>Records in the file, as its <c>user_version</c>, that the analyses it keeps are of the current version, <see cref="AnalysesVersion"/>.</summary>
+   void MarkTheAnalysesAsOfTheCurrentVersion() => _connection.Execute($"pragma user_version = {AnalysesVersion}");
 
-   /// <summary>The format of the analyses the reservoir keeps, as the file records it: <see cref="AnalysisFormat"/>, an older one, or a newer one, made by newer code.</summary>
-   long FormatOfTheAnalysesKept => _connection.ScalarAsLong("pragma user_version");
+   /// <summary>The version of the analyses the reservoir keeps, as the file records it: <see cref="AnalysesVersion"/>, an older one, or a newer one, made by newer code.</summary>
+   long VersionOfTheAnalysesKept => _connection.ScalarAsLong("pragma user_version");
 
    /// <summary>
-   /// Asserts that the analyses kept are of <see cref="AnalysisFormat"/>, the only one this code reads and writes: analyses of an older format are<br/>
+   /// Asserts that the analyses kept are of <see cref="AnalysesVersion"/>, the only one this code reads and writes: analyses of an older version are<br/>
    /// to be made anew first, and those of a newer one, made by newer code, as when a checkout of an older commit opens the reservoir, are left alone.
    /// </summary>
-   void AssertTheAnalysesAreOfTheCurrentFormat() =>
-      Contract.State.Assert(FormatOfTheAnalysesKept == AnalysisFormat,
-                            () => KeepsAnalysesOfAnOlderFormat
-                                     ? "The reservoir's analyses are of an older format, which can't be read: analyze it anew first."
-                                     : $"The reservoir's analyses are of format {FormatOfTheAnalysesKept}, made by newer code than this, which reads and writes format {AnalysisFormat} only.");
+   void AssertTheAnalysesAreOfTheCurrentVersion() =>
+      Contract.State.Assert(VersionOfTheAnalysesKept == AnalysesVersion,
+                            () => KeepsAnalysesOfAnOlderVersion
+                                     ? "The reservoir's analyses are of an older version, which isn't read: analyze it anew first."
+                                     : $"The reservoir's analyses are of version {VersionOfTheAnalysesKept}, made by newer code than this, which reads and writes version {AnalysesVersion} only.");
 
    /// <summary>Saves every number <paramref name="numbers"/> has given, those saved already left as they are.</summary>
    void SaveTheNumbers(ReservoirAnalysisNumbers numbers)
