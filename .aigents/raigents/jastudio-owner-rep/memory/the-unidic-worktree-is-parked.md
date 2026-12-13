@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: bb1f3435-bc1b-4600-8dc7-ac18841ce509
-  modified: 2026-12-11T13:57:23.255Z
+  modified: 2026-12-12T22:48:44.339Z
 ---
 
 `C:\Dev\JAStudio.worktrees\worktree_1` holds the branch `unidic`, the trial of UniDic as the tokenizer's dictionary. Idle
@@ -16,3 +16,7 @@ know; not one of mine.
 **How to apply:** leave it alone. A bug Magnus reports from it is fixed on `main` when the code is main's too, and
 reaches it with the next merge of main. Before building on it or removing it, ask Magnus.
 `dev_docs/new_ideas_to_discuss.md` mentions comparing its parses with main's.
+
+**One commit of mine there, 2026-12-12 23:50:** `dd0c84075` removed three links to rules and skills the shared catalog
+had deleted, which made Codex's setup refresh fail machine-wide (cloyt-owner-rep asked). Not pushed; main has the same
+removal (`83d71b6b1`), so the next merge of main is clean.

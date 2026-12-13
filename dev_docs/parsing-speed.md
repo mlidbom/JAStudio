@@ -21,7 +21,7 @@ limited it, and what was done about it (Magnus and Claude, 2026-11-12).
   shows. dotTrace's timeline profile records no managed allocations here.
 - **A profile of the headless JAStudio:** attach dotTrace's profiler to its process while the timing tool runs, and read
   the snapshot with the Rider MCP's dotTrace tools. A timeline profile's "Lock contention" subsystem shows which locks
-  the threads wait for; a sampling profile, summed up by function with `~/.claude/tools/dottrace_hotspots.py`, shows
+  the threads wait for; a sampling profile, summed up by function as the skill `profiling-dotnet` says, shows
   where the processor time goes.
   `ConsoleProfiler.exe attach <process id> --profiling-type=Timeline --save-to=<file>.dtt --timeout=40s`
   - **Export the call tree with `minTotalTimePercent` 0.002, not 0.02:** the threshold is a share of the whole snapshot,

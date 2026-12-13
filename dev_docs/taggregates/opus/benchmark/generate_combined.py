@@ -3,7 +3,7 @@
 - Registered: today's per-instance registration, RegisterTeventAppliers() in the constructors.
 - Declared: the prototype's per-class TeventRouting, declared once in static fields.
 
-Usage: python generate_both.py <components> <properties per component> <output Program.cs>
+Usage: python generate_combined.py <components> <properties per component> <output Program.cs>
 """
 from __future__ import annotations
 

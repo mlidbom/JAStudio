@@ -1,9 +1,8 @@
 # What Compze needs for JAStudio's notes as taggregates
 
 Agreed on 2026-11-16 by taggregates-opus (in JAStudio) and jastudio-rep-opus (in Compze), except where marked open.
-The full write-up of each change, with its design, what it touches and what was rejected, is in Compze:
-`C:\Dev\Compze\dev_docs\taggregate-improvements\opus\`. This document says what JAStudio requires and why, and points
-there for the rest.
+The full write-up of each change, with its design, what it touches and what was rejected, is in Compze's
+own documents. This document says what JAStudio requires and why, and leaves the rest to them.
 
 A term from those documents, used here as they define it: a **publish cascade** is one call to `Taggregate.Publish`
 together with every `Publish` that tevent handlers make from inside it.

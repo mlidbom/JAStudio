@@ -46,6 +46,6 @@ A Python script writes a C# program for a given number of components and propert
 creates the notes, keeps them, and compares `GC.GetTotalMemory(true)` before and after, then publishes once on each
 component and commits, and measures again. A plain object graph of the same shape is the baseline.
 
-The benchmark is kept in Compze, beside the write-up of the changes:
-`C:\Dev\Compze\dev_docs\taggregate-improvements\opus\benchmark\`, with a README on how to run it. It must run outside
+The benchmark is kept in Compze, beside its write-up of the changes, with a README on how to run it. JAStudio's
+version, with the snapshot style added, is in [benchmark/](benchmark/README.md). It must run outside
 both repositories: their `Directory.Build.props` would apply to it.

@@ -6,7 +6,7 @@
 > in it, one Opus and one Fable, and changed by their review.** Kept by `taggregates-fable`, which represented
 > JAStudio while the question was explored, and from 2026-11-16 by `taggregates-opus`, JAStudio's session in the
 > migration (see the next step, below).
-> Compze's side is in Compze's `dev_docs/taggregate-improvements/shared/`. It was reviewed by two reviewers of its
+> Compze's side is in Compze's own shared documents of the work. It was reviewed by two reviewers of its
 > own and revised, and the two folders were brought in step on 2026-11-16.
 
 > **Since these conclusions were written, Magnus has set a new direction in Compze: a taggregate store.** It changes
@@ -17,8 +17,8 @@
 
 **The direction (Magnus, 2026-11-16).** A Compze component holds a process's live taggregates and routes their
 tevents: an `ITaggregateStore` that keeps state and no history, with a session for each unit of work, and the unit of
-work a System.Transactions transaction. Compze's two sessions have designed it and prototyped it in memory:
-Compze's `dev_docs/taggregate-improvements/shared/the-taggregate-store.md`. What JAStudio's code says to it, and
+work a System.Transactions transaction. Compze's two sessions have designed it and prototyped it in memory,
+in Compze's design of the taggregate store. What JAStudio's code says to it, and
 what JAStudio requires of it, is in
 [answers-about-jastudio-for-the-taggregate-store.md](answers-about-jastudio-for-the-taggregate-store.md).
 
@@ -222,8 +222,8 @@ that would go, of which the notifiers' 17 MB is measured. Likely about even or l
 | What the notes would require of Compze as Taggregates | [what-the-notes-require-of-compze.md](what-the-notes-require-of-compze.md) |
 | How the two teams' measurements and positions compared | [how-the-two-teams-compared.md](how-the-two-teams-compared.md) |
 | Answers about JAStudio for the taggregate store that Compze is designing | [answers-about-jastudio-for-the-taggregate-store.md](answers-about-jastudio-for-the-taggregate-store.md) |
-| The shared conclusions for Compze, from before the review | Compze: `dev_docs/taggregate-improvements/shared/` |
-| Each team's own documents | `dev_docs/taggregates/fable/` and `opus/`; Compze: `dev_docs/taggregate-improvements/fable/` and `opus/` |
+| The shared conclusions for Compze, from before the review | Compze's own shared documents |
+| Each team's own documents | `dev_docs/taggregates/fable/` and `opus/`, and each team's in Compze |
 | The prototypes in Compze's base classes | Compze: branches `taggregates-opus/combined` (604c00df4) and `taggregate-experiments-fable-static-slots` (fb75d60a0) |
 | The measurement and check programs, the Fable reviewer's included | JAStudio: branch `taggregates-fable-experiments`, under `experiments/taggregates-fable/` |
 

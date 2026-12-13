@@ -10,7 +10,7 @@
         Git's core.longpaths isn't checked here: git needs it as it checks files out, not the build, and reading it would take
         a process, or a parse of git's configuration files, in every build of every sproj.
         Only on Windows: JAStudio's CI, on Ubuntu, and a build on macOS or Linux skip it.
-        Taken from Cloyt (C:\Dev\Cloyt\src\cfprojs), which keeps the same file for its own sprojs. -->
+        Taken from Cloyt, which keeps the same file for its own sprojs. -->
    <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
       <!-- Windows' setting as this machine has it: 1 when long paths are switched on. A build may be given another, as a
            specification of this check is. -->

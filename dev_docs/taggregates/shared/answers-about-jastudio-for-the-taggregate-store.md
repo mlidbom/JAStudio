@@ -300,7 +300,7 @@ strong reason for (b). **They have none: this is the answer of both.**
   refactoring small.** `jastudio-rep-opus` answered that it was the latter.
 - **Two reviewers who took no part, one Opus and one Fable, were given the three ways neutrally,** without either
   team's documents. Each concluded (a), for Compze and for JAStudio. Their reviews are in Compze's
-  `dev_docs/taggregate-improvements/shared/reviews/`.
+  own documents.
 - **Their main reasons:** (a) is correct by construction, and (b) by rules nobody can enforce. (b) lets a thread read
   a note in the middle of a change. (a) completes what `NoteIndex` already promises, that a lookup is never in the
   middle of a change, which the notes it returns break today.
