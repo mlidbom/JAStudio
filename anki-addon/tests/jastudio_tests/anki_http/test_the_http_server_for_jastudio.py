@@ -177,13 +177,3 @@ def test_browser_execute_lookup_asks_ankis_windows_to_open_the_browser_on_the_se
 def test_browser_execute_lookup_and_show_previewer_asks_ankis_windows_for_the_browser_and_the_previewer(anki: AnkiWithoutItsWindow, jastudio: JAStudioCallingAnki) -> None:
     jastudio.result_of("browser_execute_lookup_and_show_previewer", query="nid:215")
     assert anki.its_windows.asked_for == ["open the browser and the previewer on: nid:215"]
-
-
-def test_ui_show_tooltip_asks_ankis_windows_to_show_the_message_for_that_long_with_its_japanese_whole(anki: AnkiWithoutItsWindow, jastudio: JAStudioCallingAnki) -> None:
-    jastudio.result_of("ui_show_tooltip", message="Reparsed 3 sentences: 勉強", period_ms=5000)
-    assert anki.its_windows.asked_for == ["show a tooltip for 5000 ms: Reparsed 3 sentences: 勉強"]
-
-
-def test_ui_refresh_asks_ankis_windows_to_refresh(anki: AnkiWithoutItsWindow, jastudio: JAStudioCallingAnki) -> None:
-    jastudio.result_of("ui_refresh")
-    assert anki.its_windows.asked_for == ["refresh"]

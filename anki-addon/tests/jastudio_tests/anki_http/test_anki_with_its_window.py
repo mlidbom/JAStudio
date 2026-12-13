@@ -52,9 +52,7 @@ def test_what_its_windows_are_asked_for_is_handed_to_ankis_main_thread_and_not_r
     windows = anki_with(main_window).windows()
     windows.open_the_browser_on("nid:215")
     windows.open_the_browser_and_the_previewer_on("nid:215")
-    windows.show_a_tooltip("Reparsed 3 sentences", 3000)
-    windows.refresh()
-    assert len(main_window.taskman.work_handed_to_ankis_main_thread) == 4
+    assert len(main_window.taskman.work_handed_to_ankis_main_thread) == 2
 
 
 def test_the_module_that_starts_the_serving_inside_anki_can_be_imported_without_anki_running() -> None:

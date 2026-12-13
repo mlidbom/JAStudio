@@ -19,8 +19,6 @@ class FunctionsOnAnkisWindows:
         self.by_name: dict[str, Callable[..., JsonValue]] = {
             "browser_execute_lookup": self.browser_execute_lookup,
             "browser_execute_lookup_and_show_previewer": self.browser_execute_lookup_and_show_previewer,
-            "ui_show_tooltip": self.ui_show_tooltip,
-            "ui_refresh": self.ui_refresh,
         }
         """Each function by the name JAStudio calls it by."""
 
@@ -31,17 +29,3 @@ class FunctionsOnAnkisWindows:
     def browser_execute_lookup_and_show_previewer(self, query: str) -> None:
         """As browser_execute_lookup, and opens Anki's previewer on what the query finds."""
         self._windows.open_the_browser_and_the_previewer_on(query)
-
-    def ui_show_tooltip(self, message: str, period_ms: int) -> None:
-        """Shows the message in Anki's tooltip for that many milliseconds."""
-        # todo: remove ui_show_tooltip, with C#'s IAnkisWindows.ShowATooltip, once the branch unidic has merged main (jastudio-owner-rep,
-        #   2026-12-11). JAStudio on main no longer calls it: its passing messages show in its workspace. The JAStudio Magnus runs from
-        #   worktree_1, on unidic, still does, and his Anki loads this add-on from the main checkout.
-        self._windows.show_a_tooltip(message, period_ms)
-
-    def ui_refresh(self) -> None:
-        """Has Anki's reviewer, previewer and browser draw what they show again."""
-        # todo: remove ui_refresh, with C#'s IAnkisWindows.Refresh, once the branch unidic has merged main (jastudio-owner-rep, 2026-12-11).
-        #   JAStudio on main no longer calls it. The JAStudio Magnus runs from worktree_1, on unidic, may still, and his Anki loads this
-        #   add-on from the main checkout.
-        self._windows.refresh()

@@ -67,16 +67,4 @@ class _ItsWindows:
             search_executor.do_lookup_and_show_previewer(search)
         self._on_ankis_main_thread(open_them)
 
-    def show_a_tooltip(self, message: str, milliseconds: int) -> None:
-        def show_it() -> None:
-            from aqt.utils import tooltip
-            tooltip(message, milliseconds)
-        self._on_ankis_main_thread(show_it)
-
-    def refresh(self) -> None:
-        def refresh_them() -> None:
-            from jastudio.ankiutils import app
-            app.get_ui_utils().refresh()
-        self._on_ankis_main_thread(refresh_them)
-
     def _on_ankis_main_thread(self, work: Callable[[], None]) -> None: self._main_window.taskman.run_on_main(work)

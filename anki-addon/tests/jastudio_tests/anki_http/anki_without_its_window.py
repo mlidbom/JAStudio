@@ -33,10 +33,6 @@ class WindowsThatRecordWhatTheyAreAskedFor:
 
     def open_the_browser_and_the_previewer_on(self, search: str) -> None: self.asked_for.append(f"open the browser and the previewer on: {search}")
 
-    def show_a_tooltip(self, message: str, milliseconds: int) -> None: self.asked_for.append(f"show a tooltip for {milliseconds} ms: {message}")
-
-    def refresh(self) -> None: self.asked_for.append("refresh")
-
 
 class AnkiWithoutItsWindow:
     """A copy of the test collection, opened with Anki's own library, and no window: what the HTTP server for JAStudio needs of Anki.

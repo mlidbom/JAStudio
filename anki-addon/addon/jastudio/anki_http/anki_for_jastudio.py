@@ -28,14 +28,6 @@ class AnkisWindows(Protocol):
         """As open_the_browser_on, and opens Anki's previewer on what the search finds."""
         ...
 
-    def show_a_tooltip(self, message: str, milliseconds: int) -> None:
-        """Shows the message in Anki's tooltip for that long."""
-        ...
-
-    def refresh(self) -> None:
-        """Has the reviewer, the previewer and the browser draw what they show again."""
-        ...
-
 
 class AnkiForJAStudio(Protocol):
     def why_the_collection_cannot_be_used_now(self) -> str | None:
