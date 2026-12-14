@@ -75,3 +75,5 @@ that publish exactly-once.
 
 **Tessaging 0.55.1, done 2026-12-14 14:20** (`5520a4ec3`), with Teventive 0.31.2 and its stores: async table writes in a
 unit of work; JAStudio's stores are files, unchanged.
+
+**Tessaging 0.56.0-alpha, skipped 2026-12-14 16:35:** compze-owner-rep announced it (delivery in batches, protocol 6, no API change for JAStudio) with 0.56.1-alpha to follow shortly; I told it I'd wait for 0.56.1's note and raise to it in one run. Waiting for that note.
