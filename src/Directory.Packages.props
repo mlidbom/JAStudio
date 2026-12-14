@@ -16,11 +16,11 @@
       <PackageVersion Include="Compze.DependencyInjection.Microsoft" Version="0.15.0-alpha" />
       <PackageVersion Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" Version="0.6.0-alpha" />
       <PackageVersion Include="Compze.Internals.Logging" Version="0.13.0-alpha" />
-      <PackageVersion Include="Compze.Internals.SystemCE" Version="0.36.0-internal" />
+      <PackageVersion Include="Compze.Internals.SystemCE" Version="0.36.1-internal" />
       <PackageVersion Include="Compze.SystemCE" Version="0.4.0-beta" />
       <PackageVersion Include="Compze.Must" Version="0.19.0" />
-      <PackageVersion Include="Compze.Serialization.SystemTextJson" Version="0.9.10-alpha" />
-      <PackageVersion Include="Compze.Tessaging" Version="0.54.0-alpha" />
+      <PackageVersion Include="Compze.Serialization.SystemTextJson" Version="0.9.11-alpha" />
+      <PackageVersion Include="Compze.Tessaging" Version="0.54.1-alpha" />
       <PackageVersion Include="Compze.Teventive" Version="0.31.1-alpha" />
       <PackageVersion Include="Compze.Teventive.MemoryImageStateStore" Version="0.26.3-alpha" />
       <PackageVersion Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" Version="0.5.4-alpha" />
