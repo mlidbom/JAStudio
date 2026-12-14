@@ -1,22 +1,22 @@
 ---
 name: specification-temp-folders-haigent
-description: "Haigent specification-temp-folders (Codex, aigent:b1dc862b005949cc84c7dc2e7bc3c197), started 2026-12-14 05:52 on Magnus's go: specifications' temp folders under one root, removed by a normal run; I wait for its report"
+description: "Done 2026-12-14 06:15 (d23b5e84b): specifications' temp folders under %TEMP%\\JAStudio.Specifications, removed by a normal run; reported on c028a178; Compze wish on 29f718370fd843beb6f62049c3508594"
 metadata:
   node_type: memory
   type: project
   originSessionId: 58bc2ae3-4907-4918-9ceb-dba35f527122
-  modified: 2026-12-14T04:50:50.146Z
+  modified: 2026-12-14T05:17:54.671Z
 ---
 
-**In flight since 2026-12-14 05:52:** the haigent `specification-temp-folders`, on Codex, in
-`C:\Dev\JAStudio.worktrees\specification-temp-folders`, address `aigent:b1dc862b005949cc84c7dc2e7bc3c197`.
+**Done 2026-12-14 06:15** by the haigent `specification-temp-folders` (Codex), on Magnus's go on topic
+c028a178cbe64dcd804b177b8e53b685: `d23b5e84b` on main, CI green, his JAStudio rebuilt; the haigent archived and its
+worktree removed at 06:25.
 
-Magnus, topic c028a178cbe64dcd804b177b8e53b685: "only one root folder in the temp folder, the rest exist under it" and
-"test runs to remove that folder unless the run crashes"; his go at 05:49. The design I put to him: one class every
-specification asks for its folder; root `%TEMP%\JAStudio.Specifications\`, a folder per test process under it; each
-specification deletes its own, the process deletes its folder on a normal end; the add-on's Python tests use pytest's
-`tmp_path`. `AnkiPackageDatabase`'s temp copy is the product and stays.
+`SpecificationFolders`, in the new sproj `JAStudio.SpecificationSupport`, hands each specification a folder under
+`%TEMP%\JAStudio.Specifications\<pid>-<guid>\`; `src/Directory.Build.targets` gives every test sproj the reference and the
+xUnit assembly fixture that deletes the process folder after its last assembly. A killed process leaves its folder. The
+add-on's test server gets its folder from its .NET caller. Not tried under NCrunch.
 
-**How to apply:** the haigent merges to main itself and reports to me. Then I check its report, run pytest in the main
-checkout if its worktree had no venv, report on c028a178, and remove its worktree from outside
-(`ClaudeTooling.exe worktree remove <worktree> --delete-branch`), since it's a Codex haigent.
+**Left:** Mp3LoudnessNormalization.Specifications now references JAStudio.SpecificationSupport; the `todo:compze:` at
+`SpecificationFolders` waits on the wish on topic 29f718370fd843beb6f62049c3508594 (Magnus's call whether it goes to
+compze-owner-rep).
