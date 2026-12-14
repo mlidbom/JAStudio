@@ -90,3 +90,5 @@ The renames, by perl over 141 files: the namespaces, `LazyBX`, `ReactiveBX`, `Co
 `ThreadingBX.TasksBX`; `Unit` is in the namespace `Compze`, which only `MediaFileIndex` needed a using for. CI green.
 
 **Tessaging 0.57.1, done 2026-12-14 20:35** (`a4ee350d7`), with Serialization.SystemTextJson 0.10.1: an exactly-once tessage an endpoint can't deserialize fails at its first try; JAStudio uses no transport. CI green.
+
+**Tessaging 0.57.2, done 2026-12-14 21:20** (`44c64cef2`), with Serialization.SystemTextJson 0.10.2: an at-least-once tommand an endpoint can't deserialize fails at its first try; JAStudio uses no transport. CI green.
