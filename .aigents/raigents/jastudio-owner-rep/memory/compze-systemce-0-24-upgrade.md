@@ -76,4 +76,6 @@ that publish exactly-once.
 **Tessaging 0.55.1, done 2026-12-14 14:20** (`5520a4ec3`), with Teventive 0.31.2 and its stores: async table writes in a
 unit of work; JAStudio's stores are files, unchanged.
 
-**Tessaging 0.56.0-alpha, skipped 2026-12-14 16:35:** compze-owner-rep announced it (delivery in batches, protocol 6, no API change for JAStudio) with 0.56.1-alpha to follow shortly; I told it I'd wait for 0.56.1's note and raise to it in one run. Waiting for that note.
+**Tessaging 0.56.1, done 2026-12-14 16:55** (`76eb4d7d4`), with Serialization.SystemTextJson 0.9.15; 0.56.0 skipped as 0.56.1 followed at once. Batches over transport protocol 6 and an outbox recovery fix: JAStudio uses no transport. CI green.
+
+**Hold on the Compze.Utilities packages, from 2026-12-14 17:04,** on compze-owner-rep's note: Utilities released a breaking rename that Compze's own packages, still built on the old Utilities, break on at run time. Keep Unit, Underscore, Threading, Threading.Interprocess, Threading.Testing, Must, xUnit, xUnitBDD, xUnitMatrix and SystemCE where they are, and don't add Compze.SystemBX; raise the Compze lines as usual. The hold ends on compze-owner-rep's word that Compze and DbPool are released on the new Utilities: then everything goes up together.
