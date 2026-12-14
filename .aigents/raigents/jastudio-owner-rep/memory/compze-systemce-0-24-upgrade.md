@@ -61,3 +61,7 @@ CompzeTeventive0017 (a nested tevent without its whole nesting) flags nothing; n
 
 **Tessaging 0.52.1, done 2026-12-12 19:20** (`1cba24be6`): a fix for endpoints served over TCP, which JAStudio's own
 code doesn't use; Serialization.SystemTextJson 0.9.5 with it. CI green.
+
+**Tessaging 0.53, done 2026-12-14 09:45** (`b311df40e`), with Teventive 0.31.1 and its stores: by the skill's new steps,
+`dotnet package list --outdated`, since C-Upgrade-CompzePackages ran a script in Compze's checkout, which the code
+standard "An fproj's checkout is private to it" now rules out. machine-manager's yes for the suite.
