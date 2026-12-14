@@ -117,7 +117,7 @@ are estimates from the counts by type, unless they say measured. Largest first:
 4. **Each field's change notifier made when it gets its first subscriber: 17.2 MB measured, 0.2 KB a sentence.** The
    JAStudio half of the first win: 717,480 `SimpleObservable<string>`s of 24 bytes, nine a sentence. Only
    `PerfectSynonyms` subscribes, to two fields of each vocab.
-5. **`VocabNoteForms`' seven lazy values per vocab: about 14 MB, not per sentence.** Each is a `LazyCE` and a delegate, 96
+5. **`VocabNoteForms`' seven lazy values per vocab: about 14 MB, not per sentence.** Each is a `LazyBX` (then `LazyCE`) and a delegate, 96
    bytes, made anew whenever the forms change: 18.8 MB. The six derived from the vocab's own forms could be one lazy
    object. The forms no other vocab owns depend on the other vocab, so they'd stay apart.
 6. **Empty collections made only when needed: about 25 MB, part of it per sentence.** Each vocab's six `WordSet`s, and its
