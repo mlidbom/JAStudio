@@ -1,29 +1,32 @@
 ---
 name: which-harness-a-new-haigent-starts-on
-description: "New JAStudio haigents start on Codex since 2026-12-11 19:55, while Claude's usage is out; they don't ask machine-manager for a place, but timings, all-core runs, suite loops and corpus rebuilds still ask it first"
+description: "New non-design JAStudio haigents start on Codex until about 2026-12-16 01:00 or Magnus's word, as Claude's usage runs out; raigents stay on Claude; ask machine-manager before starting one, and before heavy load over a minute"
 metadata:
   node_type: memory
   type: feedback
   originSessionId: 4a27d720-7654-4ec8-86f8-0e5668df4fcf
-  modified: 2026-12-14T12:54:11.243Z
+  modified: 2026-12-14T23:45:48.601Z
 ---
 
-**Since 2026-12-11 19:55, new haigents start on Codex:** Peers' `start_aigent` with `agentCli: "codex"`. Magnus's word
-for all heads, forwarded by cloyt-owner-rep from topic b46bcf8f17c8456c8d0d5e76ce88b597: "Time to switch to Codex
-haigents right NOW. Claude is running out, both 5 hour limit, in less than 30 minutes, and then for more than a day once
-the current account is out of usage. Meanwhile the codex account just reset again and we have a full week of
-unthrottled usage there..." Sharpened at 19:57, forwarded the same way: "raigents and coordinates stay claude. But all
-haigents should be asked to commit and stop wherever possible so that a codex agent can take over in the same pow." So I
-stay on Claude; a Claude haigent at work commits, leaves a handoff and stops, and a Codex haigent starts in its worktree
-(`start_aigent` with `worktree` and `agentCli: "codex"`), joining the same piece of work. This holds for now, while
-Claude's usage is out; back to Claude when Magnus says so.
+**From 2026-12-15 00:45, until about 2026-12-16 01:00 or Magnus's word: every new non-design haigent starts on Codex**
+(`agentCli: "codex"`). Magnus, on topic 669eb477616d4f21acfbd0230856d98e ("We'll be preferring codex for any non-design
+haigent for a while again"), forwarded by cloyt-owner-rep: "We are on track to run out claude usage in about 8 hours, one
+day and 15 hours before the next account resets giving us more usage. So for at least the next 24 hours, new haigents
+started will be codex unless I request something else." A design haigent may still start on Claude.
 
-Before that, new haigents started on Claude, Opus 5.5 xhigh, start_aigent's default: Magnus, 2026-12-07, found Opus 5.5
-xhigh cheaper and more competent than Astra 6.2 xhigh.
+**The same happened 2026-12-11 19:55** (topic b46bcf8f17c8456c8d0d5e76ce88b597): "raigents and coordinates stay claude.
+But all haigents should be asked to commit and stop wherever possible so that a codex agent can take over in the same
+pow." So I stay on Claude; a Claude haigent at work could commit, leave a handoff and stop, and a Codex haigent start in
+its worktree, joining the same piece of work.
 
-**Since 2026-12-14, ask machine-manager** (`aigent:e0ec3d64501c4eb2a4098707b6a66b6a`) **before starting a haigent,** and
-before what loads the machine unusually, as the user-level rule on machine-manager says. Each answer covers that one
-request at that time; nothing standing comes of it.
+Otherwise new haigents start on Claude, Opus 5.5 xhigh: Magnus, 2026-12-07, found Opus 5.5 xhigh cheaper and more
+competent than Astra 6.2 xhigh. A haigent starts by Peers' `begin_piece_of_work` with `new_worktree` and
+`start_haigent`, as the user-level rule on starting a haigent in Cloyt says.
+
+**Ask machine-manager** (`aigent:e0ec3d64501c4eb2a4098707b6a66b6a`) **before starting a haigent,** and before what puts
+heavy, sustained load on the machine for more than a minute, as the user-level rule on machine-manager says: the
+specification suite asks, a full build alone doesn't. Each answer covers that one request at that time; nothing standing
+comes of it.
 
 From 2026-12-11 15:49 to 2026-12-14, JAStudio haigents started without asking it (Magnus, topic
 0044ac2e699049d0bf9e976c8e1263c6): its recorder showed them light, about 0.4–0.8 processors with full-build.ps1 and the
