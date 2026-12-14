@@ -88,3 +88,5 @@ together, Tessaging 0.57, Teventive 0.32, Threading 0.29, Unit 0.8, Must 0.20, x
 Compze.SystemBX 0.5.0-beta and Compze.Internals.SystemCE is Compze.Internals.SystemBX 0.37.0-internal: BX marks a bux.
 The renames, by perl over 141 files: the namespaces, `LazyBX`, `ReactiveBX`, `CollectionsBX.GenericBX`, `DiagnosticsBX`,
 `ThreadingBX.TasksBX`; `Unit` is in the namespace `Compze`, which only `MediaFileIndex` needed a using for. CI green.
+
+**Tessaging 0.57.1, done 2026-12-14 20:35** (`a4ee350d7`), with Serialization.SystemTextJson 0.10.1: an exactly-once tessage an endpoint can't deserialize fails at its first try; JAStudio uses no transport. CI green.
