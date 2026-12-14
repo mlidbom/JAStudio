@@ -1,4 +1,4 @@
-- [Starting a haigent](which-harness-a-new-haigent-starts-on.md) — on Codex since 2026-12-11 19:55 while Claude's usage is out, raigents stay on Claude; ask machine-manager before starting one again since 2026-12-14, and before whole suites, timings, loops, corpus rebuilds
+- [Starting a haigent](which-harness-a-new-haigent-starts-on.md) — on Codex since 2026-12-11 19:55 while Claude's usage is out, raigents stay on Claude; ask machine-manager before starting one, and before unusual load: each answer for that request only
 - [Specification temp folders](specification-temp-folders-haigent.md) — done 2026-12-14 (d23b5e84b), reported on c028a178; no Compze wish (29f71837 closed)
 - [A worktree for each separate piece of work](a-worktree-for-each-separate-piece-of-work.md) — meaningful separate work goes on a worktree and branch of its own, not on the main checkout (Magnus, 2026-12-02)
 - [Machine load test kit](machine-load-test-kit.md) — JAStudio's part of the coordinated machine load test is in C:\Dev\machine-load-test\jastudio; its README says how to arm and report

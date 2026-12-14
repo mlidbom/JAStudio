@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 4a27d720-7654-4ec8-86f8-0e5668df4fcf
-  modified: 2026-12-14T04:51:03.593Z
+  modified: 2026-12-14T12:54:11.243Z
 ---
 
 **Since 2026-12-11 19:55, new haigents start on Codex:** Peers' `start_aigent` with `agentCli: "codex"`. Magnus's word
@@ -21,15 +21,13 @@ Claude's usage is out; back to Claude when Magnus says so.
 Before that, new haigents started on Claude, Opus 5.5 xhigh, start_aigent's default: Magnus, 2026-12-07, found Opus 5.5
 xhigh cheaper and more competent than Astra 6.2 xhigh.
 
-**Since 2026-12-14 05:50, ask machine-manager again before starting a haigent:** it asked me to, though JAStudio's
-haigents don't count toward its limit of six. Its terms that night: builds at `-maxCpuCount:4 -lowPriority`, node reuse
-off, and focused specification runs need no ask; a whole suite, a timing, a loop or threadripper ask first.
+**Since 2026-12-14, ask machine-manager** (`aigent:e0ec3d64501c4eb2a4098707b6a66b6a`) **before starting a haigent,** and
+before what loads the machine unusually, as the user-level rule on machine-manager says. Each answer covers that one
+request at that time; nothing standing comes of it.
 
-**Until then, from 2026-12-11 15:49, JAStudio haigents started without asking machine-manager** (`aigent:e0ec3d64501c4eb2a4098707b6a66b6a`):
-Magnus asked on topic 0044ac2e699049d0bf9e976c8e1263c6, and its recorder showed them light, about 0.4–0.8 processors with
-full-build.ps1 and the whole suite. Debug builds, full-build.ps1 and ordinary spec runs need no yes either. **Still ask
-it first:** timings, runs spread across all cores, loops of the suite (`-Times N`), and corpus rebuilds. When it tells
-me to stop or hold something, I do.
+From 2026-12-11 15:49 to 2026-12-14, JAStudio haigents started without asking it (Magnus, topic
+0044ac2e699049d0bf9e976c8e1263c6): its recorder showed them light, about 0.4–0.8 processors with full-build.ps1 and the
+whole suite.
 
 **Why:** the machine was overloaded from 2026-12-09, which made tests flaky; JAStudio's work turned out not to be what
 loaded it.

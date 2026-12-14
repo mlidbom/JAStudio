@@ -1,6 +1,6 @@
 ---
 name: limit-the-headless-jastudios-cores-through-the-gateway
-description: "To hold the headless JAStudio to N cores, as machine-manager asks for full rebuilds, set the affinity of your own JAStudio MCP gateway process: its build and headless JAStudio inherit it"
+description: "To hold the headless JAStudio to N cores, for a run that should use fewer, set the affinity of your own JAStudio MCP gateway process: its build and headless JAStudio inherit it"
 metadata:
   node_type: memory
   type: reference
