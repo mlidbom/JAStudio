@@ -10,8 +10,6 @@ namespace JAStudio.SpecificationSupport;
 /// Gives each specification a folder under this process's folder in <c>JAStudio.Specifications</c>. The specification deletes its own folder.<br/>
 /// As an assembly fixture, it removes anything left when the last assembly finishes, even if the runner keeps the process alive.
 /// </summary>
-//todo:compze: Compze.xUnit could give specifications disposable temporary folders with assembly-run cleanup and a root chosen by the consumer.
-//   Replace this fixture and its registration when Compze provides that lifetime.
 public sealed class SpecificationFolders : IDisposable
 {
    static readonly DirectoryInfo ProcessFolder = new(Path.Combine(Path.GetTempPath(), "JAStudio.Specifications",
