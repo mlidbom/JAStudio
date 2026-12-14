@@ -69,3 +69,6 @@ standard "An fproj's checkout is private to it" now rules out. machine-manager's
 **Tessaging 0.54, done 2026-12-14 11:30** (`6e048de52`): transport protocol 5, which JAStudio, using no Tessaging
 transport, does not feel. The skill now reads the shared feed's index (`sleet.packageindex.json`); I raised the lines with a
 script of my own and asked compze-owner-rep for a tool beside the skill.
+
+**Tessaging 0.54.1, done 2026-12-14 12:55** (`6d62b2183`), with Internals.SystemCE 0.36.1: a fix for async units of work
+that publish exactly-once.
