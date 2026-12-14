@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net.Http;
 using Compze.Must;
 using Compze.xUnitBDD;
+using JAStudio.SpecificationSupport;
 using JAStudio.TextToSpeech.Azure;
 using JAStudio.TextToSpeech.Google;
 
@@ -14,7 +15,7 @@ namespace JAStudio.TextToSpeech.Specifications.AICreatedSpecs;
 /// <summary>The settings file with the tts-providers' keys, read from a folder of its own, which the specification deletes afterwards.</summary>
 public class When_reading_the_text_to_speech_settings : IAIGeneratedSpec, IDisposable
 {
-   readonly string _folder = Directory.CreateTempSubdirectory("JAStudio_text_to_speech_settings_").FullName;
+   readonly string _folder = SpecificationFolders.Create("text-to-speech-settings").FullName;
    readonly HttpClient _http = new();
 
    string SettingsFile => Path.Combine(_folder, "text-to-speech.json");

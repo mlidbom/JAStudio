@@ -10,6 +10,7 @@ using JAStudio.Mcp.Gateway;
 using JAStudio.Mcp.Gateway.Connections;
 using JAStudio.Mcp.Gateway.Headless;
 using JAStudio.SourceCheckouts;
+using JAStudio.SpecificationSupport;
 using Microsoft.Extensions.DependencyInjection;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
@@ -26,7 +27,7 @@ public abstract class GatewaySpecification : McpServerSpecification
    /// <summary>How long a specification waits at most for the gateway to follow a change to the running JAStudios.</summary>
    static readonly TimeSpan HowLongTheGatewayIsWaitedFor = TimeSpan.FromSeconds(10);
 
-   readonly DirectoryInfo _folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"JAStudio_gateway_{Guid.NewGuid():N}"));
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("gateway");
    readonly ServiceProvider _gateway;
 
    protected GatewaySpecification()

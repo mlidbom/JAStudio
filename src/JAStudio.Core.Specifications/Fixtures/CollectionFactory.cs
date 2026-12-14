@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Concurrent;
+using System.IO;
 using Compze.Contracts;
 using Compze.DependencyInjection.Abstractions;
 using JAStudio.Core.Specifications.Anki;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 using JAStudio.Core.TaskRunners;
 using JAStudio.Core.TestUtils;
+using JAStudio.SpecificationSupport;
 
 namespace JAStudio.Core.Specifications.Fixtures;
 
@@ -53,11 +55,11 @@ public static class CollectionFactory
    /// <summary>A JAStudio of the specifications, started in folders of its own, which it owns.</summary>
    public sealed class AppScope : IDisposable
    {
-      readonly TestEnvironmentPaths _paths = new();
+      readonly DirectoryInfo _checkout = SpecificationFolders.Create("checkout");
       readonly CoreAppHost _coreAppHost;
 
       internal AppScope(NotesKept notesKept, IUIThreadDispatcher? uiThread, Action<IComponentRegistrar>? registerTheSpecificationsOwnServices) =>
-         _coreAppHost = AppBootstrapper.StartForTests(_paths, registrar =>
+         _coreAppHost = AppBootstrapper.StartForTests(new TestEnvironmentPaths(_checkout), registrar =>
          {
             TheServicesCoreDoesntKnow.RegisterIn(registrar);
             registerTheSpecificationsOwnServices?.Invoke(registrar);
@@ -72,7 +74,7 @@ public static class CollectionFactory
       public void Dispose()
       {
          _coreAppHost.Dispose();
-         _paths.Dispose();
+         SpecificationFolders.Delete(_checkout);
       }
    }
 }

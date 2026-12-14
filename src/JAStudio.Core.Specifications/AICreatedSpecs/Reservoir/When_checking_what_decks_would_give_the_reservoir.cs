@@ -5,6 +5,7 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir.Reporting;
 using JAStudio.Core.Reservoir.Sources.AnkiPackages;
+using JAStudio.SpecificationSupport;
 using Microsoft.Data.Sqlite;
 
 // ReSharper disable InconsistentNaming
@@ -19,7 +20,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Reservoir;
 /// </summary>
 public class When_checking_what_decks_would_give_the_reservoir : IAIGeneratedSpec, IDisposable
 {
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-deck-check-spec-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("deck-check");
    readonly DirectoryInfo _decksFolder;
    readonly WhatADeckGives _deck;
 

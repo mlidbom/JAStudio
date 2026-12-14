@@ -7,6 +7,7 @@ using System.Text;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir.Sources.AnkiPackages.Media;
+using JAStudio.SpecificationSupport;
 using ZstdSharp;
 
 // ReSharper disable InconsistentNaming
@@ -25,7 +26,7 @@ public class When_the_media_of_a_package_of_the_latest_format_is_read : IAIGener
    const int MediaEntryNameField = 1;
    const int MediaEntrySizeField = 2;
 
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-package-media-spec-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("package-media");
    readonly IReadOnlyList<PackagedMediaFile> _media;
 
    public When_the_media_of_a_package_of_the_latest_format_is_read()

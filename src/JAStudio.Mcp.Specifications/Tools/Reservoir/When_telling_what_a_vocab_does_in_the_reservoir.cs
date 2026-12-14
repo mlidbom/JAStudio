@@ -6,6 +6,7 @@ using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir;
 using JAStudio.Core.Reservoir.Sources;
 using JAStudio.Mcp.Tools.Reservoir;
+using JAStudio.SpecificationSupport;
 using Microsoft.Data.Sqlite;
 
 // ReSharper disable InconsistentNaming
@@ -19,7 +20,7 @@ namespace JAStudio.Mcp.Specifications.Tools.Reservoir;
 /// </summary>
 public class When_telling_what_a_vocab_does_in_the_reservoir : McpServerSpecification
 {
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-reservoir-tool-spec-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("reservoir-tool");
    readonly VocabInTheReservoir _result;
 
    public When_telling_what_a_vocab_does_in_the_reservoir()

@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text.Json;
 using JAStudio.Anki.AnkisFunctions.OverHttp;
+using JAStudio.SpecificationSupport;
 
 namespace JAStudio.Core.Specifications.AICreatedSpecs.Anki.OverHttp;
 
@@ -12,7 +13,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Anki.OverHttp;
 /// </summary>
 sealed class AnAccessFileASpecificationWrites : IDisposable
 {
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-anki-http-access-of-a-specification-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("anki-access");
 
    public AnAccessFileASpecificationWrites() => AccessFile = new AnkisHttpServerAccessFile(new FileInfo(Path.Combine(_folder.FullName, "anki-http-server-access.json")));
 

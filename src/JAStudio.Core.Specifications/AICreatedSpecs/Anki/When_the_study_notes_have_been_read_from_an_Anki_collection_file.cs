@@ -3,6 +3,7 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Specifications.Anki;
+using JAStudio.SpecificationSupport;
 
 // ReSharper disable InconsistentNaming
 
@@ -20,7 +21,7 @@ public sealed class When_the_study_notes_have_been_read_from_an_Anki_collection_
    readonly DirectoryInfo _folder;
    readonly FileInfo _collection;
 
-   public When_the_study_notes_have_been_read_from_an_Anki_collection_file() : this(Directory.CreateTempSubdirectory("jastudio-spec-")) {}
+   public When_the_study_notes_have_been_read_from_an_Anki_collection_file() : this(SpecificationFolders.Create("anki-collection")) {}
 
    When_the_study_notes_have_been_read_from_an_Anki_collection_file(DirectoryInfo folder) : base(ACopyOfTheTestCollectionIn(folder))
    {

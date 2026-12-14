@@ -18,6 +18,7 @@ using JAStudio.Core.Specifications.Fixtures;
 using JAStudio.Core.Studying;
 using JAStudio.Core.UI.Shortcuts;
 using JAStudio.Core.UI.Web;
+using JAStudio.SpecificationSupport;
 
 // ReSharper disable InconsistentNaming
 
@@ -37,7 +38,7 @@ public class When_the_Anki_add_on_asks_the_primary_JAStudio : IAsyncDisposable
    readonly CollectionFactory.AppScope _appScope = CollectionFactory.InjectCollectionWithSelectData(DataNeeded.Kanji | DataNeeded.Vocabulary);
    readonly NoteLinkOpenerThatRecordsRequests _noteLinkOpener = new();
    readonly WorkspaceTogglesThatRecordRequests _workspaceToggles = new();
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-primary-jastudio-asked-by-the-add-on-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("primary-jastudio");
    readonly PrimaryJAStudioAccessFile _accessFile;
    readonly CardServer _server;
    readonly BeingThePrimaryJAStudio _beingThePrimaryJAStudio;

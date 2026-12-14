@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net.Http;
 using Compze.Must;
 using Compze.xUnitBDD;
+using JAStudio.SpecificationSupport;
 
 // ReSharper disable InconsistentNaming
 
@@ -15,7 +16,7 @@ namespace JAStudio.TextToSpeech.Specifications.AICreatedSpecs;
 /// </summary>
 public class When_saving_the_chosen_voices : IAIGeneratedSpec, IDisposable
 {
-   readonly string _folder = Directory.CreateTempSubdirectory("JAStudio_chosen_voices_").FullName;
+   readonly string _folder = SpecificationFolders.Create("chosen-voices").FullName;
    readonly TextToSpeechSettings _readBack;
    readonly HttpClient _http = new();
 

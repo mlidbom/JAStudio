@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text.Json;
 using JAStudio.Core.Specifications.Fixtures;
+using JAStudio.SpecificationSupport;
 
 namespace JAStudio.Core.Specifications.AICreatedSpecs.Anki.OverHttp;
 
@@ -14,7 +15,7 @@ static class AnkisHttpServersForSpecifications
    static readonly PythonScriptOfTheAddOnsTests TheScriptServingTheCopies = new("jastudio_tests", "anki_http", "serving_copies_of_the_test_collection.py");
 
    /// <summary>Starts a server on a new copy of the test collection, which serves until it's disposed.</summary>
-   public static AnkiServingACopyOfTheTestCollection StartOne() => new(AnswerTo("start"));
+   public static AnkiServingACopyOfTheTestCollection StartOne() => new(SpecificationFolders.Create("anki-http"));
 
    /// <summary>The access file a JAStudio of this user reads, as the add-on names it: Python's <c>the_access_file_of_this_user</c>.</summary>
    public static FileInfo TheAccessFileOfThisUserAsTheAddOnNamesIt() => new(AnswerTo("access-file-of-this-user").GetProperty("accessFile").GetString() ?? "");

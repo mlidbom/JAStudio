@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using Compze.SystemCE;
 using JAStudio.SourceCheckouts;
+using JAStudio.SpecificationSupport;
 using Xunit;
 
 namespace Mp3LoudnessNormalization.Specifications;
@@ -33,10 +34,13 @@ sealed class Mp3GainComparison
       var media = Path.Combine(SourceCheckout.OfThisBuild.CorpusCheckout.FullName, "media");
       if(!Directory.Exists(media)) Assert.Skip($"The media layer isn't at {media}.");
 
-      var work = Path.Combine(Path.GetTempPath(), "jastudio-mp3gain-comparison");
-      if(Directory.Exists(work)) Directory.Delete(work, recursive: true);
-      Directory.CreateDirectory(work);
-      var originals = FilesFrom(media, filesPerFolder);
+      var work = SpecificationFolders.Create("mp3gain");
+      try { return Compare(mp3Gain, work.FullName, media, FilesFrom(media, filesPerFolder)); }
+      finally { work.Delete(recursive: true); }
+   }
+
+   static Mp3GainComparison Compare(string mp3Gain, string work, string media, List<string> originals)
+   {
       var copies = Enumerable.Range(0, originals.Count).Select(index => Path.Combine(work, $"f{index:D6}.mp3")).ToArray();
       for(var index = 0; index < originals.Count; index++) File.Copy(originals[index], copies[index]);
       foreach(var batch in copies.Chunk(200)) Run(mp3Gain, work, ["/r", "/c", "/s", "s", "/q", ..batch.Select(Path.GetFileName).OfType<string>()]);

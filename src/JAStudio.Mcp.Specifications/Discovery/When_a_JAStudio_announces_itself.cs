@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Mcp.Discovery;
+using JAStudio.SpecificationSupport;
 
 // ReSharper disable InconsistentNaming
 
@@ -19,7 +20,7 @@ namespace JAStudio.Mcp.Specifications.Discovery;
 /// </summary>
 public class When_a_JAStudio_announces_itself : IDisposable
 {
-   readonly DirectoryInfo _folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"JAStudio_running_jastudios_{Guid.NewGuid():N}"));
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("running-jastudios");
    readonly DirectoryInfo _registryFolder;
    readonly RunningJAStudios _runningJAStudios;
    readonly RunningJAStudio _theJAStudio;

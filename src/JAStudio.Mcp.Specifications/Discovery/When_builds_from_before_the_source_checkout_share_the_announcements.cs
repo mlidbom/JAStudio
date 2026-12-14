@@ -17,7 +17,7 @@ namespace JAStudio.Mcp.Specifications.Discovery;
 /// </summary>
 public class When_builds_from_before_the_source_checkout_share_the_announcements
 {
-   static readonly DirectoryInfo TheSourceCheckout = new(Path.Combine(Path.GetTempPath(), "a-source-checkout"));
+   static readonly DirectoryInfo TheSourceCheckout = new("a-source-checkout");
    static readonly DirectoryInfo ItsCorpusCheckout = new(Path.Combine(TheSourceCheckout.FullName, "corpus"));
    static readonly RunningJAStudios.AnnouncementsAsJson TheJson = new();
 

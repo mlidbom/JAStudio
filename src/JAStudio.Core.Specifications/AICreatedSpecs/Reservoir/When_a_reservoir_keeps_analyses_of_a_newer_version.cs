@@ -6,6 +6,7 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir;
 using JAStudio.Core.Reservoir.Analysis.Numbering;
+using JAStudio.SpecificationSupport;
 using Microsoft.Data.Sqlite;
 using static Compze.Must.MustActions;
 
@@ -21,7 +22,7 @@ public class When_a_reservoir_keeps_analyses_of_a_newer_version : IAIGeneratedSp
 {
    const int AVersionNewerThanAnyYet = 1000;
 
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-reservoir-version-spec-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("reservoir-version");
    readonly ReservoirFile _reservoir;
 
    public When_a_reservoir_keeps_analyses_of_a_newer_version()

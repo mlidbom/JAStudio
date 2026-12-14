@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
 using JAStudio.Anki.AnkisFunctions.OverHttp;
 
 namespace JAStudio.Core.Specifications.AICreatedSpecs.Anki.OverHttp;
@@ -19,11 +18,13 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Anki.OverHttp;
 sealed class AnkiServingACopyOfTheTestCollection : IDisposable
 {
    readonly int _id;
+   readonly DirectoryInfo _specificationFolder;
    bool _hasStoppedServing;
 
-   /// <param name="started">Python's answer to the command <c>start</c>.</param>
-   internal AnkiServingACopyOfTheTestCollection(JsonElement started)
+   internal AnkiServingACopyOfTheTestCollection(DirectoryInfo specificationFolder)
    {
+      _specificationFolder = specificationFolder;
+      var started = AnkisHttpServersForSpecifications.AnswerTo($"start {specificationFolder.FullName}");
       _id = started.GetProperty("id").GetInt32();
       AccessFile = new AnkisHttpServerAccessFile(new FileInfo(started.GetProperty("accessFile").GetString() ?? ""));
       Collection = new FileInfo(started.GetProperty("collection").GetString() ?? "");
@@ -59,8 +60,9 @@ sealed class AnkiServingACopyOfTheTestCollection : IDisposable
    {
       if(_hasStoppedServing) return;
 
-      _hasStoppedServing = true;
       AnkisHttpServersForSpecifications.AnswerTo($"stop {_id}");
+      _hasStoppedServing = true;
+      _specificationFolder.Delete(recursive: true);
    }
 
    public void Dispose() => StopsServing();

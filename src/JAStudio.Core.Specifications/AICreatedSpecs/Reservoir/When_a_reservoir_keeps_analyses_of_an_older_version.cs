@@ -5,6 +5,7 @@ using Compze.Contracts.Exceptions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir;
+using JAStudio.SpecificationSupport;
 using Microsoft.Data.Sqlite;
 using static Compze.Must.MustActions;
 
@@ -18,7 +19,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Reservoir;
 /// </summary>
 public class When_a_reservoir_keeps_analyses_of_an_older_version : IAIGeneratedSpec, IDisposable
 {
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-reservoir-version-spec-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("reservoir-version");
    readonly ReservoirFile _reservoir;
 
    public When_a_reservoir_keeps_analyses_of_an_older_version()
@@ -61,7 +62,7 @@ public class When_a_reservoir_keeps_analyses_of_an_older_version : IAIGeneratedS
 
    public class a_reservoir_made_now : IAIGeneratedSpec, IDisposable
    {
-      readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-reservoir-version-spec-");
+      readonly DirectoryInfo _folder = SpecificationFolders.Create("reservoir-version");
       readonly ReservoirFile _reservoir;
 
       public a_reservoir_made_now() => _reservoir = ReservoirFile.OpenOrCreate(new FileInfo(Path.Combine(_folder.FullName, "reservoir.sqlite")));

@@ -4,6 +4,7 @@ using Compze.Must;
 using Compze.SystemCE;
 using Compze.xUnitBDD;
 using JAStudio.Core.SysUtils.IO;
+using JAStudio.SpecificationSupport;
 
 // ReSharper disable InconsistentNaming
 
@@ -15,7 +16,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.SysUtils.IO;
 /// </summary>
 public class When_a_path_leads_to_a_folder_through_a_link : IAIGeneratedSpec, IDisposable
 {
-   readonly DirectoryInfo _folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"JAStudio_links_{Guid.NewGuid():N}"));
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("links");
    readonly DirectoryInfo _theSourceCheckout;
    readonly DirectoryInfo _theLinkToTheSourceCheckout;
 

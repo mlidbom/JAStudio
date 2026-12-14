@@ -11,16 +11,6 @@ public static class DirectoryInfoExtensions
    extension(DirectoryInfo @this)
    {
       /// <summary>
-      /// Deletes this folder and everything in it, read-only files included, such as the objects of a git repository in it, which<br/>
-      /// <see cref="DirectoryInfo.Delete(bool)"/> refuses to delete.
-      /// </summary>
-      public void DeleteWithEverythingInIt()
-      {
-         foreach(var file in @this.EnumerateFiles("*", SearchOption.AllDirectories)) file.Attributes = FileAttributes.Normal;
-         @this.Delete(recursive: true);
-      }
-
-      /// <summary>
       /// The folder this path leads to, with every link along it followed, such as a junction or a symbolic link: so that every path to a folder gives<br/>
       /// the same one. Through a link to a source checkout, <c>C:\Links\JAStudio</c>, its corpus checkout is <c>C:\Links\JAStudio\corpus</c>, and<br/>
       /// itself, <c>C:\Dev\JAStudio\corpus</c>.

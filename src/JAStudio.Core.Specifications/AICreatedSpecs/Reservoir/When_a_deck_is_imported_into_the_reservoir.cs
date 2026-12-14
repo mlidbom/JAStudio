@@ -13,6 +13,7 @@ using JAStudio.Core.Reservoir.Storage.Format;
 using JAStudio.Core.Reservoir.Storage.Media;
 using Microsoft.Data.Sqlite;
 using Compze.SystemCE;
+using JAStudio.SpecificationSupport;
 
 using static Compze.Must.MustActions;
 
@@ -32,7 +33,7 @@ public class When_a_deck_is_imported_into_the_reservoir : IAIGeneratedSpec, IDis
    /// <summary>The text files the import writes in the deck's folder: its companion file and its notes.</summary>
    static readonly string[] TheDecksTextFiles = ["deck.json", "notes.jsonl"];
 
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-importing-spec-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("importing");
    readonly DirectoryInfo _deckFolder;
    readonly DirectoryInfo _mediaFolder;
    readonly FileInfo _package;

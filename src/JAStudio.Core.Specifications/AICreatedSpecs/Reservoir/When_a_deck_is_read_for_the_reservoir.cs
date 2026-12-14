@@ -5,6 +5,7 @@ using System.Linq;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir.Sources.AnkiPackages;
+using JAStudio.SpecificationSupport;
 using Microsoft.Data.Sqlite;
 using ZstdSharp;
 
@@ -22,7 +23,7 @@ public abstract class When_a_deck_is_read_for_the_reservoir : IAIGeneratedSpec, 
    static readonly string[] FirstNote = ["01_0101", "[sound:show_01_0.01.mp3]", """<img src="show_01_0.01.jpg">""", "（夏目）友人帳を 寄越せ", "Hand it over!", "友人帳[ゆうじんちょう]を 寄越[よこ]せ"];
    static readonly string[] SecondNote = ["01_0102", "[sound:show_01_0.02.mp3]", """<img src="show_01_0.02.jpg">""", "いやだ、渡さない", "No way, I will not give it to you.", "いやだ、 渡[わた]さない"];
 
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-deck-spec-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("deck");
    readonly AnkiPackageDatabase _database;
    readonly AnkiDeck _deck;
 

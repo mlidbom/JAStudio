@@ -1,10 +1,10 @@
-using System;
 using System.IO;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.TaskRunners;
+using JAStudio.SpecificationSupport;
 
 // ReSharper disable InconsistentNaming
 // ReSharper disable MemberCanBeProtected.Global
@@ -13,12 +13,11 @@ namespace JAStudio.Core.Specifications.Storage.Media;
 
 public class When_building_a_MediaFileIndex : SpecificationStartingWithAnEmptyCollection
 {
-   readonly string _tempDir = Path.Combine(Path.GetTempPath(), $"JAStudio_test_{Guid.NewGuid():N}");
+   readonly string _tempDir = SpecificationFolders.Create("media").FullName;
    readonly MediaFileIndex _index;
 
    public When_building_a_MediaFileIndex()
    {
-      Directory.CreateDirectory(_tempDir);
       _index = new MediaFileIndex(_tempDir, GetService<TaskRunner>());
    }
 

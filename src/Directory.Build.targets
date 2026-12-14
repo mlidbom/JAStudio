@@ -8,4 +8,12 @@
 
    <Import Project="LongPathSupportOfEveryProgram.targets" />
    <Import Project="LongPathsOfTheMachine.targets" />
+
+   <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+      <ProjectReference Include="$(MSBuildThisFileDirectory)JAStudio.SpecificationSupport/JAStudio.SpecificationSupport.csproj" />
+      <AssemblyAttribute Include="Xunit.AssemblyFixtureAttribute">
+         <_Parameter1>JAStudio.SpecificationSupport.SpecificationFolders</_Parameter1>
+         <_Parameter1_TypeName>System.Type</_Parameter1_TypeName>
+      </AssemblyAttribute>
+   </ItemGroup>
 </Project>

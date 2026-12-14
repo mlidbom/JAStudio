@@ -4,8 +4,8 @@ script.
 
 It reads commands from standard input, a line each, and answers each with a line of JSON on standard output:
 
-    start                             starts serving a new copy of the test collection: {"id", "accessFile", "collection"}
-    stop <id>                         stops that serving, and removes its copy of the collection and its access file's folder
+    start <folder>                    starts serving a new copy in the specification's folder: {"id", "accessFile", "collection"}
+    stop <id>                         stops serving and closes the collection so the specification can remove its folder
     ankis-own-sync-starts <id>        has that server refuse calls, as while Anki's own sync is under way
     ankis-own-sync-finishes <id>      has it serve them again
     what-its-windows-were-asked-for <id>   what that Anki's windows were asked for, in order, each in words: {"askedFor"}
@@ -16,9 +16,7 @@ It ends when standard input ends, as it does when the specifications' process en
 from __future__ import annotations
 
 import json
-import shutil
 import sys
-import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, TextIO
@@ -31,28 +29,27 @@ if TYPE_CHECKING:
 @dataclass(frozen=True)
 class ServedCopy:
     """A copy of the test collection in a folder of its own, and the add-on's serving of it, whose access file is in another folder of its own."""
-    folder: Path
     access_file: Path
     anki: AnkiWithoutItsWindow
     serving: ServingJAStudio
 
     @staticmethod
-    def start() -> ServedCopy:
+    def start(folder: Path) -> ServedCopy:
         from jastudio.anki_http.serving_jastudio import ServingJAStudio
         from jastudio_tests.anki_http.anki_without_its_window import AnkiWithoutItsWindow
 
-        folder = Path(tempfile.mkdtemp(prefix="jastudio-anki-http-"))
-        access_file = Path(tempfile.mkdtemp(prefix="jastudio-anki-http-access-")) / "anki-http-server-access.json"
-        anki = AnkiWithoutItsWindow(folder)
+        if not folder.is_absolute(): raise ValueError(f"Expected the specification's absolute folder path, got {folder}.")
+        collection_folder = folder / "collection"
+        collection_folder.mkdir()
+        access_file = folder / "access" / "anki-http-server-access.json"
+        anki = AnkiWithoutItsWindow(collection_folder)
         serving = ServingJAStudio(anki, access_file)
         serving.start()
-        return ServedCopy(folder, access_file, anki, serving)
+        return ServedCopy(access_file, anki, serving)
 
     def stop(self) -> None:
         self.serving.stop()
         self.anki.close()
-        shutil.rmtree(self.folder, ignore_errors=True)
-        shutil.rmtree(self.access_file.parent, ignore_errors=True)
 
 
 class ServedCopies:
@@ -65,7 +62,7 @@ class ServedCopies:
     def answer_to(self, command: str, argument: str) -> dict[str, object]:
         if command == "start":
             self._last_id += 1
-            copy = ServedCopy.start()
+            copy = ServedCopy.start(Path(argument))
             self._by_id[self._last_id] = copy
             return {"id": self._last_id, "accessFile": str(copy.access_file), "collection": str(copy.anki.collection_path)}
         if command == "stop":

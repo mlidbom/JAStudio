@@ -7,6 +7,7 @@ using System.Text;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir.Sources.Subtitles;
+using JAStudio.SpecificationSupport;
 
 // ReSharper disable InconsistentNaming
 
@@ -18,7 +19,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Reservoir;
 /// </summary>
 public abstract class When_a_zipped_collection_of_subtitles_is_read_for_the_reservoir : IAIGeneratedSpec, IDisposable
 {
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-subtitle-collection-spec-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("subtitle-collection");
    readonly List<string> _toldOfUnreadableArchives = [];
 
    public void Dispose() => _folder.Delete(recursive: true);

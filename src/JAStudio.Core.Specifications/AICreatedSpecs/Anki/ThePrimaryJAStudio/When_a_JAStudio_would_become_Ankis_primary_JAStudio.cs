@@ -5,6 +5,7 @@ using System.Text.Json;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Anki.ThePrimaryJAStudio;
+using JAStudio.SpecificationSupport;
 
 // ReSharper disable InconsistentNaming
 
@@ -18,7 +19,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Anki.ThePrimaryJAStudio;
 public class When_a_JAStudio_would_become_Ankis_primary_JAStudio : IDisposable
 {
    const int TheCardServersPort = 54321;
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-primary-jastudio-of-a-specification-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("primary-jastudio");
    readonly PrimaryJAStudioAccessFile _accessFile;
    readonly List<BeingThePrimaryJAStudio> _eachBeingThePrimaryJAStudio = [];
 

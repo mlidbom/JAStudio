@@ -8,6 +8,7 @@
       <Project Path="src/JAStudio.Core/JAStudio.Core.csproj" />
       <Project Path="src/JAStudio.Core.Specifications/JAStudio.Core.Specifications.csproj" />
    </Folder>
+   <Project Path="src/JAStudio.SpecificationSupport/JAStudio.SpecificationSupport.csproj" />
    <Folder Name="/UI/">
       <Project Path="src/JAStudio.UI/JAStudio.UI.csproj" />
       <Project Path="src/JAStudio.UI.Specifications/JAStudio.UI.Specifications.csproj" />

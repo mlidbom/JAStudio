@@ -3,6 +3,7 @@ using System.IO;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Storage;
+using JAStudio.SpecificationSupport;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming
@@ -15,7 +16,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Storage;
 /// </summary>
 public class When_a_JAStudio_holds_its_corpus_checkout : IAIGeneratedSpec, IDisposable
 {
-   readonly DirectoryInfo _folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"JAStudio_corpus_lock_{Guid.NewGuid():N}"));
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("corpus-lock");
    protected string CorpusCheckout { get; }
    /// <summary>
    /// The first JAStudio's hold on the corpus checkout, which <see cref="Dispose"/> lets go of. A field behind <see cref="TheFirstJAStudiosHold"/>,<br/>

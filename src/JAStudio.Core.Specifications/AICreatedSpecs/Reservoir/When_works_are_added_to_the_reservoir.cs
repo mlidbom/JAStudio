@@ -5,6 +5,7 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir;
 using JAStudio.Core.Reservoir.Sources;
+using JAStudio.SpecificationSupport;
 using Microsoft.Data.Sqlite;
 
 // ReSharper disable InconsistentNaming
@@ -17,7 +18,7 @@ namespace JAStudio.Core.Specifications.AICreatedSpecs.Reservoir;
 /// </summary>
 public class When_works_are_added_to_the_reservoir : IAIGeneratedSpec, IDisposable
 {
-   readonly DirectoryInfo _folder = Directory.CreateTempSubdirectory("jastudio-reservoir-spec-");
+   readonly DirectoryInfo _folder = SpecificationFolders.Create("reservoir");
    readonly ReservoirFile _reservoir;
    readonly WorkAddedToTheReservoir _subtitlesAdded;
    readonly WorkAddedToTheReservoir _deckAdded;
