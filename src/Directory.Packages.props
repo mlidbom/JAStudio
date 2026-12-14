@@ -19,8 +19,8 @@
       <PackageVersion Include="Compze.Internals.SystemBX" Version="0.37.0-internal" />
       <PackageVersion Include="Compze.SystemBX" Version="0.5.0-beta" />
       <PackageVersion Include="Compze.Must" Version="0.20.0" />
-      <PackageVersion Include="Compze.Serialization.SystemTextJson" Version="0.10.1-alpha" />
-      <PackageVersion Include="Compze.Tessaging" Version="0.57.1-alpha" />
+      <PackageVersion Include="Compze.Serialization.SystemTextJson" Version="0.10.2-alpha" />
+      <PackageVersion Include="Compze.Tessaging" Version="0.57.2-alpha" />
       <PackageVersion Include="Compze.Teventive" Version="0.32.0-alpha" />
       <PackageVersion Include="Compze.Teventive.MemoryImageStateStore" Version="0.27.0-alpha" />
       <PackageVersion Include="Compze.Teventive.MemoryImageStateStore.MemoryPack" Version="0.6.0-alpha" />
