@@ -4,7 +4,7 @@ using System.Linq;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 using Compze.Abstractions;
 using Compze.Contracts;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Core.Note.Sentences;
 

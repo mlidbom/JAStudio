@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Unicode;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Core.Reservoir.Sources.Subtitles;
 

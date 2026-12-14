@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.LanguageServices.Parsing;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;

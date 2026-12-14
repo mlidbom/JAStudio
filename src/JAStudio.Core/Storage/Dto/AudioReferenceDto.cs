@@ -1,6 +1,6 @@
 using System;
 using System.Text.Json.Serialization;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Note.Media;
 using MemoryPack;
 

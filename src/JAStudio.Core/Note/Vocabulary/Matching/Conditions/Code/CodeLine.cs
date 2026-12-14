@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Note.ConditionTrees;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;

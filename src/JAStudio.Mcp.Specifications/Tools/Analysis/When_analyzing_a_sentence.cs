@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Must;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.xUnitBDD;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 using JAStudio.Core.Note;

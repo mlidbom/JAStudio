@@ -1,7 +1,7 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Compze.SystemCE.ReactiveCE;
+using Compze.SystemBX.ReactiveBX;
 using JAStudio.Core;
 using JAStudio.Core.Studying;
 using JAStudio.Core.TaskRunners;

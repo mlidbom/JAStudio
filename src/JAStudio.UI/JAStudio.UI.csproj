@@ -40,7 +40,7 @@
    <ItemGroup>
       <PackageReference Include="Compze.Underscore" />
       <PackageReference Include="Compze.Internals.Logging" />
-      <PackageReference Include="Compze.SystemCE" />
+      <PackageReference Include="Compze.SystemBX" />
    </ItemGroup>
 
 </Project>

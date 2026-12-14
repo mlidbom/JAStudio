@@ -1,6 +1,6 @@
 using System;
 using Avalonia.Threading;
-using Compze.SystemCE.ReactiveCE;
+using Compze.SystemBX.ReactiveBX;
 using JAStudio.Core;
 using JAStudio.Core.Importing;
 using JAStudio.UI.Views.Workspace;

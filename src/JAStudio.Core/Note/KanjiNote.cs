@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Compze.Abstractions;
 using Compze.Contracts;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
 using Compze.Teventive.Taggregates.BaseClasses;

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.DependencyInjection.Abstractions;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Sentences.ParsingCases;
 using JAStudio.Core.Note.Vocabulary;

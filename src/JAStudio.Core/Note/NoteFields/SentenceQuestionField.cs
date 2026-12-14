@@ -1,5 +1,5 @@
 using Compze.Contracts;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Note.Sentences;
 
 namespace JAStudio.Core.Note.NoteFields;

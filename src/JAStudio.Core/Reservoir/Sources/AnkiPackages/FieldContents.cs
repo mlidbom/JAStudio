@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Importing.RawNotes;
 
 namespace JAStudio.Core.Reservoir.Sources.AnkiPackages;

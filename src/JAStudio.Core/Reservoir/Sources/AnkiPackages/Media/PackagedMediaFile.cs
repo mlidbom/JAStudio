@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Core.Reservoir.Sources.AnkiPackages.Media;
 

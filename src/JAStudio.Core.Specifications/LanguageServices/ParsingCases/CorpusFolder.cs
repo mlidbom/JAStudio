@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;

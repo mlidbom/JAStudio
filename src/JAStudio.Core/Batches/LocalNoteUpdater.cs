@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Contracts;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.LanguageServices.JamdictEx;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing.PreProcessingStage;

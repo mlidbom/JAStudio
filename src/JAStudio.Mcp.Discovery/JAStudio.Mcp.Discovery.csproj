@@ -12,7 +12,7 @@
 
    <ItemGroup>
       <PackageReference Include="Compze.Threading.Interprocess" />
-      <PackageReference Include="Compze.Internals.SystemCE" />
+      <PackageReference Include="Compze.Internals.SystemBX" />
    </ItemGroup>
 
 </Project>

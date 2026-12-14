@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Mcp.Tools.Memory.Heap;
 

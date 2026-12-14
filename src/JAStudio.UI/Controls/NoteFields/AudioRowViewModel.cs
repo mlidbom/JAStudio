@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Audio;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Storage.Media;

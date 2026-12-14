@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Compze.Contracts;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates.BaseClasses;
@@ -42,12 +42,12 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
 
    readonly VocabNote _vocab;
    IReadOnlyList<EnteredForm> _enteredForms;
-   LazyCE<List<string>> _enteredFormsList;
-   LazyCE<HashSet<string>> _enteredFormsSet;
-   LazyCE<List<string>> _questionAndEnteredFormsList;
-   LazyCE<List<string>> _matchedFormsList;
-   LazyCE<HashSet<string>> _matchedFormsSet;
-   LazyCE<HashSet<string>> _ownedForms;
+   LazyBX<List<string>> _enteredFormsList;
+   LazyBX<HashSet<string>> _enteredFormsSet;
+   LazyBX<List<string>> _questionAndEnteredFormsList;
+   LazyBX<List<string>> _matchedFormsList;
+   LazyBX<HashSet<string>> _matchedFormsSet;
+   LazyBX<HashSet<string>> _ownedForms;
 
    /// <param name="vocab">The vocab they're the forms of, whose question is always one of them.</param>
    /// <param name="data">The vocab as the corpus stores it, or null for a new vocab.</param>
@@ -62,12 +62,12 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
    [MemberNotNull(nameof(_enteredFormsList), nameof(_enteredFormsSet), nameof(_questionAndEnteredFormsList), nameof(_matchedFormsList), nameof(_matchedFormsSet), nameof(_ownedForms))]
    void InvalidateCaches()
    {
-      _enteredFormsList = new LazyCE<List<string>>(() => [.. _enteredForms.Select(it => it.Text)]);
-      _enteredFormsSet = new LazyCE<HashSet<string>>(() => [.. _enteredFormsList.Value]);
-      _questionAndEnteredFormsList = new LazyCE<List<string>>(() => [_vocab.QuestionText, .. _enteredFormsList.Value]);
-      _matchedFormsList = new LazyCE<List<string>>(ComputeMatchedForms);
-      _matchedFormsSet = new LazyCE<HashSet<string>>(() => [.. _matchedFormsList.Value]);
-      _ownedForms = new LazyCE<HashSet<string>>(ComputeOwnedForms);
+      _enteredFormsList = new LazyBX<List<string>>(() => [.. _enteredForms.Select(it => it.Text)]);
+      _enteredFormsSet = new LazyBX<HashSet<string>>(() => [.. _enteredFormsList.Value]);
+      _questionAndEnteredFormsList = new LazyBX<List<string>>(() => [_vocab.QuestionText, .. _enteredFormsList.Value]);
+      _matchedFormsList = new LazyBX<List<string>>(ComputeMatchedForms);
+      _matchedFormsSet = new LazyBX<HashSet<string>>(() => [.. _matchedFormsList.Value]);
+      _ownedForms = new LazyBX<HashSet<string>>(ComputeOwnedForms);
    }
 
    List<string> ComputeMatchedForms()

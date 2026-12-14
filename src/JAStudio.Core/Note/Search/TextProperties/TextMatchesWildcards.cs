@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Text.RegularExpressions;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Core.Note.Search.TextProperties;
 

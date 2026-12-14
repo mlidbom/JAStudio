@@ -6,7 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.Threading.Tasks;
 
 namespace JAStudio.Mcp.Corpus;

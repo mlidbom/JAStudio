@@ -1,6 +1,6 @@
 using System;
 using System.Text.Json.Nodes;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
 

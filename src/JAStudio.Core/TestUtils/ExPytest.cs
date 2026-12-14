@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Core.TestUtils;
 

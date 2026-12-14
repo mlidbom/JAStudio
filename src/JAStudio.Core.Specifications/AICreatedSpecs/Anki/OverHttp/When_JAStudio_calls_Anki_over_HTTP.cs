@@ -11,7 +11,7 @@ using JAStudio.Anki.AnkisFunctions.OverHttp;
 using JAStudio.Anki.CollectionDatabase;
 using JAStudio.Core.Anki;
 using JAStudio.Core.Studying.StudyNotes;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming

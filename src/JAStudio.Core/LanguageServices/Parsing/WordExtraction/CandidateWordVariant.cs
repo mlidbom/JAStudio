@@ -10,7 +10,7 @@ namespace JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 
 public sealed class CandidateWordVariant
 {
-   readonly LazyCE<DictLookupResult> _dictLookup;
+   readonly LazyBX<DictLookupResult> _dictLookup;
    bool _completedValidityAnalysis;
    bool _isValid;
    IEnumerable<Match> _validMatches;
@@ -28,7 +28,7 @@ public sealed class CandidateWordVariant
       Form = form;
 
       var services = word.Analysis.Services;
-      _dictLookup = new LazyCE<DictLookupResult>(() => services.DictLookup.LookupWord(form));
+      _dictLookup = new LazyBX<DictLookupResult>(() => services.DictLookup.LookupWord(form));
       VocabMatches = [.. services.Vocab.WithForm(form).Select(vocab => new VocabMatch(this, vocab))];
 
       _matches = [];

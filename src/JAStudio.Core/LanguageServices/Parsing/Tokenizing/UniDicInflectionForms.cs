@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 

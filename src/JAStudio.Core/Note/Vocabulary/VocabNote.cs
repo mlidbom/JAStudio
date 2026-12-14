@@ -4,7 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Contracts;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.Teventive;
 using Compze.Teventive.Taggregates;
 using Compze.Teventive.Taggregates.BaseClasses;

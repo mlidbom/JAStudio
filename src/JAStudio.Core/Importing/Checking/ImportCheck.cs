@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Importing.RawNotes;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Media;

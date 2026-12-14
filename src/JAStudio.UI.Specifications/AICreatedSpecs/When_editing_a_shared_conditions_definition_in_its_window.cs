@@ -15,7 +15,7 @@ using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Tokens;
 using JAStudio.UI.ViewModels.Workspace.Editors;
 using JAStudio.UI.ViewModels.Workspace.Editors.Matching;
 using JAStudio.UI.ViewModels.Workspace.Navigation;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using static JAStudio.Core.Note.Vocabulary.Matching.Conditions.Words.WordConditions;
 
 // ReSharper disable InconsistentNaming

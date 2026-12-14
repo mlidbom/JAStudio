@@ -1,7 +1,7 @@
 using System;
 using Avalonia.Threading;
 using Compze.Internals.Logging;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Studying;
 using JAStudio.Core.TaskRunners;
 

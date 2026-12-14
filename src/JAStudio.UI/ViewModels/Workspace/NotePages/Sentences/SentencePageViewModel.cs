@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.Input;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core;
 using JAStudio.Core.Configuration;
 using JAStudio.Core.Note;

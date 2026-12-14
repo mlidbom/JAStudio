@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Compze.Abstractions;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.Threading;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;

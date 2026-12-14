@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.KanjiReadings;
 

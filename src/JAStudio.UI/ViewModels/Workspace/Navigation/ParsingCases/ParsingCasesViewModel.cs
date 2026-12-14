@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Abstractions;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.Threading.Tasks;
 using JAStudio.Core;
 using JAStudio.Core.Note.Collection;

@@ -4,7 +4,7 @@ using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Compze.Internals.Logging;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.UI.ViewModels;
 

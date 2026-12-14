@@ -35,7 +35,7 @@
       <PackageReference Include="Compze.DependencyInjection.Microsoft" />
       <PackageReference Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" />
       <PackageReference Include="Compze.Internals.Logging" />
-      <PackageReference Include="Compze.SystemCE" />
+      <PackageReference Include="Compze.SystemBX" />
       <PackageReference Include="Compze.Serialization.SystemTextJson" />
       <PackageReference Include="Compze.Tessaging" />
       <PackageReference Include="Compze.Teventive" />

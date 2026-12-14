@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.UI.Menus.UIAgnosticMenuStructure;
 
 namespace JAStudio.UI.Utils;

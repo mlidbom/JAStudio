@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Mcp.Discovery;
 using JAStudio.Mcp.Gateway;
 using JAStudio.Mcp.Gateway.Connections;

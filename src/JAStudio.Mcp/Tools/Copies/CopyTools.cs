@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Note.Collection;
 using ModelContextProtocol.Server;
 

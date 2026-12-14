@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using Compze.SystemCE.CollectionsCE.GenericCE;
+using Compze.SystemBX.CollectionsBX.GenericBX;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Words;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Sharing.Candidates;

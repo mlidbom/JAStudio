@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Compze;
 using Compze.Internals.Logging;
-using Compze.SystemCE;
 using Compze.Underscore;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.TaskRunners;

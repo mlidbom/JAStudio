@@ -7,7 +7,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.Threading.Tasks;
 
 namespace JAStudio.TextToSpeech.Azure;

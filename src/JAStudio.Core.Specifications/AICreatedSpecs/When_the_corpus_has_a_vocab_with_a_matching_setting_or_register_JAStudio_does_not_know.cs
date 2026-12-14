@@ -7,7 +7,7 @@ using JAStudio.Core.Note.Vocabulary.Matching;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Rules;
 using JAStudio.Core.Storage;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming

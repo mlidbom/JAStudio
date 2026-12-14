@@ -1,6 +1,6 @@
 using System.Linq;
 using Compze.Must;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.xUnitBDD;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.Checking;

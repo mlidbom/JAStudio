@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using Compze.Abstractions;
 using Compze.Must;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;

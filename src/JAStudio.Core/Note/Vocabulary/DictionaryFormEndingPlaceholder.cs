@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Core.Note.Vocabulary;
 

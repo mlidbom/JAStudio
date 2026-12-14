@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using Compze.Must;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using Compze.xUnitBDD;
 using JAStudio.Core.SysUtils.IO;
 using JAStudio.SpecificationSupport;

@@ -15,7 +15,7 @@ public class DictLookup
    internal DictLookup(JPCollection collection)
    {
       _collection = collection;
-      _dictionaryProvider = new LazyCE<DictionaryProvider>(() => DictionaryProvider.GetInstance());
+      _dictionaryProvider = new LazyBX<DictionaryProvider>(() => DictionaryProvider.GetInstance());
    }
 
    public static void ShutDownJamdict() => DictionaryProvider.ShutDown();
@@ -26,7 +26,7 @@ public class DictLookup
    /// </summary>
    public static void LoadTheDictionary() => DictionaryProvider.GetInstance();
 
-   readonly LazyCE<DictionaryProvider> _dictionaryProvider;
+   readonly LazyBX<DictionaryProvider> _dictionaryProvider;
 
    // Cache dictionaries for @cache decorator equivalent
    static readonly ConcurrentDictionary<(string, string), DictLookupResult> TryLookupWithReadingCache = new();

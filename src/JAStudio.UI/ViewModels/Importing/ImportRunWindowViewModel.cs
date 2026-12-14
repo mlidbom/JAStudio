@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Compze.SystemCE.ReactiveCE;
+using Compze.SystemBX.ReactiveBX;
 using JAStudio.Core;
 using JAStudio.Core.Importing;
 using JAStudio.Core.Importing.Checking;

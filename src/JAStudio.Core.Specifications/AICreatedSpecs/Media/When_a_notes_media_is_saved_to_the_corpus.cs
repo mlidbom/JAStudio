@@ -7,7 +7,7 @@ using JAStudio.Core.Note.Media;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using static Compze.Must.MustActions;
 
 // ReSharper disable InconsistentNaming

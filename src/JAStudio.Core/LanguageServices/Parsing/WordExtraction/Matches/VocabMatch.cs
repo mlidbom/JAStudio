@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches.Requirements;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches.StateTests;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction.Matches.StateTests.Head;

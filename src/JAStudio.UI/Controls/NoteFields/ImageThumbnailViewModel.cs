@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using CommunityToolkit.Mvvm.Input;
-using Compze.SystemCE;
+using Compze.SystemBX;
 using JAStudio.Core.Note.Media;
 using JAStudio.Core.Storage.Media;
 

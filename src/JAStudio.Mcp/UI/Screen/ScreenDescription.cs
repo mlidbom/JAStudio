@@ -3,7 +3,7 @@ using System.Text;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
-using Compze.SystemCE;
+using Compze.SystemBX;
 
 namespace JAStudio.Mcp.UI.Screen;
 
