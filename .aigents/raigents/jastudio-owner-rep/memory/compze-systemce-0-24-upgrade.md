@@ -72,3 +72,6 @@ script of my own and asked compze-owner-rep for a tool beside the skill.
 
 **Tessaging 0.54.1, done 2026-12-14 12:55** (`6d62b2183`), with Internals.SystemCE 0.36.1: a fix for async units of work
 that publish exactly-once.
+
+**Tessaging 0.55.1, done 2026-12-14 14:20** (`5520a4ec3`), with Teventive 0.31.2 and its stores: async table writes in a
+unit of work; JAStudio's stores are files, unchanged.
