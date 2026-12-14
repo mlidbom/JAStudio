@@ -237,6 +237,11 @@ decks, hundreds of GB, are to live where Magnus puts his download of the MediaFi
 - **Run as batch commands of the headless JAStudio** (`ReservoirCommands`), from a copy of its build:
   `JAStudio.HeadlessHost reservoir check-decks | fill-decks | fill-subtitles | analyze | vocab | report | working-set-sizes`, with
   `--name value` arguments.
+- **A heavy run goes to threadripper** (Magnus, 2026-12-14), as the skill `running-on-threadripper` says. JAStudio and
+  the corpus are pushed to git checkouts there, in `C:\Dev\AgentTMP\runs`, and the reservoir file is copied over with
+  scp and back again, 2 minutes each way. On 2026-12-14 it analyzed all 16.3 million sentences with UniDic in 30
+  minutes, at below-normal priority, and the report took 8 more. That report is in
+  `C:\Dev\_JAReservoir\reports\full-2026-12-14-unidic`, beside November's IPADIC one.
 - **Fetching the MediaFire folder's databases only:** MediaFire answers range requests (HTTP 206), so a deck's
   collection database is read out of its zip without the media, a few MB of a deck's hundreds. A script did it for all
   1,382 decks, into `C:\Dev\_JAReservoir\mediafire\databases` (`C:\Dev\_JAReservoir\tools\fetch_mediafire.py`); Magnus is downloading
