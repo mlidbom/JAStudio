@@ -12,4 +12,4 @@
 - [Lower case on purpose](lower-case-on-purpose-haigent.md) — done 2026-12-10 00:50 (8d40f8ae5, f3a5491ad), reported on f25532c9; what it noticed and left
 - [Keeping main's CI green](keeping-mains-ci-green.md) — Magnus made it mine 2026-12-11 (7e9b6645485844aab5bca2c464a6059c): wait-for-ci.ps1 after every push to main, fix red at once
 - [Cutting the Anki umbilical](cutting-the-anki-umbilical.md) — done 2026-12-11 (f777b7000, ef1f5d01a), topic closed; ui_show_tooltip/ui_refresh removed 2026-12-13 (1e3b16bd9)
-- [Archive the parsing-config-ui haigent?](archive-the-parsing-config-ui-haigent.md) — asked Magnus 2026-12-14 on 1f83c8abb2c340148a6acc83dd7652c2; all its work on main; waiting for his word
+- [Keep the parsing-config-ui haigent](archive-the-parsing-config-ui-haigent.md) — Magnus, 2026-12-14: not archived, its topics are his reference; don't ask again until he says
