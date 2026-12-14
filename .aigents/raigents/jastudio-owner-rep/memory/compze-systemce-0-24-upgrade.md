@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: e4e090ec-a428-4cb4-9fe7-112abcfa7ee1
-  modified: 2026-12-14T16:31:37.683Z
+  modified: 2026-12-14T17:25:19.494Z
 ---
 
 **Done 2026-12-10 00:17,** by haigent `jastudio-compze-systemce-0-24` and me: SystemCE 0.25, Serialization.SystemTextJson
@@ -82,4 +82,9 @@ unit of work; JAStudio's stores are files, unchanged.
 created while a unit of work commits observes it, which JAStudio's UI observers gain. The Utilities lines held: raised
 by hand, not with my script, which would raise them. CI green.
 
-**Hold on the Compze.Utilities packages, from 2026-12-14 17:04,** on compze-owner-rep's note: Utilities released a breaking rename that Compze's own packages, still built on the old Utilities, break on at run time. Keep Unit, Underscore, Threading, Threading.Interprocess, Threading.Testing, Must, xUnit, xUnitBDD, xUnitMatrix and SystemCE where they are, and don't add Compze.SystemBX; raise the Compze lines as usual. The hold ends on compze-owner-rep's word that Compze and DbPool are released on the new Utilities: then everything goes up together.
+**The new Utilities, done 2026-12-14 18:25** (`e74d8afbf`, rules and docs `7edb1d43a`), on compze-owner-rep's word
+that Compze and DbPool were released on them, which ended its hold on the Utilities lines (from 17:04): every line
+together, Tessaging 0.57, Teventive 0.32, Threading 0.29, Unit 0.8, Must 0.20, xUnit 0.17. Compze.SystemCE is
+Compze.SystemBX 0.5.0-beta and Compze.Internals.SystemCE is Compze.Internals.SystemBX 0.37.0-internal: BX marks a bux.
+The renames, by perl over 141 files: the namespaces, `LazyBX`, `ReactiveBX`, `CollectionsBX.GenericBX`, `DiagnosticsBX`,
+`ThreadingBX.TasksBX`; `Unit` is in the namespace `Compze`, which only `MediaFileIndex` needed a using for. CI green.
