@@ -65,3 +65,7 @@ code doesn't use; Serialization.SystemTextJson 0.9.5 with it. CI green.
 **Tessaging 0.53, done 2026-12-14 09:45** (`b311df40e`), with Teventive 0.31.1 and its stores: by the skill's new steps,
 `dotnet package list --outdated`, since C-Upgrade-CompzePackages ran a script in Compze's checkout, which the code
 standard "An fproj's checkout is private to it" now rules out. machine-manager's yes for the suite.
+
+**Tessaging 0.54, done 2026-12-14 11:30** (`6e048de52`): transport protocol 5, which JAStudio, using no Tessaging
+transport, does not feel. The skill now reads the shared feed's index (`sleet.packageindex.json`); I raised the lines with a
+script of my own and asked compze-owner-rep for a tool beside the skill.
