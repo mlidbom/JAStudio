@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: e4e090ec-a428-4cb4-9fe7-112abcfa7ee1
-  modified: 2026-12-12T18:15:49.662Z
+  modified: 2026-12-14T16:31:37.683Z
 ---
 
 **Done 2026-12-10 00:17,** by haigent `jastudio-compze-systemce-0-24` and me: SystemCE 0.25, Serialization.SystemTextJson
@@ -77,5 +77,9 @@ that publish exactly-once.
 unit of work; JAStudio's stores are files, unchanged.
 
 **Tessaging 0.56.1, done 2026-12-14 16:55** (`76eb4d7d4`), with Serialization.SystemTextJson 0.9.15; 0.56.0 skipped as 0.56.1 followed at once. Batches over transport protocol 6 and an outbox recovery fix: JAStudio uses no transport. CI green.
+
+**Tessaging 0.56.2, done 2026-12-14 17:30** (`462e55886`), with Serialization.SystemTextJson 0.9.16: a dynamic observer
+created while a unit of work commits observes it, which JAStudio's UI observers gain. The Utilities lines held: raised
+by hand, not with my script, which would raise them. CI green.
 
 **Hold on the Compze.Utilities packages, from 2026-12-14 17:04,** on compze-owner-rep's note: Utilities released a breaking rename that Compze's own packages, still built on the old Utilities, break on at run time. Keep Unit, Underscore, Threading, Threading.Interprocess, Threading.Testing, Must, xUnit, xUnitBDD, xUnitMatrix and SystemCE where they are, and don't add Compze.SystemBX; raise the Compze lines as usual. The hold ends on compze-owner-rep's word that Compze and DbPool are released on the new Utilities: then everything goes up together.
