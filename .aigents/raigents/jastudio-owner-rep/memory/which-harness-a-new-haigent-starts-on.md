@@ -5,11 +5,15 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 4a27d720-7654-4ec8-86f8-0e5668df4fcf
-  modified: 2026-12-14T23:45:48.601Z
+  modified: 2026-12-15T00:24:47.998Z
 ---
 
-**From 2026-12-15 00:45, until about 2026-12-16 01:00 or Magnus's word: every new non-design haigent starts on Codex**
-(`agentCli: "codex"`). Magnus, on topic 669eb477616d4f21acfbd0230856d98e ("We'll be preferring codex for any non-design
+**Since 2026-12-15 01:20, Magnus's setting in Cloyt picks a new haigent's harness** (Tools → Settings → Cloyt → New
+haigents start on; Codex for now), cloyt-owner-rep says: leave `agentCli` out of `begin_piece_of_work`, unless Magnus
+asked for a harness for that work. His words below ask for a design haigent on Claude, so give it `agentCli: "claude"`
+while the setting says Codex.
+
+**From 2026-12-15 00:45, until about 2026-12-16 01:00 or Magnus's word: every new non-design haigent starts on Codex.** Magnus, on topic 669eb477616d4f21acfbd0230856d98e ("We'll be preferring codex for any non-design
 haigent for a while again"), forwarded by cloyt-owner-rep: "We are on track to run out claude usage in about 8 hours, one
 day and 15 hours before the next account resets giving us more usage. So for at least the next 24 hours, new haigents
 started will be codex unless I request something else." A design haigent may still start on Claude.
