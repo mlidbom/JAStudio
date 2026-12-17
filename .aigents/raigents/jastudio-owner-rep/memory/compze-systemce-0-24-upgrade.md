@@ -94,3 +94,5 @@ The renames, by perl over 141 files: the namespaces, `LazyBX`, `ReactiveBX`, `Co
 **Tessaging 0.57.2, done 2026-12-14 21:20** (`44c64cef2`), with Serialization.SystemTextJson 0.10.2: an at-least-once tommand an endpoint can't deserialize fails at its first try; JAStudio uses no transport. CI green.
 
 **Teventive 0.32.1, done 2026-12-15 12:10** (`7ab5d724a`), with Serialization.SystemTextJson 0.10.3, MemoryImageStateStore 0.27.1 and MemoryPack 0.6.1: CompzeTeventive0017 about 100 times cheaper per compile. Hosting 0.23 (2026-12-15 07:56) needed nothing: JAStudio references no Hosting package. CI green.
+
+**Tessaging 0.60.1 and SystemBX 0.6, done 2026-12-17 05:20** (`17e47aa31`), on compze-owner-rep's notes since 2026-12-15 (Hosting 0.23 to 0.24.4, Tessaging 0.58 to 0.60.1, Serialization.SystemTextJson 0.10.7 to 0.11.1, SystemBX 0.6.0), taken in one raise: with MemoryImageStateStore.MemoryPack 0.7.0. Endpoint hand-over, a v3 same-machine registry, SQL outbox changes, unknown members skipped in received tevents: JAStudio uses no transport, registry, SQL or generated JSON context. CI green.
