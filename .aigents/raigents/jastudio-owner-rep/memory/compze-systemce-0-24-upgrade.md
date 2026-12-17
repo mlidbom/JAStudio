@@ -97,4 +97,6 @@ The renames, by perl over 141 files: the namespaces, `LazyBX`, `ReactiveBX`, `Co
 
 **Tessaging 0.60.1 and SystemBX 0.6, done 2026-12-17 05:20** (`17e47aa31`), on compze-owner-rep's notes since 2026-12-15 (Hosting 0.23 to 0.24.4, Tessaging 0.58 to 0.60.1, Serialization.SystemTextJson 0.10.7 to 0.11.1, SystemBX 0.6.0), taken in one raise: with MemoryImageStateStore.MemoryPack 0.7.0. Endpoint hand-over, a v3 same-machine registry, SQL outbox changes, unknown members skipped in received tevents: JAStudio uses no transport, registry, SQL or generated JSON context. CI green.
 
-**Waiting since 2026-12-17 21:32** for compze-owner-rep's note on the Compze release that removes `IFileSystemInMemory.LetTimePass` (JAStudio doesn't use it): raise it together with Threading and Threading.Interprocess 0.30, which are out and purely additive.
+**Tessaging 0.61 and Threading 0.30, done 2026-12-17 22:35** (`5b7b9aeac`), every line together: Teventive 0.32.2,
+MemoryImageStateStore 0.28.0. `IFileSystemInMemory.LetTimePass` is gone, and in-memory files take the container's
+TimeProvider: JAStudio uses neither. CI green.
