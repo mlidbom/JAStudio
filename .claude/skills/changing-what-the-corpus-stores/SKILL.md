@@ -3,7 +3,8 @@ name: changing-what-the-corpus-stores
 description: >-
   The process for a change to what JAStudio's corpus stores: a change to how matching or analysis works (tokenizing,
   word extraction, matching vocab to the words of sentences, a note's generated data), and a change to the corpus's
-  notes themselves, such as a fix to some notes' tags or to a vocab's match-condition. Full rebuilds before and after
+  notes themselves, such as a fix to some notes' tags or to a vocab's match-condition, and a change to the corpus's
+  format, such as a member of a note's DTO renamed, with its serialization samples. Full rebuilds before and after
   it in the headless JAStudio, an analysis of what changed, and the corpus committed with the source. Use it before
   changing any such code or any note in corpus, when a sentence that parses wrong or a word that matches the
   wrong vocab is to be fixed, and after merging a branch whose work changes what the corpus stores.
@@ -95,6 +96,24 @@ The move to Compze's System.Text.Json serializer (2026-12-01, source `fb758cdf8`
 5. **Commit, and add the commit to the corpus repository's `.git-blame-ignore-revs`,** so that `git blame` skips it.
 6. **Fast-forward Magnus's checkout with Anki closed,** and delete its `.state-store\*.load-cache` files, which the old
    code wrote. A headless start on his checkout then checks that it loads, and writes the caches anew.
+
+## A change to a note's DTO: the serialization samples
+
+The members of the notes' DTOs (`src/JAStudio.Core/Storage/Dto`) are the corpus's format.
+`JAStudio.Core.Specifications.Storage.A_note_file_an_earlier_build_wrote` keeps a file of each DTO's shape, as an earlier
+build wrote it, in `Storage/SerializationSamples`, and fails when today's build doesn't read one back with nothing lost.
+
+- **By accident,** such as a member renamed by a refactoring: undo it, or keep the stored name with
+  `[JsonPropertyName("…")]` on the property.
+- **On purpose,** a member renamed, removed or of another type: migrate the corpus, as JAStudio does today with a
+  one-time script in `dev_scripts/corpus_migrations/`, over a corpus checkout and the parsing cases' corpus
+  (`src/JAStudio.Core.Specifications/LanguageServices/ParsingCases/Corpus`), then a full rebuild. Delete the samples the
+  specification says no longer read back. Don't name a removed member with `[RemovedMembers("…")]`: the corpus no
+  longer holds it, and the store should go on refusing a file that does.
+- **A member added:** give it a value in `NoteSnapshotsWithEveryMemberHoldingAValue`, beside the specification, or no
+  sample guards it.
+- **Then run the specification:** it writes a sample of each new shape, and fails once, listing them. Commit them with
+  the change.
 
 ## In a linked worktree, on a branch
 

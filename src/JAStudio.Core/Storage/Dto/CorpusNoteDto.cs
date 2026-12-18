@@ -9,6 +9,11 @@ namespace JAStudio.Core.Storage.Dto;
 /// derive from it.
 /// </summary>
 /// <remarks>
+/// The members of the DTOs in this folder are the corpus's format: renaming one, removing one or changing its type changes what every note<br/>
+/// file must hold, so it's made only on purpose, with a migration of the corpus. The serialization samples of the notes,<br/>
+/// <c>JAStudio.Core.Specifications.Storage.A_note_file_an_earlier_build_wrote</c>, fail for such a change made by accident: see the skill<br/>
+/// <c>changing-what-the-corpus-stores</c>.<br/>
+/// <br/>
 /// MemoryPack serializes it for the memory image state store's load cache, a MemoryPack file of each class's snapshots that a load starts from<br/>
 /// (<see cref="CorpusNoteFiles"/>).
 /// </remarks>

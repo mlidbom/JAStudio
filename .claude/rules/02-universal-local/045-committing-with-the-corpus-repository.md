@@ -20,7 +20,8 @@ rebuild makes to the corpus. The skill has the process. Load it before any chang
 - matching vocab to the words of sentences (`Note/Vocabulary/Matching`, `Parsing/WordExtraction`, forms, compound
   parts);
 - what a note's `UpdateGeneratedData` computes;
-- the notes themselves, such as a fix to some notes' tags or to a vocab's match-condition.
+- the notes themselves, such as a fix to some notes' tags or to a vocab's match-condition;
+- the members of the notes' DTOs (`Storage/Dto`), which are the corpus's format.
 
 ## Who changes the corpus repository: the session in the main checkout (Magnus, 2026-11-12)
 
