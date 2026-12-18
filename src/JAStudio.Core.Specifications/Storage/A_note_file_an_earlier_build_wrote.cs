@@ -21,13 +21,8 @@ namespace JAStudio.Core.Specifications.Storage;
 /// </remarks>
 public class A_note_file_an_earlier_build_wrote
 {
-   //todo:compze: JAStudio.Core is declared stable-named only so that the check finds the classes of note it keeps, and fails for one with no
-   //   value listed: JAStudio declares no type map, as it stores no tevent or tessage, and Compze.TypeIdentifiers.TypeMapBuilder can name an
-   //   assembly only with a strategy for its type ids, the other needing a mapper JAStudio.Core doesn't have. Once
-   //   Compze.Serialization.SystemTextJson.Testing.ISerializationSamples.In can name the assemblies whose classes the stores keep apart from
-   //   their type ids, name JAStudio.Core that way.
    [XF] public void reads_back_with_nothing_lost() =>
-      ISerializationSamples.In("SerializationSamples", types => types.UseStableNameStrategyForAssemblyContaining<VocabNote>())
+      ISerializationSamples.In("SerializationSamples", [typeof(VocabNote).Assembly])
                            .Snapshot<VocabNote, VocabDto>(CorpusNoteFiles.VocabFolder, NoteSnapshotsWithEveryMemberHoldingAValue.Vocab)
                            .Snapshot<KanjiNote, KanjiDto>(CorpusNoteFiles.KanjiFolder, NoteSnapshotsWithEveryMemberHoldingAValue.Kanji)
                            .Snapshot<SentenceNote, SentenceDto>(CorpusNoteFiles.SentencesFolder, NoteSnapshotsWithEveryMemberHoldingAValue.Sentence)
