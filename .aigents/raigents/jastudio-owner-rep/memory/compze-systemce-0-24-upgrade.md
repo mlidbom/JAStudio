@@ -110,3 +110,5 @@ TimeProvider: JAStudio uses neither. CI green.
 **Tessaging 0.63.2 and Threading.Interprocess 0.32, done 2026-12-18 16:58** (`d14784b42`), with Serialization.SystemTextJson 0.11.6, 0.63.1 taken with them: process locks serve their waiters in order across processes, as the primary-instance lock and UniDic use them. CI green.
 
 **Compze 0.64.0-alpha, done 2026-12-18 17:15** (`e43f43fa4`): all 50 of Compze's packages now release at one version (Magnus's decision), so the 16 JAStudio uses from Compze's repository go together; the Utilities lines (Threading, Interprocess, Must, xUnit, SystemBX, Contracts, Underscore, Unit) keep their own. Restore first failed NU1102 on NuGet's cached lists: deleting the 16 lists fixed it.
+
+**Compze 0.65.0-alpha, done 2026-12-18 18:25** (`58a4f2cbc`): a synchronous Dispose of a container or scope refuses while it owns an async-only component or a running Tessaging engine; JAStudio disposes only through `CoreAppHost.Dispose`, the generic host's Dispose, which disposes the provider asynchronously. No NU1102 this time.
