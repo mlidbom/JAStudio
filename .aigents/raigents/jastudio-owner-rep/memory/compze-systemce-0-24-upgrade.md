@@ -100,3 +100,5 @@ The renames, by perl over 141 files: the namespaces, `LazyBX`, `ReactiveBX`, `Co
 **Tessaging 0.61 and Threading 0.30, done 2026-12-17 22:35** (`5b7b9aeac`), every line together: Teventive 0.32.2,
 MemoryImageStateStore 0.28.0. `IFileSystemInMemory.LetTimePass` is gone, and in-memory files take the container's
 TimeProvider: JAStudio uses neither. CI green.
+
+**Tessaging 0.62, done 2026-12-18 12:05** (`8908c300b`), with Serialization.SystemTextJson 0.11.3: `ExactlyOnceEndpointBuilder.PartitionTheHandlingOrderBy`, additive; JAStudio declares no endpoint. CI green.
