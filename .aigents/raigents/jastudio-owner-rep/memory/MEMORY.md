@@ -13,4 +13,4 @@
 - [Keeping main's CI green](keeping-mains-ci-green.md) — Magnus made it mine 2026-12-11 (7e9b6645485844aab5bca2c464a6059c): wait-for-ci.ps1 after every push to main, fix red at once
 - [Cutting the Anki umbilical](cutting-the-anki-umbilical.md) — done 2026-12-11 (f777b7000, ef1f5d01a), topic closed; ui_show_tooltip/ui_refresh removed 2026-12-13 (1e3b16bd9)
 - [Keep the parsing-config-ui haigent](archive-the-parsing-config-ui-haigent.md) — Magnus, 2026-12-14: not archived, its topics are his reference; don't ask again until he says
-- [Serialization samples of the notes](serialization-samples-of-the-notes-haigent.md) — haigent at work since 2026-12-18 19:56 (pow 1a2970fb), Compze's samples for the three note snapshots; waiting for its report
+- [Serialization samples of the notes](serialization-samples-of-the-notes-haigent.md) — done 2026-12-18 20:15 (6006dcd44); its Compze wish, a samples check without a type map, on topic 6508a0f9
