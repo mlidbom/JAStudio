@@ -116,3 +116,5 @@ TimeProvider: JAStudio uses neither. CI green.
 **Compze 0.66.0-alpha, done 2026-12-18 19:00:** Compze's environment variables renamed `COMPZE_...`; JAStudio names none. Nothing else changed.
 
 **Compze 0.67.0-alpha, done 2026-12-18 19:53** (`cded1b6d5`): adds the optional Compze.Serialization.SystemTextJson.Testing, which JAStudio adopts: see [[serialization-samples-of-the-notes-haigent]].
+
+**Compze 0.68.0-alpha, done 2026-12-18 21:15:** 17 lines now, Serialization.SystemTextJson.Testing among them; the samples' new `In` and member check, see [[serialization-samples-of-the-notes-haigent]].

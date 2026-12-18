@@ -1,6 +1,6 @@
 ---
 name: serialization-samples-of-the-notes-haigent
-description: "Done 2026-12-18 20:15 (6006dcd44, e3741c0dc): serialization samples of the three note snapshots; its Compze wish on topic 6508a0f9, waiting for Magnus"
+description: "Done 2026-12-18 20:15 (6006dcd44, e3741c0dc): serialization samples of the three note snapshots; its Compze wish granted in 0.68.0-alpha"
 metadata:
   type: project
 ---
@@ -14,7 +14,4 @@ by itself), my call on compze-owner-rep's note that Compze 0.67.0-alpha's sample
 **Why:** the stored DTOs declare no stored names, and the specifications' corpus is written fresh by the same build, so
 a renamed member used to pass everything and first fail on Magnus's corpus.
 
-**Open:** the Compze wish, an overload of `ISerializationSamples.In` that names the assemblies without a type map, on
-topic 6508a0f9475944a1aa4ff3b9b5e7779b (from f3036d785ce38427232745c11e2b23cd), passed to compze-owner-rep. The
-workaround, `UseStableNameStrategyForAssemblyContaining<VocabNote>()`, is marked `todo:compze:` in the specification:
-resolve it when the overload ships.
+**Its Compze wish, granted in Compze 0.68.0-alpha** (topic 6508a0f9475944a1aa4ff3b9b5e7779b, Magnus's go): `ISerializationSamples.In(folder, assemblies)` is the only `In`; JAStudio's specification names JAStudio.Core directly since 2026-12-18 21:15, the workaround and its `todo:compze:` gone.
