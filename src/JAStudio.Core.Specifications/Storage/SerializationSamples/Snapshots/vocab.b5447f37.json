@@ -1,0 +1,148 @@
+{
+  "Kind": "Snapshot",
+  "StoredAs": "vocab",
+  "WrittenAs": "JAStudio.Core.Storage.Dto.VocabDto",
+  "Stored": {
+    "Question": {
+      "Text": "食べる",
+      "Disambiguation": "verb"
+    },
+    "CorpusAnswer": "to eat",
+    "Explanation": "The everyday verb for eating.",
+    "ExplanationLong": "Used of people and animals alike.",
+    "Mnemonic": "Tabby eats.",
+    "CompoundParts": {
+      "Primary": [
+        {
+          "Text": "食",
+          "Disambiguation": "kanji"
+        }
+      ],
+      "Alternative": [
+        {
+          "Text": "べる",
+          "Disambiguation": "ending"
+        }
+      ]
+    },
+    "Readings": [
+      "たべる"
+    ],
+    "PartsOfSpeech": [
+      "ichidan verb",
+      "transitive verb"
+    ],
+    "Register": [
+      "archaic"
+    ],
+    "UsuallyWrittenInKana": true,
+    "Audio": [
+      {
+        "FileName": "taberu.mp3",
+        "IsOurs": true,
+        "IsTextToSpeech": true,
+        "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+        "VoiceGender": "male"
+      }
+    ],
+    "Forms": [
+      {
+        "Text": "喰べる",
+        "IsOwned": true
+      }
+    ],
+    "SentenceCount": 20,
+    "TechnicalNotes": "Matched by its surface.",
+    "References": "JMdict",
+    "Images": [
+      {
+        "FileName": "taberu.jpg",
+        "IsOurs": true,
+        "AltText": "A bowl of rice"
+      }
+    ],
+    "Matching": {
+      "RequiredOrForbidden": {
+        "yieldLastTokenToOverlappingCompound": "forbidden"
+      },
+      "Flags": [
+        "questionOverridesForm"
+      ],
+      "Condition": {
+        "lastToken": {
+          "fact": "endOfStatement"
+        }
+      },
+      "YieldToSurface": [
+        "食べ"
+      ]
+    },
+    "RelatedVocab": {
+      "ErgativeTwins": [
+        {
+          "Text": "食べさせる",
+          "Disambiguation": "causative"
+        }
+      ],
+      "DerivedFrom": {
+        "Text": "食う",
+        "Disambiguation": "rough"
+      },
+      "PerfectSynonyms": [
+        {
+          "Text": "食す",
+          "Disambiguation": "formal"
+        }
+      ],
+      "Synonyms": [
+        {
+          "Text": "食う",
+          "Disambiguation": "rough"
+        }
+      ],
+      "Antonyms": [
+        {
+          "Text": "飲む",
+          "Disambiguation": "drink"
+        }
+      ],
+      "ConfusedWith": [
+        {
+          "Text": "食べれる",
+          "Disambiguation": "potential"
+        }
+      ],
+      "SeeAlso": [
+        {
+          "Text": "召し上がる",
+          "Disambiguation": "honorific"
+        }
+      ]
+    },
+    "SourceData": {
+      "Answer": "to eat",
+      "Mnemonic": "Tabby eats.",
+      "ReadingMnemonic": "Ta-be-ru.",
+      "Audio": [
+        {
+          "FileName": "taberu-source.mp3",
+          "IsOurs": true,
+          "IsTextToSpeech": true,
+          "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+          "VoiceGender": "male"
+        }
+      ],
+      "Images": [
+        {
+          "FileName": "taberu-source.jpg",
+          "IsOurs": true,
+          "AltText": "A bowl of rice"
+        }
+      ]
+    },
+    "Id": "7dfc1ecb-1e3c-4ee1-a8df-6b3baaf8662e",
+    "Tags": [
+      "source::yomitan"
+    ]
+  }
+}

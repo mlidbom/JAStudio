@@ -1,0 +1,65 @@
+{
+  "Kind": "Snapshot",
+  "StoredAs": "kanji",
+  "WrittenAs": "JAStudio.Core.Storage.Dto.KanjiDto",
+  "Stored": {
+    "Kanji": "食",
+    "CorpusAnswer": "eat | food",
+    "Readings": {
+      "On": [
+        {
+          "Kana": "しょく",
+          "IsPrimary": true
+        }
+      ],
+      "Kun": [
+        {
+          "Kana": "た",
+          "IsPrimary": true
+        }
+      ],
+      "Nanori": [
+        {
+          "Kana": "け",
+          "IsPrimary": true
+        }
+      ]
+    },
+    "Radicals": [
+      "𠆢",
+      "良"
+    ],
+    "PrimaryVocab": [
+      {
+        "Text": "食べる",
+        "Disambiguation": "verb"
+      }
+    ],
+    "References": "WaniKani",
+    "Mnemonic": "Eat a good meal under a roof.",
+    "SimilarMeaning": [
+      "飠"
+    ],
+    "ConfusedWith": [
+      "良"
+    ],
+    "Images": [
+      {
+        "FileName": "shoku.jpg",
+        "IsOurs": true,
+        "AltText": "A bowl of rice"
+      }
+    ],
+    "SourceData": {
+      "Answer": "Eat, Meal",
+      "MeaningMnemonic": "The radical for eat and the kanji for eat are the same.",
+      "ReadingMnemonic": "Every bite gives you a shock.",
+      "MeaningInfo": "A second meaning: meal.",
+      "ReadingInfo": "Keep eating, keep getting shocked."
+    },
+    "Id": "8b1ba13f-7583-4610-b105-26a4ddce69c6",
+    "Tags": [
+      "source::wani::level::06"
+    ]
+  }
+}

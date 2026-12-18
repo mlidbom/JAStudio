@@ -1,0 +1,118 @@
+{
+  "Kind": "Snapshot",
+  "StoredAs": "sentences",
+  "WrittenAs": "JAStudio.Core.Storage.Dto.SentenceDto",
+  "Stored": {
+    "CorpusQuestion": "これ食べる",
+    "CorpusAnswer": "Will you eat this?",
+    "Comments": "Said holding out a snack.",
+    "Reading": "これたべる",
+    "Audio": [
+      {
+        "FileName": "kore-taberu.mp3",
+        "IsOurs": true,
+        "IsTextToSpeech": true,
+        "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+        "VoiceGender": "male"
+      }
+    ],
+    "Screenshots": [
+      {
+        "FileName": "kore-taberu.jpg",
+        "IsOurs": true,
+        "AltText": "A bowl of rice"
+      }
+    ],
+    "Configuration": {
+      "HighlightedWords": [
+        "食べる"
+      ],
+      "IncorrectMatches": [
+        {
+          "Word": "食べ",
+          "Index": 2
+        }
+      ],
+      "HiddenMatches": [
+        {
+          "Word": "る",
+          "Index": 4
+        }
+      ]
+    },
+    "ParsingResult": {
+      "Sentence": "これ食べる",
+      "ParserVersion": "text_analysis_0.1",
+      "ParsedWords": [
+        {
+          "Variant": "S",
+          "StartIndex": 2,
+          "LengthInTheSentence": 3,
+          "IsDisplayed": true,
+          "ParsedForm": "食べる",
+          "VocabId": "7dfc1ecb-1e3c-4ee1-a8df-6b3baaf8662e"
+        }
+      ]
+    },
+    "SourceName": "Natsume's Book of Friends",
+    "SourceData": {
+      "Question": "これ 食べる",
+      "Answer": "Want to eat this?",
+      "Comments": "From the subtitles.",
+      "ExternalId": "ny4-nodup_11_0.15.23.540-0.15.25.620",
+      "Audio": [
+        {
+          "FileName": "ny4-nodup_11_0.15.23.540-0.15.25.620.mp3",
+          "IsOurs": true,
+          "IsTextToSpeech": true,
+          "TextToSpeechVoice": "Azure ja-JP-DaichiNeural",
+          "VoiceGender": "male"
+        }
+      ],
+      "Screenshots": [
+        {
+          "FileName": "ny4-nodup_11_0.15.24.620.jpg",
+          "IsOurs": true,
+          "AltText": "A bowl of rice"
+        }
+      ]
+    },
+    "ParsingCase": {
+      "Name": "a verb after a pronoun displays",
+      "Why": "The pronoun must not swallow the verb.",
+      "VerdictOnTheDisplayedVocab": "verified",
+      "Expected": {
+        "ParsedWords": [
+          {
+            "Variant": "S",
+            "StartIndex": 2,
+            "IsDisplayed": true,
+            "ParsedForm": "食べる",
+            "VocabId": "7dfc1ecb-1e3c-4ee1-a8df-6b3baaf8662e"
+          }
+        ],
+        "Breakdowns": [
+          {
+            "Options": {
+              "hideAllCompounds": true
+            },
+            "DisplayedWords": [
+              {
+                "Form": "食べる",
+                "StartIndex": 2,
+                "Variant": "S",
+                "ShownAs": "食べる (たべる)",
+                "IsEmergencyDisplayed": true,
+                "VocabId": "e9f9b41a-6a88-489e-8528-a119fe90f003"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Id": "0001c5c3-558c-4e06-8fe1-cd5708e051c1",
+    "Tags": [
+      "source::anime::natsume::s4::11"
+    ]
+  }
+}

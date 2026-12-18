@@ -20,6 +20,7 @@
       <PackageVersion Include="Compze.SystemBX" Version="0.6.0-beta" />
       <PackageVersion Include="Compze.Must" Version="0.20.0" />
       <PackageVersion Include="Compze.Serialization.SystemTextJson" Version="0.67.0-alpha" />
+      <PackageVersion Include="Compze.Serialization.SystemTextJson.Testing" Version="0.67.0-alpha" />
       <PackageVersion Include="Compze.Tessaging" Version="0.67.0-alpha" />
       <PackageVersion Include="Compze.Teventive" Version="0.67.0-alpha" />
       <PackageVersion Include="Compze.Teventive.MemoryImageStateStore" Version="0.67.0-alpha" />

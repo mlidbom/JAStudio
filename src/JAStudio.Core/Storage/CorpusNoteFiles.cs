@@ -24,9 +24,12 @@ namespace JAStudio.Core.Storage;
 /// </remarks>
 public sealed class CorpusNoteFiles(DirectoryInfo corpusCheckout)
 {
-   const string VocabFolder = "vocab";
-   const string KanjiFolder = "kanji";
-   const string SentencesFolder = "sentences";
+   /// <summary>The folder of the vocab's files, and the name the store knows <see cref="VocabNote"/>'s snapshots by.</summary>
+   public const string VocabFolder = "vocab";
+   /// <summary>The folder of the kanji's files, and the name the store knows <see cref="KanjiNote"/>'s snapshots by.</summary>
+   public const string KanjiFolder = "kanji";
+   /// <summary>The folder of the sentences' files, and the name the store knows <see cref="SentenceNote"/>'s snapshots by.</summary>
+   public const string SentencesFolder = "sentences";
 
    /// <summary>The corpus checkout whose notes' files these are, such as <see cref="IEnvironmentPaths.CorpusCheckoutDir"/>.</summary>
    public DirectoryInfo CorpusCheckout { get; } = corpusCheckout;
