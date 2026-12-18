@@ -106,3 +106,5 @@ TimeProvider: JAStudio uses neither. CI green.
 **Tessaging 0.63, done 2026-12-18 14:12** (`9b4e113bd`), with Serialization.SystemTextJson 0.11.4: order per key, release 2; JAStudio declares no endpoint. CI green.
 
 **Threading 0.31, done 2026-12-18 15:45** (`71d777315`), with Threading.Interprocess 0.31.0: `IAwaitableCriticalSection.Await` and `AwaitAsync`, additive. CI green.
+
+**Tessaging 0.63.2 and Threading.Interprocess 0.32, done 2026-12-18 16:58** (`d14784b42`), with Serialization.SystemTextJson 0.11.6, 0.63.1 taken with them: process locks serve their waiters in order across processes, as the primary-instance lock and UniDic use them. CI green.
