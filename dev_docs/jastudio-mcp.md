@@ -35,9 +35,6 @@ not an occasional one, so it's built as a permanent part of JAStudio, not as thr
   any edit does. No tool edits the corpus's files directly.
 - **Every operation is a plain tool call.** A full rebuild takes about 8 seconds, so nothing needs to run in the
   background.
-- **Claude owns it** (Magnus, 2026-11-09). It's Claude's UI into JAStudio: Claude adds and changes its tools as the
-  work needs them, without asking first, tells Magnus what it added, and commits it separately. See the project rule
-  `090-claude-owns-the-jastudio-mcp-server.md`.
 
 ## Decided
 

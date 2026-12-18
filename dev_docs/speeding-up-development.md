@@ -3,9 +3,6 @@
 **Status: all four pieces of work agreed (Magnus, 2026-11-09: "We will do them both", and the other two the same day).
 1, 3 and 4 are scoped, and under way; 2 not yet.** Each starts by scoping it: what it takes, and whether it's feasible, before any code.
 
-These are the changes the collaboration rule "Build the tools the work will need again now, not later — and propose the
-big ones" asks for: changes to how JAStudio is developed, rather than to what it does.
-
 - **Ending the remaining round trips through Magnus (1 and 2).** JAStudio's MCP server (`jastudio-mcp.md`) took the
   corpus loop off Magnus: editing notes, rebuilding and analyzing now run in seconds, in the headless JAStudio, without
   him. Two round trips remain, both for the code that runs inside Anki: seeing what JAStudio shows, and getting a new
@@ -372,7 +369,7 @@ Not decided. Each starts with scoping, and the scoping decides the order.
 1. **3 and 4 together.** Changes to parsing are the most common and the riskiest work, and today the only reliable check
    of one is a full rebuild and a review of its diff. Exact specifications against the real vocab would make most of
    that check a test run, in CI too.
-2. **Driving the headless windows** (item 1's step 3): small, and the server is Claude's to change. It makes a UI bug
+2. **Driving the headless windows** (item 1's step 3): small. It makes a UI bug
    reproducible, and its fix checkable, without Magnus. *Done 2026-11-09.*
 3. **Scoping 2.** Its biggest gain, Claude seeing the UI without Anki, item 1 now gives. What remains is a new build
    reaching Magnus without a restart, and checking code that only runs inside Anki: worth it, but the biggest change of

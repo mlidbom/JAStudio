@@ -347,7 +347,7 @@ it's a second tree per vocab is open.
 ## The yardstick: measuring what the rules achieve
 
 A tool would parse every corrected sentence without its corrections, and report for each correction whether it still
-changes the result. It would be part of JAStudio's MCP server, so mine to build.
+changes the result. It would be part of JAStudio's MCP server.
 - The stale corrections show up, such as 降って's and す's.
 - For any change to the rules, the corrections it makes unnecessary can be counted. The full rebuild's diff shows the
   other sentences it changes.
