@@ -108,3 +108,5 @@ TimeProvider: JAStudio uses neither. CI green.
 **Threading 0.31, done 2026-12-18 15:45** (`71d777315`), with Threading.Interprocess 0.31.0: `IAwaitableCriticalSection.Await` and `AwaitAsync`, additive. CI green.
 
 **Tessaging 0.63.2 and Threading.Interprocess 0.32, done 2026-12-18 16:58** (`d14784b42`), with Serialization.SystemTextJson 0.11.6, 0.63.1 taken with them: process locks serve their waiters in order across processes, as the primary-instance lock and UniDic use them. CI green.
+
+**Compze 0.64.0-alpha, done 2026-12-18 17:15** (`e43f43fa4`): all 50 of Compze's packages now release at one version (Magnus's decision), so the 16 JAStudio uses from Compze's repository go together; the Utilities lines (Threading, Interprocess, Must, xUnit, SystemBX, Contracts, Underscore, Unit) keep their own. Restore first failed NU1102 on NuGet's cached lists: deleting the 16 lists fixed it.
