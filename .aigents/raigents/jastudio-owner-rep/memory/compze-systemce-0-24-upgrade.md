@@ -102,3 +102,5 @@ MemoryImageStateStore 0.28.0. `IFileSystemInMemory.LetTimePass` is gone, and in-
 TimeProvider: JAStudio uses neither. CI green.
 
 **Tessaging 0.62, done 2026-12-18 12:05** (`8908c300b`), with Serialization.SystemTextJson 0.11.3: `ExactlyOnceEndpointBuilder.PartitionTheHandlingOrderBy`, additive; JAStudio declares no endpoint. CI green.
+
+**Tessaging 0.63, done 2026-12-18 14:12** (`9b4e113bd`), with Serialization.SystemTextJson 0.11.4: order per key, release 2; JAStudio declares no endpoint. CI green.
