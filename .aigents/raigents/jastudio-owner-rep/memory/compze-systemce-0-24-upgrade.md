@@ -114,3 +114,5 @@ TimeProvider: JAStudio uses neither. CI green.
 **Compze 0.65.0-alpha, done 2026-12-18 18:25** (`58a4f2cbc`): a synchronous Dispose of a container or scope refuses while it owns an async-only component or a running Tessaging engine; JAStudio disposes only through `CoreAppHost.Dispose`, the generic host's Dispose, which disposes the provider asynchronously. No NU1102 this time.
 
 **Compze 0.66.0-alpha, done 2026-12-18 19:00:** Compze's environment variables renamed `COMPZE_...`; JAStudio names none. Nothing else changed.
+
+**Compze 0.67.0-alpha, done 2026-12-18 19:53** (`cded1b6d5`): adds the optional Compze.Serialization.SystemTextJson.Testing, which JAStudio adopts: see [[serialization-samples-of-the-notes-haigent]].
