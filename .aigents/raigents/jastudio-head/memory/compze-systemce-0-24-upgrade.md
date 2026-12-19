@@ -134,3 +134,8 @@ change. All 3,347 specifications passed, on machine-manager's yes; CI green.
 `ITypeMap` gained members (JAStudio implements none), SQL interning backends (no SQL here), and Compze.TypeIdentifiers
 no longer brings Internals.SystemBX (JAStudio references it directly). DI held at 0.69.1-alpha, still Compze's minimum.
 No code change; all 3,347 specifications passed on machine-manager's yes; CI green.
+
+**Compze 0.70.1-alpha, done 2026-12-19 16:40** (`155e17d14`), on compze-head's note: one fix, in
+Compze.Tessaging.Hosting.Testing, which JAStudio doesn't reference; the first Compze without the type identifiers,
+now ti-head's. DI held at 0.69.1-alpha and the type identifiers at 0.70.0-alpha, Compze's minimums. No code change;
+all 3,347 specifications passed on machine-manager's yes; CI green.
