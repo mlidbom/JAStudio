@@ -185,3 +185,9 @@ stayed at 0.70.1-alpha and Internals.Logging at 0.75.0-alpha, as the notice name
 holds. DI's `ComponentSetExclusivityGuard` went internal (unused here); a scope's failed async cleanup is reported at the
 container's dispose, or rethrown on the thread pool after it closes: every specification disposes JAStudio's host, and
 all 3,347 passed on machine-manager's yes. No code change; CI green.
+
+**Compze 0.78.0-alpha, done 2026-12-19 23:50** (`0d04cc564`), on compze-head's note, which ended the hold on
+Compze.UnitOfWork: it is Compze.Infrastructure's now (infra-head), at 0.78.0-alpha, same id and namespaces, so
+`NoteUnitsOfWork` needed no change; Compze.Internals.UnitOfWork comes with it. Internals.SystemBX's System.Transactions
+helpers moved to Compze.Internals.TransactionsBX: unused here. DI, TI and Internals.Logging unchanged. All 3,347
+specifications passed on machine-manager's yes. No code change; CI green.
