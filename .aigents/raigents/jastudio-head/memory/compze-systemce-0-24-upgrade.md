@@ -145,3 +145,8 @@ type identifiers 0.70.1-alpha, both now Compze's minimums, raised by hand after 
 raised). `DateTimeBX.ToUniversalTimeSafely` gone from Internals.SystemBX: JAStudio never called it. DI held at
 0.69.1-alpha; di-head's 0.69.2-alpha, a fix, may be taken once served (compze-head). machine-manager held the suite
 for load, then gave the go; all 3,347 specifications passed. No code change; CI green.
+
+**Compze 0.72.0-alpha, done 2026-12-19 18:25** (`2e14d374a`), on compze-head's note: with DI 0.69.2-alpha, now
+Compze's minimum, all six DI packages at one version from now on; fixes only. The restore failed NU1102 on NuGet's
+cached lists again: `rm -f "$LOCALAPPDATA"/NuGet/v3-cache/*nuget.deskmancer.com*/list_compze.*` (110 files) fixed it.
+TI held at 0.70.1-alpha. All 3,347 specifications passed on machine-manager's yes. No code change; CI green.
