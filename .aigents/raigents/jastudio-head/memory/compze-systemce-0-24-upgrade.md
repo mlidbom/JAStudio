@@ -150,3 +150,9 @@ for load, then gave the go; all 3,347 specifications passed. No code change; CI 
 Compze's minimum, all six DI packages at one version from now on; fixes only. The restore failed NU1102 on NuGet's
 cached lists again: `rm -f "$LOCALAPPDATA"/NuGet/v3-cache/*nuget.deskmancer.com*/list_compze.*` (110 files) fixed it.
 TI held at 0.70.1-alpha. All 3,347 specifications passed on machine-manager's yes. No code change; CI green.
+
+**Compze 0.73.0-alpha, done 2026-12-19 18:55** (`a1c111a18`), on compze-head's note: Compze.Sql's last release from
+Compze, before it moves to the new fproj Compze.Internals. `IConfigurationParameterProvider` and some transaction types
+of Internals.SystemBX removed: JAStudio uses none. DI and TI held, Compze's minimums unchanged. I deleted the cached
+lists before restoring this time, and the restore was clean. All 3,347 specifications passed on machine-manager's yes.
+No code change; CI green.
