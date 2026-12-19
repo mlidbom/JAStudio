@@ -1,6 +1,6 @@
 ---
 name: heads-of-the-compze-fprojs
-description: "Since 2026-12-19 each Compze.* fproj but Compze has a head: Utilities (Threading, Must, SystemBX, xUnit...) to utilities-head, DbPool, FlexRef, ISR; wishes, bugs and release news go through them"
+description: "Since 2026-12-19 each Compze.* fproj but Compze has a head: Utilities (Must, SystemBX, xUnit...) to utilities-head, Threading to threading-head, DbPool, FlexRef, ISR; wishes, bugs and release news go through them"
 metadata:
   node_type: memory
   type: reference
@@ -12,8 +12,9 @@ metadata:
 the consumers' owners:
 
 - **Compze.Utilities:** `utilities-head`, `aigent:480e78cd0b1980db811dd6a21d9fa787`. It covers Contracts, Unit,
-  Underscore, SystemBX, Must, xUnit, xUnitBDD, xUnitMatrix, Threading, Threading.Interprocess and Threading.Testing,
-  which JAStudio uses most of.
+  Underscore, SystemBX, Must, xUnit, xUnitBDD and xUnitMatrix, which JAStudio uses most of.
+- **Compze.Threading** (mlidbom/Compze.Threading, out of Utilities later on 2026-12-19): `threading-head`,
+  `aigent:ffd86bb903f984bbbbd1b6639334b1d2`. It covers Threading, Threading.Interprocess and Threading.Testing.
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
@@ -22,7 +23,7 @@ the consumers' owners:
 
 - **A wish or a bug** for one of those packages goes to its head. Compze itself still goes to compze-owner-rep:
   Tessaging, Teventive, Hosting, the serializers, the samples package and the rest of mlidbom/Compze, with its releases.
-- **Release news** of the Utilities lines now comes from utilities-head.
+- **Release news** of the Utilities lines comes from utilities-head, of the Threading lines from threading-head.
 - **Before a breaking Utilities release,** utilities-head tells me to hold those lines until Compze is released on it.
 
 Related: [[compze-systemce-0-24-upgrade]].

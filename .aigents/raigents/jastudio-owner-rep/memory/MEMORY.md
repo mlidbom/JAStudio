@@ -14,4 +14,4 @@
 - [Cutting the Anki umbilical](cutting-the-anki-umbilical.md) — done 2026-12-11 (f777b7000, ef1f5d01a), topic closed; ui_show_tooltip/ui_refresh removed 2026-12-13 (1e3b16bd9)
 - [Keep the parsing-config-ui haigent](archive-the-parsing-config-ui-haigent.md) — Magnus, 2026-12-14: not archived, its topics are his reference; don't ask again until he says
 - [Serialization samples of the notes](serialization-samples-of-the-notes-haigent.md) — done 2026-12-18 20:15 (6006dcd44); its Compze wish granted in 0.68.0-alpha, workaround gone
-- [Heads of the Compze.* fprojs](heads-of-the-compze-fprojs.md) — since 2026-12-19: Utilities (Threading, Must, SystemBX, xUnit) to utilities-head, DbPool, FlexRef, ISR have heads; Compze itself stays compze-owner-rep's
+- [Heads of the Compze.* fprojs](heads-of-the-compze-fprojs.md) — since 2026-12-19: Utilities (Must, SystemBX, xUnit) to utilities-head, Threading to threading-head, DbPool, FlexRef, ISR have heads; Compze itself stays compze-owner-rep's
