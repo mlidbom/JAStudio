@@ -1,0 +1,28 @@
+---
+name: heads-of-the-compze-fprojs
+description: "Since 2026-12-19 each Compze.* fproj but Compze has a head: Utilities (Threading, Must, SystemBX, xUnit...) to utilities-head, DbPool, FlexRef, ISR; wishes, bugs and release news go through them"
+metadata:
+  node_type: memory
+  type: reference
+  originSessionId: baa7267d-c2a0-45c0-b4a9-ca5db11ff49f
+  modified: 2026-12-19T07:24:09.617Z
+---
+
+**Since 2026-12-19 (Magnus), the Compze.* fprojs other than Compze have heads of their own,** compze-owner-rep told
+the consumers' owners:
+
+- **Compze.Utilities:** `utilities-head`, `aigent:480e78cd0b1980db811dd6a21d9fa787`. It covers Contracts, Unit,
+  Underscore, SystemBX, Must, xUnit, xUnitBDD, xUnitMatrix, Threading, Threading.Interprocess and Threading.Testing,
+  which JAStudio uses most of.
+- **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
+- **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
+- **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
+
+**How to apply:**
+
+- **A wish or a bug** for one of those packages goes to its head. Compze itself still goes to compze-owner-rep:
+  Tessaging, Teventive, Hosting, the serializers, the samples package and the rest of mlidbom/Compze, with its releases.
+- **Release news** of the Utilities lines now comes from utilities-head.
+- **Before a breaking Utilities release,** utilities-head tells me to hold those lines until Compze is released on it.
+
+Related: [[compze-systemce-0-24-upgrade]].
