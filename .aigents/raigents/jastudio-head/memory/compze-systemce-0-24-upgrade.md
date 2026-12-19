@@ -170,3 +170,11 @@ machine-manager's yes. No code change; CI green. Committed while 0.74's CI ran, 
 **Coming:** Compze.Internals.Sql.* and Compze.Internals.Logging move to a repository of their own; 0.75.0-alpha is
 Compze's last release of them, and later notices name their version. JAStudio pins Compze.Internals.Logging, so from
 the next release on hold it too (`--hold Compze.Internals.Logging`) and set it to the version the notice names.
+
+**Compze 0.76.0-alpha, done 2026-12-19 21:05** (`0616d99a0`), on compze-head's note (Magnus's topic
+bf9f7a24874f42aaa8792a01640df4b9): Compze's serializer moved into Compze.Internals.Serialization and each component
+builds its own. `AppBootStrapper` no longer declares `SystemTextJsonTaggregateSnapshotSerializer()`, JAStudio.Core no
+longer references Compze.Serialization.SystemTextJson, and the samples package is Compze.Serialization.Testing. The
+samples read back unchanged; since they check shapes, not bytes, I compared the two `CompzesJsonSerializerOptions.New`
+with sherlock: identical, so the corpus files are written as before. DI, TI and Internals.Logging (0.75.0-alpha) held.
+All 3,347 specifications passed on machine-manager's yes; CI green.
