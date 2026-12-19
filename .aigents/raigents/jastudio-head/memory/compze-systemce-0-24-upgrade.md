@@ -71,8 +71,9 @@ transport, does not feel. The skill now reads the shared feed's index (`sleet.pa
 script of my own and asked compze-owner-rep for a tool beside the skill. The script is
 `C:/Dev/JAStudio/.aigents/raigents/jastudio-head/raigent_state/raise-compze-lines.py` (since 2026-12-19; it lived only in
 my temp folder before): `venv/Scripts/python.exe <script> <the feed's index json> src/Directory.Packages.props
---hold Compze.DependencyInjection --hold Compze.TypeIdentifiers`. `--hold <prefix>` keeps the lines whose package id
-starts so: DI and the type identifiers go to the version the Compze release names, see [[heads-of-the-compze-fprojs]].
+--hold Compze.DependencyInjection --hold Compze.TypeIdentifiers --hold Compze.Internals.Logging`. `--hold <prefix>` keeps
+the lines whose package id starts so: DI, the type identifiers and the logger go to the version the Compze release
+names, see [[heads-of-the-compze-fprojs]].
 
 **Tessaging 0.54.1, done 2026-12-14 12:55** (`6d62b2183`), with Internals.SystemCE 0.36.1: a fix for async units of work
 that publish exactly-once.
@@ -156,3 +157,16 @@ Compze, before it moves to the new fproj Compze.Internals. `IConfigurationParame
 of Internals.SystemBX removed: JAStudio uses none. DI and TI held, Compze's minimums unchanged. I deleted the cached
 lists before restoring this time, and the restore was clean. All 3,347 specifications passed on machine-manager's yes.
 No code change; CI green.
+
+**Compze 0.74.0-alpha, done 2026-12-19 19:15** (`0e8a30690`), on compze-head's note: the last release from Compze of
+the SQL plumbing and of Compze.Internals.Logging, before both move to Compze.Internals. `SqlWarnings` and
+`CompzeLogger.WarningWriterFor` removed: JAStudio uses neither. DI and TI held. All 3,347 specifications passed on
+machine-manager's yes. No code change; CI green.
+
+**Compze 0.75.0-alpha, done 2026-12-19 19:30** (`569253740`), on compze-head's note: a unit of work refuses to start
+inside an existing ambient transaction, throwing `InvalidOperationException`; JAStudio starts them only in
+`NoteUnitsOfWork`, which already asserts there is none. DI and TI held. All 3,347 specifications passed on
+machine-manager's yes. No code change; CI green. Committed while 0.74's CI ran, pushed after it went green.
+**Coming:** Compze.Internals.Sql.* and Compze.Internals.Logging move to a repository of their own; 0.75.0-alpha is
+Compze's last release of them, and later notices name their version. JAStudio pins Compze.Internals.Logging, so from
+the next release on hold it too (`--hold Compze.Internals.Logging`) and set it to the version the notice names.

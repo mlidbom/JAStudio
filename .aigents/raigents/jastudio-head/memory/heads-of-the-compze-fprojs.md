@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: baa7267d-c2a0-45c0-b4a9-ca5db11ff49f
-  modified: 2026-12-19T15:10:32.060Z
+  modified: 2026-12-19T18:32:11.003Z
 ---
 
 **Since 2026-12-19 (Magnus), the Compze.* fprojs other than Compze have heads of their own,** compze-owner-rep told
@@ -34,6 +34,11 @@ the consumers' owners:
   whether each breaks anything, and holds a breaking one until Compze's move to it is ready. I asked it (16:10) for how
   to move past each break, and run-time changes, such as how a type identifier is written, listed apart; no notice for a
   release without a code change.
+- **Compze.Internals** (mlidbom/Compze.Internals, its own head since 2026-12-19, after Compze 0.75.0-alpha):
+  `internals-head`, `aigent:160098c1de988247823d75655d00a109`. It owns Compze.Internals.Logging, which JAStudio pins,
+  and the SQL packages; a bug or a wish about the logger goes to it. **Taken as DI is:** at each Compze upgrade,
+  `--hold Compze.Internals.Logging`, and set it to the version the Compze notice names. internals-head tells me before
+  its releases.
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
