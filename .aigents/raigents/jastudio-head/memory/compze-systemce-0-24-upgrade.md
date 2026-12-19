@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: e4e090ec-a428-4cb4-9fe7-112abcfa7ee1
-  modified: 2026-12-14T17:25:19.494Z
+  modified: 2026-12-19T12:23:29.234Z
 ---
 
 **Done 2026-12-10 00:17,** by haigent `jastudio-compze-systemce-0-24` and me: SystemCE 0.25, Serialization.SystemTextJson
@@ -68,7 +68,9 @@ standard "An fproj's checkout is private to it" now rules out. machine-manager's
 
 **Tessaging 0.54, done 2026-12-14 11:30** (`6e048de52`): transport protocol 5, which JAStudio, using no Tessaging
 transport, does not feel. The skill now reads the shared feed's index (`sleet.packageindex.json`); I raised the lines with a
-script of my own and asked compze-owner-rep for a tool beside the skill.
+script of my own and asked compze-owner-rep for a tool beside the skill. The script is
+`C:/Dev/JAStudio/.aigents/raigents/jastudio-head/raigent_state/raise-compze-lines.py` (since 2026-12-19; it lived only in
+my temp folder before): `venv/Scripts/python.exe <script> <the feed's index json> src/Directory.Packages.props`.
 
 **Tessaging 0.54.1, done 2026-12-14 12:55** (`6d62b2183`), with Internals.SystemCE 0.36.1: a fix for async units of work
 that publish exactly-once.
