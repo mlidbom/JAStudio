@@ -44,6 +44,7 @@
       <PackageReference Include="Compze.Threading" />
       <PackageReference Include="Compze.Threading.Interprocess" />
       <PackageReference Include="Compze.Underscore" />
+      <PackageReference Include="Compze.UnitOfWork" />
    </ItemGroup>
 
 </Project>

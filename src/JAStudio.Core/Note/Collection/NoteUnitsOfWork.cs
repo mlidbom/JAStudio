@@ -6,6 +6,7 @@ using Compze.Contracts.Exceptions;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Teventive.TaggregateStores;
+using Compze.UnitOfWork;
 using JAStudio.Core.SysUtils;
 
 namespace JAStudio.Core.Note.Collection;

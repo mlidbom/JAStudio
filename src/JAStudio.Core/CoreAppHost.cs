@@ -3,6 +3,7 @@ using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Microsoft;
 using Compze.DependencyInjection.Microsoft.Extensions.Hosting;
+using Compze.Tessaging.Engine;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -27,6 +28,7 @@ public sealed class CoreAppHost : IDisposable
    internal static CoreAppHost StartedWith(MicrosoftContainerBuilder services)
    {
       var host = Host.CreateDefaultBuilder()
+                     .ConfigureServices(it => it.AddHostedService(provider => new StoppingTheTessagingEngine(provider.GetRequiredService<ILocalTessagingEngine>())))
                      .UseServiceProviderFactory(new MicrosoftServiceProviderFactory(services))
                      .Build();
       //bug: a start that fails leaves the host undisposed, with the container and what its services hold, such as the memory image state
@@ -44,8 +46,8 @@ public sealed class CoreAppHost : IDisposable
 
    /// <summary>
    /// Stops JAStudio: first its <see cref="Core.CoreApp"/>, which waits for the background tasks, whose units of work publish their tevents<br/>
-   /// through the tessaging engine; then the host, whose disposal disposes the container, which stops the engine first, once each tevent left<br/>
-   /// has been observed, and then disposes the services.
+   /// through the tessaging engine; then the host, which stops the engine once each tevent left has been observed<br/>
+   /// (<see cref="StoppingTheTessagingEngine"/>); then the host's disposal, which disposes the container and its services.
    /// </summary>
    public void Dispose()
    {
