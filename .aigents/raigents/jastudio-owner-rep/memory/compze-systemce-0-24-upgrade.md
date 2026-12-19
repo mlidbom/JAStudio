@@ -118,3 +118,5 @@ TimeProvider: JAStudio uses neither. CI green.
 **Compze 0.67.0-alpha, done 2026-12-18 19:53** (`cded1b6d5`): adds the optional Compze.Serialization.SystemTextJson.Testing, which JAStudio adopts: see [[serialization-samples-of-the-notes-haigent]].
 
 **Compze 0.68.0-alpha, done 2026-12-18 21:15:** 17 lines now, Serialization.SystemTextJson.Testing among them; the samples' new `In` and member check, see [[serialization-samples-of-the-notes-haigent]].
+
+**Compze 0.69.0-alpha, done 2026-12-19 13:05** (`fe9ab90de`): a container's dispose no longer stops the tessaging engine and throws while it runs, so `JAStudio.Core.StoppingTheTessagingEngine`, a hosted service of CoreAppHost's host, stops it; Compze.UnitOfWork is the 18th line. My wish to have Compze's host integration do it was declined: [[an-application-owns-its-shutdown]] in the fproj's memory.
