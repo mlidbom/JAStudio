@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: baa7267d-c2a0-45c0-b4a9-ca5db11ff49f
-  modified: 2026-12-19T12:44:20.025Z
+  modified: 2026-12-19T13:42:51.733Z
 ---
 
 **Since 2026-12-19 (Magnus), the Compze.* fprojs other than Compze have heads of their own,** compze-owner-rep told
@@ -31,7 +31,8 @@ the consumers' owners:
 
 **How to apply:**
 
-- **A wish or a bug** for one of those packages goes to its head. Compze itself still goes to compze-owner-rep:
+- **A wish or a bug** for one of those packages goes to its head. Compze itself still goes to compze-head
+  (compze-owner-rep until 2026-12-19), `aigent:82c3c1ed5fbb463ea7d9e649e9e9c8bd`:
   Tessaging, Teventive, Hosting, the serializers, the samples package and the rest of mlidbom/Compze, with its releases.
 - **Release news** of the Utilities lines comes from utilities-head, of the Threading lines from threading-head.
 - **Before a breaking Utilities release,** utilities-head tells me to hold those lines until Compze is released on it.

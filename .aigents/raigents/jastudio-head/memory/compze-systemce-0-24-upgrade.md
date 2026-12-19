@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: e4e090ec-a428-4cb4-9fe7-112abcfa7ee1
-  modified: 2026-12-19T12:44:22.100Z
+  modified: 2026-12-19T13:42:54.489Z
 ---
 
 **Done 2026-12-10 00:17,** by haigent `jastudio-compze-systemce-0-24` and me: SystemCE 0.25, Serialization.SystemTextJson
@@ -124,3 +124,8 @@ TimeProvider: JAStudio uses neither. CI green.
 **Compze 0.68.0-alpha, done 2026-12-18 21:15:** 17 lines now, Serialization.SystemTextJson.Testing among them; the samples' new `In` and member check, see [[serialization-samples-of-the-notes-haigent]].
 
 **Compze 0.69.0-alpha, done 2026-12-19 13:05** (`fe9ab90de`): a container's dispose no longer stops the tessaging engine and throws while it runs, so `JAStudio.Core.StoppingTheTessagingEngine`, a hosted service of CoreAppHost's host, stops it; Compze.UnitOfWork is the 18th line. My wish to have Compze's host integration do it was declined: [[an-application-owns-its-shutdown]] in the fproj's memory.
+
+**Compze 0.69.1-alpha, done 2026-12-19 14:45** (`38a77cbdc`), on compze-head's note (compze-owner-rep until then):
+Compze no longer releases Compze.DependencyInjection*, and requires DI 0.69.1-alpha at a minimum, so the four DI lines
+went to 0.69.1-alpha with it (the script's `--hold`, then by hand). Its fix is for SQL Server cancellation; no code
+change. All 3,347 specifications passed, on machine-manager's yes; CI green.
