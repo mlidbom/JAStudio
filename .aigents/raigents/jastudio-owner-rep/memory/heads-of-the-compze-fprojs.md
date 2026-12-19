@@ -1,6 +1,6 @@
 ---
 name: heads-of-the-compze-fprojs
-description: "Since 2026-12-19 each Compze.* fproj but Compze has a head: Utilities (Must, SystemBX, xUnit...) to utilities-head, Threading to threading-head, DbPool, FlexRef, ISR; wishes, bugs and release news go through them"
+description: "Since 2026-12-19 each Compze.* fproj but Compze has a head: Utilities (Must, SystemBX, xUnit...) to utilities-head, Threading to threading-head, DependencyInjection to di-head, DbPool, FlexRef, ISR; wishes, bugs and release news go through them"
 metadata:
   node_type: memory
   type: reference
@@ -15,6 +15,10 @@ the consumers' owners:
   Underscore, SystemBX, Must, xUnit, xUnitBDD and xUnitMatrix, which JAStudio uses most of.
 - **Compze.Threading** (mlidbom/Compze.Threading, out of Utilities later on 2026-12-19): `threading-head`,
   `aigent:ffd86bb903f984bbbbd1b6639334b1d2`. It covers Threading, Threading.Interprocess and Threading.Testing.
+- **Compze.DependencyInjection** (left Compze at 0.69.0-alpha, 2026-12-19): `di-head`,
+  `aigent:88b48016ecd681ef86052ea97d03c8a5`. It covers DependencyInjection, .Autofac, .Microsoft, .Extensions.Hosting and
+  the two hosting adapters, four of which JAStudio references; they now version apart from Compze's one version.
+  Compze.UnitOfWork stays in Compze.
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
