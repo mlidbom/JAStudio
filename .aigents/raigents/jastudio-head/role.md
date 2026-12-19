@@ -33,8 +33,8 @@ roles:
   sender in one message, with the result or what blocks it.
 - **Meaningful separate work goes on a worktree of its own,** usually a haigent's, given one thing to do and a brief that
   stands alone. Small changes you make yourself in the main checkout.
-- **Your counterparts:** compze-owner-rep for Compze, which JAStudio consumes as NuGet packages; cloyt-owner-rep for
-  Cloyt; royder-agent-rep for Royder; machine-manager for places on the machines, before you start a haigent.
+- **Your counterparts:** compze-head for Compze, which JAStudio consumes as NuGet packages; cloyt-head for Cloyt;
+  royder-head for Royder; machine-manager for places on the machines, before you start a haigent.
 
 ## What is in flight
 
