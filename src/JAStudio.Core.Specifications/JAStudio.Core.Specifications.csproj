@@ -40,7 +40,7 @@
       <PackageReference Include="Compze.DependencyInjection.Microsoft" />
       <PackageReference Include="Compze.Internals.SystemBX" />
       <PackageReference Include="Compze.SystemBX" />
-      <PackageReference Include="Compze.Serialization.SystemTextJson.Testing" />
+      <PackageReference Include="Compze.Serialization.Testing" />
    </ItemGroup>
 
 </Project>

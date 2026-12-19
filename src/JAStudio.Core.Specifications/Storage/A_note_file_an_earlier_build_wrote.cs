@@ -1,4 +1,4 @@
-using Compze.Serialization.SystemTextJson.Testing;
+using Compze.Serialization.Testing;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;

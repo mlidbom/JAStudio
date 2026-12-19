@@ -5,7 +5,6 @@ using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Microsoft;
 using Compze.DependencyInjection.Microsoft.Extensions.Hosting;
-using Compze.Serialization.SystemTextJson.Wiring;
 using Compze.Tessaging.Engine.Wiring;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive.MemoryImageStateStore;
@@ -150,7 +149,6 @@ public static class AppBootstrapper
    static void ComposeTheMemoryImageStateStoreOfTheNotes(IComponentRegistrar registrar, IEnvironmentSpecificDependenciesRegistrar environment)
    {
       registrar.Register(Singleton.For<CorpusNoteFiles>().CreatedBy((IEnvironmentPaths paths) => new CorpusNoteFiles(new DirectoryInfo(paths.CorpusCheckoutDir))));
-      registrar.SystemTextJsonTaggregateSnapshotSerializer();
       registrar.MemoryImageStateStore(store =>
       {
          environment.DeclareWhereTheNotesAreKept(store);
