@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: baa7267d-c2a0-45c0-b4a9-ca5db11ff49f
-  modified: 2026-12-19T21:40:20.788Z
+  modified: 2026-12-19T22:14:37.387Z
 ---
 
 **Since 2026-12-19 (Magnus), the Compze.* fprojs other than Compze have heads of their own,** compze-owner-rep told
@@ -37,9 +37,11 @@ the consumers' owners:
 - **Compze.Infrastructure** (mlidbom/Compze.Infrastructure, its own head since 2026-12-19, after Compze 0.75.0-alpha;
   the fproj Compze.Internals until the evening of 2026-12-19, its head internals-head until then): `infra-head`,
   `aigent:160098c1de988247823d75655d00a109`. It owns Compze.Internals.Logging, which JAStudio pins, and the SQL
-  packages; package ids are unchanged by the rename. A bug or a wish about the logger goes to it. **Taken as DI is:** at
-  each Compze upgrade, `--hold Compze.Internals.Logging`, and set it to the version the Compze notice names. infra-head
-  tells me before its releases.
+  packages; package ids are unchanged by the rename. Since 0.78.0-alpha (2026-12-19 23:14) it also owns
+  Compze.UnitOfWork, which JAStudio.Core references. A bug or a wish about the logger or units of work goes to it.
+  **Taken as DI is:** at each Compze upgrade, `--hold Compze.Internals.Logging --hold Compze.UnitOfWork`, and set them
+  to the versions the Compze notice names. Compze 0.77.0-alpha fails at run time with UnitOfWork 0.78.0-alpha, so never
+  take a UnitOfWork release before a Compze notice names it. infra-head tells me before its releases.
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
