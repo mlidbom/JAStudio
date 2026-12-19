@@ -71,8 +71,8 @@ transport, does not feel. The skill now reads the shared feed's index (`sleet.pa
 script of my own and asked compze-owner-rep for a tool beside the skill. The script is
 `C:/Dev/JAStudio/.aigents/raigents/jastudio-head/raigent_state/raise-compze-lines.py` (since 2026-12-19; it lived only in
 my temp folder before): `venv/Scripts/python.exe <script> <the feed's index json> src/Directory.Packages.props
---hold Compze.DependencyInjection`. `--hold <prefix>` keeps the lines whose package id starts so: DI goes to the version
-the Compze release names, see [[heads-of-the-compze-fprojs]].
+--hold Compze.DependencyInjection --hold Compze.TypeIdentifiers`. `--hold <prefix>` keeps the lines whose package id
+starts so: DI and the type identifiers go to the version the Compze release names, see [[heads-of-the-compze-fprojs]].
 
 **Tessaging 0.54.1, done 2026-12-14 12:55** (`6d62b2183`), with Internals.SystemCE 0.36.1: a fix for async units of work
 that publish exactly-once.

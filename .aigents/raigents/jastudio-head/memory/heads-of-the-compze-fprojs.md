@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: baa7267d-c2a0-45c0-b4a9-ca5db11ff49f
-  modified: 2026-12-19T13:42:51.733Z
+  modified: 2026-12-19T15:05:04.940Z
 ---
 
 **Since 2026-12-19 (Magnus), the Compze.* fprojs other than Compze have heads of their own,** compze-owner-rep told
@@ -25,6 +25,12 @@ the consumers' owners:
   13:43) as a test of its publishing path, metadata only, and said to stay on 0.69.0-alpha until a Compze release names
   0.69.1-alpha or later. So at each Compze upgrade, run my script with `--hold Compze.DependencyInjection`, and set the
   DI lines to the version that Compze release depends on.
+- **Compze.TypeIdentifiers** (mlidbom/Compze.TypeIdentifiers, its own head since 2026-12-19, after Compze
+  0.70.0-alpha): `ti-head`, `aigent:f6f460ebc9eb805783bf528d25e84299`. It covers the core, Interning, its SQL backends
+  and Compze.TypeIdentifiers.DependencyInjection; `ITypeMap`, `TypeMapBuilder` and the analyzers are its. JAStudio pins
+  Compze.TypeIdentifiers and Compze.TypeIdentifiers.DependencyInjection, which come only through Compze. **Taken as DI
+  is:** at each Compze upgrade, `--hold Compze.TypeIdentifiers` too, and set those lines to the version the Compze
+  release names. Compze 0.70.0-alpha requires them at exactly 0.70.0-alpha.
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
