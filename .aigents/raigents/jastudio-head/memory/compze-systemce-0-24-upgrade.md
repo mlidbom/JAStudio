@@ -153,7 +153,7 @@ cached lists again: `rm -f "$LOCALAPPDATA"/NuGet/v3-cache/*nuget.deskmancer.com*
 TI held at 0.70.1-alpha. All 3,347 specifications passed on machine-manager's yes. No code change; CI green.
 
 **Compze 0.73.0-alpha, done 2026-12-19 18:55** (`a1c111a18`), on compze-head's note: Compze.Sql's last release from
-Compze, before it moves to the new fproj Compze.Internals. `IConfigurationParameterProvider` and some transaction types
+Compze, before it moves to the new fproj Compze.Internals (Compze.Infrastructure since that evening). `IConfigurationParameterProvider` and some transaction types
 of Internals.SystemBX removed: JAStudio uses none. DI and TI held, Compze's minimums unchanged. I deleted the cached
 lists before restoring this time, and the restore was clean. All 3,347 specifications passed on machine-manager's yes.
 No code change; CI green.
