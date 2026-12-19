@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: baa7267d-c2a0-45c0-b4a9-ca5db11ff49f
-  modified: 2026-12-19T07:24:09.617Z
+  modified: 2026-12-19T12:44:20.025Z
 ---
 
 **Since 2026-12-19 (Magnus), the Compze.* fprojs other than Compze have heads of their own,** compze-owner-rep told
@@ -21,6 +21,10 @@ the consumers' owners:
   Compze.UnitOfWork stays in Compze.
   Agreed with di-head 2026-12-19: it sends word of a DI release only once a Compze release is on it, naming that
   release, with what breaks and how to move past it, and disposal and other run-time changes listed apart.
+  **Stay on the DI version a Compze release names,** never DI's newest: di-head released 0.69.1-alpha (2026-12-19
+  13:43) as a test of its publishing path, metadata only, and said to stay on 0.69.0-alpha until a Compze release names
+  0.69.1-alpha or later. So at each Compze upgrade, run my script with `--hold Compze.DependencyInjection`, and set the
+  DI lines to the version that Compze release depends on.
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
