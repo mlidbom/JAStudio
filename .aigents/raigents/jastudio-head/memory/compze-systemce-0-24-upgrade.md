@@ -129,3 +129,8 @@ TimeProvider: JAStudio uses neither. CI green.
 Compze no longer releases Compze.DependencyInjection*, and requires DI 0.69.1-alpha at a minimum, so the four DI lines
 went to 0.69.1-alpha with it (the script's `--hold`, then by hand). Its fix is for SQL Server cancellation; no code
 change. All 3,347 specifications passed, on machine-manager's yes; CI green.
+
+**Compze 0.70.0-alpha, done 2026-12-19 15:40** (`90dbdceaa`), on compze-head's note: the type identifiers' work.
+`ITypeMap` gained members (JAStudio implements none), SQL interning backends (no SQL here), and Compze.TypeIdentifiers
+no longer brings Internals.SystemBX (JAStudio references it directly). DI held at 0.69.1-alpha, still Compze's minimum.
+No code change; all 3,347 specifications passed on machine-manager's yes; CI green.
