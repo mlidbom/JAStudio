@@ -139,3 +139,9 @@ No code change; all 3,347 specifications passed on machine-manager's yes; CI gre
 Compze.Tessaging.Hosting.Testing, which JAStudio doesn't reference; the first Compze without the type identifiers,
 now ti-head's. DI held at 0.69.1-alpha and the type identifiers at 0.70.0-alpha, Compze's minimums. No code change;
 all 3,347 specifications passed on machine-manager's yes; CI green.
+
+**Compze 0.71.0-alpha, done 2026-12-19 18:00** (`fcad69130`), on compze-head's note: with SystemBX 0.7.0-beta and the
+type identifiers 0.70.1-alpha, both now Compze's minimums, raised by hand after the script's holds (SystemBX the script
+raised). `DateTimeBX.ToUniversalTimeSafely` gone from Internals.SystemBX: JAStudio never called it. DI held at
+0.69.1-alpha; di-head's 0.69.2-alpha, a fix, may be taken once served (compze-head). machine-manager held the suite
+for load, then gave the go; all 3,347 specifications passed. No code change; CI green.
