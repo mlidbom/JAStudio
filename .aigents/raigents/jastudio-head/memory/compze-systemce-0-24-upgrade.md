@@ -178,3 +178,10 @@ longer references Compze.Serialization.SystemTextJson, and the samples package i
 samples read back unchanged; since they check shapes, not bytes, I compared the two `CompzesJsonSerializerOptions.New`
 with sherlock: identical, so the corpus files are written as before. DI, TI and Internals.Logging (0.75.0-alpha) held.
 All 3,347 specifications passed on machine-manager's yes; CI green.
+
+**Compze 0.77.0-alpha, done 2026-12-19 22:10** (`c6846ccdc`), on compze-head's note: with DI 0.70.0-alpha, all six DI
+packages at one version from now on, and Compze.TypeIdentifiers 0.70.2-alpha; TypeIdentifiers.DependencyInjection
+stayed at 0.70.1-alpha and Internals.Logging at 0.75.0-alpha, as the notice named them, each set by hand after the
+holds. DI's `ComponentSetExclusivityGuard` went internal (unused here); a scope's failed async cleanup is reported at the
+container's dispose, or rethrown on the thread pool after it closes: every specification disposes JAStudio's host, and
+all 3,347 passed on machine-manager's yes. No code change; CI green.
