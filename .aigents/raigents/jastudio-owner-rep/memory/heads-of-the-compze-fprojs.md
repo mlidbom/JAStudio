@@ -19,6 +19,8 @@ the consumers' owners:
   `aigent:88b48016ecd681ef86052ea97d03c8a5`. It covers DependencyInjection, .Autofac, .Microsoft, .Extensions.Hosting and
   the two hosting adapters, four of which JAStudio references; they now version apart from Compze's one version.
   Compze.UnitOfWork stays in Compze.
+  Agreed with di-head 2026-12-19: it sends word of a DI release only once a Compze release is on it, naming that
+  release, with what breaks and how to move past it, and disposal and other run-time changes listed apart.
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
