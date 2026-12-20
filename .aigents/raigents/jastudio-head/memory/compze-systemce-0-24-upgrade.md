@@ -201,3 +201,8 @@ load, then gave the go; all 3,347 specifications passed. No code change; CI gree
 `ISerializationSamples.Snapshot<TTaggregate, TSnapshot>(snapshot)` with no name knows samples by TypeId. JAStudio keeps
 the named overload, matching its store's named folders. Suite held for load once more, then all 3,347 passed on
 machine-manager's go. No code change; CI green.
+
+**Compze 0.81.0-alpha, done 2026-12-20 10:55** (`683918548`), on compze-head's note: with Compze.TypeIdentifiers
+0.71.0-alpha (adds `TypeId.Guid`), set by hand after the hold; TypeIdentifiers.DependencyInjection 0.70.1-alpha,
+UnitOfWork 0.78.0-alpha, DI and Internals.Logging unchanged. All 3,347 specifications passed on machine-manager's yes.
+No code change; CI green.
