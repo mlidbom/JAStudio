@@ -21,6 +21,8 @@ store name a table row's taggregate class by its TypeId and removes `TaggregateR
   diff.renameLimit; the constants, the samples, ParsingCases/CorpusFolder.cs and a few dev_scripts follow; the real
   cost is that corpus paths stop saying which kind of note changed. My view: keep folder names, a domain word Magnus
   chose; if the store must know the class, a map from folder to TypeId in the store's root.
+- **Magnus, 07:24:** make the folder string optional, the mapped TypeId when none is given. JAStudio keeps passing
+  its three names, so nothing moves; I said so on the topic (07:27).
 - **If Magnus decides on TypeId folders,** the corpus move is mine, from the main checkout, by the corpus commit rules.
 
 Related: [[compze-systemce-0-24-upgrade]], [[heads-of-the-compze-fprojs]].
