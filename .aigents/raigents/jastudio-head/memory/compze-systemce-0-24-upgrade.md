@@ -196,3 +196,8 @@ specifications passed on machine-manager's yes. No code change; CI green.
 by TypeId (`ClassNamed` gone), and `FolderOf<T>()` with no name names a files folder by its TypeId; JAStudio names its
 folders, unchanged, see [[taggregate-class-names-by-typeid]]. Held lines unchanged. machine-manager held the suite for
 load, then gave the go; all 3,347 specifications passed. No code change; CI green.
+
+**Compze 0.80.0-alpha, done 2026-12-20 08:25** (`20d2d111b`), on compze-head's note, right after 0.79.0-alpha:
+`ISerializationSamples.Snapshot<TTaggregate, TSnapshot>(snapshot)` with no name knows samples by TypeId. JAStudio keeps
+the named overload, matching its store's named folders. Suite held for load once more, then all 3,347 passed on
+machine-manager's go. No code change; CI green.
