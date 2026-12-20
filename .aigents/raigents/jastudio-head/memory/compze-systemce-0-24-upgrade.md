@@ -250,3 +250,11 @@ files: `StoreInJsonFiles`, `GetAllReferences`, and `ITaggregateJsonFiles.GetPath
 methods (MediaStore, the JSON diffs, JAStudioIdentity) stay. dev_docs/taggregates/shared/the-migration.md lists the new
 names. No stored or sent spelling changed. It brought 0.87.1-alpha's fix. Suite held for load, then all 3,347 passed on
 machine-manager's go. CI green.
+
+**Compze 0.89.0-alpha and 0.90.0-alpha together, done 2026-12-20 18:30** (`78240c7b9`), on compze-head's notes: 0.89
+logs an at-least-once tommand's failed attempts; 0.90 is groups 4-11 of Magnus's public renames. JAStudio followed in
+18 files: `ForTeventsPerUnitOfWork`, `IInMemoryFileSystem`, `UseInMemoryFileSystem`, `GetFileText`,
+`DeserializeTaggregate`, `TaggregateFileIdentity`, `StorageChanges`, `UseFolder` (CorpusNoteFiles only; MediaStore's
+`FolderOf` is its own), `UseMemoryPackCache`. JAStudio's own names in the old wording took the standard term too:
+`CorpusNoteFiles.DeclareOnAnInMemoryFileSystemIn`, and `TeventsObservedOnTheUIThread.Registrar.ForTeventsPerUnitOfWork`.
+changes-view.md and the migration document follow. Suite held for load, then all 3,347 passed on machine-manager's go. CI green.
