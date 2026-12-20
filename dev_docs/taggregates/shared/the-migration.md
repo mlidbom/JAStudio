@@ -71,7 +71,13 @@ rules that out now: what Compze offers JAStudio is its packages, a local build o
     `StoredInJsonFiles`, whose `TaggregateFiles` is `TaggregateFilesBuilder`, with `FolderOf` for `Of` and
     `StartingFromAMemoryPackCache` for `CachedWithMemoryPack`. Compze 0.88.0-alpha's terminology review renamed again:
     `StoredInJsonFiles` is `StoreInJsonFiles`, `ReferencesToAll` is `GetAllReferences`, and `ITaggregateJsonFiles`'
-    `PathOf` and `TaggregateWhoseFileIs` are `GetPath` and `FindTaggregate`.
+    `PathOf` and `TaggregateWhoseFileIs` are `GetPath` and `FindTaggregate`. And 0.90.0-alpha's:
+    `ForTeventsOfEachUnitOfWork` is `ForTeventsPerUnitOfWork`, JAStudio's own on `TeventsObservedOnTheUIThread` too;
+    `IFileSystemInMemory` is `IInMemoryFileSystem`; `OnAFileSystemInMemory` is `UseInMemoryFileSystem`, and JAStudio's
+    `DeclareOnAFileSystemInMemoryIn` is `DeclareOnAnInMemoryFileSystemIn`; `FileTextOf` is `GetFileText`;
+    `TaggregateFromFileText` is `DeserializeTaggregate`; `TaggregateOfAFile` is `TaggregateFileIdentity`;
+    `ChangesFoundInStorage` is `StorageChanges`; `FolderOf` is `UseFolder`; `StartingFromAMemoryPackCache` is
+    `UseMemoryPackCache`.
   - **The state store is the memory image state store** (Q2,
     in Compze's documents), after Martin Fowler's memory
     image: it holds every taggregate in memory, and its files are what it is rebuilt from at a start. Renames only: the

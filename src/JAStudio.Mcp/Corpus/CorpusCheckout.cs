@@ -103,16 +103,16 @@ public class CorpusCheckout
    /// The paths among <paramref name="paths"/>, relative to the checkout, that are notes' files, each with the note whose file it is, as the memory<br/>
    /// image state store keeps them (<see cref="ITaggregateJsonFiles.FindTaggregate"/>): not another file kept in the note folders.
    /// </summary>
-   IReadOnlyList<(string Path, TaggregateOfAFile Note)> NoteFiles(IEnumerable<string> paths)
+   IReadOnlyList<(string Path, TaggregateFileIdentity Note)> NoteFiles(IEnumerable<string> paths)
    {
-      List<(string Path, TaggregateOfAFile Note)> noteFiles = [];
+      List<(string Path, TaggregateFileIdentity Note)> noteFiles = [];
       foreach(var path in paths)
          if(_noteFiles.FindTaggregate(Path.Combine(_folder.FullName, path)) is {} note) noteFiles.Add((path, note));
       return noteFiles;
    }
 
    /// <summary>The contents of <paramref name="noteFiles"/> in <paramref name="commit"/>, in the same order: null for a file the commit doesn't have.</summary>
-   IReadOnlyList<string?> ContentsOfTheFiles(CorpusCommit commit, IReadOnlyList<(string Path, TaggregateOfAFile Note)> noteFiles) =>
+   IReadOnlyList<string?> ContentsOfTheFiles(CorpusCommit commit, IReadOnlyList<(string Path, TaggregateFileIdentity Note)> noteFiles) =>
       _git.ContentsOfTheFiles([.. noteFiles.Select(it => $"{commit.Name}:{it.Path}")]);
 
    /// <summary>The contents of the file <paramref name="path"/> in the checkout as it is now: null when there is no such file, as for a deleted note.</summary>

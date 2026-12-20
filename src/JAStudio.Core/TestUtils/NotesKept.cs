@@ -12,7 +12,7 @@ public enum NotesKept
 {
    /// <summary>
    /// In memory: as the application keeps them (<see cref="CorpusNoteFiles"/>), but with the files kept in memory, which Compze's<br/>
-   /// <see cref="IFileSystemInMemory"/> reads and changes, on a file system in memory.
+   /// <see cref="IInMemoryFileSystem"/> reads and changes, on an in-memory file system.
    /// </summary>
    InMemory,
 

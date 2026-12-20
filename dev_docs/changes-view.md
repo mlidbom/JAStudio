@@ -134,7 +134,7 @@ still JSON files in git, and most of the above holds as it was. Four things chan
   Checking the file out with git and loading from storage would be simpler, but it publishes no note's tevents: only
   `ICollectionReloaded`.
 - **The notes edited by hand can be told from the tevents.** Each unit of work's tevents are observed together
-  (`ForTeventsOfEachUnitOfWork`, as `SavedNotesLog` does): an edit publishes what changed, such as
+  (`ForTeventsPerUnitOfWork`, as `SavedNotesLog` does): an edit publishes what changed, such as
   `IVocabTevent.Forms.Added`, and a sentence's reparse `ParsingResultUpdated`, which no editor publishes. Not checked:
   whether every change a rebuild makes has a tevent of its own. The store keeps no history, so what was edited since
   the last commit has to be recorded by JAStudio, where it survives a restart, until the commit.

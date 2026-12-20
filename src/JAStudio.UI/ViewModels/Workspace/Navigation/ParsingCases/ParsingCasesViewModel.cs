@@ -140,7 +140,7 @@ partial class ParsingCasesViewModel : ObservableObject
    /// </summary>
    void FollowTheChangesToTheSentencesIn(TemporaryServiceLocator services) =>
       TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(services, observe => observe
-                                                                               .ForTeventsOfEachUnitOfWork<ISentenceTevent>(ShowTheChangesOfAUnitOfWork)
+                                                                               .ForTeventsPerUnitOfWork<ISentenceTevent>(ShowTheChangesOfAUnitOfWork)
                                                                                .ForTevent<ICollectionReloaded>(_ =>
                                                                                 {
                                                                                    if(_hasComparedTheCases) CompareTheCasesAsTheyParseNow();

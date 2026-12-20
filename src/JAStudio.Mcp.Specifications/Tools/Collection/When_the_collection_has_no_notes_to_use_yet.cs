@@ -46,7 +46,7 @@ public class When_the_collection_has_no_notes_to_use_yet() : McpServerSpecificat
       public because_its_load_failed_on_a_vocab_file_that_is_not_JSON()
       {
          var corpusCheckout = GetService<CorpusNoteFiles>().CorpusCheckout.FullName;
-         GetService<IFileSystemInMemory>().WriteAllText(Path.Combine(corpusCheckout, "vocab", "00", TheBrokenFile), "{ this is not JSON");
+         GetService<IInMemoryFileSystem>().WriteAllText(Path.Combine(corpusCheckout, "vocab", "00", TheBrokenFile), "{ this is not JSON");
          _theReload = ReloadTheCollection();
       }
 

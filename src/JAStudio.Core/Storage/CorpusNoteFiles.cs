@@ -45,22 +45,22 @@ public sealed class CorpusNoteFiles(DirectoryInfo corpusCheckout)
    /// container holds, and starts from a cache of them, which reads only the files changed since it was written. Compze keeps each note's file<br/>
    /// as JAStudio always has: <c>&lt;its class's folder&gt;/&lt;first two hex digits of its id&gt;/&lt;id&gt;.json</c>.
    /// </summary>
-   internal static void DeclareIn(MemoryImageStateStoreBuilder store) => DeclareIn(store, onAFileSystemInMemory: false);
+   internal static void DeclareIn(MemoryImageStateStoreBuilder store) => DeclareIn(store, onAnInMemoryFileSystem: false);
 
    /// <summary>
    /// As <see cref="DeclareIn(MemoryImageStateStoreBuilder)"/>, with the files kept in memory rather than on the disk, for the specifications: the corpus<br/>
-   /// checkout is then only where the files' paths begin. They're read and changed through Compze's <see cref="IFileSystemInMemory"/>.
+   /// checkout is then only where the files' paths begin. They're read and changed through Compze's <see cref="IInMemoryFileSystem"/>.
    /// </summary>
-   internal static void DeclareOnAFileSystemInMemoryIn(MemoryImageStateStoreBuilder store) => DeclareIn(store, onAFileSystemInMemory: true);
+   internal static void DeclareOnAnInMemoryFileSystemIn(MemoryImageStateStoreBuilder store) => DeclareIn(store, onAnInMemoryFileSystem: true);
 
-   static void DeclareIn(MemoryImageStateStoreBuilder store, bool onAFileSystemInMemory) =>
+   static void DeclareIn(MemoryImageStateStoreBuilder store, bool onAnInMemoryFileSystem) =>
       store.StoreInJsonFiles((CorpusNoteFiles files) => files.CorpusCheckout,
                               files =>
                               {
-                                 files.StartingFromAMemoryPackCache();
-                                 if(onAFileSystemInMemory) files.OnAFileSystemInMemory();
-                                 files.FolderOf<VocabNote>(VocabFolder)
-                                      .FolderOf<KanjiNote>(KanjiFolder)
-                                      .FolderOf<SentenceNote>(SentencesFolder);
+                                 files.UseMemoryPackCache();
+                                 if(onAnInMemoryFileSystem) files.UseInMemoryFileSystem();
+                                 files.UseFolder<VocabNote>(VocabFolder)
+                                      .UseFolder<KanjiNote>(KanjiFolder)
+                                      .UseFolder<SentenceNote>(SentencesFolder);
                               });
 }

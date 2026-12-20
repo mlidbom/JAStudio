@@ -54,14 +54,14 @@ public abstract class SpecificationUsingACollection(DataNeeded data = DataNeeded
 
    /// <summary>The text of <paramref name="note"/>'s file, as the memory image state store last wrote it, or as <see cref="WriteTheFileOf"/><br/>
    /// wrote it.</summary>
-   protected string TheStoredFileOf(JPNote note) => GetService<IFileSystemInMemory>().ReadAllText(PathOfTheFileOf(note));
+   protected string TheStoredFileOf(JPNote note) => GetService<IInMemoryFileSystem>().ReadAllText(PathOfTheFileOf(note));
 
    /// <summary>
    /// Writes <paramref name="note"/>'s file as it is now, behind the memory image state store's back, as an edit to the corpus checkout on the<br/>
    /// disk would: what the<br/>
    /// next reload of the collection sees.
    /// </summary>
-   protected void WriteTheFileOf(JPNote note) => GetService<IFileSystemInMemory>().WriteAllText(PathOfTheFileOf(note), GetService<NoteSerializer>().Serialize(note));
+   protected void WriteTheFileOf(JPNote note) => GetService<IInMemoryFileSystem>().WriteAllText(PathOfTheFileOf(note), GetService<NoteSerializer>().Serialize(note));
 
    string PathOfTheFileOf(JPNote note) => GetService<ITaggregateJsonFiles>().GetPath(note);
 

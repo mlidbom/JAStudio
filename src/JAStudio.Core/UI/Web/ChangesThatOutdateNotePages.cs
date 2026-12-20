@@ -30,7 +30,7 @@ public sealed class ChangesThatOutdateNotePages(IDynamicTeventObservers dynamicO
    /// </summary>
    public IDisposable Observe(EntityId shownNote, Action thePageIsOutdated) =>
       _dynamicObservers.ObserveTevents(observe => observe
-                                            .ForTeventsOfEachUnitOfWork<INoteTevent>(changes =>
+                                            .ForTeventsPerUnitOfWork<INoteTevent>(changes =>
                                              {
                                                 if(changes.Any(it => it.NoteId.Equals(shownNote))) thePageIsOutdated();
                                              })

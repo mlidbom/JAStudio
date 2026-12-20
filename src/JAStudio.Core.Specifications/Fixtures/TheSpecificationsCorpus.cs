@@ -52,7 +52,7 @@ sealed class TheSpecificationsCorpus
    public void LoadInto(CoreApp app)
    {
       var corpusCheckout = new DirectoryInfo(app.Services.Resolve<IEnvironmentPaths>().CorpusCheckoutDir);
-      var storesFiles = app.Services.Resolve<IFileSystemInMemory>();
+      var storesFiles = app.Services.Resolve<IInMemoryFileSystem>();
       foreach(var file in _filesOfTheNotes) storesFiles.WriteAllText(file.PathIn(corpusCheckout), file.Text);
       foreach(var file in _filesOnTheDisk) file.WriteTo(corpusCheckout);
       app.Collection.ReloadFromBackend();
@@ -82,7 +82,7 @@ sealed class TheSpecificationsCorpus
    /// <summary>The files of the notes, as the memory image state store of <paramref name="app"/> keeps them in memory, without the store's own files.</summary>
    static IReadOnlyList<FileInTheCorpus> TheFilesOfTheNotesIn(CoreApp app, DirectoryInfo corpusCheckout)
    {
-      var storesFiles = app.Services.Resolve<IFileSystemInMemory>();
+      var storesFiles = app.Services.Resolve<IInMemoryFileSystem>();
       return [.. storesFiles.Paths
                             .Select(path => new FileInTheCorpus(Path.GetRelativePath(corpusCheckout.FullName, path), storesFiles.ReadAllText(path)))
                             .Where(it => !it.IsTheMemoryImageStateStoresOwn)];

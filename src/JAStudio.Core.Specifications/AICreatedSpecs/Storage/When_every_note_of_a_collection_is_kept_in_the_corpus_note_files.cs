@@ -45,7 +45,7 @@ public class When_every_note_of_a_collection_is_kept_in_the_corpus_note_files : 
       _notes.Where(it => TheStoredFileOf(it) != _serializer.Serialize(it)).Select(it => it.QuestionText).Must().BeEmpty();
 
    [XF] public void the_notes_folders_hold_a_file_for_each_note_and_no_other() =>
-      GetService<IFileSystemInMemory>().Paths.Count(IsInAFolderOfNotes).Must().Be(_notes.Count);
+      GetService<IInMemoryFileSystem>().Paths.Count(IsInAFolderOfNotes).Must().Be(_notes.Count);
 
    bool IsInAFolderOfNotes(string path) => CorpusNoteFiles.NoteFolders.Any(it => path.StartsWithOrdinalIgnoreCase(Path.Combine(_noteFiles.CorpusCheckout.FullName, it) + Path.DirectorySeparatorChar));
 

@@ -89,7 +89,7 @@ class SearchResultsViewModel : ObservableObject
    {
       var collection = services.CoreApp.Collection;
       TeventsObservedOnTheUIThread.AsLongAsTheJAStudioRuns(services, observe => observe
-                                                                               .ForTeventsOfEachUnitOfWork<INoteTevent>(ShowTheChangesOfAUnitOfWork)
+                                                                               .ForTeventsPerUnitOfWork<INoteTevent>(ShowTheChangesOfAUnitOfWork)
                                                                                .ForTevent<IStudyNoteChanged>(it => ShowTheChangeTo(it.NoteId))
                                                                                .ForTevent<ICollectionReloaded>(_ => ShowEachType(it => it.ShowTheReloadedNotesOf(collection))));
       return;

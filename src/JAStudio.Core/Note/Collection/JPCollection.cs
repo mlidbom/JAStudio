@@ -290,7 +290,7 @@ public class JPCollection
    /// Loads the notes again after <paramref name="changeToTheCorpusCheckout"/> (<see cref="LoadFromBackendAfter"/>). While no load has succeeded yet,<br/>
    /// a load that fails leaves its exception as <see cref="WhyItHasNoNotesToUseYet"/>, and goes on failing with it. Once one has, the notes stay usable.
    /// </summary>
-   ChangesFoundInStorage LoadFromBackendTellingWhyItFailedIfNoLoadHasSucceeded(Action changeToTheCorpusCheckout)
+   StorageChanges LoadFromBackendTellingWhyItFailedIfNoLoadHasSucceeded(Action changeToTheCorpusCheckout)
    {
       try
       {
@@ -308,7 +308,7 @@ public class JPCollection
    /// name; and meanwhile the dictionary, the media layer's index and the study-notes. The memory image state store keeps every unit of work<br/>
    /// waiting until the notes are loaded. While the spaced repetition system can't be used, the notes keep what they held of their study-notes.
    /// </summary>
-   ChangesFoundInStorage LoadFromBackendAfter(Action changeToTheCorpusCheckout)
+   StorageChanges LoadFromBackendAfter(Action changeToTheCorpusCheckout)
    {
       using var runner = NoteServices.TaskRunner.Current("=== Populating JAStudio data from file system ===");
 

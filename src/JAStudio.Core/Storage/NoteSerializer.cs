@@ -17,7 +17,7 @@ namespace JAStudio.Core.Storage;
 public class NoteSerializer(ITaggregateJsonFiles noteFiles)
 {
    /// <summary>The text of <paramref name="note"/>'s file, as the store would write it for the note as it is now.</summary>
-   public string Serialize(JPNote note) => noteFiles.FileTextOf(note);
+   public string Serialize(JPNote note) => noteFiles.GetFileText(note);
 
    public KanjiNote DeserializeKanji(string json) => Deserialize<KanjiNote>(json);
    public VocabNote DeserializeVocab(string json) => Deserialize<VocabNote>(json);
@@ -27,5 +27,5 @@ public class NoteSerializer(ITaggregateJsonFiles noteFiles)
    /// The <typeparamref name="TNote"/> <paramref name="json"/> holds, the text of a note's file, read as the store reads the file: a property the note's<br/>
    /// snapshot doesn't have fails it.
    /// </summary>
-   TNote Deserialize<TNote>(string json) where TNote : JPNote => (TNote)noteFiles.TaggregateFromFileText(typeof(TNote), json);
+   TNote Deserialize<TNote>(string json) where TNote : JPNote => (TNote)noteFiles.DeserializeTaggregate(typeof(TNote), json);
 }
