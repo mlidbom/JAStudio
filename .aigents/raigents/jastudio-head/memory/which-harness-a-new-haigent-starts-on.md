@@ -5,13 +5,12 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 4a27d720-7654-4ec8-86f8-0e5668df4fcf
-  modified: 2026-12-15T00:24:47.998Z
+  modified: 2026-12-20T12:29:40.526Z
 ---
 
 **Since 2026-12-15 01:20, Magnus's setting in Cloyt picks a new haigent's harness** (Tools → Settings → Cloyt → New
-haigents start on; Codex for now), cloyt-owner-rep says: leave `agentCli` out of `begin_piece_of_work`, unless Magnus
-asked for a harness for that work. His words below ask for a design haigent on Claude, so give it `agentCli: "claude"`
-while the setting says Codex.
+haigents start on), cloyt-owner-rep said: leave the harness out of the start, unless Magnus asked for a harness for
+that work; then pass `--harness claude` or `--harness codex` to `cloyt-command pows create`.
 
 **From 2026-12-15 00:45, until about 2026-12-16 01:00 or Magnus's word: every new non-design haigent starts on Codex.** Magnus, on topic 669eb477616d4f21acfbd0230856d98e ("We'll be preferring codex for any non-design
 haigent for a while again"), forwarded by cloyt-owner-rep: "We are on track to run out claude usage in about 8 hours, one
@@ -24,8 +23,9 @@ pow." So I stay on Claude; a Claude haigent at work could commit, leave a handof
 its worktree, joining the same piece of work.
 
 Otherwise new haigents start on Claude, Opus 5.5 xhigh: Magnus, 2026-12-07, found Opus 5.5 xhigh cheaper and more
-competent than Astra 6.2 xhigh. A haigent starts by Peers' `begin_piece_of_work` with `new_worktree` and
-`start_haigent`, as the user-level rule on starting a haigent in Cloyt says.
+competent than Astra 6.2 xhigh. A haigent starts by `cloyt-command pows create --task-file <brief> --parent-pow <pow>`
+(or `--root-in-fproj JAStudio`) `--new-worktree="<worktree>" --start-haigent --delegator $CLOYT_AIGENT -- "<name>"`, as
+the user-level rule on using haigents says (the spellings since Cloyt's renaming-overhaul publish, 2026-12-20).
 
 **Ask machine-manager** (`aigent:e0ec3d64501c4eb2a4098707b6a66b6a`) **before starting a haigent,** and before what puts
 heavy, sustained load on the machine for more than a minute, as the user-level rule on machine-manager says: the
