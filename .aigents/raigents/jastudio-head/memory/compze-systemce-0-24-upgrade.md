@@ -236,3 +236,10 @@ passed on machine-manager's yes. No code change; CI green.
 **Coming (ti-head, 14:34):** Compze.TypeIdentifiers 0.72.0-alpha and Interning 0.73.0-alpha rename four `ITypeMap`
 members, which JAStudio doesn't use; take them only with Compze.Infrastructure's and Compze's next packages, at the
 versions compze-head's notice names, or Internals.Serialization fails at run time.
+
+**Compze 0.87.0-alpha, done 2026-12-20 15:40** (`c71f7e9b6`), on compze-head's note: Compze moves onto
+TypeIdentifiers 0.72.0-alpha (set by hand after the hold; TypeIdentifiers.DependencyInjection stays 0.70.1-alpha) and
+Infrastructure's Internals.Serialization 0.79.0-alpha, transitively. JAStudio has no `UseStableNameStrategyForAssemblyContaining`
+nor any renamed `ITypeMap` member. All 3,347 specifications passed on machine-manager's yes. No code change; CI green.
+0.87.1-alpha (15:42), a fix for exactly-once endpoints whose start fails, which JAStudio doesn't use: folded into the
+next upgrade, as 0.68.1-alpha was.
