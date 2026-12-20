@@ -11,7 +11,7 @@ namespace JAStudio.Core.Storage;
 
 /// <summary>
 /// The notes' files in a corpus checkout, a JSON file for each note, where the memory image state store that keeps the notes stores them:<br/>
-/// Compze's storage of taggregates in files (<see cref="MemoryImageStateStoreBuilder.StoredInJsonFiles{TService}"/>), each file holding what<br/>
+/// Compze's storage of taggregates in files (<see cref="MemoryImageStateStoreBuilder.StoreInJsonFiles{TService}"/>), each file holding what<br/>
 /// Compze's serializer on System.Text.Json, which <see cref="AppBootstrapper"/> composes, makes of the note's snapshot, its DTO. A file holding a<br/>
 /// property the DTO doesn't have fails to load, such as a file of an older format, which would otherwise load as a note without what it held.
 /// </summary>
@@ -54,7 +54,7 @@ public sealed class CorpusNoteFiles(DirectoryInfo corpusCheckout)
    internal static void DeclareOnAFileSystemInMemoryIn(MemoryImageStateStoreBuilder store) => DeclareIn(store, onAFileSystemInMemory: true);
 
    static void DeclareIn(MemoryImageStateStoreBuilder store, bool onAFileSystemInMemory) =>
-      store.StoredInJsonFiles((CorpusNoteFiles files) => files.CorpusCheckout,
+      store.StoreInJsonFiles((CorpusNoteFiles files) => files.CorpusCheckout,
                               files =>
                               {
                                  files.StartingFromAMemoryPackCache();

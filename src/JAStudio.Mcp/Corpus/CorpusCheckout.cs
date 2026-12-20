@@ -101,13 +101,13 @@ public class CorpusCheckout
 
    /// <summary>
    /// The paths among <paramref name="paths"/>, relative to the checkout, that are notes' files, each with the note whose file it is, as the memory<br/>
-   /// image state store keeps them (<see cref="ITaggregateJsonFiles.TaggregateWhoseFileIs"/>): not another file kept in the note folders.
+   /// image state store keeps them (<see cref="ITaggregateJsonFiles.FindTaggregate"/>): not another file kept in the note folders.
    /// </summary>
    IReadOnlyList<(string Path, TaggregateOfAFile Note)> NoteFiles(IEnumerable<string> paths)
    {
       List<(string Path, TaggregateOfAFile Note)> noteFiles = [];
       foreach(var path in paths)
-         if(_noteFiles.TaggregateWhoseFileIs(Path.Combine(_folder.FullName, path)) is {} note) noteFiles.Add((path, note));
+         if(_noteFiles.FindTaggregate(Path.Combine(_folder.FullName, path)) is {} note) noteFiles.Add((path, note));
       return noteFiles;
    }
 

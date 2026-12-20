@@ -34,10 +34,10 @@ public class JAStudioWithTheVocabOf : IDisposable
 
    /// <summary>
    /// Where <paramref name="note"/>'s file is in a corpus checkout, relative to it, as this JAStudio's memory image state store keeps it in its own<br/>
-   /// (<see cref="ITaggregateJsonFiles.PathOf(ITaggregate)"/>): where to write it in another corpus checkout.
+   /// (<see cref="ITaggregateJsonFiles.GetPath(ITaggregate)"/>): where to write it in another corpus checkout.
    /// </summary>
    public string PathInACorpusCheckoutOf(JPNote note) =>
-      Path.GetRelativePath(_app.CoreApp.Services.Resolve<CorpusNoteFiles>().CorpusCheckout.FullName, _app.CoreApp.Services.Resolve<ITaggregateJsonFiles>().PathOf(note));
+      Path.GetRelativePath(_app.CoreApp.Services.Resolve<CorpusNoteFiles>().CorpusCheckout.FullName, _app.CoreApp.Services.Resolve<ITaggregateJsonFiles>().GetPath(note));
 
    /// <summary>
    /// What <paramref name="parsingCase"/>'s sentence parses to: its parsing result as the corpus stores it, and its sentence breakdown under each<br/>

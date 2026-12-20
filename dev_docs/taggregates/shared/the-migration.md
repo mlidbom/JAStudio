@@ -69,7 +69,9 @@ rules that out now: what Compze offers JAStudio is its packages, a local build o
     `WriteAllToStorage`; `ReloadedTaggregates` is `ChangesFoundInStorage`; `ReloadFromStorage` and
     `ReloadFromStorageAfter` are `LoadFromStorage`; the bulk reader's `All` is `ReferencesToAll`; `StoredInFiles` is
     `StoredInJsonFiles`, whose `TaggregateFiles` is `TaggregateFilesBuilder`, with `FolderOf` for `Of` and
-    `StartingFromAMemoryPackCache` for `CachedWithMemoryPack`.
+    `StartingFromAMemoryPackCache` for `CachedWithMemoryPack`. Compze 0.88.0-alpha's terminology review renamed again:
+    `StoredInJsonFiles` is `StoreInJsonFiles`, `ReferencesToAll` is `GetAllReferences`, and `ITaggregateJsonFiles`'
+    `PathOf` and `TaggregateWhoseFileIs` are `GetPath` and `FindTaggregate`.
   - **The state store is the memory image state store** (Q2,
     in Compze's documents), after Martin Fowler's memory
     image: it holds every taggregate in memory, and its files are what it is rebuilt from at a start. Renames only: the

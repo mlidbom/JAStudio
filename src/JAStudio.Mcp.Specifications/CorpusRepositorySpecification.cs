@@ -30,10 +30,10 @@ public abstract class CorpusRepositorySpecification : McpServerSpecification
    DirectoryInfo CorpusFolder => new(GetService<IEnvironmentPaths>().CorpusCheckoutDir);
 
    /// <summary>The file of <paramref name="note"/>, where the corpus keeps it: <c>vocab/81/81020a41-d636-4ee9-a158-2443d8750482.json</c> for a vocab.</summary>
-   protected FileInfo FileOf(JPNote note) => new(GetService<ITaggregateJsonFiles>().PathOf(note));
+   protected FileInfo FileOf(JPNote note) => new(GetService<ITaggregateJsonFiles>().GetPath(note));
 
    /// <summary>The file a vocab with the id <paramref name="id"/> would have, whether the collection has such a vocab or not.</summary>
-   protected FileInfo FileOfTheVocabWithTheId(Guid id) => new(GetService<ITaggregateJsonFiles>().PathOf<VocabNote>(new EntityId(id)));
+   protected FileInfo FileOfTheVocabWithTheId(Guid id) => new(GetService<ITaggregateJsonFiles>().GetPath<VocabNote>(new EntityId(id)));
 
    /// <summary>Writes the files of <paramref name="notes"/>, each as the corpus stores the note as it is now.</summary>
    protected void WriteTheFilesOf(params JPNote[] notes)
