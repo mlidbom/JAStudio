@@ -77,7 +77,9 @@ rules that out now: what Compze offers JAStudio is its packages, a local build o
     `DeclareOnAFileSystemInMemoryIn` is `DeclareOnAnInMemoryFileSystemIn`; `FileTextOf` is `GetFileText`;
     `TaggregateFromFileText` is `DeserializeTaggregate`; `TaggregateOfAFile` is `TaggregateFileIdentity`;
     `ChangesFoundInStorage` is `StorageChanges`; `FolderOf` is `UseFolder`; `StartingFromAMemoryPackCache` is
-    `UseMemoryPackCache`.
+    `UseMemoryPackCache`. And 0.92.0-alpha's: `DifferencesBetweenItAndItsCopy` is `FindDifferences`;
+    `ITaggregateStoreReader.Reference` is `GetReference`; `ITaggregateReferenceCE`'s `CurrentIfPresent` and
+    `StillPresent` are `CurrentOrNone` and `SelectExisting`.
   - **The state store is the memory image state store** (Q2,
     in Compze's documents), after Martin Fowler's memory
     image: it holds every taggregate in memory, and its files are what it is rebuilt from at a start. Renames only: the
