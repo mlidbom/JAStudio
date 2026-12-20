@@ -276,3 +276,9 @@ The migration document lists the renames. All 3,347 specifications passed on mac
 the other repositories' versions unchanged from 0.92. JAStudio followed two: `ProcessIdentity.Current` in
 RunningJAStudio.cs, `ISerializationSamples.FromFolder` in A_note_file_an_earlier_build_wrote.cs. Every package's nuspec
 `releaseNotes` checked: nothing else used. Suite held for load, then all 3,347 passed on machine-manager's go. CI green.
+
+**Hold Compze.Threading too, from 2026-12-20 23:21:** compze-head's heads-up: Threading 0.32.0 (Interprocess
+0.33.0-alpha) renames breakingly and is raised together with the Compze release that follows it, never alone. So add
+`--hold Compze.Threading` to the script's holds, and set it to what a Compze notice names. JAStudio uses none of the
+renamed members it named (`TakeLockTimeoutException`, `…ResumingOnTheThreadPool`, `IMutex.Global`/`Local`), nor TI's
+`MapsEveryTypeThatCanBeAValue`.
