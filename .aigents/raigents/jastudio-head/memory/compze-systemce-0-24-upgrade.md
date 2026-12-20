@@ -258,3 +258,9 @@ logs an at-least-once tommand's failed attempts; 0.90 is groups 4-11 of Magnus's
 `FolderOf` is its own), `UseMemoryPackCache`. JAStudio's own names in the old wording took the standard term too:
 `CorpusNoteFiles.DeclareOnAnInMemoryFileSystemIn`, and `TeventsObservedOnTheUIThread.Registrar.ForTeventsPerUnitOfWork`.
 changes-view.md and the migration document follow. Suite held for load, then all 3,347 passed on machine-manager's go. CI green.
+
+**Compze 0.91.0-alpha, done 2026-12-20 19:18** (`a2f8b251c`), on compze-head's note: it requires DI 0.71.0-alpha, which
+removes `IDependencyInjectionContainerCE` and `IServiceScopeCE`; JAStudio uses neither, so only the versions changed.
+infra-head's UnitOfWork 0.79.0-alpha (container-level `ExecuteUnitOfWork` removed) is on the feed but waits for a
+Compze notice to name it; `NoteUnitsOfWork.Run` already calls it on `IScopeFactory`. All 3,347 specifications passed on
+machine-manager's yes. CI green.
