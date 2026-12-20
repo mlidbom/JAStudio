@@ -264,3 +264,10 @@ removes `IDependencyInjectionContainerCE` and `IServiceScopeCE`; JAStudio uses n
 infra-head's UnitOfWork 0.79.0-alpha (container-level `ExecuteUnitOfWork` removed) is on the feed but waits for a
 Compze notice to name it; `NoteUnitsOfWork.Run` already calls it on `IScopeFactory`. All 3,347 specifications passed on
 machine-manager's yes. CI green.
+
+**Compze 0.92.0-alpha, done 2026-12-20 21:15** (`b2f864d30`), on compze-head's note: with DI 0.72.0-alpha (the
+concrete containers, ServiceResolver and ScopeResolver internal) and UnitOfWork 0.79.0-alpha (container-level
+`ExecuteUnitOfWork` gone); groups 12 and 13 of the public renames. JAStudio followed one: `SnapshotRoundTrip.FindDifferences`
+in CopiesOfTheNotes.cs. The full rename list is in the package's nuspec `releaseNotes`
+(`~/.nuget/packages/compze.teventive/<version>/compze.teventive.nuspec`): check it there, not only compze-head's survey.
+The migration document lists the renames. All 3,347 specifications passed on machine-manager's yes. CI green.
