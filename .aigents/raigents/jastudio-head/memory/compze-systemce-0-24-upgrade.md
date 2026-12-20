@@ -191,3 +191,8 @@ Compze.UnitOfWork: it is Compze.Infrastructure's now (infra-head), at 0.78.0-alp
 `NoteUnitsOfWork` needed no change; Compze.Internals.UnitOfWork comes with it. Internals.SystemBX's System.Transactions
 helpers moved to Compze.Internals.TransactionsBX: unused here. DI, TI and Internals.Logging unchanged. All 3,347
 specifications passed on machine-manager's yes. No code change; CI green.
+
+**Compze 0.79.0-alpha, done 2026-12-20 08:10** (`70023789f`), on compze-head's note: a store kept in tables holds rows
+by TypeId (`ClassNamed` gone), and `FolderOf<T>()` with no name names a files folder by its TypeId; JAStudio names its
+folders, unchanged, see [[taggregate-class-names-by-typeid]]. Held lines unchanged. machine-manager held the suite for
+load, then gave the go; all 3,347 specifications passed. No code change; CI green.

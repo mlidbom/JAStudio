@@ -23,6 +23,8 @@ store name a table row's taggregate class by its TypeId and removes `TaggregateR
   chose; if the store must know the class, a map from folder to TypeId in the store's root.
 - **Magnus, 07:24:** make the folder string optional, the mapped TypeId when none is given. JAStudio keeps passing
   its three names, so nothing moves; I said so on the topic (07:27).
-- **If Magnus decides on TypeId folders,** the corpus move is mine, from the main checkout, by the corpus commit rules.
+- **Shipped in Compze 0.79.0-alpha (2026-12-20):** rows by TypeId, `FolderOf<T>()` optional name; JAStudio took it
+  with its names unchanged (70023789f). Settled for JAStudio.
+- **If Magnus ever wants TypeId folders,** the corpus move is mine, from the main checkout, by the corpus commit rules.
 
 Related: [[compze-systemce-0-24-upgrade]], [[heads-of-the-compze-fprojs]].
