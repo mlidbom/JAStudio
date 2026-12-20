@@ -216,3 +216,8 @@ passed on machine-manager's yes. No code change; CI green.
 **Compze 0.83.0-alpha, done 2026-12-20 12:30** (`b7ae19856`), on compze-head's note: an exactly-once endpoint's SQL
 inbox and outbox delete what they have handled; JAStudio runs none. All 3,347 specifications passed on machine-manager's
 yes. No code change; CI green.
+
+**Compze 0.84.0-alpha, done 2026-12-20 13:00** (`21c67b507`), on compze-head's note, step 4 of Magnus's data
+migrations: migrators for the store in tables and for SQL inboxes and outboxes, and a domain database's container
+checks its serialized data versions; JAStudio keeps files and has no domain database. All 3,347 specifications passed
+on machine-manager's yes. No code change; CI green.
