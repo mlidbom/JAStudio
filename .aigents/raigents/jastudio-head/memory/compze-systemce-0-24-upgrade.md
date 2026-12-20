@@ -221,3 +221,10 @@ yes. No code change; CI green.
 migrations: migrators for the store in tables and for SQL inboxes and outboxes, and a domain database's container
 checks its serialized data versions; JAStudio keeps files and has no domain database. All 3,347 specifications passed
 on machine-manager's yes. No code change; CI green.
+
+**Compze 0.85.0-alpha, done 2026-12-20 13:30** (`ccac1885d`), on compze-head's note: migrators for the SQL tevent
+store and document db; JAStudio uses neither. Suite held for load, then all 3,347 passed on machine-manager's go. No
+code change; CI green (the first wait-for-ci.ps1 quit with an empty result while the run was in progress; a second wait
+saw it succeed). **0.86.0-alpha is on hold:** until its notice says otherwise, JAStudio keeps `[JsonPropertyName]` for
+renames and doesn't name removed members, as the skill `changing-what-the-corpus-stores` says; Compze.SerializedData's
+`[RenamedFrom]`/`[RemovedMember]` apply only to a domain database's migration, and nothing migrates files.
