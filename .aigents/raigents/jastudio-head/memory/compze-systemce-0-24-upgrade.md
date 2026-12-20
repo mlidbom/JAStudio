@@ -283,3 +283,14 @@ RunningJAStudio.cs, `ISerializationSamples.FromFolder` in A_note_file_an_earlier
 (`--hold Compze.Must`): utilities-head, 23:39, Must 0.21.0 goes with Threading 0.32.0, as Must 0.20.0 fails on it. JAStudio uses none of the
 renamed members it named (`TakeLockTimeoutException`, `…ResumingOnTheThreadPool`, `IMutex.Global`/`Local`), nor TI's
 `MapsEveryTypeThatCanBeAValue`.
+
+**Compze 0.96.0-alpha (0.94 and 0.95 in the same move), done 2026-12-21 00:40** (`d7349ffb8`), on compze-head's note:
+with TypeIdentifiers 0.73.0-alpha (TI.DependencyInjection stays 0.70.1-alpha) and UnitOfWork 0.80.0-alpha, xUnit and
+xUnitBDD 0.18.0-beta; Threading, Must and DI held. No C# changed: the `CE` → `MI` extension classes need only a rebuild.
+The migration document lists them; .editorconfig's stale `StringCE` became `StringBX`. All 3,347 specifications passed
+on machine-manager's yes. CI green.
+
+**Waiting: the Threading 0.32.0 move.** threading-head, 00:29: Threading 0.32.0 and Interprocess 0.33.0-alpha are on the
+feed; raise them only with Must 0.21.0, DI and the Infrastructure, TI-interner and Compze releases built on them, on
+compze-head's notice. JAStudio's one edit then: `CorpusCheckoutLock.On` calls `IProcessLock.LastHoldersDescription()`,
+which becomes `FindLastHolderDescription()`.
