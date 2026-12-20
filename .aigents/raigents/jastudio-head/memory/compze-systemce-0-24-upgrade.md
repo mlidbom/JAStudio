@@ -279,6 +279,7 @@ RunningJAStudio.cs, `ISerializationSamples.FromFolder` in A_note_file_an_earlier
 
 **Hold Compze.Threading too, from 2026-12-20 23:21:** compze-head's heads-up: Threading 0.32.0 (Interprocess
 0.33.0-alpha) renames breakingly and is raised together with the Compze release that follows it, never alone. So add
-`--hold Compze.Threading` to the script's holds, and set it to what a Compze notice names. JAStudio uses none of the
+`--hold Compze.Threading` to the script's holds, and set it to what a Compze notice names. Hold `Compze.Must` with it
+(`--hold Compze.Must`): utilities-head, 23:39, Must 0.21.0 goes with Threading 0.32.0, as Must 0.20.0 fails on it. JAStudio uses none of the
 renamed members it named (`TakeLockTimeoutException`, `…ResumingOnTheThreadPool`, `IMutex.Global`/`Local`), nor TI's
 `MapsEveryTypeThatCanBeAValue`.
