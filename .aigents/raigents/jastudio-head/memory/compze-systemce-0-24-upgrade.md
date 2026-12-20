@@ -228,3 +228,11 @@ code change; CI green (the first wait-for-ci.ps1 quit with an empty result while
 saw it succeed). **0.86.0-alpha is on hold:** until its notice says otherwise, JAStudio keeps `[JsonPropertyName]` for
 renames and doesn't name removed members, as the skill `changing-what-the-corpus-stores` says; Compze.SerializedData's
 `[RenamedFrom]`/`[RemovedMember]` apply only to a domain database's migration, and nothing migrates files.
+
+**Compze 0.86.0-alpha, done 2026-12-20 14:40** (`6573758fd`), on compze-head's note, which settled the hold: the
+samples' advice is per store, and snapshots in JSON files, all of JAStudio's, keep `[JsonPropertyName]` and
+`[RemovedMembers]`. Its specifications waited for Cloyt's renaming reload (13:30) and my held sends (14:35); all 3,347
+passed on machine-manager's yes. No code change; CI green.
+**Coming (ti-head, 14:34):** Compze.TypeIdentifiers 0.72.0-alpha and Interning 0.73.0-alpha rename four `ITypeMap`
+members, which JAStudio doesn't use; take them only with Compze.Infrastructure's and Compze's next packages, at the
+versions compze-head's notice names, or Internals.Serialization fails at run time.
