@@ -79,7 +79,8 @@ rules that out now: what Compze offers JAStudio is its packages, a local build o
     `ChangesFoundInStorage` is `StorageChanges`; `FolderOf` is `UseFolder`; `StartingFromAMemoryPackCache` is
     `UseMemoryPackCache`. And 0.92.0-alpha's: `DifferencesBetweenItAndItsCopy` is `FindDifferences`;
     `ITaggregateStoreReader.Reference` is `GetReference`; `ITaggregateReferenceCE`'s `CurrentIfPresent` and
-    `StillPresent` are `CurrentOrNone` and `SelectExisting`.
+    `StillPresent` are `CurrentOrNone` and `SelectExisting`. And 0.96.0-alpha's: the classes of extension members end in
+    `MI` where they ended in `CE`, such as `ITaggregateReferenceMI` and `TeventSubscriberMI`.
   - **The state store is the memory image state store** (Q2,
     in Compze's documents), after Martin Fowler's memory
     image: it holds every taggregate in memory, and its files are what it is rebuilt from at a start. Renames only: the

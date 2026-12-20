@@ -19,7 +19,7 @@ charset = utf-8
 # The rules below are those turned off: for good, each with its reason on its line, and those off only until they are fixed.
 
 # A string comparison without a StringComparison compares culture-sensitively, which is slow and the wrong semantics for
-# Japanese text and for identifiers such as tag names: use Compze's StringCE.StartsWithOrdinal, EndsWithOrdinal and the like.
+# Japanese text and for identifiers such as tag names: use Compze's StringBX.StartsWithOrdinal, EndsWithOrdinal and the like.
 dotnet_diagnostic.CA1310.severity = warning
 
 
