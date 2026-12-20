@@ -212,3 +212,7 @@ migrations: serialization samples record the serialized data versions they were 
 `[assembly: SerializedDataVersion(n)]`, so its samples stay at version 0 and the run stored none. Internals.Serialization
 0.78.0-alpha and the new Compze.SerializedData 0.1.0-alpha come transitively (infra-head's). All 3,347 specifications
 passed on machine-manager's yes. No code change; CI green.
+
+**Compze 0.83.0-alpha, done 2026-12-20 12:30** (`b7ae19856`), on compze-head's note: an exactly-once endpoint's SQL
+inbox and outbox delete what they have handled; JAStudio runs none. All 3,347 specifications passed on machine-manager's
+yes. No code change; CI green.
