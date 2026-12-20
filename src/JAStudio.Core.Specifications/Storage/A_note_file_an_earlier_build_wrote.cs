@@ -22,7 +22,7 @@ namespace JAStudio.Core.Specifications.Storage;
 public class A_note_file_an_earlier_build_wrote
 {
    [XF] public void reads_back_with_nothing_lost() =>
-      ISerializationSamples.In("SerializationSamples", [typeof(VocabNote).Assembly])
+      ISerializationSamples.FromFolder("SerializationSamples", [typeof(VocabNote).Assembly])
                            .Snapshot<VocabNote, VocabDto>(CorpusNoteFiles.VocabFolder, NoteSnapshotsWithEveryMemberHoldingAValue.Vocab)
                            .Snapshot<KanjiNote, KanjiDto>(CorpusNoteFiles.KanjiFolder, NoteSnapshotsWithEveryMemberHoldingAValue.Kanji)
                            .Snapshot<SentenceNote, SentenceDto>(CorpusNoteFiles.SentencesFolder, NoteSnapshotsWithEveryMemberHoldingAValue.Sentence)

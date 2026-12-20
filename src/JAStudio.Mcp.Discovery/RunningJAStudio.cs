@@ -54,7 +54,7 @@ public sealed class RunningJAStudio
    /// <param name="sourceCheckout">The source checkout the JAStudio was started on, with links followed.</param>
    public static RunningJAStudio InThisProcess(JAStudioHost host, Uri mcpServer, DirectoryInfo corpusCheckout, DirectoryInfo sourceCheckout)
    {
-      var thisProcess = ProcessIdentity.OfCurrentProcess;
+      var thisProcess = ProcessIdentity.Current;
       return new RunningJAStudio(host, mcpServer, corpusCheckout, sourceCheckout, thisProcess.ProcessId, thisProcess.StartTime);
    }
 
