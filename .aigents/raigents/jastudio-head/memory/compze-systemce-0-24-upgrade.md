@@ -206,3 +206,9 @@ machine-manager's go. No code change; CI green.
 0.71.0-alpha (adds `TypeId.Guid`), set by hand after the hold; TypeIdentifiers.DependencyInjection 0.70.1-alpha,
 UnitOfWork 0.78.0-alpha, DI and Internals.Logging unchanged. All 3,347 specifications passed on machine-manager's yes.
 No code change; CI green.
+
+**Compze 0.82.0-alpha, done 2026-12-20 11:50** (`9c5af1639`), on compze-head's note, step 5 of Magnus's data
+migrations: serialization samples record the serialized data versions they were stored at. JAStudio declares no
+`[assembly: SerializedDataVersion(n)]`, so its samples stay at version 0 and the run stored none. Internals.Serialization
+0.78.0-alpha and the new Compze.SerializedData 0.1.0-alpha come transitively (infra-head's). All 3,347 specifications
+passed on machine-manager's yes. No code change; CI green.
