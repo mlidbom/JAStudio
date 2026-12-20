@@ -243,3 +243,10 @@ Infrastructure's Internals.Serialization 0.79.0-alpha, transitively. JAStudio ha
 nor any renamed `ITypeMap` member. All 3,347 specifications passed on machine-manager's yes. No code change; CI green.
 0.87.1-alpha (15:42), a fix for exactly-once endpoints whose start fails, which JAStudio doesn't use: folded into the
 next upgrade, as 0.68.1-alpha was.
+
+**Compze 0.88.0-alpha, done 2026-12-20 17:05** (`2478efa6b`), on compze-head's note: Magnus's terminology review
+renamed Compze's public snames (the skill `standard-snames-and-terms` lists them in pairs). JAStudio followed in six
+files: `StoreInJsonFiles`, `GetAllReferences`, and `ITaggregateJsonFiles.GetPath` / `FindTaggregate`; its own `PathOf`
+methods (MediaStore, the JSON diffs, JAStudioIdentity) stay. dev_docs/taggregates/shared/the-migration.md lists the new
+names. No stored or sent spelling changed. It brought 0.87.1-alpha's fix. Suite held for load, then all 3,347 passed on
+machine-manager's go. CI green.
