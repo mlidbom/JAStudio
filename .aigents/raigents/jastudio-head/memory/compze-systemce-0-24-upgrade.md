@@ -271,3 +271,8 @@ concrete containers, ServiceResolver and ScopeResolver internal) and UnitOfWork 
 in CopiesOfTheNotes.cs. The full rename list is in the package's nuspec `releaseNotes`
 (`~/.nuget/packages/compze.teventive/<version>/compze.teventive.nuspec`): check it there, not only compze-head's survey.
 The migration document lists the renames. All 3,347 specifications passed on machine-manager's yes. CI green.
+
+**Compze 0.93.0-alpha, done 2026-12-20 23:20** (`c6ad19942`), on compze-head's note: group 14 of the public renames;
+the other repositories' versions unchanged from 0.92. JAStudio followed two: `ProcessIdentity.Current` in
+RunningJAStudio.cs, `ISerializationSamples.FromFolder` in A_note_file_an_earlier_build_wrote.cs. Every package's nuspec
+`releaseNotes` checked: nothing else used. Suite held for load, then all 3,347 passed on machine-manager's go. CI green.
