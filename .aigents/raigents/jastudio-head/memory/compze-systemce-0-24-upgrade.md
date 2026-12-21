@@ -293,5 +293,5 @@ on machine-manager's yes. CI green.
 **Waiting: the Threading 0.32.0 move.** threading-head, 00:29: Threading 0.32.0 and Interprocess 0.33.0-alpha are on the
 feed; raise them only with Must 0.21.0, DI and the Infrastructure, TI-interner and Compze releases built on them, on
 compze-head's notice. JAStudio's one edit then: `CorpusCheckoutLock.On` calls `IProcessLock.LastHoldersDescription()`,
-which becomes `FindLastHolderDescription()`. Take Interprocess 0.33.1-alpha (threading-head, 01:05): it fixes, on
-Linux, a zero-timeout take of a free `IProcessLock` returning no hold, the very take `CorpusCheckoutLock.On` makes.
+which becomes `FindLastHolderDescription()`. Take Threading 0.32.1 and Interprocess 0.33.2-alpha together (threading-head, 01:17), or what the notice names if
+newer: Interprocess 0.33.1 fixed, on Linux, a zero-timeout take of a free `IProcessLock` returning no hold, the very take `CorpusCheckoutLock.On` makes.
