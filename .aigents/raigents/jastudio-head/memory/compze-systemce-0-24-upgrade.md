@@ -297,5 +297,9 @@ Internals.Logging 0.76.0-alpha. JAStudio's one edit: `IProcessLock.FindLastHolde
 whose zero-timeout take Interprocess 0.33.1 fixed on Linux. Before the suite, checked the built Compze DLLs for the old
 type names (`ResumingOnTheThreadPool`): none. Suite held for load, then all 3,347 passed on machine-manager's go. CI green.
 
+**Compze 0.98.0-alpha, done 2026-12-21 10:01** (`af9d09efc`), on compze-head's note: only Compze's nine lines, no code;
+`AssertEachReadsBack` now also requires samples of at-least-once tommands, of which JAStudio stores none. All 3,347
+specifications passed on machine-manager's yes. CI green.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
