@@ -290,8 +290,12 @@ xUnitBDD 0.18.0-beta; Threading, Must and DI held. No C# changed: the `CE` → `
 The migration document lists them; .editorconfig's stale `StringCE` became `StringBX`. All 3,347 specifications passed
 on machine-manager's yes. CI green.
 
-**Waiting: the Threading 0.32.0 move.** threading-head, 00:29: Threading 0.32.0 and Interprocess 0.33.0-alpha are on the
-feed; raise them only with Must 0.21.0, DI and the Infrastructure, TI-interner and Compze releases built on them, on
-compze-head's notice. JAStudio's one edit then: `CorpusCheckoutLock.On` calls `IProcessLock.LastHoldersDescription()`,
-which becomes `FindLastHolderDescription()`. Take Threading 0.32.1 and Interprocess 0.33.2-alpha together (threading-head, 01:17), or what the notice names if
-newer: Interprocess 0.33.1 fixed, on Linux, a zero-timeout take of a free `IProcessLock` returning no hold, the very take `CorpusCheckoutLock.On` makes.
+**Compze 0.97.0-alpha, the move onto Threading 0.32, done 2026-12-21 02:38** (`f988d08e0`), on compze-head's note: Threading
+0.32.0 is a binary break, a package built on 0.31 fails at run time wherever it awaits through `caf()`, so the whole set
+moved in one step: Threading 0.32.1, Interprocess 0.33.2-alpha, DI 0.73.0-alpha, Must 0.21.0, UnitOfWork 0.81.0-alpha,
+Internals.Logging 0.76.0-alpha. JAStudio's one edit: `IProcessLock.FindLastHolderDescription()` in `CorpusCheckoutLock.On`,
+whose zero-timeout take Interprocess 0.33.1 fixed on Linux. Before the suite, checked the built Compze DLLs for the old
+type names (`ResumingOnTheThreadPool`): none. Suite held for load, then all 3,347 passed on machine-manager's go. CI green.
+
+**At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
+them by hand to what the Compze notice names.
