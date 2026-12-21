@@ -27,7 +27,7 @@ public sealed class CorpusCheckoutLock : IDisposable
       var theLock = IProcessLock.New(LockFileOf(corpusCheckoutFolder));
       return new CorpusCheckoutLock(theLock.TryTake($"working on the corpus checkout {corpusCheckoutFolder}", WaitTimeout.Zero)
                                  ?? throw new InvalidOperationException($"Another JAStudio works on the corpus checkout {corpusCheckoutFolder}: a standalone or a headless JAStudio holds it " +
-                                                                        $"{theLock.LastHoldersDescription() ?? "and hasn't yet said which it is"}. Two JAStudios would overwrite " +
+                                                                        $"{theLock.FindLastHolderDescription() ?? "and hasn't yet said which it is"}. Two JAStudios would overwrite " +
                                                                         "each other's edits, so close the other one first."));
    }
 
