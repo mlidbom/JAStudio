@@ -305,5 +305,9 @@ specifications passed on machine-manager's yes. CI green.
 `ISerializationSamples.FromFolder` split in two overloads, JAStudio's call unchanged. Suite held for load, then all 3,347
 passed on machine-manager's go. CI green.
 
+**Compze 0.100.0-alpha, skipped 2026-12-21 14:52:** compze-head said skipping it until the next release is fine: typermedia
+addressed to one of several endpoints, and renames in the administration API, none of it JAStudio's. The next upgrade takes
+it along.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
