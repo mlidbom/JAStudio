@@ -301,5 +301,9 @@ type names (`ResumingOnTheThreadPool`): none. Suite held for load, then all 3,34
 `AssertEachReadsBack` now also requires samples of at-least-once tommands, of which JAStudio stores none. All 3,347
 specifications passed on machine-manager's yes. CI green.
 
+**Compze 0.99.0-alpha, done 2026-12-21 10:41** (`f95c82353`), on compze-head's note: only Compze's nine lines, no code;
+`ISerializationSamples.FromFolder` split in two overloads, JAStudio's call unchanged. Suite held for load, then all 3,347
+passed on machine-manager's go. CI green.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
