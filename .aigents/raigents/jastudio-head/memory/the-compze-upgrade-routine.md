@@ -22,7 +22,8 @@ this paragraph.
 4. Follow the renames: the notice, each package's nuspec `releaseNotes` in `~/.nuget/packages`, and a grep of code and
    dev_docs. JAStudio's own names in the old wording follow too.
 5. `dotnet restore JAStudio.slnx`, then `full-build.ps1` and pytest side by side.
-6. Ask machine-manager, then `dev_scripts/run-the-specifications.ps1 -NoBuild`, and tell it when the run is done.
+6. `dev_scripts/run-the-specifications.ps1 -NoBuild`. It takes about 20 seconds since the heap tools went (8aa80ff67,
+   2026-12-22), so it no longer needs machine-manager's yes, which is for heavy load of more than a minute.
 7. Commit by path, push main, build `src/JAStudio.StandaloneHost`, and run `dev_scripts/wait-for-ci.ps1 -Commit <sha>` in
    the background.
 8. When CI is green: the entry in [[compze-systemce-0-24-upgrade]], its `MEMORY.md` line, and the report to compze-head.
