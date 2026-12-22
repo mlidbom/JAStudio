@@ -20,7 +20,9 @@ diag*.txt
 snapshot_kanji.json
 snapshot_sentences.json
 snapshot_vocab.json
-/venv/
+# In a linked worktree, venv is a link to the main checkout's, a junction on Windows. So no slash at the end: a rule with one
+# matches only folders, and libgit2, which Cloyt reads the status with, takes a junction for a link and would report it.
+/venv
 /.spec-runs/
 /dev_docs/resharper-report.txt
 /src/JAStudio.Web/wwwroot/css/
