@@ -184,20 +184,6 @@ public sealed class ReservoirFile : IDisposable
                                                                                       AnalysisIn(reader, 5, sentenceId: reader.GetInt64(0))));
    }
 
-   /// <summary>Every sentence, in the order they were added, read as they're enumerated.</summary>
-   public IEnumerable<ReservoirSentence> EverySentence() => _connection.RowsReadAsEnumerated("select id, text from sentence order by id", ReservoirSentenceIn);
-
-   /// <summary>The analyses of those of the sentences with the ids <paramref name="ids"/> that have one, by the sentence's id.</summary>
-   public IReadOnlyDictionary<long, ReservoirSentenceAnalysis> AnalysesOf(IEnumerable<long> ids)
-   {
-      AssertTheAnalysesAreOfTheCurrentVersion();
-      return ids.Distinct()
-                .Chunk(IdsPerQuery)
-                .SelectMany(batch => _connection.Rows($"select sentence, analysis from sentence_analysis where sentence in ({string.Join(",", batch)})",
-                                                      reader => KeyValuePair.Create(reader.GetInt64(0), AnalysisIn(reader, 1, sentenceId: reader.GetInt64(0)))))
-                .ToDictionary();
-   }
-
    /// <summary>The sentences with the ids <paramref name="ids"/>, by id.</summary>
    public IReadOnlyDictionary<long, StoredReservoirSentence> SentencesWithIds(IEnumerable<long> ids) =>
       ids.Distinct()

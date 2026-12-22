@@ -108,7 +108,7 @@ results are representative, given that too large a corpus could make a parsing c
   that it's under 30%, 30 under 10%, 100 under 3%.
 - **Representative frequencies come from the reservoir, not the working set:** the working set exercises each vocab and
   holds the confirmed answers; how often a change's effect occurs in real text is a question to ask the reservoir per
-  change, as `what_a_vocab_does_in_the_reservoir` does for a vocab.
+  change.
 - **Judging a change depends on grouping, not on how many sentences changed.** Every added sentence holds particles and
   auxiliaries, so the frequent vocab grow with any growth, and they already have up to 16,332 sentences. A change to one
   of them is judged by its kinds of change, with counts and a few examples of each, and by the confirmed sentences, where

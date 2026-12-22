@@ -32,9 +32,6 @@ public sealed partial record ReservoirSentenceAnalysis(IReadOnlyList<ReservoirWo
          new((short)match.StartIndex, numbers.VocabNumber(match.Vocab), [.. match.FailureReasons.Select(numbers.ReasonNumber)]);
    }
 
-   /// <summary>Whether the vocab with the number <paramref name="vocabNumber"/> has a valid match in the sentence.</summary>
-   public bool HasAValidMatchOfTheVocabNumbered(int vocabNumber) => Words.Any(it => it.IsValid && it.VocabNumber == vocabNumber);
-
    /// <summary>The numbers of the vocab with a valid match in the sentence, each once.</summary>
    public IEnumerable<int> VocabNumbersOfItsValidMatches() => Words.Where(it => it is { IsValid: true, Kind: ReservoirWordKind.Vocab }).Select(it => it.VocabNumber).Distinct();
 

@@ -8,7 +8,6 @@ using JAStudio.Core.LanguageServices.Parsing;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Reservoir;
 using JAStudio.Core.Reservoir.Analysis;
-using JAStudio.Core.Reservoir.Feedback;
 using JAStudio.Core.Reservoir.Importing;
 using JAStudio.Core.Reservoir.Storage.Media;
 using JAStudio.Core.Reservoir.Measures;
@@ -32,7 +31,6 @@ static class ReservoirCommands
                         reservoir fill-decks --reservoir-file <file> --collection <name> --folder <folder of .apkg files and of decks' collection databases>
                         reservoir fill-subtitles --reservoir-file <file> --collection <name> --zip-or-folder <a zip or folder of a folder per show>
                         reservoir analyze --reservoir-file <file> --source-checkout <folder> --corpus-folder <folder> [--anki-collection-file <file>]
-                        reservoir vocab --reservoir-file <file> --vocab <questions, separated by commas> --most-sentences <count> --source-checkout <folder> --corpus-folder <folder> [--anki-collection-file <file>]
                         reservoir report --reservoir-file <file> --report-folder <folder> --sentences-to-pick <count> --source-checkout <folder> --corpus-folder <folder> [--anki-collection-file <file>]
                         reservoir working-set-sizes --reservoir-file <file> --words <vocab, vocab-and-dictionary-words or every-word> --sentences-for-each-word <counts, separated by commas> --source-checkout <folder> --corpus-folder <folder> [--anki-collection-file <file>]
                         """;
@@ -44,7 +42,6 @@ static class ReservoirCommands
       ["fill-decks", .. var values] => FillDecks(CommandLineValues.From(values)),
       ["fill-subtitles", .. var values] => FillSubtitles(CommandLineValues.From(values)),
       ["analyze", .. var values] => Analyze(CommandLineValues.From(values)),
-      ["vocab", .. var values] => TellWhatEachVocabDoes(CommandLineValues.From(values)),
       ["report", .. var values] => Report(CommandLineValues.From(values)),
       ["working-set-sizes", .. var values] => TellTheWorkingSetSizes(CommandLineValues.From(values)),
       _ => throw new ArgumentException($"Unknown reservoir command: {string.Join(' ', args)}{Environment.NewLine}{Usage}")
@@ -113,25 +110,6 @@ static class ReservoirCommands
       using var reservoir = ExistingReservoir(values);
       using var jastudio = LoadedHeadlessJAStudio.From(HeadlessJAStudioSetup.From(values));
       new ReservoirAnalyzing(reservoir, jastudio.Root.Resolve<AnalysisServices>(), Console.WriteLine).AnalyzeEveryUnanalyzedSentence();
-      return 0;
-   }
-
-   /// <summary>Tells what each vocab named by <c>--vocab</c> does in the reservoir, as the corpus checkout has it now (<see cref="WhatAVocabDoesInTheReservoir"/>).</summary>
-   static int TellWhatEachVocabDoes(CommandLineValues values)
-   {
-      using var reservoir = ExistingReservoir(values);
-      using var jastudio = LoadedHeadlessJAStudio.From(HeadlessJAStudioSetup.From(values));
-      var texts = ReservoirSentenceTexts.LoadedFrom(reservoir);
-      Console.WriteLine($"{texts.Count:N0} sentence texts loaded.");
-      var services = jastudio.Root.Resolve<AnalysisServices>();
-      var mostSentences = values.Integer("most-sentences");
-      foreach(var vocab in values.Value("vocab").Split(',').SelectMany(question => services.Vocab.WithQuestion(question.Trim())))
-      {
-         var watch = Stopwatch.StartNew();
-         var whatItDoes = WhatAVocabDoesInTheReservoir.Of(vocab, reservoir, texts, services, mostSentences);
-         Console.WriteLine($"{whatItDoes.Described()}({watch.Elapsed.TotalSeconds:F1} s){Environment.NewLine}");
-      }
-
       return 0;
    }
 
