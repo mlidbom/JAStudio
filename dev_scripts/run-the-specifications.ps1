@@ -1,7 +1,6 @@
 <#
 .SYNOPSIS
-Runs the solution's specifications, and keeps every failure's name, message and stack trace in a report, with what the rest of
-the machine was doing meanwhile.
+Runs the solution's specifications, and keeps every failure's name, message and stack trace in a report.
 
 .DESCRIPTION
 Builds JAStudio.slnx, then runs dotnet test on each of its specification projects at once, each writing its TRX results file to
@@ -18,10 +17,6 @@ results, as when its test host crashes, is named too, and fails the run, filter 
 
 With -Times, it runs the suite that many times in a row, building only before the first, and the report says how many of the
 runs each failing specification failed in: the way to hunt a flaky one, and to confirm a fix to it under load.
-
-Each run's report also says how much processor time the rest of the machine used meanwhile, and the processes that used the
-most. Other sessions' builds and test runs, NCrunch and Rider share the machine, and a failure that comes only under load
-shows here when it came.
 
 .PARAMETER Times
 How many times to run the suite in a row. 1 by default.
@@ -56,41 +51,6 @@ $TrxNamespace = @{ trx = 'http://microsoft.com/schemas/VisualStudio/TeamTest/201
 $SpecificationProjects = @(([xml](Get-Content -LiteralPath $Solution -Raw)).SelectNodes('//Project') |
                            Where-Object { $_.Path -like '*Specifications.csproj' } |
                            ForEach-Object { Get-Item -LiteralPath (Join-Path $Checkout $_.Path) })
-
-function Get-ProcessorSecondsByProcess {
-   $seconds = @{}
-   foreach($process in Get-Process) {
-      try { $seconds[[int]$process.Id] = [pscustomobject]@{ Name = $process.ProcessName; Seconds = $process.TotalProcessorTime.TotalSeconds } } catch { }
-   }
-   $seconds
-}
-
-<# Each running process's id and command line. On Windows in one query for them all, where PowerShell's CommandLine property of a process
-   asks Windows for that process's alone; elsewhere, such as on CI's Linux, by that property. A process that exits while it's read is left
-   out. #>
-function Get-TheCommandLineOfEachProcess {
-   if($IsWindows) {
-      return Get-CimInstance Win32_Process | ForEach-Object { [pscustomobject]@{ Id = [int]$_.ProcessId; CommandLine = $_.CommandLine } }
-   }
-   foreach($process in Get-Process) {
-      try { [pscustomobject]@{ Id = $process.Id; CommandLine = $process.CommandLine } } catch { }
-   }
-}
-
-<# The processes that aren't this run's: neither this script nor a process whose command line names this checkout, as the specifications'
-   test hosts and the builds do. A process of this run that exited before the end isn't seen, nor counted. The compiler server, VBCSCompiler,
-   serves every build on the machine, this run's own too, so in a run that builds, much of its time may be this run's. #>
-function Get-TheRestOfTheMachine($before, $after) {
-   $ours = @{ [int]$PID = $true }
-   foreach($process in Get-TheCommandLineOfEachProcess) {
-      if($process.CommandLine -and $process.CommandLine.IndexOf($Checkout, [StringComparison]::OrdinalIgnoreCase) -ge 0) { $ours[$process.Id] = $true }
-   }
-   foreach($id in $after.Keys) {
-      if($ours.ContainsKey($id)) { continue }
-      $start = if($before.ContainsKey($id)) { $before[$id].Seconds } else { 0 }
-      [pscustomobject]@{ Name = $after[$id].Name; Seconds = $after[$id].Seconds - $start }
-   }
-}
 
 <# Every specification's result in the TRX files in $folder, the results folder of the specification project $project. #>
 function Read-TheResults([string] $folder, [string] $project) {
@@ -136,11 +96,9 @@ function Invoke-TheSpecificationProjects([string] $folder) {
 function Invoke-ARun([int] $number) {
    $folder = Join-Path $RunFolder "run-$number"
    Write-Host "Run $number of $Times..." -ForegroundColor Cyan
-   $before = Get-ProcessorSecondsByProcess
    $stopwatch = [Diagnostics.Stopwatch]::StartNew()
    $exitCodes = @(Invoke-TheSpecificationProjects $folder)
    $seconds = $stopwatch.Elapsed.TotalSeconds
-   $others = @(Get-TheRestOfTheMachine $before (Get-ProcessorSecondsByProcess))
 
    $results = @($SpecificationProjects | ForEach-Object { Read-TheResults (Join-Path $folder $_.BaseName) $_.BaseName })
    $projectsWithResults = @($results | ForEach-Object Project | Select-Object -Unique)
@@ -153,8 +111,6 @@ function Invoke-ARun([int] $number) {
       ProjectsWithNoResults                  = @($SpecificationProjects | ForEach-Object BaseName | Where-Object { $_ -notin $projectsWithResults })
       Failures                               = $failures
       ProjectsFailingOutsideAnySpecification = @($exitCodes | Where-Object { $_.ExitCode -ne 0 -and $_.Project -notin $projectsWithFailures } | ForEach-Object Project)
-      OtherProcessorSeconds                  = [math]::Round(($others | Measure-Object Seconds -Sum).Sum, 1)
-      OthersUsingTheMost                     = ($others | Sort-Object Seconds -Descending | Select-Object -First 5 | ForEach-Object { "$($_.Name) $([math]::Round($_.Seconds, 1)) s" }) -join ', '
    }
 }
 
@@ -188,8 +144,6 @@ function Write-TheReport($runs) {
    foreach($run in $runs) {
       $lines.Add('')
       $lines.Add("## Run $($run.Number): $($run.Failures.Count) failed, in $($run.Seconds) s")
-      $lines.Add('')
-      $lines.Add("The rest of the machine used $($run.OtherProcessorSeconds) processor-seconds meanwhile; the most: $($run.OthersUsingTheMost).")
       $lines.Add('')
       if($run.ProjectsWithNoResults.Count -gt 0) {
          $why = if($Filter) { 'no specification in them matched the filter, or they failed before running any' } else { 'they failed before running any specification' }

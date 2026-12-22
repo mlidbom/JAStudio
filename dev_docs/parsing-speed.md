@@ -23,8 +23,9 @@ limited it, and what was done about it (Magnus and Claude, 2026-11-12).
 - **Other development work often runs on this machine** (Magnus, 2026-11-12), such as other sessions' builds and tests.
   It takes cores from the runs, and made the same code's times vary by up to a factor of 2.5 that day. A run during which
   the other processes used more than a little processor time was disturbed: repeat it when they're quiet. Check that
-  before reading anything into a difference. The process's own processor time doesn't escape it: a thread sharing a
-  physical core with another process's runs slower, and its time counts on.
+  before reading anything into a difference: the skill `kymo` tells how busy the machine was at any time. The process's
+  own processor time doesn't escape it: a thread sharing a physical core with another process's runs slower, and its time
+  counts on.
 - **Compare in one sitting:** start the old code and the new one after each other, rather than comparing with numbers
   from earlier.
 - **A megabyte is 1,000,000 bytes** in the figures below, as `dotnet-dump` counts. Until 2026-11-12,
@@ -144,8 +145,8 @@ limited it, and what was done about it (Magnus and Claude, 2026-11-12).
 ## The first full rebuild after a start (2026-11-12)
 
 A full rebuild reparses every sentence, then updates every note's generated data and tags, each step on
-`ReanalysisThreads` threads (Magnus's configuration: 16). `full_rebuild` reports its time and the processor time other
-processes used meanwhile, and the headless log has each step's time (`TaskLogEntry`'s tree, written when the rebuild ends).
+`ReanalysisThreads` threads (Magnus's configuration: 16). `full_rebuild` reports its time, and the headless log has
+each step's time (`TaskLogEntry`'s tree, written when the rebuild ends).
 
 - **Reparsing is most of it:** of a warm rebuild's 1.4 s, reparsing took 0.9 s and the rest 0.5 s, on one thread, 0.3 s
   of it updating the vocab.
