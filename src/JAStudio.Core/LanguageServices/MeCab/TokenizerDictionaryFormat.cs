@@ -59,20 +59,18 @@ public sealed class TokenizerDictionaryFormat
       throw new ArgumentException($"The tokenizer dictionary in {folder.FullName} is neither IPADIC nor UniDic, by its dicrc.");
    }
 
-   /// <summary>The token MeCab gives as <paramref name="node"/>, which starts at <paramref name="start"/> in the text, described as this format describes it.</summary>
-   internal RawMeCabToken TokenOf(MeCabNode node, int start)
+   /// <summary>The token MeCab gives as <paramref name="node"/>, described as this format describes it.</summary>
+   internal RawMeCabToken TokenOf(MeCabNode node)
    {
       var fields = MeCabFeatureFields.Of(node.Feature);
-      return new RawMeCabToken(start,
-                            node.Surface,
-                            IsUnknownToTheDictionary: node.Stat == MeCabNodeStat.Unk,
-                            PartOfSpeech: string.Join(',', FieldOrNothing(0), FieldOrNothing(1), FieldOrNothing(2), FieldOrNothing(3)),
-                            InflectionType: FieldOrNothing(4),
-                            InflectionForm: FieldOrNothing(5),
-                            BaseForm: FieldOrNothing(_baseFormField),
-                            Lemma: _lemmaField is {} lemmaField ? FieldOrNothing(lemmaField) : null,
-                            Reading: FieldOrNothing(_readingFieldAmong(fields.Count)),
-                            Pronunciation: FieldOrNothing(_pronunciationField));
+      return new RawMeCabToken(node.Surface,
+                               PartOfSpeech: string.Join(',', FieldOrNothing(0), FieldOrNothing(1), FieldOrNothing(2), FieldOrNothing(3)),
+                               InflectionType: FieldOrNothing(4),
+                               InflectionForm: FieldOrNothing(5),
+                               BaseForm: FieldOrNothing(_baseFormField),
+                               Lemma: _lemmaField is {} lemmaField ? FieldOrNothing(lemmaField) : null,
+                               Reading: FieldOrNothing(_readingFieldAmong(fields.Count)),
+                               Pronunciation: FieldOrNothing(_pronunciationField));
 
       // MeCab's "nothing" for a field the features don't have, as an unknown word's don't.
       string FieldOrNothing(int index) => index < fields.Count ? fields[index] : RawMeCabToken.Nothing;

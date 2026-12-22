@@ -90,11 +90,11 @@ database is generated on first use into the same folder. Claude recommended it o
 
 ## The comparison tool
 
-`JAStudio.HeadlessHost tokenizer-dictionaries compare --first <folder, or bundled-ipadic> --second <folder>
---reservoir-file <file> --sentences <count> --report-folder <folder>` tokenizes a sample of the reservoir's sentences,
-spread evenly over it, with both dictionaries, aligns their tokens by position (`AlignedSpan`), and writes a report
-(`TokenizerDictionaryComparisonReport`): `report.md`, and a tab-separated file of each kind of difference in full, with
-examples. A million sentences take 15 seconds, plus a minute reading them from the reservoir, which is only read.
+The findings below come from a command of the headless JAStudio, `tokenizer-dictionaries compare`, built for this switch
+and deleted on 2026-12-22, when it was done: Git has it. It tokenized a sample of the reservoir's sentences, spread evenly
+over it, with both dictionaries, aligned their tokens by position, and wrote a report, `report.md`, and a tab-separated
+file of each kind of difference in full, with examples. A million sentences took 15 seconds, plus a minute reading them
+from the reservoir.
 
 - **Where they cut differently** (`cutting-differences.tsv`): IPADIC's ひとつ against UniDic's ひと|つ.
 - **For the tokens both cut alike, how each describes them:** parts of speech, inflection types, inflection forms, base

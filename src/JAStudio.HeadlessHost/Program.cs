@@ -35,7 +35,6 @@ static class Program
       return args switch
       {
          [ReservoirCommands.CommandName, .. var reservoirCommand] => ReservoirCommands.Run(reservoirCommand),
-         [TokenizerDictionaryCommands.CommandName, .. var tokenizerDictionaryCommand] => TokenizerDictionaryCommands.Run(tokenizerDictionaryCommand),
          _ => ServeJAStudiosMcpServer(HeadlessHostArguments.From(args))
       };
    }

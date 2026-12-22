@@ -36,9 +36,9 @@ piece of code, or that would otherwise be lost in a long response.
 - **(Magnus, 2026-11-13) Tokenize each sentence with the UniDic that fits its source.** UniDic comes as a spoken-language
   dictionary (csj), which JAStudio uses, and a written-language one (cwj). Eventually both, picked by what's known of the
   sentence's source: anime, spoken; an audiobook, written. A guess: whether it gives better results is to be found out. The
-  comparison tool (`tokenizer-dictionaries compare`) and the parsing cases are where to find out: on the parsing cases the
-  written one read 7 everyday-speech sentences wrong that the spoken one reads right, and 2 right that the spoken one reads
-  wrong (`dev_docs/todo/switching-to-unidic.md`).
+  parsing cases are where to find out: on them the written one read 7 everyday-speech sentences wrong that the spoken one
+  reads right, and 2 right that the spoken one reads wrong (`dev_docs/todo/switching-to-unidic.md`). The command that
+  compared two dictionaries over the reservoir, `tokenizer-dictionaries compare`, was deleted on 2026-12-22, and Git has it.
 - **(Claude, 2026-11-13) Compare a tool's answers across connected JAStudios, in the gateway.** Comparing how two
   branches parse means calling `analyze_sentence` on `anki-main` and on `standalone-unidic` and reading the two answers
   side by side, sentence by sentence. A gateway tool could call one tool with the same arguments in several connected
