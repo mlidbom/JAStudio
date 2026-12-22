@@ -92,12 +92,6 @@ sealed class HeadlessJAStudioProcess : IAsyncDisposable
    /// <summary>Stops the headless JAStudio, if it's still running, and waits until it has exited.</summary>
    public async ValueTask DisposeAsync()
    {
-      //bug: after describe_what_the_heap_holds, this throws an AggregateException of "Access is denied", and stop_headless_jastudio and
-      //   start_headless_jastudio fail with it. Each census's snapshot (HeapCensus, ClrMD's DataTarget.CreateSnapshotAndAttach) leaves a
-      //   process behind, a child of the headless JAStudio's process: one that has exited, with no threads and no memory, but that
-      //   something still holds a handle to, so it stays listed, and TerminateProcess on it is refused. Five of them were still there an hour
-      //   after the first was made, their headless JAStudios long gone (2026-12-01). The headless JAStudio is killed all the same, so the next
-      //   start works. Find what holds the handles, such as ClrMD's snapshot reader, or leave exited processes out of the tree killed here.
       if(!_process.HasExited) _process.Kill(entireProcessTree: true);
       await _process.WaitForExitAsync().caf();
       _process.Dispose();

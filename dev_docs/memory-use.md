@@ -5,12 +5,15 @@ on the headless JAStudio with the corpus loaded: 49,162 sentences, 28,004 vocab 
 
 ## How it's measured
 
-`describe_what_the_heap_holds` counts the heap by type, and the strings by value, after collecting all garbage: compare a
-call before a change and one after, both on a JAStudio that has just started or both on one that has run a while. A
-few thousand large `byte[]`s come and go: right after a start, they held 1.1 MB once and 119 MB, in 5,987 arrays, another
-time. Pooled buffers, presumably, not notes: compare the types that are notes'.
+With `dotnet-dump`, as described below. Until 2026-12-22 JAStudio's MCP server had tools of its own for it,
+`describe_what_the_heap_holds` among them, which most figures here come from. Magnus had them deleted: "We do not built
+permanent tools to do profiling".
 
-The first measurement, below, came before that tool: `describe_memory` with `alsoAfterCollectingGarbage`, 1,108 MB on
+Compare a measurement before a change with one after, both on a JAStudio that has just started or both on one that has
+run a while. A few thousand large `byte[]`s come and go: right after a start, they held 1.1 MB once and 119 MB, in 5,987
+arrays, another time. Pooled buffers, presumably, not notes: compare the types that are notes'.
+
+The first measurement, below, came before those tools: `describe_memory` with `alsoAfterCollectingGarbage`, 1,108 MB on
 the managed heap after the most thorough collection, in megabytes of 1024 × 1024 bytes, which that tool counted then:
 1,162 MB as every tool counts now. Then a heap dump (`dotnet-dump collect -p <pid> --type Heap`, 1.4 GB) summed by type (`dotnet-dump analyze` with
 `dumpheap -stat -live`) and by string value (`dumpheap -strings`), and `gcroot` for who holds an object. `objsize` on a

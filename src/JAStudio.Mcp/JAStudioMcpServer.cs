@@ -22,7 +22,6 @@ using JAStudio.Mcp.Tools.Corpus;
 using JAStudio.Mcp.Tools.Dictionary;
 using JAStudio.Mcp.Tools.Editing;
 using JAStudio.Mcp.Tools.Matching;
-using JAStudio.Mcp.Tools.Memory;
 using JAStudio.Mcp.Tools.Notes;
 using JAStudio.Mcp.Tools.ParsingCases;
 using JAStudio.Mcp.Tools.Rebuilding;
@@ -144,7 +143,6 @@ public sealed partial class JAStudioMcpServer
              .WithTools<StudyNoteTools>(ToolResultJsonOptions)
              .WithTools<SyncTools>(ToolResultJsonOptions)
              .WithTools<ReservoirTools>(ToolResultJsonOptions)
-             .WithTools<MemoryTools>(ToolResultJsonOptions)
              .WithTools<SharedConditionTools>(ToolResultJsonOptions)
              .WithTools<ParsingCaseTools>(ToolResultJsonOptions);
       builder.Services.AddSingleton<CorpusCheckout>();

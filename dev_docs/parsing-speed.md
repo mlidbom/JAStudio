@@ -6,7 +6,7 @@ limited it, and what was done about it (Magnus and Claude, 2026-11-12).
 ## How to measure it
 
 - **With a profiler, or with code written for the occasion and thrown away afterwards** (Magnus, 2026-12-22: "We do not
-  built permanent tools to do profiling"). The figures below come from five tools JAStudio's MCP server had until then,
+  built permanent tools to do profiling"). The figures below come from tools JAStudio's MCP server had until then,
   `time_parsing_every_sentence` among them, which Git still has.
 - **Discard the first run after a start,** which is several times slower than the next ones, and collect all garbage before
   each run, so that every run starts from the same memory. The memory a run allocates is the same every time, within 0.1%,

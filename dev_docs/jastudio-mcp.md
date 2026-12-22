@@ -117,8 +117,7 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     yet** (`ToolsThatReadTheNotes`, `JPCollection.WhyItHasNoNotesToUseYet`): JAStudio hasn't loaded the collection yet,
     or its load failed, with the exception. They'd otherwise answer from a collection still loading, or from none. The
     tools marked `WorksWithoutTheNotes` run anyway: `reload_the_collection`, `fast_forward_the_corpus_checkout`,
-    `list_changed_notes`, `diff_the_changed_notes`, `describe_collection`, which says why too, and
-    `describe_what_the_heap_holds`.
+    `list_changed_notes`, `diff_the_changed_notes`, `describe_collection`, which says why too.
 - **Reloading** (`JPCollection.ReloadFromBackend`, and `ReloadFromBackendAfter`, which makes a change to the corpus
   checkout, such as the fast-forward, while the collection holds no notes):
   - **Each note whose file changed on disk is passed on as updated,** so what follows note updates catches up, such as
@@ -294,7 +293,7 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
   showed at once why まかれる parses as まかる + える + う (MeCab reads まかれる as one ichidan verb, and the preprocessing
   splits it as a godan potential).
 - **No tools for profiling** (Magnus, 2026-12-22): "We do not built permanent tools to do profiling. Profiling is done with
-  profilers or temp code and then thrown away". The five tools that measured parsing and memory were deleted that day.
+  profilers or temp code and then thrown away". The seven tools that measured parsing and memory were deleted that day.
 - **Shared-conditions, built (2026-11-12):** `list_the_shared_conditions` lists the corpus's shared-conditions, each with its
   definition as code and the vocab and shared-conditions that use it. `define_a_shared_condition` defines one, from its
   subject, its name and its definition in the JSON a vocab's match-condition is stored in, and saves it in its own file in
@@ -312,24 +311,6 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
   of a group's conditions, that several vocab's match-conditions hold, as candidates for shared-conditions, each with its
   definition ready for `define_a_shared_condition`: built at Magnus's suggestion, to find what's worth naming (step 2 of
   increment 6). It proposes; a mind names and decides.
-- **What the heap holds, built (2026-11-12):** `describe_what_the_heap_holds` collects all garbage, then counts every
-  object on the managed heap from a snapshot of the process, with ClrMD (`HeapCensus`), as `dotnet-dump`'s
-  `dumpheap -stat` and `-strings` count a dump's: the types that take the most, and the string values whose copies take
-  the most. It's how to find what the notes take in memory, and to measure what a change saves: before it, a heap dump of
-  1.4 GB and minutes of `dotnet-dump`. The snapshot can catch memory being made into objects, which reads as objects that
-  aren't, such as strings of length -1 at the end of a region of the heap: only objects that end within their region, and
-  strings of a length that isn't negative, are counted. The snapshot is taken with garbage collections held off
-  (`CollectionsHeldOff`), and taken again when one runs anyway: one running as it was taken left the heap in it part-way
-  changed, and the census counted too few objects, as the specification did now and then on a busy machine (2026-12-09).
-  See `dev_docs/memory-use.md`.
-- **What holds a type's objects, built (2026-11-12):** `describe_what_holds_the_objects_of_a_type` counts, for one type,
-  the types of the objects that reference its objects (`HolderCensus`): how many of them do, how many of the type's
-  objects they reference, and those objects' megabytes; and how many only a root holds. Built to tell what holds the
-  heap's 117 MB of strings and 106 MB of `byte[]`s, which a count by type can't. It counts direct references only: a
-  list's strings are held by its array, and asking about the array's type tells what holds the arrays. It and
-  `describe_what_the_heap_holds` read the same `HeapSnapshot`, one at a time. In the specifications they run in a
-  collection of their own, after every other specification: a census of the specifications' process took over 100
-  seconds while every other specification ran, a second alone.
 - **The reservoir, built on the branch `corpus-reservoir` (2026-11-11):** `what_a_vocab_does_in_the_reservoir` tells what
   a vocab, as JAStudio has it now, does in a reservoir's millions of sentences (`WhatAVocabDoesInTheReservoir`): where it
   matches, which sentences reject it and why, and where its matching changed since the reservoir's bulk analysis, which

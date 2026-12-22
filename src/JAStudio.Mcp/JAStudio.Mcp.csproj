@@ -16,7 +16,6 @@
    </ItemGroup>
 
    <ItemGroup>
-      <PackageReference Include="Microsoft.Diagnostics.Runtime" />
       <PackageReference Include="ModelContextProtocol.AspNetCore" />
       <PackageReference Include="Compze.DependencyInjection.Extensions.Hosting" />
       <PackageReference Include="Compze.SystemBX" />
