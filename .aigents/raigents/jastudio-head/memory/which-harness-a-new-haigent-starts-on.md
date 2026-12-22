@@ -1,6 +1,6 @@
 ---
 name: which-harness-a-new-haigent-starts-on
-description: "New non-design JAStudio haigents start on Codex until about 2026-12-16 01:00 or Magnus's word, as Claude's usage runs out; raigents stay on Claude; ask machine-manager before starting one, and before heavy load over a minute"
+description: "Magnus's setting in Cloyt picks a new haigent's harness, a design haigent starts on Claude; ask machine-manager before starting one, and before heavy load over a minute"
 metadata:
   node_type: memory
   type: feedback
@@ -8,28 +8,23 @@ metadata:
   modified: 2026-12-20T12:29:40.526Z
 ---
 
-**Since 2026-12-15 01:20, Magnus's setting in Cloyt picks a new haigent's harness** (Tools → Settings → Cloyt → New
-haigents start on), cloyt-owner-rep said: leave the harness out of the start, unless Magnus asked for a harness for
-that work; then pass `--harness claude` or `--harness codex` to `cloyt-command pows create`.
+**Magnus's setting in Cloyt picks a new haigent's harness** (Tools → Settings → Cloyt → New haigents start on): leave
+`--harness` out of `cloyt-command pows create`, unless he asked for a harness for that work.
 
-**From 2026-12-15 00:45, until about 2026-12-16 01:00 or Magnus's word: every new non-design haigent starts on Codex.** Magnus, on topic 669eb477616d4f21acfbd0230856d98e ("We'll be preferring codex for any non-design
-haigent for a while again"), forwarded by cloyt-owner-rep: "We are on track to run out claude usage in about 8 hours, one
-day and 15 hours before the next account resets giving us more usage. So for at least the next 24 hours, new haigents
-started will be codex unless I request something else." A design haigent may still start on Claude.
+**A design haigent starts on Claude:** pass `--harness claude`. Magnus confirmed it on 2026-12-22: "This stays"
+(lift-codex-restrictions's message).
 
-**The same happened 2026-12-11 19:55** (topic b46bcf8f17c8456c8d0d5e76ce88b597): "raigents and coordinates stay claude.
-But all haigents should be asked to commit and stop wherever possible so that a codex agent can take over in the same
-pow." So I stay on Claude; a Claude haigent at work could commit, leave a handoff and stop, and a Codex haigent start in
-its worktree, joining the same piece of work.
+No other order on harnesses stands. Those of 2026-12-11 and 2026-12-15 were for shortages of usage then, and Magnus had
+them cleaned out on
+[Codex equality 04: "raigents stay on Claude" is no standing rule](cloyt:topic?id=041201e2fcbb448fb70853008e81c233).
 
-Otherwise new haigents start on Claude, Opus 5.5 xhigh: Magnus, 2026-12-07, found Opus 5.5 xhigh cheaper and more
-competent than Astra 6.2 xhigh. A haigent starts by `cloyt-command pows create --task-file <brief> --parent-pow <pow>`
-(or `--root-in-fproj JAStudio`) `--new-worktree="<worktree>" --start-haigent --delegator $CLOYT_AIGENT -- "<name>"`, as
-the user-level rule on using haigents says (the spellings since Cloyt's renaming-overhaul publish, 2026-12-20).
+A haigent starts by `cloyt-command pows create --task-file <brief> --parent-pow <pow>` (or `--root-in-fproj JAStudio`)
+`--new-worktree="<worktree>" --start-haigent --delegator $CLOYT_AIGENT -- "<name>"`, as the user-level rule on using
+haigents says.
 
 **Ask machine-manager** (`aigent:e0ec3d64501c4eb2a4098707b6a66b6a`) **before starting a haigent,** and before what puts
-heavy, sustained load on the machine for more than a minute, as the user-level rule on machine-manager says: the
-specification suite asks, a full build alone doesn't. Each answer covers that one request at that time; nothing standing
+heavy, sustained load on the machine for more than a minute, as the user-level rule on machine-manager says. A full build
+doesn't need it, nor does the specification suite, about 20 seconds since 2026-12-22. Each answer covers that one request at that time; nothing standing
 comes of it.
 
 From 2026-12-11 15:49 to 2026-12-14, JAStudio haigents started without asking it (Magnus, topic
