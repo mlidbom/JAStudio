@@ -1043,7 +1043,7 @@ the texts. Only an import writes source data. JAStudio's TTS writes only the cor
    and reports to Magnus before anything is committed. Checked: a full rebuild after it changes nothing, every
    reference resolves, cards render as before. A source and corpus commit pair.
    **Worked out 2026-11-10, and built the same day** (the corpus at `bc60d8b913`; the survey's scripts were in a session's scratchpad;
-   the migration's in `dev_scripts/corpus_migrations/`, and what was built is below the plan):
+   the migration's are in Git, in commit `53583e033`, and what was built is below the plan):
    - **The format:** `AudioReferenceDto` (`fileName`, `isOurs`, `isTextToSpeech`, `textToSpeechVoice`, `voiceGender` as
      `male`/`female`/`neutral`) and `ImageReferenceDto` (`fileName`, `isOurs`, `altText`), each fact left out of the JSON
      when not known or false (`JsonIgnoreCondition.WhenWritingDefault`), both `[MemoryPackable]` for the snapshots. Lists:
@@ -1083,7 +1083,7 @@ the texts. Only an import writes source data. JAStudio's TTS writes only the cor
    - **Checks before committing:** the report to Magnus; `save_every_note` twice, the second changing nothing; a full
      rebuild changing nothing; the study-note comparison (expected: about 1,100 vocab whose TTS leaves `Audio_b`, and
      formatting); cards rendered for a few notes. Delete the worktree's `snapshot.bin` files before loading the new format.
-   - **Built** (`dev_scripts/corpus_migrations/migrate_the_media_to_references.py`, checked by `verify_the_media_references.py`):
+   - **Built** (by `migrate_the_media_to_references.py`, checked by `verify_the_media_references.py`, both in commit `53583e033`):
      - **The format** as planned: `AudioReferenceDto`, `ImageReferenceDto`, the lists, `UnmappedMemberHandling.Disallow` on
        `NoteSerializer.JsonOptions`; `TodaysMediaFields`, `Tags.TTSAudio` and `_tts_audio` gone. With `_tts_audio` gone every
        jastudio-maintained-tag is generated: none has an editor of its own. The specifications that used `_tts_audio` as the
@@ -1477,7 +1477,7 @@ Progress on step 3:
             *Since 2026-12-11:* `numeral` is also what the dictionary's `numeric` maps to, merged with JAStudio's `numeric`
             (40 vocab); `adverbial` is gone, since さえ, its one vocab, is a particle only in the dictionary; and `prenominal`
             is `noun or verb acting prenominally`, the dictionary's words, apart from `pre-noun-adjectival`
-            (`dev_scripts/corpus_migrations/merge_and_rename_parts_of_speech.py`).
+            (by `merge_and_rename_parts_of_speech.py`, in commit `3ec7e55ad`).
           - `archaic` (誘く) becomes the register `archaic`, as `masculine` becomes `roughMasculine`; `kana` (めくる) is dropped.
           - A value checked against the dictionary gets every part of speech of each of the word's senses that has one the
             value stands for, so `adjective` on 悠々 brings `to-adverb` along with `taru-adjective`.
@@ -1593,11 +1593,11 @@ Progress on step 3:
            first reading. The page's vocab list orders first the vocab the primary vocab refer to, rather than those whose question,
            question without noise characters or first reading was one's text. With no kanji having primary vocab, only the defaults
            show, which are vocab notes as before.
-       - **The data** (`dev_scripts/corpus_migrations/clean_up_the_kanji_lists.py`, corpus commit `f063a197500`): 10 confused-with
+       - **The data** (by `clean_up_the_kanji_lists.py`, in commit `7f7338a3a`; corpus commit `f063a197500`): 10 confused-with
          values that ran several kanji together are split, such as 佐's `祐怖`, `&nbsp;` is dropped from 3, and the 13 kanji that
          listed themselves among their radicals don't. Then, with Magnus's answers: the 5 words where a kanji should be removed, such
          as 跡's similar meaning `奇跡` (each one of the kanji's vocab), and both relationships made to go both ways in the data
-         (`make_a_kanji_relationship_go_both_ways.py`): 15 similar meanings got their other side, such as 老 getting 耂, and 115
+         (by `make_a_kanji_relationship_go_both_ways.py`, in commit `1b1737dbd`): 15 similar meanings got their other side, such as 老 getting 耂, and 115
          confused-with values on 108 kanji. Every confused-with value names a kanji the corpus has a note for.
        - **Checked:** a full rebuild and saving every note changed nothing, before and after the code change; the snapshots read the
          new `primaryVocab` as before, every kanji's being empty.

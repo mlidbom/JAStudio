@@ -105,11 +105,12 @@ build wrote it, in `Storage/SerializationSamples`, and fails when today's build 
 
 - **By accident,** such as a member renamed by a refactoring: undo it, or keep the stored name with
   `[JsonPropertyName("…")]` on the property.
-- **On purpose,** a member renamed, removed or of another type: migrate the corpus, as JAStudio does today with a
-  one-time script in `dev_scripts/corpus_migrations/`, over a corpus checkout and the parsing cases' corpus
-  (`src/JAStudio.Core.Specifications/LanguageServices/ParsingCases/Corpus`), then a full rebuild. Delete the samples the
-  specification says no longer read back. Don't name a removed member with `[RemovedMembers("…")]`: the corpus no
-  longer holds it, and the store should go on refusing a file that does.
+- **On purpose,** a member renamed, removed or of another type: migrate the corpus with a one-time script in
+  `dev_scripts/corpus_migrations/`, over a corpus checkout and the parsing cases' corpus
+  (`src/JAStudio.Core.Specifications/LanguageServices/ParsingCases/Corpus`), then a full rebuild. Commit the script with
+  the change it made, so that Git keeps it, and delete it in the next commit: once it has run, it's dead code. Delete the
+  samples the specification says no longer read back. Don't name a removed member with `[RemovedMembers("…")]`: the
+  corpus no longer holds it, and the store should go on refusing a file that does.
 - **A member added:** give it a value in `NoteSnapshotsWithEveryMemberHoldingAValue`, beside the specification, or no
   sample guards it.
 - **Then run the specification:** it writes a sample of each new shape, and fails once, listing them. Commit them with
