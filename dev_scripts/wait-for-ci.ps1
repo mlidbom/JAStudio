@@ -32,6 +32,20 @@ function Get-TheRun {
    @($runs)[0]
 }
 
+<# The run once it has ended, or nothing after -MinutesForTheRun. It asks again and again, whatever goes wrong with one question, where
+   gh run watch ended at the first error, such as a dropped connection, with the run still going. #>
+function Wait-ForTheRunToEnd($runId) {
+   $deadline = (Get-Date).AddMinutes($MinutesForTheRun)
+   while((Get-Date) -lt $deadline) {
+      $answer = gh run view $runId --repo mlidbom/JAStudio --json 'status,conclusion,jobs,url'
+      if($LASTEXITCODE -eq 0) {
+         $asked = $answer | ConvertFrom-Json
+         if($asked.status -eq 'completed') { return $asked }
+      }
+      Start-Sleep -Seconds 30
+   }
+}
+
 $waitedSince = Get-Date
 $run = Get-TheRun
 while(-not $run) {
@@ -45,14 +59,13 @@ while(-not $run) {
 
 Write-Host "CI's run for $($sha.Substring(0, 9)): $($run.url)"
 $runId = $run.databaseId
-$job = Start-Job { param($id) gh run watch $id --repo mlidbom/JAStudio --interval 30 *> $null } -ArgumentList $runId
-if(-not (Wait-Job $job -Timeout ($MinutesForTheRun * 60))) {
-   Stop-Job $job
-   Write-Host "The run hasn't ended after $MinutesForTheRun minutes: $($run.url)" -ForegroundColor Red
+$url = $run.url
+$run = Wait-ForTheRunToEnd $runId
+if(-not $run) {
+   Write-Host "The run hasn't ended after $MinutesForTheRun minutes: $url" -ForegroundColor Red
    exit 1
 }
 
-$run = gh run view $runId --repo mlidbom/JAStudio --json 'conclusion,jobs,url' | ConvertFrom-Json
 if($run.conclusion -eq 'success') {
    Write-Host 'CI succeeded.' -ForegroundColor Green
    exit 0
