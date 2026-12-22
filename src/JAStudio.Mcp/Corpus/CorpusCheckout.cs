@@ -92,10 +92,6 @@ public class CorpusCheckout
             return noteFiles.Select((it, index) => new NoteFileVersions(it.Path, it.Note.Class, contentsBefore[index], contentsAfter[index]));
          });
 
-   /// <summary>How many note files <paramref name="commit"/> has.</summary>
-   public int NumberOfNoteFilesIn(CorpusCommit commit) =>
-      NoteFiles(PathsEndedByNul(Git(["ls-tree", "-r", "--name-only", "-z", commit.Name, "--", .. CorpusNoteFiles.NoteFolders]))).Count;
-
    /// <summary>The ids of the notes whose files are among <paramref name="paths"/>, relative to the checkout.</summary>
    IReadOnlyList<Guid> IdsOfTheNotesWithTheFiles(IEnumerable<string> paths) => [.. NoteFiles(paths).Select(it => it.Note.Id.Value)];
 

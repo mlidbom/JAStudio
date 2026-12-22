@@ -90,7 +90,8 @@ The move to Compze's System.Text.Json serializer (2026-12-01, source `fb758cdf8`
    the store's one-time migration build: delete the worktree's `.state-store/*.load-cache` files, so that every note's
    file is read, then run `start_headless_jastudio` in the source checkout with that code, with the corpus worktree as
    its `corpusFolder`. That start takes minutes, and the tool waits for it, up to 20.
-3. **Check every file with `diff_the_note_files_as_json`:** each the same as JSON, the change of format aside.
+3. **Check every file with a throwaway script:** each the same as before when both versions are parsed as JSON, the
+   change of format aside. Git has the MCP tool the move used, `diff_the_note_files_as_json`, deleted on 2026-12-22.
 4. **Show that the new code writes what the rewrite wrote:** stage the rewritten files (`git add -A`), start the headless
    JAStudio on the new code, run `save_every_note` and `full_rebuild`, and see `git diff` stay empty.
 5. **Commit, and add the commit to the corpus repository's `.git-blame-ignore-revs`,** so that `git blame` skips it.
