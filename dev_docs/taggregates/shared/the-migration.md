@@ -333,8 +333,8 @@ Measured 2026-11-17: the branch at `237b5bca6` against `main` at `59cd15125`, wh
 both record, with the same add-on folder and Anki profile. Both write the same snapshot caches (`snapshot.bin`), byte for
 byte, so a run of one loads what the other wrote.
 
-- **At Compze's `f0ed1ccf6`, loading took the branch about 2.4 seconds longer.** `dev_scripts/compare-load-times.ps1` alternates the two, run by
-  run. Other processes used under 8 processor-seconds in any run, on 32 hardware threads:
+- **At Compze's `f0ed1ccf6`, loading took the branch about 2.4 seconds longer.** `dev_scripts/compare-load-times.ps1`,
+  which only Git has now, alternated the two, run by run. Other processes used under 8 processor-seconds in any run, on 32 hardware threads:
 
   | | main | the branch |
   |---|---|---|

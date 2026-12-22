@@ -87,9 +87,9 @@ The move to Compze's System.Text.Json serializer (2026-12-01, source `fb758cdf8`
 
 1. **Rehearse it first in a haigent's worktree,** on the worktree's own corpus, with the checks below.
 2. **Rewrite every file in the headless JAStudio's corpus worktree,** with the code that reads the old format, such as
-   the store's one-time migration build. That start takes minutes. `dev_scripts\compare-load-times.ps1 -CorpusFolder
-   <the corpus worktree> -ColdRounds 1 -WarmRounds 0 -TimeoutSeconds 1200` runs one start of a source checkout and waits
-   for it.
+   the store's one-time migration build: delete the worktree's `.state-store/*.load-cache` files, so that every note's
+   file is read, then run `start_headless_jastudio` in the source checkout with that code, with the corpus worktree as
+   its `corpusFolder`. That start takes minutes, and the tool waits for it, up to 20.
 3. **Check every file with `diff_the_note_files_as_json`:** each the same as JSON, the change of format aside.
 4. **Show that the new code writes what the rewrite wrote:** stage the rewritten files (`git add -A`), start the headless
    JAStudio on the new code, run `save_every_note` and `full_rebuild`, and see `git diff` stay empty.
