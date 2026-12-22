@@ -309,5 +309,9 @@ passed on machine-manager's go. CI green.
 addressed to one of several endpoints, and renames in the administration API, none of it JAStudio's. The next upgrade takes
 it along.
 
+**Compze 0.101.0-alpha, with the skipped 0.100.0-alpha, done 2026-12-22 20:57** (`108fd73b2`), on compze-head's note: only
+Compze's nine lines, no code; both change typermedia and the administration API, which JAStudio doesn't use. All 3,347
+specifications passed on machine-manager's yes. CI green.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
