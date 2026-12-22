@@ -5,21 +5,13 @@ limited it, and what was done about it (Magnus and Claude, 2026-11-12).
 
 ## How to measure it
 
-- **`time_parsing_every_sentence`,** a tool of JAStudio's MCP server, times tokenizing and then analyzing every
-  sentence of the corpus on a given number of threads. Each pass reports the processor time it used and the machine's
-  other processes used meanwhile, how long the garbage collector paused the threads, how much memory it allocated, and
-  the peak memory. Calls made at the same time run one after the other. Discard the first run after a start, which is
-  several times slower than the next ones. The memory allocated is the same in every run, within 0.1%, whatever else
-  runs: it shows a change to allocation that the times can't.
-  By default it first collects all garbage, so every run starts from the same memory.
-- **`describe_memory`** reports the garbage collector's mode and settings and the process's memory, optionally also
-  after the most thorough collection there is.
-- **`count_the_candidate_words`** counts the candidate words analyzing every sentence builds, by how many tokens each
-  spans, and how many of them could get a match, and did.
-- **`sample_what_analyzing_every_sentence_allocates`** analyzes every sentence while sampling what the process
-  allocates, by type, from the runtime's own allocation events: what the bytes allocated go to, which no profile here
-  shows. dotTrace's timeline profile records no managed allocations here.
-- **A profile of the headless JAStudio:** attach dotTrace's profiler to its process while the timing tool runs, and read
+- **With a profiler, or with code written for the occasion and thrown away afterwards** (Magnus, 2026-12-22: "We do not
+  built permanent tools to do profiling"). The figures below come from five tools JAStudio's MCP server had until then,
+  `time_parsing_every_sentence` among them, which Git still has.
+- **Discard the first run after a start,** which is several times slower than the next ones, and collect all garbage before
+  each run, so that every run starts from the same memory. The memory a run allocates is the same every time, within 0.1%,
+  whatever else runs: it shows a change to allocation that the times can't.
+- **A profile of the headless JAStudio:** attach dotTrace's profiler to its process while it does a full rebuild, and read
   the snapshot with the Rider MCP's dotTrace tools. A timeline profile's "Lock contention" subsystem shows which locks
   the threads wait for; a sampling profile, summed up by function as the skill `profiling-dotnet` says, shows
   where the processor time goes.
@@ -35,7 +27,7 @@ limited it, and what was done about it (Magnus and Claude, 2026-11-12).
   physical core with another process's runs slower, and its time counts on.
 - **Compare in one sitting:** start the old code and the new one after each other, rather than comparing with numbers
   from earlier.
-- **A megabyte is 1,000,000 bytes** in every tool's report, as `dotnet-dump` counts. Until 2026-11-12,
+- **A megabyte is 1,000,000 bytes** in the figures below, as `dotnet-dump` counts. Until 2026-11-12,
   `time_parsing_every_sentence` and `describe_memory` counted 1024 × 1024 bytes, and reported 4.9% less for the same
   memory: compare their figures from before with figures from after with that in mind.
 - **The machine these numbers come from** has 16 cores, 32 with hyperthreading, and the corpus 49,162 sentences.

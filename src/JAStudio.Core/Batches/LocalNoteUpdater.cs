@@ -261,7 +261,7 @@ public class LocalNoteUpdater
    /// <see cref="ReparseSentencesForVocab(IReadOnlyCollection{VocabNote})"/> reparses: those that may contain one of them, by its forms, and<br/>
    /// those one is matched in now, which a changed form may lose.
    /// </summary>
-   public HashSet<SentenceNote> SentencesToReparseAfterAChangeTo(IReadOnlyCollection<VocabNote> vocab)
+   HashSet<SentenceNote> SentencesToReparseAfterAChangeTo(IReadOnlyCollection<VocabNote> vocab)
    {
       var sentences = vocab.SelectMany(_sentences.PotentiallyMatchingVocab).ToHashSet();
       sentences.UnionWith(vocab.SelectMany(it => it.Sentences.All()));

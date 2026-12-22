@@ -117,7 +117,7 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     yet** (`ToolsThatReadTheNotes`, `JPCollection.WhyItHasNoNotesToUseYet`): JAStudio hasn't loaded the collection yet,
     or its load failed, with the exception. They'd otherwise answer from a collection still loading, or from none. The
     tools marked `WorksWithoutTheNotes` run anyway: `reload_the_collection`, `fast_forward_the_corpus_checkout`,
-    `list_changed_notes`, `diff_the_changed_notes`, `describe_collection`, which says why too, `describe_memory` and
+    `list_changed_notes`, `diff_the_changed_notes`, `describe_collection`, which says why too, and
     `describe_what_the_heap_holds`.
 - **Reloading** (`JPCollection.ReloadFromBackend`, and `ReloadFromBackendAfter`, which makes a change to the corpus
   checkout, such as the fast-forward, while the collection holds no notes):
@@ -293,33 +293,8 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
   It replaces the throwaway tokenizer programs, and answers questions such as why a word doesn't match a vocab: it
   showed at once why まかれる parses as まかる + える + う (MeCab reads まかれる as one ichidan verb, and the preprocessing
   splits it as a godan potential).
-- **Parsing speed, built (2026-11-12):** `time_parsing_every_sentence` times tokenizing every sentence of the corpus, and
-  then analyzing every one, on a given number of threads, by default one per logical core, and saves nothing. It's for
-  telling whether a change made parsing faster, and how parsing scales with threads: compare runs at the same thread
-  count, and discard the first after a start, which includes warming up. Each pass also reports the processor time it
-  used and the machine's other processes used meanwhile, which shows whether other work on the machine disturbed it (read
-  on Windows only: .NET has no way that works everywhere); how long the garbage collector paused the threads; how much
-  memory it allocated, the same in every run; and the most memory the process used, sampled every 100 ms. The run reports
-  the process's garbage collector mode. By default it first collects all garbage, so each run's peak is its own. Runs
-  at the same time would compete for the cores, so a call made while it or `count_the_candidate_words` runs waits for
-  that one to finish (2026-11-12): several calls in one message may run at once, and did, making the times nonsense.
-- **Candidate words, built (2026-11-12):** `count_the_candidate_words` analyzes every sentence of the corpus and counts
-  the candidate words the analysis built, in all and by how many tokens each spans: how many were built, how many have a
-  form a vocab or a dictionary entry has, the only ones that can get a match, and how many got a valid match. It showed
-  that 80% of the candidate words the analysis built were compounds that couldn't match anything, which it no longer
-  builds (`dev_docs/parsing-speed.md`).
-- **The reparse after a vocab edit, built (2026-11-12):** `time_reparsing_the_sentences_of_a_vocab` runs, for one
-  vocab, the reparse the vocab editor runs after each change (`LocalNoteUpdater.ReparseSentencesForVocab`), and reports
-  how many sentences it reparsed, how long finding them took, how long the whole reparse took, and the processor time
-  used, the other processes' included. Run right after a start and again, it tells the warm-up from the work. It found
-  that finding a small vocab's sentences took longer than reparsing them (`dev_docs/parsing-speed.md`).
-- **What parsing allocates, built (2026-11-12):** `sample_what_analyzing_every_sentence_allocates` analyzes every
-  sentence of the corpus while an `EventListener` in the process sums the runtime's allocation events,
-  `GCAllocationTick`, by type: one about every 100 KB each heap allocates, with the type it was allocating. It reports
-  how much the pass allocated, counted exactly, how much of it the samples cover, and the types that took the most. No
-  profile here shows allocations, dotTrace's timeline included, so this is how to find what parsing could allocate less
-  of: it found LINQ delegates, iterators and closures, a sixth of it, that the analysis no longer allocates. It waits for any other parse of every
-  sentence, as the timing tool does.
+- **No tools for profiling** (Magnus, 2026-12-22): "We do not built permanent tools to do profiling. Profiling is done with
+  profilers or temp code and then thrown away". The five tools that measured parsing and memory were deleted that day.
 - **Shared-conditions, built (2026-11-12):** `list_the_shared_conditions` lists the corpus's shared-conditions, each with its
   definition as code and the vocab and shared-conditions that use it. `define_a_shared_condition` defines one, from its
   subject, its name and its definition in the JSON a vocab's match-condition is stored in, and saves it in its own file in
@@ -337,9 +312,6 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
   of a group's conditions, that several vocab's match-conditions hold, as candidates for shared-conditions, each with its
   definition ready for `define_a_shared_condition`: built at Magnus's suggestion, to find what's worth naming (step 2 of
   increment 6). It proposes; a mind names and decides.
-- **Memory, built (2026-11-12):** `describe_memory` reports the garbage collector's mode and settings, the managed
-  heap, what the garbage collector has committed, and the process's working set and private memory; optionally also
-  after the most thorough collection there is, which shows what the process keeps when it must give back all it can.
 - **What the heap holds, built (2026-11-12):** `describe_what_the_heap_holds` collects all garbage, then counts every
   object on the managed heap from a snapshot of the process, with ClrMD (`HeapCensus`), as `dotnet-dump`'s
   `dumpheap -stat` and `-strings` count a dump's: the types that take the most, and the string values whose copies take
