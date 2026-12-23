@@ -1,6 +1,6 @@
 ---
 name: the-compze-upgrade-routine
-description: "The steps for each of compze-head's release notices, the feed's address since 2026-12-22 (nuget.compze.net), what to hold, and what nuget.config still needs at the next upgrade"
+description: "The steps for each of compze-head's release notices, the feed's address since 2026-12-22 (nuget.compze.net), and what to hold"
 metadata:
   type: reference
 ---
@@ -8,12 +8,9 @@ metadata:
 On each release notice from compze-head (`aigent:82c3c1ed5fbb463ea7d9e649e9e9c8bd`), in the main checkout. What each upgrade
 brought is in [[compze-systemce-0-24-upgrade]].
 
-**At the next upgrade, also:** in `nuget.config`, the source `lidbom-releases` gets the address
-`https://nuget.compze.net/index.json`, its key unchanged. The feed moved on 2026-12-22, on Magnus's go
-(move-domains-and-hosting-to-cloudflare's message). The old address, nuget.deskmancer.com, redirects for good. Then delete
-this paragraph.
+The feed is `https://nuget.compze.net` since 2026-12-22. The old address, nuget.deskmancer.com, redirects.
 
-1. Clear NuGet's cached lists for the feed: `rm -f "$LOCALAPPDATA"/NuGet/v3-cache/*nuget.{compze.net,deskmancer.com}*/list_compze.*`.
+1. Clear NuGet's cached lists for the feed: `rm -f "$LOCALAPPDATA"/NuGet/v3-cache/*nuget.compze.net*/list_compze.*`.
 2. `curl -sL https://nuget.compze.net/sleet.packageindex.json -o "$TEMP/compze-index.json"`. Keep the `-L`.
 3. `venv/Scripts/python.exe .aigents/raigents/jastudio-head/raigent_state/raise-compze-lines.py "$TEMP/compze-index.json"
    src/Directory.Packages.props`, with `--hold` for each of Compze.DependencyInjection, Compze.TypeIdentifiers,

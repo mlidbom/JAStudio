@@ -316,5 +316,9 @@ specifications passed on machine-manager's yes. CI green.
 **Compze 0.102.0-alpha, skipped 2026-12-23 15:07:** compze-head offered it: timer fixes in endpoints, and the SQL packages,
 neither used here. 0.103.0-alpha is to follow with DI 0.74.0-alpha, and takes it along.
 
+**Compze 0.103.0-alpha, with the skipped 0.102.0-alpha, done 2026-12-23 15:23** (`e8594b62e`), on compze-head's note: with
+DI 0.74.0-alpha; only versions, no code. nuget.config names nuget.compze.net (`9d1e737da`). All 3,287 specifications
+passed. CI green.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
