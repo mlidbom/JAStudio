@@ -25,3 +25,7 @@ JAStudio his Start menu starts.
 **One commit of mine there, 2026-12-12 23:50:** `dd0c84075` removed three links to rules and skills the shared catalog
 had deleted, which made Codex's setup refresh fail machine-wide (cloyt-owner-rep asked). Not pushed; main has the same
 removal (`83d71b6b1`), so the next merge of main is clean.
+
+**When it goes, 2026-12-23:** `C:\Dev\JAStudio.worktrees\worktree_1.worktrees\headless-corpus` goes with it, a worktree of
+its corpus clone from 2026-11-12 that no code uses any more: clean, and nothing unpushed, on 2026-12-23. New worktrees are
+made in `C:\Dev\_worktrees\JAStudio`, and the main checkout's headless corpus is in `C:\Dev\_worktrees\corpus` (4d8eee248).
