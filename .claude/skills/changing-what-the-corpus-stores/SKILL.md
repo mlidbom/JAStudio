@@ -48,7 +48,7 @@ them changes:
 
 For a change to code that changes what the corpus stores, such as matching, and for a change to the notes themselves,
 such as a fix to some notes' tags. Make it in the headless JAStudio, at the commit Magnus's corpus checkout is at: in the
-main checkout, on its own worktree of the corpus repository, `C:\Dev\JAStudio.worktrees\headless-corpus`. If his checkout
+main checkout, on its own worktree of the corpus repository, `C:\Dev\_worktrees\corpus\headless-corpus`. If his checkout
 has uncommitted changes, ask him to commit them first, so that the work goes on top of them. The headless JAStudio
 always runs the latest source: `start_headless_jastudio` builds the source checkout as it is.
 

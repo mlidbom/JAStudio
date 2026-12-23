@@ -28,8 +28,8 @@ static class DefaultHeadlessCorpusFolder
 
    /// <summary>
    /// The main checkout's headless corpus checkout: a git worktree of the <see cref="SourceCheckout.CorpusCheckout"/> of its own, so that the<br/>
-   /// headless JAStudio never writes to the checkout Magnus's standalone JAStudio works on. It sits with the source checkout's worktrees: for<br/>
-   /// <c>C:\Dev\JAStudio</c>, <c>C:\Dev\JAStudio.worktrees\headless-corpus</c>.
+   /// headless JAStudio never writes to the checkout Magnus's standalone JAStudio works on. It is in the<br/>
+   /// <see cref="SourceCheckout.CorpusWorktreesFolder"/>: for <c>C:\Dev\JAStudio</c>, <c>C:\Dev\_worktrees\corpus\headless-corpus</c>.
    /// </summary>
    /// <remarks>
    /// It's created the first time it's needed, at the commit the corpus repository has checked out, and after that left as the work leaves it:<br/>
@@ -37,7 +37,7 @@ static class DefaultHeadlessCorpusFolder
    /// </remarks>
    static async Task<DirectoryInfo> TheMainCheckoutsHeadlessCorpusWorktreeAsync(SourceCheckout sourceCheckout, CancellationToken cancellationToken)
    {
-      var worktree = new DirectoryInfo(Path.Combine(sourceCheckout.FolderOfItsWorktrees.FullName, "headless-corpus"));
+      var worktree = new DirectoryInfo(Path.Combine(sourceCheckout.CorpusWorktreesFolder.FullName, "headless-corpus"));
       if(!worktree.Exists)
       {
          await ChildProcesses.RunToCompletionAsync(new CommandLine("git", ["-C", sourceCheckout.CorpusCheckout.FullName, "worktree", "add", "--detach", "--quiet", worktree.FullName, "HEAD"]),

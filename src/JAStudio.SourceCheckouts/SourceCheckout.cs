@@ -92,9 +92,16 @@ public class SourceCheckout
    /// </summary>
    public bool IsTheMainCheckout => Directory.Exists(Path.Combine(Folder.FullName, ".git"));
 
-   /// <summary>Where the worktrees of this checkout are kept, next to it: for <c>C:\Dev\JAStudio</c>, <c>C:\Dev\JAStudio.worktrees</c>.</summary>
-   public DirectoryInfo FolderOfItsWorktrees => new(Path.Combine(FolderItIsIn.FullName, $"{Folder.Name}.worktrees"));
+   /// <summary>
+   /// Where the worktrees of the corpus repository are kept, made from the <see cref="CorpusCheckout"/>: for <c>C:\Dev\JAStudio</c>,<br/>
+   /// <c>C:\Dev\_worktrees\corpus</c>.
+   /// </summary>
+   /// <remarks>
+   /// Where Cloyt would make them: in the folder Magnus chose for every repository's worktrees, which his backup leaves out, under the folder name<br/>
+   /// of the repository's main checkout. That folder is a setting of Cloyt's, which JAStudio doesn't read: when he changes it, change it here.
+   /// </remarks>
+   public DirectoryInfo CorpusWorktreesFolder => new(Path.Combine(FolderItIsIn.FullName, "_worktrees", CorpusCheckout.Name));
 
    DirectoryInfo FolderItIsIn =>
-      Folder.Parent ?? throw new InvalidOperationException($"The source checkout {Folder.FullName} is a drive's root, with no folder to keep its worktrees next to it in.");
+      Folder.Parent ?? throw new InvalidOperationException($"The source checkout {Folder.FullName} is a drive's root, with no folder next to it to keep worktrees in.");
 }

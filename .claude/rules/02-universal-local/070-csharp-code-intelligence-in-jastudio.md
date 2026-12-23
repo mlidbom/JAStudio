@@ -9,7 +9,7 @@ user-level rule on the dev machine; those MCPs require Rider running locally. JA
   MCP — it reflects over the `Compze.*` DLLs copied into each project's `bin`; grep the package `.xml` for
   docs.
 - **When using the `dotnet-analysis-and-refactoring` MCP by symbol name, pass as `solutionName` the full path of the
-  `.slnx` of the checkout you work in,** such as `C:\Dev\JAStudio.worktrees\worktree_1\JAStudio.slnx`. Several
+  `.slnx` of the checkout you work in,** such as `C:\Dev\_worktrees\JAStudio\<worktree>\JAStudio.slnx`. Several
   solutions are usually open, among them the main checkout and its worktrees, which all have the name `JAStudio`. The
   name `JAStudio` picks the main checkout, whichever checkout you're in: a worktree's file is then "not found in
   solution", and a symbol searched by name is found silently in the main checkout's code (verified 2026-11-13).

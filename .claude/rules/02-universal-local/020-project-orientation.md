@@ -28,6 +28,7 @@ talks with it over HTTP.
 
 ## Worktrees
 
-This repo is typically used via git worktrees under `C:\Dev\JAStudio.worktrees\worktree_N` (these rules apply
-to the main checkout and all such worktrees). Don't assume the current directory is the main checkout —
+This repo is typically used via git worktrees, `C:\Dev\_worktrees\JAStudio\<worktree>`, where Cloyt makes them since
+2026-12-23. Older ones are in `C:\Dev\JAStudio.worktrees`. These rules apply to the main checkout and all such
+worktrees. Don't assume the current directory is the main checkout —
 prefer paths relative to the worktree root.

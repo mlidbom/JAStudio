@@ -188,8 +188,8 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     - **In a linked worktree of the source repository,** the worktree's own corpus checkout, `corpus`, at the
       commit its branch records, which git keeps in step with the branch.
     - **In the main checkout,** whose `corpus` Magnus's standalone JAStudio works on, the headless JAStudio's own
-      worktree of the corpus repository, next to the source checkout's worktrees:
-      `C:\Dev\JAStudio.worktrees\headless-corpus` for `C:\Dev\JAStudio`. It's created the first time it's needed.
+      worktree of the corpus repository, where Cloyt would make one (`SourceCheckout.CorpusWorktreesFolder`):
+      `C:\Dev\_worktrees\corpus\headless-corpus` for `C:\Dev\JAStudio`. It's created the first time it's needed.
 
     Before, every source checkout got such a worktree, made from its own corpus clone: a linked worktree's clone isn't
     Magnus's, so its commits never reached his checkout without a fetch. The Anki profile is by default the one whose
