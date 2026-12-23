@@ -323,5 +323,10 @@ passed. CI green.
 **Compze 0.104.0-alpha, skipped 2026-12-23 16:26:** compze-head offered it: exactly-once endpoints, and migrations of a
 domain database, neither used here. The next upgrade takes it along.
 
+**Compze 0.105.0-alpha, with the skipped 0.104.0-alpha, done 2026-12-23 19:46** (`d48872b07`), on compze-head's note: the
+local tessaging engine checks at its first use that the container can supply what every handler and observer takes as
+parameters, so a handler taking an unregistered component stops JAStudio's start (`CoreAppHost` resolves the engine). Only
+versions changed. All 3,287 specifications passed, and a headless JAStudio started. CI green.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
