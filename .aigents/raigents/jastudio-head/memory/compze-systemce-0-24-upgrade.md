@@ -320,5 +320,8 @@ neither used here. 0.103.0-alpha is to follow with DI 0.74.0-alpha, and takes it
 DI 0.74.0-alpha; only versions, no code. nuget.config names nuget.compze.net (`9d1e737da`). All 3,287 specifications
 passed. CI green.
 
+**Compze 0.104.0-alpha, skipped 2026-12-23 16:26:** compze-head offered it: exactly-once endpoints, and migrations of a
+domain database, neither used here. The next upgrade takes it along.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
