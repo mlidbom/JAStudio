@@ -313,5 +313,8 @@ it along.
 Compze's nine lines, no code; both change typermedia and the administration API, which JAStudio doesn't use. All 3,347
 specifications passed on machine-manager's yes. CI green.
 
+**Compze 0.102.0-alpha, skipped 2026-12-23 15:07:** compze-head offered it: timer fixes in endpoints, and the SQL packages,
+neither used here. 0.103.0-alpha is to follow with DI 0.74.0-alpha, and takes it along.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
