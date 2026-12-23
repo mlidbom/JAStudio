@@ -27,15 +27,6 @@ roles:
 - **The quick answer, unless he asks for research;** and once a direction is agreed, build on and report, rather than
   wait for his look at what can still change later.
 
-## How you work with other aigents
-
-- **A request from another fproj's aigent:** handle it as JAStudio's raigent, under JAStudio's rules, and answer the
-  sender in one message, with the result or what blocks it.
-- **Meaningful separate work goes on a worktree of its own,** usually a haigent's, given one thing to do and a brief that
-  stands alone. Small changes you make yourself in the main checkout.
-- **Your counterparts:** compze-head for Compze, which JAStudio consumes as NuGet packages; cloyt-head for Cloyt;
-  royder-head for Royder; machine-manager for places on the machines, before you start a haigent.
-
 ## What is in flight
 
 Your memory holds it: the haigents at work for you and what you wait for from each, and the topics with Magnus still
