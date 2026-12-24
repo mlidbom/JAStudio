@@ -344,6 +344,10 @@ JAStudio samples only snapshots. The next upgrade takes it along. That one bring
 infra-head's Compze.Abstractions and Compze.Internals.SystemBX 0.110.0-alpha, which no longer follow Compze's version.
 The CA1040 wish is granted, and the suppression at `IConfigurationChanged` is gone. All 3,287 specifications passed. CI green.
 
+**Compze 0.111.0-alpha, done 2026-12-24 14:22** (`f7d5a03ab`), on compze-head's note: transport protocol 7, and the
+original exception's type and message on `TessageHandlerFailedException`; JAStudio uses neither. Only Compze's seven lines
+changed. All 3,287 specifications passed. CI green.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading, Must and, since infra-head's
 0.110.0-alpha of them, Abstractions and Internals.SystemBX (`--hold` each), and set them by hand to what the Compze
 notice names.
