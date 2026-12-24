@@ -1,4 +1,4 @@
-using System;
+using Compze.Internals.Contracts.Exceptions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -44,11 +44,11 @@ public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection
 
    public class outside_any_edit : When_a_note_is_changed
    {
-      [XF] public void the_change_fails() => Invoking(ChangeTheVocabsAnswer).Must().Throw<InvalidOperationException>();
+      [XF] public void the_change_fails() => Invoking(ChangeTheVocabsAnswer).Must().Throw<StateAssertionFailedException>();
 
       public class once_the_change_failed : outside_any_edit
       {
-         public once_the_change_failed() => Invoking(ChangeTheVocabsAnswer).Must().Throw<InvalidOperationException>();
+         public once_the_change_failed() => Invoking(ChangeTheVocabsAnswer).Must().Throw<StateAssertionFailedException>();
 
          [XF] public void the_note_is_as_it_was() => Vocab.AnswerText.Must().Be("to run");
       }
@@ -56,7 +56,7 @@ public class When_a_note_is_changed : SpecificationStartingWithAnEmptyCollection
 
    public class in_an_edit_of_another_note : When_a_note_is_changed
    {
-      [XF] public void the_change_fails() => Invoking(() => OtherVocab.Edit(_ => ChangeTheVocabsAnswer())).Must().Throw<InvalidOperationException>();
+      [XF] public void the_change_fails() => Invoking(() => OtherVocab.Edit(_ => ChangeTheVocabsAnswer())).Must().Throw<StateAssertionFailedException>();
    }
 
    public class in_the_unit_of_work_that_creates_it : When_a_note_is_changed
