@@ -360,6 +360,13 @@ TypeIdentifiers still bring in Compze.Contracts and throw its exception types: a
 assertion's exception of theirs must name `InvalidOperationException` or `ArgumentException`, from which both packages'
 types derive. All 3,287 specifications passed. CI green.
 
+**Compze 0.116.0-alpha, with the skipped 0.115.0-alpha, done 2026-12-24 16:42** (`b2e95b7ee`), on compze-head's note:
+Compze.Serialization.Testing, infra-head's from now on, replaces Compze.Teventive.MemoryImageStateStore.Testing, whose
+package and pin are gone. The namespace of that name lives on in Compze.Teventive.MemoryImageStateStore, for the file
+system in memory, so its other usings stay. `A_note_file_an_earlier_build_wrote` lists each snapshot with `Sample`, and
+requires a sample of every class derived from `CorpusNoteDto`. The stored samples are unchanged, in `Snapshots`; a new one
+goes directly in `SerializationSamples`. All 3,287 specifications passed. CI green.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading, Must and, since infra-head's
-0.110.0-alpha of them, Abstractions and Internals.SystemBX (`--hold` each), and set them by hand to what the Compze
-notice names.
+0.110.0-alpha of them, Abstractions and Internals.SystemBX, and since its 0.116.0-alpha, Serialization.Testing (`--hold`
+each), and set them by hand to what the Compze notice names.
