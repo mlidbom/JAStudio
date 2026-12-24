@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.Threading;
 
 namespace JAStudio.Core.Note.Collection;

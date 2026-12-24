@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.Importing.Checking;
 using JAStudio.Core.Importing.RawNotes;
 using JAStudio.Core.Note;

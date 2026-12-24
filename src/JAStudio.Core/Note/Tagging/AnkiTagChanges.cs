@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Compze.Abstractions;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Studying;
 

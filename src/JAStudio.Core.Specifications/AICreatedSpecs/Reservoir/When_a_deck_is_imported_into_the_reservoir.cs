@@ -6,7 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Compze.Must;
-using Compze.Contracts.Exceptions;
+using Compze.Internals.Contracts.Exceptions;
 using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir.Importing;
 using JAStudio.Core.Reservoir.Storage.Format;

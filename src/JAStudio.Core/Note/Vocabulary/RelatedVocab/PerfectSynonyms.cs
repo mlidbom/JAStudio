@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.Tessaging.TessageBus;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Tevents;

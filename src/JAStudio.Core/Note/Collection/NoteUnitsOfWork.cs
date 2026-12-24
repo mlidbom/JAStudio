@@ -1,10 +1,10 @@
 using System;
 using System.Threading;
 using System.Transactions;
-using Compze.Contracts;
-using Compze.Contracts.Exceptions;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
+using Compze.Internals.Contracts;
+using Compze.Internals.Contracts.Exceptions;
 using Compze.Teventive.TaggregateStores;
 using Compze.UnitOfWork;
 using JAStudio.Core.SysUtils;

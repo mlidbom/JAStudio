@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.SystemBX;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive;

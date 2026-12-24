@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
-using Compze.Contracts.Exceptions;
+using Compze.Internals.Contracts.Exceptions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Reservoir;

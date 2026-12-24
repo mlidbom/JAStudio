@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 
 namespace JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
@@ -15,7 +15,7 @@ public sealed class TextSet : IEquatable<TextSet>
 {
    const char TypedSeparator = ' ';
 
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When there's no text, or one is empty.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When there's no text, or one is empty.</exception>
    internal TextSet(IEnumerable<string> texts)
    {
       Texts = [.. texts.Distinct().Order(StringComparer.Ordinal)];
@@ -33,7 +33,7 @@ public sealed class TextSet : IEquatable<TextSet>
    public string AsTyped => string.Join(TypedSeparator, Texts);
 
    /// <summary>The texts typed into the tree editor, separated by spaces, as <see cref="AsTyped"/> has them.</summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When <see cref="WhyTypedTextsMakeNoSet"/> says why they make none.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When <see cref="WhyTypedTextsMakeNoSet"/> says why they make none.</exception>
    internal static TextSet FromTyped(string typedTexts) => new(TheTextsTyped(typedTexts));
 
    /// <summary>Why the texts typed into the tree editor make no set, such as when nothing is typed, or null when they make one.</summary>

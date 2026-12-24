@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.Threading;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
@@ -91,7 +91,7 @@ public sealed class SharedConditions
                                : throw new FormatException($"There's no shared-condition {level.SubjectNameInCode}.{name}."));
 
    /// <summary>Defines a shared-condition on <paramref name="level"/>'s subject, named <paramref name="name"/>, that stands for <paramref name="definition"/>, and saves it in the corpus.</summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">
    /// When <paramref name="name"/> can't name one there (<see cref="IConditionLevel.WhyItCannotNameASharedCondition"/>), or names one already.
    /// </exception>
    public SharedCondition<TSubject> Define<TSubject>(ConditionLevel<TSubject> level, string name, Condition<TSubject> definition) where TSubject : class
@@ -115,7 +115,7 @@ public sealed class SharedConditions
    /// saves it in its file, and uses it wherever its definition is (<see cref="UseWhereverItsDefinitionIs"/>): in the match-condition of each vocab, and<br/>
    /// in the definitions of the other shared-conditions. None of them then means anything else.
    /// </summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When <paramref name="name"/> can't name it (<see cref="WhyItCannotNameANewOne"/>).</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When <paramref name="name"/> can't name it (<see cref="WhyItCannotNameANewOne"/>).</exception>
    public ISharedCondition MakeOf(ConditionWithItsLevel condition, string name)
    {
       var sharedCondition = condition.Level.NewSharedCondition(name);
@@ -129,7 +129,7 @@ public sealed class SharedConditions
    /// Defines a shared-condition on <paramref name="level"/>'s subject, named <paramref name="name"/>, that stands for the condition <paramref name="definition"/><br/>
    /// holds, as the corpus stores conditions, and saves it in the corpus.
    /// </summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When <paramref name="name"/> can't name one there, or names one already.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When <paramref name="name"/> can't name one there, or names one already.</exception>
    /// <exception cref="FormatException">When <paramref name="definition"/> isn't a condition on the subject, or uses a shared-condition there's none of.</exception>
    public ISharedCondition DefineFrom(IConditionLevel level, string name, JsonObject definition)
    {
@@ -144,7 +144,7 @@ public sealed class SharedConditions
    /// saves it in its file. What it means changes, and with it what every match-condition that depends on its definition means<br/>
    /// (<see cref="Condition.DependsOnTheDefinitionOf"/>): the sentences of those vocab need reparsing.
    /// </summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">
    /// When <paramref name="definition"/> depends on <paramref name="sharedCondition"/>'s definition, which would make it use itself.
    /// </exception>
    public void Redefine(ISharedCondition sharedCondition, Condition definition)
@@ -161,14 +161,14 @@ public sealed class SharedConditions
    /// of its definition, and saves it in its file, as <see cref="Redefine"/> does.
    /// </summary>
    /// <exception cref="FormatException">When <paramref name="definition"/> isn't a condition on the subject, or uses a shared-condition there's none of.</exception>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When the definition would make it use itself.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When the definition would make it use itself.</exception>
    public void RedefineFrom(ISharedCondition sharedCondition, JsonObject definition) => Redefine(sharedCondition, sharedCondition.Level.ConditionFrom(definition, this));
 
    /// <summary>
    /// Renames <paramref name="sharedCondition"/>, one of these, <paramref name="newName"/>, with its file, and saves each definition and each vocab's<br/>
    /// match-condition that uses it, since the corpus stores the shared-conditions they use by name. What each means is unchanged.
    /// </summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When <paramref name="newName"/> can't name it (<see cref="WhyItCannotNameANewOne"/>).</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When <paramref name="newName"/> can't name it (<see cref="WhyItCannotNameANewOne"/>).</exception>
    public void Rename(ISharedCondition sharedCondition, string newName)
    {
       AssertIsOneOfThese(sharedCondition);
@@ -242,7 +242,7 @@ public sealed class SharedConditions
    /// Asserts that each shared-condition <paramref name="condition"/> uses is one of these, the very object, as a condition the corpus stores must use: a<br/>
    /// tree can still hold one that was deleted since, such as in a tree editor's undo, and storing it would name a shared-condition there's none of.
    /// </summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When it uses one that isn't.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When it uses one that isn't.</exception>
    internal void AssertHoldsEachUsedBy(Condition condition)
    {
       var notHeld = condition.SharedConditionsUsed().FirstOrDefault(used => !Holds(used));
@@ -295,7 +295,7 @@ public sealed class SharedConditions
    }
 
    /// <summary>Asserts that <paramref name="name"/> can name a new shared-condition on <paramref name="level"/>'s subject (<see cref="WhyItCannotNameANewOne"/>).</summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When it can't, saying why.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When it can't, saying why.</exception>
    void AssertItCanNameANewOne(IConditionLevel level, string name)
    {
       //review:matching: AddAndSave and Rename each asserted the rule for a new one's name, AddAndSave in two parts of its own: both assert it here,
@@ -308,7 +308,7 @@ public sealed class SharedConditions
    /// Asserts that <paramref name="sharedCondition"/> is one of these, the very object (<see cref="Holds"/>), as every change to one is asked of the<br/>
    /// shared-conditions it's one of.
    /// </summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When it isn't.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When it isn't.</exception>
    void AssertIsOneOfThese(ISharedCondition sharedCondition) =>
       Contract.Argument.Assert(Holds(sharedCondition), () => $"{sharedCondition.FullName} isn't one of the corpus's shared-conditions: it was deleted, or loaded before the collection was loaded anew.");
 

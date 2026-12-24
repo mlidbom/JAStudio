@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.SystemBX;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
@@ -25,7 +25,7 @@ public sealed record PartOfSpeechIs : Condition<AnalysisToken>
    const string EnglishLevelSeparator = " › ";
    readonly IReadOnlyList<string> _levels;
 
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When no part of speech the tokenizer gives is, or is a kind of, <paramref name="japaneseLevels"/>.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When no part of speech the tokenizer gives is, or is a kind of, <paramref name="japaneseLevels"/>.</exception>
    internal PartOfSpeechIs(IReadOnlyList<string> japaneseLevels)
    {
       _levels = japaneseLevels;
@@ -35,11 +35,11 @@ public sealed record PartOfSpeechIs : Condition<AnalysisToken>
    }
 
    /// <param name="japaneseLevels">The levels joined by ・, as <see cref="JapaneseLevels"/> has them.</param>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">As the other constructor.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">As the other constructor.</exception>
    internal PartOfSpeechIs(string japaneseLevels) : this(japaneseLevels.Split(LevelSeparator)) {}
 
    /// <summary>The condition typed into the tree editor: the levels from the top, separated by spaces or ・, such as 名詞 固有名詞.</summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When <see cref="WhyTypedLevelsAreNoPartOfSpeech"/> says why they're none.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When <see cref="WhyTypedLevelsAreNoPartOfSpeech"/> says why they're none.</exception>
    internal static PartOfSpeechIs FromTyped(string typedLevels) => new(TheLevelsTyped(typedLevels));
 
    /// <summary>

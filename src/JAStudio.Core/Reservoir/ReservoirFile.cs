@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.Reservoir.Analysis;
 using JAStudio.Core.Reservoir.Analysis.Numbering;
 using JAStudio.Core.Reservoir.Sources;

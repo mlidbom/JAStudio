@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.LanguageServices;
 using JAStudio.Core.Note.Tevents;
 using JAStudio.Core.Storage.Dto;

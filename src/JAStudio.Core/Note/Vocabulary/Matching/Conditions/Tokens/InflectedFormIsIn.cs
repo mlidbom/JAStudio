@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
@@ -25,7 +25,7 @@ public sealed record InflectedFormIsIn : Condition<AnalysisToken>
    //   since the question beside InflectionTypeIsIn, inflection or conjugation, may rename it again: one rename for both, across the
    //   tokenizer, the MCP's AnalyzedToken and this model.
 
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When a name isn't one of the tokenizer's inflected forms.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When a name isn't one of the tokenizer's inflected forms.</exception>
    internal InflectedFormIsIn(TextSet names)
    {
       Names = names;
@@ -34,7 +34,7 @@ public sealed record InflectedFormIsIn : Condition<AnalysisToken>
    }
 
    /// <summary>The condition typed into the tree editor: the names separated by spaces.</summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When <see cref="WhyTypedNamesMakeNoCondition"/> says why they make none.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When <see cref="WhyTypedNamesMakeNoCondition"/> says why they make none.</exception>
    internal static InflectedFormIsIn FromTyped(string typedNames) => new(TextSet.FromTyped(typedNames));
 
    /// <summary>Why the names typed into the tree editor make no condition, such as a name the tokenizer has no form of, or null when they make one.</summary>

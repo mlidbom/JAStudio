@@ -1,10 +1,10 @@
 using System;
 using System.IO;
-using Compze.Contracts;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Microsoft;
 using Compze.DependencyInjection.Microsoft.Extensions.Hosting;
+using Compze.Internals.Contracts;
 using Compze.Tessaging.Engine.Wiring;
 using Compze.Tessaging.TessageBus;
 using Compze.Teventive.MemoryImageStateStore;

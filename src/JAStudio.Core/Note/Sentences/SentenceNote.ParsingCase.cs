@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 using JAStudio.Core.Note.Sentences.ParsingCases;
 using JAStudio.Core.Note.Sentences.Tevents;

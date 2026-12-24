@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using JAStudio.Core.LanguageServices.Parsing.WordExtraction;
 using Compze.Abstractions;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.SystemBX;
 
 namespace JAStudio.Core.Note.Sentences;

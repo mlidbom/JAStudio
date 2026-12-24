@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Anki.AnkisFunctions;
 using JAStudio.Core.Storage.Media;
 using JAStudio.Core.Studying;

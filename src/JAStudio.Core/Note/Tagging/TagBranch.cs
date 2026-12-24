@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.SystemBX;
 
 namespace JAStudio.Core.Note.Tagging;

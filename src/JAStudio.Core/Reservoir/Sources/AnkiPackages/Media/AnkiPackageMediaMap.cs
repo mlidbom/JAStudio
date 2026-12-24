@@ -5,7 +5,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.SysUtils.IO.Compression;
 using JAStudio.Core.SysUtils.Protobuf;
 using ZstdSharp;

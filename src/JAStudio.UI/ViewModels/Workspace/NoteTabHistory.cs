@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Compze.Abstractions;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 
 namespace JAStudio.UI.ViewModels.Workspace;
 

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.LanguageServices.Parsing.Tokenizing;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Code;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;
@@ -27,7 +27,7 @@ public sealed record InflectionTypeIsIn : Condition<AnalysisToken>
    //   and Surface.In: they were ...IsOneOf, a second word for the code's In. "IsIn" rather than the code's bare "In", since TextIn or
    //   InflectionTypeIn reads as no sentence, as PartOfSpeechIs and TextStartsWithOneOf do. Their keys in the corpus keep the old names.
 
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When a name is neither one of the tokenizer's inflection types nor one of their families.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When a name is neither one of the tokenizer's inflection types nor one of their families.</exception>
    internal InflectionTypeIsIn(TextSet names)
    {
       Names = names;
@@ -36,7 +36,7 @@ public sealed record InflectionTypeIsIn : Condition<AnalysisToken>
    }
 
    /// <summary>The condition typed into the tree editor: the names separated by spaces.</summary>
-   /// <exception cref="Compze.Contracts.Exceptions.ArgumentAssertionFailedException">When <see cref="WhyTypedNamesMakeNoCondition"/> says why they make none.</exception>
+   /// <exception cref="Compze.Internals.Contracts.Exceptions.ArgumentAssertionFailedException">When <see cref="WhyTypedNamesMakeNoCondition"/> says why they make none.</exception>
    internal static InflectionTypeIsIn FromTyped(string typedNames) => new(TextSet.FromTyped(typedNames));
 
    /// <summary>Why the names typed into the tree editor make no condition, such as a name the tokenizer has no type of, or null when they make one.</summary>

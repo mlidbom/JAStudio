@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-using Compze.Contracts.Exceptions;
+using Compze.Internals.Contracts.Exceptions;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note.Vocabulary.Matching.Conditions.Texts;

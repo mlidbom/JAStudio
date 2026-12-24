@@ -1,4 +1,4 @@
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.SystemBX;
 using JAStudio.Core.Note.Sentences;
 

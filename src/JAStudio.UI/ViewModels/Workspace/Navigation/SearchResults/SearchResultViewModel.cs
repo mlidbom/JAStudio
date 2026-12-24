@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.Note;
 using JAStudio.Core.SysUtils;
 using JAStudio.UI.Utils;

@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.Note.NoteFields;
 
 namespace JAStudio.Core.Storage.Media;

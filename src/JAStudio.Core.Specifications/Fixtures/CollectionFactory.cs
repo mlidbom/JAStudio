@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Concurrent;
 using System.IO;
-using Compze.Contracts;
 using Compze.DependencyInjection.Abstractions;
+using Compze.Internals.Contracts;
 using JAStudio.Core.Specifications.Anki;
 using JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 using JAStudio.Core.TaskRunners;

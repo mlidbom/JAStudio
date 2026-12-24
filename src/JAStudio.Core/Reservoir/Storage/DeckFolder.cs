@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using JAStudio.Core.Reservoir.Storage.Format;
 using JAStudio.Core.Reservoir.Sources.AnkiPackages;
 

@@ -30,10 +30,10 @@
 
    <ItemGroup>
       <PackageReference Include="Compze.Abstractions" />
-      <PackageReference Include="Compze.Contracts" />
       <PackageReference Include="Compze.DependencyInjection" />
       <PackageReference Include="Compze.DependencyInjection.Microsoft" />
       <PackageReference Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" />
+      <PackageReference Include="Compze.Internals.Contracts" />
       <PackageReference Include="Compze.Internals.Logging" />
       <PackageReference Include="Compze.SystemBX" />
       <PackageReference Include="Compze.Tessaging" />

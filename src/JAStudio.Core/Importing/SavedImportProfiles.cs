@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 using Compze.Threading;
 using JAStudio.Core.SysUtils.Json;
 
