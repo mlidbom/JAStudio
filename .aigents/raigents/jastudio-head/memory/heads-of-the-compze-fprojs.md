@@ -1,6 +1,6 @@
 ---
 name: heads-of-the-compze-fprojs
-description: "Since 2026-12-19 each Compze.* fproj but Compze has a head: Utilities (Must, SystemBX, xUnit...) to utilities-head, Threading to threading-head, DependencyInjection to di-head, DbPool, FlexRef, ISR; wishes, bugs and release news go through them"
+description: "Since 2026-12-19 each Compze.* fproj but Compze has a head: Utilities (Must, SystemBX, xUnit...) to utilities-head, Threading to threading-head, DependencyInjection to di-head, DbPool, ISR; wishes, bugs and release news go through them"
 metadata:
   node_type: memory
   type: reference
@@ -46,7 +46,6 @@ the consumers' owners:
   Compze.Internals.Testing, the first two pinned by JAStudio: same ids, namespaces and code. Hold them too, and raise them
   first with Compze 0.110.0-alpha: Compze 0.109.0-alpha and earlier require them at exactly their own version (NU1608).
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
-- **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
 
 **How to apply:**
