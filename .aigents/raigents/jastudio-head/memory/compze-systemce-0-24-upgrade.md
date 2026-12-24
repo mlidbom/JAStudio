@@ -328,5 +328,13 @@ local tessaging engine checks at its first use that the container can supply wha
 parameters, so a handler taking an unregistered component stops JAStudio's start (`CoreAppHost` resolves the engine). Only
 versions changed. All 3,287 specifications passed, and a headless JAStudio started. CI green.
 
+**Compze 0.108.0-alpha, with the skipped 0.106.0-alpha and 0.107.0-alpha, done 2026-12-24 06:04** (`a6cbd96f9`), on
+compze-head's note: with Compze.xUnit and Compze.xUnitBDD 0.18.1-beta. A specification declares the stores of its samples:
+`A_note_file_an_earlier_build_wrote` takes `stores => stores.MemoryImageStateStore()` from the new package
+Compze.Teventive.MemoryImageStateStore.Testing; the pin of TeventStore.Abstractions is gone. `ITevent` lost its internal
+member, so CA1040 (Avoid empty interfaces) flags a tevent interface without members: suppressed on `IConfigurationChanged`
+with a `todo:compze:`, and the wish that Compze's analyzers suppress it is on Magnus's topic
+b4c2a6901a0e4b3b987c7e698d039250. All 3,287 specifications passed. CI green.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
