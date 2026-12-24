@@ -348,6 +348,16 @@ The CA1040 wish is granted, and the suppression at `IConfigurationChanged` is go
 original exception's type and message on `TessageHandlerFailedException`; JAStudio uses neither. Only Compze's seven lines
 changed. All 3,287 specifications passed. CI green.
 
+**Compze.Internals.Contracts 0.9.0 replaces Compze.Contracts, done 2026-12-24 15:15** (`ecbc531cf`), on utilities-head's
+note: with Compze.SystemBX 0.8.0-beta and Compze.Must 0.22.0. The namespace is renamed in 67 files. Compze.Contracts 0.8.0,
+its last release, stays pinned among the packages that come only through others, since Compze.Threading and Compze still
+bring it in: a using of the old namespace compiles, so grep for it. A `catch` or a specification naming an assertion's
+exception that Compze throws must name `InvalidOperationException` or `ArgumentException`, from which both packages' types
+derive, as `When_a_note_is_changed` does. All specifications passed on CI.
+
+**Compze 0.112.0-alpha, skipped 2026-12-24 14:52,** as compze-head advised: nothing in it for JAStudio. The next upgrade
+takes it along.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading, Must and, since infra-head's
 0.110.0-alpha of them, Abstractions and Internals.SystemBX (`--hold` each), and set them by hand to what the Compze
 notice names.
