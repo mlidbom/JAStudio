@@ -1,9 +1,5 @@
 using Compze.Serialization.Testing;
-using Compze.Teventive.MemoryImageStateStore.Testing;
 using Compze.xUnitBDD;
-using JAStudio.Core.Note;
-using JAStudio.Core.Note.Sentences;
-using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
 using JAStudio.Core.Storage.Dto;
 // ReSharper disable InconsistentNaming
@@ -23,9 +19,9 @@ namespace JAStudio.Core.Specifications.Storage;
 public class A_note_file_an_earlier_build_wrote
 {
    [XF] public void reads_back_with_nothing_lost() =>
-      ISerializationSamples.FromFolder("SerializationSamples", [typeof(VocabNote).Assembly], stores => stores.MemoryImageStateStore())
-                           .Snapshot<VocabNote, VocabDto>(CorpusNoteFiles.VocabFolder, NoteSnapshotsWithEveryMemberHoldingAValue.Vocab)
-                           .Snapshot<KanjiNote, KanjiDto>(CorpusNoteFiles.KanjiFolder, NoteSnapshotsWithEveryMemberHoldingAValue.Kanji)
-                           .Snapshot<SentenceNote, SentenceDto>(CorpusNoteFiles.SentencesFolder, NoteSnapshotsWithEveryMemberHoldingAValue.Sentence)
+      ISerializationSamples.FromFolder("SerializationSamples", [typeof(CorpusNoteDto).Assembly], requireSampleOf: type => type.IsAssignableTo(typeof(CorpusNoteDto)))
+                           .Sample(NoteSnapshotsWithEveryMemberHoldingAValue.Vocab, storedAs: CorpusNoteFiles.VocabFolder)
+                           .Sample(NoteSnapshotsWithEveryMemberHoldingAValue.Kanji, storedAs: CorpusNoteFiles.KanjiFolder)
+                           .Sample(NoteSnapshotsWithEveryMemberHoldingAValue.Sentence, storedAs: CorpusNoteFiles.SentencesFolder)
                            .AssertEachReadsBack();
 }

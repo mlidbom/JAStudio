@@ -41,7 +41,6 @@
       <PackageReference Include="Compze.Internals.SystemBX" />
       <PackageReference Include="Compze.SystemBX" />
       <PackageReference Include="Compze.Serialization.Testing" />
-      <PackageReference Include="Compze.Teventive.MemoryImageStateStore.Testing" />
    </ItemGroup>
 
 </Project>
