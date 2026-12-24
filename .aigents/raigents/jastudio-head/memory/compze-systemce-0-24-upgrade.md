@@ -350,13 +350,15 @@ changed. All 3,287 specifications passed. CI green.
 
 **Compze.Internals.Contracts 0.9.0 replaces Compze.Contracts, done 2026-12-24 15:15** (`ecbc531cf`), on utilities-head's
 note: with Compze.SystemBX 0.8.0-beta and Compze.Must 0.22.0. The namespace is renamed in 67 files. Compze.Contracts 0.8.0,
-its last release, stays pinned among the packages that come only through others, since Compze.Threading and Compze still
-bring it in: a using of the old namespace compiles, so grep for it. A `catch` or a specification naming an assertion's
-exception that Compze throws must name `InvalidOperationException` or `ArgumentException`, from which both packages' types
-derive, as `When_a_note_is_changed` does. All specifications passed on CI.
+its last release, stays pinned among the packages that come only through others, since some still bring it in: a using of
+the old namespace compiles, so grep for it. All specifications passed on CI.
 
-**Compze 0.112.0-alpha, skipped 2026-12-24 14:52,** as compze-head advised: nothing in it for JAStudio. The next upgrade
-takes it along.
+**Compze 0.114.0-alpha, with the skipped 0.112.0-alpha and 0.113.0-alpha, done 2026-12-24 16:01** (`2eceff121`), on
+compze-head's note: Compze is built on Compze.Internals.Contracts, with infra-head's Abstractions and Internals.SystemBX
+0.111.0-alpha, Internals.Logging 0.77.0-alpha and UnitOfWork 0.82.0-alpha. Only DependencyInjection, Threading and
+TypeIdentifiers still bring in Compze.Contracts and throw its exception types: a `catch` or a specification naming an
+assertion's exception of theirs must name `InvalidOperationException` or `ArgumentException`, from which both packages'
+types derive. All 3,287 specifications passed. CI green.
 
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading, Must and, since infra-head's
 0.110.0-alpha of them, Abstractions and Internals.SystemBX (`--hold` each), and set them by hand to what the Compze
