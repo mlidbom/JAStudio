@@ -340,5 +340,6 @@ b4c2a6901a0e4b3b987c7e698d039250. All 3,287 specifications passed. CI green.
 JAStudio samples only snapshots. The next upgrade takes it along. That one brings the CA1040 wish, which Magnus approved
 (compze-head, 12:29): delete the suppression and its `todo:compze:` in Configuration/IConfigurationChanged.cs with it.
 
-**At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
-them by hand to what the Compze notice names.
+**At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading, Must and, since infra-head's
+0.110.0-alpha of them, Abstractions and Internals.SystemBX (`--hold` each), and set them by hand to what the Compze
+notice names.

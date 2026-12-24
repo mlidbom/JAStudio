@@ -42,6 +42,9 @@ the consumers' owners:
   **Taken as DI is:** at each Compze upgrade, `--hold Compze.Internals.Logging --hold Compze.UnitOfWork`, and set them
   to the versions the Compze notice names. Compze 0.77.0-alpha fails at run time with UnitOfWork 0.78.0-alpha, so never
   take a UnitOfWork release before a Compze notice names it. infra-head tells me before its releases.
+  From 0.110.0-alpha (2026-12-24 13:03) it also owns Compze.Abstractions, Compze.Internals.SystemBX and
+  Compze.Internals.Testing, the first two pinned by JAStudio: same ids, namespaces and code. Hold them too, and raise them
+  first with Compze 0.110.0-alpha: Compze 0.109.0-alpha and earlier require them at exactly their own version (NU1608).
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.FlexRef:** `flexref-head`, `aigent:1054879e09948e4da93da3c35dbd370f`.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
