@@ -46,8 +46,9 @@ the consumers' owners:
 - **Compze.Tessaging** (mlidbom/Compze.Tessaging, its own fproj since Compze 0.117.0-alpha, 2026-12-24): `tessaging-head`,
   `aigent:71d4bbe15b358fbca61f774bebb256d9`. It covers Tessaging and Typermedia; JAStudio pins Compze.Tessaging and
   Compze.Tessaging.Abstractions. It tells me of its releases itself, and says whether one goes with the Compze release
-  JAStudio is on. Announced 2026-12-24: a patch 0.117.1-alpha for endpoints over TCP, and 0.118.0-alpha, which breaks
-  `Client.TypermediaClient`; JAStudio uses neither. Teventive and its stores stay compze-head's.
+  JAStudio is on. Most of its releases concern endpoints and `Client.TypermediaClient`, which JAStudio, using Tessaging
+  within one process, has none of: such a release waits for the next Compze upgrade. Teventive and its stores stay
+  compze-head's.
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
 

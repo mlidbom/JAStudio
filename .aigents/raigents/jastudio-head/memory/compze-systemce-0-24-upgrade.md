@@ -373,6 +373,11 @@ DependencyInjection 0.75.0-alpha, TypeIdentifiers 0.74.0-alpha and its Dependenc
 Internals.SystemBX 0.112.0-alpha, Internals.Logging 0.78.0-alpha and UnitOfWork 0.83.0-alpha. No code changed. All 3,287
 specifications passed. CI green.
 
+**Compze 0.120.0-alpha, with the skipped 0.119.0-alpha, done 2026-12-24 22:13** (`db3be48d0`), on the note from
+compze-head: Teventive and its two MemoryImageStateStore packages, with Compze.Tessaging and Compze.Tessaging.Abstractions
+0.119.0-alpha. It breaks only `TypermediaClient`, and which exception a call throws when its handler is unavailable:
+JAStudio uses neither. No code changed. All 3,287 specifications passed. CI green.
+
 **At every upgrade, set each package to the version the Compze notice names,** and leave the others: since 0.117.0-alpha
 only Teventive's three packages have Compze's version. Several require one exact version of another, so a mix gives NU1608
 (detected package version outside of dependency constraint).
