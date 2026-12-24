@@ -15,7 +15,8 @@ The feed is `https://nuget.compze.net` since 2026-12-22. The old address, nuget.
 3. `venv/Scripts/python.exe .aigents/raigents/jastudio-head/raigent_state/raise-compze-lines.py "$TEMP/compze-index.json"
    src/Directory.Packages.props`, with `--hold` for each of Compze.DependencyInjection, Compze.TypeIdentifiers,
    Compze.Internals.Logging, Compze.UnitOfWork, Compze.Threading, Compze.Must, Compze.Abstractions,
-   Compze.Internals.SystemBX and Compze.Serialization.Testing. Set the held ones by hand to what the notice names.
+   Compze.Internals.SystemBX, Compze.Serialization.Testing and Compze.Tessaging. Set the held ones by hand to what the
+   notice names. Only Compze.Teventive and its MemoryImageStateStore packages follow Compze's version.
    Compze.Contracts stays at 0.8.0, its last release, and its pin goes once no Compze package brings it in: look for it in
    `src/JAStudio.Core/obj/project.assets.json` after the restore.
 4. Follow the renames: the notice, each package's nuspec `releaseNotes` in `~/.nuget/packages`, and a grep of code and

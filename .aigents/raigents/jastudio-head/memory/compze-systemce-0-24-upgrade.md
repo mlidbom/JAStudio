@@ -367,6 +367,12 @@ system in memory, so its other usings stay. `A_note_file_an_earlier_build_wrote`
 requires a sample of every class derived from `CorpusNoteDto`. The stored samples are unchanged, in `Snapshots`; a new one
 goes directly in `SerializationSamples`. All 3,287 specifications passed. CI green.
 
+**Compze 0.117.0-alpha, done 2026-12-24 17:40** (`ecad68622`), on compze-head's note: only Compze.Teventive and its two
+MemoryImageStateStore packages. Compze.Tessaging and Compze.Tessaging.Abstractions stay at 0.116.0-alpha: they are
+released by tessaging-head from now on, with versions of their own. No code of what JAStudio uses changed. All 3,287
+specifications passed. CI green.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading, Must and, since infra-head's
-0.110.0-alpha of them, Abstractions and Internals.SystemBX, and since its 0.116.0-alpha, Serialization.Testing (`--hold`
-each), and set them by hand to what the Compze notice names.
+0.110.0-alpha of them, Abstractions and Internals.SystemBX, and since its 0.116.0-alpha, Serialization.Testing, and since
+Compze 0.117.0-alpha, Tessaging with its Abstractions (`--hold` each), and set them by hand to what the Compze notice
+names.

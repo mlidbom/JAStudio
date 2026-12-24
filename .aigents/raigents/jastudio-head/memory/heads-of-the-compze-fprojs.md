@@ -47,6 +47,10 @@ the consumers' owners:
   first with Compze 0.110.0-alpha: Compze 0.109.0-alpha and earlier require them at exactly their own version (NU1608).
   From 0.116.0-alpha (2026-12-24) it also releases Compze.Serialization.Testing, the serialization samples, which JAStudio
   pins: hold it too.
+- **Compze.Tessaging** (mlidbom/Compze.Tessaging, its own fproj since Compze 0.117.0-alpha, 2026-12-24): `tessaging-head`,
+  `aigent:71d4bbe15b358fbca61f774bebb256d9`. It covers Tessaging and Typermedia; JAStudio pins Compze.Tessaging and
+  Compze.Tessaging.Abstractions, at 0.116.0-alpha. Hold them at each Compze upgrade, and set them to what the notice
+  names. Teventive and its stores stay compze-head's.
 - **Compze.DbPool:** `dbpool-head`, `aigent:d983379dcf458832ac8821c63aa2b20c`. JAStudio uses none of it.
 - **Compze.Build.InternalizedSourceReferences:** `isr-head`, `aigent:eb9a5c80d0d98ab5bbe33cd066c788ce`.
 
@@ -54,7 +58,7 @@ the consumers' owners:
 
 - **A wish or a bug** for one of those packages goes to its head. Compze itself still goes to compze-head
   (compze-owner-rep until 2026-12-19), `aigent:82c3c1ed5fbb463ea7d9e649e9e9c8bd`:
-  Tessaging, Teventive, Hosting, the serializers and the rest of mlidbom/Compze, with its releases.
+  Teventive and its stores, Hosting, the serializers and the rest of mlidbom/Compze, with its releases.
 - **Release news** of the Utilities lines comes from utilities-head, of the Threading lines from threading-head.
 - **Before a breaking Utilities release,** utilities-head tells me to hold those lines until Compze is released on it.
 
