@@ -1,6 +1,6 @@
 ---
 name: the-compze-upgrade-routine
-description: "The steps for each of compze-head's release notices, the feed's address since 2026-12-22 (nuget.compze.net), and what to hold"
+description: "The steps for each of compze-head's release notices: set the versions it names, build, test, push; the feed's address since 2026-12-22 (nuget.compze.net)"
 metadata:
   type: reference
 ---
@@ -11,14 +11,10 @@ brought is in [[compze-systemce-0-24-upgrade]].
 The feed is `https://nuget.compze.net` since 2026-12-22. The old address, nuget.deskmancer.com, redirects.
 
 1. Clear NuGet's cached lists for the feed: `rm -f "$LOCALAPPDATA"/NuGet/v3-cache/*nuget.compze.net*/list_compze.*`.
-2. `curl -sL https://nuget.compze.net/sleet.packageindex.json -o "$TEMP/compze-index.json"`. Keep the `-L`.
-3. `venv/Scripts/python.exe .aigents/raigents/jastudio-head/raigent_state/raise-compze-lines.py "$TEMP/compze-index.json"
-   src/Directory.Packages.props`, with `--hold` for each of Compze.DependencyInjection, Compze.TypeIdentifiers,
-   Compze.Internals.Logging, Compze.UnitOfWork, Compze.Threading, Compze.Must, Compze.Abstractions,
-   Compze.Internals.SystemBX, Compze.Serialization.Testing and Compze.Tessaging. Set the held ones by hand to what the
-   notice names. Only Compze.Teventive and its MemoryImageStateStore packages follow Compze's version.
-   Compze.Contracts stays at 0.8.0, its last release, and its pin goes once no Compze package brings it in: look for it in
-   `src/JAStudio.Core/obj/project.assets.json` after the restore.
+2. Set each package the notice names to the version it names, in `src/Directory.Packages.props`, all of them together, and
+   leave the others. Every fproj of Compze has versions of its own, so never raise a line to the feed's newest.
+3. The other heads announce their releases before the Compze release that is built on them. Until the notice names them,
+   note them in `raigent_state/current-state.md`, and wait.
 4. Follow the renames: the notice, each package's nuspec `releaseNotes` in `~/.nuget/packages`, and a grep of code and
    dev_docs. JAStudio's own names in the old wording follow too.
 5. `dotnet restore JAStudio.slnx`, then `full-build.ps1` and pytest side by side.

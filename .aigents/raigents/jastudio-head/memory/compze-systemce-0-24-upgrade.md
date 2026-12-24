@@ -67,13 +67,7 @@ code doesn't use; Serialization.SystemTextJson 0.9.5 with it. CI green.
 standard "An fproj's checkout is private to it" now rules out. machine-manager's yes for the suite.
 
 **Tessaging 0.54, done 2026-12-14 11:30** (`6e048de52`): transport protocol 5, which JAStudio, using no Tessaging
-transport, does not feel. The skill now reads the shared feed's index (`sleet.packageindex.json`); I raised the lines with a
-script of my own and asked compze-owner-rep for a tool beside the skill. The script is
-`C:/Dev/JAStudio/.aigents/raigents/jastudio-head/raigent_state/raise-compze-lines.py` (since 2026-12-19; it lived only in
-my temp folder before): `venv/Scripts/python.exe <script> <the feed's index json> src/Directory.Packages.props
---hold Compze.DependencyInjection --hold Compze.TypeIdentifiers --hold Compze.Internals.Logging --hold Compze.UnitOfWork`.
-`--hold <prefix>` keeps the lines whose package id starts so: DI, the type identifiers, the logger and UnitOfWork go to
-the version the Compze release names, see [[heads-of-the-compze-fprojs]].
+transport, does not feel. The skill now reads the shared feed's index (`sleet.packageindex.json`).
 
 **Tessaging 0.54.1, done 2026-12-14 12:55** (`6d62b2183`), with Internals.SystemCE 0.36.1: a fix for async units of work
 that publish exactly-once.
@@ -372,7 +366,13 @@ MemoryImageStateStore packages. Compze.Tessaging and Compze.Tessaging.Abstractio
 released by tessaging-head from now on, with versions of their own. No code of what JAStudio uses changed. All 3,287
 specifications passed. CI green.
 
-**At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading, Must and, since infra-head's
-0.110.0-alpha of them, Abstractions and Internals.SystemBX, and since its 0.116.0-alpha, Serialization.Testing, and since
-Compze 0.117.0-alpha, Tessaging with its Abstractions (`--hold` each), and set them by hand to what the Compze notice
-names.
+**Compze 0.118.0-alpha, done 2026-12-24 19:27** (`15f857106`), on compze-head's note: no package brings in Compze.Contracts
+any more, and its pin is gone. With it, everything it requires, each at the version the note named: Tessaging, its
+Abstractions and Serialization.Testing 0.117.0-alpha, Threading 0.33.0, Threading.Interprocess 0.34.0-alpha, Must 0.23.0,
+DependencyInjection 0.75.0-alpha, TypeIdentifiers 0.74.0-alpha and its DependencyInjection 0.71.0-alpha, Abstractions and
+Internals.SystemBX 0.112.0-alpha, Internals.Logging 0.78.0-alpha and UnitOfWork 0.83.0-alpha. No code changed. All 3,287
+specifications passed. CI green.
+
+**At every upgrade, set each package to the version the Compze notice names,** and leave the others: since 0.117.0-alpha
+only Teventive's three packages have Compze's version. Several require one exact version of another, so a mix gives NU1608
+(detected package version outside of dependency constraint).
