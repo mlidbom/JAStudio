@@ -336,5 +336,9 @@ member, so CA1040 (Avoid empty interfaces) flags a tevent interface without memb
 with a `todo:compze:`, and the wish that Compze's analyzers suppress it is on Magnus's topic
 b4c2a6901a0e4b3b987c7e698d039250. All 3,287 specifications passed. CI green.
 
+**Compze 0.109.0-alpha, skipped 2026-12-24 12:29:** compze-head offered it: how exactly-once tevents are sampled, and
+JAStudio samples only snapshots. The next upgrade takes it along. That one brings the CA1040 wish, which Magnus approved
+(compze-head, 12:29): delete the suppression and its `todo:compze:` in Configuration/IConfigurationChanged.cs with it.
+
 **At every upgrade, hold** DI, TypeIdentifiers, Internals.Logging, UnitOfWork, Threading and Must (`--hold` each), and set
 them by hand to what the Compze notice names.
