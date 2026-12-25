@@ -384,6 +384,12 @@ DependencyInjection's four packages 0.76.0-alpha and UnitOfWork 0.84.0-alpha. As
 `IScopeFactoryUnitOfWorkRunner.ExecuteUnitOfWork`, `IScopeFactoryMI.ExecuteInIsolatedScope` or `TransactionScopeBX` is
 compile error CS0619: JAStudio does it nowhere. No code changed. All 3,287 specifications passed. CI green.
 
+**Compze 0.123.0-alpha, with the skipped 0.122.0-alpha, done 2026-12-25 22:47** (`7206af211`), on the note from
+compze-head, which came with the code change as a diff: only Teventive and its two MemoryImageStateStore packages. Each
+class of note and its indexes are declared where they are persisted, in `CorpusNoteFiles`, no longer in `AppBootstrapper`;
+`UseFolder` is gone; `IEnvironmentSpecificDependenciesRegistrar.DeclareWhereTheNotesAreKept` is `DeclareNotesIn`. The
+headless JAStudio loaded all 79,896 notes and changed no file. All 3,287 specifications passed. CI green.
+
 **At every upgrade, set each package to the version the Compze notice names,** and leave the others: since 0.117.0-alpha
 only Teventive's three packages have Compze's version. Several require one exact version of another, so a mix gives NU1608
 (detected package version outside of dependency constraint).
