@@ -438,7 +438,8 @@ to anything that happens".
   is `StoredInJsonFiles` the corpus checkout, as `CorpusNoteFiles.DeclareIn` declares it, a folder for each class of note
   and each note's file where it always was. JAStudio's own storage, `JsonFilesystemObjectRepository` and its
   `snapshot.bin` caches, is gone.
-  - **Each environment declares where the notes are kept** (`IEnvironmentSpecificDependenciesRegistrar.DeclareWhereTheNotesAreKept`):
+  - **Each environment declares where the notes are kept** (`IEnvironmentSpecificDependenciesRegistrar.DeclareNotesIn`,
+    `DeclareWhereTheNotesAreKept` until Compze 0.123.0-alpha had each class declared where it is persisted):
     the hosts in the corpus checkout's files. The specifications keep the same files in memory (`NotesKept.InMemory`,
     Compze's `OnAFileSystemInMemory`, `77c3cdaf8`), composed as the hosts compose theirs, MemoryPack cache included, and
     read and change them through Compze's `IFileSystemInMemory` (`SpecificationUsingACollection.TheStoredFileOf` and

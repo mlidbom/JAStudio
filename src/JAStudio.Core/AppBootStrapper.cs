@@ -141,24 +141,14 @@ public static class AppBootstrapper
    }
 
    /// <summary>
-   /// Composes the memory image state store that keeps the notes: the three classes of note, which it builds empty with Compze's
-   /// <see cref="TaggregateDependencies"/> and the <see cref="NoteServices"/>, both to restore them from their snapshots, their DTOs, and to create
-   /// new ones (<see cref="NoteUnitOfWork.Create{TNote}"/>); the indexes the collections look notes up by; and its storage, which <paramref name="environment"/> declares:
-   /// the notes' files in the corpus checkout (<see cref="CorpusNoteFiles"/>), in <see cref="IEnvironmentPaths.CorpusCheckoutDir"/>, unless it says otherwise.
+   /// Composes the memory image state store that keeps the notes, as <paramref name="environment"/> declares them<br/>
+   /// (<see cref="IEnvironmentSpecificDependenciesRegistrar.DeclareNotesIn"/>), with the <see cref="CorpusNoteFiles"/> of the corpus checkout in<br/>
+   /// <see cref="IEnvironmentPaths.CorpusCheckoutDir"/>.
    /// </summary>
    static void ComposeTheMemoryImageStateStoreOfTheNotes(IComponentRegistrar registrar, IEnvironmentSpecificDependenciesRegistrar environment)
    {
       registrar.Register(Singleton.For<CorpusNoteFiles>().CreatedBy((IEnvironmentPaths paths) => new CorpusNoteFiles(new DirectoryInfo(paths.CorpusCheckoutDir))));
-      registrar.MemoryImageStateStore(store =>
-      {
-         environment.DeclareWhereTheNotesAreKept(store);
-         store.Taggregate(TrackedTransient.For<VocabNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new VocabNote(dependencies, services)))
-              .Taggregate(TrackedTransient.For<KanjiNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new KanjiNote(dependencies, services)))
-              .Taggregate(TrackedTransient.For<SentenceNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new SentenceNote(dependencies, services)));
-         VocabIndexes.DeclareIn(store);
-         KanjiIndexes.DeclareIn(store);
-         SentenceIndexes.DeclareIn(store);
-      });
+      registrar.MemoryImageStateStore(environment.DeclareNotesIn);
    }
 
    /// <summary>

@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using System.IO;
+using Compze.DependencyInjection;
 using Compze.Teventive.MemoryImageStateStore;
 using Compze.Teventive.MemoryImageStateStore.MemoryPack;
 using Compze.Teventive.MemoryImageStateStore.Testing;
+using Compze.Teventive.Taggregates.BaseClasses;
 using JAStudio.Core.Note;
+using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 
@@ -41,9 +44,10 @@ public sealed class CorpusNoteFiles(DirectoryInfo corpusCheckout)
    public static IReadOnlyList<string> NoteFolders { get; } = [VocabFolder, KanjiFolder, SentencesFolder];
 
    /// <summary>
-   /// Declares that <paramref name="store"/> keeps the notes in their files in the corpus checkout of the <see cref="CorpusNoteFiles"/> the<br/>
-   /// container holds, and starts from a cache of them, which reads only the files changed since it was written. Compze keeps each note's file<br/>
-   /// as JAStudio always has: <c>&lt;its class's folder&gt;/&lt;first two hex digits of its id&gt;/&lt;id&gt;.json</c>.
+   /// Declares the notes in <paramref name="store"/>: the classes of note, with their indexes, kept in their files in the corpus checkout of the<br/>
+   /// <see cref="CorpusNoteFiles"/> the container holds. The store starts from a cache of them, and reads only the files changed since it was<br/>
+   /// written. Compze keeps each note's file as JAStudio always has:<br/>
+   /// <c>&lt;its class's folder&gt;/&lt;first two hex digits of its id&gt;/&lt;id&gt;.json</c>.
    /// </summary>
    internal static void DeclareIn(MemoryImageStateStoreBuilder store) => DeclareIn(store, onAnInMemoryFileSystem: false);
 
@@ -59,8 +63,19 @@ public sealed class CorpusNoteFiles(DirectoryInfo corpusCheckout)
                               {
                                  files.UseMemoryPackCache();
                                  if(onAnInMemoryFileSystem) files.UseInMemoryFileSystem();
-                                 files.UseFolder<VocabNote>(VocabFolder)
-                                      .UseFolder<KanjiNote>(KanjiFolder)
-                                      .UseFolder<SentenceNote>(SentencesFolder);
+                                 DeclareNoteClassesIn(files);
+                                 VocabIndexes.DeclareIn(files);
+                                 KanjiIndexes.DeclareIn(files);
+                                 SentenceIndexes.DeclareIn(files);
                               });
+
+   /// <summary>
+   /// Declares the three classes of note in <paramref name="files"/>, each with its folder. The store builds a note empty with Compze's<br/>
+   /// <see cref="TaggregateDependencies"/> and the <see cref="NoteServices"/>, both to restore it from its snapshot, its DTO, and to create a new one<br/>
+   /// (<see cref="NoteUnitOfWork.Create{TNote}"/>).
+   /// </summary>
+   static void DeclareNoteClassesIn(TaggregateFilesBuilder files) => files
+     .Taggregate(TrackedTransient.For<VocabNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new VocabNote(dependencies, services)), VocabFolder)
+     .Taggregate(TrackedTransient.For<KanjiNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new KanjiNote(dependencies, services)), KanjiFolder)
+     .Taggregate(TrackedTransient.For<SentenceNote>().CreatedBy((TaggregateDependencies dependencies, NoteServices services) => new SentenceNote(dependencies, services)), SentencesFolder);
 }

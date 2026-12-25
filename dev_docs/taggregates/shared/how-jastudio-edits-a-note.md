@@ -82,7 +82,8 @@ Each a commit that builds and passes the whole suite, so the switch to the store
      nothing to give them.
 4. **Done. The switch: the state store keeps the notes,** on Compze's spike at `21012570a`. The whole suite passes; on
    the corpus, a full rebuild and saving every note change no file, and the copies of all 79,896 notes lose nothing.
-   - **Composed in `AppBootstrapper.ComposeTheStateStoreOfTheNotes`:** the three note classes, built empty with
+   - **Declared in `CorpusNoteFiles.DeclareIn`,** since Compze 0.123.0-alpha declares each class where it is persisted
+     (until then in `AppBootstrapper`): the three note classes, built empty with
      `NoteServices`, and since Compze.Teventive 0.17.0 (2026-12-08) Compze's `TaggregateDependencies` too, and compared by `CorpusNoteDto.HoldTheSameState` for the reload's report; the indexes; and a
      `LocalTessagingEngine`. The storage is what the environment declares: in the hosts, Compze's JSON store in the
      corpus checkout, as `CorpusNoteFiles` declares it; in the specifications, the same, with the files kept in memory,

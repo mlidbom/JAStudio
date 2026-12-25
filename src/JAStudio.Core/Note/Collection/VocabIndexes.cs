@@ -20,7 +20,7 @@ namespace JAStudio.Core.Note.Collection;
 static class VocabIndexes
 {
    /// <summary>Declares the vocab's indexes for the memory image state store being composed.</summary>
-   public static void DeclareIn(MemoryImageStateStoreBuilder store) => store
+   public static void DeclareIn(ITaggregateClassesBuilder notes) => notes
      .Index<VocabNote, Question>(vocab => [new Question(vocab.QuestionText)])
      .Index<VocabNote, ReferenceNamingIt>(vocab => vocab.Question.HasText ? [new ReferenceNamingIt(vocab.Question.Reference)] : [])
      .Index<VocabNote, Form>(vocab => vocab.Forms.MatchedFormsList().Distinct().Select(form => new Form(form)))

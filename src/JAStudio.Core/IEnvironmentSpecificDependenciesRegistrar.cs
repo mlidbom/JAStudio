@@ -20,9 +20,9 @@ public interface IEnvironmentSpecificDependenciesRegistrar
    void ObserveTevents(ITeventObservationRegistrar observe) {}
 
    /// <summary>
-   /// Declares where <paramref name="store"/>, the memory image state store that keeps the notes, keeps them: unless the environment says<br/>
-   /// otherwise, in their files<br/>
-   /// in the corpus checkout (<see cref="CorpusNoteFiles"/>).
+   /// Declares the notes in <paramref name="store"/>, the memory image state store that keeps them: the classes of note, the indexes the collections<br/>
+   /// look notes up by, and where the notes are kept, which is in their files in the corpus checkout (<see cref="CorpusNoteFiles"/>) unless the<br/>
+   /// environment says otherwise.
    /// </summary>
-   void DeclareWhereTheNotesAreKept(MemoryImageStateStoreBuilder store) => CorpusNoteFiles.DeclareIn(store);
+   void DeclareNotesIn(MemoryImageStateStoreBuilder store) => CorpusNoteFiles.DeclareIn(store);
 }

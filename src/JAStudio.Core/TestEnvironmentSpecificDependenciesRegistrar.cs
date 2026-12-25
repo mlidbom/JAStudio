@@ -54,7 +54,7 @@ class TestEnvironmentSpecificDependenciesRegistrar(TestEnvironmentPaths paths, N
       _registerTheServicesCoreDoesntKnow(registrar);
    }
 
-   public void DeclareWhereTheNotesAreKept(MemoryImageStateStoreBuilder store)
+   public void DeclareNotesIn(MemoryImageStateStoreBuilder store)
    {
       if(_notesKept == NotesKept.InMemory) CorpusNoteFiles.DeclareOnAnInMemoryFileSystemIn(store);
       else CorpusNoteFiles.DeclareIn(store);
