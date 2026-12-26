@@ -180,7 +180,7 @@ public class VocabNoteForms : TeventiveComponent<VocabNote, INoteTevent, NoteTev
 2. **A list's `PropertyUpdated` carries the whole new list:** one applier, and every tevent states the result.
 3. **Nested tevent interfaces are named without an `I`,** by Compze's convention. A file of tevent interfaces disables
    ReSharper's naming and interface-ambiguity inspections after its usings, exceptions Magnus approved
-   (`.claude/rules/02-universal-local/080-never-suppress-diagnostics.md`).
+   (the airule `Fprojs/JAStudio/02-universal-local/080-never-suppress-diagnostics`).
 4. **One file for a taggregate's tevent interfaces, and one for their classes** (Magnus). It is in the shared code
    standards now, as an exception to one file per type.
 5. **A doc comment only where the names don't say it** (Magnus).

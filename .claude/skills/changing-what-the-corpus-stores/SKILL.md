@@ -17,7 +17,7 @@ a change to the notes themselves, is made with full rebuilds of the corpus aroun
 the rebuild changed.
 
 The always-loaded rule "Committing a change that reaches the corpus repository"
-(`.claude/rules/02-universal-local/045-committing-with-the-corpus-repository.md`) says who commits to the corpus, in
+(the airule `Fprojs/JAStudio/02-universal-local/045-committing-with-the-corpus-repository`) says who commits to the corpus, in
 which order the repositories are committed, and how Magnus's own changes are kept out of the work's commits. This is the
 process around those commits.
 
