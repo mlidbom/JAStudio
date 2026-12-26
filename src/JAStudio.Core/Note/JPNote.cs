@@ -99,8 +99,6 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    /// <summary>The fields JAStudio writes into the note's Anki study-note besides <see cref="AnkiFieldNames.JasNoteId"/>: its question and its audio.</summary>
    protected abstract Dictionary<string, string> StudyNoteFieldsBesidesTheId();
 
-   public override bool Equals(object? obj) => obj is JPNote other && other.Id == Id;
-
    /// <summary>
    /// Whether the note is studied: through the card of <paramref name="cardType"/>, such as <see cref="CardTypes.Reading"/>, or through any of its<br/>
    /// cards when it's null. A card that isn't suspended is studied.
@@ -142,8 +140,6 @@ public abstract class JPNote : Taggregate<JPNote, INoteTevent, NoteTevent, INote
    public bool HasSuspendedCards() => Services.WhatTheSRSHoldsOfTheStudyNotes.HasSuspendedCards(Id);
 
    public bool HasActiveCards() => IsStudying();
-
-   public override int GetHashCode() => Id.GetHashCode();
 
    public override string ToString() => $"{QuestionText}: {AnswerText}";
 
