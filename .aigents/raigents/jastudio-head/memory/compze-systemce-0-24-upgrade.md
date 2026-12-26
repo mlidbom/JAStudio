@@ -390,6 +390,13 @@ class of note and its indexes are declared where they are persisted, in `CorpusN
 `UseFolder` is gone; `IEnvironmentSpecificDependenciesRegistrar.DeclareWhereTheNotesAreKept` is `DeclareNotesIn`. The
 headless JAStudio loaded all 79,896 notes and changed no file. All 3,287 specifications passed. CI green.
 
+**Compze 0.125.0-alpha, with the skipped 0.124.0-alpha, done 2026-12-26 14:37** (`0aaea5201`), on the note from
+compze-head: Teventive and its two MemoryImageStateStore packages, with Compze.Tessaging and Compze.Tessaging.Abstractions
+0.121.3-alpha and Compze.Abstractions 0.113.0-alpha. Taggregates are equal by actual type and id, `==` included, so
+`Note.JPNote` no longer has an `Equals` and `GetHashCode` of its own. Equal notes can hold different states: whether a note
+changed is a question for `ReferenceEquals`. JAStudio's compiled code uses `==` on notes only against null. All 3,287
+specifications passed. CI green.
+
 **At every upgrade, set each package to the version the Compze notice names,** and leave the others: since 0.117.0-alpha
 only Teventive's three packages have Compze's version. Several require one exact version of another, so a mix gives NU1608
 (detected package version outside of dependency constraint).
