@@ -22,7 +22,7 @@ just two or three clicks in the ui". It "will be a huge boon to my constant work
   them.
 - **A forgotten full rebuild goes unnoticed.** An edit to a vocab changes how sentences parse, and the commit has to
   hold those changes too, as the process for changes to the corpus requires (the skill
-  `.claude/skills/changing-what-the-corpus-stores`). Magnus forgetting the rebuild when working in the UI "should be
+  `changing-what-the-corpus-stores`). Magnus forgetting the rebuild when working in the UI "should be
   pretty much eliminated" by the commit step.
 - **JAStudio has no undo.** Every change is written to the note at once, with no Save button (`jastudio-workspace.md`,
   "Live editing"). The corpus being JSON files in git makes that safe, but restoring a note with git by hand is far more

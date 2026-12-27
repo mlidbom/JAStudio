@@ -1,1 +1,0 @@
-Some sentence notes have a highlightedWords list that holds the same word twice. Remove the duplicates from the notes. Go ahead.

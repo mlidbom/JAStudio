@@ -2,7 +2,6 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/.claude-shared" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/corpus" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/corpus/media/commercial-01" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/corpus/media/commercial-02" vcs="Git" />
