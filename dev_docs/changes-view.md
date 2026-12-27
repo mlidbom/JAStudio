@@ -163,7 +163,7 @@ still JSON files in git, and most of the above holds as it was. Four things chan
    of them as one, or have a commit made after each edit?
 3. **The source repository's pointer** (Claude, 2026-11-15). A corpus commit of Magnus's is recorded in the source
    repository by a `db updates` commit, which the main checkout's Claude session makes today
-   (the airule `Fprojs/JAStudio/02-universal-local/045-committing-with-the-corpus-repository`). Does the view make it, and does it
+   (the airule `JAStudio/committing-with-the-corpus-repository`). Does the view make it, and does it
    push?
 4. **A rebuild in a JAStudio that runs older code than the source checkout** (Claude, 2026-11-15) would commit the old
    code's parsing. Each running JAStudio reporting the commit its build was made from, agreed and not built

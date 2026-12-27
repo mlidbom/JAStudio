@@ -10,7 +10,7 @@ JAStudio is meant to run on **Windows, macOS and Linux**, as Anki does (Magnus, 
 achieving it would really slow progress: it's a goal, not non-negotiable.
 
 Until 2026-11-08 the goal was written down only in `text-to-speech.md` ("JAStudio isn't Windows-only"). Since then
-the project instructions say it too (the airule `Fprojs/JAStudio/02-universal-local/020-project-orientation`).
+the project instructions say it too (the airule `JAStudio/project-orientation`).
 
 ## What ties JAStudio to Windows (inventory of 2026-11-08)
 
