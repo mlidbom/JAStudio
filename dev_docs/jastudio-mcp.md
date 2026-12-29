@@ -50,7 +50,7 @@ not an occasional one, so it's built as a permanent part of JAStudio, not as thr
   changed, and on his word fast-forwards his corpus checkout to it through the live JAStudio
   (`fast_forward_the_corpus_checkout`), which reloads. If his checkout's `HEAD` has moved meanwhile, as it does all
   day, Claude redoes the change on top of it instead of rebasing rebuilt data. A change that needs new code goes the
-  other way: the fast-forward is made while Anki is closed, and Anki's restart on the new build loads it.
+  other way: the fast-forward is made while JAStudio is closed, and its start on the new build loads it.
 
 ## How it's built
 
