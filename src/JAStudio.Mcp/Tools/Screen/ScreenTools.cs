@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
+using JAStudio.Mcp.TestaloniaBX;
 using JAStudio.Mcp.UI;
 using JAStudio.Mcp.UI.Screen;
 using ModelContextProtocol.Protocol;
