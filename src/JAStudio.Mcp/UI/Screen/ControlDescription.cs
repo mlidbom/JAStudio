@@ -113,17 +113,17 @@ public sealed class ControlDescription
    || _peer.GetProvider<IRangeValueProvider>() != null;
 
    /// <summary>
-   /// Whether the middle of the control is where a person can see it: not clipped away by what it's in, such as the part of a scrolled list or<br/>
-   /// editor out of view, or by the edge of its window.
+   /// Whether a person can see any of the control: not all of it is clipped away by what it's in, such as the part of a scrolled list or editor<br/>
+   /// out of view, or by the edge of its window.
    /// </summary>
    bool IsInSight
    {
       get
       {
-         var middle = Control.Middle;
-         return Control.GetVisualAncestors().Where(it => it.ClipToBounds || it is TopLevel).All(IsWithin);
+         return Control.GetVisualAncestors().Where(it => it.ClipToBounds || it is TopLevel).Aggregate(new Rect(Control.Bounds.Size), ThePartWithin) is { Width: > 0, Height: > 0 };
 
-         bool IsWithin(Visual clipping) => Control.TranslatePoint(middle, clipping) is {} there && new Rect(clipping.Bounds.Size).Contains(there);
+         Rect ThePartWithin(Rect inSight, Visual clipping) =>
+            clipping.TranslatePoint(default, Control) is {} clippingsTopLeft ? inSight.Intersect(new Rect(clippingsTopLeft, clipping.Bounds.Size)) : inSight;
       }
    }
 }

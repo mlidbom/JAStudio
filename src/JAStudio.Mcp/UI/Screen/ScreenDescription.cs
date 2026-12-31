@@ -61,7 +61,7 @@ public sealed class ScreenDescription
    {
       var kind = topLevel is Window window ? $"Window {Quoted(window.Title ?? "")}" : "Popup";
       var active = topLevel is Window { IsActive: true } ? ", active" : "";
-      var focused = screen.WindowManager.ControlWithTheKeyboard() is {} withTheKeyboard && TopLevel.GetTopLevel(withTheKeyboard) == topLevel ? $", the keyboard on {screen.Refs.RefOf(withTheKeyboard)}" : "";
+      var focused = screen.ControlWithTheKeyboard is {} withTheKeyboard && TopLevel.GetTopLevel(withTheKeyboard) == topLevel ? $", the keyboard on {screen.Refs.RefOf(withTheKeyboard)}" : "";
       return $"{screen.Refs.RefOf(topLevel)} {kind} {WhereItIs(HeadlessScreen.PlaceOf(topLevel))}{active}{focused}";
    }
 

@@ -1,4 +1,6 @@
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 
 namespace JAStudio.Mcp.Specifications.Tools.Screen;
 
@@ -17,6 +19,7 @@ public sealed class WindowToDrive : Window
       Width = 400;
       Height = 360;
       Button.Click += (_, _) => Clicks++;
+      Button.AddHandler(PointerPressedEvent, (_, press) => (ModifiersHeldAtTheLastPress, ClickCountOfTheLastPress) = (press.KeyModifiers, press.ClickCount), RoutingStrategies.Tunnel);
       Content = new StackPanel { Children = { CheckBox, TextBox, Button, ComboBox, AutoCompleteBox } };
    }
 
@@ -29,6 +32,12 @@ public sealed class WindowToDrive : Window
 
    /// <summary>How many times <see cref="Button"/> has been clicked.</summary>
    public int Clicks { get; private set; }
+
+   /// <summary>The modifier keys held as a mouse button was last pressed on <see cref="Button"/>.</summary>
+   public KeyModifiers ModifiersHeldAtTheLastPress { get; private set; }
+
+   /// <summary>Which click in a row the last press of a mouse button on <see cref="Button"/> was: 2 for the second of a double click.</summary>
+   public int ClickCountOfTheLastPress { get; private set; }
 
    /// <summary>A window to drive, titled <paramref name="title"/>, shown at the top left of the screen.</summary>
    public static WindowToDrive Shown(string title = TheTitle)

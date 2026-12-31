@@ -8,6 +8,7 @@ using JAStudio.Mcp.UI;
 using JAStudio.Mcp.UI.Screen;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
+using Testalonia;
 
 namespace JAStudio.Mcp.Tools.Screen;
 
@@ -26,21 +27,17 @@ public class ScreenTools
    const string NothingIsOpen = "Nothing is open on the screen: render_the_workspace opens the workspace.";
 
    readonly HeadlessUI _headlessUI;
-   readonly ScreenInput _input;
 
-   public ScreenTools(HeadlessUI headlessUI)
-   {
-      _headlessUI = headlessUI;
-      _input = new ScreenInput(headlessUI.Screen);
-   }
+   public ScreenTools(HeadlessUI headlessUI) => _headlessUI = headlessUI;
 
+   IDesktop Desktop => _headlessUI.Desktop;
    HeadlessScreen Screen => _headlessUI.Screen;
 
    [McpServerTool(Name = "render_the_screen", ReadOnly = true)]
    [Description("""
                 Renders the headless JAStudio's screen: every window it has open, and every popup, such as an open menu or a drop-down's list, each drawn where it
-                is, the ones in front over the ones behind, as a person would see them. The headless platform draws windows with no frame or title bar, so each window
-                has an outline. The text lists the windows and popups from the front, with their refs, and the control that has the keyboard.
+                is, the ones in front over the ones behind, as a person would see them. Windows are drawn with no frame or title bar, so each window has an outline.
+                The text lists the windows and popups from the front, with their refs, and the control that has the keyboard.
                 """)]
    public IEnumerable<ContentBlock> RenderTheScreen() => TheScreenAfter("", withTheImage: true);
 
@@ -56,7 +53,7 @@ public class ScreenTools
    public string DescribeTheScreen(
       [Description("The ref of a window, a popup, or any control on the screen, such as an editor's tab, to describe only it and the controls in it. Every window and popup if none.")]
       string? part = null) =>
-      _headlessUI.OnTheUIThread(() =>
+      Desktop.Run(() =>
       {
          if(part != null) return ScreenDescription.Of(Screen, Screen.Refs.ControlWithRef(new ControlRef(part)));
 
@@ -66,34 +63,44 @@ public class ScreenTools
 
    [McpServerTool(Name = "click_a_control")]
    [Description("""
-                Clicks a control on the headless JAStudio's screen, in its middle, with the headless platform's mouse: it goes where a person's click would and does
-                what it does, such as press a button, check a check box, put the keyboard in a text box, open a menu, or close a popup clicked outside of. Fails,
-                saying why, when a click at the control's middle would reach something else, such as a window in front of it, or the edge of a list the control is
-                scrolled out of. Then gives the screen as it is after the click, as render_the_screen does.
+                Clicks a control on the headless JAStudio's screen, in the middle of the part of it in sight, with the headless JAStudio's mouse: it does what a
+                person's click does, such as press a button, check a check box, put the keyboard in a text box, or open a menu. Fails, saying why, when a person
+                couldn't click the control: when it's disabled, scrolled out of sight, behind another window, or in a window that an open dialog blocks. It also
+                fails beside an open menu or list, since a click there would only close it: press_keys with Escape closes it. Then gives the screen as it is after
+                the click, as render_the_screen does.
                 """)]
    public IEnumerable<ContentBlock> ClickAControl(
       [Description("The control's ref, such as \"c12\", as describe_the_screen lists it.")] string control,
       [Description("The mouse button: \"left\", \"right\" or \"middle\".")] string button = "left",
-      [Description("Whether to click twice, as a double click.")] bool twice = false,
+      [Description("Whether to click twice, as a double click, which only the left button does.")] bool twice = false,
       [Description("Modifier keys held while clicking, joined by +, such as \"Ctrl\" or \"Ctrl+Shift\". None if not given.")] string? keysHeld = null,
       [Description("Whether to give the screen's image afterwards, rather than only the text.")] bool withTheImage = true)
    {
       var mouseButton = MouseButtons.Named(button);
-      var modifiersHeld = keysHeld == null ? RawInputModifiers.None : ModifierKeys.Named(keysHeld);
+      if(twice && mouseButton != MouseButton.Left) throw new ArgumentException($"Only the left button clicks twice, as a double click, not the {button} button.", nameof(twice));
+
+      var modifiersHeld = keysHeld == null ? KeyModifiers.None : ModifierKeys.Named(keysHeld);
       var clicked = _headlessUI.Do(() =>
       {
          var controlClicked = Screen.Refs.ControlWithRef(new ControlRef(control));
          var naming = ControlDescription.Of(controlClicked).Naming(Screen.Refs);
-         _input.Click(controlClicked, mouseButton, twice ? 2 : 1, modifiersHeld);
+         Desktop.Keyboard.HoldDownWhile(modifiersHeld, () => Click(controlClicked));
          return naming;
       });
       return TheScreenAfter($"{(twice ? "Double-clicked" : "Clicked")} {clicked}{(mouseButton == MouseButton.Left ? "" : $" with the {button} button")}{(keysHeld == null ? "" : $", holding {keysHeld}")}.", withTheImage);
+
+      void Click(Control controlToClick)
+      {
+         if(twice) Desktop.Mouse.DoubleClick(controlToClick);
+         else Desktop.Mouse.Click(controlToClick, mouseButton);
+      }
    }
 
    [McpServerTool(Name = "type_text")]
    [Description("""
-                Types text into the control that has the keyboard on the headless JAStudio's screen, as a keyboard or an input method types it, Japanese as well.
-                It only types text: keys such as Enter, Tab or Escape, and shortcuts, are press_keys'. Then gives the screen as it is afterwards.
+                Types text on the headless JAStudio's keyboard, into the control that has the keyboard. Each character that a US keyboard has is typed by pressing
+                its key, and a line break by pressing Enter. Any other, such as Japanese, is entered as an input method enters it. Keys that type no text, such as
+                Tab or Escape, and shortcuts, are press_keys'. Then gives the screen as it is afterwards.
                 """)]
    public IEnumerable<ContentBlock> TypeText(
       [Description("The text to type.")] string text,
@@ -101,8 +108,8 @@ public class ScreenTools
    {
       var typedInto = _headlessUI.Do(() =>
       {
-         var naming = Screen.WindowManager.ControlWithTheKeyboard() is {} control ? ControlDescription.Of(control).Naming(Screen.Refs) : "nothing, since no control has the keyboard";
-         _input.Type(text);
+         var naming = Screen.ControlWithTheKeyboard is {} control ? ControlDescription.Of(control).Naming(Screen.Refs) : "nothing, since no control has the keyboard";
+         Desktop.Keyboard.Type(text);
          return naming;
       });
       return TheScreenAfter($"Typed \"{text}\" into {typedInto}.", withTheImage);
@@ -123,7 +130,10 @@ public class ScreenTools
       [Description("Whether to give the screen's image afterwards, rather than only the text.")] bool withTheImage = true)
    {
       var chords = KeyChord.SequenceIn(keys);
-      _headlessUI.Do(() => _input.Press(chords));
+      _headlessUI.Do(() =>
+      {
+         foreach(var chord in chords) Desktop.Keyboard.Press(chord.PhysicalKey, chord.ModifiersHeld);
+      });
       return TheScreenAfter($"Pressed {keys}.", withTheImage);
    }
 
@@ -141,7 +151,8 @@ public class ScreenTools
       {
          var controlScrolled = Screen.Refs.ControlWithRef(new ControlRef(control));
          var naming = ControlDescription.Of(controlScrolled).Naming(Screen.Refs);
-         _input.Scroll(controlScrolled, notchesDown);
+         if(notchesDown < 0) Desktop.Mouse.ScrollUp(controlScrolled, -notchesDown);
+         else Desktop.Mouse.ScrollDown(controlScrolled, notchesDown);
          return naming;
       });
       return TheScreenAfter($"Scrolled {(notchesDown < 0 ? "up" : "down")} {Math.Abs(notchesDown)} notches over {scrolled}.", withTheImage);
@@ -149,8 +160,9 @@ public class ScreenTools
 
    [McpServerTool(Name = "close_a_window")]
    [Description("""
-                Closes a window of the headless JAStudio's screen as its title bar's close button does, which the headless platform draws no title bar for. The window
-                may ask first, or only hide, as the workspace does. Then gives the screen as it is afterwards.
+                Closes a window of the headless JAStudio's screen by the close button in its title bar, which the screen's image doesn't show. The window may ask
+                first, or only hide, as the workspace does. Fails while a dialog that the window opened is open, as a person can't close the window then. Then gives
+                the screen as it is afterwards.
                 """)]
    public IEnumerable<ContentBlock> CloseAWindow(
       [Description("The window's ref, as render_the_screen or describe_the_screen lists it.")] string window,
@@ -158,26 +170,24 @@ public class ScreenTools
    {
       var closed = _headlessUI.Do(() =>
       {
-         var windowToClose = Screen.TopLevelWithRef(new ControlRef(window)) as Window ?? throw new ArgumentException($"{window} is a popup, not a window: a click outside of it, or Escape, closes it.", nameof(window));
+         var windowToClose = Screen.TopLevelWithRef(new ControlRef(window)) as Window ?? throw new ArgumentException($"{window} is a popup, not a window: press_keys with Escape closes it.", nameof(window));
          var naming = ControlDescription.Of(windowToClose).Naming(Screen.Refs);
-         windowToClose.Close();
+         Desktop.GetFrame(windowToClose).ClickCloseButton();
          return naming;
       });
       return TheScreenAfter($"Closed {closed}.", withTheImage);
    }
 
    /// <summary>The screen as it is: <paramref name="whatWasDone"/>, the windows and popups from the front, and, <paramref name="withTheImage"/>, its image.</summary>
-   IEnumerable<ContentBlock> TheScreenAfter(string whatWasDone, bool withTheImage) => _headlessUI.OnTheUIThread<IEnumerable<ContentBlock>>(() =>
+   IEnumerable<ContentBlock> TheScreenAfter(string whatWasDone, bool withTheImage) => Desktop.Run<IEnumerable<ContentBlock>>(() =>
    {
+      var image = withTheImage ? Screen.Render() : null; // First, since the UI may change as it's drawn, and the text is to tell what the image shows.
       var lines = Screen.TopLevelsFromTheFront.Select(it => ScreenDescription.TopLevelLine(Screen, it)).ToList();
       if(Screen.AreaShown is not {} area) return [Text($"{whatWasDone} {NothingIsOpen}".Trim())];
 
-      var whatTheImageShows = withTheImage ? $"\nThe image shows the screen from {area.X},{area.Y}, {area.Width}×{area.Height} pixels." : "";
+      var whatTheImageShows = image != null ? $"\nThe image shows the screen from {area.X},{area.Y}, {area.Width}×{area.Height} pixels." : "";
       var text = Text($"{whatWasDone}\nOn the screen, from the front:\n{string.Join("\n", lines)}{whatTheImageShows}".Trim());
-      if(!withTheImage) return [text];
-
-      var image = Screen.Render(area);
-      return [text, ImageContentBlock.FromBytes(image.Png, "image/png")];
+      return image == null ? [text] : [text, ImageContentBlock.FromBytes(image.Png, "image/png")];
    });
 
    static TextContentBlock Text(string text) => new() { Text = text };

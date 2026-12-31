@@ -1,83 +1,56 @@
 using System;
-using System.Threading;
-using System.Threading.Tasks;
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Headless;
 using Avalonia.Threading;
 using JAStudio.Core;
 using JAStudio.Core.UI;
 using JAStudio.Core.UI.Web;
 using JAStudio.Mcp.UI.Screen;
 using JAStudio.UI;
+using Testalonia;
 
 namespace JAStudio.Mcp.UI;
 
 /// <summary>
-/// JAStudio's UI where there is no screen, the headless JAStudio's: its windows open, are laid out and are drawn with Skia as on a screen, on<br/>
-/// Avalonia's headless platform, and web pages, such as the workspace's note pages, are rendered as images by a browser (<see cref="WebPageImages"/>),<br/>
-/// so that Claude can look at them, and drive them through <see cref="Screen"/>, on the real corpus.
+/// JAStudio's UI where there is no screen, the headless JAStudio's: its windows open, are laid out and are drawn with Skia as on a screen, on a<br/>
+/// <see cref="Desktop"/> that exists only in memory, and web pages, such as the workspace's note pages, are rendered as images by a browser<br/>
+/// (<see cref="WebPageImages"/>), so that Claude can look at them, and drive them through <see cref="Screen"/>, on the real corpus.
 /// </summary>
 /// <remarks>
 /// It runs on a thread of its own, which <see cref="Dispatcher.UIThread"/> is then. Avalonia sets its application up only once in a process, so a process starts one headless UI at most.
 /// </remarks>
-/// <remarks>
-/// Popups, such as a menu or a drop-down's list, are top levels of their own, as on a real screen, not drawn in their window's overlay layer as<br/>
-/// the headless platform draws them by default: JAStudio's menus open from a window of one pixel (<c>PopupMenuWindow</c>), which would clip them.
-/// </remarks>
 public sealed class HeadlessUI
 {
-   static readonly TimeSpan HowLongStartingMayTake = TimeSpan.FromSeconds(30);
-
-   static int _startedInThisProcess;
-
-   readonly Dispatcher _uiThread;
-
-   readonly FailuresNoCallWaitedFor _failuresNoCallWaitedFor;
-
    /// <summary>
    /// How long the UI is given, after it has handled what an action started, for work the action started in the background, such as a search:<br/>
    /// there's no telling when that work is done, and it reports back on the UI thread.
    /// </summary>
    readonly TimeSpan _howLongBackgroundWorkIsWaitedFor;
 
-   HeadlessUI(Dispatcher uiThread, HeadlessScreen screen, IWebPageImages webPageImages, TimeSpan howLongBackgroundWorkIsWaitedFor)
+   HeadlessUI(IDesktop desktop, IWebPageImages webPageImages, TimeSpan howLongBackgroundWorkIsWaitedFor)
    {
-      _uiThread = uiThread;
-      _failuresNoCallWaitedFor = FailuresNoCallWaitedFor.KeptFrom(uiThread);
-      Screen = screen;
+      Desktop = desktop;
+      Screen = new HeadlessScreen(desktop);
       WebPageImages = webPageImages;
       _howLongBackgroundWorkIsWaitedFor = howLongBackgroundWorkIsWaitedFor;
    }
 
+   /// <summary>
+   /// The desktop the windows are on, with the mouse and the keyboard that use them as a person does. <see cref="IDesktop.Run{TResult}"/> runs what<br/>
+   /// reads the windows on the UI thread, and throws what the UI failed with in work it did on its own, such as handling an event.
+   /// </summary>
+   public IDesktop Desktop { get; }
+
    /// <summary>The dispatcher of the UI thread, which every window lives on, and which the work JAStudio posts to its UI thread runs on.</summary>
-   public Dispatcher UIThread => _uiThread;
+   public Dispatcher UIThread { get; } = Dispatcher.UIThread;
 
    /// <summary>How the headless UI renders web pages, which it has no native web view to show in.</summary>
    public IWebPageImages WebPageImages { get; }
 
-   /// <summary>The windows the headless UI has open, and their popups, where they are: what a person would see on a screen, and act on.</summary>
-   /// <remarks>Used on the UI thread only, through <see cref="OnTheUIThread{TResult}"/>.</remarks>
+   /// <summary>What is on the <see cref="Desktop"/>, as the screen-tools show it to Claude.</summary>
+   /// <remarks>Used on the UI thread only, through <see cref="IDesktop.Run{TResult}"/>.</remarks>
    public HeadlessScreen Screen { get; }
-
-   /// <summary>
-   /// Runs <paramref name="function"/> on the UI thread, and returns its result. Fails with the failures of work the UI did on its own<br/>
-   /// (<see cref="FailuresNoCallWaitedFor"/>), whether before the call or while it ran.
-   /// </summary>
-   public TResult OnTheUIThread<TResult>(Func<TResult> function)
-   {
-      _failuresNoCallWaitedFor.ThrowAnyKept();
-      var result = _uiThread.Invoke(function);
-      _failuresNoCallWaitedFor.ThrowAnyKept();
-      return result;
-   }
-
-   /// <summary>Runs <paramref name="action"/> on the UI thread, as <see cref="OnTheUIThread{TResult}"/> runs a function.</summary>
-   public void OnTheUIThread(Action action) => OnTheUIThread(() =>
-   {
-      action();
-      return true;
-   });
 
    /// <summary>
    /// Runs <paramref name="action"/> on the UI thread, such as a click, then waits until the UI has handled what it started, and has had<br/>
@@ -92,19 +65,16 @@ public sealed class HeadlessUI
    /// <summary>Runs <paramref name="function"/> on the UI thread as <see cref="Do(Action)"/> runs an action, and returns its result.</summary>
    public TResult Do<TResult>(Func<TResult> function)
    {
-      var result = OnTheUIThread(function);
-      WaitUntilTheUIThreadIsIdle();
-      Thread.Sleep(_howLongBackgroundWorkIsWaitedFor);
-      WaitUntilTheUIThreadIsIdle();
-      _failuresNoCallWaitedFor.ThrowAnyKept();
+      var result = Desktop.Run(function);
+      var waited = Stopwatch.StartNew();
+      Desktop.WaitUntil(() => waited.Elapsed >= _howLongBackgroundWorkIsWaitedFor, "the work in the background had been given its time");
       return result;
    }
 
    /// <summary>Opens a window with <paramref name="open"/>, on the UI thread, renders it as it is once it has handled what opening it started, and closes it.</summary>
-   public PngImage RenderAndClose(Func<Window> open) => OnTheUIThread(() =>
+   public PngImage RenderAndClose(Func<Window> open) => Desktop.Run(() =>
    {
       var window = open();
-      _uiThread.RunJobs();
       var image = ImageOf(window);
       window.Close();
       return image;
@@ -112,14 +82,13 @@ public sealed class HeadlessUI
 
    /// <summary>
    /// Shows a window with <paramref name="show"/>, on the UI thread, lets <paramref name="prepare"/> change it once it has handled what showing it<br/>
-   /// started, such as choose one of its tabs, and renders it as it then is. The window stays open, on the <see cref="Screen"/>.
+   /// started, such as choose one of its tabs, and renders it as it then is. The window stays open, on the <see cref="Desktop"/>.
    /// </summary>
-   public PngImage Render(Func<Window> show, Action<Window> prepare) => OnTheUIThread(() =>
+   public PngImage Render(Func<Window> show, Action<Window> prepare) => Desktop.Run(() =>
    {
       var window = show();
-      _uiThread.RunJobs();
+      UIThread.RunJobs();
       prepare(window);
-      _uiThread.RunJobs();
       return ImageOf(window);
    });
 
@@ -128,46 +97,20 @@ public sealed class HeadlessUI
    /// with its tabs showing their pages as images.
    /// </summary>
    public void CreateTheWorkspaceWindow(TemporaryServiceLocator services) =>
-      OnTheUIThread(() => UIApp.InitializeWorkspaceWindowShowingPagesAsImages(services, WebPageImages));
+      Desktop.Run(() => UIApp.InitializeWorkspaceWindowShowingPagesAsImages(services, WebPageImages));
 
    /// <summary>
    /// Starts the headless UI, rendering web pages with <paramref name="webPageImages"/>, and waits until Avalonia's application is set up on its thread.<br/>
    /// <paramref name="howLongBackgroundWorkIsWaitedFor"/> is how long an action (<see cref="Do{TResult}"/>) gives the work it started in the background:<br/>
    /// a quarter of a second does for JAStudio's searches; the specifications' windows do no work in the background.
    /// </summary>
-   public static HeadlessUI Start(IWebPageImages webPageImages, TimeSpan howLongBackgroundWorkIsWaitedFor)
+   public static HeadlessUI Start(IWebPageImages webPageImages, TimeSpan howLongBackgroundWorkIsWaitedFor) =>
+      new(IDesktop.Start(() => AppBuilder.Configure<UIApp>().UseSkia()), webPageImages, howLongBackgroundWorkIsWaitedFor);
+
+   /// <summary><paramref name="window"/> as it's drawn once it has handled what was started, with what is open over it, such as a menu.</summary>
+   PngImage ImageOf(Window window)
    {
-      if(Interlocked.Exchange(ref _startedInThisProcess, 1) == 1)
-         throw new InvalidOperationException("A headless UI has been started in this process already: Avalonia sets its application up only once in a process.");
-
-      var started = new TaskCompletionSource<HeadlessUI>(TaskCreationOptions.RunContinuationsAsynchronously);
-      var uiThread = new Thread(() =>
-      {
-         AppBuilder.Configure<UIApp>()
-                   .UseSkia()
-                   .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false, OverlayPopups = false })
-                   .SetupWithoutStarting();
-         started.SetResult(new HeadlessUI(Dispatcher.UIThread, HeadlessScreen.FollowingTheWindowsFromNowOn(), webPageImages, howLongBackgroundWorkIsWaitedFor));
-         Dispatcher.UIThread.MainLoop(CancellationToken.None);
-      })
-      {
-         IsBackground = true,
-         Name = "HeadlessAvaloniaUIThread"
-      };
-      uiThread.Start();
-
-      return started.Task.Wait(HowLongStartingMayTake)
-                ? started.Task.Result
-                : throw new TimeoutException($"JAStudio's headless UI didn't start within {HowLongStartingMayTake.TotalSeconds}s.");
+      using var picture = Desktop.CapturePicture(window);
+      return picture.ToPngImage();
    }
-
-   /// <summary><paramref name="window"/> as it's drawn at this moment.</summary>
-   static PngImage ImageOf(Window window) =>
-      (window.CaptureRenderedFrame() ?? throw new InvalidOperationException($"The window {window.Title} drew no frame.")).ToPngImage();
-
-   /// <summary>
-   /// Waits until the UI thread has handled everything queued on it, such as the layout, rendering and input a click caused: a job queued at<br/>
-   /// <see cref="DispatcherPriority.ApplicationIdle"/> runs only once nothing of a higher priority is waiting.
-   /// </summary>
-   void WaitUntilTheUIThreadIsIdle() => _uiThread.InvokeAsync(() => {}, DispatcherPriority.ApplicationIdle).GetTask().GetAwaiter().GetResult();
 }

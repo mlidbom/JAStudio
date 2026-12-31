@@ -16,8 +16,8 @@ public class When_parsing_a_key_chord
    {
       readonly KeyChord _chord = KeyChord.Parse("Ctrl+Shift+S");
 
-      [XF] public void the_key_is_the_letter() => _chord.Key.Must().Be(Key.S);
-      [XF] public void the_modifiers_are_held() => _chord.ModifiersHeld.Must().Be(RawInputModifiers.Control | RawInputModifiers.Shift);
+      [XF] public void the_key_is_the_letter() => _chord.PhysicalKey.Must().Be(PhysicalKey.S);
+      [XF] public void the_modifiers_are_held() => _chord.ModifiersHeld.Must().Be(KeyModifiers.Control | KeyModifiers.Shift);
    }
 
    public class named_as_Avalonia_names_a_key
@@ -25,7 +25,7 @@ public class When_parsing_a_key_chord
       [XF] public void Down_is_the_down_arrow() => KeyChord.Parse("Down").PhysicalKey.Must().Be(PhysicalKey.ArrowDown);
       [XF] public void Enter_is_the_enter_key() => KeyChord.Parse("Enter").PhysicalKey.Must().Be(PhysicalKey.Enter);
       [XF] public void Back_is_the_backspace() => KeyChord.Parse("Back").PhysicalKey.Must().Be(PhysicalKey.Backspace);
-      [XF] public void a_lowercase_letter_is_the_letter() => KeyChord.Parse("o").Key.Must().Be(Key.O);
+      [XF] public void a_lowercase_letter_is_the_letter() => KeyChord.Parse("o").PhysicalKey.Must().Be(PhysicalKey.O);
    }
 
    public class named_by_where_the_key_is_on_the_keyboard

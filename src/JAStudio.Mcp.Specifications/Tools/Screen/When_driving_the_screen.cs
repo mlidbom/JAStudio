@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Avalonia.Input;
 using Compze.Must;
 using Compze.SystemBX;
 using Compze.xUnitBDD;
@@ -23,7 +24,7 @@ public class When_driving_the_screen : McpServerSpecification
 
    protected When_driving_the_screen() : base(HeadlessUIOfTheSpecifications.Started) => Window = TheHeadlessUI.Do(() =>
    {
-      TheHeadlessUI.Screen.CloseEverything();
+      TheHeadlessUI.Desktop.CloseAllWindows();
       return WindowToDrive.Shown();
    });
 
@@ -33,7 +34,7 @@ public class When_driving_the_screen : McpServerSpecification
    protected TResult FromTheWindow<TResult>(Func<WindowToDrive, TResult> read) => FromTheUIThread(() => read(Window));
 
    /// <summary>Reads <paramref name="read"/> on the UI thread, which every window lives on.</summary>
-   protected static TResult FromTheUIThread<TResult>(Func<TResult> read) => TheHeadlessUI.OnTheUIThread(read);
+   protected static TResult FromTheUIThread<TResult>(Func<TResult> read) => TheHeadlessUI.Desktop.Run(read);
 
    protected string DescribeTheScreen() => TextOf(CallTool("describe_the_screen", []));
 
@@ -47,13 +48,17 @@ public class When_driving_the_screen : McpServerSpecification
                 : throw new InvalidOperationException($"{lines.Count} lines of the screen's description hold {kindAndText}, not one. The description:\n{description}");
    }
 
-   protected CallToolResult Click(string kindAndText) => CallTool("click_a_control", new Dictionary<string, object?> { ["control"] = RefOfTheControl(kindAndText) });
+   protected CallToolResult Click(string kindAndText) => Click(kindAndText, []);
+
+   /// <summary>Clicks the control as <paramref name="how"/> says, such as twice, by the names of the tool's parameters.</summary>
+   protected CallToolResult Click(string kindAndText, Dictionary<string, object?> how) =>
+      CallTool("click_a_control", new Dictionary<string, object?>(how) { ["control"] = RefOfTheControl(kindAndText) });
    protected CallToolResult TypeText(string text) => CallTool("type_text", new Dictionary<string, object?> { ["text"] = text });
    protected CallToolResult PressKeys(string keys) => CallTool("press_keys", new Dictionary<string, object?> { ["keys"] = keys });
 
    public override void Dispose()
    {
-      TheHeadlessUI.OnTheUIThread(TheHeadlessUI.Screen.CloseEverything);
+      TheHeadlessUI.Desktop.CloseAllWindows();
       base.Dispose();
       GC.SuppressFinalize(this);
    }
@@ -106,6 +111,39 @@ public class When_driving_the_screen : McpServerSpecification
       public clicking_the_button() => Click("Button \"Count the clicks\"");
 
       [XF] public void the_button_counts_one_click() => FromTheWindow(it => it.Clicks).Must().Be(1);
+      [XF] public void no_modifier_key_is_held() => FromTheWindow(it => it.ModifiersHeldAtTheLastPress).Must().Be(KeyModifiers.None);
+   }
+
+   public class clicking_the_button_holding_Ctrl_and_Shift : When_driving_the_screen
+   {
+      public clicking_the_button_holding_Ctrl_and_Shift() => Click("Button \"Count the clicks\"", new Dictionary<string, object?> { ["keysHeld"] = "Ctrl+Shift" });
+
+      [XF] public void both_are_held_as_the_mouse_button_is_pressed() => FromTheWindow(it => it.ModifiersHeldAtTheLastPress).Must().Be(KeyModifiers.Control | KeyModifiers.Shift);
+
+      public class and_then_clicking_it_holding_nothing : clicking_the_button_holding_Ctrl_and_Shift
+      {
+         public and_then_clicking_it_holding_nothing() => Click("Button \"Count the clicks\"");
+
+         [XF] public void neither_is_held_any_more() => FromTheWindow(it => it.ModifiersHeldAtTheLastPress).Must().Be(KeyModifiers.None);
+      }
+   }
+
+   public class double_clicking_the_button : When_driving_the_screen
+   {
+      public double_clicking_the_button() => Click("Button \"Count the clicks\"", new Dictionary<string, object?> { ["twice"] = true });
+
+      [XF] public void the_last_press_is_the_second_of_a_double_click() => FromTheWindow(it => it.ClickCountOfTheLastPress).Must().Be(2);
+   }
+
+   public class double_clicking_the_button_with_the_right_button : When_driving_the_screen
+   {
+      readonly CallToolResult _result;
+
+      public double_clicking_the_button_with_the_right_button() =>
+         _result = Click("Button \"Count the clicks\"", new Dictionary<string, object?> { ["twice"] = true, ["button"] = "right" });
+
+      [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
+      [XF] public void the_error_says_only_the_left_button_clicks_twice() => TextOf(_result).Must().Contain("Only the left button clicks twice");
    }
 
    public class clicking_the_text_box_and_typing_Japanese : When_driving_the_screen
@@ -162,6 +200,17 @@ public class When_driving_the_screen : McpServerSpecification
          [XF] public void the_combo_box_has_it_selected() => FromTheWindow(it => it.ComboBox.SelectedItem).Must().Be("Second");
          [XF] public void the_drop_down_is_closed() => TextOf(_itemClicked).Must().NotContain(" Popup at ");
       }
+
+      public class and_clicking_the_check_box_beside_its_drop_down : clicking_the_combo_box
+      {
+         readonly CallToolResult _besideClicked;
+
+         public and_clicking_the_check_box_beside_its_drop_down() => _besideClicked = Click("CheckBox \"A check box\"");
+
+         [XF] public void the_tool_call_fails() => _besideClicked.IsError.Must().Be(true);
+         [XF] public void the_error_says_to_close_the_drop_down_first_with_Escape() => TextOf(_besideClicked).Must().Contain("Close it first, such as with Escape");
+         [XF] public void the_check_box_stays_unchecked() => FromTheWindow(it => it.CheckBox.IsChecked).Must().Be(false);
+      }
    }
 
    public class clicking_the_auto_complete_box_and_typing_the_start_of_two_of_its_suggestions : When_driving_the_screen
@@ -203,7 +252,7 @@ public class When_driving_the_screen : McpServerSpecification
          }
 
          [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
-         [XF] public void the_error_says_the_button_is_behind_the_second_window() => TextOf(_result).Must().Contain("is behind");
+         [XF] public void the_error_says_the_second_window_is_in_front_of_the_button() => TextOf(_result).Must().Contain($"\"{TheSecondTitle}\" is in front of it");
          [XF] public void the_first_windows_button_counts_no_click() => FromTheWindow(it => it.Clicks).Must().Be(0);
       }
 

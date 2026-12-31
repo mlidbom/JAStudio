@@ -44,6 +44,7 @@
       <PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
       <PackageVersion Include="Avalonia.Controls.WebView" Version="12.1.1" />
       <PackageVersion Include="Avalonia.Desktop" Version="12.1.5" />
+      <!-- No project references it: Testalonia brings it, at 12.1.5 or newer, and it must have Avalonia's own version. -->
       <PackageVersion Include="Avalonia.Headless" Version="12.1.5" />
       <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.5" />
       <PackageVersion Include="MessageBox.Avalonia" Version="12.1.0" />
@@ -65,6 +66,8 @@
       <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
       <PackageVersion Include="Microsoft.Playwright" Version="1.64.1" />
       <PackageVersion Include="NCrunch.Framework" Version="5.11.0" />
+      <!-- The desktop in memory of the window specifications, and of the headless JAStudio. -->
+      <PackageVersion Include="Testalonia" Version="0.1.0" />
       <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
       <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.3" />
    </ItemGroup>
