@@ -56,18 +56,17 @@ public sealed class HeadlessUI
    /// Runs <paramref name="action"/> on the UI thread, such as a click, then waits until the UI has handled what it started, and has had<br/>
    /// <see cref="_howLongBackgroundWorkIsWaitedFor"/> for work in the background, so that what follows sees the UI as the action left it.
    /// </summary>
-   public void Do(Action action) => Do(() =>
+   public void Do(Action action)
    {
-      action();
-      return true;
-   });
+      Desktop.Run(action);
+      WaitForBackgroundWork();
+   }
 
    /// <summary>Runs <paramref name="function"/> on the UI thread as <see cref="Do(Action)"/> runs an action, and returns its result.</summary>
    public TResult Do<TResult>(Func<TResult> function)
    {
       var result = Desktop.Run(function);
-      var waited = Stopwatch.StartNew();
-      Desktop.WaitUntil(() => waited.Elapsed >= _howLongBackgroundWorkIsWaitedFor, "the work in the background had been given its time");
+      WaitForBackgroundWork();
       return result;
    }
 
@@ -106,6 +105,13 @@ public sealed class HeadlessUI
    /// </summary>
    public static HeadlessUI Start(IWebPageImages webPageImages, TimeSpan howLongBackgroundWorkIsWaitedFor) =>
       new(IDesktop.Start(() => AppBuilder.Configure<UIApp>().UseSkia()), webPageImages, howLongBackgroundWorkIsWaitedFor);
+
+   /// <summary>Lets the UI handle what an action started, and gives work in the background <see cref="_howLongBackgroundWorkIsWaitedFor"/>.</summary>
+   void WaitForBackgroundWork()
+   {
+      var waited = Stopwatch.StartNew();
+      Desktop.WaitUntil(() => waited.Elapsed >= _howLongBackgroundWorkIsWaitedFor, "the work in the background had been given its time");
+   }
 
    /// <summary><paramref name="window"/> as it's drawn once it has handled what was started, with what is open over it, such as a menu.</summary>
    PngImage ImageOf(Window window)
