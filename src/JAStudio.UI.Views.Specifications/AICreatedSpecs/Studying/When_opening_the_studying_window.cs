@@ -33,29 +33,31 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
       Anki.AddAStudyNoteThatHoldsNoCorpusNoteId(new Dictionary<string, string> { [AnkiFieldNames.Question] = "孤児", [AnkiFieldNames.JasNoteId] = "" });
       GetService<JPCollection>().ReloadFromBackend();
 
-      _window = Open(() => MainMenuWindows.Studying.Open(Services));
-      Render(_window, "StudyingWindow");
+      _window = Desktop.Run(() => MainMenuWindows.Studying.Open(Services));
+      Desktop.SavePicture(_window, "StudyingWindow");
    }
 
    StudyingWindowViewModel ViewModel => ViewModelOf<StudyingWindowViewModel>(_window);
 
-   void PressSync() => OnTheUIThread(() => ViewModel.SyncButton.SyncCommand.Execute(null));
+   Button TheDeleteButton => FindControlShowing<Button>(_window, Desktop.Run(() => ViewModel.DeleteThemLabel));
 
-   [XF] public void it_says_that_no_sync_has_been_made() => OnTheUIThread(() => ViewModel.WhatTheLastSyncDid).Must().SequenceEqual(["No sync has been made since JAStudio started."]);
-   [XF] public void it_lists_no_study_notes_of_no_note() => OnTheUIThread(() => ViewModel.StudyNotesOfNoNote.Count).Must().Be(0);
-   [XF] public void its_Sync_button_is_not_marked_as_synced() => OnTheUIThread(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeFalse();
+   void PressSync() => Desktop.Mouse.Click(FindControlShowing<Button>(_window, "Sync"));
+
+   [XF] public void it_says_that_no_sync_has_been_made() => Desktop.Run(() => ViewModel.WhatTheLastSyncDid).Must().SequenceEqual(["No sync has been made since JAStudio started."]);
+   [XF] public void it_lists_no_study_notes_of_no_note() => Desktop.Run(() => ViewModel.StudyNotesOfNoNote.Count).Must().Be(0);
+   [XF] public void its_Sync_button_is_not_marked_as_synced() => Desktop.Run(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeFalse();
 
    public class then_pressing_Sync : When_opening_the_studying_window
    {
       public then_pressing_Sync()
       {
          PressSync();
-         WaitUntil(() => ViewModel is { SyncButton.IsSyncing: false, WhatTheLastSyncDid.Count: > 1 });
-         Render(_window, "StudyingWindowAfterASync");
+         Desktop.WaitUntil(() => ViewModel is { SyncButton.IsSyncing: false, WhatTheLastSyncDid.Count: > 1 }, "the sync had finished");
+         Desktop.SavePicture(_window, "StudyingWindowAfterASync");
       }
 
       /// <summary>What the last sync did, without its first line, which says when it finished.</summary>
-      List<string> WhatTheSyncDid => OnTheUIThread(() => ViewModel.WhatTheLastSyncDid.Skip(1).ToList());
+      List<string> WhatTheSyncDid => Desktop.Run(() => ViewModel.WhatTheLastSyncDid.Skip(1).ToList());
 
       [XF] public void it_says_what_the_sync_did() =>
          WhatTheSyncDid.Must().SequenceEqual([
@@ -68,29 +70,29 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
          ]);
 
       [XF] public void it_lists_the_Anki_note_that_holds_no_corpus_note_id_saying_so() =>
-         OnTheUIThread(() => ViewModel.StudyNotesOfNoNote.Select(it => (it.Question, it.WhyItBelongsToNoNote)).ToList()).Must().SequenceEqual([("孤児", "It holds no corpus note's id.")]);
+         Desktop.Run(() => ViewModel.StudyNotesOfNoNote.Select(it => (it.Question, it.WhyItBelongsToNoNote)).ToList()).Must().SequenceEqual([("孤児", "It holds no corpus note's id.")]);
 
       [XF] public void the_question_of_the_sentence_about_home_is_in_Anki_as_JAStudio_writes_it() =>
          Anki.ReadAll().Select(it => it.Fields[AnkiFieldNames.Question]).Must().ContainExactlyInAnyOrder(["孤児", "家に帰る", "駅に行く"]);
 
-      [XF] public void its_Sync_button_is_marked_as_synced() => OnTheUIThread(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeTrue();
-      [XF] public void its_Sync_button_no_longer_shows_a_sync_under_way() => OnTheUIThread(() => ViewModel.SyncButton.IsSyncing).Must().BeFalse();
-      [XF] public void its_delete_button_says_how_many_it_deletes() => OnTheUIThread(() => ViewModel.DeleteThemLabel).Must().Be("Delete the 1 study-note whose note is gone");
+      [XF] public void its_Sync_button_is_marked_as_synced() => Desktop.Run(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeTrue();
+      [XF] public void its_Sync_button_no_longer_shows_a_sync_under_way() => Desktop.Run(() => ViewModel.SyncButton.IsSyncing).Must().BeFalse();
+      [XF] public void its_delete_button_says_how_many_it_deletes() => Desktop.Run(() => ViewModel.DeleteThemLabel).Must().Be("Delete the 1 study-note whose note is gone");
 
       public class and_then_pressing_the_delete_button : then_pressing_Sync
       {
          public and_then_pressing_the_delete_button()
          {
-            OnTheUIThread(() => ViewModel.DeleteThemCommand.Execute(null));
-            WaitUntil(() => ViewModel is { IsDeleting: false, StudyNotesOfNoNote.Count: 0 });
-            Render(_window, "StudyingWindowAfterDeletingTheStudyNotesOfNoNote");
+            Desktop.Mouse.Click(TheDeleteButton);
+            Desktop.WaitUntil(() => ViewModel is { IsDeleting: false, StudyNotesOfNoNote.Count: 0 }, "the study-note was deleted");
+            Desktop.SavePicture(_window, "StudyingWindowAfterDeletingTheStudyNotesOfNoNote");
          }
 
          [XF] public void the_Anki_note_that_holds_no_corpus_note_id_is_gone_from_Anki() =>
             Anki.ReadAll().Select(it => it.Fields[AnkiFieldNames.Question]).Must().ContainExactlyInAnyOrder(["家に帰る", "駅に行く"]);
-         [XF] public void it_no_longer_lists_a_study_note_of_no_note() => OnTheUIThread(() => ViewModel.StudyNotesOfNoNote.Count).Must().Be(0);
-         [XF] public void it_says_how_many_it_deleted() => OnTheUIThread(() => ViewModel.WhatTheLastDeletionDid).Must().StartWith("Deleted 1 study-note whose note is gone, at ");
-         [XF] public void its_delete_button_can_not_be_pressed() => OnTheUIThread(() => ViewModel.DeleteThemCommand.CanExecute(null)).Must().BeFalse();
+         [XF] public void it_no_longer_lists_a_study_note_of_no_note() => Desktop.Run(() => ViewModel.StudyNotesOfNoNote.Count).Must().Be(0);
+         [XF] public void it_says_how_many_it_deleted() => Desktop.Run(() => ViewModel.WhatTheLastDeletionDid).Must().StartWith("Deleted 1 study-note whose note is gone, at ");
+         [XF] public void its_delete_button_can_not_be_pressed() => Desktop.Run(() => TheDeleteButton.IsEffectivelyEnabled).Must().BeFalse();
       }
    }
 
@@ -100,11 +102,11 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
       public then_a_sync_started_elsewhere_finishes()
       {
          GetService<SRSSync>().Run();
-         WaitUntil(() => ViewModel is { SyncButton.IsSyncing: false, WhatTheLastSyncDid.Count: > 1 });
+         Desktop.WaitUntil(() => ViewModel is { SyncButton.IsSyncing: false, WhatTheLastSyncDid.Count: > 1 }, "the sync had finished");
       }
 
-      [XF] public void it_says_how_many_study_notes_the_sync_read() => OnTheUIThread(() => ViewModel.WhatTheLastSyncDid[1]).Must().Be("Study-notes read from Anki: 3");
-      [XF] public void its_Sync_button_is_marked_as_synced() => OnTheUIThread(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeTrue();
+      [XF] public void it_says_how_many_study_notes_the_sync_read() => Desktop.Run(() => ViewModel.WhatTheLastSyncDid[1]).Must().Be("Study-notes read from Anki: 3");
+      [XF] public void its_Sync_button_is_marked_as_synced() => Desktop.Run(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeTrue();
    }
 
    public class then_pressing_Sync_while_Ankis_own_sync_is_under_way : When_opening_the_studying_window
@@ -113,12 +115,12 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
       {
          Anki.StartItsOwnSync();
          PressSync();
-         WaitUntil(() => ViewModel is { SyncButton.IsSyncing: false, SyncButton.WhyTheSyncDidNotRun.Length: > 0 });
+         Desktop.WaitUntil(() => ViewModel is { SyncButton.IsSyncing: false, SyncButton.WhyTheSyncDidNotRun.Length: > 0 }, "the window said why the sync didn't run");
       }
 
-      [XF] public void it_says_that_the_sync_cannot_run_since_Anki_is_syncing() => OnTheUIThread(() => ViewModel.SyncButton.WhyTheSyncDidNotRun).Must().Be("The sync can't run now: Anki is syncing.");
-      [XF] public void it_still_says_that_no_sync_has_been_made() => OnTheUIThread(() => ViewModel.WhatTheLastSyncDid).Must().SequenceEqual(["No sync has been made since JAStudio started."]);
-      [XF] public void its_Sync_button_is_still_not_marked_as_synced() => OnTheUIThread(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeFalse();
-      [XF] public void its_Sync_button_shows_no_sync_under_way() => OnTheUIThread(() => ViewModel.SyncButton.IsSyncing).Must().BeFalse();
+      [XF] public void it_says_that_the_sync_cannot_run_since_Anki_is_syncing() => Desktop.Run(() => ViewModel.SyncButton.WhyTheSyncDidNotRun).Must().Be("The sync can't run now: Anki is syncing.");
+      [XF] public void it_still_says_that_no_sync_has_been_made() => Desktop.Run(() => ViewModel.WhatTheLastSyncDid).Must().SequenceEqual(["No sync has been made since JAStudio started."]);
+      [XF] public void its_Sync_button_is_still_not_marked_as_synced() => Desktop.Run(() => ViewModel.SyncButton.IsMarkedAsSynced).Must().BeFalse();
+      [XF] public void its_Sync_button_shows_no_sync_under_way() => Desktop.Run(() => ViewModel.SyncButton.IsSyncing).Must().BeFalse();
    }
 }

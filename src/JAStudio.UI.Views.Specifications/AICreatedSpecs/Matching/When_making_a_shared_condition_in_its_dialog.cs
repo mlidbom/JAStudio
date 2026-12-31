@@ -34,19 +34,19 @@ public class When_making_a_shared_condition_in_its_dialog : SpecificationOpening
                 {
                    TypedName = "EndsInN"
                 };
-      _owner = Open(() =>
+      _owner = Desktop.Run(() =>
       {
          var window = new Window { Width = 800, Height = 600 };
          window.Show();
          return window;
       });
-      OnTheUIThread(() => _ = NewSharedConditionDialog.ShowAsync(_owner, _dialog, new PixelPoint(0, 0)));
-      Render(TheDialog, "NewSharedConditionDialog");
+      Desktop.Run(() => _ = NewSharedConditionDialog.ShowAsync(_owner, _dialog, new PixelPoint(0, 0)));
+      Desktop.SavePicture(TheDialog, "NewSharedConditionDialog");
    }
 
-   Window TheDialog => OnTheUIThread(() => _owner.OwnedWindows.Single());
+   Window TheDialog => Desktop.Run(() => _owner.OwnedWindows.Single());
 
-   [XF] public void the_dialog_is_shown() => OnTheUIThread(() => TheDialog.IsVisible).Must().BeTrue();
+   [XF] public void the_dialog_is_shown() => Desktop.Run(() => TheDialog.IsVisible).Must().BeTrue();
 
    [XF] public void the_typed_name_can_make_one() => _dialog.CanMake.Must().BeTrue();
 }

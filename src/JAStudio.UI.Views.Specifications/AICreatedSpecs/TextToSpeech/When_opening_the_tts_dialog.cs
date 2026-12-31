@@ -22,14 +22,14 @@ public class When_opening_the_tts_dialog : TextToSpeechDialogsSpecification, IAI
    {
       ChooseTheVoices(TheFakeTextToSpeechProvider.Steady, TheFakeTextToSpeechProvider.Varying);
       var sentence = CreateTestSentence("家に帰る", "Go home");
-      _dialog = Open(() => TextToSpeechDialog.OpenFor(sentence, Services));
-      WaitUntil(() => TheDialog.Attempts.Count > 0);
-      Render(_dialog, "TextToSpeechDialog");
+      _dialog = Desktop.Run(() => TextToSpeechDialog.OpenFor(sentence, Services));
+      Desktop.WaitUntil(() => TheDialog.Attempts.Count > 0, "the default voice had spoken");
+      Desktop.SavePicture(_dialog, "TextToSpeechDialog");
    }
 
    TextToSpeechForANoteViewModel TheDialog => ViewModelOf<TextToSpeechForANoteViewModel>(_dialog);
 
-   [XF] public void the_dialog_is_shown() => OnTheUIThread(() => _dialog.IsVisible).Must().BeTrue();
+   [XF] public void the_dialog_is_shown() => Desktop.Run(() => _dialog.IsVisible).Must().BeTrue();
    [XF] public void the_default_voice_spoke_the_sentence_as_the_dialog_opened() => TheFakeTextToSpeechProvider.Spoken.Must().SequenceEqual(["Steady: 家に帰る"]);
-   [XF] public void its_speech_is_the_first_attempt() => OnTheUIThread(() => TheDialog.Attempts.Select(it => it.Description).ToArray()).Must().SequenceEqual(["#1 Fake Steady"]);
+   [XF] public void its_speech_is_the_first_attempt() => Desktop.Run(() => TheDialog.Attempts.Select(it => it.Description).ToArray()).Must().SequenceEqual(["#1 Fake Steady"]);
 }

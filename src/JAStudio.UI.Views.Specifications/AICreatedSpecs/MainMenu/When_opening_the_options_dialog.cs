@@ -16,9 +16,9 @@ public class When_opening_the_options_dialog : SpecificationOpeningWindows, IAIG
 
    public When_opening_the_options_dialog()
    {
-      _dialog = Open(() => new OptionsDialog(Services).ShowWhereItWasLast(Services));
-      Render(_dialog, "OptionsDialog");
+      _dialog = Desktop.Run(() => new OptionsDialog(Services).ShowWhereItWasLast(Services));
+      Desktop.SavePicture(_dialog, "OptionsDialog");
    }
 
-   [XF] public void the_dialog_is_shown() => OnTheUIThread(() => _dialog.IsVisible).Must().BeTrue();
+   [XF] public void the_dialog_is_shown() => Desktop.Run(() => _dialog.IsVisible).Must().BeTrue();
 }

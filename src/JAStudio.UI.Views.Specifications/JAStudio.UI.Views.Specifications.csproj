@@ -2,7 +2,7 @@
 
    <!--
    Specifications of the windows themselves, which JAStudio.UI.Specifications doesn't open: it drives the view models.
-   They run on Avalonia's headless platform, which takes over the UI thread dispatcher of the process. JAStudio.UI.Specifications
+   They run on the desktop in memory of Testalonia, which takes over the UI thread dispatcher of the process. JAStudio.UI.Specifications
    relies on the dispatcher running what's posted to it at once, so the two can't share a process.
    -->
    <PropertyGroup>
@@ -17,8 +17,8 @@
    </PropertyGroup>
 
    <ItemGroup>
-      <PackageReference Include="Avalonia.Headless" />
       <PackageReference Include="Microsoft.NET.Test.Sdk" />
+      <PackageReference Include="Testalonia" />
       <PackageReference Include="xunit.runner.visualstudio">
          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
          <PrivateAssets>all</PrivateAssets>

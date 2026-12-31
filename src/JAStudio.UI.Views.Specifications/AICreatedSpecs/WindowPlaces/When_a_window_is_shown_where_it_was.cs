@@ -13,7 +13,7 @@ namespace JAStudio.UI.Views.Specifications.AICreatedSpecs.WindowPlaces;
 /// <summary>
 /// A window whose place a <see cref="WindowPlaceKeeper"/> keeps, as the workspace window's is, shown, left by the user, then shown where it was,<br/>
 /// as the workspace window is when it's brought to the front, such as when a note is opened in it from Anki.<br/>
-/// The headless platform keeps nothing for a minimized window to come back to, as Windows does: it comes back as it was only if the keeper brings it back so.
+/// Windows itself shows a window that was hidden where it was before it was maximized or snapped: it's shown as it was only if the keeper brings it back so.
 /// </summary>
 public class When_a_window_is_shown_where_it_was : SpecificationOpeningWindows, IAIGeneratedSpec
 {
@@ -25,52 +25,77 @@ public class When_a_window_is_shown_where_it_was : SpecificationOpeningWindows, 
 
    public When_a_window_is_shown_where_it_was()
    {
-      TheWindow = Open(() => new Window());
-      _keeper = OnTheUIThread(() => WindowPlaceKeeper.KeepThePlaceOf(TheWindow, Services));
-      OnTheUIThread(() =>
-      {
-         TheWindow.Show();
-         Dispatcher.UIThread.RunJobs();
-      });
+      TheWindow = Desktop.Run(() => new Window());
+      _keeper = Desktop.Run(() => WindowPlaceKeeper.KeepThePlaceOf(TheWindow, Services));
+      Desktop.Run(TheWindow.Show);
    }
 
-   private protected void ShowItWhereItWas() => OnTheUIThread(() =>
+   private protected void ShowItWhereItWas() => Desktop.Run(() =>
    {
       _keeper.ShowItWhereItWas();
       Dispatcher.UIThread.RunJobs();
    });
 
-   private protected WhereTheWindowIs WhereItIs() => OnTheUIThread(() => new WhereTheWindowIs(TheWindow.WindowState, TheWindow.Position, TheWindow.ClientSize));
+   private protected WhereTheWindowIs WhereItIs() => Desktop.Run(() => new WhereTheWindowIs(TheWindow.WindowState, TheWindow.Position, TheWindow.ClientSize));
 
-   public class after_being_maximized_then_minimized : When_a_window_is_shown_where_it_was
+   public class after_being_maximized : When_a_window_is_shown_where_it_was
    {
-      public after_being_maximized_then_minimized()
+      protected after_being_maximized() => Desktop.GetFrame(TheWindow).ClickMaximizeButton();
+
+      public class then_minimized : after_being_maximized
       {
-         OnTheUIThread(() =>
+         public then_minimized()
          {
-            AsWindowsDoes.Maximize(TheWindow);
-            AsWindowsDoes.Minimize(TheWindow);
-         });
-         ShowItWhereItWas();
+            Desktop.GetFrame(TheWindow).ClickMinimizeButton();
+            ShowItWhereItWas();
+         }
+
+         [XF] public void it_is_maximized() => WhereItIs().State.Must().Be(WindowState.Maximized);
       }
 
-      [XF] public void it_is_maximized() => WhereItIs().State.Must().Be(WindowState.Maximized);
+      public class then_hidden : after_being_maximized
+      {
+         public then_hidden()
+         {
+            Desktop.Run(TheWindow.Hide);
+            ShowItWhereItWas();
+         }
+
+         [XF] public void it_is_maximized() => WhereItIs().State.Must().Be(WindowState.Maximized);
+      }
    }
 
-   public class after_being_snapped_then_minimized : When_a_window_is_shown_where_it_was
+   public class after_being_snapped_to_the_right_half_of_the_screen : When_a_window_is_shown_where_it_was
    {
-      public after_being_snapped_then_minimized()
+      readonly WhereTheWindowIs _whereItWasSnapped;
+
+      protected after_being_snapped_to_the_right_half_of_the_screen()
       {
-         OnTheUIThread(() =>
-         {
-            AsWindowsDoes.SnapToTheRightHalf(TheWindow);
-            AsWindowsDoes.Minimize(TheWindow);
-         });
-         ShowItWhereItWas();
+         Desktop.GetFrame(TheWindow).SnapToRightHalf();
+         _whereItWasSnapped = WhereItIs();
       }
 
-      [XF] public void it_is_where_it_was_snapped_in_its_normal_state() =>
-         WhereItIs().Must().Be(new WhereTheWindowIs(WindowState.Normal, AsWindowsDoes.SnappedToTheRightHalf.TopLeft, AsWindowsDoes.SnappedToTheRightHalf.ClientSize));
+      public class then_minimized : after_being_snapped_to_the_right_half_of_the_screen
+      {
+         public then_minimized()
+         {
+            Desktop.GetFrame(TheWindow).ClickMinimizeButton();
+            ShowItWhereItWas();
+         }
+
+         [XF] public void it_is_where_it_was_snapped() => WhereItIs().Must().Be(_whereItWasSnapped);
+      }
+
+      public class then_hidden : after_being_snapped_to_the_right_half_of_the_screen
+      {
+         public then_hidden()
+         {
+            Desktop.Run(TheWindow.Hide);
+            ShowItWhereItWas();
+         }
+
+         [XF] public void it_is_where_it_was_snapped() => WhereItIs().Must().Be(_whereItWasSnapped);
+      }
    }
 
    public class while_it_shows_where_it_was : When_a_window_is_shown_where_it_was
@@ -79,14 +104,9 @@ public class When_a_window_is_shown_where_it_was : SpecificationOpeningWindows, 
 
       public while_it_shows_where_it_was()
       {
-         OnTheUIThread(() =>
-         {
-            TheWindow.Position = new PixelPoint(300, 200);
-            TheWindow.Width = 900;
-            TheWindow.Height = 500;
-            Dispatcher.UIThread.RunJobs();
-            TheWindow.PositionChanged += (_, moved) => _movesWhileShownWhereItWas.Add(moved.Point);
-         });
+         Desktop.GetFrame(TheWindow).MoveTo(new PixelPoint(300, 200));
+         Desktop.GetFrame(TheWindow).ResizeTo(new Size(900, 500));
+         Desktop.Run(() => TheWindow.PositionChanged += (_, moved) => _movesWhileShownWhereItWas.Add(moved.Point));
          ShowItWhereItWas();
       }
 

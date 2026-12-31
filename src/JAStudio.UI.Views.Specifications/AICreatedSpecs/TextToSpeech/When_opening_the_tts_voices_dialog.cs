@@ -20,16 +20,16 @@ public class When_opening_the_tts_voices_dialog : TextToSpeechDialogsSpecificati
    public When_opening_the_tts_voices_dialog()
    {
       ChooseTheVoices(TheFakeTextToSpeechProvider.Varying);
-      _dialog = Open(() => ChosenVoicesDialog.Open(Services));
-      WaitUntil(() => TheDialog.Available.Count > 0);
-      Render(_dialog, "ChosenVoicesDialog");
+      _dialog = Desktop.Run(() => ChosenVoicesDialog.Open(Services));
+      Desktop.WaitUntil(() => TheDialog.Available.Count > 0, "the tts-provider had listed its voices");
+      Desktop.SavePicture(_dialog, "ChosenVoicesDialog");
    }
 
    ChosenVoicesDialogViewModel TheDialog => ViewModelOf<ChosenVoicesDialogViewModel>(_dialog);
 
-   [XF] public void the_dialog_is_shown() => OnTheUIThread(() => _dialog.IsVisible).Must().BeTrue();
-   [XF] public void the_chosen_voice_is_listed_as_chosen() => OnTheUIThread(() => TheDialog.Chosen.Select(it => it.Description).ToArray()).Must().SequenceEqual(["Fake Varying (Male)"]);
+   [XF] public void the_dialog_is_shown() => Desktop.Run(() => _dialog.IsVisible).Must().BeTrue();
+   [XF] public void the_chosen_voice_is_listed_as_chosen() => Desktop.Run(() => TheDialog.Chosen.Select(it => it.Description).ToArray()).Must().SequenceEqual(["Fake Varying (Male)"]);
 
    [XF] public void the_tts_providers_other_voices_are_available() =>
-      OnTheUIThread(() => TheDialog.Available.Select(it => it.Description).ToArray()).Must().SequenceEqual(["Fake Steady (Female)", "Fake Refused (Female)"]);
+      Desktop.Run(() => TheDialog.Available.Select(it => it.Description).ToArray()).Must().SequenceEqual(["Fake Steady (Female)", "Fake Refused (Female)"]);
 }

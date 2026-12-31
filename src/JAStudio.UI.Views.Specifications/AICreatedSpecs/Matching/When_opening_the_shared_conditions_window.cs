@@ -32,19 +32,19 @@ public class When_opening_the_shared_conditions_window : SpecificationOpeningWin
       var followsAVerb = sharedConditions.Define(WordConditions.Level, "FollowsAVerb", PrecedingToken.Meets(isAVerb));
       CreateVocab("ます", "polite ending", "ます").Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(followsAVerb)));
 
-      _window = Open(() => MainMenuWindows.SharedConditions.Open(Services));
-      Render(_window, "SharedConditionsWindow");
+      _window = Desktop.Run(() => MainMenuWindows.SharedConditions.Open(Services));
+      Desktop.SavePicture(_window, "SharedConditionsWindow");
    }
 
    SharedConditionsWindowViewModel ViewModel => ViewModelOf<SharedConditionsWindowViewModel>(_window);
 
    [XF] public void it_lists_each_as_it_is_defined_with_a_groups_first_condition_after_its_parenthesis_and_the_others_under_it_those_on_a_word_first() =>
-      OnTheUIThread(() => ViewModel.SharedConditions.Select(it => it.Code.ReplaceLineEndings("|")).ToList())
+      Desktop.Run(() => ViewModel.SharedConditions.Select(it => it.Code.ReplaceLineEndings("|")).ToList())
          .Must().SequenceEqual(["Word.FollowsAVerb =|   PrecedingToken.IsAVerb", "Token.IsAVerb =|   AnyOf(IsAGodanVerb,|         IsAnIchidanVerb)"]);
 
    [XF] public void it_says_how_many_vocab_depend_on_each_through_others_too() =>
-      OnTheUIThread(() => ViewModel.SharedConditions.Select(it => it.WhoDependsOnIt).ToList())
+      Desktop.Run(() => ViewModel.SharedConditions.Select(it => it.WhoDependsOnIt).ToList())
          .Must().SequenceEqual(["The match-conditions of 1 vocab depend on it.", "The match-conditions of 1 vocab depend on it."]);
 
-   [XF] public void the_first_is_selected() => OnTheUIThread(() => ViewModel.Selected?.SharedCondition.FullName ?? "").Must().Be("Word.FollowsAVerb");
+   [XF] public void the_first_is_selected() => Desktop.Run(() => ViewModel.Selected?.SharedCondition.FullName ?? "").Must().Be("Word.FollowsAVerb");
 }

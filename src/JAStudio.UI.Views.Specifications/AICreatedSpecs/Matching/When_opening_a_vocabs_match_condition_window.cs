@@ -32,17 +32,17 @@ public class When_opening_a_vocabs_match_condition_window : SpecificationOpening
                                                                     PrecedingToken.Meets(ConditionGroup.AnyOf(TokenConditions.IsAGodanVerb, TokenConditions.IsAnIchidanVerb)),
                                                                     followsAVerb)));
 
-      _window = Open(() => MatchConditionWindow.Open(_ます, Services));
-      Render(_window, "MatchConditionWindow");
+      _window = Desktop.Run(() => MatchConditionWindow.Open(_ます, Services));
+      Desktop.SavePicture(_window, "MatchConditionWindow");
    }
 
-   [XF] public void it_is_titled_by_the_vocabs_question() => OnTheUIThread(() => _window.Title ?? "").Must().Be("ます - match-condition");
+   [XF] public void it_is_titled_by_the_vocabs_question() => Desktop.Run(() => _window.Title ?? "").Must().Be("ます - match-condition");
 
    public class then_opening_it_again : When_opening_a_vocabs_match_condition_window
    {
       readonly MatchConditionWindow _openedAgain;
 
-      public then_opening_it_again() => _openedAgain = Open(() => MatchConditionWindow.Open(_ます, Services));
+      public then_opening_it_again() => _openedAgain = Desktop.Run(() => MatchConditionWindow.Open(_ます, Services));
 
       [XF] public void the_window_already_open_is_brought_to_the_front_rather_than_another_opened() => (_openedAgain == _window).Must().BeTrue();
    }
@@ -53,8 +53,8 @@ public class When_opening_a_vocabs_match_condition_window : SpecificationOpening
 
       public then_closing_it_and_opening_it_again()
       {
-         OnTheUIThread(_window.Close);
-         _openedAgain = Open(() => MatchConditionWindow.Open(_ます, Services));
+         Desktop.Run(_window.Close);
+         _openedAgain = Desktop.Run(() => MatchConditionWindow.Open(_ます, Services));
       }
 
       [XF] public void a_new_window_is_opened_rather_than_the_closed_one_brought_to_the_front() => (_openedAgain == _window).Must().BeFalse();

@@ -1,3 +1,4 @@
+using Avalonia.Controls;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.Core.Note;
@@ -22,27 +23,23 @@ public class When_opening_the_batch_tts_dialog : TextToSpeechDialogsSpecificatio
    {
       ChooseTheVoices(TheFakeTextToSpeechProvider.Steady, TheFakeTextToSpeechProvider.Varying);
       IHasTextToSpeechAudio[] sentences = [CreateTestSentence("家に帰る", "Go home"), CreateTestSentence("明日学校に行く", "I'll go to school tomorrow")];
-      _dialog = Open(() => BatchTextToSpeechDialog.OpenFor(sentences, Services));
-      Render(_dialog, "BatchTextToSpeechDialog");
+      _dialog = Desktop.Run(() => BatchTextToSpeechDialog.OpenFor(sentences, Services));
+      Desktop.SavePicture(_dialog, "BatchTextToSpeechDialog");
    }
 
-   [XF] public void the_dialog_is_shown() => OnTheUIThread(() => _dialog.IsVisible).Must().BeTrue();
-   [XF] public void the_batchs_voice_is_the_default_voice() => OnTheUIThread(() => $"{ViewModelOf<BatchTextToSpeechDialogViewModel>(_dialog).BatchVoice}").Must().Be("Fake Steady");
+   [XF] public void the_dialog_is_shown() => Desktop.Run(() => _dialog.IsVisible).Must().BeTrue();
+   [XF] public void the_batchs_voice_is_the_default_voice() => Desktop.Run(() => $"{ViewModelOf<BatchTextToSpeechDialogViewModel>(_dialog).BatchVoice}").Must().Be("Fake Steady");
    [XF] public void no_voice_spoke() => TheFakeTextToSpeechProvider.Spoken.Must().BeEmpty();
 
    public class with_the_first_sentence_selected : When_opening_the_batch_tts_dialog
    {
       public with_the_first_sentence_selected()
       {
-         OnTheUIThread(() =>
-         {
-            var dialog = ViewModelOf<BatchTextToSpeechDialogViewModel>(_dialog);
-            dialog.SelectedNote = dialog.Notes[0];
-         });
-         Render(_dialog, "BatchTextToSpeechDialogWithANoteSelected");
+         Desktop.Mouse.Click(FindControlShowing<ListBoxItem>(_dialog, "家に帰る"));
+         Desktop.SavePicture(_dialog, "BatchTextToSpeechDialogWithANoteSelected");
       }
 
       [XF] public void its_own_text_to_speech_shows_its_text_to_speak() =>
-         OnTheUIThread(() => ViewModelOf<BatchTextToSpeechDialogViewModel>(_dialog).SelectedNote?.TextToSpeech.TextToSpeak).Must().Be("家に帰る");
+         Desktop.Run(() => ViewModelOf<BatchTextToSpeechDialogViewModel>(_dialog).SelectedNote?.TextToSpeech.TextToSpeak).Must().Be("家に帰る");
    }
 }

@@ -14,10 +14,10 @@ public class When_opening_the_import_profiles_window : ImportWindowsSpecificatio
 
    public When_opening_the_import_profiles_window()
    {
-      _window = Open(() => ImportProfilesWindow.Open(Services));
-      Render(_window, "ImportProfilesWindow");
+      _window = Desktop.Run(() => ImportProfilesWindow.Open(Services));
+      Desktop.SavePicture(_window, "ImportProfilesWindow");
    }
 
    [XF] public void the_saved_profile_is_selected_for_editing() =>
-      OnTheUIThread(() => ViewModelOf<ImportProfilesWindowViewModel>(_window).SelectedProfile?.Profile).Must().Be(Profile);
+      Desktop.Run(() => ViewModelOf<ImportProfilesWindowViewModel>(_window).SelectedProfile?.Profile).Must().Be(Profile);
 }
