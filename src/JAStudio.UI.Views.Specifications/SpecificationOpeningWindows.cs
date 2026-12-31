@@ -1,13 +1,12 @@
 using System;
 using System.IO;
-using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.VisualTree;
 using JAStudio.Core;
 using JAStudio.Core.Specifications;
 using JAStudio.Core.TaskRunners;
 using JAStudio.UI.Utils;
+using JAStudio.UI.Views.Specifications.AvaloniaTX;
 using Testalonia;
 
 namespace JAStudio.UI.Views.Specifications;
@@ -45,9 +44,7 @@ public abstract class SpecificationOpeningWindows : SpecificationStartingWithAnE
 
    /// <summary>The one <typeparamref name="TControl"/> in <paramref name="window"/> that shows <paramref name="text"/>, such as a button or a tab, for the mouse to click.</summary>
    protected static TControl FindControlShowing<TControl>(Window window, string text) where TControl : Control =>
-      Desktop.Run(() => window.GetVisualDescendants()
-                              .OfType<TControl>()
-                              .Single(control => control.GetVisualDescendants().OfType<TextBlock>().Any(it => it.Text == text && it.IsEffectivelyVisible)));
+      Desktop.Run(() => window.FindDescendantShowing<TControl>(text));
 
    public override void Dispose()
    {
