@@ -56,7 +56,7 @@ public class ScreenTools
       string? part = null) =>
       Desktop.Run(() =>
       {
-         if(part != null) return ScreenDescription.Of(Screen, Screen.Refs.ControlWithRef(new ControlRef(part)));
+         if(part != null) return ScreenDescription.Of(Screen, ControlWithRef(part));
 
          var topLevels = Screen.TopLevelsFromTheFront;
          return topLevels.Count == 0 ? NothingIsOpen : ScreenDescription.Of(Screen, topLevels);
@@ -81,13 +81,7 @@ public class ScreenTools
       if(twice && mouseButton != MouseButton.Left) throw new ArgumentException($"Only the left button clicks twice, as a double click, not the {button} button.", nameof(twice));
 
       var modifiersHeld = keysHeld == null ? KeyModifiers.None : ModifierKeys.Named(keysHeld);
-      var clicked = _headlessUI.Do(() =>
-      {
-         var controlClicked = Screen.Refs.ControlWithRef(new ControlRef(control));
-         var naming = ControlDescription.Of(controlClicked).Naming(Screen.Refs);
-         Desktop.Keyboard.HoldDownWhile(modifiersHeld, () => Click(controlClicked));
-         return naming;
-      });
+      var clicked = ActOn(() => ControlWithRef(control), it => Desktop.Keyboard.HoldDownWhile(modifiersHeld, () => Click(it)));
       return TheScreenAfter($"{(twice ? "Double-clicked" : "Clicked")} {clicked}{(mouseButton == MouseButton.Left ? "" : $" with the {button} button")}{(keysHeld == null ? "" : $", holding {keysHeld}")}.", withTheImage);
 
       void Click(Control controlToClick)
@@ -148,15 +142,14 @@ public class ScreenTools
       [Description("How many notches to turn the wheel: down, or up when negative. A notch scrolls about three lines of a list.")] int notchesDown,
       [Description("Whether to give the screen's image afterwards, rather than only the text.")] bool withTheImage = true)
    {
-      var scrolled = _headlessUI.Do(() =>
-      {
-         var controlScrolled = Screen.Refs.ControlWithRef(new ControlRef(control));
-         var naming = ControlDescription.Of(controlScrolled).Naming(Screen.Refs);
-         if(notchesDown < 0) Desktop.Mouse.ScrollUp(controlScrolled, -notchesDown);
-         else Desktop.Mouse.ScrollDown(controlScrolled, notchesDown);
-         return naming;
-      });
+      var scrolled = ActOn(() => ControlWithRef(control), Scroll);
       return TheScreenAfter($"Scrolled {(notchesDown < 0 ? "up" : "down")} {Math.Abs(notchesDown)} notches over {scrolled}.", withTheImage);
+
+      void Scroll(Control controlToScroll)
+      {
+         if(notchesDown < 0) Desktop.Mouse.ScrollUp(controlToScroll, -notchesDown);
+         else Desktop.Mouse.ScrollDown(controlToScroll, notchesDown);
+      }
    }
 
    [McpServerTool(Name = "close_a_window")]
@@ -169,15 +162,26 @@ public class ScreenTools
       [Description("The window's ref, as render_the_screen or describe_the_screen lists it.")] string window,
       [Description("Whether to give the screen's image afterwards, rather than only the text.")] bool withTheImage = true)
    {
-      var closed = _headlessUI.Do(() =>
-      {
-         var windowToClose = Screen.TopLevelWithRef(new ControlRef(window)) as Window ?? throw new ArgumentException($"{window} is a popup, not a window: press_keys with Escape closes it.", nameof(window));
-         var naming = ControlDescription.Of(windowToClose).Naming(Screen.Refs);
-         Desktop.GetFrame(windowToClose).ClickCloseButton();
-         return naming;
-      });
+      var closed = ActOn(WindowToClose, it => Desktop.GetFrame(it).ClickCloseButton());
       return TheScreenAfter($"Closed {closed}.", withTheImage);
+
+      Window WindowToClose() =>
+         Screen.TopLevelWithRef(new ControlRef(window)) as Window ?? throw new ArgumentException($"{window} is a popup, not a window: press_keys with Escape closes it.", nameof(window));
    }
+
+   /// <summary>
+   /// Runs <paramref name="act"/> on the control that <paramref name="find"/> returns, as <see cref="HeadlessUI.Do(Action)"/> runs an action. Returns the<br/>
+   /// control's <see cref="ControlDescription.Naming"/> from before, since the control may have another text afterwards, or be gone.
+   /// </summary>
+   string ActOn<TControl>(Func<TControl> find, Action<TControl> act) where TControl : Control => _headlessUI.Do(() =>
+   {
+      var control = find();
+      var naming = ControlDescription.Of(control).Naming(Screen.Refs);
+      act(control);
+      return naming;
+   });
+
+   Control ControlWithRef(string controlRef) => Screen.Refs.ControlWithRef(new ControlRef(controlRef));
 
    /// <summary>The screen as it is: <paramref name="whatWasDone"/>, the windows and popups from the front, and, <paramref name="withTheImage"/>, its image.</summary>
    IEnumerable<ContentBlock> TheScreenAfter(string whatWasDone, bool withTheImage) => Desktop.Run<IEnumerable<ContentBlock>>(() =>
