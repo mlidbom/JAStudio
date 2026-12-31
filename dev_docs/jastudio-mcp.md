@@ -78,27 +78,22 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     2026-11-12). What he sees right now is the live JAStudio's to show.
   - **The user files are a copy of its own** (`HeadlessUserFiles`), of the source checkout's, made as it starts: the
     source checkout's are its standalone JAStudio's, where the window places and the workspace's state are saved.
-  - **Its UI runs on Avalonia's headless platform** (`HeadlessUI`, in `JAStudio.Mcp`), on a thread of its own: windows
-    open and are drawn as on a screen, but on none, for `render_window`. It has a workspace window, created as in the
+  - **Its UI runs on a desktop that exists only in memory** (`HeadlessUI`, in `JAStudio.Mcp`), on a thread of its own:
+    windows open and are drawn as on a screen, but on none, for `render_window`. It has a workspace window, created as in the
     standalone JAStudio, whose tabs show their pages as images (`NoteTabImageView`), since a native
     web view needs a real window. A page takes the keys pressed on it as the web view's does: the note view shortcuts,
     such as those that toggle the sentence breakdown's settings, work with `press_keys`.
-  - **Its screen** (`HeadlessScreen`) is what a person would see of that UI: the windows open and their popups, where
-    they are, one over another. The headless platform draws each window and popup on its own and keeps no track of which
-    is in front, so the screen does:
-    - **Popups are top levels of their own,** as on a real screen, not drawn in their window's overlay layer as the
-      headless platform draws them by default: JAStudio's menus open from a window of one pixel (`PopupMenuWindow`),
-      which would clip them. And they're shown without being activated, as a desktop shows them: the headless platform
-      activates every window it shows, which took the keyboard from the control that opened a popup, and so closed an
-      `AutoCompleteBox`'s suggestions as they opened (fixed 2026-11-09, found trying the vocab pickers).
-    - **It activates windows as a desktop's window manager does** (`HeadlessWindowManager`), which the headless platform
-      has none of: one window is active at a time, a click in an inactive window activates it, and when the active
-      window closes or hides, the one in front is activated. JAStudio depends on it: its menus close as their window is
-      deactivated. Avalonia offers no public way to deactivate a window, so it's done through reflection on the platform
-      window's `Deactivated`, which fails loudly should Avalonia rename it.
-  - **A failure in work the UI does on its own** (`FailuresNoCallWaitedFor`), such as an event handler for an activation
-    the platform posted, is kept and fails the next call to the UI. Unhandled, it would end the UI thread's loop, and
-    every call after it would wait forever.
+  - **The desktop is [Testalonia](https://github.com/mlidbom/Testalonia)'s** (`IDesktop`), our library for the tests of
+    Avalonia applications, which the window specifications use too (since 2026-12-31; until then JAStudio imitated a
+    desktop itself). It does what Windows does, as recorded from real windows:
+    - **Which window is in front and which is active.** JAStudio depends on it: its menus close as their window is
+      deactivated.
+    - **Menus, lists and tooltips are top levels of their own,** which don't become active: JAStudio's menus open from a
+      window of one pixel (`PopupMenuWindow`), which would clip them if they were drawn in it.
+    - **Its mouse and keyboard** do what a person can do, and refuse the rest.
+    - **A failure in work the UI does on its own,** such as in a timer, is thrown by the next call to the UI.
+  - **Its screen** (`HeadlessScreen`) is that desktop as the screen-tools show it to Claude: its windows and popups, with
+    the refs of their controls.
   - **Web pages are rendered by a headless browser** (`PlaywrightWebPageImages`): the installed Edge on Windows, Chrome
     elsewhere, driven by Playwright, muted, since card pages play their note's audio. Only the headless JAStudio
     references Playwright, so its driver stays out of the standalone JAStudio.
@@ -264,17 +259,19 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
     A control keeps its ref (`ControlRef`) as long as it exists (`ControlRefs`). A control's line is its
     `ControlDescription`. Given a control's ref, it describes only that part of the screen, such as an editor's tab:
     the whole workspace's description is about 5,000 tokens (added 2026-11-09).
-  - `click_a_control`, `type_text`, `press_keys`, `scroll_a_control` and `close_a_window` act on it through the headless
-    platform's own mouse and keyboard, so the input goes where a person's would and does what a person's does, and each
+  - `click_a_control`, `type_text`, `press_keys`, `scroll_a_control` and `close_a_window` act on it through Testalonia's
+    mouse, keyboard and window frames, so the input goes where a person's would and does what a person's does, and each
     gives the screen afterwards, as an image unless told not to. Each waits until the UI has handled what it started,
     and a quarter of a second more for work in the background, such as a search.
   - **A control is named by its ref, not by where it is in an image:** a ref names the control exactly however the image
-    is scaled to be shown, and the description gives its text and state exactly too. A click at a control's middle that
-    would reach something else, such as a window in front of it, or the edge of the list it's scrolled out of, fails and
-    says what.
+    is scaled to be shown, and the description gives its text and state exactly too.
+  - **What a person couldn't do fails, and the error says why:** a click on a control that is disabled, scrolled out of
+    sight, behind another window, in a window that a dialog blocks, or beside a menu or a list that is open in the same
+    window, which Escape closes. Closing a window that a dialog blocks fails too. The errors are Testalonia's, so they name
+    a control by its text and not by its ref.
   - **Input as a real desktop gives it:** a key without Ctrl, Alt or Meta held types its text too, which JAStudio's menus
-    pick their items by; a key, and each press and release of a mouse button, goes to whatever has the keyboard, or is
-    in front at the click's point, at that moment, since the one before may have closed a window.
+    pick their items by. `type_text` presses the keys of the characters that a US keyboard has, and enters the others,
+    such as Japanese, as an input method does.
   - **Found with it at once (2026-11-09):** picking an item from the search results' menu puts the keyboard back on the
     results, after a dialog the item opened gave it to its input. `PopupMenuWindow` learned of a pick from the click's
     routed event, which Avalonia's `MenuItem` marks handled, and only after the item's action had run. Fixed the same

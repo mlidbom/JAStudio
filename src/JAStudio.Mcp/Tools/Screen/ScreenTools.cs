@@ -66,8 +66,8 @@ public class ScreenTools
                 Clicks a control on the headless JAStudio's screen, in the middle of the part of it in sight, with the headless JAStudio's mouse: it does what a
                 person's click does, such as press a button, check a check box, put the keyboard in a text box, or open a menu. Fails, saying why, when a person
                 couldn't click the control: when it's disabled, scrolled out of sight, behind another window, or in a window that an open dialog blocks. It also
-                fails beside an open menu or list, since a click there would only close it: press_keys with Escape closes it. Then gives the screen as it is after
-                the click, as render_the_screen does.
+                fails beside a menu or a list that is open in the same window, since a click there would only close it: press_keys with Escape closes it. Then gives
+                the screen as it is after the click, as render_the_screen does.
                 """)]
    public IEnumerable<ContentBlock> ClickAControl(
       [Description("The control's ref, such as \"c12\", as describe_the_screen lists it.")] string control,

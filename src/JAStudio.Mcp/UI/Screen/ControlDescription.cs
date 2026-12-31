@@ -123,7 +123,7 @@ public sealed class ControlDescription
          return Control.GetVisualAncestors().Where(it => it.ClipToBounds || it is TopLevel).Aggregate(new Rect(Control.Bounds.Size), ThePartWithin) is { Width: > 0, Height: > 0 };
 
          Rect ThePartWithin(Rect inSight, Visual clipping) =>
-            clipping.TranslatePoint(default, Control) is {} clippingsTopLeft ? inSight.Intersect(new Rect(clippingsTopLeft, clipping.Bounds.Size)) : inSight;
+            clipping.TransformToVisual(Control) is {} toTheControl ? inSight.Intersect(new Rect(clipping.Bounds.Size).TransformToAABB(toTheControl)) : inSight;
       }
    }
 }
