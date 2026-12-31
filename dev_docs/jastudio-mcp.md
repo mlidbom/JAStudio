@@ -91,7 +91,9 @@ Four projects, plus each host's part, and the specifications of the tools, of th
     - **Menus, lists and tooltips are top levels of their own,** which don't become active: JAStudio's menus open from a
       window of one pixel (`PopupMenuWindow`), which would clip them if they were drawn in it.
     - **Its mouse and keyboard** do what a person can do, and refuse the rest.
-    - **A failure in work the UI does on its own,** such as in a timer, is thrown by the next call to the UI.
+    - **A failure in work the UI does on its own,** such as in what an earlier tool call started in the background, is
+      thrown by the next call to the UI, in an `EarlierUnhandledException`. So the next tool call fails with it, without
+      having done anything, and its error holds the original exception, with its message and stack trace.
   - **Its screen** (`HeadlessScreen`) is that desktop as the screen-tools show it to Claude: its windows and popups, with
     the refs of their controls.
   - **Web pages are rendered by a headless browser** (`PlaywrightWebPageImages`): the installed Edge on Windows, Chrome

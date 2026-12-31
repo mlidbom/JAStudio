@@ -47,7 +47,7 @@ public class When_the_navigation_pane_is_shown_in_a_window : SpecificationOpenin
    /// Clicks the tab whose header is <paramref name="header"/>. What fails in what the pane's views then post to the UI thread, such as putting the<br/>
    /// keyboard on a line, fails the specification.
    /// </summary>
-   void ClickTheTab(string header) => Desktop.Mouse.Click(FindControlShowing<TabItem>(_window, header));
+   void ClickTheTab(string header) => Desktop.Mouse.Click(Desktop.Find<TabItem>(header));
 
    /// <summary>As a workspace does that shows the state it was left in: its search, with another tab than the search shown.</summary>
    public class and_the_search_changes_while_the_tags_are_shown : When_the_navigation_pane_is_shown_in_a_window

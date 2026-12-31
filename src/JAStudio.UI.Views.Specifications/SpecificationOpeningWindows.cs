@@ -6,7 +6,6 @@ using JAStudio.Core;
 using JAStudio.Core.Specifications;
 using JAStudio.Core.TaskRunners;
 using JAStudio.UI.Utils;
-using JAStudio.UI.Views.Specifications.AvaloniaTX;
 using Testalonia;
 
 namespace JAStudio.UI.Views.Specifications;
@@ -41,10 +40,6 @@ public abstract class SpecificationOpeningWindows : SpecificationStartingWithAnE
    /// <summary>The view model <paramref name="window"/> shows, its <see cref="StyledElement.DataContext"/>.</summary>
    protected static TViewModel ViewModelOf<TViewModel>(Window window) where TViewModel : class =>
       Desktop.Run(() => window.DataContext as TViewModel ?? throw new InvalidOperationException($"The window shows no {typeof(TViewModel).Name}."));
-
-   /// <summary>The one <typeparamref name="TControl"/> in <paramref name="window"/> that shows <paramref name="text"/>, such as a button or a tab, for the mouse to click.</summary>
-   protected static TControl FindControlShowing<TControl>(Window window, string text) where TControl : Control =>
-      Desktop.Run(() => window.FindDescendantShowing<TControl>(text));
 
    public override void Dispose()
    {

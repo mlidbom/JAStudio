@@ -39,9 +39,9 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
 
    StudyingWindowViewModel ViewModel => ViewModelOf<StudyingWindowViewModel>(_window);
 
-   Button TheDeleteButton => FindControlShowing<Button>(_window, Desktop.Run(() => ViewModel.DeleteThemLabel));
+   Button TheDeleteButton => Desktop.Find<Button>(Desktop.Run(() => ViewModel.DeleteThemLabel));
 
-   void PressSync() => Desktop.Mouse.Click(FindControlShowing<Button>(_window, "Sync"));
+   void PressSync() => Desktop.Mouse.Click(Desktop.Find<Button>("Sync"));
 
    [XF] public void it_says_that_no_sync_has_been_made() => Desktop.Run(() => ViewModel.WhatTheLastSyncDid).Must().SequenceEqual(["No sync has been made since JAStudio started."]);
    [XF] public void it_lists_no_study_notes_of_no_note() => Desktop.Run(() => ViewModel.StudyNotesOfNoNote.Count).Must().Be(0);

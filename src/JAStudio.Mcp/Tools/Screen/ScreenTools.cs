@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Input;
-using JAStudio.Mcp.TestaloniaBX;
 using JAStudio.Mcp.UI;
 using JAStudio.Mcp.UI.Screen;
 using ModelContextProtocol.Protocol;
@@ -81,13 +80,13 @@ public class ScreenTools
       if(twice && mouseButton != MouseButton.Left) throw new ArgumentException($"Only the left button clicks twice, as a double click, not the {button} button.", nameof(twice));
 
       var modifiersHeld = keysHeld == null ? KeyModifiers.None : ModifierKeys.Named(keysHeld);
-      var clicked = ActOn(() => ControlWithRef(control), it => Desktop.Keyboard.HoldDownWhile(modifiersHeld, () => Click(it)));
+      var clicked = ActOn(() => ControlWithRef(control), Click);
       return TheScreenAfter($"{(twice ? "Double-clicked" : "Clicked")} {clicked}{(mouseButton == MouseButton.Left ? "" : $" with the {button} button")}{(keysHeld == null ? "" : $", holding {keysHeld}")}.", withTheImage);
 
       void Click(Control controlToClick)
       {
-         if(twice) Desktop.Mouse.DoubleClick(controlToClick);
-         else Desktop.Mouse.Click(controlToClick, mouseButton);
+         if(twice) Desktop.Mouse.DoubleClick(controlToClick, modifiers: modifiersHeld);
+         else Desktop.Mouse.Click(controlToClick, mouseButton, modifiers: modifiersHeld);
       }
    }
 

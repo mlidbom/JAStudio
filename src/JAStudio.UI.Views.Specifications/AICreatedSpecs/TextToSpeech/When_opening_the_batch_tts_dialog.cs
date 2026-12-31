@@ -35,7 +35,7 @@ public class When_opening_the_batch_tts_dialog : TextToSpeechDialogsSpecificatio
    {
       public with_the_first_sentence_selected()
       {
-         Desktop.Mouse.Click(FindControlShowing<ListBoxItem>(_dialog, "家に帰る"));
+         Desktop.Mouse.Click(Desktop.Find<ListBoxItem>("家に帰る"));
          Desktop.SavePicture(_dialog, "BatchTextToSpeechDialogWithANoteSelected");
       }
 

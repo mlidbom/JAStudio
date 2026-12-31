@@ -38,7 +38,8 @@ public sealed class HeadlessUI
 
    /// <summary>
    /// The desktop the windows are on, with the mouse and the keyboard that use them as a person does. <see cref="IDesktop.Run{TResult}"/> runs what<br/>
-   /// reads the windows on the UI thread, and throws what the UI failed with in work it did on its own, such as handling an event.
+   /// reads the windows on the UI thread. If work that the UI did on its own before the call threw an exception, the call throws it in an<br/>
+   /// <see cref="EarlierUnhandledException"/>, and does nothing else.
    /// </summary>
    public IDesktop Desktop { get; }
 
@@ -86,7 +87,7 @@ public sealed class HeadlessUI
    public PngImage Render(Func<Window> show, Action<Window> prepare) => Desktop.Run(() =>
    {
       var window = show();
-      UIThread.RunJobs();
+      Desktop.WaitUntilIdle();
       prepare(window);
       return ImageOf(window);
    });

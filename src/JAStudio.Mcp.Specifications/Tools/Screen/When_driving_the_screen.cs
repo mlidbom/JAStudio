@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Input;
+using Avalonia.Threading;
 using Compze.Must;
 using Compze.SystemBX;
 using Compze.xUnitBDD;
@@ -74,6 +75,26 @@ public class When_driving_the_screen : McpServerSpecification
       [XF] public void it_lists_the_text_box_empty() => _description.Must().Contain("TextBox empty");
       [XF] public void it_lists_the_button_by_its_text() => _description.Must().Contain("Button \"Count the clicks\"");
       [XF] public void it_doesnt_list_the_buttons_text_again_as_a_label_in_it() => _description.Split("\"Count the clicks\"").Length.Must().Be(2);
+   }
+
+   /// <summary>The work is none of the tool call's: it is such as an earlier call started in the background, which fails only after that call has returned.</summary>
+   public class describing_the_screen_after_work_on_the_UI_thread_has_failed : When_driving_the_screen
+   {
+      readonly CallToolResult _result;
+
+      public describing_the_screen_after_work_on_the_UI_thread_has_failed()
+      {
+         TheHeadlessUI.UIThread.Post(() => throw new InvalidOperationException("The work failed."), DispatcherPriority.Send); // As urgent as what the tool runs there, so that it runs first.
+         _result = CallTool("describe_the_screen", []);
+      }
+
+      [XF] public void the_tool_call_fails() => _result.IsError.Must().Be(true);
+      [XF] public void the_error_says_what_the_work_failed_with() => TextOf(_result).Must().Contain("System.InvalidOperationException: The work failed.");
+
+      public class and_describing_it_again : describing_the_screen_after_work_on_the_UI_thread_has_failed
+      {
+         [XF] public void it_lists_the_window() => DescribeTheScreen().Must().Contain($"Window \"{WindowToDrive.TheTitle}\"");
+      }
    }
 
    public class describing_only_the_auto_complete_box : When_driving_the_screen

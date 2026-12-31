@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Threading;
 using Compze.Must;
 using Compze.xUnitBDD;
 using JAStudio.UI.WindowPlaces;
@@ -30,11 +29,11 @@ public class When_a_window_is_shown_where_it_was : SpecificationOpeningWindows, 
       Desktop.Run(TheWindow.Show);
    }
 
-   private protected void ShowItWhereItWas() => Desktop.Run(() =>
+   private protected void ShowItWhereItWas()
    {
-      _keeper.ShowItWhereItWas();
-      Dispatcher.UIThread.RunJobs();
-   });
+      Desktop.Run(_keeper.ShowItWhereItWas);
+      Desktop.WaitUntilIdle();
+   }
 
    private protected WhereTheWindowIs WhereItIs() => Desktop.Run(() => new WhereTheWindowIs(TheWindow.WindowState, TheWindow.Position, TheWindow.ClientSize));
 
