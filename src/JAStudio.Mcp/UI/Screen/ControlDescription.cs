@@ -1,11 +1,10 @@
 using System.Collections.Generic;
-using System.Linq;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
 using Avalonia.Controls;
-using Avalonia.VisualTree;
+using JAStudio.Mcp.AvaloniaBX;
 
 namespace JAStudio.Mcp.UI.Screen;
 
@@ -116,14 +115,5 @@ public sealed class ControlDescription
    /// Whether a person can see any of the control: not all of it is clipped away by what it's in, such as the part of a scrolled list or editor<br/>
    /// out of view, or by the edge of its window.
    /// </summary>
-   bool IsInSight
-   {
-      get
-      {
-         return Control.GetVisualAncestors().Where(it => it.ClipToBounds || it is TopLevel).Aggregate(new Rect(Control.Bounds.Size), ThePartWithin) is { Width: > 0, Height: > 0 };
-
-         Rect ThePartWithin(Rect inSight, Visual clipping) =>
-            clipping.TransformToVisual(Control) is {} toTheControl ? inSight.Intersect(new Rect(clipping.Bounds.Size).TransformToAABB(toTheControl)) : inSight;
-      }
-   }
+   bool IsInSight => Control.VisiblePart is { Width: > 0, Height: > 0 };
 }
