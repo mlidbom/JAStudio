@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-Waits for CI's run on a commit of JAStudio, by default HEAD, and says how it ended: on a failure, the step that failed and, when it is the
-specifications, why they failed.
+Waits for CI's run on a commit of JAStudio, by default HEAD, on a branch, by default the one checked out, and prints how it ended: on a
+failure, the step that failed and, when it is the specifications, why they failed.
 
 .DESCRIPTION
 Main's CI failed on every push for 2 1/2 days in December 2026 before anyone saw it: nobody looked once they had pushed. Run this after
@@ -10,15 +10,20 @@ pushing, in the background, and act on what it says.
 GitHub starts a run for a push's last commit within seconds of the push. A push that changes nothing but .aigents starts none, as
 ci.yml says: then, after waiting -SecondsForTheRunToStart, it says so and ends with exit code 2.
 
+A commit has a run for each branch it was pushed on, such as a worktree's branch and then main. After fast-forwarding main to a worktree's
+commit, pass -Branch main when you run the worktree's script: the branch checked out there is the worktree's.
+
 On a failure it prints the failing jobs and steps, and from the log the specifications' failures grouped by their message, as
 run-the-specifications.ps1 prints them. Exit code 0 when the run succeeded, 1 when it didn't, 2 when no run started.
 
 .EXAMPLE
 .\dev_scripts\wait-for-ci.ps1
+.\dev_scripts\wait-for-ci.ps1 -Branch main
 .\dev_scripts\wait-for-ci.ps1 -Commit 306cc61cc
 #>
 param(
    [string]$Commit = 'HEAD',
+   [string]$Branch,
    [int]$SecondsForTheRunToStart = 120,
    [int]$MinutesForTheRun = 30
 )
@@ -26,9 +31,12 @@ param(
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path -Parent $PSScriptRoot
 $sha = (git -C $repository rev-parse $Commit).Trim()
+if(-not $Branch) { $Branch = git -C $repository branch --show-current }
+if(-not $Branch) { throw "No branch is checked out in ${repository}: pass -Branch." }
+$commitOnBranch = "$($sha.Substring(0, 9)) on $Branch"
 
 function Get-TheRun {
-   $runs = gh run list --repo mlidbom/JAStudio --workflow CI --commit $sha --event push --json 'databaseId,status,conclusion,url' | ConvertFrom-Json
+   $runs = gh run list --repo mlidbom/JAStudio --workflow CI --commit $sha --branch $Branch --event push --json 'databaseId,status,conclusion,url' | ConvertFrom-Json
    @($runs)[0]
 }
 
@@ -50,14 +58,14 @@ $waitedSince = Get-Date
 $run = Get-TheRun
 while(-not $run) {
    if(((Get-Date) - $waitedSince).TotalSeconds -ge $SecondsForTheRunToStart) {
-      Write-Host "No CI run started for $($sha.Substring(0, 9)) in $SecondsForTheRunToStart s: was it pushed, and does it change more than .aigents?" -ForegroundColor Yellow
+      Write-Host "No CI run started for $commitOnBranch in $SecondsForTheRunToStart s: was it pushed, and does it change more than .aigents?" -ForegroundColor Yellow
       exit 2
    }
    Start-Sleep -Seconds 10
    $run = Get-TheRun
 }
 
-Write-Host "CI's run for $($sha.Substring(0, 9)): $($run.url)"
+Write-Host "CI's run for ${commitOnBranch}: $($run.url)"
 $runId = $run.databaseId
 $url = $run.url
 $run = Wait-ForTheRunToEnd $runId
