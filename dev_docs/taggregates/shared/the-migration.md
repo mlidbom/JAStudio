@@ -461,7 +461,8 @@ to anything that happens".
     `CorpusNoteFiles.Write`, which writes a note's file as Compze does, since Compze's storage is out of reach: a
     `todo:compze:` until Compze can rewrite every taggregate.
   - **On the corpus:** a full rebuild changes no file; saving every note, all 79,896, changes no file; and an edit made
-    through Compze's storage and undone leaves the file byte for byte as it was.
+    through Compze's storage and undone leaves the file byte for byte as it was. *(Until Compze 0.126.0-alpha,
+    2027-01-01, which stores each note's version in its file: since then the file holds a higher version.)*
   - **At the merge, in the corpus repository:** `.gitignore` lists `/.state-store/`, Compze's own folder, which holds the
     cache, and the journals while a commit is made, in place of `snapshot.bin`; and the `snapshot.bin` files go. A linked
     worktree's corpus clone ignores the folder in its `info/exclude` meanwhile.

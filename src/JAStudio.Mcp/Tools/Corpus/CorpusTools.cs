@@ -43,6 +43,7 @@ public class CorpusTools
                 Lists the notes whose files in the corpus checkout differ from the checkout's git HEAD, changed, added or deleted, by note type:
                 what changes to the notes since the last commit changed, such as a full rebuild. Counts every changed note, and lists the
                 first of each type by question. Files of notes the collection doesn't have, such as deleted ones, are listed by note id.
+                A note that was changed and changed back is listed too: its file holds a higher $version, which rises with each change.
                 diff_the_changed_notes shows how each note changed.
                 """)]
    public ChangedNotes ListChangedNotes(
@@ -54,7 +55,8 @@ public class CorpusTools
    [Description("""
                 Shows how the notes whose files differ between two versions of the corpus differ as notes, rather than as files: each version of
                 a note's file is read into a note, as JAStudio reads notes, and the two notes compared property by property, as JAStudio stores
-                them. By default it compares the checkout's git HEAD with its files as they are now: what changes to the notes since the last
+                them, except for $version, which counts the changes to the note. A note that differs in nothing else, such as one that was
+                changed and changed back, is counted as changed only in its file, and not listed. By default it compares the checkout's git HEAD with its files as they are now: what changes to the notes since the last
                 commit changed, such as a full rebuild. Reports, by note type, how many notes were changed, added and deleted, how many notes
                 each property changed in, and the diffs of the first notes by question: each value changed, before and after, and the items
                 added to and removed from each list. A sentence's parsed words are compared as words, each with the vocab it's matched to:

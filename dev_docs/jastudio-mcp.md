@@ -233,7 +233,7 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
 - **Reading, built:**
   - `search_notes` takes a search in the JSON form the workspace keeps searches in (`NoteConditionJson`, see
     `note-search.md`). It counts the notes found, and lists up to 50 of them, or as many as asked for.
-  - `get_note` gets a note as the corpus stores it.
+  - `get_note` gets a note as the corpus stores it, its version, `$version`, included.
   - `describe_collection` gives the corpus folder and the notes of each type, studied or not.
   - `get_the_tag_tree` gives the tag tree, or one branch of it such as `source`, to as many levels as asked for: each tag
     path with the vocab, kanji and sentences in its branch, studied or not. Built (2026-11-10) to survey what the
@@ -392,13 +392,16 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
     on a clean checkout, the notes whose files then change are those JAStudio would write differently from their files.
     Built 2026-11-10 for slice 9, to see what a change to how notes are stored does to the files, and to check a
     migration: after it, saving every note must change nothing. Meant for the headless JAStudio's own worktree.
+    A file without a `$version`, as each was before Compze 0.126.0-alpha (2027-01-01), gets its note's, so until every
+    file has one, the tool changes those files, and no note.
   - `find_what_copies_of_the_notes_lose` copies every note through its snapshot, as Compze's memory image state store makes the copy a
     unit of work changes, and compares the note with its copy field by field, with Compze's `SnapshotRoundTrip`: what a
     copy loses is lost at the note's next edit. Reports each field that differs, with how many notes it differs in.
     Built 2026-11-16 for the migration of the notes to the state store (`dev_docs/taggregates/shared/the-migration.md`),
     to run after each change to what the notes hold: the whole corpus takes about a second.
   - `list_changed_notes` gives the notes whose files in the corpus checkout differ from its git `HEAD`, by note type, from
-    `git status`. How each changed is what `diff_the_changed_notes` shows.
+    `git status`. How each changed is what `diff_the_changed_notes` shows. A note that was changed and changed back is
+    among them, since its file holds a higher `$version`.
   - `reload_the_collection` loads the collection again from the corpus checkout, and reports the notes it found changed
     on disk.
   - `fast_forward_the_corpus_checkout` fast-forwards the corpus checkout to a commit and reloads, and reports the commits
@@ -439,6 +442,8 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
   is what a full rebuild changed, or any two commits.
   - **Both versions of each note's file are read into notes,** as JAStudio reads notes, and written again as it stores
     them, so the comparison is of notes: a file that differs only in how it's written counts as changed only in its file.
+    So does one that differs only in the note's version, `$version`, which every change to the note raises: the note was
+    changed and changed back.
     The versions in commits are read with a single `git cat-file --batch`, however many there are.
   - **Notes are compared property by property:** each value changed, before and after, and the items added to and removed
     from each list, such as a vocab's forms or a kanji's kun readings. It counts how many notes each property changed in.

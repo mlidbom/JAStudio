@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using Compze.DependencyInjection;
+using Compze.Teventive;
 using Compze.Teventive.MemoryImageStateStore;
 using Compze.Teventive.MemoryImageStateStore.MemoryPack;
 using Compze.Teventive.MemoryImageStateStore.Testing;
@@ -15,10 +16,14 @@ namespace JAStudio.Core.Storage;
 /// <summary>
 /// The notes' files in a corpus checkout, a JSON file for each note, where the memory image state store that keeps the notes stores them:<br/>
 /// Compze's storage of taggregates in files (<see cref="MemoryImageStateStoreBuilder.StoreInJsonFiles{TService}"/>), each file holding what<br/>
-/// Compze's serializer on System.Text.Json, which <see cref="AppBootstrapper"/> composes, makes of the note's snapshot, its DTO. A file holding a<br/>
-/// property the DTO doesn't have fails to load, such as a file of an older format, which would otherwise load as a note without what it held.
+/// Compze's serializer on System.Text.Json, which <see cref="AppBootstrapper"/> composes, makes of the note's snapshot, its DTO, after the note's<br/>
+/// <see cref="ITaggregate.Version"/>, <c>"$version"</c>. A file holding a property the DTO doesn't have fails to load, such as a file of an older<br/>
+/// format, which would otherwise load as a note without what it held.
 /// </summary>
 /// <remarks>
+/// Each change to a note raises its version by at least one, so a note that was changed and changed back has another file than before. A file<br/>
+/// without a version, as every file was until Compze 0.126.0-alpha, loads at version 1, and gets its note's version when the note next changes, or<br/>
+/// when every file is written (<see cref="JPCollection.WriteEveryNoteAnew"/>).<br/>
 /// Each class of note has a folder of its own in the corpus checkout, <c>vocab</c>, <c>kanji</c> and <c>sentences</c>, and each note's file in it is<br/>
 /// <c>&lt;first two hex digits of its id&gt;/&lt;id&gt;.json</c>, as JAStudio has always stored them. Compze keeps files of its own in<br/>
 /// <c>.state-store</c> in the corpus checkout, which the corpus repository ignores: the journals of its commits, and the cache it starts from,<br/>

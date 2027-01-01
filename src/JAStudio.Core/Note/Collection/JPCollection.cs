@@ -256,7 +256,8 @@ public class JPCollection
 
    /// <summary>
    /// Writes every note's file anew, as JAStudio stores the note now, changed or not, which JAStudio otherwise never does: a unit of work writes only<br/>
-   /// the files of the notes it changed. To see what loading and saving does to the notes' files, as after a change to how they're stored.
+   /// the files of the notes it changed. To see what loading and saving does to the notes' files, as after a change to how they're stored. A file<br/>
+   /// without a version gets its note's (<see cref="CorpusNoteFiles"/>).
    /// </summary>
    /// <remarks>
    /// One commit of the memory image state store (<see cref="IMemoryImageStateStore.WriteAllToStorage"/>), while units of work wait, as at a<br/>
@@ -271,7 +272,8 @@ public class JPCollection
    /// When the change fails, the notes are left as they were, and the study-notes are read again.
    /// </summary>
    /// <returns>
-   /// The notes whose files changed on disk while this collection held them: each one's data now differs from the same note's as held before.<br/>
+   /// The notes whose files changed on disk while this collection held them: each one's data now differs from the same note's as held before, or<br/>
+   /// only its version does, as after a commit of a change that was undone.<br/>
    /// Notes this collection didn't hold before aren't among them: none at startup. The reload is published, with the notes it added, changed and<br/>
    /// removed (<see cref="ICollectionReloaded"/>), so that what follows changes catches up, such as the workspace's pages, unless the change fails.
    /// </returns>

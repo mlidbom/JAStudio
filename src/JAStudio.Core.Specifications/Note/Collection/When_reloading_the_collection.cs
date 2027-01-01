@@ -43,6 +43,13 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
 
    protected IReadOnlyList<string> QuestionsOfTheVocabHeld() => [.. Collection.Vocab.All().Select(it => it.QuestionText).Order(StringComparer.Ordinal)];
 
+   /// <summary>A copy of 行く, read from the text of its file, at 行く's version.</summary>
+   protected VocabNote ACopyOf行く()
+   {
+      var serializer = GetService<NoteSerializer>();
+      return serializer.DeserializeVocab(serializer.Serialize(Vocab行く));
+   }
+
    /// <summary>Behind the collection's back, as when the corpus checkout changes on disk, 行く's file is replaced by a copy's whose answer is "to walk".</summary>
    public class after_a_notes_file_changed_on_disk : When_reloading_the_collection
    {
@@ -50,17 +57,11 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
 
       public after_a_notes_file_changed_on_disk()
       {
-         WriteTheFileOf(ACopyOf行くWithTheAnswer("to walk"));
+         var copy = ACopyOf行く();
+         copy.SetCorpusAnswer("to walk");
+         WriteTheFileOf(copy);
 
          _notesChangedOnDisk = Collection.ReloadFromBackend();
-      }
-
-      VocabNote ACopyOf行くWithTheAnswer(string answer)
-      {
-         var serializer = GetService<NoteSerializer>();
-         var copy = serializer.DeserializeVocab(serializer.Serialize(Vocab行く));
-         copy.SetCorpusAnswer(answer);
-         return copy;
       }
 
       [XF] public void the_collection_holds_the_vocab_as_changed_on_disk() => Collection.Vocab.All().Single(it => it.Id == Vocab行く.Id).AnswerText.Must().Be("to walk");
@@ -68,6 +69,28 @@ public abstract class When_reloading_the_collection : SpecificationStartingWithA
 
       [XF] public void one_reload_is_observed_with_the_vocab_changed_on_disk_as_its_only_change() =>
          ReloadsObserved().Must().DeepEqual(new[] { new ReloadObserved([], ["行く"], []) });
+   }
+
+   /// <summary>
+   /// Behind the collection's back, 行く's file is replaced by a copy's whose answer was changed and changed back, as when the corpus checkout gets a<br/>
+   /// commit of a change that was undone: the two hold the same but for the version, which each change raised.
+   /// </summary>
+   public class after_only_the_version_in_a_notes_file_changed_on_disk : When_reloading_the_collection
+   {
+      readonly IReadOnlyList<JPNote> _notesChangedOnDisk;
+
+      public after_only_the_version_in_a_notes_file_changed_on_disk()
+      {
+         var copy = ACopyOf行く();
+         copy.SetCorpusAnswer("to walk");
+         copy.SetCorpusAnswer(Vocab行く.CorpusAnswer);
+         WriteTheFileOf(copy);
+
+         _notesChangedOnDisk = Collection.ReloadFromBackend();
+      }
+
+      [XF] public void the_vocab_is_the_one_note_reported() => _notesChangedOnDisk.Select(it => it.QuestionText).Must().SequenceEqual(["行く"]);
+      [XF] public void one_reload_is_observed_with_the_vocab_as_its_only_change() => ReloadsObserved().Must().DeepEqual(new[] { new ReloadObserved([], ["行く"], []) });
    }
 
    /// <summary>The reload makes a change to the corpus checkout first, which notes which vocab the collection holds while it's made.</summary>

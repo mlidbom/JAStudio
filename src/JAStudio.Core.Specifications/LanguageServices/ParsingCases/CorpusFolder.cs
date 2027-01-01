@@ -70,8 +70,10 @@ public sealed class CorpusFolder(DirectoryInfo folder)
    /// <summary>
    /// Replaces the vocab of this folder with <paramref name="vocab"/>, each in its file where <paramref name="theJAStudioOfTheVocab"/>'s memory<br/>
    /// image state store keeps it in its corpus checkout (<see cref="JAStudioWithTheVocabOf.PathInACorpusCheckoutOf"/>), written as JAStudio writes<br/>
-   /// the corpus's notes, and its shared-conditions with those of <paramref name="theCorpusOfTheVocab"/>, which the vocab's match-conditions use.
+   /// the corpus's notes, but without its version, and its shared-conditions with those of <paramref name="theCorpusOfTheVocab"/>, which the vocab's<br/>
+   /// match-conditions use.
    /// </summary>
+   /// <remarks>With its version, the file of a vocab that was changed and changed back in the corpus would change here, though no case parses otherwise.</remarks>
    public void ReplaceTheVocabWith(IEnumerable<VocabNote> vocab, JAStudioWithTheVocabOf theJAStudioOfTheVocab, CorpusFolder theCorpusOfTheVocab)
    {
       DeleteTheFilesIn(VocabFolder);
@@ -79,7 +81,7 @@ public sealed class CorpusFolder(DirectoryInfo folder)
       {
          var file = new FileInfo(Path.Combine(_folder.FullName, theJAStudioOfTheVocab.PathInACorpusCheckoutOf(it)));
          file.Directory?.Create();
-         File.WriteAllText(file.FullName, theJAStudioOfTheVocab.Serializer.Serialize(it));
+         File.WriteAllText(file.FullName, theJAStudioOfTheVocab.Serializer.SerializeWithoutVersion(it));
       }
       theCorpusOfTheVocab.CopyTheSharedConditionsTo(this);
    }

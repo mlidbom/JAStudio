@@ -1,3 +1,6 @@
+using System;
+using Compze.SystemBX;
+using Compze.Teventive;
 using Compze.Teventive.MemoryImageStateStore;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Sentences;
@@ -12,12 +15,23 @@ namespace JAStudio.Core.Storage;
 /// </summary>
 /// <remarks>
 /// The store does both, through its <see cref="ITaggregateJsonFiles"/>, with the serializer it writes the note files with (<see cref="CorpusNoteFiles"/>),<br/>
-/// so the files' format has one definition. A note read here is a new one, which the collection doesn't hold.
+/// so the files' format has one definition. A note read here is a new one, which the collection doesn't hold, at the version the text holds.
 /// </remarks>
 public class NoteSerializer(ITaggregateJsonFiles noteFiles)
 {
-   /// <summary>The text of <paramref name="note"/>'s file, as the store would write it for the note as it is now.</summary>
+   /// <summary>The text of <paramref name="note"/>'s file, as the store would write it for the note as it is now, its <see cref="ITaggregate.Version"/> included.</summary>
    public string Serialize(JPNote note) => noteFiles.GetFileText(note);
+
+   //todo:compze: ITaggregateJsonFiles has no way to get a taggregate's text without its version, which whoever compares two states of a taggregate
+   //   needs, since the version differs also after a change that was undone. Once it has one, use it here instead of removing the version's line.
+   /// <summary>
+   /// The text that <see cref="Serialize"/> returns, without the line of the note's <see cref="ITaggregate.Version"/>: the same for a note that was<br/>
+   /// changed and changed back as for the note before, whose version is lower. It is also the text of a file from before the store wrote versions.
+   /// </summary>
+   public string SerializeWithoutVersion(JPNote note) =>
+      Serialize(note).Split('\n', count: 3) is [var openingBrace, var version, var snapshot] && version.TrimStart().StartsWithOrdinal("\"$version\":")
+         ? $"{openingBrace}\n{snapshot}"
+         : throw new InvalidOperationException($"The second line of the text of the note {note.Id}'s file isn't its version.");
 
    public KanjiNote DeserializeKanji(string json) => Deserialize<KanjiNote>(json);
    public VocabNote DeserializeVocab(string json) => Deserialize<VocabNote>(json);

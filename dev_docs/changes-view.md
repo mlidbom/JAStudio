@@ -52,8 +52,12 @@ just two or three clicks in the ui". It "will be a huge boon to my constant work
   through the normal update path, so the cache, the files, the snapshot and the notifications stay consistent, it
   reaches Anki, and the sentences it affects are reparsed. What the rollback did then shows in the changes, as any edit
   does.
-- **Reverting a note to its last committed version** is the simplest case: its file as of `HEAD`. It was the
+- **Reverting a note to its last committed version** is the simplest case: its data as of `HEAD`. It was the
   workspace's increment 7, parked on 2026-11-06 because it freed nothing from Anki (`jastudio-workspace.md`).
+- **The note's file is then not as it was committed** (since Compze 0.126.0-alpha, 2027-01-01). Each note's file holds the
+  note's version, `"$version": 7`, which every change raises, a rollback included. So after a revert, or any change that
+  is undone, git still lists the file, with only its version changed. The comparison of notes leaves the version out,
+  so the view doesn't show the note as changed.
 - **Later: seeing what a rollback would do before keeping it.** That takes more than git: a trial run on a copy of the
   corpus, as the headless JAStudio does on its own worktree today (Claude, 2026-11-09; a design for later).
 
@@ -69,9 +73,11 @@ In JAStudio's MCP server (`jastudio-mcp.md`, "The tools"), for Claude's analyses
 
 - **`diff_the_changed_notes`** compares the notes whose files differ between two versions of the corpus: by default the
   checkout's `HEAD` and its files as they are now, or any two commits. Both versions of each file are read into notes
-  and compared property by property; a sentence's parsed words are compared as words with their vocab. It can't compare
-  across a change to how the corpus stores notes. The code is `NotesDiff`, in `JAStudio.Mcp/Tools/Corpus/NoteDiffs`.
-- **`list_changed_notes`** lists the notes whose files differ from `HEAD`, from `git status`.
+  and compared property by property; a sentence's parsed words are compared as words with their vocab. A note whose
+  version alone differs is counted as changed only in its file. It can't compare across a change to how the corpus
+  stores notes. The code is `NotesDiff`, in `JAStudio.Mcp/Tools/Corpus/NoteDiffs`.
+- **`list_changed_notes`** lists the notes whose files differ from `HEAD`, from `git status`, those whose version alone
+  differs included.
 - **`reload_the_collection`** loads the collection again from the corpus checkout, and so does the workspace's Local
   Actions > "Reload the collection from disk" (Magnus, 2026-11-09: resetting with git and reloading is valuable in
   itself).
@@ -157,7 +163,7 @@ still JSON files in git, and most of the above holds as it was. Four things chan
 
 ## Open questions
 
-1. **Reverting a note created since the last commit,** which has no committed version (open since 2026-11-06).
+1. **Reverting a note created since the last commit,** which the last commit doesn't have (open since 2026-11-06).
 2. **Small coherent commits from the UI** (Claude, 2026-11-15). Magnus edits several notes between commits, and once
    they're rebuilt together, which parsing changes came from which edit can't be told apart. Does the view commit all
    of them as one, or have a commit made after each edit?

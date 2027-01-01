@@ -23,26 +23,27 @@ namespace JAStudio.Mcp.Specifications.Tools.Corpus;
 public class When_diffing_the_changed_notes : CorpusRepositorySpecification
 {
    protected string FirstCommit { get; }
+   protected INoteReference<VocabNote> Vocab行くReference { get; }
    protected INoteReference<VocabNote> Vocab学校Reference { get; }
    protected VocabNote Vocab学校 => Vocab学校Reference.Current;
 
    public When_diffing_the_changed_notes()
    {
-      var vocab行くReference = CreateVocab("行く", "to go", "いく").Reference();
+      Vocab行くReference = CreateVocab("行く", "to go", "いく").Reference();
       var vocab来る = CreateVocab("来る", "to come", "くる");
       var kanji行 = CreateKanji("行", "go", "コウ", "い");
       var sentenceReference = CreateTestSentence("明日学校に行く", "I'll go to school tomorrow").Reference();
-      WriteTheFilesOf(vocab行くReference.Current, vocab来る, kanji行, sentenceReference.Current);
+      WriteTheFilesOf(Vocab行くReference.Current, vocab来る, kanji行, sentenceReference.Current);
       FirstCommit = CommitEverything();
 
-      vocab行くReference.Current.Edit(it => it.Forms.Add("逝く"));
+      Vocab行くReference.Current.Edit(it => it.Forms.Add("逝く"));
       Vocab学校Reference = CreateVocab("学校", "school", "がっこう").Reference();
       sentenceReference.Current.Edit(it =>
       {
          it.Configuration.HiddenMatches.AddGlobal("行く");
          it.UpdateParsedWords(force: true);
       });
-      WriteTheFilesOf(vocab行くReference.Current, Vocab学校, sentenceReference.Current);
+      WriteTheFilesOf(Vocab行くReference.Current, Vocab学校, sentenceReference.Current);
       FileOf(kanji行).Delete();
       Write(FileOf(vocab来る), JsonNode.Parse(File.ReadAllText(FileOf(vocab来る).FullName))?.ToJsonString() ?? "");
    }
@@ -122,6 +123,28 @@ public class When_diffing_the_changed_notes : CorpusRepositorySpecification
 
       [XF] public void the_parsed_words_changed_by_word_count_one_added_for_the_vocab_学校() =>
          _diff.ParsedWordsChangedByWord.Single(it => it.VocabId == IdOfTheVocab学校).Added.Must().Be(1);
+   }
+
+   /// <summary>
+   /// The changes are committed first, so that only 行く differs from the head commit. It has the form 逝く again, as in the commit, but a higher<br/>
+   /// version, since each of the two edits raised it.
+   /// </summary>
+   public class comparing_the_head_with_the_working_tree_after_committing_the_changes_then_removing_the_form_逝く_from_行く_and_adding_it_again : When_diffing_the_changed_notes
+   {
+      readonly NotesDiff _diff;
+
+      public comparing_the_head_with_the_working_tree_after_committing_the_changes_then_removing_the_form_逝く_from_行く_and_adding_it_again()
+      {
+         CommitEverything("The changes");
+         Vocab行くReference.Current.Edit(it => it.Forms.Remove("逝く"));
+         Vocab行くReference.Current.Edit(it => it.Forms.Add("逝く"));
+         _diff = Diff([]);
+      }
+
+      [XF] public void the_vocab_行く_whose_version_alone_differs_is_counted_as_changed_only_in_its_file() => _diff.Vocab.ChangedOnlyInTheirFiles.Must().Be(1);
+      [XF] public void no_vocab_is_counted_as_changed() => _diff.Vocab.Changed.Must().Be(0);
+      [XF] public void no_vocab_is_listed() => _diff.Vocab.Notes.Must().BeEmpty();
+      [XF] public void no_property_of_vocab_is_counted_as_changed() => _diff.Vocab.PropertiesChanged.Must().BeEmpty();
    }
 
    public class listing_the_sentences_where_the_parsing_of_学校_changed : When_diffing_the_changed_notes

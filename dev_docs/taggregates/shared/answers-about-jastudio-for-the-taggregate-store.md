@@ -249,6 +249,10 @@ that made an edit reads the note when its edit returns: what it needs is the com
 
 ## 4. A version in each note's file
 
+> **Each file holds one since Compze 0.126.0-alpha (2027-01-01):** Magnus decided that Compze persists
+> `ITaggregate.Version` in the JSON files too, and accepted that a note changed and changed back differs from what is
+> committed. The comparison of two versions of a note skips it. What follows is the recommendation of 2026-11-16.
+
 **Nothing in JAStudio needs one, and I'd leave it out.** Acceptable if something does come to need it, but it has
 costs that are particular to a corpus kept in git:
 

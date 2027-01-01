@@ -438,6 +438,10 @@ The editors are in the workspace (`VocabTextEditorViewModel`, `KanjiEditorSectio
 The key names are placeholders that follow the camelCase serializer of the time: since 2026-12-01, Compze's serializer
 writes them in PascalCase. Each domain type's final name should drive its JSON key, not the reverse.
 
+Before a note's own keys, its file holds the note's version, `"$version": 7`, which Compze's memory image state store
+writes: how many changes the note has been through. *(Since Compze 0.126.0-alpha, 2027-01-01, decided by Magnus. A file
+from before then has none, and gets it when its note next changes.)*
+
 ### Vocab
 
 ```json
@@ -1298,7 +1302,7 @@ most of what folders, tags and decks do in other programs. The source tree is th
 ## Migration approach (tentative)
 
 - **One-time migrations, no permanent dual-format readers, no format version field.** This is justified by
-  Magnus being the only consumer of the corpus repository.
+  Magnus being the only consumer of the corpus repository. The `$version` in a note's file is the note's, not the format's.
 - Each vertical-slice ships as:
   - a JAStudio commit that changes the domain type, the corpus data type and the editor (by then, the
     Anki-projection only writes the study-note fields, so a slice rarely touches it);

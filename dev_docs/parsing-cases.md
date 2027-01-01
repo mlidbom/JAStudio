@@ -61,7 +61,8 @@ nothing anyone sees.
   `JAStudio.Core.Specifications.exe -explicit only -class "JAStudio.Core.Specifications.LanguageServices.ParsingCases.In_the_full_mode+<the nested class>"`.
   It loads every vocab of the corpus checkout, `corpus`, and its sentences that are parsing cases, reading its
   files and changing nothing there. It parses each of those sentences, recording every vocab the parsing looks up, replaces
-  the case files with one generated from each sentence, and the parsing cases' corpus with those vocab. Its one class,
+  the case files with one generated from each sentence, and the parsing cases' corpus with those vocab, each without the
+  version that its file in the corpus holds, so that a vocab that was changed and changed back changes no file here. Its one class,
   `generating_the_case_files_and_the_parsing_cases_corpus_from_the_corpus_checkout`, checks two things:
   - every parsing case of the corpus checkout parses there exactly as it expects;
   - every case parses against the parsing cases' corpus exactly as its sentence does against the corpus checkout.

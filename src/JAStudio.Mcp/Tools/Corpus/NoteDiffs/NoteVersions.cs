@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Compze.Teventive;
 using JAStudio.Core.Note;
 using JAStudio.Core.Note.Collection;
 using JAStudio.Core.Note.Sentences;
@@ -96,6 +97,9 @@ public class NoteVersions
       return change.IsNoChange() ? null : change;
    }
 
-   /// <summary>The note as the corpus stores it, written as JAStudio writes notes now, whatever the file it was read from looked like.</summary>
-   JsonObject Stored(JPNote note) => JsonNode.Parse(_serializer.Serialize(note))?.AsObject() ?? throw new InvalidOperationException($"The note {note.Id} was written as null.");
+   /// <summary>
+   /// The note as the corpus stores it, written as JAStudio writes notes now, whatever the file it was read from looked like. Without the note's<br/>
+   /// <see cref="ITaggregate.Version"/>, which says how many changes the note has had, not what it holds.
+   /// </summary>
+   JsonObject Stored(JPNote note) => JsonNode.Parse(_serializer.SerializeWithoutVersion(note))?.AsObject() ?? throw new InvalidOperationException($"The note {note.Id} was written as null.");
 }

@@ -40,6 +40,7 @@ sealed class TheSpecificationsCorpus
    {
       using var maker = CollectionFactory.StartAnApp(NotesKept.InMemory);
       CreateTheNotes(data, maker.CoreApp);
+      maker.CoreApp.Collection.WriteEveryNoteAnew(); // The files of the parsing cases' corpus hold no versions.
       var corpusCheckout = new DirectoryInfo(maker.CoreApp.Services.Resolve<IEnvironmentPaths>().CorpusCheckoutDir);
       return new TheSpecificationsCorpus(TheFilesOfTheNotesIn(maker.CoreApp, corpusCheckout), TheFilesOnTheDiskIn(corpusCheckout));
    }
