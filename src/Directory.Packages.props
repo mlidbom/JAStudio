@@ -15,7 +15,7 @@
       <PackageVersion Include="Compze.DependencyInjection.Microsoft" Version="0.76.0-alpha" />
       <PackageVersion Include="Compze.DependencyInjection.Microsoft.Extensions.Hosting" Version="0.76.0-alpha" />
       <PackageVersion Include="Compze.Internals.Contracts" Version="0.9.0" />
-      <PackageVersion Include="Compze.Internals.Logging" Version="0.80.0-alpha" />
+      <PackageVersion Include="Compze.Internals.Logging" Version="0.81.0-alpha" />
       <PackageVersion Include="Compze.Internals.SystemBX" Version="0.112.0-alpha" />
       <PackageVersion Include="Compze.SystemBX" Version="0.8.0-beta" />
       <PackageVersion Include="Compze.Must" Version="0.23.1" />
