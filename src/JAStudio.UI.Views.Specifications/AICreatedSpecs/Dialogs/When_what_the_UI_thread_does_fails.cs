@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using Avalonia.Controls;
-using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Compze.Must;
 using Compze.xUnitBDD;
@@ -34,7 +33,7 @@ public abstract class When_what_the_UI_thread_does_fails : SpecificationOpeningW
       TheWindow = Desktop.Windows.Single();
    }
 
-   protected string WhatTheWindowSays() => Desktop.Run(() => string.Join("\n", TheWindow.GetLogicalDescendants().OfType<TextBlock>().Select(it => it.Text)));
+   protected string WhatTheWindowSays() => string.Join("\n", Desktop.GetDisplayedTexts(TheWindow));
 
    [Fact] public void the_UI_thread_runs_on() => Desktop.Run(() =>
    {
