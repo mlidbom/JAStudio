@@ -56,12 +56,13 @@ public class CorpusTools
                 Shows how the notes whose files differ between two versions of the corpus differ as notes, rather than as files: each version of
                 a note's file is read into a note, as JAStudio reads notes, and the two notes compared property by property, as JAStudio stores
                 them, except for $version, which counts the changes to the note. A note that differs in nothing else, such as one that was
-                changed and changed back, is counted as changed only in its file, and not listed. By default it compares the checkout's git HEAD with its files as they are now: what changes to the notes since the last
-                commit changed, such as a full rebuild. Reports, by note type, how many notes were changed, added and deleted, how many notes
-                each property changed in, and the diffs of the first notes by question: each value changed, before and after, and the items
-                added to and removed from each list. A sentence's parsed words are compared as words, each with the vocab it's matched to:
-                words added, removed, now displayed and no longer displayed. Those changes are also counted over all the sentences, word by
-                word, the words that changed most first: how a change to parsing played out across the corpus.
+                changed and changed back, is counted as changed only in its file, and not listed. By default it compares the checkout's git
+                HEAD with its files as they are now: what changes to the notes since the last commit changed, such as a full rebuild. Reports,
+                by note type, how many notes were changed, added and deleted, how many notes each property changed in, and the diffs of the
+                first notes by question: each value changed, before and after, and the items added to and removed from each list. A sentence's
+                parsed words are compared as words, each with the vocab it's matched to: words added, removed, now displayed and no longer
+                displayed. Those changes are also counted over all the sentences, word by word, the words that changed most first: how a change
+                to parsing played out across the corpus.
                 """)]
    public NotesDiff DiffTheChangedNotes(
       [Description("The version to compare from: a commit, by its hash or the name of a branch at it. The checkout's HEAD unless given.")] string from = "HEAD",
