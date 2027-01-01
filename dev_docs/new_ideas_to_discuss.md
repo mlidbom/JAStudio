@@ -100,3 +100,8 @@ piece of code, or that would otherwise be lost in a long response.
   `string.Create(CultureInfo.InvariantCulture, $"…")` or `FormattableString.Invariant($"…")` do, and an analyzer that
   flags culture-sensitive interpolation, if one fits, would keep new ones from coming in. I haven't checked which
   analyzer packages have such a rule.
+- **(Claude, 2027-01-01) A screen-tool that brings a window to the front.** When another window covers a control,
+  `click_a_control` returns Testalonia's error, which advises to bring the control's window to the front with
+  `IDesktop.SwitchTo`. Claude can't do that: none of the headless JAStudio's screen-tools calls it, so what is left is
+  `close_a_window` on the window in front. A tool such as `switch_to_a_window`, which calls `IDesktop.SwitchTo`, would
+  make the advice usable. I haven't checked whether `press_keys` with Alt+Tab switches windows there.
