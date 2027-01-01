@@ -111,6 +111,8 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
+                <!-- bug: The column cuts off "unverified" to "unverifie" in a narrow pane, although its width is Auto. NavigationPaneShowingTheParsingCases.png,
+                     which the specification When_the_navigation_pane_is_shown_in_a_window saves, shows it. -->
                 <DataGridTemplateColumn Header="Verdict" SortMemberPath="Verdict" Width="Auto">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="parsingCases:ListedParsingCaseViewModel">
