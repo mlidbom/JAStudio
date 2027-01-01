@@ -144,6 +144,8 @@ public class ScreenTools
       var scrolled = ActOn(() => ControlWithRef(control), Scroll);
       return TheScreenAfter($"Scrolled {(notchesDown < 0 ? "up" : "down")} {Math.Abs(notchesDown)} notches over {scrolled}.", withTheImage);
 
+      //todo: Offer to scroll horizontally too, with Testalonia 0.6.0's IMouse.ScrollLeft and IMouse.ScrollRight: what a control shows only once it is
+      //   scrolled to the side, such as the last columns of a grid, can't be scrolled to with this tool.
       void Scroll(Control controlToScroll)
       {
          if(notchesDown < 0) Desktop.Mouse.ScrollUp(controlToScroll, -notchesDown);
