@@ -64,15 +64,15 @@ sealed class WindowPlaceKeeper
    /// A window that shows where it was stays where it is.
    /// </summary>
    /// <remarks>
-   /// Avalonia shows a hidden window in the state code last set, and Windows then undoes a maximize or a snap the user made.<br/>
-   /// So a maximized window is maximized again before it's shown, and any other is moved back after: showing it moves it.<br/>
+   /// Avalonia shows a hidden window in the state code last set, and Windows then undoes a maximize, a restore or a snap the user made.<br/>
+   /// So the window's state is always set before it's shown, also when it isn't maximized: this method may itself have maximized it, before<br/>
+   /// the user restored it. And a window that isn't maximized is moved back after: showing it moves it.<br/>
    /// A minimized window is brought back the same way, rather than relying on the platform to remember how it was before it was minimized.
    /// </remarks>
    internal void ShowItWhereItWas()
    {
       var whereItWas = _place;
-      if(whereItWas is { IsMaximized: true }) _window.WindowState = WindowState.Maximized;
-      else if(_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
+      _window.WindowState = whereItWas is { IsMaximized: true } ? WindowState.Maximized : WindowState.Normal;
       if(!_window.IsVisible) _window.Show();
       if(whereItWas is { IsMaximized: false }) PutItIn(whereItWas);
    }

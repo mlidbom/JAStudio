@@ -39,7 +39,13 @@ public class When_a_window_is_shown_where_it_was : SpecificationOpeningWindows, 
 
    public class after_being_maximized : When_a_window_is_shown_where_it_was
    {
-      protected after_being_maximized() => Desktop.GetFrame(TheWindow).ClickMaximizeButton();
+      readonly WhereTheWindowIs _whereItWasBeforeItWasMaximized;
+
+      protected after_being_maximized()
+      {
+         _whereItWasBeforeItWasMaximized = WhereItIs();
+         Desktop.GetFrame(TheWindow).ClickMaximizeButton();
+      }
 
       public class then_minimized : after_being_maximized
       {
@@ -61,6 +67,18 @@ public class When_a_window_is_shown_where_it_was : SpecificationOpeningWindows, 
          }
 
          [XF] public void it_is_maximized() => WhereItIs().State.Must().Be(WindowState.Maximized);
+
+         public class then_restored_and_hidden_again : then_hidden
+         {
+            public then_restored_and_hidden_again()
+            {
+               Desktop.GetFrame(TheWindow).ClickMaximizeButton(); // Restores the window: it's maximized.
+               Desktop.Run(TheWindow.Hide);
+               ShowItWhereItWas();
+            }
+
+            [XF] public void it_is_where_it_was_before_it_was_maximized() => WhereItIs().Must().Be(_whereItWasBeforeItWasMaximized);
+         }
       }
    }
 

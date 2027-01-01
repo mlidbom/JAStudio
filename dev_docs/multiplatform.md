@@ -34,8 +34,8 @@ the project instructions say it too (the airule `JAStudio/project-orientation`).
   Avalonia centres it on the screen. Transient windows, the confirm dialog and the progress dialog, are always centred
   on the screen.
 - **The workspace is shown again where it was hidden,** maximized or snapped included. Avalonia shows a hidden window
-  in the state code last set, and Windows then undoes a maximize or a snap the user made (`SW_SHOWNORMAL`), so the
-  keeper maximizes it again before showing it, or moves it back after.
+  in the state code last set, and Windows then undoes a maximize, a restore or a snap the user made, so the keeper
+  sets the window's state before showing it, and moves a window that isn't maximized back after.
 - **Windows opened from Anki:** hardly any are needed any more (Magnus). Anki's "Japanese" menu is gone: the
   workspace shows the same menu, now `WorkspaceMainMenu`, as its menu bar, with the same shortcuts. Anki has a JA
   Studio menu instead, with just the workspace and the workspace on its search, so that JAStudio can be found
