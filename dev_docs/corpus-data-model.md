@@ -439,8 +439,8 @@ The key names are placeholders that follow the camelCase serializer of the time:
 writes them in PascalCase. Each domain type's final name should drive its JSON key, not the reverse.
 
 Before a note's own keys, its file holds the note's version, `"$version": 7`, which Compze's memory image state store
-writes: how many changes the note has been through. *(Since Compze 0.126.0-alpha, 2027-01-01, decided by Magnus. A file
-from before then has none, and gets it when its note next changes.)*
+writes: how many changes the note has been through. *(Since Compze 0.126.0-alpha, 2027-01-01, decided by Magnus. Each
+file that had none got version 1 on the same day, in the corpus repository's commit ef73193f2fa.)*
 
 ### Vocab
 

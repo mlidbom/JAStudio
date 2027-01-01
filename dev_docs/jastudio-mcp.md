@@ -392,8 +392,8 @@ again. So it knows nothing of JAStudio's tools, and of JAStudio's assemblies it 
     on a clean checkout, the notes whose files then change are those JAStudio would write differently from their files.
     Built 2026-11-10 for slice 9, to see what a change to how notes are stored does to the files, and to check a
     migration: after it, saving every note must change nothing. Meant for the headless JAStudio's own worktree.
-    A file without a `$version`, as each was before Compze 0.126.0-alpha (2027-01-01), gets its note's, so until every
-    file has one, the tool changes those files, and no note.
+    A file without a `$version`, as in the corpus repository's commits before 2027-01-01, gets its note's, which changes
+    the file but not the note.
   - `find_what_copies_of_the_notes_lose` copies every note through its snapshot, as Compze's memory image state store makes the copy a
     unit of work changes, and compares the note with its copy field by field, with Compze's `SnapshotRoundTrip`: what a
     copy loses is lost at the note's next edit. Reports each field that differs, with how many notes it differs in.
