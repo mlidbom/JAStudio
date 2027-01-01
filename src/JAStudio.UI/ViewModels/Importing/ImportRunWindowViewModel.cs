@@ -134,6 +134,10 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
    /// Does <paramref name="work"/> in the background while <see cref="IsBusy"/>, then <paramref name="showTheResult"/> on the UI thread once it's no longer busy,<br/>
    /// so that showing it can start another check.
    /// </summary>
+   /// <remarks>
+   /// Both are one action on the UI thread: between two, the window would be idle and without its result, and could start another check,<br/>
+   /// during which the result of this one would then be shown.
+   /// </remarks>
    void DoInTheBackgroundWhileBusy<TResult>(Func<TResult> work, Action<TResult> showTheResult)
    {
       IsBusy = true;
@@ -144,12 +148,17 @@ partial class ImportRunWindowViewModel : ObservableObject, IDisposable
          {
             result = work();
          }
-         finally
+         catch
          {
             _uiThread.InvokeSynchronouslyOnUIThread(() => IsBusy = false);
+            throw;
          }
 
-         _uiThread.InvokeSynchronouslyOnUIThread(() => showTheResult(result));
+         _uiThread.InvokeSynchronouslyOnUIThread(() =>
+         {
+            IsBusy = false;
+            showTheResult(result);
+         });
       });
    }
 
