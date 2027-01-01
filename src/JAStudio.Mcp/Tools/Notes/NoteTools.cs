@@ -56,7 +56,7 @@ public class NoteTools
    [McpServerTool(Name = "get_note", ReadOnly = true, Idempotent = true)]
    [Description("""
                 Gets a note as the corpus stores it: the JSON in its file in the corpus repository, as it is right now in JAStudio's memory. Its
-                $version rises with each change to the note. It is 1 for a note whose file holds no $version yet.
+                $version rises with each change to the note.
                 """)]
    public string GetNote([Description("The note's id, a GUID, as search_notes lists it.")] string noteId) =>
       _noteSerializer.Serialize(_collection.NoteFromNoteId(EntityId.Parse(noteId))

@@ -25,10 +25,10 @@ public class SaveTools
                 Writes every note to the corpus checkout as JAStudio stores it now, changed or not, which JAStudio otherwise never does: it writes a
                 note's file only when the note changes. So it shows what loading and saving does to the notes' files, as after a change to how
                 notes are stored, or a migration of them: run it on a clean checkout, and the notes whose files changed are those JAStudio would
-                write differently from how their files are now, which list_changed_notes and diff_the_changed_notes then show. A file without a
-                $version, as each was before Compze 0.126.0-alpha, gets its note's, which changes the file but not the note. Reports how many
+                write differently from how their files are now, which list_changed_notes and diff_the_changed_notes then show. Reports how many
                 notes it wrote, how long it took, and the notes whose files now differ from the checkout's git HEAD. Meant for the headless
-                JAStudio's own worktree of the corpus repository.
+                JAStudio's own worktree of the corpus repository. In a checkout of a commit before ef73193f2fa, where some files have no
+                $version, each of those gets its note's, which changes the file but not the note.
                 """)]
    public EveryNoteSaved SaveEveryNote(
       [Description("The most changed notes of each type to list. Every changed note is counted either way.")] int maxNotesListedPerType = CorpusTools.NotesListedPerTypeByDefault)

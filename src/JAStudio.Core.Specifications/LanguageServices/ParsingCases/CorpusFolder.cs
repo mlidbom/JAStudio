@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using Compze.SystemBX;
 using Compze.Teventive.MemoryImageStateStore.Testing;
 using JAStudio.Core.Note.Sentences;
 using JAStudio.Core.Note.Vocabulary;
 using JAStudio.Core.Storage;
 using JAStudio.Core.SysUtils.IO;
+using JAStudio.Core.SysUtils.Json;
 using JAStudio.SourceCheckouts;
 
 namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
@@ -20,6 +22,9 @@ namespace JAStudio.Core.Specifications.LanguageServices.ParsingCases;
 /// </summary>
 public sealed class CorpusFolder(DirectoryInfo folder)
 {
+   /// <summary>The format that JAStudio writes the corpus's note files in, the same on every platform.</summary>
+   static readonly JsonSerializerOptions NoteFileFormat = new() { WriteIndented = true, NewLine = "\n", Encoder = FullUnicodeJsonEncoder.Instance };
+
    readonly DirectoryInfo _folder = folder;
 
    /// <summary>
@@ -81,7 +86,7 @@ public sealed class CorpusFolder(DirectoryInfo folder)
       {
          var file = new FileInfo(Path.Combine(_folder.FullName, theJAStudioOfTheVocab.PathInACorpusCheckoutOf(it)));
          file.Directory?.Create();
-         File.WriteAllText(file.FullName, theJAStudioOfTheVocab.Serializer.SerializeWithoutVersion(it));
+         File.WriteAllText(file.FullName, theJAStudioOfTheVocab.Serializer.SerializeToJsonObjectWithoutVersion(it).ToJsonString(NoteFileFormat));
       }
       theCorpusOfTheVocab.CopyTheSharedConditionsTo(this);
    }

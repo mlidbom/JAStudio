@@ -101,5 +101,5 @@ public class NoteVersions
    /// The note as the corpus stores it, written as JAStudio writes notes now, whatever the file it was read from looked like. Without the note's<br/>
    /// <see cref="ITaggregate.Version"/>, which says how many changes the note has had, not what it holds.
    /// </summary>
-   JsonObject Stored(JPNote note) => JsonNode.Parse(_serializer.SerializeWithoutVersion(note))?.AsObject() ?? throw new InvalidOperationException($"The note {note.Id} was written as null.");
+   JsonObject Stored(JPNote note) => _serializer.SerializeToJsonObjectWithoutVersion(note);
 }
