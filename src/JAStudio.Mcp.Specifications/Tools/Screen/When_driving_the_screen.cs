@@ -229,7 +229,7 @@ public class When_driving_the_screen : McpServerSpecification
          public and_clicking_the_check_box_beside_its_drop_down() => _besideClicked = Click("CheckBox \"A check box\"");
 
          [XF] public void the_tool_call_fails() => _besideClicked.IsError.Must().Be(true);
-         [XF] public void the_error_says_to_close_the_drop_down_first_with_Escape() => TextOf(_besideClicked).Must().Contain("Close it first, for example by pressing Escape");
+         [XF] public void the_error_says_to_close_the_drop_down_first_with_Escape() => TextOf(_besideClicked).Must().Contain("Close the popup first. Escape closes a menu or a drop-down list.");
          [XF] public void the_check_box_stays_unchecked() => FromTheWindow(it => it.CheckBox.IsChecked).Must().Be(false);
       }
    }
