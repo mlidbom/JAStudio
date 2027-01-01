@@ -32,7 +32,7 @@ public class When_opening_a_shared_conditions_window : SpecificationOpeningWindo
       CreateVocab("ます", "polite ending", "ます").Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(_followsAVerb)));
 
       _window = Desktop.Run(() => SharedConditionWindow.Open(_followsAVerb, Services));
-      Desktop.SavePicture(_window, "SharedConditionWindow");
+      Desktop.SaveScreenshot(_window, "SharedConditionWindow");
    }
 
    [XF] public void it_is_titled_by_the_shared_conditions_full_name() => Desktop.Run(() => _window.Title ?? "").Must().Be("Word.FollowsAVerb - shared-condition");

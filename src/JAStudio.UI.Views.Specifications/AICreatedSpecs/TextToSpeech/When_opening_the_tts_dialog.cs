@@ -24,7 +24,7 @@ public class When_opening_the_tts_dialog : TextToSpeechDialogsSpecification, IAI
       var sentence = CreateTestSentence("家に帰る", "Go home");
       _dialog = Desktop.Run(() => TextToSpeechDialog.OpenFor(sentence, Services));
       Desktop.WaitUntil(() => TheDialog.Attempts.Count > 0, "the default voice had spoken");
-      Desktop.SavePicture(_dialog, "TextToSpeechDialog");
+      Desktop.SaveScreenshot(_dialog, "TextToSpeechDialog");
    }
 
    TextToSpeechForANoteViewModel TheDialog => ViewModelOf<TextToSpeechForANoteViewModel>(_dialog);

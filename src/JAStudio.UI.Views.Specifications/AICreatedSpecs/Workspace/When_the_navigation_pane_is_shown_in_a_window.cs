@@ -77,7 +77,7 @@ public class When_the_navigation_pane_is_shown_in_a_window : SpecificationOpenin
       {
          ClickTheTab("Parsing cases");
          Desktop.WaitUntil(() => !_navigation.ParsingCases.IsComparing, "the parsing case was compared with what it expects");
-         Desktop.SavePicture(_window, "NavigationPaneShowingTheParsingCases");
+         Desktop.SaveScreenshot(_window, "NavigationPaneShowingTheParsingCases");
       }
 
       [XF] public void the_one_parsing_case_is_listed() => Desktop.Run(() => _navigation.ParsingCases.StatusText).Must().Be("1 parsing case");

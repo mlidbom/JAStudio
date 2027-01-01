@@ -46,7 +46,7 @@ public abstract class When_what_the_UI_thread_does_fails : SpecificationOpeningW
    public class because_Anki_is_not_running : When_what_the_UI_thread_does_fails
    {
       public because_Anki_is_not_running() : base(new SRSCannotBeUsedNowException("Anki isn't running, or has no profile open, as this specification pretends.")) =>
-         Desktop.SavePicture(TheWindow, "AnkiCannotBeUsedRightNow");
+         Desktop.SaveScreenshot(TheWindow, "AnkiCannotBeUsedRightNow");
 
       [XF] public void a_message_says_that_Anki_cannot_be_used_right_now() => Desktop.Run(() => TheWindow.Title).Must().Be("Anki can't be used right now");
       [XF] public void it_says_why() => WhatTheWindowSays().Must().Contain("Anki isn't running, or has no profile open, as this specification pretends.");
@@ -55,7 +55,7 @@ public abstract class When_what_the_UI_thread_does_fails : SpecificationOpeningW
 
    public class because_of_a_bug : When_what_the_UI_thread_does_fails
    {
-      public because_of_a_bug() : base(new InvalidOperationException("A bug in a click's handler.")) => Desktop.SavePicture(TheWindow, "SomethingFailed");
+      public because_of_a_bug() : base(new InvalidOperationException("A bug in a click's handler.")) => Desktop.SaveScreenshot(TheWindow, "SomethingFailed");
 
       [XF] public void a_window_says_that_something_failed() => Desktop.Run(() => TheWindow.Title).Must().Be("Something failed");
       [XF] public void it_shows_the_failure() => WhatTheWindowSays().Must().Contain("InvalidOperationException: A bug in a click's handler.");

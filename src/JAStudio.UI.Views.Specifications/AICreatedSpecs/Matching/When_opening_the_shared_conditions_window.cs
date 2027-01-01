@@ -33,7 +33,7 @@ public class When_opening_the_shared_conditions_window : SpecificationOpeningWin
       CreateVocab("ます", "polite ending", "ます").Edit(it => it.MatchingConfiguration.SetMatchCondition(MatchCondition.AllOf(followsAVerb)));
 
       _window = Desktop.Run(() => MainMenuWindows.SharedConditions.Open(Services));
-      Desktop.SavePicture(_window, "SharedConditionsWindow");
+      Desktop.SaveScreenshot(_window, "SharedConditionsWindow");
    }
 
    SharedConditionsWindowViewModel ViewModel => ViewModelOf<SharedConditionsWindowViewModel>(_window);

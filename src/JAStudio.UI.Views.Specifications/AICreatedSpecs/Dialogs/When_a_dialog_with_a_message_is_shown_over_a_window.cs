@@ -30,7 +30,7 @@ public class When_a_dialog_with_a_message_is_shown_over_a_window : Specification
       public a_message()
       {
          Desktop.Run(() => MessageDialog.ShowOver(Owner, "The vocab exists already", "\"食べます\" exists already, so it's opened rather than created: no two vocab may share a question."));
-         Desktop.SavePicture(TheDialog, "MessageDialog");
+         Desktop.SaveScreenshot(TheDialog, "MessageDialog");
       }
 
       [XF] public void the_dialog_is_shown() => Desktop.Run(() => TheDialog.IsVisible).Must().BeTrue();
@@ -41,7 +41,7 @@ public class When_a_dialog_with_a_message_is_shown_over_a_window : Specification
       public a_confirmation()
       {
          Desktop.Run(() => _ = ConfirmDialog.ShowOverAsync(Owner, "Delete a tag", "Delete the tag tmp::x? It's removed from 3 notes."));
-         Desktop.SavePicture(TheDialog, "ConfirmDialog");
+         Desktop.SaveScreenshot(TheDialog, "ConfirmDialog");
       }
 
       [XF] public void the_dialog_is_shown() => Desktop.Run(() => TheDialog.IsVisible).Must().BeTrue();

@@ -33,7 +33,7 @@ public class When_opening_a_vocabs_match_condition_window : SpecificationOpening
                                                                     followsAVerb)));
 
       _window = Desktop.Run(() => MatchConditionWindow.Open(_ます, Services));
-      Desktop.SavePicture(_window, "MatchConditionWindow");
+      Desktop.SaveScreenshot(_window, "MatchConditionWindow");
    }
 
    [XF] public void it_is_titled_by_the_vocabs_question() => Desktop.Run(() => _window.Title ?? "").Must().Be("ます - match-condition");

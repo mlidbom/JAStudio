@@ -34,7 +34,7 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
       GetService<JPCollection>().ReloadFromBackend();
 
       _window = Desktop.Run(() => MainMenuWindows.Studying.Open(Services));
-      Desktop.SavePicture(_window, "StudyingWindow");
+      Desktop.SaveScreenshot(_window, "StudyingWindow");
    }
 
    StudyingWindowViewModel ViewModel => ViewModelOf<StudyingWindowViewModel>(_window);
@@ -53,7 +53,7 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
       {
          PressSync();
          Desktop.WaitUntil(() => ViewModel is { SyncButton.IsSyncing: false, WhatTheLastSyncDid.Count: > 1 }, "the sync had finished");
-         Desktop.SavePicture(_window, "StudyingWindowAfterASync");
+         Desktop.SaveScreenshot(_window, "StudyingWindowAfterASync");
       }
 
       /// <summary>What the last sync did, without its first line, which says when it finished.</summary>
@@ -85,7 +85,7 @@ public class When_opening_the_studying_window : SpecificationOpeningWindows, IAI
          {
             Desktop.Mouse.Click(TheDeleteButton);
             Desktop.WaitUntil(() => ViewModel is { IsDeleting: false, StudyNotesOfNoNote.Count: 0 }, "the study-note was deleted");
-            Desktop.SavePicture(_window, "StudyingWindowAfterDeletingTheStudyNotesOfNoNote");
+            Desktop.SaveScreenshot(_window, "StudyingWindowAfterDeletingTheStudyNotesOfNoNote");
          }
 
          [XF] public void the_Anki_note_that_holds_no_corpus_note_id_is_gone_from_Anki() =>

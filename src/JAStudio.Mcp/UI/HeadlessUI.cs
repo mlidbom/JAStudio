@@ -117,7 +117,7 @@ public sealed class HeadlessUI
    /// <summary><paramref name="window"/> as it's drawn once it has handled what was started, with what is open over it, such as a menu.</summary>
    PngImage ImageOf(Window window)
    {
-      using var picture = Desktop.CapturePicture(window);
-      return picture.ToPngImage();
+      using var screenshot = Desktop.CaptureScreenshot(window);
+      return screenshot.ToPngImage();
    }
 }

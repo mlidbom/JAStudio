@@ -17,7 +17,7 @@ public class When_opening_the_readings_mappings_dialog : SpecificationOpeningWin
    public When_opening_the_readings_mappings_dialog()
    {
       _dialog = Desktop.Run(() => new ReadingsMappingsDialog(Services).ShowWhereItWasLast(Services));
-      Desktop.SavePicture(_dialog, "ReadingsMappingsDialog");
+      Desktop.SaveScreenshot(_dialog, "ReadingsMappingsDialog");
    }
 
    [XF] public void the_dialog_is_shown() => Desktop.Run(() => _dialog.IsVisible).Must().BeTrue();

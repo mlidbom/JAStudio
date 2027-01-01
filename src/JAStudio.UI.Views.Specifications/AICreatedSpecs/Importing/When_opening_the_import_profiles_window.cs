@@ -15,7 +15,7 @@ public class When_opening_the_import_profiles_window : ImportWindowsSpecificatio
    public When_opening_the_import_profiles_window()
    {
       _window = Desktop.Run(() => ImportProfilesWindow.Open(Services));
-      Desktop.SavePicture(_window, "ImportProfilesWindow");
+      Desktop.SaveScreenshot(_window, "ImportProfilesWindow");
    }
 
    [XF] public void the_saved_profile_is_selected_for_editing() =>

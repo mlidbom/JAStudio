@@ -72,7 +72,7 @@ public class When_a_parsing_case_is_shown_beside_what_it_expects : Specification
 
    public class rendered_in_a_window : When_a_parsing_case_is_shown_beside_what_it_expects
    {
-      public rendered_in_a_window() => Desktop.SavePicture(_window, "ParsingCaseBesideWhatItExpects");
+      public rendered_in_a_window() => Desktop.SaveScreenshot(_window, "ParsingCaseBesideWhatItExpects");
 
       [XF] public void the_page_shows_the_breakdown_beside_what_it_expects() => Desktop.Run(() => _page.ShowsTheExpectedBesideTheBreakdown).Must().BeTrue();
 

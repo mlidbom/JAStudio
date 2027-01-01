@@ -46,7 +46,7 @@ public sealed class HeadlessScreen
    /// </summary>
    public PngImage Render()
    {
-      using var picture = _desktop.CapturePicture();
-      return picture.ToPngImage();
+      using var screenshot = _desktop.CaptureScreenshot();
+      return screenshot.ToPngImage();
    }
 }

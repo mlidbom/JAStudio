@@ -14,14 +14,14 @@ namespace JAStudio.UI.Views.Specifications;
 /// A specification that opens JAStudio's windows: the application's real services with an empty collection, as for<br/>
 /// <see cref="SpecificationStartingWithAnEmptyCollection"/>, and the windows on a <see cref="Desktop"/> that exists only in memory.<br/>
 /// The windows are laid out and drawn as on a screen, so a specification can see whether they open at all, use them as a person does, with the<br/>
-/// desktop's mouse and keyboard, and save pictures of them to look at.
+/// desktop's mouse and keyboard, and save screenshots of them to look at.
 /// </summary>
 /// <remarks>Every window a specification leaves open is closed when it ends.</remarks>
 public abstract class SpecificationOpeningWindows : SpecificationStartingWithAnEmptyCollection
 {
-   /// <summary>The desktop that all specifications share, one at a time. It saves its pictures in the folder <c>RenderedWindows</c> in the output folder.</summary>
+   /// <summary>The desktop that all specifications share, one at a time. It saves its screenshots in the folder <c>RenderedWindows</c> in the output folder.</summary>
    protected static IDesktop Desktop { get; } = IDesktop.Start(() => AppBuilder.Configure<UIApp>().UseSkia(),
-                                                               new DesktopOptions { PicturesFolder = Path.Combine(AppContext.BaseDirectory, "RenderedWindows") });
+                                                               new DesktopOptions { ScreenshotsFolder = Path.Combine(AppContext.BaseDirectory, "RenderedWindows") });
 
    /// <summary>
    /// What the JAStudio of each specification posts to as its UI thread: Avalonia's, as in the standalone JAStudio, which is the <see cref="Desktop"/>'s.<br/>

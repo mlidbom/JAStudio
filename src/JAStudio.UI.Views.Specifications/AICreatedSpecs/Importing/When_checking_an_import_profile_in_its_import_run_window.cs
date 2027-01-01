@@ -29,7 +29,7 @@ public class When_checking_an_import_profile_in_its_import_run_window : ImportWi
 
       _window = Desktop.Run(() => ImportRunWindow.CheckInItsWindow(Profile, Services));
       Desktop.WaitUntil(() => !TheWindowsViewModel().IsBusy, "the profile was checked");
-      Desktop.SavePicture(_window, "ImportRunWindow");
+      Desktop.SaveScreenshot(_window, "ImportRunWindow");
    }
 
    ImportRunWindowViewModel TheWindowsViewModel() => ViewModelOf<ImportRunWindowViewModel>(_window);

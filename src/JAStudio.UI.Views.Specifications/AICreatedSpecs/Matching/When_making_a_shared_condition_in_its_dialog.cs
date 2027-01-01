@@ -41,7 +41,7 @@ public class When_making_a_shared_condition_in_its_dialog : SpecificationOpening
          return window;
       });
       Desktop.Run(() => _ = NewSharedConditionDialog.ShowAsync(_owner, _dialog, new PixelPoint(0, 0)));
-      Desktop.SavePicture(TheDialog, "NewSharedConditionDialog");
+      Desktop.SaveScreenshot(TheDialog, "NewSharedConditionDialog");
    }
 
    Window TheDialog => Desktop.Run(() => _owner.OwnedWindows.Single());

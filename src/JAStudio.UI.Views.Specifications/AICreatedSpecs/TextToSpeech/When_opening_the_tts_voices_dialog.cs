@@ -22,7 +22,7 @@ public class When_opening_the_tts_voices_dialog : TextToSpeechDialogsSpecificati
       ChooseTheVoices(TheFakeTextToSpeechProvider.Varying);
       _dialog = Desktop.Run(() => ChosenVoicesDialog.Open(Services));
       Desktop.WaitUntil(() => TheDialog.Available.Count > 0, "the tts-provider had listed its voices");
-      Desktop.SavePicture(_dialog, "ChosenVoicesDialog");
+      Desktop.SaveScreenshot(_dialog, "ChosenVoicesDialog");
    }
 
    ChosenVoicesDialogViewModel TheDialog => ViewModelOf<ChosenVoicesDialogViewModel>(_dialog);

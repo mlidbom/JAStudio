@@ -24,7 +24,7 @@ public class When_opening_the_batch_tts_dialog : TextToSpeechDialogsSpecificatio
       ChooseTheVoices(TheFakeTextToSpeechProvider.Steady, TheFakeTextToSpeechProvider.Varying);
       IHasTextToSpeechAudio[] sentences = [CreateTestSentence("家に帰る", "Go home"), CreateTestSentence("明日学校に行く", "I'll go to school tomorrow")];
       _dialog = Desktop.Run(() => BatchTextToSpeechDialog.OpenFor(sentences, Services));
-      Desktop.SavePicture(_dialog, "BatchTextToSpeechDialog");
+      Desktop.SaveScreenshot(_dialog, "BatchTextToSpeechDialog");
    }
 
    [XF] public void the_dialog_is_shown() => Desktop.Run(() => _dialog.IsVisible).Must().BeTrue();
@@ -36,7 +36,7 @@ public class When_opening_the_batch_tts_dialog : TextToSpeechDialogsSpecificatio
       public with_the_first_sentence_selected()
       {
          Desktop.Mouse.Click(Desktop.Find<ListBoxItem>("家に帰る"));
-         Desktop.SavePicture(_dialog, "BatchTextToSpeechDialogWithANoteSelected");
+         Desktop.SaveScreenshot(_dialog, "BatchTextToSpeechDialogWithANoteSelected");
       }
 
       [XF] public void its_own_text_to_speech_shows_its_text_to_speak() =>

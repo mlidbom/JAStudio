@@ -34,7 +34,7 @@ public class When_a_passing_message_is_shown_over_a_window : SpecificationOpenin
 
       [XF] public void it_is_shown_over_the_window() => Desktop.Run(() => TheMessage()?.IsVisible ?? false).Must().BeTrue();
 
-      [XF] public void it_renders() => Desktop.SavePicture(TheMessage()!, "PassingMessage").Must().NotBeNull();
+      [XF] public void it_renders() => Desktop.SaveScreenshot(TheMessage()!, "PassingMessage").Must().NotBeNull();
    }
 
    public class for_a_tenth_of_a_second : When_a_passing_message_is_shown_over_a_window
